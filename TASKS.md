@@ -30,6 +30,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Add Oracle daily HR attendance API with leave validation and audit events.
 - [DONE] Add Oracle client master API with role-linked deletion protection.
 - [DONE] Add Oracle role lifecycle API with full recruitment fields and linked-history deletion protection.
+- [DONE] Add Oracle application queue, interview updates, manual assignment and attendance/workload-based auto-assignment.
 - [DONE] Add read-only Neon/Oracle cutover preflight and explicit staff migration utility.
 - [TODO] Link career applications, candidate profiles, resume records and application history transactionally.
 - [DONE] Prevent duplicate candidate applications for the same role at API and database levels.

@@ -50,6 +50,11 @@ class ApplicationUpdate(BaseModel):
     interview_comments: str | None = None
 
 
+class ApplicationAssignment(BaseModel):
+    assigned_to: UUID | None = None
+    auto_assign: bool = False
+
+
 class SearchResponse(BaseModel):
     items: list[CandidateProfileResponse]
     total: int

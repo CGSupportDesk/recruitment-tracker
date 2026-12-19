@@ -24,3 +24,4 @@
 - Added Oracle daily HR attendance API and cutover-aware frontend routing.
 - Added Oracle client master API with role-linked deletion protection.
 - Added Oracle role lifecycle API and migration for complete recruitment role fields.
+- Added Oracle application processing and availability-aware assignment endpoints.

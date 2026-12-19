@@ -106,6 +106,19 @@ export async function saveAttendance(payload: { user_id: string; attendance_date
   return apiFetch(usesOracleApi ? '/api/v1/attendance' : '/api/attendance', { method: 'POST', body: JSON.stringify(payload) });
 }
 
+export async function fetchOracleApplications(status?: string) {
+  const query = status ? `?status=${encodeURIComponent(status)}` : '';
+  return apiFetch<{ applications: Array<Record<string, unknown>> }>(`/api/v1/applications${query}`);
+}
+
+export async function updateOracleApplication(applicationId: string, payload: { status?: string; interview_date?: string | null; interview_comments?: string | null }) {
+  return apiFetch<{ application: Record<string, unknown> }>(`/api/v1/applications/${encodeURIComponent(applicationId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
+}
+
+export async function assignOracleApplication(applicationId: string, payload: { assigned_to?: string | null; auto_assign?: boolean }) {
+  return apiFetch<{ application: Record<string, unknown> }>(`/api/v1/applications/${encodeURIComponent(applicationId)}/assign`, { method: 'POST', body: JSON.stringify(payload) });
+}
+
 export async function fetchCareerRoles() {
   return apiFetch<{ roles: Array<{ id: string; job_title: string; job_location: string | null; experience_required: string | null; job_description: string | null; openings: number; client_name: string }> }>('/api/careers');
 }

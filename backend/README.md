@@ -25,6 +25,8 @@ Client master records are available at `GET/POST/PATCH/DELETE /api/v1/clients`. 
 
 Oracle roles are available at `GET/POST/PATCH/DELETE /api/v1/roles`; role creation also returns explainable matching recommendations. Roles with applications or client submissions cannot be deleted.
 
+Career applications are available at `GET /api/v1/applications`, with status/interview updates through `PATCH /api/v1/applications/{id}` and manual or availability/workload-based assignment through `POST /api/v1/applications/{id}/assign`.
+
 ## Search
 
 The migration creates a generated PostgreSQL `tsvector`, a GIN full-text index, trigram name search, and normalized email/phone indexes. Search is executed in PostgreSQL and returns at most 100 candidates per request.

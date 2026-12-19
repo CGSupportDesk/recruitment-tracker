@@ -20,7 +20,7 @@ from sqlalchemy.orm import selectinload
 from .config import get_settings
 from .db import get_db
 from .models import Application, AuditEvent, Candidate, Client, ClientSubmission, Communication, RecruiterTask, Resume, Role, StaffAttendance, StaffUser
-from .schemas import AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientUpdate, CommunicationCreate, MatchExplanation, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
+from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientUpdate, CommunicationCreate, MatchExplanation, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
 from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_scope
 from .services.matching import explain_match
 from .services.rate_limit import public_career_rate_limit
@@ -75,6 +75,40 @@ def profile_response(candidate: Candidate) -> CandidateProfileResponse:
 async def get_visible_candidate(candidate_id: UUID, claims: dict, db: AsyncSession) -> Candidate | None:
     statement = restrict_candidate_scope(select(Candidate).options(selectinload(Candidate.resumes)).where(Candidate.id == candidate_id), claims)
     return await db.scalar(statement)
+
+
+async def choose_available_recruiter(db: AsyncSession) -> StaffUser:
+    executives = list((await db.execute(select(StaffUser).where(StaffUser.role == 'hr_executive'))).scalars().all())
+    if not executives:
+        raise HTTPException(status_code=409, detail='No HR Executives are available for assignment.')
+    today = datetime.now(timezone.utc).date()
+    attendance_rows = list((await db.execute(select(StaffAttendance).where(StaffAttendance.user_id.in_([user.id for user in executives]), StaffAttendance.attendance_date == today))).scalars().all())
+    attendance = {row.user_id: row.status for row in attendance_rows}
+    available = [user for user in executives if attendance.get(user.id) in {'Present', 'Half day - first half', 'Half day - second half'}]
+    if not available:
+        raise HTTPException(status_code=409, detail='No available HR Executive is marked present today.')
+    counts = dict((await db.execute(select(Application.assigned_to, func.count(Application.id)).where(Application.assigned_to.in_([user.id for user in available]), Application.status.not_in(['Rejected', 'Selected'])).group_by(Application.assigned_to))).all())
+    return min(available, key=lambda user: counts.get(user.id, 0))
+
+
+def serialize_application(application: Application, candidate: Candidate, role: Role | None = None, assignee: StaffUser | None = None) -> dict[str, object]:
+    return {
+        'id': application.id,
+        'candidate_id': candidate.id,
+        'candidate_name': candidate.full_name,
+        'candidate_email': candidate.email,
+        'candidate_phone': candidate.phone,
+        'role_id': application.role_id,
+        'role_title': role.title if role else None,
+        'source': application.source,
+        'status': application.status,
+        'assigned_to': application.assigned_to,
+        'assigned_name': assignee.full_name if assignee else None,
+        'interview_date': application.interview_date,
+        'interview_comments': application.interview_comments,
+        'created_at': application.created_at,
+        'updated_at': application.updated_at,
+    }
 
 
 @app.get('/health')
@@ -142,6 +176,73 @@ async def delete_staff_user(user_id: UUID, claims: dict = Depends(require_admin)
 async def list_audit_events(limit: int = Query(default=100, ge=1, le=500), _: dict = Depends(require_admin), db: AsyncSession = Depends(get_db)) -> list[dict]:
     events = list((await db.execute(select(AuditEvent).order_by(AuditEvent.created_at.desc()).limit(limit))).scalars().all())
     return [{'id': event.id, 'actor_id': event.actor_id, 'action': event.action, 'entity_type': event.entity_type, 'entity_id': event.entity_id, 'metadata': event.event_metadata, 'created_at': event.created_at} for event in events]
+
+
+@app.get('/api/v1/applications')
+async def list_applications(status: str | None = None, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
+    statement = select(Application, Candidate, Role, StaffUser).join(Candidate, Candidate.id == Application.candidate_id).outerjoin(Role, Role.id == Application.role_id).outerjoin(StaffUser, StaffUser.id == Application.assigned_to).order_by(Application.created_at.desc())
+    if claims.get('role') == 'hr_executive':
+        statement = statement.where(Application.assigned_to == UUID(claims['id']))
+    if status:
+        statement = statement.where(Application.status == status)
+    rows = (await db.execute(statement)).all()
+    return {'applications': [serialize_application(application, candidate, role, assignee) for application, candidate, role, assignee in rows]}
+
+
+@app.patch('/api/v1/applications/{application_id}')
+async def update_application(application_id: UUID, payload: ApplicationUpdate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, dict[str, object]]:
+    application = await db.get(Application, application_id)
+    if application is None:
+        raise HTTPException(status_code=404, detail='Application not found.')
+    if claims.get('role') == 'hr_executive' and application.assigned_to != UUID(claims['id']):
+        raise HTTPException(status_code=403, detail='You can only update applications assigned to you.')
+    fields = payload.model_dump(exclude_unset=True)
+    if 'assigned_to' in fields:
+        if claims.get('role') == 'hr_executive':
+            raise HTTPException(status_code=403, detail='Use the assignment workflow to reassign applications.')
+        if fields['assigned_to']:
+            assignee = await db.get(StaffUser, fields['assigned_to'])
+            if assignee is None or assignee.role != 'hr_executive':
+                raise HTTPException(status_code=400, detail='Applications can only be assigned to an HR Executive.')
+    for key, value in fields.items():
+        setattr(application, key, value)
+    await write_audit(db, claims, 'application.updated', 'application', application.id, {'fields': sorted(fields)})
+    await db.commit()
+    await db.refresh(application)
+    candidate = await db.get(Candidate, application.candidate_id)
+    role = await db.get(Role, application.role_id) if application.role_id else None
+    assignee = await db.get(StaffUser, application.assigned_to) if application.assigned_to else None
+    return {'application': serialize_application(application, candidate, role, assignee)}
+
+
+@app.post('/api/v1/applications/{application_id}/assign')
+async def assign_application(application_id: UUID, payload: ApplicationAssignment, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, dict[str, object]]:
+    if claims.get('role') == 'hr_executive':
+        raise HTTPException(status_code=403, detail='HR Lead access required.')
+    application = await db.get(Application, application_id)
+    if application is None:
+        raise HTTPException(status_code=404, detail='Application not found.')
+    if payload.auto_assign and payload.assigned_to:
+        raise HTTPException(status_code=400, detail='Choose a specific assignee or automatic assignment, not both.')
+    if payload.auto_assign:
+        assignee = await choose_available_recruiter(db)
+    elif payload.assigned_to:
+        assignee = await db.get(StaffUser, payload.assigned_to)
+        if assignee is None or assignee.role != 'hr_executive':
+            raise HTTPException(status_code=400, detail='Applications can only be assigned to an HR Executive.')
+    else:
+        application.assigned_to = None
+        assignee = None
+    if assignee:
+        application.assigned_to = assignee.id
+        if application.status == 'New':
+            application.status = 'Assigned'
+    await write_audit(db, claims, 'application.assigned', 'application', application.id, {'assigned_to': str(application.assigned_to) if application.assigned_to else None, 'automatic': payload.auto_assign})
+    await db.commit()
+    await db.refresh(application)
+    candidate = await db.get(Candidate, application.candidate_id)
+    role = await db.get(Role, application.role_id) if application.role_id else None
+    return {'application': serialize_application(application, candidate, role, assignee)}
 
 
 @app.get('/api/v1/attendance')

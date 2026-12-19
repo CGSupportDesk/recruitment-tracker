@@ -37,6 +37,7 @@ Last verified in this session:
 - Added Oracle daily attendance persistence/API with absent defaults, half-day statuses, mandatory leave remarks, and Vercel-to-Oracle client routing when `VITE_API_BASE_URL` is configured.
 - Added Oracle client master persistence/API with Admin/HR Lead write controls and protection against deleting clients linked to roles.
 - Expanded Oracle roles with full lifecycle fields, list/update/delete APIs, client validation, and protection against deleting roles with applications or client submissions.
+- Added Oracle application queue with role-scoped visibility, interview/status updates, manual assignment, and automatic assignment to present executives with the lightest active workload.
 
 ## Latest commits
 
