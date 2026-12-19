@@ -1,4 +1,5 @@
 from datetime import date, datetime
+from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
@@ -142,3 +143,10 @@ class StaffUserCreate(BaseModel):
 
 class StaffPasswordUpdate(BaseModel):
     password: str = Field(min_length=1)
+
+
+class AttendanceUpsert(BaseModel):
+    user_id: UUID
+    attendance_date: date
+    status: Literal['Present', 'Absent', 'Half day - first half', 'Half day - second half', 'Leave']
+    remark: str | None = Field(default=None, max_length=2000)

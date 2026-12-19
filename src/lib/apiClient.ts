@@ -2,6 +2,7 @@ const tokenKey = 'truhyre-session-token';
 const isCareerPortal = typeof window !== 'undefined' && window.location.hostname === 'careers.theclosinggap.net';
 const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? '';
 const apiBaseUrl = (configuredApiBaseUrl || (isCareerPortal ? 'https://api.theclosinggap.net' : '')).replace(/\/$/, '');
+const usesOracleApi = Boolean(configuredApiBaseUrl) || isCareerPortal;
 
 export interface AuthProfile {
   id: string;
@@ -97,11 +98,12 @@ export async function fetchTeam() {
 }
 
 export async function fetchAttendance(date: string) {
-  return apiFetch<{ attendance: Array<{ id?: string; user_id: string; full_name: string; username: string; role: AuthProfile['role']; attendance_date: string; status: string; remark: string | null }> }>(`/api/attendance?date=${encodeURIComponent(date)}`);
+  const path = usesOracleApi ? '/api/v1/attendance' : '/api/attendance';
+  return apiFetch<{ attendance: Array<{ id?: string; user_id: string; full_name: string; username: string; role: AuthProfile['role']; attendance_date: string; status: string; remark: string | null }> }>(`${path}?date=${encodeURIComponent(date)}`);
 }
 
 export async function saveAttendance(payload: { user_id: string; attendance_date: string; status: string; remark?: string | null }) {
-  return apiFetch('/api/attendance', { method: 'POST', body: JSON.stringify(payload) });
+  return apiFetch(usesOracleApi ? '/api/v1/attendance' : '/api/attendance', { method: 'POST', body: JSON.stringify(payload) });
 }
 
 export async function fetchCareerRoles() {

@@ -34,6 +34,7 @@ Last verified in this session:
 - Added configurable Redis-backed public career rate limiting with fail-closed behavior when Redis is unavailable.
 - Added server-side authorization regression tests for staff role guards and HR Executive candidate ownership/assignment scope.
 - Validated task assignees server-side so only existing HR Lead or HR Executive accounts can receive work.
+- Added Oracle daily attendance persistence/API with absent defaults, half-day statuses, mandatory leave remarks, and Vercel-to-Oracle client routing when `VITE_API_BASE_URL` is configured.
 
 ## Latest commits
 

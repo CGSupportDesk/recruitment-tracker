@@ -21,3 +21,4 @@
 - Added Redis-backed rate limiting for public career intake.
 - Added authorization regression coverage for Admin, HR Lead and HR Executive access boundaries.
 - Restricted task assignment and reassignment to existing HR Lead and HR Executive accounts.
+- Added Oracle daily HR attendance API and cutover-aware frontend routing.

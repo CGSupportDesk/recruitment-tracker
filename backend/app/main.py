@@ -2,7 +2,7 @@ import base64
 import binascii
 import hashlib
 from io import BytesIO
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from uuid import UUID, uuid4
 
@@ -12,15 +12,15 @@ from fastapi import Depends, FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from sqlalchemy import func, or_, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from .config import get_settings
 from .db import get_db
-from .models import Application, AuditEvent, Candidate, ClientSubmission, Communication, RecruiterTask, Resume, Role, StaffUser
-from .schemas import CandidateProfileResponse, CandidateUpdate, ClientSubmissionCreate, CommunicationCreate, MatchExplanation, PublicApplicationCreate, PublicResumeUpload, RoleCreate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
+from .models import Application, AuditEvent, Candidate, ClientSubmission, Communication, RecruiterTask, Resume, Role, StaffAttendance, StaffUser
+from .schemas import AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientSubmissionCreate, CommunicationCreate, MatchExplanation, PublicApplicationCreate, PublicResumeUpload, RoleCreate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
 from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_scope
 from .services.matching import explain_match
 from .services.rate_limit import public_career_rate_limit
@@ -142,6 +142,55 @@ async def delete_staff_user(user_id: UUID, claims: dict = Depends(require_admin)
 async def list_audit_events(limit: int = Query(default=100, ge=1, le=500), _: dict = Depends(require_admin), db: AsyncSession = Depends(get_db)) -> list[dict]:
     events = list((await db.execute(select(AuditEvent).order_by(AuditEvent.created_at.desc()).limit(limit))).scalars().all())
     return [{'id': event.id, 'actor_id': event.actor_id, 'action': event.action, 'entity_type': event.entity_type, 'entity_id': event.entity_id, 'metadata': event.event_metadata, 'created_at': event.created_at} for event in events]
+
+
+@app.get('/api/v1/attendance')
+async def list_attendance(attendance_date: date | None = Query(default=None, alias='date'), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict]]:
+    if claims.get('role') == 'hr_executive':
+        raise HTTPException(status_code=403, detail='HR Lead access required.')
+    target_date = attendance_date or datetime.now(timezone.utc).date()
+    statement = (
+        select(StaffUser, StaffAttendance)
+        .outerjoin(StaffAttendance, and_(StaffAttendance.user_id == StaffUser.id, StaffAttendance.attendance_date == target_date))
+        .where(StaffUser.role.in_(['hr_lead', 'hr_executive']))
+        .order_by(StaffUser.full_name.asc())
+    )
+    rows = []
+    for user, attendance in (await db.execute(statement)).all():
+        rows.append({
+            'id': attendance.id if attendance else None,
+            'user_id': user.id,
+            'full_name': user.full_name,
+            'username': user.username,
+            'role': user.role,
+            'attendance_date': target_date,
+            'status': attendance.status if attendance else 'Absent',
+            'remark': attendance.remark if attendance else None,
+        })
+    return {'attendance': rows}
+
+
+@app.post('/api/v1/attendance')
+async def upsert_attendance(payload: AttendanceUpsert, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    if claims.get('role') == 'hr_executive':
+        raise HTTPException(status_code=403, detail='HR Lead access required.')
+    if payload.status == 'Leave' and not (payload.remark or '').strip():
+        raise HTTPException(status_code=400, detail='A leave remark is required.')
+    member = await db.scalar(select(StaffUser).where(StaffUser.id == payload.user_id, StaffUser.role.in_(['hr_lead', 'hr_executive'])))
+    if member is None:
+        raise HTTPException(status_code=400, detail='Attendance can only be recorded for HR team members.')
+    attendance = await db.scalar(select(StaffAttendance).where(StaffAttendance.user_id == payload.user_id, StaffAttendance.attendance_date == payload.attendance_date))
+    if attendance is None:
+        attendance = StaffAttendance(user_id=payload.user_id, attendance_date=payload.attendance_date, marked_by=UUID(claims['id']))
+        db.add(attendance)
+    attendance.status = payload.status
+    attendance.remark = payload.remark.strip() if payload.remark else None
+    attendance.marked_by = UUID(claims['id'])
+    await db.flush()
+    await write_audit(db, claims, 'attendance.upserted', 'staff_attendance', attendance.id, {'user_id': str(payload.user_id), 'date': payload.attendance_date.isoformat(), 'status': payload.status})
+    await db.commit()
+    await db.refresh(attendance)
+    return {'attendance': {'id': attendance.id, 'user_id': attendance.user_id, 'attendance_date': attendance.attendance_date, 'status': attendance.status, 'remark': attendance.remark}}
 
 
 @app.get('/api/careers')
