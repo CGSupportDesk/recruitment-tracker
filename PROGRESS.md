@@ -54,6 +54,7 @@ Last verified in this session:
 - Added a non-destructive Oracle backup verifier for checksums, PostgreSQL dump readability and resume archive readability; no restore or production data was touched.
 - Added a role-protected Oracle team productivity report and connected it to the Reports page with date filters and CSV export.
 - Added configurable, admin-only read-only candidate retention auditing; no destructive deletion or anonymization was introduced.
+- Added ASGI route contract tests and hardened FastAPI startup by lazily creating the database engine and serializing task/communication responses explicitly.
 
 ## Latest commits
 

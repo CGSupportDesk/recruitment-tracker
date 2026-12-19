@@ -53,7 +53,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 
 ## P3 — quality and operations
 
-- [TODO] Add frontend component and API integration tests.
+- [IN PROGRESS] Add frontend component and API integration tests; Oracle ASGI health/auth/authorization contract tests are now covered, frontend component coverage remains outstanding.
 - [TODO] Add Playwright smoke and role-isolation suites.
 - [TODO] Add load tests for search and bulk resume intake.
 - [IN PROGRESS] Add backup/restore verification and health monitoring; non-destructive backup artifact verification is implemented, staging restore rehearsal remains outstanding.

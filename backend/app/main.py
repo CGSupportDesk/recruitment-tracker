@@ -834,17 +834,21 @@ async def update_placement(placement_id: UUID, payload: PlacementUpdate, claims:
 
 
 @app.get('/api/v1/tasks')
-async def list_tasks(status: str | None = None, _: dict = Depends(require_hr), claims: dict = Depends(current_claims), db: AsyncSession = Depends(get_db)) -> list[RecruiterTask]:
+async def list_tasks(status: str | None = None, _: dict = Depends(require_hr), claims: dict = Depends(current_claims), db: AsyncSession = Depends(get_db)) -> list[dict[str, object]]:
     statement = select(RecruiterTask).outerjoin(Candidate, RecruiterTask.candidate_id == Candidate.id).order_by(RecruiterTask.due_at.asc().nulls_last())
     if claims.get('role') == 'hr_executive':
         statement = statement.where(RecruiterTask.assignee_id == UUID(claims['id']))
         statement = restrict_candidate_or_unlinked_scope(statement, RecruiterTask.candidate_id, claims)
     if status: statement = statement.where(RecruiterTask.status == status)
-    return list((await db.execute(statement)).scalars().all())
+    return [serialize_task_record(task) for task in (await db.execute(statement)).scalars().all()]
+
+
+def serialize_task_record(task: RecruiterTask) -> dict[str, object]:
+    return {'id': task.id, 'title': task.title, 'task_type': task.task_type, 'assignee_id': task.assignee_id, 'candidate_id': task.candidate_id, 'client_id': task.client_id, 'role_id': task.role_id, 'due_at': task.due_at, 'status': task.status, 'notes': task.notes, 'created_by': task.created_by, 'created_at': task.created_at, 'updated_at': task.updated_at}
 
 
 @app.post('/api/v1/tasks')
-async def create_task(payload: TaskCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> RecruiterTask:
+async def create_task(payload: TaskCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
     if claims.get('role') == 'hr_executive' and payload.assignee_id not in (None, UUID(claims['id'])):
         raise HTTPException(status_code=403, detail='You can only create tasks for yourself.')
     if payload.assignee_id:
@@ -859,11 +863,11 @@ async def create_task(payload: TaskCreate, claims: dict = Depends(require_hr), d
     db.add(task); await db.flush(); await write_audit(db, claims, 'task.created', 'task', task.id, {'task_type': task.task_type})
     await db.commit()
     await db.refresh(task)
-    return task
+    return serialize_task_record(task)
 
 
 @app.patch('/api/v1/tasks/{task_id}')
-async def update_task(task_id: UUID, payload: TaskUpdate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> RecruiterTask:
+async def update_task(task_id: UUID, payload: TaskUpdate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
     task = await db.get(RecruiterTask, task_id)
     if task is None: raise HTTPException(status_code=404, detail='Task not found.')
     if claims.get('role') == 'hr_executive' and task.assignee_id != UUID(claims['id']): raise HTTPException(status_code=403, detail='You can only update your own tasks.')
@@ -878,20 +882,24 @@ async def update_task(task_id: UUID, payload: TaskUpdate, claims: dict = Depends
     await write_audit(db, claims, 'task.updated', 'task', task.id, {'fields': sorted(payload.model_dump(exclude_unset=True).keys())})
     await db.commit()
     await db.refresh(task)
-    return task
+    return serialize_task_record(task)
 
 
 @app.get('/api/v1/communications')
-async def list_communications(candidate_id: UUID | None = None, client_id: UUID | None = None, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> list[Communication]:
+async def list_communications(candidate_id: UUID | None = None, client_id: UUID | None = None, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> list[dict[str, object]]:
     statement = select(Communication).outerjoin(Candidate, Communication.candidate_id == Candidate.id).order_by(Communication.contact_at.desc())
     if candidate_id: statement = statement.where(Communication.candidate_id == candidate_id)
     if client_id: statement = statement.where(Communication.client_id == client_id)
     statement = restrict_candidate_or_unlinked_scope(statement, Communication.candidate_id, claims)
-    return list((await db.execute(statement)).scalars().all())
+    return [serialize_communication(item) for item in (await db.execute(statement)).scalars().all()]
+
+
+def serialize_communication(item: Communication) -> dict[str, object]:
+    return {'id': item.id, 'candidate_id': item.candidate_id, 'client_id': item.client_id, 'channel': item.channel, 'direction': item.direction, 'summary': item.summary, 'contact_at': item.contact_at, 'external_reference': item.external_reference, 'created_by': item.created_by, 'created_at': item.created_at}
 
 
 @app.post('/api/v1/communications')
-async def create_communication(payload: CommunicationCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> Communication:
+async def create_communication(payload: CommunicationCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
     if not payload.candidate_id and not payload.client_id: raise HTTPException(status_code=400, detail='A candidate or client is required.')
     if claims.get('role') == 'hr_executive' and payload.candidate_id and await get_visible_candidate(payload.candidate_id, claims, db) is None:
         raise HTTPException(status_code=403, detail='You do not have access to this candidate.')
@@ -902,7 +910,7 @@ async def create_communication(payload: CommunicationCreate, claims: dict = Depe
     await write_audit(db, claims, 'communication.created', 'communication', communication.id, {'channel': communication.channel})
     await db.commit()
     await db.refresh(communication)
-    return communication
+    return serialize_communication(communication)
 
 
 @app.get('/api/v1/command-centre')

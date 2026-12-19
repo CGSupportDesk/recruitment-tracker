@@ -11,6 +11,8 @@ docker compose up -d --build
 
 Apply every SQL file in `migrations/` in numeric filename order with a migration runner or the PostgreSQL client before using the API. The current sequence ends at `011_candidate_event_index.sql`; do not skip later files when upgrading an existing database.
 
+The database engine is initialized lazily on the first database-backed request, allowing `/health` and authentication/authorization checks to start independently while PostgreSQL connectivity is being established.
+
 ## Resume processing
 
 `POST /api/v1/resumes` accepts PDF and DOCX uploads up to the configured size limit. The API stores the original file, fingerprints it with SHA-256, creates a queued candidate record, and sends a Celery job to Redis. The worker extracts text with PyMuPDF or python-docx, fills only fields it can identify, and marks the profile for HR review when extraction is uncertain.

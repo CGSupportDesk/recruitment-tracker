@@ -7,7 +7,7 @@ from celery import Celery
 from sqlalchemy import or_, select
 
 from .config import get_settings
-from .db import SessionLocal
+from .db import session_factory
 from .models import Candidate, Resume
 from .services.extractor import build_profile, extract_text
 
@@ -20,7 +20,7 @@ def process_resume(candidate_id: str, storage_key: str) -> None:
 
 
 async def _process_resume(candidate_id: UUID, storage_key: str) -> None:
-    async with SessionLocal() as session:
+    async with session_factory()() as session:
         candidate = await session.get(Candidate, candidate_id)
         if candidate is None:
             return
