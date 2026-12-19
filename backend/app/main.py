@@ -22,6 +22,7 @@ from .db import get_db
 from .models import Application, AuditEvent, Candidate, ClientSubmission, Communication, RecruiterTask, Resume, Role, StaffUser
 from .schemas import CandidateProfileResponse, CandidateUpdate, ClientSubmissionCreate, CommunicationCreate, MatchExplanation, PublicApplicationCreate, PublicResumeUpload, RoleCreate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
 from .services.matching import explain_match
+from .services.rate_limit import public_career_rate_limit
 from .services.search import candidate_search_query
 from .services.storage import ALLOWED_EXTENSIONS, save_resume, validate_filename
 from .worker import process_resume
@@ -163,7 +164,7 @@ async def public_career_roles(db: AsyncSession = Depends(get_db)) -> dict[str, l
 
 
 @app.post('/api/careers')
-async def public_career_application(payload: PublicApplicationCreate, db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+async def public_career_application(payload: PublicApplicationCreate, _: None = Depends(public_career_rate_limit), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
     role = await db.get(Role, payload.role_id)
     candidate = await db.get(Candidate, payload.candidate_id)
     if role is None or role.status not in {'Open', 'In Progress'}:
@@ -185,7 +186,7 @@ async def public_career_application(payload: PublicApplicationCreate, db: AsyncS
 
 
 @app.post('/api/careers/upload')
-async def public_career_upload(payload: PublicResumeUpload, db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+async def public_career_upload(payload: PublicResumeUpload, _: None = Depends(public_career_rate_limit), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
     try:
         header, encoded_body = payload.data.split(',', 1)
         if not header.startswith('data:'):

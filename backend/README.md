@@ -17,6 +17,8 @@ Apply `migrations/001_resume_search.sql` with a migration runner or the PostgreS
 
 `POST /api/v1/resumes/bulk` processes a batch with per-file results; one invalid file does not abort the rest.
 
+Public career application and resume-upload endpoints are rate-limited through private Redis. Configure `PUBLIC_CAREER_RATE_LIMIT` and `PUBLIC_CAREER_RATE_WINDOW_SECONDS`; if Redis is unavailable, public intake fails closed rather than silently accepting unlimited uploads.
+
 ## Search
 
 The migration creates a generated PostgreSQL `tsvector`, a GIN full-text index, trigram name search, and normalized email/phone indexes. Search is executed in PostgreSQL and returns at most 100 candidates per request.

@@ -1,0 +1,85 @@
+import asyncio
+from types import SimpleNamespace
+
+from fastapi import HTTPException
+
+from backend.app.services import rate_limit
+
+
+class FakeRedis:
+    def __init__(self, count: int = 0, error: Exception | None = None):
+        self.count = count
+        self.error = error
+        self.expiry: int | None = None
+        self.closed = False
+
+    async def incr(self, _key: str) -> int:
+        if self.error:
+            raise self.error
+        self.count += 1
+        return self.count
+
+    async def expire(self, _key: str, seconds: int) -> bool:
+        self.expiry = seconds
+        return True
+
+    async def aclose(self) -> None:
+        self.closed = True
+
+
+class FakeRequest:
+    client = SimpleNamespace(host='203.0.113.10')
+
+
+def test_public_career_rate_limit_allows_request_and_sets_window(monkeypatch):
+    redis = FakeRedis()
+    monkeypatch.setattr(rate_limit.Redis, 'from_url', lambda *_args, **_kwargs: redis)
+    monkeypatch.setattr(
+        rate_limit,
+        'get_settings',
+        lambda: SimpleNamespace(redis_url='redis://test', public_career_rate_limit=2, public_career_rate_window_seconds=300),
+    )
+
+    asyncio.run(rate_limit.public_career_rate_limit(FakeRequest()))
+
+    assert redis.count == 1
+    assert redis.expiry == 300
+    assert redis.closed is True
+
+
+def test_public_career_rate_limit_rejects_after_quota(monkeypatch):
+    redis = FakeRedis(count=2)
+    monkeypatch.setattr(rate_limit.Redis, 'from_url', lambda *_args, **_kwargs: redis)
+    monkeypatch.setattr(
+        rate_limit,
+        'get_settings',
+        lambda: SimpleNamespace(redis_url='redis://test', public_career_rate_limit=2, public_career_rate_window_seconds=300),
+    )
+
+    try:
+        asyncio.run(rate_limit.public_career_rate_limit(FakeRequest()))
+    except HTTPException as error:
+        assert error.status_code == 429
+    else:
+        raise AssertionError('Expected the public career quota to be enforced')
+
+    assert redis.closed is True
+
+
+def test_public_career_rate_limit_fails_closed_when_redis_is_unavailable(monkeypatch):
+    redis = FakeRedis(error=ConnectionError('redis unavailable'))
+    monkeypatch.setattr(rate_limit.Redis, 'from_url', lambda *_args, **_kwargs: redis)
+    monkeypatch.setattr(
+        rate_limit,
+        'get_settings',
+        lambda: SimpleNamespace(redis_url='redis://test', public_career_rate_limit=2, public_career_rate_window_seconds=300),
+    )
+
+    try:
+        asyncio.run(rate_limit.public_career_rate_limit(FakeRequest()))
+    except HTTPException as error:
+        assert error.status_code == 503
+    else:
+        raise AssertionError('Expected public career intake to fail closed')
+
+    assert redis.closed is True

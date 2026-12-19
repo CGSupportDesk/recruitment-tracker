@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     max_resume_bytes: int = Field(default=10 * 1024 * 1024, alias='MAX_RESUME_BYTES')
     frontend_origins: str = Field(default='', alias='FRONTEND_ORIGINS')
     api_public_url: str = Field(default='', alias='API_PUBLIC_URL')
+    public_career_rate_limit: int = Field(default=10, alias='PUBLIC_CAREER_RATE_LIMIT')
+    public_career_rate_window_seconds: int = Field(default=300, alias='PUBLIC_CAREER_RATE_WINDOW_SECONDS')
 
     @property
     def cors_origins(self) -> list[str]:

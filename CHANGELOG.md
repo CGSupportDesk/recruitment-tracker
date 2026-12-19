@@ -18,3 +18,4 @@
 - Added a read-only Neon/Oracle cutover preflight and explicit staff-account migration utility.
 - Added Oracle backup/recovery tooling for PostgreSQL and private resume storage.
 - Added Oracle audit-event storage and admin-only audit history for key recruitment operations.
+- Added Redis-backed rate limiting for public career intake.
