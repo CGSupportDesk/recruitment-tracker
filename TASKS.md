@@ -10,6 +10,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [TODO] Add server-side authorization tests for Admin, HR Lead and HR Executive scopes.
 - [TODO] Add rate limiting and upload abuse controls to public career endpoints.
 - [TODO] Add audit events for user, candidate, assignment, attendance and submission changes.
+- [IN PROGRESS] Add audit events for user, candidate, assignment, attendance and submission changes; Oracle identity/recruitment events are now covered, Vercel legacy events remain.
 - [TODO] Verify retention, deletion and recovery policies for candidate personal data.
 
 ## P1 — role-first product experience

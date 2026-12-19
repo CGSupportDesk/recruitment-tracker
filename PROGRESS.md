@@ -31,6 +31,7 @@ Last verified in this session:
 - Oracle now includes `staff_users`, username/password login, `/api/auth/me`, and admin user CRUD with duplicate username and last-admin safeguards.
 - Added `backend/scripts/cutover_preflight.py`; default mode is read-only and `--apply-staff` is an explicit, backup-gated staff-only migration.
 - Added `infra/backup-oracle.sh` with PostgreSQL dump, private resume archive, SHA-256 manifest and retention controls; no production backup was run.
+- Added Oracle `audit_events`, admin-only audit retrieval, and event recording for identity, resumes, candidates, roles, submissions, tasks and communications.
 
 ## Latest commits
 

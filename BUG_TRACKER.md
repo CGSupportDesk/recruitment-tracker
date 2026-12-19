@@ -10,3 +10,4 @@
 | BUG-006 | High | In progress | Authorization | Oracle identity registry exists but existing Vercel accounts and internal API cutover are not migrated. | Migrate staff accounts and switch the tested identity/data plane together. |
 | BUG-007 | Medium | Resolved | Privacy/UX | Resume Database lacked a private in-app PDF preview. | Added authenticated bearer fetch and local PDF.js rendering with page controls. |
 | BUG-008 | Medium | Resolved | Search/UX | Oracle resume search returned a maximum of 100 results without pagination or profile editing. | Added page/page_size API controls and an authenticated HR profile editor. |
+| BUG-009 | Medium | In progress | Auditability | Vercel legacy API mutations do not yet emit the Oracle audit ledger events. | Complete during the single data-plane cutover or add equivalent Vercel audit table. |

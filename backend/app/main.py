@@ -19,7 +19,7 @@ from sqlalchemy.orm import selectinload
 
 from .config import get_settings
 from .db import get_db
-from .models import Application, Candidate, ClientSubmission, Communication, RecruiterTask, Resume, Role, StaffUser
+from .models import Application, AuditEvent, Candidate, ClientSubmission, Communication, RecruiterTask, Resume, Role, StaffUser
 from .schemas import CandidateProfileResponse, CandidateUpdate, ClientSubmissionCreate, CommunicationCreate, MatchExplanation, PublicApplicationCreate, PublicResumeUpload, RoleCreate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
 from .services.matching import explain_match
 from .services.search import candidate_search_query
@@ -59,6 +59,10 @@ def staff_payload(user: StaffUser) -> dict:
 
 def issue_staff_token(user: StaffUser) -> str:
     return jwt.encode({'id': str(user.id), 'username': user.username, 'full_name': user.full_name, 'role': user.role}, settings.jwt_secret, algorithm='HS256')
+
+
+async def write_audit(db: AsyncSession, claims: dict | None, action: str, entity_type: str, entity_id: UUID | None = None, metadata: dict | None = None) -> None:
+    db.add(AuditEvent(actor_id=UUID(claims['id']) if claims and claims.get('id') else None, action=action, entity_type=entity_type, entity_id=entity_id, event_metadata=metadata or {}))
 
 
 def restrict_candidate_scope(statement, claims: dict):
@@ -115,21 +119,21 @@ async def list_staff_users(team: int | None = None, _: dict = Depends(require_ad
 
 
 @app.post('/api/users')
-async def create_staff_user(payload: StaffUserCreate, _: dict = Depends(require_admin), db: AsyncSession = Depends(get_db)) -> dict:
+async def create_staff_user(payload: StaffUserCreate, claims: dict = Depends(require_admin), db: AsyncSession = Depends(get_db)) -> dict:
     username = payload.username.strip().lower()
     if not username or not all(char.isalnum() or char in '._-' for char in username): raise HTTPException(status_code=400, detail='Invalid username.')
     if await db.scalar(select(StaffUser).where(func.lower(StaffUser.username) == username)) is not None: raise HTTPException(status_code=409, detail='That username is already in use.')
     user = StaffUser(username=username, full_name=payload.full_name.strip(), password_hash=bcrypt.hashpw(payload.password.encode(), bcrypt.gensalt()).decode(), role=payload.role)
-    db.add(user); await db.commit(); await db.refresh(user)
+    db.add(user); await db.flush(); await write_audit(db, claims, 'user.created', 'staff_user', user.id, {'role': user.role}); await db.commit(); await db.refresh(user)
     return {'user': staff_payload(user)}
 
 
 @app.patch('/api/users/{user_id}')
-async def update_staff_password(user_id: UUID, payload: StaffPasswordUpdate, _: dict = Depends(require_admin), db: AsyncSession = Depends(get_db)) -> dict:
+async def update_staff_password(user_id: UUID, payload: StaffPasswordUpdate, claims: dict = Depends(require_admin), db: AsyncSession = Depends(get_db)) -> dict:
     user = await db.get(StaffUser, user_id)
     if user is None: raise HTTPException(status_code=404, detail='User not found.')
     user.password_hash = bcrypt.hashpw(payload.password.encode(), bcrypt.gensalt()).decode()
-    await db.commit(); await db.refresh(user)
+    await write_audit(db, claims, 'user.password_updated', 'staff_user', user.id); await db.commit(); await db.refresh(user)
     return {'user': staff_payload(user)}
 
 
@@ -139,8 +143,14 @@ async def delete_staff_user(user_id: UUID, claims: dict = Depends(require_admin)
     user = await db.get(StaffUser, user_id)
     if user is None: raise HTTPException(status_code=404, detail='User not found.')
     if user.role == 'admin' and (await db.scalar(select(func.count()).select_from(StaffUser).where(StaffUser.role == 'admin')) or 0) <= 1: raise HTTPException(status_code=400, detail='At least one admin account must remain.')
-    await db.delete(user); await db.commit()
+    await db.delete(user); await write_audit(db, claims, 'user.deleted', 'staff_user', user_id, {'role': user.role}); await db.commit()
     return {'deleted': str(user_id)}
+
+
+@app.get('/api/v1/audit-events')
+async def list_audit_events(limit: int = Query(default=100, ge=1, le=500), _: dict = Depends(require_admin), db: AsyncSession = Depends(get_db)) -> list[dict]:
+    events = list((await db.execute(select(AuditEvent).order_by(AuditEvent.created_at.desc()).limit(limit))).scalars().all())
+    return [{'id': event.id, 'actor_id': event.actor_id, 'action': event.action, 'entity_type': event.entity_type, 'entity_id': event.entity_id, 'metadata': event.event_metadata, 'created_at': event.created_at} for event in events]
 
 
 @app.get('/api/careers')
@@ -168,7 +178,8 @@ async def public_career_application(payload: PublicApplicationCreate, db: AsyncS
     candidate.email_normalized = candidate.email
     candidate.phone = payload.candidate_phone.strip()
     candidate.phone_normalized = ''.join(char for char in candidate.phone if char.isdigit()) or None
-    db.add(Application(candidate_id=candidate.id, role_id=role.id, source='career_portal', status='New'))
+    application = Application(candidate_id=candidate.id, role_id=role.id, source='career_portal', status='New')
+    db.add(application); await db.flush(); await write_audit(db, None, 'application.created', 'application', application.id, {'source': 'career_portal', 'role_id': str(role.id)})
     await db.commit()
     return {'candidate_id': candidate.id, 'status': 'received'}
 
@@ -197,7 +208,8 @@ async def public_career_upload(payload: PublicResumeUpload, db: AsyncSession = D
     await db.flush()
     upload = UploadFile(file=BytesIO(raw), filename=payload.filename, headers={'content-type': payload.content_type})
     storage_key, _, size, mime_type = await save_resume(upload, candidate.id)
-    db.add(Resume(candidate_id=candidate.id, original_filename=payload.filename, storage_key=storage_key, mime_type=mime_type, size_bytes=size, fingerprint=fingerprint))
+    resume = Resume(candidate_id=candidate.id, original_filename=payload.filename, storage_key=storage_key, mime_type=mime_type, size_bytes=size, fingerprint=fingerprint)
+    db.add(resume); await db.flush(); await write_audit(db, None, 'resume.uploaded', 'resume', resume.id, {'source': 'career_portal', 'mime_type': mime_type})
     await db.commit()
     process_resume.delay(str(candidate.id), storage_key)
     return {'url': f'{settings.api_public_url}/api/v1/candidates/{candidate.id}', 'candidate_id': candidate.id, 'duplicate': False}
@@ -235,6 +247,7 @@ async def update_candidate(candidate_id: UUID, payload: CandidateUpdate, claims:
     for key, value in values.items():
         setattr(candidate, key, value)
     candidate.extraction_review_required = False
+    await write_audit(db, claims, 'candidate.updated', 'candidate', candidate.id, {'fields': sorted(values.keys())})
     await db.commit()
     await db.refresh(candidate)
     return profile_response(candidate)
@@ -256,7 +269,8 @@ async def upload_resume(upload: UploadFile = File(...), claims: dict = Depends(r
     db.add(candidate)
     await db.flush()
     storage_key, _, size, mime_type = await save_resume(upload, candidate.id)
-    db.add(Resume(candidate_id=candidate.id, original_filename=filename, storage_key=storage_key, mime_type=mime_type, size_bytes=size, fingerprint=fingerprint))
+    resume = Resume(candidate_id=candidate.id, original_filename=filename, storage_key=storage_key, mime_type=mime_type, size_bytes=size, fingerprint=fingerprint)
+    db.add(resume); await db.flush(); await write_audit(db, claims, 'resume.uploaded', 'resume', resume.id, {'mime_type': mime_type})
     await db.commit()
     process_resume.delay(str(candidate.id), storage_key)
     return {'candidate_id': str(candidate.id), 'status': 'queued', 'duplicate': False}
@@ -294,7 +308,7 @@ async def create_role(payload: RoleCreate, claims: dict = Depends(require_hr), d
     if claims.get('role') == 'hr_executive':
         raise HTTPException(status_code=403, detail='HR Lead access required.')
     role = Role(**payload.model_dump())
-    db.add(role)
+    db.add(role); await db.flush(); await write_audit(db, claims, 'role.created', 'role', role.id)
     await db.flush()
     candidates = list((await db.execute(select(Candidate).where(Candidate.extraction_status == 'complete'))).scalars().all())
     recommendations = []
@@ -326,7 +340,7 @@ async def create_client_submission(payload: ClientSubmissionCreate, claims: dict
     if await get_visible_candidate(payload.candidate_id, claims, db) is None:
         raise HTTPException(status_code=403, detail='You do not have access to this candidate.')
     submission = ClientSubmission(**payload.model_dump(), submitted_by=UUID(claims['id']))
-    db.add(submission)
+    db.add(submission); await db.flush(); await write_audit(db, claims, 'client_submission.created', 'client_submission', submission.id, {'candidate_id': str(payload.candidate_id), 'role_id': str(payload.role_id)})
     try:
         await db.commit()
     except IntegrityError as exc:
@@ -364,7 +378,7 @@ async def create_task(payload: TaskCreate, claims: dict = Depends(require_hr), d
     if claims.get('role') == 'hr_executive':
         payload.assignee_id = UUID(claims['id'])
     task = RecruiterTask(**payload.model_dump(), created_by=UUID(claims['id']))
-    db.add(task)
+    db.add(task); await db.flush(); await write_audit(db, claims, 'task.created', 'task', task.id, {'task_type': task.task_type})
     await db.commit()
     await db.refresh(task)
     return task
@@ -377,6 +391,7 @@ async def update_task(task_id: UUID, payload: TaskUpdate, claims: dict = Depends
     if claims.get('role') == 'hr_executive' and task.assignee_id != UUID(claims['id']): raise HTTPException(status_code=403, detail='You can only update your own tasks.')
     if claims.get('role') == 'hr_executive' and payload.assignee_id not in (None, UUID(claims['id'])): raise HTTPException(status_code=403, detail='You cannot reassign your own task.')
     for key, value in payload.model_dump(exclude_unset=True).items(): setattr(task, key, value)
+    await write_audit(db, claims, 'task.updated', 'task', task.id, {'fields': sorted(payload.model_dump(exclude_unset=True).keys())})
     await db.commit()
     await db.refresh(task)
     return task
@@ -397,7 +412,7 @@ async def create_communication(payload: CommunicationCreate, claims: dict = Depe
     if claims.get('role') == 'hr_executive' and payload.candidate_id and await get_visible_candidate(payload.candidate_id, claims, db) is None:
         raise HTTPException(status_code=403, detail='You do not have access to this candidate.')
     communication = Communication(**payload.model_dump(), created_by=UUID(claims['id']))
-    db.add(communication)
+    db.add(communication); await db.flush(); await write_audit(db, claims, 'communication.created', 'communication', communication.id, {'channel': communication.channel})
     await db.commit()
     await db.refresh(communication)
     return communication
