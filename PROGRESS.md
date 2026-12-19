@@ -50,6 +50,7 @@ Last verified in this session:
 - Routed Oracle-configured role and candidate mutations through the Oracle API, including manual applications and audit-preserving application retention.
 - Bounded candidate history reads to 500 events and added a candidate/date composite index.
 - Unified HR Executive visibility checks for candidate-linked tasks and communications, preserving unlinked client work items; added authorization regression coverage.
+- Improved the shared frontend API error boundary to preserve Oracle `detail` messages and recognize both Neon and Oracle health providers.
 
 ## Latest commits
 

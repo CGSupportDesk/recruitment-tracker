@@ -43,14 +43,17 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
   const payload = await response.json().catch(() => null);
 
   if (!response.ok) {
-    throw new Error(payload?.error ?? 'Request failed.');
+    const detail = Array.isArray(payload?.detail)
+      ? payload.detail.map((item: { msg?: string }) => item.msg).filter(Boolean).join(' ')
+      : payload?.detail;
+    throw new Error(detail ?? payload?.error ?? 'Request failed.');
   }
 
   return payload as T;
 }
 
 export async function checkApiHealth() {
-  return apiFetch<{ configured: boolean; provider: 'neon' }>('/api/health');
+  return apiFetch<{ configured: boolean; provider: 'neon' | 'oracle' }>('/api/health');
 }
 
 export async function login(username: string, password: string) {
