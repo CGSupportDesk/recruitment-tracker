@@ -47,6 +47,7 @@ Last verified in this session:
 - Added bounded candidate CSV import parsing with validation, duplicate detection, dry-run preview and manual-review flags for imported profiles.
 - Added candidate event timeline recording and scoped history retrieval for profile, application, assignment, submission and communication changes.
 - Added a Candidates-page history modal using the Oracle candidate identifier from aggregate data.
+- Routed Oracle-configured role and candidate mutations through the Oracle API, including manual applications and audit-preserving application retention.
 
 ## Latest commits
 

@@ -37,6 +37,8 @@ Candidate CSV import is available at `POST /api/v1/import/candidates?dry_run=tru
 
 Candidate timelines are available at `GET /api/v1/candidates/{id}/history`; application, assignment, profile, client-submission and candidate communication events are recorded transactionally and visibility-scoped.
 
+When `VITE_API_BASE_URL` is configured, role and candidate mutations use Oracle endpoints as well as Oracle reads. Manual candidate creation uses `/api/v1/applications/manual`; applications are retained for audit history instead of being deleted.
+
 ## Search
 
 The migration creates a generated PostgreSQL `tsvector`, a GIN full-text index, trigram name search, and normalized email/phone indexes. Search is executed in PostgreSQL and returns at most 100 candidates per request.

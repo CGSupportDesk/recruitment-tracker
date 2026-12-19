@@ -55,6 +55,15 @@ class ApplicationAssignment(BaseModel):
     auto_assign: bool = False
 
 
+class ManualApplicationCreate(BaseModel):
+    role_id: UUID
+    candidate_name: str = Field(min_length=1, max_length=255)
+    candidate_email: EmailStr | None = None
+    candidate_phone: str | None = Field(default=None, max_length=64)
+    status: str = Field(default='New', max_length=64)
+    interview_comments: str | None = None
+
+
 class SearchResponse(BaseModel):
     items: list[CandidateProfileResponse]
     total: int

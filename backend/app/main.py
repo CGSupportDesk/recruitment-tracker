@@ -21,7 +21,7 @@ from sqlalchemy.orm import selectinload
 from .config import get_settings
 from .db import get_db
 from .models import Application, AuditEvent, Candidate, CandidateEvent, Client, ClientSubmission, Communication, Placement, RecruiterTask, Resume, Role, StaffAttendance, StaffUser
-from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
+from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, ManualApplicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
 from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_scope
 from .services.csv_import import parse_candidate_csv
 from .services.matching import explain_match
@@ -193,6 +193,27 @@ async def list_applications(status: str | None = None, claims: dict = Depends(re
         statement = statement.where(Application.status == status)
     rows = (await db.execute(statement)).all()
     return {'applications': [serialize_application(application, candidate, role, assignee) for application, candidate, role, assignee in rows]}
+
+
+@app.post('/api/v1/applications/manual')
+async def create_manual_application(payload: ManualApplicationCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    role = await db.get(Role, payload.role_id)
+    if role is None:
+        raise HTTPException(status_code=400, detail='Role not found.')
+    email = str(payload.candidate_email).lower() if payload.candidate_email else None
+    phone = payload.candidate_phone.strip() if payload.candidate_phone else None
+    phone_normalized = ''.join(char for char in phone if char.isdigit()) if phone else None
+    fingerprint = hashlib.sha256(f'manual|{payload.candidate_name.strip().lower()}|{email or ""}|{phone_normalized or ""}|{uuid4()}'.encode()).hexdigest()
+    candidate = Candidate(full_name=payload.candidate_name.strip(), email=email, email_normalized=email, phone=phone, phone_normalized=phone_normalized, extraction_status='manual_review', extraction_review_required=True, extraction_warnings='Created manually; review profile details.', resume_fingerprint=fingerprint, owner_id=UUID(claims['id']) if claims.get('role') == 'hr_executive' else None)
+    db.add(candidate)
+    await db.flush()
+    application = Application(candidate_id=candidate.id, role_id=role.id, source='hr_lead', status=payload.status, assigned_to=UUID(claims['id']) if claims.get('role') == 'hr_executive' else None, interview_comments=payload.interview_comments)
+    db.add(application)
+    await db.flush()
+    await record_candidate_event(db, candidate.id, 'application.created', {'application_id': application.id, 'role_id': role.id, 'source': 'hr_lead'}, claims)
+    await write_audit(db, claims, 'application.created', 'application', application.id, {'source': 'hr_lead', 'role_id': str(role.id)})
+    await db.commit()
+    return {'application_id': application.id, 'candidate_id': candidate.id, 'status': application.status}
 
 
 @app.patch('/api/v1/applications/{application_id}')
