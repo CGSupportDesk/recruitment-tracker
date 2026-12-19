@@ -8,6 +8,8 @@
 - `pytest backend/tests`
 - `git diff --check`
 
+These checks are also defined in `.github/workflows/ci.yml` and run on pushes and pull requests targeting `main`.
+
 ## Required automated suites
 
 ### Unit
