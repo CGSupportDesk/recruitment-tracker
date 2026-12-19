@@ -7,6 +7,7 @@ from pathlib import Path
 from uuid import UUID, uuid4
 
 import jwt
+import bcrypt
 from fastapi import Depends, FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
@@ -18,8 +19,8 @@ from sqlalchemy.orm import selectinload
 
 from .config import get_settings
 from .db import get_db
-from .models import Application, Candidate, ClientSubmission, Communication, RecruiterTask, Resume, Role
-from .schemas import CandidateProfileResponse, CandidateUpdate, ClientSubmissionCreate, CommunicationCreate, MatchExplanation, PublicApplicationCreate, PublicResumeUpload, RoleCreate, SearchResponse, TaskCreate, TaskUpdate
+from .models import Application, Candidate, ClientSubmission, Communication, RecruiterTask, Resume, Role, StaffUser
+from .schemas import CandidateProfileResponse, CandidateUpdate, ClientSubmissionCreate, CommunicationCreate, MatchExplanation, PublicApplicationCreate, PublicResumeUpload, RoleCreate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
 from .services.matching import explain_match
 from .services.search import candidate_search_query
 from .services.storage import ALLOWED_EXTENSIONS, save_resume, validate_filename
@@ -27,7 +28,7 @@ from .worker import process_resume
 
 app = FastAPI(title='truhyre Oracle API', version='1.0.0')
 settings = get_settings()
-app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True, allow_methods=['GET', 'POST', 'PATCH'], allow_headers=['Authorization', 'Content-Type'])
+app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True, allow_methods=['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'], allow_headers=['Authorization', 'Content-Type'])
 bearer = HTTPBearer(auto_error=False)
 
 
@@ -44,6 +45,20 @@ def require_hr(claims: dict = Depends(current_claims)) -> dict:
     if claims.get('role') not in {'admin', 'hr_lead', 'hr_executive'}:
         raise HTTPException(status_code=403, detail='HR access required.')
     return claims
+
+
+def require_admin(claims: dict = Depends(current_claims)) -> dict:
+    if claims.get('role') != 'admin':
+        raise HTTPException(status_code=403, detail='Admin access required.')
+    return claims
+
+
+def staff_payload(user: StaffUser) -> dict:
+    return {'id': user.id, 'username': user.username, 'full_name': user.full_name, 'role': user.role, 'created_at': user.created_at, 'updated_at': user.updated_at}
+
+
+def issue_staff_token(user: StaffUser) -> str:
+    return jwt.encode({'id': str(user.id), 'username': user.username, 'full_name': user.full_name, 'role': user.role}, settings.jwt_secret, algorithm='HS256')
 
 
 def restrict_candidate_scope(statement, claims: dict):
@@ -75,6 +90,57 @@ async def health() -> dict[str, str]:
 @app.get('/api/health')
 async def api_health() -> dict[str, str | bool]:
     return {'configured': True, 'provider': 'oracle'}
+
+
+@app.post('/api/auth/login')
+async def staff_login(payload: StaffLogin, db: AsyncSession = Depends(get_db)) -> dict:
+    user = await db.scalar(select(StaffUser).where(func.lower(StaffUser.username) == payload.username.strip().lower()))
+    if user is None or not bcrypt.checkpw(payload.password.encode(), user.password_hash.encode()):
+        raise HTTPException(status_code=401, detail='Invalid username or password.')
+    return {'token': issue_staff_token(user), 'profile': staff_payload(user)}
+
+
+@app.get('/api/auth/me')
+async def staff_me(claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
+    user = await db.get(StaffUser, UUID(claims['id']))
+    if user is None: raise HTTPException(status_code=401, detail='Staff account not found.')
+    return {'profile': staff_payload(user)}
+
+
+@app.get('/api/users')
+async def list_staff_users(team: int | None = None, _: dict = Depends(require_admin), db: AsyncSession = Depends(get_db)) -> dict:
+    statement = select(StaffUser).order_by(StaffUser.created_at.asc())
+    if team == 1: statement = statement.where(StaffUser.role.in_(['hr_lead', 'hr_executive']))
+    return {'users': [staff_payload(user) for user in (await db.execute(statement)).scalars().all()]}
+
+
+@app.post('/api/users')
+async def create_staff_user(payload: StaffUserCreate, _: dict = Depends(require_admin), db: AsyncSession = Depends(get_db)) -> dict:
+    username = payload.username.strip().lower()
+    if not username or not all(char.isalnum() or char in '._-' for char in username): raise HTTPException(status_code=400, detail='Invalid username.')
+    if await db.scalar(select(StaffUser).where(func.lower(StaffUser.username) == username)) is not None: raise HTTPException(status_code=409, detail='That username is already in use.')
+    user = StaffUser(username=username, full_name=payload.full_name.strip(), password_hash=bcrypt.hashpw(payload.password.encode(), bcrypt.gensalt()).decode(), role=payload.role)
+    db.add(user); await db.commit(); await db.refresh(user)
+    return {'user': staff_payload(user)}
+
+
+@app.patch('/api/users/{user_id}')
+async def update_staff_password(user_id: UUID, payload: StaffPasswordUpdate, _: dict = Depends(require_admin), db: AsyncSession = Depends(get_db)) -> dict:
+    user = await db.get(StaffUser, user_id)
+    if user is None: raise HTTPException(status_code=404, detail='User not found.')
+    user.password_hash = bcrypt.hashpw(payload.password.encode(), bcrypt.gensalt()).decode()
+    await db.commit(); await db.refresh(user)
+    return {'user': staff_payload(user)}
+
+
+@app.delete('/api/users/{user_id}')
+async def delete_staff_user(user_id: UUID, claims: dict = Depends(require_admin), db: AsyncSession = Depends(get_db)) -> dict:
+    if str(user_id) == claims.get('id'): raise HTTPException(status_code=400, detail='You cannot delete the account you are currently using.')
+    user = await db.get(StaffUser, user_id)
+    if user is None: raise HTTPException(status_code=404, detail='User not found.')
+    if user.role == 'admin' and (await db.scalar(select(func.count()).select_from(StaffUser).where(StaffUser.role == 'admin')) or 0) <= 1: raise HTTPException(status_code=400, detail='At least one admin account must remain.')
+    await db.delete(user); await db.commit()
+    return {'deleted': str(user_id)}
 
 
 @app.get('/api/careers')

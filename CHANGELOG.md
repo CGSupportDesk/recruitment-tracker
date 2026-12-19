@@ -14,3 +14,4 @@
 - Added private PDF.js resume previews with page navigation and removed the unused Blob dependency.
 - Runtime dependency audit now reports zero production vulnerabilities.
 - Added paginated resume search and HR editing for extracted candidate profiles.
+- Added Oracle staff identity registry, username/password login, and admin user management APIs.

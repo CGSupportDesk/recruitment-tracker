@@ -28,6 +28,7 @@ Last verified in this session:
 - Automated QA now includes extractor and explainable-matching tests, plus lint/build/compile checks.
 - Vercel commercial eligibility is unresolved; the available team was observed on the Hobby plan.
 - Oracle currently verifies externally issued JWTs but has no staff-account table/login surface, so full Oracle-side assignee validation remains part of the controlled data-plane cutover.
+- Oracle now includes `staff_users`, username/password login, `/api/auth/me`, and admin user CRUD with duplicate username and last-admin safeguards.
 
 ## Latest commits
 

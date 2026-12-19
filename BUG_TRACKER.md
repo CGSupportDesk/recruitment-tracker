@@ -7,6 +7,6 @@
 | BUG-003 | Medium | Resolved | UX/RBAC | Sidebar and dashboard were mostly shared rather than role-specific. | Role-specific navigation and dashboard surfaces are now implemented. |
 | BUG-004 | Medium | Open | QA | No browser E2E or authorization regression suite is committed. | Add Playwright/API tests. |
 | BUG-005 | High | Resolved | Authorization | Oracle candidate intelligence endpoints did not scope HR Executive access to owned/assigned candidates. | Added owner field, visibility predicate and related-resource guards; add integration regression tests. |
-| BUG-006 | High | Open | Authorization | Oracle has no authoritative staff-account registry, so HR Lead task assignees cannot yet be validated against HR roles. | Resolve identity source during data-plane cutover. |
+| BUG-006 | High | In progress | Authorization | Oracle identity registry exists but existing Vercel accounts and internal API cutover are not migrated. | Migrate staff accounts and switch the tested identity/data plane together. |
 | BUG-007 | Medium | Resolved | Privacy/UX | Resume Database lacked a private in-app PDF preview. | Added authenticated bearer fetch and local PDF.js rendering with page controls. |
 | BUG-008 | Medium | Resolved | Search/UX | Oracle resume search returned a maximum of 100 results without pagination or profile editing. | Added page/page_size API controls and an authenticated HR profile editor. |

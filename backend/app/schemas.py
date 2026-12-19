@@ -126,3 +126,19 @@ class PublicResumeUpload(BaseModel):
     filename: str
     content_type: str
     data: str
+
+
+class StaffLogin(BaseModel):
+    username: str
+    password: str
+
+
+class StaffUserCreate(BaseModel):
+    username: str = Field(min_length=1, max_length=120)
+    full_name: str = Field(min_length=1, max_length=255)
+    password: str = Field(min_length=1)
+    role: str = Field(pattern='^(admin|hr_lead|hr_executive)$')
+
+
+class StaffPasswordUpdate(BaseModel):
+    password: str = Field(min_length=1)

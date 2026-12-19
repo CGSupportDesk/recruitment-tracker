@@ -25,7 +25,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 
 - [TODO] Choose and execute one PostgreSQL source of truth for Vercel and Oracle.
 - [TODO] Complete Oracle equivalents for clients, roles, candidates, authentication and attendance or implement a secure API gateway.
-- [TODO] Add Oracle staff-account/role registry or formally keep Vercel auth as the JWT issuer; task assignee validation depends on this identity source.
+- [DONE] Add Oracle staff-account/role registry and username/password auth surface; migrate existing accounts during cutover.
 - [TODO] Link career applications, candidate profiles, resume records and application history transactionally.
 - [DONE] Prevent duplicate candidate applications for the same role at API and database levels.
 - [DONE] Add paginated search, authenticated PDF.js preview and HR profile review/edit workflow.

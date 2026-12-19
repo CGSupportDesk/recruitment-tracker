@@ -27,13 +27,13 @@
 - Affected areas: Hostinger careers hosting, Oracle VM, DNS, TLS and Vercel custom domain.
 - Next action: receive approved access or have an authorised operator execute the documented DNS/deployment checklist.
 
-### B-004 — Oracle identity registry is incomplete
+### B-004 — Oracle identity migration is incomplete
 
 - Severity: High for Oracle internal-app cutover
-- Status: BLOCKED pending identity/data-plane decision
-- Evidence: Oracle verifies JWTs but does not currently own staff accounts or expose a login/user registry; task assignee validation cannot prove that an arbitrary UUID belongs to an HR team member.
-- Attempted: enforced HR Executive self-assignment and moved candidate ownership into Oracle; Vercel routes validate team target roles where its profiles table exists.
-- Next action: migrate username/password profiles and role checks to Oracle, or keep Vercel as the authenticated API gateway and proxy Oracle operations through it.
+- Status: IN PROGRESS pending controlled cutover
+- Evidence: Oracle now owns a `staff_users` table and auth/user-management API, but existing Vercel profiles have not been migrated and the internal frontend still uses the Vercel API surface.
+- Attempted: added Oracle username/password login, `/api/auth/me`, admin CRUD and duplicate/last-admin safeguards.
+- Next action: migrate existing staff accounts through an approved process, then switch the internal app/API contract as one tested cutover.
 
 ## Parked security issue
 
