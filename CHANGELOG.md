@@ -27,3 +27,4 @@
 - Added Oracle application processing and availability-aware assignment endpoints.
 - Added Oracle client submission response tracking with timestamped status changes.
 - Added HR Lead team task visibility and reassignment controls.
+- Added Oracle aggregate recruitment-data loading for cutover-safe dashboards.

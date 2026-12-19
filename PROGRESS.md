@@ -40,6 +40,7 @@ Last verified in this session:
 - Added Oracle application queue with role-scoped visibility, interview/status updates, manual assignment, and automatic assignment to present executives with the lightest active workload.
 - Added Oracle client submission response/status updates with Admin/HR Lead controls and automatic response timestamps.
 - Added an HR Lead team command-centre endpoint and dashboard task queue with validated executive reassignment.
+- Added an Oracle aggregate recruitment-data endpoint and routed the frontend data loader to it when Oracle is configured, preventing stale/blank legacy `/api/data` reads during cutover.
 
 ## Latest commits
 

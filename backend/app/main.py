@@ -304,6 +304,19 @@ async def list_clients(_: dict = Depends(require_hr), db: AsyncSession = Depends
     return {'clients': [serialize_client(client) for client in clients]}
 
 
+@app.get('/api/v1/recruitment-data')
+async def recruitment_data(claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
+    clients = list((await db.execute(select(Client).order_by(Client.onboarding_date.desc(), Client.client_name.asc()))).scalars().all())
+    role_rows = (await db.execute(select(Role, Client.client_name).outerjoin(Client, Client.id == Role.client_id).order_by(Role.received_date.desc(), Role.created_at.desc()))).all()
+    application_statement = select(Application, Candidate, Role, StaffUser).join(Candidate, Candidate.id == Application.candidate_id).outerjoin(Role, Role.id == Application.role_id).outerjoin(StaffUser, StaffUser.id == Application.assigned_to).order_by(Application.created_at.desc())
+    if claims.get('role') == 'hr_executive':
+        application_statement = application_statement.where(Application.assigned_to == UUID(claims['id']))
+    applications = (await db.execute(application_statement)).all()
+    roles = [{'id': role.id, 'client_id': role.client_id, 'job_title': role.title, 'role_received_date': role.received_date, 'budget': role.budget, 'openings': role.openings, 'experience_required': f'{role.min_experience_years}+ years' if role.min_experience_years is not None else None, 'job_location': role.location, 'priority': role.priority, 'role_status': role.status, 'job_description': role.description, 'internal_notes': role.internal_notes, 'completion_date': role.completion_date, 'client_name': client_name, 'created_at': role.created_at, 'updated_at': role.created_at} for role, client_name in role_rows]
+    candidates = [{'id': application.id, 'role_id': application.role_id, 'candidate_name': candidate.full_name or 'Name needs review', 'date_shared': application.created_at.date() if application.created_at else None, 'status': application.status, 'remarks': application.interview_comments, 'candidate_email': candidate.email, 'candidate_phone': candidate.phone, 'resume_url': None, 'source': application.source, 'assigned_to': application.assigned_to, 'assigned_name': assignee.full_name if assignee else None, 'interview_comments': application.interview_comments, 'interview_date': application.interview_date, 'created_at': application.created_at, 'updated_at': application.updated_at} for application, candidate, role, assignee in applications]
+    return {'clients': [serialize_client(client) for client in clients], 'roles': roles, 'candidates': candidates}
+
+
 @app.post('/api/v1/clients')
 async def create_client(payload: ClientCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, dict[str, object]]:
     if claims.get('role') == 'hr_executive':

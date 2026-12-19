@@ -6,7 +6,7 @@ export async function fetchRecruitmentData() {
     clients: Client[];
     roles: Role[];
     candidates: CandidateSubmission[];
-  }>('/api/data');
+  }>(usesOracleApi ? '/api/v1/recruitment-data' : '/api/data');
 }
 
 export async function createClientRecord(payload: Omit<Client, 'id' | 'created_at' | 'updated_at'>) {

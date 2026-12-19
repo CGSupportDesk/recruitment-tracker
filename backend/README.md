@@ -23,6 +23,8 @@ Daily HR attendance is available at `GET/POST /api/v1/attendance`. Admins and HR
 
 Client master records are available at `GET/POST/PATCH/DELETE /api/v1/clients`. Admins and HR Leads can manage clients; deletion is rejected when roles are linked, protecting recruitment history.
 
+The internal aggregate read contract is `GET /api/v1/recruitment-data`; it maps Oracle clients, roles and visible applications into the existing dashboard data shape. The frontend selects it automatically when `VITE_API_BASE_URL` is configured.
+
 Oracle roles are available at `GET/POST/PATCH/DELETE /api/v1/roles`; role creation also returns explainable matching recommendations. Roles with applications or client submissions cannot be deleted.
 
 Career applications are available at `GET /api/v1/applications`, with status/interview updates through `PATCH /api/v1/applications/{id}` and manual or availability/workload-based assignment through `POST /api/v1/applications/{id}/assign`.
