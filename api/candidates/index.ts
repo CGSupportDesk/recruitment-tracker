@@ -13,7 +13,9 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       return send(res, 200, { candidates: rows });
     }
     if (req.method === 'POST') {
-      const row = await insertRow('candidate_submissions', readBody(req), fields);
+      const payload = readBody<Record<string, unknown>>(req);
+      if (profile.role === 'hr_executive') payload.assigned_to = profile.id;
+      const row = await insertRow('candidate_submissions', payload, fields);
       return send(res, 201, { candidate: row });
     }
     return methodNotAllowed(res);

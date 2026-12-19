@@ -9,7 +9,7 @@ import { CareersPage } from './pages/CareersPage';
 import { AttendancePage } from './pages/AttendancePage';
 import { ResumeDatabasePage } from './pages/ResumeDatabasePage';
 import { CommandCentrePage } from './pages/CommandCentrePage';
-import { DashboardPage } from './pages/DashboardPage';
+import { RoleDashboardPage } from './pages/RoleDashboardPage';
 import { LoginPage } from './pages/LoginPage';
 import { ReportsPage } from './pages/ReportsPage';
 import { RolesPage } from './pages/RolesPage';
@@ -61,7 +61,8 @@ export default function App() {
       .finally(() => setBooting(false));
   }, []);
 
-  if (isCareerPortal || (!booting && window.location.pathname === '/careers')) return <CareersPage />;
+  if (isCareerPortal) return <CareersPage />;
+  if (!booting && window.location.pathname === '/careers') return <Navigate to="/" replace />;
   if (!booting && !isConfigured) return <SetupRequired />;
   if (booting) return <LoadingScreen />;
   if (!isAuthenticated) {
@@ -82,25 +83,23 @@ export default function App() {
           index
           element={
             <DataBoundary loading={data.loading} error={data.error}>
-              <DashboardPage clients={data.clients} roles={data.roles} candidates={data.candidates} />
+              <RoleDashboardPage profile={profile!} clients={data.clients} roles={data.roles} candidates={data.candidates} />
             </DataBoundary>
           }
         />
         <Route
           path="/clients"
           element={
-            <DataBoundary loading={data.loading} error={data.error}>
-              <ClientsPage clients={data.clients} roles={data.roles} candidates={data.candidates} actions={data.actions} />
-            </DataBoundary>
+            profile?.role === 'admin' || profile?.role === 'hr_lead' ? (
+              <DataBoundary loading={data.loading} error={data.error}>
+                <ClientsPage clients={data.clients} roles={data.roles} candidates={data.candidates} actions={data.actions} />
+              </DataBoundary>
+            ) : <Navigate to="/" replace />
           }
         />
         <Route
           path="/roles"
-          element={
-            <DataBoundary loading={data.loading} error={data.error}>
-              <RolesPage clients={data.clients} roles={data.roles} candidates={data.candidates} actions={data.actions} />
-            </DataBoundary>
-          }
+          element={profile?.role === 'admin' || profile?.role === 'hr_lead' ? <DataBoundary loading={data.loading} error={data.error}><RolesPage clients={data.clients} roles={data.roles} candidates={data.candidates} actions={data.actions} /></DataBoundary> : <Navigate to="/" replace />}
         />
         <Route path="/candidates" element={<DataBoundary loading={data.loading} error={data.error}><CandidatesPage candidates={data.candidates} roles={data.roles} role={profile?.role ?? 'hr_executive'} updateCandidate={data.actions.updateCandidate} /></DataBoundary>} />
         <Route path="/resume-database" element={<ResumeDatabasePage />} />
@@ -108,22 +107,18 @@ export default function App() {
         {(profile?.role === 'admin' || profile?.role === 'hr_lead') && <Route path="/attendance" element={<AttendancePage />} />}
         <Route
           path="/reports"
-          element={
-            <DataBoundary loading={data.loading} error={data.error}>
-              <ReportsPage clients={data.clients} roles={data.roles} candidates={data.candidates} />
-            </DataBoundary>
-          }
+          element={profile?.role === 'admin' || profile?.role === 'hr_lead' ? <DataBoundary loading={data.loading} error={data.error}><ReportsPage clients={data.clients} roles={data.roles} candidates={data.candidates} /></DataBoundary> : <Navigate to="/" replace />}
         />
         <Route
           path="/settings"
           element={
-            <SettingsPage
+            profile?.role === 'admin' ? <SettingsPage
               profile={profile}
               onLogout={() => {
                 setIsAuthenticated(false);
                 setProfile(null);
               }}
-            />
+            /> : <Navigate to="/" replace />
           }
         />
       </Route>

@@ -33,6 +33,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     }
 
     if (req.method === 'DELETE') {
+      if (profile.role === 'hr_executive') {
+        const sql = db();
+        const rows = await sql.query('select id from public.candidate_submissions where id = $1 and assigned_to = $2', [id, profile.id]);
+        if (!rows.length) return send(res, 403, { error: 'You can only delete candidates assigned to you.' });
+      }
       await deleteRow('candidate_submissions', id);
       return send(res, 200, { ok: true });
     }

@@ -16,18 +16,19 @@ import { NavLink, Outlet } from 'react-router-dom';
 import type { AuthProfile } from '../lib/apiClient';
 
 const navItems = [
-  { label: 'Dashboard', to: '/', icon: LayoutDashboard },
-  { label: 'Clients', to: '/clients', icon: Building2 },
-  { label: 'Roles', to: '/roles', icon: BriefcaseBusiness },
-  { label: 'Candidates', to: '/candidates', icon: UserRound },
-  { label: 'Resume DB', to: '/resume-database', icon: FileSearch },
-  { label: 'Command', to: '/command-centre', icon: Gauge },
-  { label: 'Reports', to: '/reports', icon: FileText },
-  { label: 'Settings', to: '/settings', icon: Settings },
+  { label: 'Dashboard', to: '/', icon: LayoutDashboard, roles: ['admin', 'hr_lead', 'hr_executive'] },
+  { label: 'Clients', to: '/clients', icon: Building2, roles: ['admin', 'hr_lead'] },
+  { label: 'Roles', to: '/roles', icon: BriefcaseBusiness, roles: ['admin', 'hr_lead'] },
+  { label: 'Candidates', to: '/candidates', icon: UserRound, roles: ['admin', 'hr_lead', 'hr_executive'] },
+  { label: 'Resume DB', to: '/resume-database', icon: FileSearch, roles: ['admin', 'hr_lead', 'hr_executive'] },
+  { label: 'My Day', to: '/command-centre', icon: Gauge, roles: ['admin', 'hr_lead', 'hr_executive'] },
+  { label: 'Attendance', to: '/attendance', icon: CalendarCheck, roles: ['admin', 'hr_lead'] },
+  { label: 'Reports', to: '/reports', icon: FileText, roles: ['admin', 'hr_lead'] },
+  { label: 'Settings', to: '/settings', icon: Settings, roles: ['admin'] },
 ];
 
 export function AppShell({ profile }: { profile: AuthProfile | null }) {
-  const items = profile?.role === 'admin' || profile?.role === 'hr_lead' ? [...navItems.slice(0, 3), { label: 'Attendance', to: '/attendance', icon: CalendarCheck }, ...navItems.slice(3)] : navItems;
+  const items = navItems.filter((item) => profile?.role && item.roles.includes(profile.role));
   return (
     <div className="min-h-screen bg-canvas">
       <div className="fixed inset-x-0 top-0 h-[330px] bg-gradient-to-br from-brand-700 via-brand-600 to-brand-500" />

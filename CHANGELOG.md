@@ -1,0 +1,10 @@
+# Changelog
+
+## 2026-12-20
+
+- Added continuity documentation, initial audit, roadmap and QA plan.
+- Recorded database, Vercel eligibility, infrastructure-access and resume privacy blockers.
+- Preserved production safety boundaries: no DNS, billing or destructive production changes.
+- Added role-specific dashboards/navigation and server-side role restrictions.
+- Retired the legacy Vercel career upload/application endpoint to prevent public resume storage.
+- Added a favicon and completed local browser smoke verification of the setup screen.

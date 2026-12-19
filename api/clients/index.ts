@@ -4,7 +4,8 @@ const fields = ['client_name', 'onboarding_date', 'contact_person', 'contact_ema
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   try {
-    requireAuth(req);
+    const profile = requireAuth(req);
+    if (req.method !== 'GET' && !['admin', 'hr_lead'].includes(profile.role)) return send(res, 403, { error: 'HR Lead access required.' });
     const id = String(req.query.id ?? '');
     if (req.method === 'POST') return send(res, 201, { client: await insertRow('clients', readBody(req), fields) });
     if (!id) return send(res, 400, { error: 'Client id is required.' });

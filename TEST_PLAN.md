@@ -1,0 +1,44 @@
+# truhyre Test Plan
+
+## Current checks
+
+- `npm run lint`
+- `npm run build`
+- `python -m compileall -q backend/app`
+- `pytest backend/tests`
+- `git diff --check`
+
+## Required automated suites
+
+### Unit
+
+- Resume extraction: names, emails, phones, experience, skills, missing fields and malformed documents.
+- Matching: component scores, missing skills, location, experience and deterministic ranking.
+- Domain utilities: role aging, counts, date handling and status transitions.
+
+### API/integration
+
+- Authentication success/failure and expiry.
+- Admin-only user creation/password update/delete.
+- Case-insensitive duplicate usernames.
+- HR Lead assignment and attendance scope.
+- HR Executive assigned-only candidate/task scope.
+- Public career upload validation, duplicate fingerprint handling and application linking.
+- Private resume response and byte-range/PDF preview behavior.
+- Transaction rollback on failed application/submission.
+
+### End-to-end
+
+- Admin, HR Lead and HR Executive login journeys.
+- Career application to candidate profile to assigned recruiter.
+- Role creation to matching recommendations to client submission.
+- Daily attendance and mandatory leave remark.
+- Task creation, reassignment, completion and overdue display.
+
+### Non-functional
+
+- Search latency target: p95 under 500 ms for indexed queries on representative data.
+- Dashboard initial data target: p95 under 1.5 s after API response availability.
+- Bulk intake: asynchronous processing with per-file failure isolation.
+- Responsive smoke at mobile, tablet and desktop widths.
+- Keyboard navigation and accessible labels for all critical forms.

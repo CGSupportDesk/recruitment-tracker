@@ -16,7 +16,8 @@ const fields = [
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   try {
-    requireAuth(req);
+    const profile = requireAuth(req);
+    if (req.method !== 'GET' && !['admin', 'hr_lead'].includes(profile.role)) return send(res, 403, { error: 'HR Lead access required.' });
     const id = String(req.query.id ?? '');
     if (req.method === 'POST') return send(res, 201, { role: await insertRow('roles', readBody(req), fields) });
     if (!id) return send(res, 400, { error: 'Role id is required.' });

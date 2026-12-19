@@ -1,0 +1,47 @@
+# truhyre Prioritized Task Backlog
+
+Status values: TODO, IN PROGRESS, DONE, BLOCKED.
+
+## P0 — security and data integrity
+
+- [DONE] Admin-managed username/password authentication and role enum.
+- [DONE] Admin password update, user deletion safeguards and case-insensitive username uniqueness.
+- [DONE] Retire the legacy Vercel career-upload/application path; new career intake goes through the private Oracle API.
+- [TODO] Add server-side authorization tests for Admin, HR Lead and HR Executive scopes.
+- [TODO] Add rate limiting and upload abuse controls to public career endpoints.
+- [TODO] Add audit events for user, candidate, assignment, attendance and submission changes.
+- [TODO] Verify retention, deletion and recovery policies for candidate personal data.
+
+## P1 — role-first product experience
+
+- [DONE] Generate role-specific navigation and direct-route guards.
+- [DONE] Build role-specific Admin, HR Lead and HR Executive dashboard surfaces.
+- [DONE] Enforce HR Executive restrictions on client/role writes and candidate deletion.
+- [TODO] Build full HR Lead team task/reassignment dashboard API.
+- [TODO] Enforce HR Lead team scope and HR Executive assigned-candidate scope in every endpoint.
+- [TODO] Add task completion and reassignment actions.
+
+## P1 — unified recruitment platform
+
+- [TODO] Choose and execute one PostgreSQL source of truth for Vercel and Oracle.
+- [TODO] Complete Oracle equivalents for clients, roles, candidates, authentication and attendance or implement a secure API gateway.
+- [TODO] Link career applications, candidate profiles, resume records and application history transactionally.
+- [TODO] Add paginated search, PDF.js preview and profile review/edit workflow.
+- [TODO] Add matching UI with score components and missing skills.
+- [TODO] Add client submission response workflow and duplicate submission prevention UI.
+
+## P2 — operations and analytics
+
+- [TODO] Add Excel/CSV import and export with validation and dry-run preview.
+- [TODO] Add offer, joining, placement, replacement and revenue records.
+- [TODO] Add invoice/payment tracking and reporting.
+- [TODO] Add team productivity reports and configurable metrics.
+- [TODO] Add notifications and reminders without automatic external messaging until providers are approved.
+
+## P3 — quality and operations
+
+- [TODO] Add frontend component and API integration tests.
+- [TODO] Add Playwright smoke and role-isolation suites.
+- [TODO] Add load tests for search and bulk resume intake.
+- [TODO] Add backup/restore verification and health monitoring.
+- [TODO] Verify mobile, accessibility and cross-browser behavior.

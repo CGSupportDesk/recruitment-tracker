@@ -1,0 +1,8 @@
+# truhyre Bug Tracker
+
+| ID | Severity | Status | Area | Description | Next action |
+|---|---|---|---|---|---|
+| BUG-001 | High | Mitigated | Privacy | Legacy Vercel career upload could store resumes as publicly readable Blob objects. | POST/upload route now returns 410; verify Oracle private preview before production. |
+| BUG-002 | High | Open | Architecture | Vercel/Neon and Oracle/PostgreSQL are not yet a single authoritative data plane. | Select and implement one source of truth. |
+| BUG-003 | Medium | Resolved | UX/RBAC | Sidebar and dashboard were mostly shared rather than role-specific. | Role-specific navigation and dashboard surfaces are now implemented. |
+| BUG-004 | Medium | Open | QA | No browser E2E or authorization regression suite is committed. | Add Playwright/API tests. |

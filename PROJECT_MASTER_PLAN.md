@@ -1,0 +1,43 @@
+# truhyre Project Master Plan
+
+## Product objective
+
+Build truhyre as a secure recruitment-agency operating system for Beyond Closing Gap Pvt Ltd. The product must make the next action obvious for each role: Admin controls the organisation, HR Leads coordinate the team and pipeline, and HR Executives complete assigned recruitment work.
+
+## Approved hosting boundary
+
+- `theclosinggap.net`: existing Hostinger corporate site; leave unchanged.
+- `careers.theclosinggap.net`: public careers portal on Hostinger, using the Oracle API for roles and applications.
+- `truhyre.theclosinggap.net`: authenticated internal application on Vercel.
+- `api.theclosinggap.net`: FastAPI, PostgreSQL, Redis/Celery and private resume storage on Oracle Always Free.
+
+Production DNS, billing, credentials, destructive data operations and high-impact cutovers require explicit authorization.
+
+## Role architecture
+
+### Admin
+
+Organisation-wide visibility and control: users, passwords, access levels, clients, roles, candidates, attendance, reports, settings and audit history.
+
+### HR Lead
+
+Team and pipeline coordination: assignments, attendance, workload, candidate review, matching, interviews, submissions, tasks and team reports. No user or system administration.
+
+### HR Executive
+
+Execution workspace: assigned candidates, personal tasks, calls, interviews, resume uploads, communication history and personal performance. No team administration or cross-user data access.
+
+## Delivery phases
+
+1. Foundation audit, RBAC, security baseline and project continuity files.
+2. Role-specific navigation and dashboards.
+3. Candidate master database, resume processing, private previews and search.
+4. Roles, explainable matching, assignments and recruitment pipeline.
+5. Client submissions, communications, tasks, interview and follow-up workflows.
+6. Attendance, productivity, reports, revenue/invoice/payment tracking.
+7. Import/export, audit logs, backups, privacy controls and operational monitoring.
+8. End-to-end QA, performance testing, deployment readiness and controlled release.
+
+## Definition of ready for production
+
+No known critical security or data-integrity defect; role isolation tested; migrations reproducible; private files verified; backup/restore tested; smoke and regression suites passing; Oracle/Vercel/Hostinger boundaries documented; performance targets measured; deployment approvals recorded.
