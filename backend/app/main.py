@@ -510,11 +510,11 @@ async def get_candidate(candidate_id: UUID, claims: dict = Depends(require_hr), 
 
 
 @app.get('/api/v1/candidates/{candidate_id}/history')
-async def candidate_history(candidate_id: UUID, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+async def candidate_history(candidate_id: UUID, limit: int = Query(default=100, ge=1, le=500), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
     if await get_visible_candidate(candidate_id, claims, db) is None:
         raise HTTPException(status_code=404, detail='Candidate not found.')
-    events = list((await db.execute(select(CandidateEvent).where(CandidateEvent.candidate_id == candidate_id).order_by(CandidateEvent.created_at.desc()))).scalars().all())
-    return {'candidate_id': candidate_id, 'events': [{'id': event.id, 'event_type': event.event_type, 'payload': json.loads(event.payload), 'created_by': event.created_by, 'created_at': event.created_at} for event in events]}
+    events = list((await db.execute(select(CandidateEvent).where(CandidateEvent.candidate_id == candidate_id).order_by(CandidateEvent.created_at.desc()).limit(limit))).scalars().all())
+    return {'candidate_id': candidate_id, 'limit': limit, 'events': [{'id': event.id, 'event_type': event.event_type, 'payload': json.loads(event.payload), 'created_by': event.created_by, 'created_at': event.created_at} for event in events]}
 
 
 @app.patch('/api/v1/candidates/{candidate_id}', response_model=CandidateProfileResponse)

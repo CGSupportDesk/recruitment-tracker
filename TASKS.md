@@ -20,6 +20,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Build HR Lead team task/reassignment dashboard API and dashboard view.
 - [DONE] Add Oracle aggregate recruitment-data read contract and cutover-aware frontend data loading.
 - [DONE] Route Oracle-configured role and candidate mutations through Oracle APIs.
+- [DONE] Bound and index candidate timeline retrieval for large histories.
 - [IN PROGRESS] Enforce HR Lead team scope and HR Executive assigned-candidate scope in every endpoint; Oracle candidate/search/resume/submission/task/communication scopes are covered.
 - [DONE] Add task completion and reassignment actions with assignee role validation.
 

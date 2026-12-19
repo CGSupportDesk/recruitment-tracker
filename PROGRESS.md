@@ -48,6 +48,7 @@ Last verified in this session:
 - Added candidate event timeline recording and scoped history retrieval for profile, application, assignment, submission and communication changes.
 - Added a Candidates-page history modal using the Oracle candidate identifier from aggregate data.
 - Routed Oracle-configured role and candidate mutations through the Oracle API, including manual applications and audit-preserving application retention.
+- Bounded candidate history reads to 500 events and added a candidate/date composite index.
 
 ## Latest commits
 

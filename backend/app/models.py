@@ -126,6 +126,7 @@ class Application(Base):
 
 class CandidateEvent(Base):
     __tablename__ = 'candidate_events'
+    __table_args__ = (Index('ix_candidate_events_candidate_created', 'candidate_id', 'created_at'),)
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
     candidate_id: Mapped[UUID] = mapped_column(ForeignKey('candidates.id', ondelete='CASCADE'), nullable=False)
     event_type: Mapped[str] = mapped_column(String(64), nullable=False)

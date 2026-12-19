@@ -35,7 +35,7 @@ Placement lifecycle records are available at `GET/POST/PATCH /api/v1/placements`
 
 Candidate CSV import is available at `POST /api/v1/import/candidates?dry_run=true|false`. Preview mode validates up to 1,000 rows without writing; apply mode requires Admin or HR Lead access and detects existing email, phone and row fingerprints.
 
-Candidate timelines are available at `GET /api/v1/candidates/{id}/history`; application, assignment, profile, client-submission and candidate communication events are recorded transactionally and visibility-scoped.
+Candidate timelines are available at `GET /api/v1/candidates/{id}/history?limit=100`; application, assignment, profile, client-submission and candidate communication events are recorded transactionally and visibility-scoped. The limit is bounded to 500 and indexed by candidate/date.
 
 When `VITE_API_BASE_URL` is configured, role and candidate mutations use Oracle endpoints as well as Oracle reads. Manual candidate creation uses `/api/v1/applications/manual`; applications are retained for audit history instead of being deleted.
 

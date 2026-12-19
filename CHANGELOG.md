@@ -35,3 +35,4 @@
 - Added candidate timeline events and history retrieval across recruitment operations.
 - Added candidate history access from the Candidates page.
 - Routed Oracle-configured role and candidate mutations to the Oracle data plane.
+- Added bounded, indexed candidate timeline retrieval.
