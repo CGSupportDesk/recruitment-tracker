@@ -15,3 +15,4 @@
 - Runtime dependency audit now reports zero production vulnerabilities.
 - Added paginated resume search and HR editing for extracted candidate profiles.
 - Added Oracle staff identity registry, username/password login, and admin user management APIs.
+- Added a read-only Neon/Oracle cutover preflight and explicit staff-account migration utility.

@@ -18,4 +18,16 @@
 7. Run smoke and responsive QA.
 8. Obtain explicit authorization for production DNS/custom-domain/cutover actions.
 
+## Neon to Oracle cutover preflight
+
+Run the read-only preflight from a secured operator machine after both database backups exist:
+
+```bash
+export SOURCE_DATABASE_URL='...Neon...'
+export TARGET_DATABASE_URL='...Oracle...'
+python backend/scripts/cutover_preflight.py
+```
+
+The default mode only reports source/target tables, row counts and duplicate usernames. `--apply-staff` is a separate, explicit write mode for migrating the existing username/password hashes into Oracle `staff_users`; it must only be run during an approved maintenance window. Client, role and candidate data still require the final Oracle data-model mapping before a full cutover.
+
 Never put `DATABASE_URL`, JWT secrets, storage credentials or private resume URLs in frontend bundles. Never expose PostgreSQL or Redis ports publicly.

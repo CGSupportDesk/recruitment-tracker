@@ -1,0 +1,88 @@
+"""Read-only Neon -> Oracle cutover preflight.
+
+Default mode only inspects schema/counts and reports collisions. It never writes.
+Use --apply-staff only during an approved maintenance window after backups.
+"""
+
+import argparse
+import asyncio
+import os
+from collections.abc import Iterable
+
+import asyncpg
+
+
+SOURCE_TABLES = ('profiles', 'clients', 'roles', 'candidate_submissions')
+TARGET_TABLES = ('staff_users', 'candidates', 'resumes', 'applications', 'roles')
+
+
+async def existing_tables(connection: asyncpg.Connection, tables: Iterable[str]) -> set[str]:
+    rows = await connection.fetch(
+        "select table_name from information_schema.tables where table_schema = 'public' and table_name = any($1::text[])",
+        list(tables),
+    )
+    return {row['table_name'] for row in rows}
+
+
+async def count(connection: asyncpg.Connection, table: str) -> int:
+    return int(await connection.fetchval(f'select count(*) from public.{table}'))
+
+
+async def main(apply_staff: bool) -> None:
+    source_url = os.environ.get('SOURCE_DATABASE_URL')
+    target_url = os.environ.get('TARGET_DATABASE_URL')
+    if not source_url or not target_url:
+        raise SystemExit('Set SOURCE_DATABASE_URL and TARGET_DATABASE_URL.')
+
+    source = await asyncpg.connect(source_url)
+    target = await asyncpg.connect(target_url)
+    try:
+        source_tables = await existing_tables(source, SOURCE_TABLES)
+        target_tables = await existing_tables(target, TARGET_TABLES)
+        print(f'Source tables: {sorted(source_tables)}')
+        print(f'Target tables: {sorted(target_tables)}')
+        for table in sorted(source_tables):
+            print(f'source.{table}: {await count(source, table)} rows')
+        for table in sorted(target_tables):
+            print(f'target.{table}: {await count(target, table)} rows')
+
+        if 'profiles' in source_tables:
+            duplicate_usernames = await source.fetch(
+                "select lower(username) as username, count(*) as count from public.profiles group by lower(username) having count(*) > 1"
+            )
+            print(f'Username collisions: {len(duplicate_usernames)}')
+            if duplicate_usernames:
+                for row in duplicate_usernames:
+                    print(f"  {row['username']}: {row['count']}")
+
+        if not apply_staff:
+            print('DRY RUN: no target rows were changed.')
+            return
+        if 'profiles' not in source_tables or 'staff_users' not in target_tables:
+            raise SystemExit('Cannot migrate staff: required tables are missing.')
+        if await source.fetchval("select count(*) from public.profiles where username is null"):
+            raise SystemExit('Cannot migrate staff: every source profile needs a username.')
+
+        profiles = await source.fetch(
+            'select id, lower(username) as username, coalesce(full_name, username) as full_name, password_hash, role, created_at, updated_at from public.profiles order by created_at'
+        )
+        async with target.transaction():
+            for profile in profiles:
+                await target.execute(
+                    """insert into public.staff_users (id, username, full_name, password_hash, role, created_at, updated_at)
+                    values ($1, $2, $3, $4, $5, $6, $7)
+                    on conflict (id) do update set username = excluded.username, full_name = excluded.full_name,
+                      password_hash = excluded.password_hash, role = excluded.role, updated_at = excluded.updated_at""",
+                    profile['id'], profile['username'], profile['full_name'], profile['password_hash'], profile['role'], profile['created_at'], profile['updated_at'],
+                )
+        print(f'APPLIED: migrated {len(profiles)} staff accounts.')
+    finally:
+        await source.close()
+        await target.close()
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--apply-staff', action='store_true', help='Write only staff_users after preflight checks.')
+    args = parser.parse_args()
+    asyncio.run(main(args.apply_staff))
