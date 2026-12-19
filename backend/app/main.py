@@ -20,7 +20,7 @@ from sqlalchemy.orm import selectinload
 from .config import get_settings
 from .db import get_db
 from .models import Application, AuditEvent, Candidate, Client, ClientSubmission, Communication, RecruiterTask, Resume, Role, StaffAttendance, StaffUser
-from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientUpdate, CommunicationCreate, MatchExplanation, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
+from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, MatchExplanation, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
 from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_scope
 from .services.matching import explain_match
 from .services.rate_limit import public_career_rate_limit
@@ -626,6 +626,24 @@ async def list_client_submissions(candidate_id: UUID | None = None, role_id: UUI
         {'id': item.id, 'candidate_id': item.candidate_id, 'role_id': item.role_id, 'client_id': item.client_id, 'submitted_by': item.submitted_by, 'submitted_at': item.submitted_at, 'candidate_summary': item.candidate_summary, 'client_response': item.client_response, 'response_status': item.response_status}
         for item in (await db.execute(statement)).scalars().all()
     ]
+
+
+@app.patch('/api/v1/client-submissions/{submission_id}')
+async def update_client_submission(submission_id: UUID, payload: ClientSubmissionUpdate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    if claims.get('role') == 'hr_executive':
+        raise HTTPException(status_code=403, detail='Only Admin or HR Lead can record client responses.')
+    submission = await db.get(ClientSubmission, submission_id)
+    if submission is None:
+        raise HTTPException(status_code=404, detail='Client submission not found.')
+    fields = payload.model_dump(exclude_unset=True)
+    if 'response_status' in fields and fields['response_status'] != 'Awaiting response' and 'response_at' not in fields:
+        fields['response_at'] = datetime.now(timezone.utc)
+    for key, value in fields.items():
+        setattr(submission, key, value)
+    await write_audit(db, claims, 'client_submission.updated', 'client_submission', submission.id, {'fields': sorted(fields)})
+    await db.commit()
+    await db.refresh(submission)
+    return {'submission': {'id': submission.id, 'candidate_id': submission.candidate_id, 'role_id': submission.role_id, 'client_id': submission.client_id, 'candidate_summary': submission.candidate_summary, 'client_response': submission.client_response, 'response_status': submission.response_status, 'response_at': submission.response_at}}
 
 
 @app.get('/api/v1/tasks')

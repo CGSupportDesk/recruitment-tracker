@@ -38,6 +38,7 @@ Last verified in this session:
 - Added Oracle client master persistence/API with Admin/HR Lead write controls and protection against deleting clients linked to roles.
 - Expanded Oracle roles with full lifecycle fields, list/update/delete APIs, client validation, and protection against deleting roles with applications or client submissions.
 - Added Oracle application queue with role-scoped visibility, interview/status updates, manual assignment, and automatic assignment to present executives with the lightest active workload.
+- Added Oracle client submission response/status updates with Admin/HR Lead controls and automatic response timestamps.
 
 ## Latest commits
 

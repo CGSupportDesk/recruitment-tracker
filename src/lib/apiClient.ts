@@ -119,6 +119,10 @@ export async function assignOracleApplication(applicationId: string, payload: { 
   return apiFetch<{ application: Record<string, unknown> }>(`/api/v1/applications/${encodeURIComponent(applicationId)}/assign`, { method: 'POST', body: JSON.stringify(payload) });
 }
 
+export async function updateOracleClientSubmission(submissionId: string, payload: { client_response?: string | null; response_status?: string; response_at?: string | null }) {
+  return apiFetch<{ submission: Record<string, unknown> }>(`/api/v1/client-submissions/${encodeURIComponent(submissionId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
+}
+
 export async function fetchCareerRoles() {
   return apiFetch<{ roles: Array<{ id: string; job_title: string; job_location: string | null; experience_required: string | null; job_description: string | null; openings: number; client_name: string }> }>('/api/careers');
 }

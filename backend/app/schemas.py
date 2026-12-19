@@ -113,6 +113,12 @@ class ClientSubmissionCreate(BaseModel):
     resume_id: UUID | None = None
 
 
+class ClientSubmissionUpdate(BaseModel):
+    client_response: str | None = None
+    response_status: Literal['Awaiting response', 'Interested', 'Interview requested', 'Rejected', 'Selected', 'On hold'] | None = None
+    response_at: datetime | None = None
+
+
 class TaskCreate(BaseModel):
     title: str = Field(min_length=1, max_length=255)
     task_type: str = Field(min_length=1, max_length=64)
