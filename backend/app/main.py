@@ -19,8 +19,8 @@ from sqlalchemy.orm import selectinload
 
 from .config import get_settings
 from .db import get_db
-from .models import Application, AuditEvent, Candidate, Client, ClientSubmission, Communication, RecruiterTask, Resume, Role, StaffAttendance, StaffUser
-from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, MatchExplanation, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
+from .models import Application, AuditEvent, Candidate, Client, ClientSubmission, Communication, Placement, RecruiterTask, Resume, Role, StaffAttendance, StaffUser
+from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
 from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_scope
 from .services.matching import explain_match
 from .services.rate_limit import public_career_rate_limit
@@ -657,6 +657,76 @@ async def update_client_submission(submission_id: UUID, payload: ClientSubmissio
     await db.commit()
     await db.refresh(submission)
     return {'submission': {'id': submission.id, 'candidate_id': submission.candidate_id, 'role_id': submission.role_id, 'client_id': submission.client_id, 'candidate_summary': submission.candidate_summary, 'client_response': submission.client_response, 'response_status': submission.response_status, 'response_at': submission.response_at}}
+
+
+def serialize_placement(placement: Placement) -> dict[str, object]:
+    return {
+        'id': placement.id,
+        'candidate_id': placement.candidate_id,
+        'role_id': placement.role_id,
+        'client_id': placement.client_id,
+        'status': placement.status,
+        'offer_date': placement.offer_date,
+        'joining_date': placement.joining_date,
+        'placement_date': placement.placement_date,
+        'replacement_until': placement.replacement_until,
+        'salary': float(placement.salary) if placement.salary is not None else None,
+        'fee_amount': float(placement.fee_amount) if placement.fee_amount is not None else None,
+        'invoice_number': placement.invoice_number,
+        'invoice_status': placement.invoice_status,
+        'invoice_date': placement.invoice_date,
+        'payment_due_date': placement.payment_due_date,
+        'payment_received_date': placement.payment_received_date,
+        'payment_amount': float(placement.payment_amount) if placement.payment_amount is not None else None,
+        'notes': placement.notes,
+        'created_by': placement.created_by,
+        'created_at': placement.created_at,
+        'updated_at': placement.updated_at,
+    }
+
+
+@app.get('/api/v1/placements')
+async def list_placements(claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
+    statement = select(Placement).order_by(Placement.created_at.desc())
+    if claims.get('role') == 'hr_executive':
+        statement = restrict_candidate_scope(statement.join(Candidate, Placement.candidate_id == Candidate.id), claims)
+    placements = list((await db.execute(statement)).scalars().all())
+    return {'placements': [serialize_placement(placement) for placement in placements]}
+
+
+@app.post('/api/v1/placements')
+async def create_placement(payload: PlacementCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, dict[str, object]]:
+    if await get_visible_candidate(payload.candidate_id, claims, db) is None:
+        raise HTTPException(status_code=403, detail='You do not have access to this candidate.')
+    if await db.get(Role, payload.role_id) is None:
+        raise HTTPException(status_code=400, detail='Role not found.')
+    if payload.client_id and await db.get(Client, payload.client_id) is None:
+        raise HTTPException(status_code=400, detail='Client not found.')
+    if await db.scalar(select(Placement).where(Placement.candidate_id == payload.candidate_id, Placement.role_id == payload.role_id)) is not None:
+        raise HTTPException(status_code=409, detail='A placement record already exists for this candidate and role.')
+    placement = Placement(**payload.model_dump(), created_by=UUID(claims['id']))
+    db.add(placement)
+    await db.flush()
+    await write_audit(db, claims, 'placement.created', 'placement', placement.id, {'candidate_id': str(payload.candidate_id), 'role_id': str(payload.role_id), 'status': payload.status})
+    await db.commit()
+    await db.refresh(placement)
+    return {'placement': serialize_placement(placement)}
+
+
+@app.patch('/api/v1/placements/{placement_id}')
+async def update_placement(placement_id: UUID, payload: PlacementUpdate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, dict[str, object]]:
+    placement = await db.get(Placement, placement_id)
+    if placement is None:
+        raise HTTPException(status_code=404, detail='Placement not found.')
+    if await get_visible_candidate(placement.candidate_id, claims, db) is None:
+        raise HTTPException(status_code=403, detail='You do not have access to this candidate.')
+    fields = payload.model_dump(exclude_unset=True)
+    for key, value in fields.items():
+        setattr(placement, key, value)
+    await write_audit(db, claims, 'placement.updated', 'placement', placement.id, {'fields': sorted(fields)})
+    await db.commit()
+    await db.refresh(placement)
+    return {'placement': serialize_placement(placement)}
 
 
 @app.get('/api/v1/tasks')

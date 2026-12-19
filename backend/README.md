@@ -31,6 +31,8 @@ Career applications are available at `GET /api/v1/applications`, with status/int
 
 Client submissions support response tracking through `PATCH /api/v1/client-submissions/{id}`. Only Admins and HR Leads can record client responses; non-awaiting statuses automatically receive a response timestamp when one is not supplied.
 
+Placement lifecycle records are available at `GET/POST/PATCH /api/v1/placements`, covering offers, joining, placement, replacement windows, fees, invoices and payments. HR Executives remain limited to candidates in their ownership/assignment scope.
+
 ## Search
 
 The migration creates a generated PostgreSQL `tsvector`, a GIN full-text index, trigram name search, and normalized email/phone indexes. Search is executed in PostgreSQL and returns at most 100 candidates per request.

@@ -41,6 +41,7 @@ Last verified in this session:
 - Added Oracle client submission response/status updates with Admin/HR Lead controls and automatic response timestamps.
 - Added an HR Lead team command-centre endpoint and dashboard task queue with validated executive reassignment.
 - Added an Oracle aggregate recruitment-data endpoint and routed the frontend data loader to it when Oracle is configured, preventing stale/blank legacy `/api/data` reads during cutover.
+- Added audited Oracle placement lifecycle records for offers, joining, placement, replacement windows, fees, invoices and payments.
 
 ## Latest commits
 

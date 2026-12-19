@@ -1,7 +1,8 @@
 from datetime import date, datetime
+from decimal import Decimal
 from uuid import UUID, uuid4
 
-from sqlalchemy import Date, DateTime, ForeignKey, Index, Integer, String, Text, UniqueConstraint, func
+from sqlalchemy import Date, DateTime, ForeignKey, Index, Integer, Numeric, String, Text, UniqueConstraint, func
 from sqlalchemy.dialects.postgresql import JSONB, UUID as PGUUID
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
@@ -168,6 +169,31 @@ class ClientSubmission(Base):
     client_response: Mapped[str | None] = mapped_column(Text)
     response_status: Mapped[str] = mapped_column(String(64), default='Awaiting response')
     response_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class Placement(Base):
+    __tablename__ = 'placements'
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    candidate_id: Mapped[UUID] = mapped_column(ForeignKey('candidates.id', ondelete='CASCADE'), nullable=False, index=True)
+    role_id: Mapped[UUID] = mapped_column(ForeignKey('roles.id', ondelete='CASCADE'), nullable=False, index=True)
+    client_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True), index=True)
+    status: Mapped[str] = mapped_column(String(32), default='Offer extended')
+    offer_date: Mapped[date | None] = mapped_column(Date)
+    joining_date: Mapped[date | None] = mapped_column(Date)
+    placement_date: Mapped[date | None] = mapped_column(Date)
+    replacement_until: Mapped[date | None] = mapped_column(Date)
+    salary: Mapped[Decimal | None] = mapped_column(Numeric(14, 2))
+    fee_amount: Mapped[Decimal | None] = mapped_column(Numeric(14, 2))
+    invoice_number: Mapped[str | None] = mapped_column(String(128))
+    invoice_status: Mapped[str] = mapped_column(String(32), default='Not invoiced')
+    invoice_date: Mapped[date | None] = mapped_column(Date)
+    payment_due_date: Mapped[date | None] = mapped_column(Date)
+    payment_received_date: Mapped[date | None] = mapped_column(Date)
+    payment_amount: Mapped[Decimal | None] = mapped_column(Numeric(14, 2))
+    notes: Mapped[str | None] = mapped_column(Text)
+    created_by: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
 
 class RecruiterTask(Base):

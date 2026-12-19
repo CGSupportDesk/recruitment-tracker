@@ -44,7 +44,8 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 
 - [TODO] Add Excel/CSV import and export with validation and dry-run preview.
 - [TODO] Add offer, joining, placement, replacement and revenue records.
-- [TODO] Add invoice/payment tracking and reporting.
+- [DONE] Add offer, joining, placement, replacement and revenue records.
+- [DONE] Add invoice/payment tracking data and APIs.
 - [TODO] Add team productivity reports and configurable metrics.
 - [TODO] Add notifications and reminders without automatic external messaging until providers are approved.
 

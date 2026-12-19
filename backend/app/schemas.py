@@ -119,6 +119,43 @@ class ClientSubmissionUpdate(BaseModel):
     response_at: datetime | None = None
 
 
+class PlacementCreate(BaseModel):
+    candidate_id: UUID
+    role_id: UUID
+    client_id: UUID | None = None
+    status: Literal['Offer extended', 'Offer accepted', 'Joined', 'Placed', 'Replacement required', 'Exited'] = 'Offer extended'
+    offer_date: date | None = None
+    joining_date: date | None = None
+    placement_date: date | None = None
+    replacement_until: date | None = None
+    salary: float | None = Field(default=None, ge=0)
+    fee_amount: float | None = Field(default=None, ge=0)
+    invoice_number: str | None = Field(default=None, max_length=128)
+    invoice_status: Literal['Not invoiced', 'Draft', 'Sent', 'Partially paid', 'Paid', 'Overdue'] = 'Not invoiced'
+    invoice_date: date | None = None
+    payment_due_date: date | None = None
+    payment_received_date: date | None = None
+    payment_amount: float | None = Field(default=None, ge=0)
+    notes: str | None = None
+
+
+class PlacementUpdate(BaseModel):
+    status: Literal['Offer extended', 'Offer accepted', 'Joined', 'Placed', 'Replacement required', 'Exited'] | None = None
+    offer_date: date | None = None
+    joining_date: date | None = None
+    placement_date: date | None = None
+    replacement_until: date | None = None
+    salary: float | None = Field(default=None, ge=0)
+    fee_amount: float | None = Field(default=None, ge=0)
+    invoice_number: str | None = Field(default=None, max_length=128)
+    invoice_status: Literal['Not invoiced', 'Draft', 'Sent', 'Partially paid', 'Paid', 'Overdue'] | None = None
+    invoice_date: date | None = None
+    payment_due_date: date | None = None
+    payment_received_date: date | None = None
+    payment_amount: float | None = Field(default=None, ge=0)
+    notes: str | None = None
+
+
 class TaskCreate(BaseModel):
     title: str = Field(min_length=1, max_length=255)
     task_type: str = Field(min_length=1, max_length=64)
