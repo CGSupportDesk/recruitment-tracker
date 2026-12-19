@@ -37,6 +37,7 @@ export interface Role {
 
 export interface CandidateSubmission {
   id: string;
+  candidate_entity_id?: string;
   role_id: string;
   candidate_name: string;
   date_shared: string;
