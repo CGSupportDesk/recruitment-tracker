@@ -36,6 +36,7 @@ Last verified in this session:
 - Validated task assignees server-side so only existing HR Lead or HR Executive accounts can receive work.
 - Added Oracle daily attendance persistence/API with absent defaults, half-day statuses, mandatory leave remarks, and Vercel-to-Oracle client routing when `VITE_API_BASE_URL` is configured.
 - Added Oracle client master persistence/API with Admin/HR Lead write controls and protection against deleting clients linked to roles.
+- Expanded Oracle roles with full lifecycle fields, list/update/delete APIs, client validation, and protection against deleting roles with applications or client submissions.
 
 ## Latest commits
 

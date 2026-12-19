@@ -138,12 +138,18 @@ class Role(Base):
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
     client_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     title: Mapped[str] = mapped_column(String(255), nullable=False)
+    received_date: Mapped[date] = mapped_column(Date, default=date.today)
+    budget: Mapped[str | None] = mapped_column(String(128))
+    openings: Mapped[int] = mapped_column(Integer, default=1)
+    priority: Mapped[str] = mapped_column(String(16), default='Medium')
     required_skills: Mapped[str | None] = mapped_column(Text)
     min_experience_years: Mapped[int | None] = mapped_column(Integer)
     location: Mapped[str | None] = mapped_column(String(255))
     qualifications: Mapped[str | None] = mapped_column(Text)
     description: Mapped[str | None] = mapped_column(Text)
     status: Mapped[str] = mapped_column(String(32), default='Open')
+    internal_notes: Mapped[str | None] = mapped_column(Text)
+    completion_date: Mapped[date | None] = mapped_column(Date)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 

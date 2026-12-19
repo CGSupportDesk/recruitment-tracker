@@ -23,3 +23,4 @@
 - Restricted task assignment and reassignment to existing HR Lead and HR Executive accounts.
 - Added Oracle daily HR attendance API and cutover-aware frontend routing.
 - Added Oracle client master API with role-linked deletion protection.
+- Added Oracle role lifecycle API and migration for complete recruitment role fields.

@@ -60,11 +60,33 @@ class SearchResponse(BaseModel):
 class RoleCreate(BaseModel):
     client_id: UUID | None = None
     title: str = Field(min_length=1, max_length=255)
+    received_date: date | None = None
+    budget: str | None = Field(default=None, max_length=128)
+    openings: int = Field(default=1, ge=1, le=10000)
+    priority: Literal['Low', 'Medium', 'High', 'Urgent'] = 'Medium'
     required_skills: str | None = None
     min_experience_years: int | None = Field(default=None, ge=0, le=80)
     location: str | None = None
     qualifications: str | None = None
     description: str | None = None
+    internal_notes: str | None = None
+
+
+class RoleUpdate(BaseModel):
+    client_id: UUID | None = None
+    title: str | None = Field(default=None, min_length=1, max_length=255)
+    received_date: date | None = None
+    budget: str | None = Field(default=None, max_length=128)
+    openings: int | None = Field(default=None, ge=1, le=10000)
+    priority: Literal['Low', 'Medium', 'High', 'Urgent'] | None = None
+    required_skills: str | None = None
+    min_experience_years: int | None = Field(default=None, ge=0, le=80)
+    location: str | None = None
+    qualifications: str | None = None
+    description: str | None = None
+    status: Literal['Open', 'In Progress', 'On Hold', 'Filled', 'Closed', 'Cancelled'] | None = None
+    internal_notes: str | None = None
+    completion_date: date | None = None
 
 
 class MatchExplanation(BaseModel):

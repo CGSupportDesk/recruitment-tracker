@@ -23,6 +23,8 @@ Daily HR attendance is available at `GET/POST /api/v1/attendance`. Admins and HR
 
 Client master records are available at `GET/POST/PATCH/DELETE /api/v1/clients`. Admins and HR Leads can manage clients; deletion is rejected when roles are linked, protecting recruitment history.
 
+Oracle roles are available at `GET/POST/PATCH/DELETE /api/v1/roles`; role creation also returns explainable matching recommendations. Roles with applications or client submissions cannot be deleted.
+
 ## Search
 
 The migration creates a generated PostgreSQL `tsvector`, a GIN full-text index, trigram name search, and normalized email/phone indexes. Search is executed in PostgreSQL and returns at most 100 candidates per request.

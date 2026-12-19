@@ -20,7 +20,7 @@ from sqlalchemy.orm import selectinload
 from .config import get_settings
 from .db import get_db
 from .models import Application, AuditEvent, Candidate, Client, ClientSubmission, Communication, RecruiterTask, Resume, Role, StaffAttendance, StaffUser
-from .schemas import AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientUpdate, CommunicationCreate, MatchExplanation, PublicApplicationCreate, PublicResumeUpload, RoleCreate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
+from .schemas import AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientUpdate, CommunicationCreate, MatchExplanation, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
 from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_scope
 from .services.matching import explain_match
 from .services.rate_limit import public_career_rate_limit
@@ -402,7 +402,11 @@ async def resume_content(resume_id: UUID, claims: dict = Depends(require_hr), db
 async def create_role(payload: RoleCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
     if claims.get('role') == 'hr_executive':
         raise HTTPException(status_code=403, detail='HR Lead access required.')
-    role = Role(**payload.model_dump())
+    if payload.client_id and await db.get(Client, payload.client_id) is None:
+        raise HTTPException(status_code=400, detail='Client not found.')
+    role_values = payload.model_dump()
+    role_values['received_date'] = role_values['received_date'] or datetime.now(timezone.utc).date()
+    role = Role(**role_values)
     db.add(role); await db.flush(); await write_audit(db, claims, 'role.created', 'role', role.id)
     await db.flush()
     candidates = list((await db.execute(select(Candidate).where(Candidate.extraction_status == 'complete'))).scalars().all())
@@ -412,7 +416,74 @@ async def create_role(payload: RoleCreate, claims: dict = Depends(require_hr), d
         recommendations.append(MatchExplanation(candidate_id=candidate.id, candidate_name=candidate.full_name, score=match.score, components=match.components, matched_skills=match.matched_skills, missing_skills=match.missing_skills, reasons=match.reasons, availability=candidate.availability_status))
     await db.commit()
     recommendations.sort(key=lambda item: item.score, reverse=True)
-    return {'role_id': role.id, 'recommendations': recommendations[:50]}
+    return {'role_id': role.id, 'role': serialize_role(role), 'recommendations': recommendations[:50]}
+
+
+def serialize_role(role: Role, client_name: str | None = None) -> dict[str, object]:
+    return {
+        'id': role.id,
+        'client_id': role.client_id,
+        'client_name': client_name,
+        'title': role.title,
+        'received_date': role.received_date,
+        'budget': role.budget,
+        'openings': role.openings,
+        'priority': role.priority,
+        'required_skills': role.required_skills,
+        'min_experience_years': role.min_experience_years,
+        'location': role.location,
+        'qualifications': role.qualifications,
+        'description': role.description,
+        'status': role.status,
+        'internal_notes': role.internal_notes,
+        'completion_date': role.completion_date,
+        'created_at': role.created_at,
+    }
+
+
+@app.get('/api/v1/roles')
+async def list_roles(_: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
+    statement = select(Role, Client.client_name).outerjoin(Client, Client.id == Role.client_id).order_by(Role.received_date.desc(), Role.created_at.desc())
+    return {'roles': [serialize_role(role, client_name) for role, client_name in (await db.execute(statement)).all()]}
+
+
+@app.patch('/api/v1/roles/{role_id}')
+async def update_role(role_id: UUID, payload: RoleUpdate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, dict[str, object]]:
+    if claims.get('role') == 'hr_executive':
+        raise HTTPException(status_code=403, detail='HR Lead access required.')
+    role = await db.get(Role, role_id)
+    if role is None:
+        raise HTTPException(status_code=404, detail='Role not found.')
+    fields = payload.model_dump(exclude_unset=True)
+    if fields.get('client_id') and await db.get(Client, fields['client_id']) is None:
+        raise HTTPException(status_code=400, detail='Client not found.')
+    if fields.get('status') in {'Filled', 'Closed', 'Cancelled'} and 'completion_date' not in fields:
+        fields['completion_date'] = datetime.now(timezone.utc).date()
+    if fields.get('status') in {'Open', 'In Progress', 'On Hold'}:
+        fields['completion_date'] = None
+    for key, value in fields.items():
+        setattr(role, key, value)
+    await write_audit(db, claims, 'role.updated', 'role', role.id, {'fields': sorted(fields)})
+    await db.commit()
+    await db.refresh(role)
+    return {'role': serialize_role(role)}
+
+
+@app.delete('/api/v1/roles/{role_id}')
+async def delete_role(role_id: UUID, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, str]:
+    if claims.get('role') == 'hr_executive':
+        raise HTTPException(status_code=403, detail='HR Lead access required.')
+    role = await db.get(Role, role_id)
+    if role is None:
+        raise HTTPException(status_code=404, detail='Role not found.')
+    linked_applications = await db.scalar(select(func.count()).select_from(Application).where(Application.role_id == role_id)) or 0
+    linked_submissions = await db.scalar(select(func.count()).select_from(ClientSubmission).where(ClientSubmission.role_id == role_id)) or 0
+    if linked_applications or linked_submissions:
+        raise HTTPException(status_code=409, detail='A role with applications or client submissions cannot be deleted.')
+    await db.delete(role)
+    await write_audit(db, claims, 'role.deleted', 'role', role_id)
+    await db.commit()
+    return {'deleted': str(role_id)}
 
 
 @app.get('/api/v1/roles/{role_id}/matches', response_model=list[MatchExplanation])
