@@ -139,6 +139,9 @@ export interface OracleCandidateProfile {
   extraction_status: string;
   extraction_review_required: boolean;
   extraction_warnings: string | null;
+  resume_id: string | null;
+  resume_filename: string | null;
+  resume_mime_type: string | null;
   created_at: string;
 }
 
@@ -154,6 +157,18 @@ export async function uploadOracleResumes(files: FileList | File[]) {
   const formData = new FormData();
   Array.from(files).forEach((file) => formData.append('uploads', file));
   return apiFetch<{ results: Array<Record<string, string | boolean>> }>('/api/v1/resumes/bulk', { method: 'POST', body: formData });
+}
+
+export async function fetchResumePreview(resumeId: string) {
+  const token = getStoredToken();
+  const response = await fetch(`${apiBaseUrl}/api/v1/resumes/${encodeURIComponent(resumeId)}/content`, {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+  if (!response.ok) {
+    const payload = await response.json().catch(() => null);
+    throw new Error(payload?.detail ?? 'Unable to load the resume preview.');
+  }
+  return response.blob();
 }
 
 export async function fetchCommandCentre() {

@@ -11,3 +11,5 @@
 - Added Oracle candidate ownership and HR Executive visibility enforcement across resume intelligence and related workflows.
 - Added GitHub Actions CI for frontend and backend validation.
 - Prevented duplicate Oracle career applications for the same candidate and role.
+- Added private PDF.js resume previews with page navigation and removed the unused Blob dependency.
+- Runtime dependency audit now reports zero production vulnerabilities.

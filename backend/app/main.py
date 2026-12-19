@@ -14,6 +14,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from .config import get_settings
 from .db import get_db
@@ -52,8 +53,17 @@ def restrict_candidate_scope(statement, claims: dict):
     return statement
 
 
+def profile_response(candidate: Candidate) -> CandidateProfileResponse:
+    response = CandidateProfileResponse.model_validate(candidate)
+    resume = candidate.resumes[0] if candidate.resumes else None
+    response.resume_id = resume.id if resume else None
+    response.resume_filename = resume.original_filename if resume else None
+    response.resume_mime_type = resume.mime_type if resume else None
+    return response
+
+
 async def get_visible_candidate(candidate_id: UUID, claims: dict, db: AsyncSession) -> Candidate | None:
-    statement = restrict_candidate_scope(select(Candidate).where(Candidate.id == candidate_id), claims)
+    statement = restrict_candidate_scope(select(Candidate).options(selectinload(Candidate.resumes)).where(Candidate.id == candidate_id), claims)
     return await db.scalar(statement)
 
 
@@ -129,10 +139,10 @@ async def public_career_upload(payload: PublicResumeUpload, db: AsyncSession = D
 
 @app.get('/api/v1/candidates/search', response_model=SearchResponse)
 async def search_candidates(query: str | None = None, skill: str | None = None, min_experience: int | None = Query(default=None, ge=0, le=80), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> SearchResponse:
-    statement = restrict_candidate_scope(candidate_search_query(query, None, skill, min_experience), claims)
+    statement = restrict_candidate_scope(candidate_search_query(query, None, skill, min_experience).options(selectinload(Candidate.resumes)), claims)
     result = await db.execute(statement)
     items = list(result.scalars().all())
-    return SearchResponse(items=[CandidateProfileResponse.model_validate(item) for item in items], total=len(items))
+    return SearchResponse(items=[profile_response(item) for item in items], total=len(items))
 
 
 @app.get('/api/v1/candidates/{candidate_id}', response_model=CandidateProfileResponse)
@@ -140,7 +150,7 @@ async def get_candidate(candidate_id: UUID, claims: dict = Depends(require_hr), 
     candidate = await get_visible_candidate(candidate_id, claims, db)
     if candidate is None:
         raise HTTPException(status_code=404, detail='Candidate not found.')
-    return CandidateProfileResponse.model_validate(candidate)
+    return profile_response(candidate)
 
 
 @app.patch('/api/v1/candidates/{candidate_id}', response_model=CandidateProfileResponse)
@@ -158,7 +168,7 @@ async def update_candidate(candidate_id: UUID, payload: CandidateUpdate, claims:
     candidate.extraction_review_required = False
     await db.commit()
     await db.refresh(candidate)
-    return CandidateProfileResponse.model_validate(candidate)
+    return profile_response(candidate)
 
 
 @app.post('/api/v1/resumes')

@@ -28,7 +28,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [TODO] Add Oracle staff-account/role registry or formally keep Vercel auth as the JWT issuer; task assignee validation depends on this identity source.
 - [TODO] Link career applications, candidate profiles, resume records and application history transactionally.
 - [DONE] Prevent duplicate candidate applications for the same role at API and database levels.
-- [TODO] Add paginated search, PDF.js preview and profile review/edit workflow.
+- [IN PROGRESS] Add paginated search, PDF.js preview and profile review/edit workflow; authenticated PDF.js preview is complete, pagination/profile review remain.
 - [TODO] Add matching UI with score components and missing skills.
 - [TODO] Add client submission response workflow and duplicate submission prevention UI.
 

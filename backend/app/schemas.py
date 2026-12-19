@@ -22,6 +22,9 @@ class CandidateProfileResponse(BaseModel):
     extraction_review_required: bool
     extraction_warnings: str | None
     availability_status: str | None
+    resume_id: UUID | None = None
+    resume_filename: str | None = None
+    resume_mime_type: str | None = None
     created_at: datetime
 
 
