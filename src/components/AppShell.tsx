@@ -50,8 +50,8 @@ export function AppShell() {
         <div className="min-w-0 flex-1">
           <header className="mb-8 flex flex-col gap-4 text-white md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/65">Beyond ClosingGap Pvt Ltd</p>
-              <h1 className="mt-2 text-2xl font-semibold">Recruitment Tracker</h1>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/65">Recruitment operations</p>
+              <h1 className="mt-2 text-2xl font-semibold lowercase">truhyre</h1>
             </div>
             <div className="flex items-center gap-3">
               <label className="relative hidden sm:block">

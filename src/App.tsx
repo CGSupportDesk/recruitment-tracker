@@ -14,7 +14,7 @@ import { SetupRequired } from './pages/SetupRequired';
 function LoadingScreen() {
   return (
     <div className="grid min-h-screen place-items-center bg-canvas">
-      <div className="rounded-lg bg-white px-5 py-4 text-sm font-semibold text-slate-600 shadow-soft">Loading Closing Gap...</div>
+      <div className="rounded-lg bg-white px-5 py-4 text-sm font-semibold text-slate-600 shadow-soft">Loading truhyre...</div>
     </div>
   );
 }
@@ -107,7 +107,6 @@ export default function App() {
           path="/settings"
           element={
             <SettingsPage
-              email={profile?.email}
               profile={profile}
               onLogout={() => {
                 setIsAuthenticated(false);

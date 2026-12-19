@@ -1,0 +1,57 @@
+import bcrypt from 'bcryptjs';
+import { db, handleApiError, methodNotAllowed, readBody, requireAdmin, send, type ApiRequest, type ApiResponse, type UserRole } from '../_shared.js';
+
+const roles: UserRole[] = ['admin', 'hr_lead', 'hr_executive'];
+
+function publicUser(row: Record<string, unknown>) {
+  const user = { ...row };
+  delete user.password_hash;
+  delete user.email;
+  return user;
+}
+
+export default async function handler(req: ApiRequest, res: ApiResponse) {
+  try {
+    requireAdmin(req);
+    const sql = db();
+
+    if (req.method === 'GET') {
+      const rows = await sql.query(
+        'select id, username, full_name, role, created_at, updated_at from public.profiles order by created_at asc',
+      );
+      return send(res, 200, { users: rows });
+    }
+
+    if (req.method === 'POST') {
+      const body = readBody<{ username?: string; full_name?: string; password?: string; role?: UserRole }>(req);
+      const username = body.username?.trim().toLowerCase();
+      const fullName = body.full_name?.trim();
+      const password = body.password;
+
+      if (!username || !fullName || !password || !body.role) {
+        return send(res, 400, { error: 'Full name, username, password, and role are required.' });
+      }
+      if (!/^[a-z0-9._-]+$/.test(username)) {
+        return send(res, 400, { error: 'Username may contain only lowercase letters, numbers, dots, underscores, and hyphens.' });
+      }
+      if (!roles.includes(body.role)) {
+        return send(res, 400, { error: 'Invalid user role.' });
+      }
+
+      const passwordHash = await bcrypt.hash(password, 12);
+      const rows = await sql.query(
+        'insert into public.profiles (username, full_name, password_hash, role) values ($1, $2, $3, $4) returning id, username, full_name, role, created_at, updated_at',
+        [username, fullName, passwordHash, body.role],
+      );
+      return send(res, 201, { user: publicUser(rows[0]) });
+    }
+
+    return methodNotAllowed(res);
+  } catch (reason) {
+    const message = reason instanceof Error ? reason.message : '';
+    if (message.includes('duplicate key') || message.includes('profiles_username_lower_idx')) {
+      return send(res, 409, { error: 'That username is already in use.' });
+    }
+    handleApiError(res, reason);
+  }
+}

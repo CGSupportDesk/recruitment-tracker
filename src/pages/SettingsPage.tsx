@@ -1,13 +1,47 @@
-import { LogOut, ShieldCheck } from 'lucide-react';
-import { logout, type AuthProfile } from '../lib/apiClient';
+import { useEffect, useState, type FormEvent } from 'react';
+import { LogOut, ShieldCheck, UserPlus } from 'lucide-react';
+import { createUser, fetchUsers, logout, type AuthProfile, type ManagedUser } from '../lib/apiClient';
 
 interface SettingsPageProps {
-  email?: string;
   profile: AuthProfile | null;
   onLogout: () => void;
 }
 
-export function SettingsPage({ email, profile, onLogout }: SettingsPageProps) {
+const roleLabels: Record<AuthProfile['role'], string> = {
+  admin: 'Admin',
+  hr_lead: 'HR Lead',
+  hr_executive: 'HR Executive',
+};
+
+export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
+  const [users, setUsers] = useState<ManagedUser[]>([]);
+  const [form, setForm] = useState({ full_name: '', username: '', password: '', role: 'hr_executive' as AuthProfile['role'] });
+  const [message, setMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (profile?.role !== 'admin') return;
+    void fetchUsers().then((result) => setUsers(result.users)).catch((reason) => setError(reason instanceof Error ? reason.message : 'Unable to load users.'));
+  }, [profile?.role]);
+
+  async function submitUser(event: FormEvent) {
+    event.preventDefault();
+    setSaving(true);
+    setError(null);
+    setMessage(null);
+    try {
+      const result = await createUser(form);
+      setUsers((current) => [...current, result.user]);
+      setForm({ full_name: '', username: '', password: '', role: 'hr_executive' });
+      setMessage(`User ${result.user.username} created.`);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Unable to create user.');
+    } finally {
+      setSaving(false);
+    }
+  }
+
   return (
     <div className="grid gap-6 xl:grid-cols-2">
       <section className="glass-panel p-6">
@@ -23,11 +57,11 @@ export function SettingsPage({ email, profile, onLogout }: SettingsPageProps) {
         <div className="mt-6 grid gap-3">
           <div className="rounded-lg bg-slate-50 p-4">
             <div className="label">Signed in as</div>
-            <div className="mt-1 font-semibold">{email}</div>
+            <div className="mt-1 font-semibold">{profile?.username}</div>
           </div>
           <div className="rounded-lg bg-slate-50 p-4">
             <div className="label">Role</div>
-            <div className="mt-1 font-semibold">{profile?.role ?? 'staff'}</div>
+            <div className="mt-1 font-semibold">{profile?.role ? roleLabels[profile.role] : '-'}</div>
           </div>
         </div>
         <button
@@ -41,6 +75,26 @@ export function SettingsPage({ email, profile, onLogout }: SettingsPageProps) {
           Sign out
         </button>
       </section>
+      {profile?.role === 'admin' && (
+        <section className="glass-panel p-6 xl:col-span-2">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-600 text-white"><UserPlus size={20} /></div>
+            <div>
+              <h2 className="font-semibold">User management</h2>
+              <p className="text-sm text-slate-500">Admin-controlled usernames, passwords, names, and access levels.</p>
+            </div>
+          </div>
+          <form onSubmit={submitUser} className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <label><span className="label">Full name</span><input className="field mt-1" value={form.full_name} onChange={(event) => setForm({ ...form, full_name: event.target.value })} required /></label>
+            <label><span className="label">Username</span><input className="field mt-1" value={form.username} onChange={(event) => setForm({ ...form, username: event.target.value })} required /></label>
+            <label><span className="label">Password</span><input className="field mt-1" type="password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} required /></label>
+            <label><span className="label">Access level</span><select className="field mt-1" value={form.role} onChange={(event) => setForm({ ...form, role: event.target.value as AuthProfile['role'] })}><option value="hr_lead">HR Lead</option><option value="hr_executive">HR Executive</option><option value="admin">Admin</option></select></label>
+            <div className="md:col-span-2 xl:col-span-4"><button className="btn-primary" disabled={saving}><UserPlus size={16} />{saving ? 'Creating user...' : 'Create user'}</button></div>
+          </form>
+          {(error || message) && <div className={`mt-4 rounded-md px-3 py-2 text-sm ${error ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'}`}>{error ?? message}</div>}
+          <div className="mt-6 overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-400"><th className="px-3 py-3">Full name</th><th className="px-3 py-3">Username</th><th className="px-3 py-3">Access level</th></tr></thead><tbody>{users.map((user) => <tr key={user.id} className="border-b border-slate-50"><td className="px-3 py-3 font-semibold">{user.full_name}</td><td className="px-3 py-3">{user.username}</td><td className="px-3 py-3">{roleLabels[user.role]}</td></tr>)}</tbody></table></div>
+        </section>
+      )}
       <section className="glass-panel p-6">
         <h2 className="font-semibold">Deployment</h2>
         <div className="mt-4 space-y-4 text-sm leading-6 text-slate-600">

@@ -15,10 +15,12 @@ export type ApiResponse = {
 
 type JwtProfile = {
   id: string;
-  email: string;
+  username: string;
   full_name: string | null;
-  role: 'admin' | 'staff';
+  role: 'admin' | 'hr_lead' | 'hr_executive';
 };
+
+export type UserRole = JwtProfile['role'];
 
 export const isConfigured = Boolean(process.env.DATABASE_URL && process.env.JWT_SECRET);
 
@@ -66,9 +68,17 @@ export function requireAuth(req: ApiRequest): JwtProfile {
   return jwt.verify(token, process.env.JWT_SECRET) as JwtProfile;
 }
 
+export function requireAdmin(req: ApiRequest) {
+  const profile = requireAuth(req);
+  if (profile.role !== 'admin') {
+    throw new Error('Admin access required.');
+  }
+  return profile;
+}
+
 export function handleApiError(res: ApiResponse, reason: unknown) {
   const message = reason instanceof Error ? reason.message : 'Unexpected server error.';
-  const status = message === 'Authentication required.' ? 401 : 500;
+  const status = ['Authentication required.', 'Admin access required.'].includes(message) ? (message === 'Admin access required.' ? 403 : 401) : 500;
   send(res, status, { error: message });
 }
 

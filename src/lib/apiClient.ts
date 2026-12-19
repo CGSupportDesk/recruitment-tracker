@@ -1,10 +1,10 @@
-const tokenKey = 'closing-gap-session-token';
+const tokenKey = 'truhyre-session-token';
 
 export interface AuthProfile {
   id: string;
-  email: string;
+  username: string;
   full_name: string | null;
-  role: 'admin' | 'staff';
+  role: 'admin' | 'hr_lead' | 'hr_executive';
 }
 
 export interface AuthSession {
@@ -49,13 +49,33 @@ export async function checkApiHealth() {
   return apiFetch<{ configured: boolean; provider: 'neon' }>('/api/health');
 }
 
-export async function login(email: string, password: string) {
+export async function login(username: string, password: string) {
   const session = await apiFetch<AuthSession>('/api/auth/login', {
     method: 'POST',
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify({ username, password }),
   });
   storeToken(session.token);
   return session;
+}
+
+export interface ManagedUser {
+  id: string;
+  username: string;
+  full_name: string;
+  role: AuthProfile['role'];
+  created_at: string;
+  updated_at: string;
+}
+
+export async function fetchUsers() {
+  return apiFetch<{ users: ManagedUser[] }>('/api/users');
+}
+
+export async function createUser(payload: { username: string; full_name: string; password: string; role: Exclude<AuthProfile['role'], 'admin'> | 'admin' }) {
+  return apiFetch<{ user: ManagedUser }>('/api/users', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
 }
 
 export async function getCurrentProfile() {

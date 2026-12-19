@@ -1,10 +1,10 @@
-# Closing Gap Recruitment Tracker
+# truhyre
 
 Internal recruitment tracker for Beyond ClosingGap Private Limited. Built with React, TypeScript, Vite, Tailwind CSS, Lucide React, Recharts, Neon Postgres, and Vercel serverless API routes.
 
 ## What is included
 
-- Protected email/password login through the app's Vercel API.
+- Protected username/password login through the app's Vercel API.
 - Clients, roles, and candidate submissions stored in Neon Postgres.
 - Server-side database access through `DATABASE_URL`; the browser never receives the Neon connection string.
 - Automatic role aging and completion-date freezing for Filled, Closed, and Cancelled roles.
@@ -67,7 +67,7 @@ npx vercel dev
 - The app uses Vercel API routes in `api/` for all database reads and writes.
 - `DATABASE_URL` and `JWT_SECRET` must be Vercel environment variables.
 - Auth is app-managed with bcrypt password hashes in the `profiles` table and signed 12-hour JWT sessions.
-- Create staff users manually by inserting rows into `profiles` with a bcrypt hash.
+- Admins create users with an assigned username, password, full name, and role (`admin`, `hr_lead`, or `hr_executive`).
 - The app never displays internal role IDs or candidate IDs.
 
 ## Validation checklist

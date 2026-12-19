@@ -2,7 +2,7 @@ export type ClientStatus = 'Active' | 'Inactive' | 'On Hold';
 export type RolePriority = 'Low' | 'Medium' | 'High' | 'Urgent';
 export type RoleStatus = 'Open' | 'In Progress' | 'On Hold' | 'Filled' | 'Closed' | 'Cancelled';
 export type CandidateStatus = 'Pending' | 'Selected' | 'Rejected';
-export type StaffRole = 'admin' | 'staff';
+export type StaffRole = 'admin' | 'hr_lead' | 'hr_executive';
 
 export interface Client {
   id: string;
@@ -48,7 +48,7 @@ export interface CandidateSubmission {
 
 export interface Profile {
   id: string;
-  email: string;
+  username: string;
   full_name: string | null;
   role: StaffRole;
   created_at: string;
