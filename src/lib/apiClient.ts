@@ -1,4 +1,5 @@
 const tokenKey = 'truhyre-session-token';
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '');
 
 export interface AuthProfile {
   id: string;
@@ -28,14 +29,14 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
   const token = getStoredToken();
   const headers = new Headers(options.headers);
 
-  if (!headers.has('Content-Type') && options.body) {
+  if (!headers.has('Content-Type') && options.body && !(options.body instanceof FormData)) {
     headers.set('Content-Type', 'application/json');
   }
   if (token) {
     headers.set('Authorization', `Bearer ${token}`);
   }
 
-  const response = await fetch(path, { ...options, headers });
+  const response = await fetch(`${apiBaseUrl}${path}`, { ...options, headers });
   const payload = await response.json().catch(() => null);
 
   if (!response.ok) {
@@ -106,6 +107,51 @@ export async function uploadResume(file: File) {
 
 export async function submitCareerApplication(payload: { role_id: string; candidate_name: string; candidate_email: string; candidate_phone: string; resume_url: string }) {
   return apiFetch('/api/careers', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export interface OracleCandidateProfile {
+  id: string;
+  full_name: string | null;
+  email: string | null;
+  phone: string | null;
+  location: string | null;
+  skills: string | null;
+  experience_years: number | null;
+  job_titles: string | null;
+  previous_companies: string | null;
+  education: string | null;
+  certifications: string | null;
+  keywords: string | null;
+  extraction_status: string;
+  extraction_review_required: boolean;
+  extraction_warnings: string | null;
+  created_at: string;
+}
+
+export async function searchOracleCandidates(params: { query?: string; skill?: string; min_experience?: string }) {
+  const search = new URLSearchParams();
+  if (params.query) search.set('query', params.query);
+  if (params.skill) search.set('skill', params.skill);
+  if (params.min_experience) search.set('min_experience', params.min_experience);
+  return apiFetch<{ items: OracleCandidateProfile[]; total: number }>(`/api/v1/candidates/search?${search.toString()}`);
+}
+
+export async function uploadOracleResumes(files: FileList | File[]) {
+  const formData = new FormData();
+  Array.from(files).forEach((file) => formData.append('uploads', file));
+  return apiFetch<{ results: Array<Record<string, string | boolean>> }>('/api/v1/resumes/bulk', { method: 'POST', body: formData });
+}
+
+export async function fetchCommandCentre() {
+  return apiFetch<{
+    date: string;
+    tasks: Array<{ id: string; title: string; task_type: string; due_at: string | null; status: string; notes: string | null }>;
+    overdue_tasks: Array<{ id: string; title: string; due_at: string | null }>;
+    scheduled_interviews: Array<{ application_id: string; candidate_id: string; candidate_name: string | null; status: string; interview_date: string }>;
+    pending_calls: Array<{ id: string; title: string; task_type: string; due_at: string | null }>;
+    performance: { open_tasks: number; overdue_tasks: number; assigned_candidates: number; completed_tasks_today: number; submissions_today: number };
+    scope: string;
+  }>('/api/v1/command-centre');
 }
 
 export async function getCurrentProfile() {

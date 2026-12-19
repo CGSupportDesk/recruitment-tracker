@@ -1,0 +1,25 @@
+from functools import lru_cache
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file='.env', extra='ignore')
+
+    database_url: str = Field(alias='DATABASE_URL')
+    redis_url: str = Field(default='redis://localhost:6379/0', alias='REDIS_URL')
+    jwt_secret: str = Field(alias='JWT_SECRET')
+    resume_storage_root: str = Field(default='/var/lib/truhyre/resumes', alias='RESUME_STORAGE_ROOT')
+    max_resume_bytes: int = Field(default=10 * 1024 * 1024, alias='MAX_RESUME_BYTES')
+    frontend_origins: str = Field(default='', alias='FRONTEND_ORIGINS')
+    api_public_url: str = Field(default='', alias='API_PUBLIC_URL')
+
+    @property
+    def cors_origins(self) -> list[str]:
+        return [origin.strip() for origin in self.frontend_origins.split(',') if origin.strip()]
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

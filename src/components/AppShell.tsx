@@ -9,6 +9,8 @@ import {
   Settings,
   UserRound,
   CalendarCheck,
+  FileSearch,
+  Gauge,
 } from 'lucide-react';
 import { NavLink, Outlet } from 'react-router-dom';
 import type { AuthProfile } from '../lib/apiClient';
@@ -18,6 +20,8 @@ const navItems = [
   { label: 'Clients', to: '/clients', icon: Building2 },
   { label: 'Roles', to: '/roles', icon: BriefcaseBusiness },
   { label: 'Candidates', to: '/candidates', icon: UserRound },
+  { label: 'Resume DB', to: '/resume-database', icon: FileSearch },
+  { label: 'Command', to: '/command-centre', icon: Gauge },
   { label: 'Reports', to: '/reports', icon: FileText },
   { label: 'Settings', to: '/settings', icon: Settings },
 ];

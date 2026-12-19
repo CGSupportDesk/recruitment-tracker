@@ -1,0 +1,40 @@
+# truhyre Oracle backend
+
+This service is designed to run on an Oracle Always Free ARM VM. PostgreSQL and Redis run privately on the VM; the API is the only public application service. Resumes are stored under `RESUME_STORAGE_ROOT` on an attached block volume and are served only through authenticated API requests.
+
+## Local run
+
+```bash
+cp .env.example .env
+docker compose up -d --build
+```
+
+Apply `migrations/001_resume_search.sql` with a migration runner or the PostgreSQL client before using the API.
+
+## Resume processing
+
+`POST /api/v1/resumes` accepts PDF and DOCX uploads up to the configured size limit. The API stores the original file, fingerprints it with SHA-256, creates a queued candidate record, and sends a Celery job to Redis. The worker extracts text with PyMuPDF or python-docx, fills only fields it can identify, and marks the profile for HR review when extraction is uncertain.
+
+`POST /api/v1/resumes/bulk` processes a batch with per-file results; one invalid file does not abort the rest.
+
+## Search
+
+The migration creates a generated PostgreSQL `tsvector`, a GIN full-text index, trigram name search, and normalized email/phone indexes. Search is executed in PostgreSQL and returns at most 100 candidates per request.
+
+## Matching, submissions, tasks, and communication history
+
+- `POST /api/v1/roles` creates a role and returns up to 50 explainable recommendations. Each result includes a score broken into skills, experience, job title, location, and qualifications, plus matched skills, missing skills, availability, and review warnings. It never submits a candidate automatically.
+- `GET /api/v1/roles/{role_id}/matches` recomputes ranked recommendations for a role.
+- `POST /api/v1/client-submissions` records the candidate, role, client, recruiter, summary, and resume. A database unique constraint returns `409` for a repeated candidate-role submission.
+- `GET/POST/PATCH /api/v1/tasks` supports daily recruiter task lists, due dates, status, and HR Lead reassignment.
+- `GET/POST /api/v1/communications` stores call, WhatsApp, email, meeting, and internal note history with direction, summary, and last-contact timestamps.
+
+These APIs are intentionally separate from automatic sending. Communication records are stored now; WhatsApp and email delivery can be added later behind explicit provider integrations.
+
+## Production requirements
+
+- Put PostgreSQL, Redis, and the resume volume on private VM storage; expose only the reverse proxy.
+- Set a long random `JWT_SECRET`, a non-default PostgreSQL password, and a restricted `FRONTEND_ORIGINS` value.
+- Put the API behind HTTPS (Caddy is included as the intended reverse-proxy pattern).
+- Back up the PostgreSQL data volume and resume directory separately. The Always Free VM is not a backup strategy by itself.
+- Set the Vercel project variable `VITE_API_BASE_URL` to the HTTPS API origin only after the Oracle API is healthy.

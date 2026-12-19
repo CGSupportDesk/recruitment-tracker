@@ -7,6 +7,8 @@ import { ClientsPage } from './pages/ClientsPage';
 import { CandidatesPage } from './pages/CandidatesPage';
 import { CareersPage } from './pages/CareersPage';
 import { AttendancePage } from './pages/AttendancePage';
+import { ResumeDatabasePage } from './pages/ResumeDatabasePage';
+import { CommandCentrePage } from './pages/CommandCentrePage';
 import { DashboardPage } from './pages/DashboardPage';
 import { LoginPage } from './pages/LoginPage';
 import { ReportsPage } from './pages/ReportsPage';
@@ -100,6 +102,8 @@ export default function App() {
           }
         />
         <Route path="/candidates" element={<DataBoundary loading={data.loading} error={data.error}><CandidatesPage candidates={data.candidates} roles={data.roles} role={profile?.role ?? 'hr_executive'} updateCandidate={data.actions.updateCandidate} /></DataBoundary>} />
+        <Route path="/resume-database" element={<ResumeDatabasePage />} />
+        <Route path="/command-centre" element={<CommandCentrePage />} />
         {(profile?.role === 'admin' || profile?.role === 'hr_lead') && <Route path="/attendance" element={<AttendancePage />} />}
         <Route
           path="/reports"

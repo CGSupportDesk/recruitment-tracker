@@ -1,0 +1,255 @@
+import hashlib
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from uuid import UUID, uuid4
+
+import jwt
+from fastapi import Depends, FastAPI, File, HTTPException, Query, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from .config import get_settings
+from .db import get_db
+from .models import Candidate, ClientSubmission, Communication, RecruiterTask, Resume, Role
+from .schemas import CandidateProfileResponse, CandidateUpdate, ClientSubmissionCreate, CommunicationCreate, MatchExplanation, RoleCreate, SearchResponse, TaskCreate, TaskUpdate
+from .services.matching import explain_match
+from .services.search import candidate_search_query
+from .services.storage import ALLOWED_EXTENSIONS, save_resume, validate_filename
+from .worker import process_resume
+
+app = FastAPI(title='truhyre Oracle API', version='1.0.0')
+settings = get_settings()
+app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True, allow_methods=['GET', 'POST', 'PATCH'], allow_headers=['Authorization', 'Content-Type'])
+bearer = HTTPBearer(auto_error=False)
+
+
+def current_claims(credentials: HTTPAuthorizationCredentials | None = Depends(bearer)) -> dict:
+    if credentials is None:
+        raise HTTPException(status_code=401, detail='Authentication required.')
+    try:
+        return jwt.decode(credentials.credentials, settings.jwt_secret, algorithms=['HS256'])
+    except jwt.PyJWTError as exc:
+        raise HTTPException(status_code=401, detail='Invalid or expired session.') from exc
+
+
+def require_hr(claims: dict = Depends(current_claims)) -> dict:
+    if claims.get('role') not in {'admin', 'hr_lead', 'hr_executive'}:
+        raise HTTPException(status_code=403, detail='HR access required.')
+    return claims
+
+
+@app.get('/health')
+async def health() -> dict[str, str]:
+    return {'status': 'ok', 'service': 'truhyre-oracle-api'}
+
+
+@app.get('/api/v1/candidates/search', response_model=SearchResponse)
+async def search_candidates(query: str | None = None, skill: str | None = None, min_experience: int | None = Query(default=None, ge=0, le=80), _: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> SearchResponse:
+    statement = candidate_search_query(query, None, skill, min_experience)
+    result = await db.execute(statement)
+    items = list(result.scalars().all())
+    return SearchResponse(items=[CandidateProfileResponse.model_validate(item) for item in items], total=len(items))
+
+
+@app.get('/api/v1/candidates/{candidate_id}', response_model=CandidateProfileResponse)
+async def get_candidate(candidate_id: UUID, _: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> CandidateProfileResponse:
+    candidate = await db.get(Candidate, candidate_id)
+    if candidate is None:
+        raise HTTPException(status_code=404, detail='Candidate not found.')
+    return CandidateProfileResponse.model_validate(candidate)
+
+
+@app.patch('/api/v1/candidates/{candidate_id}', response_model=CandidateProfileResponse)
+async def update_candidate(candidate_id: UUID, payload: CandidateUpdate, _: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> CandidateProfileResponse:
+    candidate = await db.get(Candidate, candidate_id)
+    if candidate is None:
+        raise HTTPException(status_code=404, detail='Candidate not found.')
+    values = payload.model_dump(exclude_unset=True)
+    if 'email' in values:
+        values['email_normalized'] = values['email'].strip().lower() if values['email'] else None
+    if 'phone' in values:
+        values['phone_normalized'] = ''.join(char for char in (values['phone'] or '') if char.isdigit()) or None
+    for key, value in values.items():
+        setattr(candidate, key, value)
+    candidate.extraction_review_required = False
+    await db.commit()
+    await db.refresh(candidate)
+    return CandidateProfileResponse.model_validate(candidate)
+
+
+@app.post('/api/v1/resumes')
+async def upload_resume(upload: UploadFile = File(...), _: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
+    filename = upload.filename or 'resume'
+    validate_filename(filename, upload.content_type)
+    raw = await upload.read(settings.max_resume_bytes + 1)
+    if len(raw) > settings.max_resume_bytes:
+        raise HTTPException(status_code=413, detail='Resume exceeds the configured size limit.')
+    fingerprint = hashlib.sha256(raw).hexdigest()
+    await upload.seek(0)
+    existing = await db.scalar(select(Candidate).where(Candidate.resume_fingerprint == fingerprint))
+    if existing:
+        return {'duplicate': True, 'candidate_id': str(existing.id), 'message': 'This resume already exists in the candidate database.'}
+    candidate = Candidate(resume_fingerprint=fingerprint, extraction_status='queued')
+    db.add(candidate)
+    await db.flush()
+    storage_key, _, size, mime_type = await save_resume(upload, candidate.id)
+    db.add(Resume(candidate_id=candidate.id, original_filename=filename, storage_key=storage_key, mime_type=mime_type, size_bytes=size, fingerprint=fingerprint))
+    await db.commit()
+    process_resume.delay(str(candidate.id), storage_key)
+    return {'candidate_id': str(candidate.id), 'status': 'queued', 'duplicate': False}
+
+
+@app.post('/api/v1/resumes/bulk')
+async def upload_resumes_bulk(uploads: list[UploadFile] = File(...), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
+    results: list[dict[str, str | bool]] = []
+    for upload in uploads:
+        try:
+            result = await upload_resume(upload, claims, db)
+            results.append(result)
+        except (HTTPException, ValueError) as exc:
+            results.append({'filename': upload.filename or 'resume', 'error': str(exc.detail if isinstance(exc, HTTPException) else exc)})
+    return {'results': results}
+
+
+@app.get('/api/v1/resumes/{resume_id}/content')
+async def resume_content(resume_id: UUID, _: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> FileResponse:
+    resume = await db.get(Resume, resume_id)
+    if resume is None:
+        raise HTTPException(status_code=404, detail='Resume not found.')
+    root = Path(settings.resume_storage_root).resolve()
+    path = (root / resume.storage_key).resolve()
+    if root not in path.parents or not path.is_file():
+        raise HTTPException(status_code=404, detail='Resume file not found.')
+    return FileResponse(path, media_type=resume.mime_type, filename=resume.original_filename, headers={'Accept-Ranges': 'bytes', 'Cache-Control': 'private, no-store'})
+
+
+@app.post('/api/v1/roles')
+async def create_role(payload: RoleCreate, _: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
+    role = Role(**payload.model_dump())
+    db.add(role)
+    await db.flush()
+    candidates = list((await db.execute(select(Candidate).where(Candidate.extraction_status == 'complete'))).scalars().all())
+    recommendations = []
+    for candidate in candidates:
+        match = explain_match(candidate, role)
+        recommendations.append(MatchExplanation(candidate_id=candidate.id, candidate_name=candidate.full_name, score=match.score, components=match.components, matched_skills=match.matched_skills, missing_skills=match.missing_skills, reasons=match.reasons, availability=candidate.availability_status))
+    await db.commit()
+    recommendations.sort(key=lambda item: item.score, reverse=True)
+    return {'role_id': role.id, 'recommendations': recommendations[:50]}
+
+
+@app.get('/api/v1/roles/{role_id}/matches', response_model=list[MatchExplanation])
+async def role_matches(role_id: UUID, _: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> list[MatchExplanation]:
+    role = await db.get(Role, role_id)
+    if role is None:
+        raise HTTPException(status_code=404, detail='Role not found.')
+    candidates = list((await db.execute(select(Candidate).where(Candidate.extraction_status == 'complete'))).scalars().all())
+    results = [
+        MatchExplanation(candidate_id=candidate.id, candidate_name=candidate.full_name, score=(match := explain_match(candidate, role)).score, components=match.components, matched_skills=match.matched_skills, missing_skills=match.missing_skills, reasons=match.reasons, availability=candidate.availability_status)
+        for candidate in candidates
+    ]
+    return sorted(results, key=lambda item: item.score, reverse=True)[:100]
+
+
+@app.post('/api/v1/client-submissions')
+async def create_client_submission(payload: ClientSubmissionCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
+    submission = ClientSubmission(**payload.model_dump(), submitted_by=UUID(claims['id']))
+    db.add(submission)
+    try:
+        await db.commit()
+    except IntegrityError as exc:
+        await db.rollback()
+        raise HTTPException(status_code=409, detail='This candidate has already been submitted for this role.') from exc
+    return {'id': submission.id, 'status': submission.response_status}
+
+
+@app.get('/api/v1/client-submissions')
+async def list_client_submissions(candidate_id: UUID | None = None, role_id: UUID | None = None, _: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> list[dict]:
+    statement = select(ClientSubmission).order_by(ClientSubmission.submitted_at.desc())
+    if candidate_id: statement = statement.where(ClientSubmission.candidate_id == candidate_id)
+    if role_id: statement = statement.where(ClientSubmission.role_id == role_id)
+    return [
+        {'id': item.id, 'candidate_id': item.candidate_id, 'role_id': item.role_id, 'client_id': item.client_id, 'submitted_by': item.submitted_by, 'submitted_at': item.submitted_at, 'candidate_summary': item.candidate_summary, 'client_response': item.client_response, 'response_status': item.response_status}
+        for item in (await db.execute(statement)).scalars().all()
+    ]
+
+
+@app.get('/api/v1/tasks')
+async def list_tasks(status: str | None = None, _: dict = Depends(require_hr), claims: dict = Depends(current_claims), db: AsyncSession = Depends(get_db)) -> list[RecruiterTask]:
+    statement = select(RecruiterTask).order_by(RecruiterTask.due_at.asc().nulls_last())
+    if claims.get('role') == 'hr_executive': statement = statement.where(RecruiterTask.assignee_id == UUID(claims['id']))
+    if status: statement = statement.where(RecruiterTask.status == status)
+    return list((await db.execute(statement)).scalars().all())
+
+
+@app.post('/api/v1/tasks')
+async def create_task(payload: TaskCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> RecruiterTask:
+    task = RecruiterTask(**payload.model_dump(), created_by=UUID(claims['id']))
+    db.add(task)
+    await db.commit()
+    await db.refresh(task)
+    return task
+
+
+@app.patch('/api/v1/tasks/{task_id}')
+async def update_task(task_id: UUID, payload: TaskUpdate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> RecruiterTask:
+    task = await db.get(RecruiterTask, task_id)
+    if task is None: raise HTTPException(status_code=404, detail='Task not found.')
+    if claims.get('role') == 'hr_executive' and task.assignee_id != UUID(claims['id']): raise HTTPException(status_code=403, detail='You can only update your own tasks.')
+    for key, value in payload.model_dump(exclude_unset=True).items(): setattr(task, key, value)
+    await db.commit()
+    await db.refresh(task)
+    return task
+
+
+@app.get('/api/v1/communications')
+async def list_communications(candidate_id: UUID | None = None, client_id: UUID | None = None, _: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> list[Communication]:
+    statement = select(Communication).order_by(Communication.contact_at.desc())
+    if candidate_id: statement = statement.where(Communication.candidate_id == candidate_id)
+    if client_id: statement = statement.where(Communication.client_id == client_id)
+    return list((await db.execute(statement)).scalars().all())
+
+
+@app.post('/api/v1/communications')
+async def create_communication(payload: CommunicationCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> Communication:
+    if not payload.candidate_id and not payload.client_id: raise HTTPException(status_code=400, detail='A candidate or client is required.')
+    communication = Communication(**payload.model_dump(), created_by=UUID(claims['id']))
+    db.add(communication)
+    await db.commit()
+    await db.refresh(communication)
+    return communication
+
+
+@app.get('/api/v1/command-centre')
+async def command_centre(claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
+    """Return the signed-in recruiter's daily work queue and measurable activity."""
+    user_id = UUID(claims['id'])
+    now = datetime.now(timezone.utc)
+    day_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    day_end = day_start + timedelta(days=1)
+    task_scope = select(RecruiterTask).where(RecruiterTask.assignee_id == user_id, RecruiterTask.status != 'Completed').order_by(RecruiterTask.due_at.asc().nulls_last())
+    tasks = list((await db.execute(task_scope)).scalars().all())
+    interview_scope = select(Application, Candidate).join(Candidate, Application.candidate_id == Candidate.id).where(Application.assigned_to == user_id, Application.interview_date >= day_start.date(), Application.interview_date < day_end.date()).order_by(Application.interview_date.asc())
+    interviews = [
+        {'application_id': application.id, 'candidate_id': candidate.id, 'candidate_name': candidate.full_name, 'status': application.status, 'interview_date': application.interview_date}
+        for application, candidate in (await db.execute(interview_scope)).all()
+    ]
+    completed_today = await db.scalar(select(func.count()).select_from(RecruiterTask).where(RecruiterTask.assignee_id == user_id, RecruiterTask.status == 'Completed', RecruiterTask.updated_at >= day_start, RecruiterTask.updated_at < day_end)) or 0
+    assigned_candidates = await db.scalar(select(func.count()).select_from(Application).where(Application.assigned_to == user_id, Application.status.not_in(['Rejected', 'Selected']))) or 0
+    submissions_today = await db.scalar(select(func.count()).select_from(ClientSubmission).where(ClientSubmission.submitted_by == user_id, ClientSubmission.submitted_at >= day_start, ClientSubmission.submitted_at < day_end)) or 0
+    overdue = [task for task in tasks if task.due_at and task.due_at < now]
+    def serialize_task(task: RecruiterTask) -> dict:
+        return {'id': task.id, 'title': task.title, 'task_type': task.task_type, 'due_at': task.due_at, 'status': task.status, 'notes': task.notes}
+    return {
+        'date': day_start.date(),
+        'tasks': [serialize_task(task) for task in tasks],
+        'overdue_tasks': [serialize_task(task) for task in overdue],
+        'scheduled_interviews': interviews,
+        'pending_calls': [serialize_task(task) for task in tasks if task.task_type in {'candidate_call', 'client_follow_up', 'feedback_collection', 'interview_confirmation'}],
+        'performance': {'open_tasks': len(tasks), 'overdue_tasks': len(overdue), 'assigned_candidates': assigned_candidates, 'completed_tasks_today': completed_today, 'submissions_today': submissions_today},
+        'scope': 'personal',
+    }

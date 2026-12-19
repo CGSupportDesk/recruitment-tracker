@@ -1,0 +1,108 @@
+from datetime import date, datetime
+from uuid import UUID
+
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
+
+
+class CandidateProfileResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: UUID
+    full_name: str | None
+    email: EmailStr | None
+    phone: str | None
+    location: str | None
+    skills: str | None
+    experience_years: int | None
+    job_titles: str | None
+    previous_companies: str | None
+    education: str | None
+    certifications: str | None
+    keywords: str | None
+    extraction_status: str
+    extraction_review_required: bool
+    extraction_warnings: str | None
+    availability_status: str | None
+    created_at: datetime
+
+
+class CandidateUpdate(BaseModel):
+    full_name: str | None = Field(default=None, max_length=255)
+    email: EmailStr | None = None
+    phone: str | None = Field(default=None, max_length=64)
+    location: str | None = Field(default=None, max_length=255)
+    skills: str | None = None
+    experience_years: int | None = Field(default=None, ge=0, le=80)
+    job_titles: str | None = None
+    previous_companies: str | None = None
+    education: str | None = None
+    certifications: str | None = None
+    keywords: str | None = None
+
+
+class ApplicationUpdate(BaseModel):
+    status: str | None = Field(default=None, max_length=64)
+    assigned_to: UUID | None = None
+    interview_date: date | None = None
+    interview_comments: str | None = None
+
+
+class SearchResponse(BaseModel):
+    items: list[CandidateProfileResponse]
+    total: int
+
+
+class RoleCreate(BaseModel):
+    client_id: UUID | None = None
+    title: str = Field(min_length=1, max_length=255)
+    required_skills: str | None = None
+    min_experience_years: int | None = Field(default=None, ge=0, le=80)
+    location: str | None = None
+    qualifications: str | None = None
+    description: str | None = None
+
+
+class MatchExplanation(BaseModel):
+    candidate_id: UUID
+    candidate_name: str | None
+    score: float
+    components: dict[str, float]
+    matched_skills: list[str]
+    missing_skills: list[str]
+    reasons: list[str]
+    availability: str | None
+
+
+class ClientSubmissionCreate(BaseModel):
+    candidate_id: UUID
+    role_id: UUID
+    client_id: UUID | None = None
+    candidate_summary: str = Field(min_length=1)
+    resume_id: UUID | None = None
+
+
+class TaskCreate(BaseModel):
+    title: str = Field(min_length=1, max_length=255)
+    task_type: str = Field(min_length=1, max_length=64)
+    assignee_id: UUID | None = None
+    candidate_id: UUID | None = None
+    client_id: UUID | None = None
+    role_id: UUID | None = None
+    due_at: datetime | None = None
+    notes: str | None = None
+
+
+class TaskUpdate(BaseModel):
+    status: str | None = Field(default=None, max_length=32)
+    assignee_id: UUID | None = None
+    due_at: datetime | None = None
+    notes: str | None = None
+
+
+class CommunicationCreate(BaseModel):
+    candidate_id: UUID | None = None
+    client_id: UUID | None = None
+    channel: str = Field(pattern='^(call|whatsapp|email|meeting|note)$')
+    direction: str = Field(default='outbound', pattern='^(inbound|outbound|internal)$')
+    summary: str = Field(min_length=1)
+    contact_at: datetime | None = None
+    external_reference: str | None = None

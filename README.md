@@ -1,5 +1,11 @@
 # truhyre
 
+## Oracle Cloud resume intelligence backend
+
+The production migration path now includes a deployable FastAPI/PostgreSQL/Redis backend under `backend/`. It is designed for an Oracle Always Free ARM VM with private resume storage on an attached block volume. The Vercel frontend can target it by setting `VITE_API_BASE_URL` to the HTTPS API origin.
+
+The Oracle backend provides queued PDF/DOCX extraction, SHA-256 resume fingerprints, duplicate review flags, PostgreSQL full-text/trigram indexes, ranked candidate search, bulk upload results, HR-editable profiles, and authenticated private resume previews. See [backend/README.md](backend/README.md) for the deployment path.
+
 Internal recruitment tracker for Beyond ClosingGap Private Limited. Built with React, TypeScript, Vite, Tailwind CSS, Lucide React, Recharts, Neon Postgres, and Vercel serverless API routes.
 
 ## What is included

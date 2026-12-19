@@ -1,0 +1,57 @@
+import asyncio
+import json
+from pathlib import Path
+from uuid import UUID
+
+from celery import Celery
+from sqlalchemy import or_, select
+
+from .config import get_settings
+from .db import SessionLocal
+from .models import Candidate, Resume
+from .services.extractor import build_profile, extract_text
+
+celery_app = Celery('truhyre', broker=get_settings().redis_url, backend=get_settings().redis_url)
+
+
+@celery_app.task(name='truhyre.process_resume')
+def process_resume(candidate_id: str, storage_key: str) -> None:
+    asyncio.run(_process_resume(UUID(candidate_id), storage_key))
+
+
+async def _process_resume(candidate_id: UUID, storage_key: str) -> None:
+    async with SessionLocal() as session:
+        candidate = await session.get(Candidate, candidate_id)
+        if candidate is None:
+            return
+        candidate.extraction_status = 'processing'
+        await session.commit()
+        try:
+            path = Path(get_settings().resume_storage_root) / storage_key
+            profile = build_profile(extract_text(path))
+            candidate.full_name = candidate.full_name or profile.full_name
+            candidate.email = candidate.email or profile.email
+            candidate.email_normalized = (candidate.email or '').strip().lower() or None
+            candidate.phone = candidate.phone or profile.phone
+            candidate.phone_normalized = ''.join(char for char in (candidate.phone or '') if char.isdigit()) or None
+            duplicate = await session.scalar(select(Candidate).where(Candidate.id != candidate.id, or_(Candidate.email_normalized == candidate.email_normalized, Candidate.phone_normalized == candidate.phone_normalized)).limit(1)) if candidate.email_normalized or candidate.phone_normalized else None
+            candidate.location = candidate.location or profile.location
+            candidate.skills = profile.skills
+            candidate.experience_years = candidate.experience_years or profile.experience_years
+            candidate.job_titles = profile.job_titles
+            candidate.previous_companies = profile.previous_companies
+            candidate.education = profile.education
+            candidate.certifications = profile.certifications
+            candidate.keywords = profile.keywords
+            candidate.extracted_text = profile.extracted_text
+            warnings = list(profile.warnings)
+            if duplicate:
+                warnings.append(f'Possible duplicate candidate: {duplicate.id}')
+            candidate.extraction_warnings = json.dumps(warnings)
+            candidate.extraction_review_required = bool(warnings)
+            candidate.extraction_status = 'complete'
+        except (OSError, ValueError) as exc:
+            candidate.extraction_status = 'failed'
+            candidate.extraction_review_required = True
+            candidate.extraction_warnings = json.dumps([str(exc)])
+        await session.commit()

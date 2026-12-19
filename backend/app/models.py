@@ -1,0 +1,144 @@
+from datetime import date, datetime
+from uuid import UUID, uuid4
+
+from sqlalchemy import Date, DateTime, ForeignKey, Index, Integer, String, Text, UniqueConstraint, func
+from sqlalchemy.dialects.postgresql import UUID as PGUUID
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class Candidate(Base):
+    __tablename__ = 'candidates'
+    __table_args__ = (
+        UniqueConstraint('resume_fingerprint', name='uq_candidates_resume_fingerprint'),
+        Index('ix_candidates_email_normalized', 'email_normalized'),
+        Index('ix_candidates_phone_normalized', 'phone_normalized'),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    full_name: Mapped[str | None] = mapped_column(String(255))
+    email: Mapped[str | None] = mapped_column(String(320))
+    email_normalized: Mapped[str | None] = mapped_column(String(320))
+    phone: Mapped[str | None] = mapped_column(String(64))
+    phone_normalized: Mapped[str | None] = mapped_column(String(64))
+    location: Mapped[str | None] = mapped_column(String(255))
+    skills: Mapped[str | None] = mapped_column(Text)
+    experience_years: Mapped[int | None] = mapped_column(Integer)
+    job_titles: Mapped[str | None] = mapped_column(Text)
+    previous_companies: Mapped[str | None] = mapped_column(Text)
+    education: Mapped[str | None] = mapped_column(Text)
+    certifications: Mapped[str | None] = mapped_column(Text)
+    keywords: Mapped[str | None] = mapped_column(Text)
+    extracted_text: Mapped[str | None] = mapped_column(Text)
+    extraction_status: Mapped[str] = mapped_column(String(32), default='queued')
+    extraction_review_required: Mapped[bool] = mapped_column(default=False)
+    extraction_warnings: Mapped[str | None] = mapped_column(Text)
+    availability_status: Mapped[str | None] = mapped_column(String(32), default='Unknown')
+    resume_fingerprint: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+    resumes: Mapped[list['Resume']] = relationship(back_populates='candidate', cascade='all, delete-orphan')
+    applications: Mapped[list['Application']] = relationship(back_populates='candidate', cascade='all, delete-orphan')
+
+
+class Resume(Base):
+    __tablename__ = 'resumes'
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    candidate_id: Mapped[UUID] = mapped_column(ForeignKey('candidates.id', ondelete='CASCADE'), nullable=False)
+    original_filename: Mapped[str] = mapped_column(String(255), nullable=False)
+    storage_key: Mapped[str] = mapped_column(String(512), nullable=False, unique=True)
+    mime_type: Mapped[str] = mapped_column(String(128), nullable=False)
+    size_bytes: Mapped[int] = mapped_column(Integer, nullable=False)
+    fingerprint: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    candidate: Mapped[Candidate] = relationship(back_populates='resumes')
+
+
+class Application(Base):
+    __tablename__ = 'applications'
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    candidate_id: Mapped[UUID] = mapped_column(ForeignKey('candidates.id', ondelete='CASCADE'), nullable=False)
+    role_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    source: Mapped[str] = mapped_column(String(32), default='career_portal')
+    status: Mapped[str] = mapped_column(String(64), default='New')
+    assigned_to: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    interview_comments: Mapped[str | None] = mapped_column(Text)
+    interview_date: Mapped[date | None] = mapped_column(Date)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+    candidate: Mapped[Candidate] = relationship(back_populates='applications')
+
+
+class CandidateEvent(Base):
+    __tablename__ = 'candidate_events'
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    candidate_id: Mapped[UUID] = mapped_column(ForeignKey('candidates.id', ondelete='CASCADE'), nullable=False)
+    event_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    payload: Mapped[str] = mapped_column(Text, nullable=False)
+    created_by: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class Role(Base):
+    __tablename__ = 'roles'
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    client_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    required_skills: Mapped[str | None] = mapped_column(Text)
+    min_experience_years: Mapped[int | None] = mapped_column(Integer)
+    location: Mapped[str | None] = mapped_column(String(255))
+    qualifications: Mapped[str | None] = mapped_column(Text)
+    description: Mapped[str | None] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(32), default='Open')
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class ClientSubmission(Base):
+    __tablename__ = 'client_submissions'
+    __table_args__ = (UniqueConstraint('candidate_id', 'role_id', name='uq_client_submissions_candidate_role'),)
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    candidate_id: Mapped[UUID] = mapped_column(ForeignKey('candidates.id', ondelete='CASCADE'), nullable=False)
+    role_id: Mapped[UUID] = mapped_column(ForeignKey('roles.id', ondelete='CASCADE'), nullable=False)
+    client_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    submitted_by: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    submitted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    candidate_summary: Mapped[str | None] = mapped_column(Text)
+    resume_id: Mapped[UUID | None] = mapped_column(ForeignKey('resumes.id', ondelete='set null'))
+    client_response: Mapped[str | None] = mapped_column(Text)
+    response_status: Mapped[str] = mapped_column(String(64), default='Awaiting response')
+    response_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class RecruiterTask(Base):
+    __tablename__ = 'recruiter_tasks'
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    task_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    assignee_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    candidate_id: Mapped[UUID | None] = mapped_column(ForeignKey('candidates.id', ondelete='set null'))
+    client_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    role_id: Mapped[UUID | None] = mapped_column(ForeignKey('roles.id', ondelete='set null'))
+    due_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    status: Mapped[str] = mapped_column(String(32), default='Open')
+    notes: Mapped[str | None] = mapped_column(Text)
+    created_by: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class Communication(Base):
+    __tablename__ = 'communications'
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    candidate_id: Mapped[UUID | None] = mapped_column(ForeignKey('candidates.id', ondelete='set null'))
+    client_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    channel: Mapped[str] = mapped_column(String(32), nullable=False)
+    direction: Mapped[str] = mapped_column(String(16), default='outbound')
+    summary: Mapped[str] = mapped_column(Text, nullable=False)
+    contact_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    external_reference: Mapped[str | None] = mapped_column(String(255))
+    created_by: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
