@@ -38,3 +38,4 @@
 - Added bounded, indexed candidate timeline retrieval.
 - Unified HR Executive scope enforcement for candidate-linked tasks and communications.
 - Surfaced FastAPI validation and authorization details through the shared frontend API client.
+- Added non-destructive Oracle backup artifact verification and documented the recovery sequence.

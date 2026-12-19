@@ -55,4 +55,10 @@ tar --extract --gzip --file=resumes.tar.gz --directory=/restore/resumes
 
 Do not run `pg_restore --clean` against production without an approved maintenance window and verified backups.
 
+Before a restore rehearsal, run the non-destructive artifact verifier against the timestamped backup directory. It checks the manifest, PostgreSQL dump readability, and resume archive readability without changing either database or storage:
+
+```bash
+/srv/truhyre/repo/infra/verify-backup-oracle.sh /srv/truhyre/backups/20261012T120000Z
+```
+
 The Oracle audit history is available at `GET /api/v1/audit-events` for Admin users. It records action, entity, actor, metadata and timestamp; it intentionally excludes passwords, resume contents and other unnecessary personal data.

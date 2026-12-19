@@ -56,6 +56,6 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [TODO] Add frontend component and API integration tests.
 - [TODO] Add Playwright smoke and role-isolation suites.
 - [TODO] Add load tests for search and bulk resume intake.
-- [TODO] Add backup/restore verification and health monitoring.
+- [IN PROGRESS] Add backup/restore verification and health monitoring; non-destructive backup artifact verification is implemented, staging restore rehearsal remains outstanding.
 - [DONE] Add Oracle PostgreSQL/private-resume backup script and restore runbook; restore rehearsal remains outstanding.
 - [TODO] Verify mobile, accessibility and cross-browser behavior.
