@@ -150,3 +150,23 @@ class AttendanceUpsert(BaseModel):
     attendance_date: date
     status: Literal['Present', 'Absent', 'Half day - first half', 'Half day - second half', 'Leave']
     remark: str | None = Field(default=None, max_length=2000)
+
+
+class ClientCreate(BaseModel):
+    client_name: str = Field(min_length=1, max_length=255)
+    onboarding_date: date
+    contact_person: str | None = Field(default=None, max_length=255)
+    contact_email: EmailStr | None = None
+    contact_phone: str | None = Field(default=None, max_length=64)
+    client_status: Literal['Active', 'Inactive', 'On Hold'] = 'Active'
+    notes: str | None = None
+
+
+class ClientUpdate(BaseModel):
+    client_name: str | None = Field(default=None, min_length=1, max_length=255)
+    onboarding_date: date | None = None
+    contact_person: str | None = Field(default=None, max_length=255)
+    contact_email: EmailStr | None = None
+    contact_phone: str | None = Field(default=None, max_length=64)
+    client_status: Literal['Active', 'Inactive', 'On Hold'] | None = None
+    notes: str | None = None

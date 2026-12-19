@@ -21,6 +21,8 @@ Public career application and resume-upload endpoints are rate-limited through p
 
 Daily HR attendance is available at `GET/POST /api/v1/attendance`. Admins and HR Leads can mark HR team members as Present, Absent, either half-day, or Leave; Leave requires a remark. The endpoint returns an Absent default for team members without a record for the requested date.
 
+Client master records are available at `GET/POST/PATCH/DELETE /api/v1/clients`. Admins and HR Leads can manage clients; deletion is rejected when roles are linked, protecting recruitment history.
+
 ## Search
 
 The migration creates a generated PostgreSQL `tsvector`, a GIN full-text index, trigram name search, and normalized email/phone indexes. Search is executed in PostgreSQL and returns at most 100 candidates per request.

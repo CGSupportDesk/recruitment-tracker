@@ -35,6 +35,7 @@ Last verified in this session:
 - Added server-side authorization regression tests for staff role guards and HR Executive candidate ownership/assignment scope.
 - Validated task assignees server-side so only existing HR Lead or HR Executive accounts can receive work.
 - Added Oracle daily attendance persistence/API with absent defaults, half-day statuses, mandatory leave remarks, and Vercel-to-Oracle client routing when `VITE_API_BASE_URL` is configured.
+- Added Oracle client master persistence/API with Admin/HR Lead write controls and protection against deleting clients linked to roles.
 
 ## Latest commits
 

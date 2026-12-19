@@ -28,6 +28,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [TODO] Complete Oracle equivalents for clients, roles, candidates, authentication and attendance or implement a secure API gateway.
 - [DONE] Add Oracle staff-account/role registry and username/password auth surface; migrate existing accounts during cutover.
 - [DONE] Add Oracle daily HR attendance API with leave validation and audit events.
+- [DONE] Add Oracle client master API with role-linked deletion protection.
 - [DONE] Add read-only Neon/Oracle cutover preflight and explicit staff migration utility.
 - [TODO] Link career applications, candidate profiles, resume records and application history transactionally.
 - [DONE] Prevent duplicate candidate applications for the same role at API and database levels.

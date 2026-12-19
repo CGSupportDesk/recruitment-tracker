@@ -19,8 +19,8 @@ from sqlalchemy.orm import selectinload
 
 from .config import get_settings
 from .db import get_db
-from .models import Application, AuditEvent, Candidate, ClientSubmission, Communication, RecruiterTask, Resume, Role, StaffAttendance, StaffUser
-from .schemas import AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientSubmissionCreate, CommunicationCreate, MatchExplanation, PublicApplicationCreate, PublicResumeUpload, RoleCreate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
+from .models import Application, AuditEvent, Candidate, Client, ClientSubmission, Communication, RecruiterTask, Resume, Role, StaffAttendance, StaffUser
+from .schemas import AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientUpdate, CommunicationCreate, MatchExplanation, PublicApplicationCreate, PublicResumeUpload, RoleCreate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
 from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_scope
 from .services.matching import explain_match
 from .services.rate_limit import public_career_rate_limit
@@ -191,6 +191,61 @@ async def upsert_attendance(payload: AttendanceUpsert, claims: dict = Depends(re
     await db.commit()
     await db.refresh(attendance)
     return {'attendance': {'id': attendance.id, 'user_id': attendance.user_id, 'attendance_date': attendance.attendance_date, 'status': attendance.status, 'remark': attendance.remark}}
+
+
+def serialize_client(client: Client) -> dict[str, object]:
+    return {'id': client.id, 'client_name': client.client_name, 'onboarding_date': client.onboarding_date, 'contact_person': client.contact_person, 'contact_email': client.contact_email, 'contact_phone': client.contact_phone, 'client_status': client.client_status, 'notes': client.notes, 'created_at': client.created_at, 'updated_at': client.updated_at}
+
+
+@app.get('/api/v1/clients')
+async def list_clients(_: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
+    clients = list((await db.execute(select(Client).order_by(Client.onboarding_date.desc(), Client.client_name.asc()))).scalars().all())
+    return {'clients': [serialize_client(client) for client in clients]}
+
+
+@app.post('/api/v1/clients')
+async def create_client(payload: ClientCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, dict[str, object]]:
+    if claims.get('role') == 'hr_executive':
+        raise HTTPException(status_code=403, detail='HR Lead access required.')
+    client = Client(**payload.model_dump())
+    db.add(client)
+    await db.flush()
+    await write_audit(db, claims, 'client.created', 'client', client.id)
+    await db.commit()
+    await db.refresh(client)
+    return {'client': serialize_client(client)}
+
+
+@app.patch('/api/v1/clients/{client_id}')
+async def update_client(client_id: UUID, payload: ClientUpdate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, dict[str, object]]:
+    if claims.get('role') == 'hr_executive':
+        raise HTTPException(status_code=403, detail='HR Lead access required.')
+    client = await db.get(Client, client_id)
+    if client is None:
+        raise HTTPException(status_code=404, detail='Client not found.')
+    fields = payload.model_dump(exclude_unset=True)
+    for key, value in fields.items():
+        setattr(client, key, value)
+    await write_audit(db, claims, 'client.updated', 'client', client.id, {'fields': sorted(fields)})
+    await db.commit()
+    await db.refresh(client)
+    return {'client': serialize_client(client)}
+
+
+@app.delete('/api/v1/clients/{client_id}')
+async def delete_client(client_id: UUID, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, str]:
+    if claims.get('role') == 'hr_executive':
+        raise HTTPException(status_code=403, detail='HR Lead access required.')
+    client = await db.get(Client, client_id)
+    if client is None:
+        raise HTTPException(status_code=404, detail='Client not found.')
+    linked_roles = await db.scalar(select(func.count()).select_from(Role).where(Role.client_id == client_id)) or 0
+    if linked_roles:
+        raise HTTPException(status_code=409, detail='A client with linked roles cannot be deleted. Mark it inactive instead.')
+    await db.delete(client)
+    await write_audit(db, claims, 'client.deleted', 'client', client_id)
+    await db.commit()
+    return {'deleted': str(client_id)}
 
 
 @app.get('/api/careers')

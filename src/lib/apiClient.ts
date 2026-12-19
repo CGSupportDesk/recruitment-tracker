@@ -2,7 +2,7 @@ const tokenKey = 'truhyre-session-token';
 const isCareerPortal = typeof window !== 'undefined' && window.location.hostname === 'careers.theclosinggap.net';
 const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? '';
 const apiBaseUrl = (configuredApiBaseUrl || (isCareerPortal ? 'https://api.theclosinggap.net' : '')).replace(/\/$/, '');
-const usesOracleApi = Boolean(configuredApiBaseUrl) || isCareerPortal;
+export const usesOracleApi = Boolean(configuredApiBaseUrl) || isCareerPortal;
 
 export interface AuthProfile {
   id: string;
