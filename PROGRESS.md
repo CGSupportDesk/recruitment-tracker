@@ -52,6 +52,7 @@ Last verified in this session:
 - Unified HR Executive visibility checks for candidate-linked tasks and communications, preserving unlinked client work items; added authorization regression coverage.
 - Improved the shared frontend API error boundary to preserve Oracle `detail` messages and recognize both Neon and Oracle health providers.
 - Added a non-destructive Oracle backup verifier for checksums, PostgreSQL dump readability and resume archive readability; no restore or production data was touched.
+- Added a role-protected Oracle team productivity report and connected it to the Reports page with date filters and CSV export.
 
 ## Latest commits
 

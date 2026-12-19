@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Download } from 'lucide-react';
 import { AgingBadge, Badge } from '../components/Badge';
+import { fetchOracleProductivity, usesOracleApi } from '../lib/apiClient';
 import { clientName, countsForRole, downloadCsv, formatDate, formatMonth, roleAging, roleStatuses, toDateInputValue } from '../lib/domain';
 import type { CandidateSubmission, Client, Role } from '../types/recruitment';
 
@@ -16,7 +17,19 @@ const reportTypes = [
   'Role Status Report',
   'Candidate Submission Report',
   'Monthly Recruitment Activity',
+  'Team Productivity',
 ];
+
+type ProductivityRow = {
+  user_id: string;
+  full_name: string;
+  role: 'admin' | 'hr_lead' | 'hr_executive';
+  completed_tasks: number;
+  open_tasks: number;
+  overdue_tasks: number;
+  active_candidates: number;
+  submissions: number;
+};
 
 export function ReportsPage({ clients, roles, candidates }: ReportsPageProps) {
   const [reportType, setReportType] = useState(reportTypes[0]);
@@ -24,6 +37,21 @@ export function ReportsPage({ clients, roles, candidates }: ReportsPageProps) {
   const [status, setStatus] = useState('All');
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
+  const [productivityRows, setProductivityRows] = useState<ProductivityRow[]>([]);
+  const [productivityError, setProductivityError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (reportType !== 'Team Productivity') return;
+    if (!usesOracleApi) {
+      setProductivityRows([]);
+      setProductivityError('Team productivity is available when the Oracle API is configured.');
+      return;
+    }
+    setProductivityError(null);
+    void fetchOracleProductivity(from || undefined, to || undefined)
+      .then((result) => setProductivityRows(result.rows))
+      .catch((reason) => setProductivityError(reason instanceof Error ? reason.message : 'Unable to load team productivity.'));
+  }, [from, reportType, to]);
 
   const filteredRoles = useMemo(
     () =>
@@ -39,6 +67,17 @@ export function ReportsPage({ clients, roles, candidates }: ReportsPageProps) {
   );
 
   const rows = useMemo(() => {
+    if (reportType === 'Team Productivity') {
+      return productivityRows.map((row) => ({
+        'Full Name': row.full_name,
+        Role: row.role === 'hr_lead' ? 'HR Lead' : 'HR Executive',
+        'Completed Tasks': row.completed_tasks,
+        'Open Tasks': row.open_tasks,
+        Overdue: row.overdue_tasks,
+        'Active Candidates': row.active_candidates,
+        Submissions: row.submissions,
+      }));
+    }
     if (reportType === 'Client-wise Role Summary') {
       return clients
         .filter((client) => clientId === 'All' || client.id === clientId)
@@ -103,7 +142,7 @@ export function ReportsPage({ clients, roles, candidates }: ReportsPageProps) {
         Status: role.role_status,
       };
     });
-  }, [candidates, clientId, clients, filteredRoles, reportType, roles]);
+  }, [candidates, clientId, clients, filteredRoles, productivityRows, reportType, roles]);
 
   return (
     <section className="glass-panel overflow-hidden">
@@ -111,6 +150,7 @@ export function ReportsPage({ clients, roles, candidates }: ReportsPageProps) {
         <div>
           <h2 className="text-lg font-semibold">Reports</h2>
           <p className="mt-1 text-sm text-slate-500">Filter operational reports and export CSV files.</p>
+          {productivityError && <p className="mt-2 text-sm text-rose-700">{productivityError}</p>}
         </div>
         <button className="btn-primary" disabled={!rows.length} onClick={() => downloadCsv(`${reportType.toLowerCase().replace(/\s+/g, '-')}.csv`, rows)}>
           <Download size={16} />

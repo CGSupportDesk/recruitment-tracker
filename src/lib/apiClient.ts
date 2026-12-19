@@ -134,6 +134,18 @@ export async function fetchTeamCommandCentre() {
   }>('/api/v1/team-command-centre');
 }
 
+export async function fetchOracleProductivity(fromDate?: string, toDate?: string) {
+  const query = new URLSearchParams();
+  if (fromDate) query.set('from_date', fromDate);
+  if (toDate) query.set('to_date', toDate);
+  const suffix = query.toString() ? `?${query.toString()}` : '';
+  return apiFetch<{
+    from_date: string;
+    to_date: string;
+    rows: Array<{ user_id: string; full_name: string; role: AuthProfile['role']; completed_tasks: number; open_tasks: number; overdue_tasks: number; active_candidates: number; submissions: number }>;
+  }>(`/api/v1/reports/productivity${suffix}`);
+}
+
 export async function updateOracleTask(taskId: string, payload: { assignee_id?: string | null; status?: string; due_at?: string | null; notes?: string | null }) {
   return apiFetch(`/api/v1/tasks/${encodeURIComponent(taskId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
 }

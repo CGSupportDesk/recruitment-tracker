@@ -50,6 +50,7 @@ The migration creates a generated PostgreSQL `tsvector`, a GIN full-text index, 
 - `POST /api/v1/client-submissions` records the candidate, role, client, recruiter, summary, and resume. A database unique constraint returns `409` for a repeated candidate-role submission.
 - `GET/POST/PATCH /api/v1/tasks` supports daily recruiter task lists, due dates, status, and HR Lead reassignment.
 - `GET/POST /api/v1/communications` stores call, WhatsApp, email, meeting, and internal note history with direction, summary, and last-contact timestamps.
+- `GET /api/v1/reports/productivity` returns role-protected team productivity metrics for a selected date range, including completed/open/overdue tasks, active candidates and client submissions.
 
 These APIs are intentionally separate from automatic sending. Communication records are stored now; WhatsApp and email delivery can be added later behind explicit provider integrations.
 

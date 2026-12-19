@@ -925,3 +925,31 @@ async def team_command_centre(claims: dict = Depends(require_hr), db: AsyncSessi
         'workload': [{'user_id': user.id, 'full_name': user.full_name, 'role': user.role, 'open_tasks': task_counts.get(user.id, 0)} for user in team],
         'scope': 'team',
     }
+
+
+@app.get('/api/v1/reports/productivity')
+async def productivity_report(
+    from_date: date | None = Query(default=None),
+    to_date: date | None = Query(default=None),
+    claims: dict = Depends(require_hr),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, object]:
+    if claims.get('role') == 'hr_executive':
+        raise HTTPException(status_code=403, detail='HR Lead access required.')
+    today = datetime.now(timezone.utc).date()
+    period_start = from_date or today.replace(day=1)
+    period_end = to_date or today
+    if period_start > period_end:
+        raise HTTPException(status_code=400, detail='from_date must not be after to_date.')
+    period_end_exclusive = datetime.combine(period_end + timedelta(days=1), datetime.min.time(), tzinfo=timezone.utc)
+    period_start_at = datetime.combine(period_start, datetime.min.time(), tzinfo=timezone.utc)
+    members = list((await db.execute(select(StaffUser).where(StaffUser.role.in_(['hr_lead', 'hr_executive'])).order_by(StaffUser.full_name.asc()))).scalars().all())
+    rows: list[dict[str, object]] = []
+    for member in members:
+        completed_tasks = await db.scalar(select(func.count()).select_from(RecruiterTask).where(RecruiterTask.assignee_id == member.id, RecruiterTask.status == 'Completed', RecruiterTask.updated_at >= period_start_at, RecruiterTask.updated_at < period_end_exclusive)) or 0
+        open_tasks = await db.scalar(select(func.count()).select_from(RecruiterTask).where(RecruiterTask.assignee_id == member.id, RecruiterTask.status != 'Completed')) or 0
+        overdue_tasks = await db.scalar(select(func.count()).select_from(RecruiterTask).where(RecruiterTask.assignee_id == member.id, RecruiterTask.status != 'Completed', RecruiterTask.due_at < datetime.now(timezone.utc))) or 0
+        active_candidates = await db.scalar(select(func.count()).select_from(Application).where(Application.assigned_to == member.id, Application.status.not_in(['Rejected', 'Selected']))) or 0
+        submissions = await db.scalar(select(func.count()).select_from(ClientSubmission).where(ClientSubmission.submitted_by == member.id, ClientSubmission.submitted_at >= period_start_at, ClientSubmission.submitted_at < period_end_exclusive)) or 0
+        rows.append({'user_id': member.id, 'full_name': member.full_name, 'role': member.role, 'completed_tasks': completed_tasks, 'open_tasks': open_tasks, 'overdue_tasks': overdue_tasks, 'active_candidates': active_candidates, 'submissions': submissions})
+    return {'from_date': period_start, 'to_date': period_end, 'rows': rows}
