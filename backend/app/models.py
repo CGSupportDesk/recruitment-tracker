@@ -37,6 +37,7 @@ class Candidate(Base):
     extraction_review_required: Mapped[bool] = mapped_column(default=False)
     extraction_warnings: Mapped[str | None] = mapped_column(Text)
     availability_status: Mapped[str | None] = mapped_column(String(32), default='Unknown')
+    owner_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True), index=True)
     resume_fingerprint: Mapped[str] = mapped_column(String(64), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())

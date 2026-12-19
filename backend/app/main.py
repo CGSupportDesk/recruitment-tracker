@@ -11,7 +11,7 @@ from fastapi import Depends, FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -43,6 +43,18 @@ def require_hr(claims: dict = Depends(current_claims)) -> dict:
     if claims.get('role') not in {'admin', 'hr_lead', 'hr_executive'}:
         raise HTTPException(status_code=403, detail='HR access required.')
     return claims
+
+
+def restrict_candidate_scope(statement, claims: dict):
+    if claims.get('role') == 'hr_executive':
+        user_id = UUID(claims['id'])
+        statement = statement.where(or_(Candidate.owner_id == user_id, Candidate.applications.any(Application.assigned_to == user_id)))
+    return statement
+
+
+async def get_visible_candidate(candidate_id: UUID, claims: dict, db: AsyncSession) -> Candidate | None:
+    statement = restrict_candidate_scope(select(Candidate).where(Candidate.id == candidate_id), claims)
+    return await db.scalar(statement)
 
 
 @app.get('/health')
@@ -113,24 +125,24 @@ async def public_career_upload(payload: PublicResumeUpload, db: AsyncSession = D
 
 
 @app.get('/api/v1/candidates/search', response_model=SearchResponse)
-async def search_candidates(query: str | None = None, skill: str | None = None, min_experience: int | None = Query(default=None, ge=0, le=80), _: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> SearchResponse:
-    statement = candidate_search_query(query, None, skill, min_experience)
+async def search_candidates(query: str | None = None, skill: str | None = None, min_experience: int | None = Query(default=None, ge=0, le=80), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> SearchResponse:
+    statement = restrict_candidate_scope(candidate_search_query(query, None, skill, min_experience), claims)
     result = await db.execute(statement)
     items = list(result.scalars().all())
     return SearchResponse(items=[CandidateProfileResponse.model_validate(item) for item in items], total=len(items))
 
 
 @app.get('/api/v1/candidates/{candidate_id}', response_model=CandidateProfileResponse)
-async def get_candidate(candidate_id: UUID, _: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> CandidateProfileResponse:
-    candidate = await db.get(Candidate, candidate_id)
+async def get_candidate(candidate_id: UUID, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> CandidateProfileResponse:
+    candidate = await get_visible_candidate(candidate_id, claims, db)
     if candidate is None:
         raise HTTPException(status_code=404, detail='Candidate not found.')
     return CandidateProfileResponse.model_validate(candidate)
 
 
 @app.patch('/api/v1/candidates/{candidate_id}', response_model=CandidateProfileResponse)
-async def update_candidate(candidate_id: UUID, payload: CandidateUpdate, _: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> CandidateProfileResponse:
-    candidate = await db.get(Candidate, candidate_id)
+async def update_candidate(candidate_id: UUID, payload: CandidateUpdate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> CandidateProfileResponse:
+    candidate = await get_visible_candidate(candidate_id, claims, db)
     if candidate is None:
         raise HTTPException(status_code=404, detail='Candidate not found.')
     values = payload.model_dump(exclude_unset=True)
@@ -147,7 +159,7 @@ async def update_candidate(candidate_id: UUID, payload: CandidateUpdate, _: dict
 
 
 @app.post('/api/v1/resumes')
-async def upload_resume(upload: UploadFile = File(...), _: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
+async def upload_resume(upload: UploadFile = File(...), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
     filename = upload.filename or 'resume'
     validate_filename(filename, upload.content_type)
     raw = await upload.read(settings.max_resume_bytes + 1)
@@ -158,7 +170,7 @@ async def upload_resume(upload: UploadFile = File(...), _: dict = Depends(requir
     existing = await db.scalar(select(Candidate).where(Candidate.resume_fingerprint == fingerprint))
     if existing:
         return {'duplicate': True, 'candidate_id': str(existing.id), 'message': 'This resume already exists in the candidate database.'}
-    candidate = Candidate(resume_fingerprint=fingerprint, extraction_status='queued')
+    candidate = Candidate(resume_fingerprint=fingerprint, extraction_status='queued', owner_id=UUID(claims['id']) if claims.get('role') == 'hr_executive' else None)
     db.add(candidate)
     await db.flush()
     storage_key, _, size, mime_type = await save_resume(upload, candidate.id)
@@ -181,8 +193,11 @@ async def upload_resumes_bulk(uploads: list[UploadFile] = File(...), claims: dic
 
 
 @app.get('/api/v1/resumes/{resume_id}/content')
-async def resume_content(resume_id: UUID, _: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> FileResponse:
-    resume = await db.get(Resume, resume_id)
+async def resume_content(resume_id: UUID, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> FileResponse:
+    statement = select(Resume).where(Resume.id == resume_id)
+    if claims.get('role') == 'hr_executive':
+        statement = statement.join(Candidate, Resume.candidate_id == Candidate.id).where(or_(Candidate.owner_id == UUID(claims['id']), Candidate.applications.any(Application.assigned_to == UUID(claims['id']))))
+    resume = await db.scalar(statement)
     if resume is None:
         raise HTTPException(status_code=404, detail='Resume not found.')
     root = Path(settings.resume_storage_root).resolve()
@@ -193,7 +208,9 @@ async def resume_content(resume_id: UUID, _: dict = Depends(require_hr), db: Asy
 
 
 @app.post('/api/v1/roles')
-async def create_role(payload: RoleCreate, _: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
+async def create_role(payload: RoleCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
+    if claims.get('role') == 'hr_executive':
+        raise HTTPException(status_code=403, detail='HR Lead access required.')
     role = Role(**payload.model_dump())
     db.add(role)
     await db.flush()
@@ -208,7 +225,9 @@ async def create_role(payload: RoleCreate, _: dict = Depends(require_hr), db: As
 
 
 @app.get('/api/v1/roles/{role_id}/matches', response_model=list[MatchExplanation])
-async def role_matches(role_id: UUID, _: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> list[MatchExplanation]:
+async def role_matches(role_id: UUID, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> list[MatchExplanation]:
+    if claims.get('role') == 'hr_executive':
+        raise HTTPException(status_code=403, detail='HR Lead access required.')
     role = await db.get(Role, role_id)
     if role is None:
         raise HTTPException(status_code=404, detail='Role not found.')
@@ -222,6 +241,8 @@ async def role_matches(role_id: UUID, _: dict = Depends(require_hr), db: AsyncSe
 
 @app.post('/api/v1/client-submissions')
 async def create_client_submission(payload: ClientSubmissionCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
+    if await get_visible_candidate(payload.candidate_id, claims, db) is None:
+        raise HTTPException(status_code=403, detail='You do not have access to this candidate.')
     submission = ClientSubmission(**payload.model_dump(), submitted_by=UUID(claims['id']))
     db.add(submission)
     try:
@@ -233,10 +254,11 @@ async def create_client_submission(payload: ClientSubmissionCreate, claims: dict
 
 
 @app.get('/api/v1/client-submissions')
-async def list_client_submissions(candidate_id: UUID | None = None, role_id: UUID | None = None, _: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> list[dict]:
+async def list_client_submissions(candidate_id: UUID | None = None, role_id: UUID | None = None, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> list[dict]:
     statement = select(ClientSubmission).order_by(ClientSubmission.submitted_at.desc())
     if candidate_id: statement = statement.where(ClientSubmission.candidate_id == candidate_id)
     if role_id: statement = statement.where(ClientSubmission.role_id == role_id)
+    if claims.get('role') == 'hr_executive': statement = statement.where(ClientSubmission.submitted_by == UUID(claims['id']))
     return [
         {'id': item.id, 'candidate_id': item.candidate_id, 'role_id': item.role_id, 'client_id': item.client_id, 'submitted_by': item.submitted_by, 'submitted_at': item.submitted_at, 'candidate_summary': item.candidate_summary, 'client_response': item.client_response, 'response_status': item.response_status}
         for item in (await db.execute(statement)).scalars().all()
@@ -253,6 +275,12 @@ async def list_tasks(status: str | None = None, _: dict = Depends(require_hr), c
 
 @app.post('/api/v1/tasks')
 async def create_task(payload: TaskCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> RecruiterTask:
+    if claims.get('role') == 'hr_executive' and payload.assignee_id not in (None, UUID(claims['id'])):
+        raise HTTPException(status_code=403, detail='You can only create tasks for yourself.')
+    if claims.get('role') == 'hr_executive' and payload.candidate_id and await get_visible_candidate(payload.candidate_id, claims, db) is None:
+        raise HTTPException(status_code=403, detail='You do not have access to this candidate.')
+    if claims.get('role') == 'hr_executive':
+        payload.assignee_id = UUID(claims['id'])
     task = RecruiterTask(**payload.model_dump(), created_by=UUID(claims['id']))
     db.add(task)
     await db.commit()
@@ -272,16 +300,19 @@ async def update_task(task_id: UUID, payload: TaskUpdate, claims: dict = Depends
 
 
 @app.get('/api/v1/communications')
-async def list_communications(candidate_id: UUID | None = None, client_id: UUID | None = None, _: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> list[Communication]:
+async def list_communications(candidate_id: UUID | None = None, client_id: UUID | None = None, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> list[Communication]:
     statement = select(Communication).order_by(Communication.contact_at.desc())
     if candidate_id: statement = statement.where(Communication.candidate_id == candidate_id)
     if client_id: statement = statement.where(Communication.client_id == client_id)
+    if claims.get('role') == 'hr_executive': statement = statement.where(Communication.created_by == UUID(claims['id']))
     return list((await db.execute(statement)).scalars().all())
 
 
 @app.post('/api/v1/communications')
 async def create_communication(payload: CommunicationCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> Communication:
     if not payload.candidate_id and not payload.client_id: raise HTTPException(status_code=400, detail='A candidate or client is required.')
+    if claims.get('role') == 'hr_executive' and payload.candidate_id and await get_visible_candidate(payload.candidate_id, claims, db) is None:
+        raise HTTPException(status_code=403, detail='You do not have access to this candidate.')
     communication = Communication(**payload.model_dump(), created_by=UUID(claims['id']))
     db.add(communication)
     await db.commit()

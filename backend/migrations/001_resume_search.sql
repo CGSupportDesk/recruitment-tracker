@@ -19,6 +19,7 @@ create table if not exists candidates (
   extraction_status varchar(32) not null default 'queued',
   extraction_review_required boolean not null default false,
   extraction_warnings text,
+  owner_id uuid,
   resume_fingerprint char(64) not null unique,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -65,5 +66,6 @@ create index if not exists candidates_search_document_gin on candidates using gi
 create index if not exists candidates_name_trgm on candidates using gin(full_name gin_trgm_ops);
 create index if not exists candidates_email_normalized_idx on candidates(email_normalized);
 create index if not exists candidates_phone_normalized_idx on candidates(phone_normalized);
+create index if not exists candidates_owner_id_idx on candidates(owner_id);
 create index if not exists applications_candidate_idx on applications(candidate_id);
 create index if not exists applications_assigned_to_idx on applications(assigned_to);
