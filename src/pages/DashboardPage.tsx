@@ -6,6 +6,8 @@ import {
   Cell,
   Line,
   LineChart,
+  LabelList,
+  Legend,
   Pie,
   PieChart,
   ResponsiveContainer,
@@ -40,6 +42,10 @@ function KpiCard({ label, value, detail, icon: Icon }: { label: string; value: s
 
 function monthKey(value: string) {
   return formatMonth(value);
+}
+
+function ChartEmptyState({ message = 'No data available' }: { message?: string }) {
+  return <div className="grid h-full place-items-center rounded-md bg-slate-50 text-sm font-medium text-slate-400">{message}</div>;
 }
 
 export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
@@ -118,34 +124,43 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
             <h2 className="font-semibold">Monthly Recruitment Activity</h2>
           </div>
           <div className="h-72">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={monthly}>
+            {monthly.length ? <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={monthly} margin={{ top: 18, right: 16, left: 4, bottom: 4 }}>
                 <CartesianGrid stroke="#eef0f3" vertical={false} />
                 <XAxis dataKey="month" tickLine={false} axisLine={false} />
                 <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
                 <Tooltip />
-                <Line type="monotone" dataKey="roles" stroke="#d01d24" strokeWidth={2} />
-                <Line type="monotone" dataKey="candidates" stroke="#151922" strokeWidth={2} />
-                <Line type="monotone" dataKey="filled" stroke="#059669" strokeWidth={2} />
+                <Legend />
+                <Line name="Roles" type="monotone" dataKey="roles" stroke="#d01d24" strokeWidth={2} dot={{ r: 3 }}>
+                  <LabelList dataKey="roles" position="top" fill="#d01d24" fontSize={10} />
+                </Line>
+                <Line name="Candidates" type="monotone" dataKey="candidates" stroke="#151922" strokeWidth={2} dot={{ r: 3 }}>
+                  <LabelList dataKey="candidates" position="bottom" fill="#151922" fontSize={10} />
+                </Line>
+                <Line name="Filled" type="monotone" dataKey="filled" stroke="#059669" strokeWidth={2} dot={{ r: 3 }}>
+                  <LabelList dataKey="filled" position="top" fill="#059669" fontSize={10} />
+                </Line>
               </LineChart>
-            </ResponsiveContainer>
+            </ResponsiveContainer> : <ChartEmptyState message="No monthly activity yet" />}
           </div>
         </div>
 
         <div className="glass-panel p-5">
           <h2 className="mb-4 font-semibold">Candidates by Status</h2>
           <div className="h-72">
-            <ResponsiveContainer width="100%" height="100%">
+            {candidatesByStatus.some((entry) => entry.value > 0) ? <ResponsiveContainer width="100%" height="100%">
               <PieChart>
-                <Pie data={candidatesByStatus} dataKey="value" nameKey="name" innerRadius={64} outerRadius={92} paddingAngle={4}>
+                <Pie data={candidatesByStatus} dataKey="value" nameKey="name" innerRadius={64} outerRadius={92} paddingAngle={4} label={({ name, value }) => `${name}: ${value}`} labelLine>
                   {candidatesByStatus.map((entry) => (
                     <Cell key={entry.name} fill={entry.color} />
                   ))}
+                  <LabelList dataKey="value" position="inside" fill="#ffffff" fontSize={12} fontWeight={700} />
                 </Pie>
                 <Tooltip />
               </PieChart>
-            </ResponsiveContainer>
+            </ResponsiveContainer> : <ChartEmptyState message="No candidate status data yet" />}
           </div>
+          <div className="mt-3 grid grid-cols-3 gap-2">{candidatesByStatus.map((entry) => <div key={entry.name} className="rounded-md bg-slate-50 p-2 text-center"><div className="text-lg font-semibold" style={{ color: entry.color }}>{entry.value}</div><div className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{entry.name}</div></div>)}</div>
         </div>
       </section>
 
@@ -153,29 +168,33 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
         <div className="glass-panel p-5">
           <h2 className="mb-4 font-semibold">Roles by Status</h2>
           <div className="h-64">
-            <ResponsiveContainer width="100%" height="100%">
+            {rolesByStatus.some((entry) => entry.value > 0) ? <ResponsiveContainer width="100%" height="100%">
               <BarChart data={rolesByStatus}>
                 <CartesianGrid stroke="#eef0f3" vertical={false} />
                 <XAxis dataKey="name" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} />
                 <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
                 <Tooltip />
-                <Bar dataKey="value" fill="#d01d24" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="value" fill="#d01d24" radius={[6, 6, 0, 0]}>
+                  <LabelList dataKey="value" position="top" fill="#151922" fontSize={11} />
+                </Bar>
               </BarChart>
-            </ResponsiveContainer>
+            </ResponsiveContainer> : <ChartEmptyState message="No role status data yet" />}
           </div>
         </div>
         <div className="glass-panel p-5">
           <h2 className="mb-4 font-semibold">Role Aging Distribution</h2>
           <div className="h-64">
-            <ResponsiveContainer width="100%" height="100%">
+            {agingDistribution.some((entry) => entry.value > 0) ? <ResponsiveContainer width="100%" height="100%">
               <BarChart data={agingDistribution}>
                 <CartesianGrid stroke="#eef0f3" vertical={false} />
                 <XAxis dataKey="name" tickLine={false} axisLine={false} />
                 <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
                 <Tooltip />
-                <Bar dataKey="value" fill="#151922" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="value" fill="#151922" radius={[6, 6, 0, 0]}>
+                  <LabelList dataKey="value" position="top" fill="#151922" fontSize={11} />
+                </Bar>
               </BarChart>
-            </ResponsiveContainer>
+            </ResponsiveContainer> : <ChartEmptyState message="No active role aging data yet" />}
           </div>
         </div>
       </section>
