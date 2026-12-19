@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { LogOut, ShieldCheck, UserPlus } from 'lucide-react';
-import { createUser, fetchUsers, logout, type AuthProfile, type ManagedUser } from '../lib/apiClient';
+import { KeyRound, LogOut, ShieldCheck, Trash2, UserPlus } from 'lucide-react';
+import { createUser, deleteUser, fetchUsers, logout, type AuthProfile, type ManagedUser, updateUserPassword } from '../lib/apiClient';
 
 interface SettingsPageProps {
   profile: AuthProfile | null;
@@ -19,6 +19,8 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [passwords, setPasswords] = useState<Record<string, string>>({});
+  const [busyUserId, setBusyUserId] = useState<string | null>(null);
 
   useEffect(() => {
     if (profile?.role !== 'admin') return;
@@ -40,6 +42,27 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
     } finally {
       setSaving(false);
     }
+  }
+
+  async function changePassword(user: ManagedUser) {
+    const password = passwords[user.id] || '';
+    if (!password) return setError(`Enter a new password for ${user.username}.`);
+    setBusyUserId(user.id); setError(null); setMessage(null);
+    try {
+      await updateUserPassword(user.id, password);
+      setPasswords((current) => ({ ...current, [user.id]: '' }));
+      setMessage(`Password updated for ${user.username}.`);
+    } catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to update password.'); } finally { setBusyUserId(null); }
+  }
+
+  async function removeUser(user: ManagedUser) {
+    if (!window.confirm(`Delete user ${user.username}? This cannot be undone.`)) return;
+    setBusyUserId(user.id); setError(null); setMessage(null);
+    try {
+      await deleteUser(user.id);
+      setUsers((current) => current.filter((item) => item.id !== user.id));
+      setMessage(`User ${user.username} deleted.`);
+    } catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to delete user.'); } finally { setBusyUserId(null); }
   }
 
   return (
@@ -92,7 +115,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
             <div className="md:col-span-2 xl:col-span-4"><button className="btn-primary" disabled={saving}><UserPlus size={16} />{saving ? 'Creating user...' : 'Create user'}</button></div>
           </form>
           {(error || message) && <div className={`mt-4 rounded-md px-3 py-2 text-sm ${error ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'}`}>{error ?? message}</div>}
-          <div className="mt-6 overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-400"><th className="px-3 py-3">Full name</th><th className="px-3 py-3">Username</th><th className="px-3 py-3">Access level</th></tr></thead><tbody>{users.map((user) => <tr key={user.id} className="border-b border-slate-50"><td className="px-3 py-3 font-semibold">{user.full_name}</td><td className="px-3 py-3">{user.username}</td><td className="px-3 py-3">{roleLabels[user.role]}</td></tr>)}</tbody></table></div>
+          <div className="mt-6 overflow-x-auto"><table className="w-full min-w-[760px] text-left text-sm"><thead><tr className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-400"><th className="px-3 py-3">Full name</th><th className="px-3 py-3">Username</th><th className="px-3 py-3">Access level</th><th className="px-3 py-3">New password</th><th className="px-3 py-3">Actions</th></tr></thead><tbody>{users.map((user) => <tr key={user.id} className="border-b border-slate-50"><td className="px-3 py-3 font-semibold">{user.full_name}</td><td className="px-3 py-3">{user.username}</td><td className="px-3 py-3">{roleLabels[user.role]}</td><td className="px-3 py-3"><input className="field max-w-52" type="password" placeholder="Set new password" value={passwords[user.id] || ''} onChange={(event) => setPasswords((current) => ({ ...current, [user.id]: event.target.value }))} /></td><td className="px-3 py-3"><div className="flex gap-2"><button className="btn-secondary px-3 py-2" disabled={busyUserId === user.id} onClick={() => void changePassword(user)}><KeyRound size={14} />Save password</button><button className="btn-danger px-3 py-2" disabled={busyUserId === user.id || user.id === profile?.id} onClick={() => void removeUser(user)} title={user.id === profile?.id ? 'You cannot delete your current account' : 'Delete user'}><Trash2 size={14} />Delete</button></div></td></tr>)}</tbody></table></div>
         </section>
       )}
       <section className="glass-panel p-6">
