@@ -39,6 +39,7 @@ Last verified in this session:
 - Expanded Oracle roles with full lifecycle fields, list/update/delete APIs, client validation, and protection against deleting roles with applications or client submissions.
 - Added Oracle application queue with role-scoped visibility, interview/status updates, manual assignment, and automatic assignment to present executives with the lightest active workload.
 - Added Oracle client submission response/status updates with Admin/HR Lead controls and automatic response timestamps.
+- Added an HR Lead team command-centre endpoint and dashboard task queue with validated executive reassignment.
 
 ## Latest commits
 

@@ -123,6 +123,18 @@ export async function updateOracleClientSubmission(submissionId: string, payload
   return apiFetch<{ submission: Record<string, unknown> }>(`/api/v1/client-submissions/${encodeURIComponent(submissionId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
 }
 
+export async function fetchTeamCommandCentre() {
+  return apiFetch<{
+    tasks: Array<{ id: string; title: string; task_type: string; assignee_id: string | null; assignee_name: string | null; due_at: string | null; status: string; notes: string | null }>;
+    workload: Array<{ user_id: string; full_name: string; role: AuthProfile['role']; open_tasks: number }>;
+    scope: string;
+  }>('/api/v1/team-command-centre');
+}
+
+export async function updateOracleTask(taskId: string, payload: { assignee_id?: string | null; status?: string; due_at?: string | null; notes?: string | null }) {
+  return apiFetch(`/api/v1/tasks/${encodeURIComponent(taskId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
+}
+
 export async function fetchCareerRoles() {
   return apiFetch<{ roles: Array<{ id: string; job_title: string; job_location: string | null; experience_required: string | null; job_description: string | null; openings: number; client_name: string }> }>('/api/careers');
 }

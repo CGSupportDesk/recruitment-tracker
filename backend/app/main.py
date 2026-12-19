@@ -740,3 +740,21 @@ async def command_centre(claims: dict = Depends(require_hr), db: AsyncSession = 
         'performance': {'open_tasks': len(tasks), 'overdue_tasks': len(overdue), 'assigned_candidates': assigned_candidates, 'completed_tasks_today': completed_today, 'submissions_today': submissions_today},
         'scope': 'personal',
     }
+
+
+@app.get('/api/v1/team-command-centre')
+async def team_command_centre(claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    if claims.get('role') == 'hr_executive':
+        raise HTTPException(status_code=403, detail='HR Lead access required.')
+    task_scope = select(RecruiterTask, StaffUser).outerjoin(StaffUser, StaffUser.id == RecruiterTask.assignee_id).where(RecruiterTask.status != 'Completed').order_by(RecruiterTask.due_at.asc().nulls_last())
+    task_rows = (await db.execute(task_scope)).all()
+    team = list((await db.execute(select(StaffUser).where(StaffUser.role.in_(['hr_lead', 'hr_executive'])).order_by(StaffUser.full_name.asc()))).scalars().all())
+    task_counts: dict[UUID, int] = {}
+    for task, _ in task_rows:
+        if task.assignee_id:
+            task_counts[task.assignee_id] = task_counts.get(task.assignee_id, 0) + 1
+    return {
+        'tasks': [{'id': task.id, 'title': task.title, 'task_type': task.task_type, 'assignee_id': task.assignee_id, 'assignee_name': assignee.full_name if assignee else None, 'due_at': task.due_at, 'status': task.status, 'notes': task.notes} for task, assignee in task_rows],
+        'workload': [{'user_id': user.id, 'full_name': user.full_name, 'role': user.role, 'open_tasks': task_counts.get(user.id, 0)} for user in team],
+        'scope': 'team',
+    }

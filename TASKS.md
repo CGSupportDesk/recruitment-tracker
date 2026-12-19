@@ -18,7 +18,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Generate role-specific navigation and direct-route guards.
 - [DONE] Build role-specific Admin, HR Lead and HR Executive dashboard surfaces.
 - [DONE] Enforce HR Executive restrictions on client/role writes and candidate deletion.
-- [TODO] Build full HR Lead team task/reassignment dashboard API.
+- [DONE] Build HR Lead team task/reassignment dashboard API and dashboard view.
 - [IN PROGRESS] Enforce HR Lead team scope and HR Executive assigned-candidate scope in every endpoint; Oracle candidate/search/resume/submission/task/communication scopes are covered.
 - [DONE] Add task completion and reassignment actions with assignee role validation.
 
