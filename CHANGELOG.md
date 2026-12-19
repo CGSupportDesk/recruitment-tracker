@@ -20,3 +20,4 @@
 - Added Oracle audit-event storage and admin-only audit history for key recruitment operations.
 - Added Redis-backed rate limiting for public career intake.
 - Added authorization regression coverage for Admin, HR Lead and HR Executive access boundaries.
+- Restricted task assignment and reassignment to existing HR Lead and HR Executive accounts.

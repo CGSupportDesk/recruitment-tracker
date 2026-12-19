@@ -364,6 +364,10 @@ async def list_tasks(status: str | None = None, _: dict = Depends(require_hr), c
 async def create_task(payload: TaskCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> RecruiterTask:
     if claims.get('role') == 'hr_executive' and payload.assignee_id not in (None, UUID(claims['id'])):
         raise HTTPException(status_code=403, detail='You can only create tasks for yourself.')
+    if payload.assignee_id:
+        assignee = await db.get(StaffUser, payload.assignee_id)
+        if assignee is None or assignee.role not in {'hr_lead', 'hr_executive'}:
+            raise HTTPException(status_code=400, detail='Tasks can only be assigned to an active HR Lead or HR Executive.')
     if claims.get('role') == 'hr_executive' and payload.candidate_id and await get_visible_candidate(payload.candidate_id, claims, db) is None:
         raise HTTPException(status_code=403, detail='You do not have access to this candidate.')
     if claims.get('role') == 'hr_executive':
@@ -381,6 +385,10 @@ async def update_task(task_id: UUID, payload: TaskUpdate, claims: dict = Depends
     if task is None: raise HTTPException(status_code=404, detail='Task not found.')
     if claims.get('role') == 'hr_executive' and task.assignee_id != UUID(claims['id']): raise HTTPException(status_code=403, detail='You can only update your own tasks.')
     if claims.get('role') == 'hr_executive' and payload.assignee_id not in (None, UUID(claims['id'])): raise HTTPException(status_code=403, detail='You cannot reassign your own task.')
+    if payload.assignee_id:
+        assignee = await db.get(StaffUser, payload.assignee_id)
+        if assignee is None or assignee.role not in {'hr_lead', 'hr_executive'}:
+            raise HTTPException(status_code=400, detail='Tasks can only be assigned to an active HR Lead or HR Executive.')
     for key, value in payload.model_dump(exclude_unset=True).items(): setattr(task, key, value)
     await write_audit(db, claims, 'task.updated', 'task', task.id, {'fields': sorted(payload.model_dump(exclude_unset=True).keys())})
     await db.commit()

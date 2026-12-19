@@ -34,6 +34,7 @@ Last verified in this session:
 - Added Oracle `audit_events`, admin-only audit retrieval, and event recording for identity, resumes, candidates, roles, submissions, tasks and communications.
 - Added configurable Redis-backed public career rate limiting with fail-closed behavior when Redis is unavailable.
 - Added server-side authorization regression tests for staff role guards and HR Executive candidate ownership/assignment scope.
+- Validated task assignees server-side so only existing HR Lead or HR Executive accounts can receive work.
 
 ## Latest commits
 

@@ -20,7 +20,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Enforce HR Executive restrictions on client/role writes and candidate deletion.
 - [TODO] Build full HR Lead team task/reassignment dashboard API.
 - [IN PROGRESS] Enforce HR Lead team scope and HR Executive assigned-candidate scope in every endpoint; Oracle candidate/search/resume/submission/task/communication scopes are covered.
-- [TODO] Add task completion and reassignment actions.
+- [DONE] Add task completion and reassignment actions with assignee role validation.
 
 ## P1 — unified recruitment platform
 
