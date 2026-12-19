@@ -9,3 +9,4 @@
 | BUG-005 | High | Resolved | Authorization | Oracle candidate intelligence endpoints did not scope HR Executive access to owned/assigned candidates. | Added owner field, visibility predicate and related-resource guards; add integration regression tests. |
 | BUG-006 | High | Open | Authorization | Oracle has no authoritative staff-account registry, so HR Lead task assignees cannot yet be validated against HR roles. | Resolve identity source during data-plane cutover. |
 | BUG-007 | Medium | Resolved | Privacy/UX | Resume Database lacked a private in-app PDF preview. | Added authenticated bearer fetch and local PDF.js rendering with page controls. |
+| BUG-008 | Medium | Resolved | Search/UX | Oracle resume search returned a maximum of 100 results without pagination or profile editing. | Added page/page_size API controls and an authenticated HR profile editor. |

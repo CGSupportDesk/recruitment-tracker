@@ -18,6 +18,7 @@ Last verified in this session:
 - Oracle resume uploads now record an owner for HR Executive uploads; migration `003_candidate_owner_scope.sql` is idempotent for existing databases.
 - Vercel candidate assignment now accepts only HR Executive targets, attendance accepts only HR team targets, and HR Executives cannot reassign their own Oracle tasks.
 - Resume Database now exposes authenticated PDF.js previews with page navigation; resume bytes are fetched with the signed-in bearer token and rendered locally.
+- Resume Database search now supports bounded pagination and HR review/edit of extracted candidate profile fields.
 - Removed the unused Vercel Blob dependency and updated runtime dependencies; production dependency audit reports zero vulnerabilities.
 
 ## Current risks

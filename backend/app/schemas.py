@@ -52,6 +52,8 @@ class ApplicationUpdate(BaseModel):
 class SearchResponse(BaseModel):
     items: list[CandidateProfileResponse]
     total: int
+    page: int = 1
+    page_size: int = 25
 
 
 class RoleCreate(BaseModel):

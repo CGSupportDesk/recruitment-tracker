@@ -138,11 +138,14 @@ async def public_career_upload(payload: PublicResumeUpload, db: AsyncSession = D
 
 
 @app.get('/api/v1/candidates/search', response_model=SearchResponse)
-async def search_candidates(query: str | None = None, skill: str | None = None, min_experience: int | None = Query(default=None, ge=0, le=80), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> SearchResponse:
-    statement = restrict_candidate_scope(candidate_search_query(query, None, skill, min_experience).options(selectinload(Candidate.resumes)), claims)
+async def search_candidates(query: str | None = None, skill: str | None = None, min_experience: int | None = Query(default=None, ge=0, le=80), page: int = Query(default=1, ge=1, le=10000), page_size: int = Query(default=25, ge=1, le=100), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> SearchResponse:
+    offset = (page - 1) * page_size
+    statement = restrict_candidate_scope(candidate_search_query(query, None, skill, min_experience, limit=page_size, offset=offset).options(selectinload(Candidate.resumes)), claims)
+    count_statement = restrict_candidate_scope(candidate_search_query(query, None, skill, min_experience, limit=None).with_only_columns(func.count(Candidate.id)).order_by(None), claims)
     result = await db.execute(statement)
     items = list(result.scalars().all())
-    return SearchResponse(items=[profile_response(item) for item in items], total=len(items))
+    total = int(await db.scalar(count_statement) or 0)
+    return SearchResponse(items=[profile_response(item) for item in items], total=total, page=page, page_size=page_size)
 
 
 @app.get('/api/v1/candidates/{candidate_id}', response_model=CandidateProfileResponse)

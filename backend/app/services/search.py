@@ -3,7 +3,7 @@ from sqlalchemy import Select, func, or_, select, text
 from ..models import Candidate
 
 
-def candidate_search_query(query: str | None, role_id: str | None, skill: str | None, min_experience: int | None) -> Select:
+def candidate_search_query(query: str | None, role_id: str | None, skill: str | None, min_experience: int | None, limit: int | None = 100, offset: int = 0) -> Select:
     statement = select(Candidate)
     ranked = False
     if query:
@@ -31,4 +31,6 @@ def candidate_search_query(query: str | None, role_id: str | None, skill: str | 
         statement = statement.order_by(text("ts_rank(search_document, plainto_tsquery('simple', :search_query)) desc")).params(search_query=query.strip())
     else:
         statement = statement.order_by(func.coalesce(Candidate.full_name, '').asc())
-    return statement.limit(100)
+    if limit is not None:
+        statement = statement.limit(limit).offset(offset)
+    return statement

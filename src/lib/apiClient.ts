@@ -145,12 +145,18 @@ export interface OracleCandidateProfile {
   created_at: string;
 }
 
-export async function searchOracleCandidates(params: { query?: string; skill?: string; min_experience?: string }) {
+export async function searchOracleCandidates(params: { query?: string; skill?: string; min_experience?: string; page?: number; page_size?: number }) {
   const search = new URLSearchParams();
   if (params.query) search.set('query', params.query);
   if (params.skill) search.set('skill', params.skill);
   if (params.min_experience) search.set('min_experience', params.min_experience);
-  return apiFetch<{ items: OracleCandidateProfile[]; total: number }>(`/api/v1/candidates/search?${search.toString()}`);
+  if (params.page) search.set('page', String(params.page));
+  if (params.page_size) search.set('page_size', String(params.page_size));
+  return apiFetch<{ items: OracleCandidateProfile[]; total: number; page: number; page_size: number }>(`/api/v1/candidates/search?${search.toString()}`);
+}
+
+export async function updateOracleCandidate(candidateId: string, payload: Partial<Pick<OracleCandidateProfile, 'full_name' | 'email' | 'phone' | 'location' | 'skills' | 'experience_years' | 'job_titles' | 'previous_companies' | 'education' | 'certifications' | 'keywords'>>) {
+  return apiFetch<OracleCandidateProfile>(`/api/v1/candidates/${encodeURIComponent(candidateId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
 }
 
 export async function uploadOracleResumes(files: FileList | File[]) {
