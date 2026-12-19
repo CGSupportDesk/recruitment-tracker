@@ -16,6 +16,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       const body = readBody<{ user_id?: string; attendance_date?: string; status?: string; remark?: string | null }>(req);
       if (!body.user_id || !body.attendance_date || !body.status || !statuses.includes(body.status)) return send(res, 400, { error: 'User, date, and a valid attendance status are required.' });
       if (body.status === 'Leave' && !body.remark?.trim()) return send(res, 400, { error: 'A leave remark is required.' });
+      const member = await sql.query("select id from public.profiles where id = $1 and role in ('hr_lead', 'hr_executive') limit 1", [body.user_id]);
+      if (!member.length) return send(res, 400, { error: 'Attendance can only be recorded for HR team members.' });
       const rows = await sql.query('insert into public.staff_attendance (user_id, attendance_date, status, remark) values ($1, $2, $3, $4) on conflict (user_id, attendance_date) do update set status = excluded.status, remark = excluded.remark returning *', [body.user_id, body.attendance_date, body.status, body.remark?.trim() || null]);
       return send(res, 200, { attendance: rows[0] });
     }

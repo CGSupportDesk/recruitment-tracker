@@ -28,6 +28,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         payload.assigned_to = available[0].id;
         if (payload.status === 'New') payload.status = 'Assigned';
       }
+      if (payload.assigned_to) {
+        const sql = db();
+        const assignee = await sql.query("select id from public.profiles where id = $1 and role = 'hr_executive' limit 1", [payload.assigned_to]);
+        if (!assignee.length) return send(res, 400, { error: 'Candidates can only be assigned to an HR Executive.' });
+      }
       const row = await updateRow('candidate_submissions', id, payload, fields);
       return send(res, 200, { candidate: row });
     }

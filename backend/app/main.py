@@ -293,6 +293,7 @@ async def update_task(task_id: UUID, payload: TaskUpdate, claims: dict = Depends
     task = await db.get(RecruiterTask, task_id)
     if task is None: raise HTTPException(status_code=404, detail='Task not found.')
     if claims.get('role') == 'hr_executive' and task.assignee_id != UUID(claims['id']): raise HTTPException(status_code=403, detail='You can only update your own tasks.')
+    if claims.get('role') == 'hr_executive' and payload.assignee_id not in (None, UUID(claims['id'])): raise HTTPException(status_code=403, detail='You cannot reassign your own task.')
     for key, value in payload.model_dump(exclude_unset=True).items(): setattr(task, key, value)
     await db.commit()
     await db.refresh(task)

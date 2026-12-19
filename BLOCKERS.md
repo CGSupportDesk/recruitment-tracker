@@ -27,6 +27,14 @@
 - Affected areas: Hostinger careers hosting, Oracle VM, DNS, TLS and Vercel custom domain.
 - Next action: receive approved access or have an authorised operator execute the documented DNS/deployment checklist.
 
+### B-004 — Oracle identity registry is incomplete
+
+- Severity: High for Oracle internal-app cutover
+- Status: BLOCKED pending identity/data-plane decision
+- Evidence: Oracle verifies JWTs but does not currently own staff accounts or expose a login/user registry; task assignee validation cannot prove that an arbitrary UUID belongs to an HR team member.
+- Attempted: enforced HR Executive self-assignment and moved candidate ownership into Oracle; Vercel routes validate team target roles where its profiles table exists.
+- Next action: migrate username/password profiles and role checks to Oracle, or keep Vercel as the authenticated API gateway and proxy Oracle operations through it.
+
 ## Parked security issue
 
 The legacy Vercel career upload sets Vercel Blob access to public. It must be removed or restricted before that route is used for real candidate resumes. The Oracle career path is designed around private storage.

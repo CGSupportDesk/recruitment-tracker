@@ -7,3 +7,4 @@
 | BUG-003 | Medium | Resolved | UX/RBAC | Sidebar and dashboard were mostly shared rather than role-specific. | Role-specific navigation and dashboard surfaces are now implemented. |
 | BUG-004 | Medium | Open | QA | No browser E2E or authorization regression suite is committed. | Add Playwright/API tests. |
 | BUG-005 | High | Resolved | Authorization | Oracle candidate intelligence endpoints did not scope HR Executive access to owned/assigned candidates. | Added owner field, visibility predicate and related-resource guards; add integration regression tests. |
+| BUG-006 | High | Open | Authorization | Oracle has no authoritative staff-account registry, so HR Lead task assignees cannot yet be validated against HR roles. | Resolve identity source during data-plane cutover. |

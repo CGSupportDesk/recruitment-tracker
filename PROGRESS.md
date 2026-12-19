@@ -16,6 +16,7 @@ Last verified in this session:
 - The legacy Vercel career POST/upload path now returns `410 Gone` so confidential resumes are not stored in public Blob storage.
 - Oracle HR Executive scope now limits candidate search/profile/resume preview to owned or assigned candidates and limits related submissions/tasks/communications.
 - Oracle resume uploads now record an owner for HR Executive uploads; migration `003_candidate_owner_scope.sql` is idempotent for existing databases.
+- Vercel candidate assignment now accepts only HR Executive targets, attendance accepts only HR team targets, and HR Executives cannot reassign their own Oracle tasks.
 
 ## Current risks
 
@@ -23,6 +24,7 @@ Last verified in this session:
 - The legacy Vercel career upload is retired; the Oracle career path still needs authenticated/signed resume preview verification.
 - Automated QA now includes extractor and explainable-matching tests, plus lint/build/compile checks.
 - Vercel commercial eligibility is unresolved; the available team was observed on the Hobby plan.
+- Oracle currently verifies externally issued JWTs but has no staff-account table/login surface, so full Oracle-side assignee validation remains part of the controlled data-plane cutover.
 
 ## Latest commits
 
