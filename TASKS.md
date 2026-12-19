@@ -7,7 +7,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Admin-managed username/password authentication and role enum.
 - [DONE] Admin password update, user deletion safeguards and case-insensitive username uniqueness.
 - [DONE] Retire the legacy Vercel career-upload/application path; new career intake goes through the private Oracle API.
-- [TODO] Add server-side authorization tests for Admin, HR Lead and HR Executive scopes.
+- [DONE] Add server-side authorization tests for Admin, HR Lead and HR Executive scopes.
 - [DONE] Add Redis-backed rate limiting and fail-closed behavior to public career endpoints.
 - [TODO] Add audit events for user, candidate, assignment, attendance and submission changes.
 - [IN PROGRESS] Add audit events for user, candidate, assignment, attendance and submission changes; Oracle identity/recruitment events are now covered, Vercel legacy events remain.

@@ -33,6 +33,7 @@ Last verified in this session:
 - Added `infra/backup-oracle.sh` with PostgreSQL dump, private resume archive, SHA-256 manifest and retention controls; no production backup was run.
 - Added Oracle `audit_events`, admin-only audit retrieval, and event recording for identity, resumes, candidates, roles, submissions, tasks and communications.
 - Added configurable Redis-backed public career rate limiting with fail-closed behavior when Redis is unavailable.
+- Added server-side authorization regression tests for staff role guards and HR Executive candidate ownership/assignment scope.
 
 ## Latest commits
 

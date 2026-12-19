@@ -21,6 +21,7 @@ from .config import get_settings
 from .db import get_db
 from .models import Application, AuditEvent, Candidate, ClientSubmission, Communication, RecruiterTask, Resume, Role, StaffUser
 from .schemas import CandidateProfileResponse, CandidateUpdate, ClientSubmissionCreate, CommunicationCreate, MatchExplanation, PublicApplicationCreate, PublicResumeUpload, RoleCreate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
+from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_scope
 from .services.matching import explain_match
 from .services.rate_limit import public_career_rate_limit
 from .services.search import candidate_search_query
@@ -43,15 +44,11 @@ def current_claims(credentials: HTTPAuthorizationCredentials | None = Depends(be
 
 
 def require_hr(claims: dict = Depends(current_claims)) -> dict:
-    if claims.get('role') not in {'admin', 'hr_lead', 'hr_executive'}:
-        raise HTTPException(status_code=403, detail='HR access required.')
-    return claims
+    return ensure_hr(claims)
 
 
 def require_admin(claims: dict = Depends(current_claims)) -> dict:
-    if claims.get('role') != 'admin':
-        raise HTTPException(status_code=403, detail='Admin access required.')
-    return claims
+    return ensure_admin(claims)
 
 
 def staff_payload(user: StaffUser) -> dict:
@@ -64,13 +61,6 @@ def issue_staff_token(user: StaffUser) -> str:
 
 async def write_audit(db: AsyncSession, claims: dict | None, action: str, entity_type: str, entity_id: UUID | None = None, metadata: dict | None = None) -> None:
     db.add(AuditEvent(actor_id=UUID(claims['id']) if claims and claims.get('id') else None, action=action, entity_type=entity_type, entity_id=entity_id, event_metadata=metadata or {}))
-
-
-def restrict_candidate_scope(statement, claims: dict):
-    if claims.get('role') == 'hr_executive':
-        user_id = UUID(claims['id'])
-        statement = statement.where(or_(Candidate.owner_id == user_id, Candidate.applications.any(Application.assigned_to == user_id)))
-    return statement
 
 
 def profile_response(candidate: Candidate) -> CandidateProfileResponse:

@@ -1,0 +1,55 @@
+import os
+
+os.environ.setdefault('DATABASE_URL', 'postgresql+asyncpg://test:test@localhost/test')
+os.environ.setdefault('JWT_SECRET', 'test-secret')
+import pytest
+from fastapi import HTTPException
+from sqlalchemy import select
+
+from backend.app.services.authorization import ensure_admin, ensure_hr, restrict_candidate_scope
+from backend.app.models import Candidate
+
+
+@pytest.mark.parametrize('role', ['admin', 'hr_lead', 'hr_executive'])
+def test_hr_guard_allows_all_staff_roles(role):
+    claims = {'id': '00000000-0000-0000-0000-000000000001', 'role': role}
+
+    assert ensure_hr(claims) == claims
+
+
+@pytest.mark.parametrize('role', ['hr_lead', 'hr_executive', 'anonymous'])
+def test_admin_guard_rejects_non_admin_roles(role):
+    with pytest.raises(HTTPException) as error:
+        ensure_admin({'role': role})
+
+    assert error.value.status_code == 403
+
+
+def test_admin_guard_allows_only_admin():
+    claims = {'role': 'admin'}
+
+    assert ensure_admin(claims) == claims
+
+
+def test_hr_guard_rejects_unknown_role():
+    with pytest.raises(HTTPException) as error:
+        ensure_hr({'role': 'anonymous'})
+
+    assert error.value.status_code == 403
+
+
+def test_executive_candidate_scope_contains_owner_and_assignment_paths():
+    statement = restrict_candidate_scope(
+        select(Candidate),
+        {'id': '00000000-0000-0000-0000-000000000001', 'role': 'hr_executive'},
+    )
+    sql = str(statement)
+
+    assert 'owner_id' in sql
+    assert 'assigned_to' in sql
+
+
+def test_lead_candidate_scope_is_not_narrowed_to_single_owner():
+    statement = restrict_candidate_scope(select(Candidate), {'role': 'hr_lead'})
+
+    assert statement.whereclause is None
