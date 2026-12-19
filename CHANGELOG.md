@@ -31,3 +31,4 @@
 - Added Oracle placement, replacement, invoice and payment lifecycle APIs.
 - Added explainable candidate matching controls to the roles page.
 - Added placement and revenue management workspace.
+- Added secure candidate CSV import with dry-run validation and duplicate detection.

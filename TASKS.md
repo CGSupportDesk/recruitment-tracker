@@ -43,6 +43,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 ## P2 — operations and analytics
 
 - [TODO] Add Excel/CSV import and export with validation and dry-run preview.
+- [DONE] Add CSV candidate import with validation, duplicate detection and dry-run preview; reporting already provides CSV export.
 - [TODO] Add offer, joining, placement, replacement and revenue records.
 - [DONE] Add offer, joining, placement, replacement and revenue records.
 - [DONE] Add invoice/payment tracking data and APIs.

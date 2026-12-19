@@ -44,6 +44,7 @@ Last verified in this session:
 - Added audited Oracle placement lifecycle records for offers, joining, placement, replacement windows, fees, invoices and payments.
 - Added role-level matching UI with ranked scores, component labels, matched skills, missing skills and explainable reasons.
 - Added responsive placement workspace for creating and updating offer, joining, replacement, invoice and payment records.
+- Added bounded candidate CSV import parsing with validation, duplicate detection, dry-run preview and manual-review flags for imported profiles.
 
 ## Latest commits
 

@@ -33,6 +33,8 @@ Client submissions support response tracking through `PATCH /api/v1/client-submi
 
 Placement lifecycle records are available at `GET/POST/PATCH /api/v1/placements`, covering offers, joining, placement, replacement windows, fees, invoices and payments. HR Executives remain limited to candidates in their ownership/assignment scope.
 
+Candidate CSV import is available at `POST /api/v1/import/candidates?dry_run=true|false`. Preview mode validates up to 1,000 rows without writing; apply mode requires Admin or HR Lead access and detects existing email, phone and row fingerprints.
+
 ## Search
 
 The migration creates a generated PostgreSQL `tsvector`, a GIN full-text index, trigram name search, and normalized email/phone indexes. Search is executed in PostgreSQL and returns at most 100 candidates per request.

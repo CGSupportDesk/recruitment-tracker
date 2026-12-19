@@ -22,6 +22,7 @@ from .db import get_db
 from .models import Application, AuditEvent, Candidate, Client, ClientSubmission, Communication, Placement, RecruiterTask, Resume, Role, StaffAttendance, StaffUser
 from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
 from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_scope
+from .services.csv_import import parse_candidate_csv
 from .services.matching import explain_match
 from .services.rate_limit import public_career_rate_limit
 from .services.search import candidate_search_query
@@ -315,6 +316,43 @@ async def recruitment_data(claims: dict = Depends(require_hr), db: AsyncSession 
     roles = [{'id': role.id, 'client_id': role.client_id, 'job_title': role.title, 'role_received_date': role.received_date, 'budget': role.budget, 'openings': role.openings, 'experience_required': f'{role.min_experience_years}+ years' if role.min_experience_years is not None else None, 'job_location': role.location, 'priority': role.priority, 'role_status': role.status, 'job_description': role.description, 'internal_notes': role.internal_notes, 'completion_date': role.completion_date, 'client_name': client_name, 'created_at': role.created_at, 'updated_at': role.created_at} for role, client_name in role_rows]
     candidates = [{'id': application.id, 'role_id': application.role_id, 'candidate_name': candidate.full_name or 'Name needs review', 'date_shared': application.created_at.date() if application.created_at else None, 'status': application.status, 'remarks': application.interview_comments, 'candidate_email': candidate.email, 'candidate_phone': candidate.phone, 'resume_url': None, 'source': application.source, 'assigned_to': application.assigned_to, 'assigned_name': assignee.full_name if assignee else None, 'interview_comments': application.interview_comments, 'interview_date': application.interview_date, 'created_at': application.created_at, 'updated_at': application.updated_at} for application, candidate, role, assignee in applications]
     return {'clients': [serialize_client(client) for client in clients], 'roles': roles, 'candidates': candidates}
+
+
+@app.post('/api/v1/import/candidates')
+async def import_candidates(file: UploadFile = File(...), dry_run: bool = Query(default=True), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    if claims.get('role') == 'hr_executive':
+        raise HTTPException(status_code=403, detail='Only Admin or HR Lead can import candidates.')
+    if not (file.filename or '').lower().endswith('.csv'):
+        raise HTTPException(status_code=415, detail='Only UTF-8 CSV files are supported.')
+    raw = await file.read(settings.max_resume_bytes)
+    try:
+        rows, errors = parse_candidate_csv(raw)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    preview: list[dict[str, object]] = []
+    created = 0
+    duplicates = 0
+    for row in rows:
+        duplicate_filters = [Candidate.resume_fingerprint == row['resume_fingerprint']]
+        if row['email']:
+            duplicate_filters.append(Candidate.email_normalized == row['email'])
+        if row['phone']:
+            duplicate_filters.append(Candidate.phone_normalized == row['phone'])
+        duplicate = await db.scalar(select(Candidate).where(or_(*duplicate_filters)))
+        item = {'row': row['source_row'], 'full_name': row['full_name'] or None, 'email': row['email'], 'phone': row['phone'], 'duplicate': duplicate is not None}
+        preview.append(item)
+        if duplicate:
+            duplicates += 1
+            continue
+        if not dry_run:
+            candidate = Candidate(full_name=row['full_name'] or None, email=row['email'], email_normalized=row['email'], phone=row['phone'], phone_normalized=row['phone'], location=row['location'] or None, skills=row['skills'] or None, experience_years=row['experience_years'], job_titles=row['job_titles'] or None, previous_companies=row['previous_companies'] or None, education=row['education'] or None, certifications=row['certifications'] or None, keywords=row['keywords'] or None, extraction_status='manual_review', extraction_review_required=True, extraction_warnings='Imported from CSV; review fields before relying on this profile.', resume_fingerprint=row['resume_fingerprint'], owner_id=UUID(claims['id']) if claims.get('role') == 'hr_executive' else None)
+            db.add(candidate)
+            created += 1
+    if not dry_run:
+        await db.flush()
+        await write_audit(db, claims, 'candidate.csv_imported', 'candidate', None, {'created': created, 'duplicates': duplicates, 'errors': len(errors)})
+        await db.commit()
+    return {'dry_run': dry_run, 'considered': len(rows), 'created': created, 'duplicates': duplicates, 'errors': errors, 'preview': preview}
 
 
 @app.post('/api/v1/clients')
