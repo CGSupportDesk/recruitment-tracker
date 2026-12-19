@@ -6,6 +6,26 @@ The production migration path now includes a deployable FastAPI/PostgreSQL/Redis
 
 The Oracle backend provides queued PDF/DOCX extraction, SHA-256 resume fingerprints, duplicate review flags, PostgreSQL full-text/trigram indexes, ranked candidate search, bulk upload results, HR-editable profiles, and authenticated private resume previews. See [backend/README.md](backend/README.md) for the deployment path.
 
+## Final hosting architecture
+
+- `theclosinggap.net` remains on Hostinger unchanged.
+- `careers.theclosinggap.net` serves the public career portal. When this hostname is used, the frontend sends public roles and applications to `https://api.theclosinggap.net`.
+- `truhyre.theclosinggap.net` serves the authenticated internal application on Vercel.
+- `api.theclosinggap.net` serves the Oracle VM API through Caddy over HTTPS. PostgreSQL, Redis, and resume storage stay private to the VM.
+
+The career portal upload creates a candidate record before the application is submitted, queues the same PDF/DOCX extraction worker, and links the resulting application to that candidate. The Oracle API must use the same PostgreSQL database that powers the internal application before production cutover; do not operate the Vercel Neon database and Oracle PostgreSQL as two independent sources of truth.
+
+### DNS and deployment checklist
+
+1. On Hostinger, add only `careers` (A/AAAA or a static-hosting target) and leave the existing root site records unchanged.
+2. Point `api` to the Oracle VM public IP. Open only 80/443 and SSH in the Oracle security list; PostgreSQL and Redis must not be public.
+3. Run `backend/docker-compose.yml` on the VM with a real `POSTGRES_PASSWORD`, `JWT_SECRET`, `FRONTEND_ORIGINS=https://truhyre.theclosinggap.net,https://careers.theclosinggap.net`, and `API_PUBLIC_URL=https://api.theclosinggap.net`.
+4. Apply `backend/migrations/001_resume_search.sql` and `backend/migrations/002_matching_submissions_tasks_communications.sql`, then verify `/health` and `/api/health` over HTTPS.
+5. Deploy the Vite `dist/` output for the career portal to Hostinger and configure SPA fallback to `index.html`.
+6. Add `truhyre.theclosinggap.net` as a Vercel domain and keep the internal app's same-origin `/api` routes until the Oracle API has the complete legacy clients/roles/auth surface. This avoids a partial cutover.
+
+Vercel account eligibility was checked from the authenticated CLI: the available team is currently on the Hobby plan. That is not a verified commercial-production entitlement. Upgrade/use a Vercel Pro or Enterprise team, then add the custom domain and deploy production from that team. The existing corporate Hostinger site is not modified by this repository.
+
 Internal recruitment tracker for Beyond ClosingGap Private Limited. Built with React, TypeScript, Vite, Tailwind CSS, Lucide React, Recharts, Neon Postgres, and Vercel serverless API routes.
 
 ## What is included

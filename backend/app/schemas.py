@@ -106,3 +106,18 @@ class CommunicationCreate(BaseModel):
     summary: str = Field(min_length=1)
     contact_at: datetime | None = None
     external_reference: str | None = None
+
+
+class PublicApplicationCreate(BaseModel):
+    role_id: UUID
+    candidate_id: UUID
+    candidate_name: str = Field(min_length=1, max_length=255)
+    candidate_email: EmailStr
+    candidate_phone: str = Field(min_length=1, max_length=64)
+    resume_url: str
+
+
+class PublicResumeUpload(BaseModel):
+    filename: str
+    content_type: str
+    data: str

@@ -1,4 +1,7 @@
+import base64
+import binascii
 import hashlib
+from io import BytesIO
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from uuid import UUID, uuid4
@@ -14,8 +17,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from .config import get_settings
 from .db import get_db
-from .models import Candidate, ClientSubmission, Communication, RecruiterTask, Resume, Role
-from .schemas import CandidateProfileResponse, CandidateUpdate, ClientSubmissionCreate, CommunicationCreate, MatchExplanation, RoleCreate, SearchResponse, TaskCreate, TaskUpdate
+from .models import Application, Candidate, ClientSubmission, Communication, RecruiterTask, Resume, Role
+from .schemas import CandidateProfileResponse, CandidateUpdate, ClientSubmissionCreate, CommunicationCreate, MatchExplanation, PublicApplicationCreate, PublicResumeUpload, RoleCreate, SearchResponse, TaskCreate, TaskUpdate
 from .services.matching import explain_match
 from .services.search import candidate_search_query
 from .services.storage import ALLOWED_EXTENSIONS, save_resume, validate_filename
@@ -45,6 +48,68 @@ def require_hr(claims: dict = Depends(current_claims)) -> dict:
 @app.get('/health')
 async def health() -> dict[str, str]:
     return {'status': 'ok', 'service': 'truhyre-oracle-api'}
+
+
+@app.get('/api/health')
+async def api_health() -> dict[str, str | bool]:
+    return {'configured': True, 'provider': 'oracle'}
+
+
+@app.get('/api/careers')
+async def public_career_roles(db: AsyncSession = Depends(get_db)) -> dict[str, list[dict]]:
+    roles = list((await db.execute(select(Role).where(Role.status.in_(['Open', 'In Progress'])))).scalars().all())
+    return {'roles': [
+        {'id': role.id, 'job_title': role.title, 'job_location': role.location, 'experience_required': f'{role.min_experience_years}+ years' if role.min_experience_years is not None else None, 'job_description': role.description, 'openings': 1, 'client_name': 'Confidential client'}
+        for role in roles
+    ]}
+
+
+@app.post('/api/careers')
+async def public_career_application(payload: PublicApplicationCreate, db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    role = await db.get(Role, payload.role_id)
+    candidate = await db.get(Candidate, payload.candidate_id)
+    if role is None or role.status not in {'Open', 'In Progress'}:
+        raise HTTPException(status_code=400, detail='That role is no longer accepting applications.')
+    if candidate is None:
+        raise HTTPException(status_code=400, detail='Resume upload could not be linked to a candidate profile.')
+    candidate.full_name = payload.candidate_name.strip()
+    candidate.email = str(payload.candidate_email).lower()
+    candidate.email_normalized = candidate.email
+    candidate.phone = payload.candidate_phone.strip()
+    candidate.phone_normalized = ''.join(char for char in candidate.phone if char.isdigit()) or None
+    db.add(Application(candidate_id=candidate.id, role_id=role.id, source='career_portal', status='New'))
+    await db.commit()
+    return {'candidate_id': candidate.id, 'status': 'received'}
+
+
+@app.post('/api/careers/upload')
+async def public_career_upload(payload: PublicResumeUpload, db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    try:
+        header, encoded_body = payload.data.split(',', 1)
+        if not header.startswith('data:'):
+            raise ValueError
+        raw = base64.b64decode(encoded_body, validate=True)
+    except (ValueError, binascii.Error) as exc:
+        raise HTTPException(status_code=400, detail='Invalid resume file.') from exc
+    if len(raw) > settings.max_resume_bytes:
+        raise HTTPException(status_code=413, detail='Resume exceeds the configured size limit.')
+    try:
+        validate_filename(payload.filename, payload.content_type)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    fingerprint = hashlib.sha256(raw).hexdigest()
+    existing = await db.scalar(select(Candidate).where(Candidate.resume_fingerprint == fingerprint))
+    if existing:
+        return {'url': f'{settings.api_public_url}/api/v1/candidates/{existing.id}', 'candidate_id': existing.id, 'duplicate': True}
+    candidate = Candidate(resume_fingerprint=fingerprint, extraction_status='queued')
+    db.add(candidate)
+    await db.flush()
+    upload = UploadFile(file=BytesIO(raw), filename=payload.filename, headers={'content-type': payload.content_type})
+    storage_key, _, size, mime_type = await save_resume(upload, candidate.id)
+    db.add(Resume(candidate_id=candidate.id, original_filename=payload.filename, storage_key=storage_key, mime_type=mime_type, size_bytes=size, fingerprint=fingerprint))
+    await db.commit()
+    process_resume.delay(str(candidate.id), storage_key)
+    return {'url': f'{settings.api_public_url}/api/v1/candidates/{candidate.id}', 'candidate_id': candidate.id, 'duplicate': False}
 
 
 @app.get('/api/v1/candidates/search', response_model=SearchResponse)

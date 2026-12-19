@@ -20,7 +20,7 @@ export function CareersPage() {
     setBusy(true); setError(null); setMessage(null);
     try {
       const uploaded = await uploadResume(resume);
-      await submitCareerApplication({ ...form, resume_url: uploaded.url });
+      await submitCareerApplication({ ...form, resume_url: uploaded.url, candidate_id: uploaded.candidate_id });
       setMessage('Application received. Thank you — the recruitment team will review it shortly.');
       setForm({ role_id: roles[0]?.id || '', candidate_name: '', candidate_email: '', candidate_phone: '' }); setResume(null);
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to submit application.'); } finally { setBusy(false); }

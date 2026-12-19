@@ -1,5 +1,7 @@
 const tokenKey = 'truhyre-session-token';
-const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '');
+const isCareerPortal = typeof window !== 'undefined' && window.location.hostname === 'careers.theclosinggap.net';
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? '';
+const apiBaseUrl = (configuredApiBaseUrl || (isCareerPortal ? 'https://api.theclosinggap.net' : '')).replace(/\/$/, '');
 
 export interface AuthProfile {
   id: string;
@@ -102,10 +104,11 @@ export async function uploadResume(file: File) {
     reader.onerror = () => reject(new Error('Unable to read resume.'));
     reader.readAsDataURL(file);
   });
-  return apiFetch<{ url: string }>('/api/careers?upload=1', { method: 'POST', body: JSON.stringify({ filename: file.name, content_type: file.type, data }) });
+  const uploadPath = isCareerPortal ? '/api/careers/upload' : '/api/careers?upload=1';
+  return apiFetch<{ url: string; candidate_id?: string }>(uploadPath, { method: 'POST', body: JSON.stringify({ filename: file.name, content_type: file.type, data }) });
 }
 
-export async function submitCareerApplication(payload: { role_id: string; candidate_name: string; candidate_email: string; candidate_phone: string; resume_url: string }) {
+export async function submitCareerApplication(payload: { role_id: string; candidate_name: string; candidate_email: string; candidate_phone: string; resume_url: string; candidate_id?: string }) {
   return apiFetch('/api/careers', { method: 'POST', body: JSON.stringify(payload) });
 }
 

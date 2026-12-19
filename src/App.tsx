@@ -35,6 +35,7 @@ function DataBoundary({ children, loading, error }: { children: ReactNode; loadi
 }
 
 export default function App() {
+  const isCareerPortal = window.location.hostname === 'careers.theclosinggap.net';
   const [isConfigured, setIsConfigured] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(Boolean(getStoredToken()));
   const [profile, setProfile] = useState<AuthProfile | null>(null);
@@ -60,8 +61,8 @@ export default function App() {
       .finally(() => setBooting(false));
   }, []);
 
+  if (isCareerPortal || (!booting && window.location.pathname === '/careers')) return <CareersPage />;
   if (!booting && !isConfigured) return <SetupRequired />;
-  if (!booting && window.location.pathname === '/careers') return <CareersPage />;
   if (booting) return <LoadingScreen />;
   if (!isAuthenticated) {
     return (
