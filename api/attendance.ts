@@ -1,0 +1,26 @@
+import { db, handleApiError, methodNotAllowed, readBody, requireAuth, send, type ApiRequest, type ApiResponse } from './_shared.js';
+
+const statuses = ['Present', 'Absent', 'Half day - first half', 'Half day - second half', 'Leave'];
+
+export default async function handler(req: ApiRequest, res: ApiResponse) {
+  try {
+    const profile = requireAuth(req);
+    if (!['admin', 'hr_lead'].includes(profile.role)) return send(res, 403, { error: 'HR Lead access required.' });
+    const sql = db();
+    if (req.method === 'GET') {
+      const date = String(req.query.date ?? new Date().toISOString().slice(0, 10));
+      const rows = await sql.query("select p.id as user_id, p.full_name, p.username, p.role, a.id, a.attendance_date, coalesce(a.status, 'Absent') as status, a.remark from public.profiles p left join public.staff_attendance a on a.user_id = p.id and a.attendance_date = $1 where p.role in ('hr_lead', 'hr_executive') order by p.full_name asc", [date]);
+      return send(res, 200, { attendance: rows });
+    }
+    if (req.method === 'POST') {
+      const body = readBody<{ user_id?: string; attendance_date?: string; status?: string; remark?: string | null }>(req);
+      if (!body.user_id || !body.attendance_date || !body.status || !statuses.includes(body.status)) return send(res, 400, { error: 'User, date, and a valid attendance status are required.' });
+      if (body.status === 'Leave' && !body.remark?.trim()) return send(res, 400, { error: 'A leave remark is required.' });
+      const rows = await sql.query('insert into public.staff_attendance (user_id, attendance_date, status, remark) values ($1, $2, $3, $4) on conflict (user_id, attendance_date) do update set status = excluded.status, remark = excluded.remark returning *', [body.user_id, body.attendance_date, body.status, body.remark?.trim() || null]);
+      return send(res, 200, { attendance: rows[0] });
+    }
+    return methodNotAllowed(res);
+  } catch (reason) {
+    handleApiError(res, reason);
+  }
+}

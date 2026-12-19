@@ -1,7 +1,7 @@
 export type ClientStatus = 'Active' | 'Inactive' | 'On Hold';
 export type RolePriority = 'Low' | 'Medium' | 'High' | 'Urgent';
 export type RoleStatus = 'Open' | 'In Progress' | 'On Hold' | 'Filled' | 'Closed' | 'Cancelled';
-export type CandidateStatus = 'Pending' | 'Selected' | 'Rejected';
+export type CandidateStatus = 'New' | 'Screening' | 'Assigned' | 'Interview Scheduled' | 'Interviewed' | 'Pending' | 'Selected' | 'Rejected' | 'On Hold';
 export type StaffRole = 'admin' | 'hr_lead' | 'hr_executive';
 
 export interface Client {
@@ -42,8 +42,28 @@ export interface CandidateSubmission {
   date_shared: string;
   status: CandidateStatus;
   remarks: string | null;
+  candidate_email?: string | null;
+  candidate_phone?: string | null;
+  resume_url?: string | null;
+  source?: 'career_portal' | 'hr_lead' | 'role_submission';
+  assigned_to?: string | null;
+  assigned_name?: string | null;
+  interview_comments?: string | null;
+  interview_date?: string | null;
   created_at: string;
   updated_at: string;
+}
+
+export type AttendanceStatus = 'Present' | 'Absent' | 'Half day - first half' | 'Half day - second half' | 'Leave';
+
+export interface StaffAttendance {
+  id: string;
+  user_id: string;
+  attendance_date: string;
+  status: AttendanceStatus;
+  remark: string | null;
+  full_name?: string;
+  username?: string;
 }
 
 export interface Profile {

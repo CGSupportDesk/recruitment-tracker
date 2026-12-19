@@ -4,6 +4,9 @@ import { AppShell } from './components/AppShell';
 import { checkApiHealth, getCurrentProfile, getStoredToken, type AuthProfile } from './lib/apiClient';
 import { useRecruitmentData } from './lib/useRecruitmentData';
 import { ClientsPage } from './pages/ClientsPage';
+import { CandidatesPage } from './pages/CandidatesPage';
+import { CareersPage } from './pages/CareersPage';
+import { AttendancePage } from './pages/AttendancePage';
 import { DashboardPage } from './pages/DashboardPage';
 import { LoginPage } from './pages/LoginPage';
 import { ReportsPage } from './pages/ReportsPage';
@@ -56,6 +59,7 @@ export default function App() {
   }, []);
 
   if (!booting && !isConfigured) return <SetupRequired />;
+  if (!booting && window.location.pathname === '/careers') return <CareersPage />;
   if (booting) return <LoadingScreen />;
   if (!isAuthenticated) {
     return (
@@ -70,7 +74,7 @@ export default function App() {
 
   return (
     <Routes>
-      <Route element={<AppShell />}>
+      <Route element={<AppShell profile={profile} />}>
         <Route
           index
           element={
@@ -95,6 +99,8 @@ export default function App() {
             </DataBoundary>
           }
         />
+        <Route path="/candidates" element={<DataBoundary loading={data.loading} error={data.error}><CandidatesPage candidates={data.candidates} roles={data.roles} role={profile?.role ?? 'hr_executive'} updateCandidate={data.actions.updateCandidate} /></DataBoundary>} />
+        {(profile?.role === 'admin' || profile?.role === 'hr_lead') && <Route path="/attendance" element={<AttendancePage />} />}
         <Route
           path="/reports"
           element={

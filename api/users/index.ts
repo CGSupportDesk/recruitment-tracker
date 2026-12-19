@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import { db, handleApiError, methodNotAllowed, readBody, requireAdmin, send, type ApiRequest, type ApiResponse, type UserRole } from '../_shared.js';
+import { db, handleApiError, methodNotAllowed, readBody, requireAuth, send, type ApiRequest, type ApiResponse, type UserRole } from '../_shared.js';
 
 const roles: UserRole[] = ['admin', 'hr_lead', 'hr_executive'];
 
@@ -12,10 +12,16 @@ function publicUser(row: Record<string, unknown>) {
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   try {
-    requireAdmin(req);
+    const profile = requireAuth(req);
     const sql = db();
 
     if (req.method === 'GET') {
+      if (req.query.team !== '1' && profile.role !== 'admin') return send(res, 403, { error: 'Admin access required.' });
+      if (req.query.team === '1' && !['admin', 'hr_lead'].includes(profile.role)) return send(res, 403, { error: 'HR Lead access required.' });
+      if (req.query.team === '1') {
+        const team = await sql.query("select id, username, full_name, role from public.profiles where role in ('hr_lead', 'hr_executive') order by full_name asc");
+        return send(res, 200, { users: team });
+      }
       const rows = await sql.query(
         'select id, username, full_name, role, created_at, updated_at from public.profiles order by created_at asc',
       );
@@ -23,6 +29,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     }
 
     if (req.method === 'POST') {
+      if (profile.role !== 'admin') return send(res, 403, { error: 'Admin access required.' });
       const body = readBody<{ username?: string; full_name?: string; password?: string; role?: UserRole }>(req);
       const username = body.username?.trim().toLowerCase();
       const fullName = body.full_name?.trim();

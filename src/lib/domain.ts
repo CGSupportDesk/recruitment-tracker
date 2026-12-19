@@ -11,7 +11,7 @@ import type {
 export const roleStatuses: RoleStatus[] = ['Open', 'In Progress', 'On Hold', 'Filled', 'Closed', 'Cancelled'];
 export const activeRoleStatuses: RoleStatus[] = ['Open', 'In Progress', 'On Hold'];
 export const terminalRoleStatuses: RoleStatus[] = ['Filled', 'Closed', 'Cancelled'];
-export const candidateStatuses: CandidateStatus[] = ['Pending', 'Selected', 'Rejected'];
+export const candidateStatuses: CandidateStatus[] = ['New', 'Screening', 'Assigned', 'Interview Scheduled', 'Interviewed', 'Pending', 'Selected', 'Rejected', 'On Hold'];
 
 function parseDateValue(value: Date | string | null | undefined) {
   if (!value) return null;

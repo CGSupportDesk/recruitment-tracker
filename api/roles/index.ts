@@ -1,4 +1,4 @@
-import { handleApiError, insertRow, methodNotAllowed, readBody, requireAuth, send, type ApiRequest, type ApiResponse } from '../_shared.js';
+import { deleteRow, handleApiError, insertRow, methodNotAllowed, readBody, requireAuth, send, updateRow, type ApiRequest, type ApiResponse } from '../_shared.js';
 
 const fields = [
   'client_id',
@@ -15,12 +15,14 @@ const fields = [
 ];
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
-  if (req.method !== 'POST') return methodNotAllowed(res);
-
   try {
     requireAuth(req);
-    const row = await insertRow('roles', readBody(req), fields);
-    send(res, 201, { role: row });
+    const id = String(req.query.id ?? '');
+    if (req.method === 'POST') return send(res, 201, { role: await insertRow('roles', readBody(req), fields) });
+    if (!id) return send(res, 400, { error: 'Role id is required.' });
+    if (req.method === 'PATCH') return send(res, 200, { role: await updateRow('roles', id, readBody(req), fields) });
+    if (req.method === 'DELETE') { await deleteRow('roles', id); return send(res, 200, { ok: true }); }
+    return methodNotAllowed(res);
   } catch (reason) {
     handleApiError(res, reason);
   }

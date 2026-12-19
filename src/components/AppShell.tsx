@@ -7,18 +7,23 @@ import {
   LayoutDashboard,
   Search,
   Settings,
+  UserRound,
+  CalendarCheck,
 } from 'lucide-react';
 import { NavLink, Outlet } from 'react-router-dom';
+import type { AuthProfile } from '../lib/apiClient';
 
 const navItems = [
   { label: 'Dashboard', to: '/', icon: LayoutDashboard },
   { label: 'Clients', to: '/clients', icon: Building2 },
   { label: 'Roles', to: '/roles', icon: BriefcaseBusiness },
+  { label: 'Candidates', to: '/candidates', icon: UserRound },
   { label: 'Reports', to: '/reports', icon: FileText },
   { label: 'Settings', to: '/settings', icon: Settings },
 ];
 
-export function AppShell() {
+export function AppShell({ profile }: { profile: AuthProfile | null }) {
+  const items = profile?.role === 'admin' || profile?.role === 'hr_lead' ? [...navItems.slice(0, 3), { label: 'Attendance', to: '/attendance', icon: CalendarCheck }, ...navItems.slice(3)] : navItems;
   return (
     <div className="min-h-screen bg-canvas">
       <div className="fixed inset-x-0 top-0 h-[330px] bg-gradient-to-br from-brand-700 via-brand-600 to-brand-500" />
@@ -29,7 +34,7 @@ export function AppShell() {
               <BarChart3 size={18} />
             </div>
             <nav className="space-y-2">
-              {navItems.map((item) => (
+                {items.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
@@ -70,8 +75,8 @@ export function AppShell() {
             </div>
           </header>
 
-          <nav className="mb-5 grid grid-cols-5 rounded-lg bg-white p-1 shadow-soft lg:hidden">
-            {navItems.map((item) => (
+          <nav className="mb-5 grid grid-flow-col auto-cols-fr rounded-lg bg-white p-1 shadow-soft lg:hidden">
+            {items.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}

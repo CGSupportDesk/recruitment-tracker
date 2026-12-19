@@ -1,0 +1,27 @@
+import { useEffect, useMemo, useState } from 'react';
+import { ExternalLink, Search } from 'lucide-react';
+import { fetchTeam } from '../lib/apiClient';
+import { candidateStatuses, formatDate } from '../lib/domain';
+import type { CandidateStatus, CandidateSubmission, Role, StaffRole } from '../types/recruitment';
+
+interface CandidatesPageProps {
+  candidates: CandidateSubmission[];
+  roles: Role[];
+  role: StaffRole;
+  updateCandidate: (id: string, payload: Partial<Omit<CandidateSubmission, 'id' | 'created_at' | 'updated_at'>>) => Promise<void>;
+}
+
+export function CandidatesPage({ candidates, roles, role, updateCandidate }: CandidatesPageProps) {
+  const [query, setQuery] = useState('');
+  const [status, setStatus] = useState('All');
+  const [team, setTeam] = useState<Array<{ id: string; full_name: string; role: StaffRole }>>([]);
+  useEffect(() => { if (role !== 'hr_executive') void fetchTeam().then((data) => setTeam(data.users)).catch(() => undefined); }, [role]);
+  const filtered = useMemo(() => candidates.filter((candidate) => `${candidate.candidate_name} ${candidate.candidate_email ?? ''} ${candidate.assigned_name ?? ''}`.toLowerCase().includes(query.toLowerCase()) && (status === 'All' || candidate.status === status)), [candidates, query, status]);
+  const jobTitle = (id: string) => roles.find((roleItem) => roleItem.id === id)?.job_title || 'Unknown role';
+
+  return <div className="glass-panel overflow-hidden">
+    <div className="flex flex-col gap-4 border-b border-slate-100 p-5 md:flex-row md:items-center md:justify-between"><div><h2 className="text-lg font-semibold">Candidate database</h2><p className="mt-1 text-sm text-slate-500">Search candidates, manage interviews, and track the pipeline.</p></div><div className="rounded-md bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700">{candidates.length} visible candidates</div></div>
+    <div className="flex flex-col gap-3 border-b border-slate-100 p-4 md:flex-row"><label className="relative flex-1"><Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} /><input className="field pl-9" placeholder="Search name, email, or owner" value={query} onChange={(event) => setQuery(event.target.value)} /></label><select className="field md:w-52" value={status} onChange={(event) => setStatus(event.target.value)}><option>All</option>{candidateStatuses.map((item) => <option key={item}>{item}</option>)}</select></div>
+    <div className="overflow-x-auto"><table className="w-full min-w-[1060px]"><thead className="table-head"><tr>{['Candidate', 'Role', 'Source', 'Owner', 'Status', 'Interview date', 'Resume', 'Comments'].map((heading) => <th key={heading} className="px-4 py-3">{heading}</th>)}</tr></thead><tbody>{filtered.map((candidate) => <tr key={candidate.id} className="border-b border-slate-50 align-top"><td className="table-cell"><div className="font-semibold">{candidate.candidate_name}</div><div className="mt-1 text-xs text-slate-500">{candidate.candidate_email || 'No email'} · {candidate.candidate_phone || 'No phone'}</div><div className="mt-1 text-xs text-slate-400">Added {formatDate(candidate.date_shared)}</div></td><td className="table-cell">{jobTitle(candidate.role_id)}</td><td className="table-cell capitalize">{candidate.source?.replace('_', ' ') || 'Role submission'}</td><td className="table-cell">{role === 'hr_executive' ? candidate.assigned_name || 'You' : <select className="rounded-md border border-slate-200 px-2 py-1 text-xs" value={candidate.assigned_to || ''} onChange={(event) => updateCandidate(candidate.id, { assigned_to: event.target.value || null, status: event.target.value && candidate.status === 'New' ? 'Assigned' : candidate.status })}><option value="">Unassigned</option><option value="auto">Auto-assign by availability</option>{team.filter((user) => user.role === 'hr_executive').map((user) => <option key={user.id} value={user.id}>{user.full_name}</option>)}</select>}</td><td className="table-cell"><select className="rounded-md border border-slate-200 px-2 py-1 text-xs" value={candidate.status} onChange={(event) => updateCandidate(candidate.id, { status: event.target.value as CandidateStatus })}>{candidateStatuses.map((item) => <option key={item}>{item}</option>)}</select></td><td className="table-cell"><input className="rounded-md border border-slate-200 px-2 py-1 text-xs" type="date" value={candidate.interview_date || ''} onChange={(event) => updateCandidate(candidate.id, { interview_date: event.target.value || null })} /></td><td className="table-cell">{candidate.resume_url ? <a className="inline-flex items-center gap-1 text-brand-600 hover:underline" href={candidate.resume_url} target="_blank" rel="noreferrer">Open <ExternalLink size={13} /></a> : '—'}</td><td className="table-cell"><textarea className="min-h-16 w-56 rounded-md border border-slate-200 px-2 py-1 text-xs" placeholder="Interview comments" defaultValue={candidate.interview_comments || ''} onBlur={(event) => { if (event.target.value !== (candidate.interview_comments || '')) void updateCandidate(candidate.id, { interview_comments: event.target.value || null }); }} /></td></tr>)}</tbody></table>{!filtered.length && <div className="p-10 text-center text-sm text-slate-500">No candidates match the current filters.</div>}</div>
+  </div>;
+}
