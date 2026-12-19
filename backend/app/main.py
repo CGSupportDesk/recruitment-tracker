@@ -709,7 +709,8 @@ async def list_client_submissions(candidate_id: UUID | None = None, role_id: UUI
     statement = select(ClientSubmission).order_by(ClientSubmission.submitted_at.desc())
     if candidate_id: statement = statement.where(ClientSubmission.candidate_id == candidate_id)
     if role_id: statement = statement.where(ClientSubmission.role_id == role_id)
-    if claims.get('role') == 'hr_executive': statement = statement.where(ClientSubmission.submitted_by == UUID(claims['id']))
+    if claims.get('role') == 'hr_executive':
+        statement = restrict_candidate_scope(statement.join(Candidate, ClientSubmission.candidate_id == Candidate.id), claims)
     return [
         {'id': item.id, 'candidate_id': item.candidate_id, 'role_id': item.role_id, 'client_id': item.client_id, 'submitted_by': item.submitted_by, 'submitted_at': item.submitted_at, 'candidate_summary': item.candidate_summary, 'client_response': item.client_response, 'response_status': item.response_status}
         for item in (await db.execute(statement)).scalars().all()
