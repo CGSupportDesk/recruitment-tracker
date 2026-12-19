@@ -20,7 +20,7 @@ The career portal upload creates a candidate record before the application is su
 1. On Hostinger, add only `careers` (A/AAAA or a static-hosting target) and leave the existing root site records unchanged.
 2. Point `api` to the Oracle VM public IP. Open only 80/443 and SSH in the Oracle security list; PostgreSQL and Redis must not be public.
 3. Run `backend/docker-compose.yml` on the VM with a real `POSTGRES_PASSWORD`, `JWT_SECRET`, `FRONTEND_ORIGINS=https://truhyre.theclosinggap.net,https://careers.theclosinggap.net`, and `API_PUBLIC_URL=https://api.theclosinggap.net`.
-4. Apply `backend/migrations/001_resume_search.sql` and `backend/migrations/002_matching_submissions_tasks_communications.sql`, then verify `/health` and `/api/health` over HTTPS.
+4. Apply every `backend/migrations/*.sql` file in numeric filename order, through `011_candidate_event_index.sql`, then verify `/health` and `/api/health` over HTTPS.
 5. Deploy the Vite `dist/` output for the career portal to Hostinger and configure SPA fallback to `index.html`.
 6. Add `truhyre.theclosinggap.net` as a Vercel domain and keep the internal app's same-origin `/api` routes until the Oracle API has the complete legacy clients/roles/auth surface. This avoids a partial cutover.
 

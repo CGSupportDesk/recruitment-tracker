@@ -9,7 +9,7 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
-Apply `migrations/001_resume_search.sql` with a migration runner or the PostgreSQL client before using the API.
+Apply every SQL file in `migrations/` in numeric filename order with a migration runner or the PostgreSQL client before using the API. The current sequence ends at `011_candidate_event_index.sql`; do not skip later files when upgrading an existing database.
 
 ## Resume processing
 

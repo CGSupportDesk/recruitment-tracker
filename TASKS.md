@@ -39,7 +39,6 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Prevent duplicate candidate applications for the same role at API and database levels.
 - [DONE] Add paginated search, authenticated PDF.js preview and HR profile review/edit workflow.
 - [DONE] Add matching UI with score components, matched skills, missing skills and reasons.
-- [TODO] Add client submission response workflow and duplicate submission prevention UI.
 
 ## P2 — operations and analytics
 
