@@ -60,6 +60,7 @@ class Resume(Base):
 
 class Application(Base):
     __tablename__ = 'applications'
+    __table_args__ = (UniqueConstraint('candidate_id', 'role_id', name='uq_applications_candidate_role'),)
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
     candidate_id: Mapped[UUID] = mapped_column(ForeignKey('candidates.id', ondelete='CASCADE'), nullable=False)
     role_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))

@@ -10,3 +10,4 @@
 - Added a favicon and completed local browser smoke verification of the setup screen.
 - Added Oracle candidate ownership and HR Executive visibility enforcement across resume intelligence and related workflows.
 - Added GitHub Actions CI for frontend and backend validation.
+- Prevented duplicate Oracle career applications for the same candidate and role.

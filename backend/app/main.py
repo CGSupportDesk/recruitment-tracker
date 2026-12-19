@@ -84,6 +84,9 @@ async def public_career_application(payload: PublicApplicationCreate, db: AsyncS
         raise HTTPException(status_code=400, detail='That role is no longer accepting applications.')
     if candidate is None:
         raise HTTPException(status_code=400, detail='Resume upload could not be linked to a candidate profile.')
+    existing_application = await db.scalar(select(Application).where(Application.candidate_id == candidate.id, Application.role_id == role.id))
+    if existing_application is not None:
+        raise HTTPException(status_code=409, detail='This candidate has already applied for this role.')
     candidate.full_name = payload.candidate_name.strip()
     candidate.email = str(payload.candidate_email).lower()
     candidate.email_normalized = candidate.email
