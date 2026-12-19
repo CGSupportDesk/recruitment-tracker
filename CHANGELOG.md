@@ -16,3 +16,4 @@
 - Added paginated resume search and HR editing for extracted candidate profiles.
 - Added Oracle staff identity registry, username/password login, and admin user management APIs.
 - Added a read-only Neon/Oracle cutover preflight and explicit staff-account migration utility.
+- Added Oracle backup/recovery tooling for PostgreSQL and private resume storage.

@@ -31,3 +31,26 @@ python backend/scripts/cutover_preflight.py
 The default mode only reports source/target tables, row counts and duplicate usernames. `--apply-staff` is a separate, explicit write mode for migrating the existing username/password hashes into Oracle `staff_users`; it must only be run during an approved maintenance window. Client, role and candidate data still require the final Oracle data-model mapping before a full cutover.
 
 Never put `DATABASE_URL`, JWT secrets, storage credentials or private resume URLs in frontend bundles. Never expose PostgreSQL or Redis ports publicly.
+
+## Oracle backup and recovery
+
+The Oracle VM must back up the database and the private resume volume independently. The repository includes `infra/backup-oracle.sh`; run it from a restricted service account after setting `DATABASE_URL`, `RESUME_STORAGE_ROOT`, `BACKUP_ROOT`, and an appropriate `RETENTION_DAYS` value. It creates a PostgreSQL custom-format dump, a compressed resume archive, and a SHA-256 manifest. Store the backup directory on a separate attached volume or approved off-host destination.
+
+Example scheduled command:
+
+```bash
+DATABASE_URL='...' RESUME_STORAGE_ROOT=/var/lib/truhyre/resumes \
+BACKUP_ROOT=/srv/truhyre/backups RETENTION_DAYS=30 \
+/srv/truhyre/repo/infra/backup-oracle.sh
+```
+
+Recovery must be rehearsed on a clean staging database and storage volume before production use:
+
+```bash
+sha256sum --check SHA256SUMS
+pg_restore --clean --if-exists --no-owner --dbname="$DATABASE_URL" database.dump
+mkdir -p /restore/resumes
+tar --extract --gzip --file=resumes.tar.gz --directory=/restore/resumes
+```
+
+Do not run `pg_restore --clean` against production without an approved maintenance window and verified backups.

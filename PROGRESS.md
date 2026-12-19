@@ -30,6 +30,7 @@ Last verified in this session:
 - Oracle currently verifies externally issued JWTs but has no staff-account table/login surface, so full Oracle-side assignee validation remains part of the controlled data-plane cutover.
 - Oracle now includes `staff_users`, username/password login, `/api/auth/me`, and admin user CRUD with duplicate username and last-admin safeguards.
 - Added `backend/scripts/cutover_preflight.py`; default mode is read-only and `--apply-staff` is an explicit, backup-gated staff-only migration.
+- Added `infra/backup-oracle.sh` with PostgreSQL dump, private resume archive, SHA-256 manifest and retention controls; no production backup was run.
 
 ## Latest commits
 

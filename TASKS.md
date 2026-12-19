@@ -47,4 +47,5 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [TODO] Add Playwright smoke and role-isolation suites.
 - [TODO] Add load tests for search and bulk resume intake.
 - [TODO] Add backup/restore verification and health monitoring.
+- [DONE] Add Oracle PostgreSQL/private-resume backup script and restore runbook; restore rehearsal remains outstanding.
 - [TODO] Verify mobile, accessibility and cross-browser behavior.
