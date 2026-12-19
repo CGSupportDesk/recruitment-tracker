@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
-import { Edit3, FileText, Plus, Search, Trash2, UserPlus } from 'lucide-react';
+import { Edit3, FileText, Plus, Search, Sparkles, Trash2, UserPlus } from 'lucide-react';
 import { AgingBadge, Badge } from '../components/Badge';
 import { CandidateForm, RoleForm } from '../components/Forms';
 import { Modal } from '../components/Modal';
 import { candidateStatuses, clientName, countsForRole, formatDate, roleAging, roleStatuses, toDateInputValue } from '../lib/domain';
 import type { CandidateStatus, CandidateSubmission, Client, Role, RoleStatus } from '../types/recruitment';
+import { fetchOracleRoleMatches, usesOracleApi, type OracleMatchExplanation } from '../lib/apiClient';
 
 interface RolesPageProps {
   clients: Client[];
@@ -27,6 +28,9 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
   const [roleModal, setRoleModal] = useState<Role | null | 'new'>(null);
   const [candidateModal, setCandidateModal] = useState(false);
   const [expanded, setExpanded] = useState<'jd' | 'notes' | null>(null);
+  const [matches, setMatches] = useState<OracleMatchExplanation[]>([]);
+  const [matchesBusy, setMatchesBusy] = useState(false);
+  const [matchesError, setMatchesError] = useState<string | null>(null);
 
   const filtered = useMemo(
     () =>
@@ -39,6 +43,19 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
   const selectedRole = selectedRoleId ? roles.find((role) => role.id === selectedRoleId) ?? null : null;
   const roleCandidates = selectedRole ? candidates.filter((candidate) => candidate.role_id === selectedRole.id) : [];
   const counts = selectedRole ? countsForRole(selectedRole.id, candidates) : null;
+
+  async function findMatches() {
+    if (!selectedRole) return;
+    setMatchesBusy(true);
+    setMatchesError(null);
+    try {
+      setMatches(await fetchOracleRoleMatches(selectedRole.id));
+    } catch (reason) {
+      setMatchesError(reason instanceof Error ? reason.message : 'Unable to load candidate matches.');
+    } finally {
+      setMatchesBusy(false);
+    }
+  }
 
   async function deleteRole(role: Role) {
     if (window.confirm(`Delete ${role.job_title}?`)) {
@@ -199,6 +216,15 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                 Notes
               </button>
               {expanded === 'notes' && <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-slate-600">{selectedRole.internal_notes || 'No notes added.'}</p>}
+            </div>
+            <div className="border-b border-slate-100 p-5">
+              <div className="flex items-center justify-between gap-3">
+                <div><h3 className="font-semibold">Intelligent matching</h3><p className="mt-1 text-xs text-slate-500">Ranked candidates with explainable fit and missing skills.</p></div>
+                <button className="btn-secondary px-3 py-2" disabled={matchesBusy || !usesOracleApi} onClick={() => void findMatches()} title={usesOracleApi ? 'Find ranked candidates' : 'Available after the Oracle API is configured'}><Sparkles size={15} />{matchesBusy ? 'Matching...' : 'Find matches'}</button>
+              </div>
+              {matchesError && <p className="mt-3 rounded-md bg-rose-50 px-3 py-2 text-xs text-rose-700">{matchesError}</p>}
+              {matches.length > 0 && <div className="mt-4 space-y-3">{matches.slice(0, 10).map((match) => <article key={match.candidate_id} className="rounded-lg border border-slate-100 p-3"><div className="flex items-start justify-between gap-3"><div><div className="font-semibold">{match.candidate_name || 'Name needs review'}</div><div className="mt-1 text-xs text-slate-500">{match.availability || 'Availability unknown'}</div></div><span className="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700">{match.score}% match</span></div><div className="mt-3 grid grid-cols-2 gap-2 text-[11px] text-slate-500">{Object.entries(match.components).map(([label, value]) => <div key={label} className="rounded bg-slate-50 px-2 py-1 capitalize">{label.replace(/_/g, ' ')}: <span className="font-semibold text-slate-700">{value}%</span></div>)}</div>{match.matched_skills.length > 0 && <p className="mt-2 text-xs text-emerald-700">Matches: {match.matched_skills.join(', ')}</p>}{match.missing_skills.length > 0 && <p className="mt-1 text-xs text-amber-700">Missing: {match.missing_skills.join(', ')}</p>}{match.reasons.length > 0 && <p className="mt-2 text-xs leading-5 text-slate-500">{match.reasons.join(' ')}</p>}</article>)}</div>}
+              {!matchesBusy && !matchesError && matches.length === 0 && <p className="mt-3 text-xs text-slate-500">{usesOracleApi ? 'Run matching to see ranked recommendations.' : 'Matching is available when the Oracle API is configured.'}</p>}
             </div>
             <div className="p-5">
               <div className="mb-4 flex items-center justify-between gap-3">

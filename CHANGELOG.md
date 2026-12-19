@@ -29,3 +29,4 @@
 - Added HR Lead team task visibility and reassignment controls.
 - Added Oracle aggregate recruitment-data loading for cutover-safe dashboards.
 - Added Oracle placement, replacement, invoice and payment lifecycle APIs.
+- Added explainable candidate matching controls to the roles page.

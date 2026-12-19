@@ -135,6 +135,21 @@ export async function updateOracleTask(taskId: string, payload: { assignee_id?: 
   return apiFetch(`/api/v1/tasks/${encodeURIComponent(taskId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
 }
 
+export interface OracleMatchExplanation {
+  candidate_id: string;
+  candidate_name: string | null;
+  score: number;
+  components: Record<string, number>;
+  matched_skills: string[];
+  missing_skills: string[];
+  reasons: string[];
+  availability: string | null;
+}
+
+export async function fetchOracleRoleMatches(roleId: string) {
+  return apiFetch<OracleMatchExplanation[]>(`/api/v1/roles/${encodeURIComponent(roleId)}/matches`);
+}
+
 export async function fetchCareerRoles() {
   return apiFetch<{ roles: Array<{ id: string; job_title: string; job_location: string | null; experience_required: string | null; job_description: string | null; openings: number; client_name: string }> }>('/api/careers');
 }

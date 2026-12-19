@@ -42,6 +42,7 @@ Last verified in this session:
 - Added an HR Lead team command-centre endpoint and dashboard task queue with validated executive reassignment.
 - Added an Oracle aggregate recruitment-data endpoint and routed the frontend data loader to it when Oracle is configured, preventing stale/blank legacy `/api/data` reads during cutover.
 - Added audited Oracle placement lifecycle records for offers, joining, placement, replacement windows, fees, invoices and payments.
+- Added role-level matching UI with ranked scores, component labels, matched skills, missing skills and explainable reasons.
 
 ## Latest commits
 
