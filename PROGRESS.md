@@ -53,6 +53,7 @@ Last verified in this session:
 - Improved the shared frontend API error boundary to preserve Oracle `detail` messages and recognize both Neon and Oracle health providers.
 - Added a non-destructive Oracle backup verifier for checksums, PostgreSQL dump readability and resume archive readability; no restore or production data was touched.
 - Added a role-protected Oracle team productivity report and connected it to the Reports page with date filters and CSV export.
+- Added configurable, admin-only read-only candidate retention auditing; no destructive deletion or anonymization was introduced.
 
 ## Latest commits
 

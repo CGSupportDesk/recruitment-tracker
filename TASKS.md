@@ -10,7 +10,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Add server-side authorization tests for Admin, HR Lead and HR Executive scopes.
 - [DONE] Add Redis-backed rate limiting and fail-closed behavior to public career endpoints.
 - [DONE] Add audit events for user, candidate, assignment, attendance and submission changes.
-- [TODO] Verify retention, deletion and recovery policies for candidate personal data.
+- [IN PROGRESS] Verify retention, deletion and recovery policies for candidate personal data; configurable read-only retention audit is implemented, while deletion/anonymization awaits an approved policy and legal-hold process.
 
 ## P1 — role-first product experience
 

@@ -40,3 +40,4 @@
 - Surfaced FastAPI validation and authorization details through the shared frontend API client.
 - Added non-destructive Oracle backup artifact verification and documented the recovery sequence.
 - Added Oracle-backed Team Productivity reporting with date-range filtering and CSV export.
+- Added admin-only candidate retention auditing with configurable inactivity threshold and no destructive action.

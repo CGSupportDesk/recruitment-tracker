@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     api_public_url: str = Field(default='', alias='API_PUBLIC_URL')
     public_career_rate_limit: int = Field(default=10, alias='PUBLIC_CAREER_RATE_LIMIT')
     public_career_rate_window_seconds: int = Field(default=300, alias='PUBLIC_CAREER_RATE_WINDOW_SECONDS')
+    candidate_retention_days: int = Field(default=730, ge=1, alias='CANDIDATE_RETENTION_DAYS')
 
     @property
     def cors_origins(self) -> list[str]:

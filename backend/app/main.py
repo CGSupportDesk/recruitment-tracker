@@ -184,6 +184,33 @@ async def list_audit_events(limit: int = Query(default=100, ge=1, le=500), _: di
     return [{'id': event.id, 'actor_id': event.actor_id, 'action': event.action, 'entity_type': event.entity_type, 'entity_id': event.entity_id, 'metadata': event.event_metadata, 'created_at': event.created_at} for event in events]
 
 
+@app.get('/api/v1/retention/audit')
+async def retention_audit(_: dict = Depends(require_admin), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    """Report potentially stale candidate data without deleting or anonymizing anything."""
+    cutoff = datetime.now(timezone.utc) - timedelta(days=settings.candidate_retention_days)
+    event_latest = select(CandidateEvent.candidate_id, func.max(CandidateEvent.created_at).label('last_event_at')).group_by(CandidateEvent.candidate_id).subquery()
+    application_latest = select(Application.candidate_id, func.max(Application.updated_at).label('last_application_at')).group_by(Application.candidate_id).subquery()
+    communication_latest = select(Communication.candidate_id, func.max(Communication.contact_at).label('last_contact_at')).where(Communication.candidate_id.is_not(None)).group_by(Communication.candidate_id).subquery()
+    latest_activity = func.greatest(
+        Candidate.updated_at,
+        func.coalesce(event_latest.c.last_event_at, Candidate.updated_at),
+        func.coalesce(application_latest.c.last_application_at, Candidate.updated_at),
+        func.coalesce(communication_latest.c.last_contact_at, Candidate.updated_at),
+    )
+    rows = list((await db.execute(select(Candidate.id, latest_activity.label('last_activity_at')).outerjoin(event_latest, event_latest.c.candidate_id == Candidate.id).outerjoin(application_latest, application_latest.c.candidate_id == Candidate.id).outerjoin(communication_latest, communication_latest.c.candidate_id == Candidate.id))).all())
+    resume_bytes = int(await db.scalar(select(func.coalesce(func.sum(Resume.size_bytes), 0))) or 0)
+    stale = [row for row in rows if row.last_activity_at < cutoff]
+    return {
+        'retention_days': settings.candidate_retention_days,
+        'cutoff_at': cutoff,
+        'candidate_count': len(rows),
+        'stale_candidate_count': len(stale),
+        'resume_bytes': resume_bytes,
+        'action': 'review_only',
+        'deletion_enabled': False,
+    }
+
+
 @app.get('/api/v1/applications')
 async def list_applications(status: str | None = None, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
     statement = select(Application, Candidate, Role, StaffUser).join(Candidate, Candidate.id == Application.candidate_id).outerjoin(Role, Role.id == Application.role_id).outerjoin(StaffUser, StaffUser.id == Application.assigned_to).order_by(Application.created_at.desc())

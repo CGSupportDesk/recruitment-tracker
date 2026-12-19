@@ -62,3 +62,7 @@ Before a restore rehearsal, run the non-destructive artifact verifier against th
 ```
 
 The Oracle audit history is available at `GET /api/v1/audit-events` for Admin users. It records action, entity, actor, metadata and timestamp; it intentionally excludes passwords, resume contents and other unnecessary personal data.
+
+## Candidate data retention
+
+`CANDIDATE_RETENTION_DAYS` defaults to 730 days. Admins can review the read-only `GET /api/v1/retention/audit` report before proposing a retention action. The report does not delete or anonymize records. Legal holds, client obligations and the company-approved retention schedule must be reviewed before any destructive policy is implemented.
