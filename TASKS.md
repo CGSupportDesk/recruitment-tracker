@@ -46,6 +46,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [TODO] Add offer, joining, placement, replacement and revenue records.
 - [DONE] Add offer, joining, placement, replacement and revenue records.
 - [DONE] Add invoice/payment tracking data and APIs.
+- [DONE] Add responsive placement and revenue management UI.
 - [TODO] Add team productivity reports and configurable metrics.
 - [TODO] Add notifications and reminders without automatic external messaging until providers are approved.
 

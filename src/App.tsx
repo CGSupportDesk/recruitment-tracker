@@ -12,6 +12,7 @@ import { CommandCentrePage } from './pages/CommandCentrePage';
 import { RoleDashboardPage } from './pages/RoleDashboardPage';
 import { LoginPage } from './pages/LoginPage';
 import { ReportsPage } from './pages/ReportsPage';
+import { PlacementsPage } from './pages/PlacementsPage';
 import { RolesPage } from './pages/RolesPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { SetupRequired } from './pages/SetupRequired';
@@ -105,6 +106,7 @@ export default function App() {
         <Route path="/resume-database" element={<ResumeDatabasePage />} />
         <Route path="/command-centre" element={<CommandCentrePage />} />
         {(profile?.role === 'admin' || profile?.role === 'hr_lead') && <Route path="/attendance" element={<AttendancePage />} />}
+        <Route path="/placements" element={<PlacementsPage />} />
         <Route
           path="/reports"
           element={profile?.role === 'admin' || profile?.role === 'hr_lead' ? <DataBoundary loading={data.loading} error={data.error}><ReportsPage clients={data.clients} roles={data.roles} candidates={data.candidates} /></DataBoundary> : <Navigate to="/" replace />}

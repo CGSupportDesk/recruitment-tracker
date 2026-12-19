@@ -43,6 +43,7 @@ Last verified in this session:
 - Added an Oracle aggregate recruitment-data endpoint and routed the frontend data loader to it when Oracle is configured, preventing stale/blank legacy `/api/data` reads during cutover.
 - Added audited Oracle placement lifecycle records for offers, joining, placement, replacement windows, fees, invoices and payments.
 - Added role-level matching UI with ranked scores, component labels, matched skills, missing skills and explainable reasons.
+- Added responsive placement workspace for creating and updating offer, joining, replacement, invoice and payment records.
 
 ## Latest commits
 

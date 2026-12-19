@@ -11,6 +11,7 @@ import {
   CalendarCheck,
   FileSearch,
   Gauge,
+  BadgeDollarSign,
 } from 'lucide-react';
 import { NavLink, Outlet } from 'react-router-dom';
 import type { AuthProfile } from '../lib/apiClient';
@@ -23,6 +24,7 @@ const navItems = [
   { label: 'Resume DB', to: '/resume-database', icon: FileSearch, roles: ['admin', 'hr_lead', 'hr_executive'] },
   { label: 'My Day', to: '/command-centre', icon: Gauge, roles: ['admin', 'hr_lead', 'hr_executive'] },
   { label: 'Attendance', to: '/attendance', icon: CalendarCheck, roles: ['admin', 'hr_lead'] },
+  { label: 'Placements', to: '/placements', icon: BadgeDollarSign, roles: ['admin', 'hr_lead', 'hr_executive'] },
   { label: 'Reports', to: '/reports', icon: FileText, roles: ['admin', 'hr_lead'] },
   { label: 'Settings', to: '/settings', icon: Settings, roles: ['admin'] },
 ];

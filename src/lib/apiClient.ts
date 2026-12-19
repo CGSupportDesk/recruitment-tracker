@@ -150,6 +150,39 @@ export async function fetchOracleRoleMatches(roleId: string) {
   return apiFetch<OracleMatchExplanation[]>(`/api/v1/roles/${encodeURIComponent(roleId)}/matches`);
 }
 
+export interface OraclePlacement {
+  id: string;
+  candidate_id: string;
+  role_id: string;
+  client_id: string | null;
+  status: string;
+  offer_date: string | null;
+  joining_date: string | null;
+  placement_date: string | null;
+  replacement_until: string | null;
+  salary: number | null;
+  fee_amount: number | null;
+  invoice_number: string | null;
+  invoice_status: string;
+  invoice_date: string | null;
+  payment_due_date: string | null;
+  payment_received_date: string | null;
+  payment_amount: number | null;
+  notes: string | null;
+}
+
+export async function fetchOraclePlacements() {
+  return apiFetch<{ placements: OraclePlacement[] }>('/api/v1/placements');
+}
+
+export async function createOraclePlacement(payload: { candidate_id: string; role_id: string; client_id?: string | null; status?: string; offer_date?: string | null; notes?: string | null }) {
+  return apiFetch<{ placement: OraclePlacement }>('/api/v1/placements', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export async function updateOraclePlacement(placementId: string, payload: Partial<Omit<OraclePlacement, 'id' | 'candidate_id' | 'role_id'>>) {
+  return apiFetch<{ placement: OraclePlacement }>(`/api/v1/placements/${encodeURIComponent(placementId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
+}
+
 export async function fetchCareerRoles() {
   return apiFetch<{ roles: Array<{ id: string; job_title: string; job_location: string | null; experience_required: string | null; job_description: string | null; openings: number; client_name: string }> }>('/api/careers');
 }
