@@ -35,6 +35,6 @@
 - Attempted: added Oracle username/password login, `/api/auth/me`, admin CRUD and duplicate/last-admin safeguards.
 - Next action: migrate existing staff accounts through an approved process, then switch the internal app/API contract as one tested cutover.
 
-## Parked security issue
+## Resolved security issue
 
-The legacy Vercel career upload sets Vercel Blob access to public. It must be removed or restricted before that route is used for real candidate resumes. The Oracle career path is designed around private storage.
+The legacy Vercel career upload route was retired with `410 Gone`, and the unused Vercel Blob dependency was removed. The Oracle career path remains the intended private-storage path; signed preview verification is still part of the controlled cutover QA.

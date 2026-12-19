@@ -27,7 +27,6 @@ Last verified in this session:
 - The legacy Vercel career upload is retired; the Oracle career path still needs authenticated/signed resume preview verification.
 - Automated QA now includes extractor and explainable-matching tests, plus lint/build/compile checks.
 - Vercel commercial eligibility is unresolved; the available team was observed on the Hobby plan.
-- Oracle currently verifies externally issued JWTs but has no staff-account table/login surface, so full Oracle-side assignee validation remains part of the controlled data-plane cutover.
 - Oracle now includes `staff_users`, username/password login, `/api/auth/me`, and admin user CRUD with duplicate username and last-admin safeguards.
 - Added `backend/scripts/cutover_preflight.py`; default mode is read-only and `--apply-staff` is an explicit, backup-gated staff-only migration.
 - Added `infra/backup-oracle.sh` with PostgreSQL dump, private resume archive, SHA-256 manifest and retention controls; no production backup was run.
@@ -38,6 +37,6 @@ Last verified in this session:
 
 ## Latest commits
 
-- `fd26f2e` Admin user password and deletion controls.
-- `bb385a0` Split career portal and Oracle API hosting preparation.
-- `175fb40` Persistent chart labels and values.
+- `0f71a87` Validate recruiter task assignees.
+- `f1b53cb` Add authorization regression coverage.
+- `8ba630b` Add public career rate limiting.
