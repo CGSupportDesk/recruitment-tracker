@@ -35,6 +35,8 @@ Placement lifecycle records are available at `GET/POST/PATCH /api/v1/placements`
 
 Candidate CSV import is available at `POST /api/v1/import/candidates?dry_run=true|false`. Preview mode validates up to 1,000 rows without writing; apply mode requires Admin or HR Lead access and detects existing email, phone and row fingerprints.
 
+Candidate timelines are available at `GET /api/v1/candidates/{id}/history`; application, assignment, profile, client-submission and candidate communication events are recorded transactionally and visibility-scoped.
+
 ## Search
 
 The migration creates a generated PostgreSQL `tsvector`, a GIN full-text index, trigram name search, and normalized email/phone indexes. Search is executed in PostgreSQL and returns at most 100 candidates per request.

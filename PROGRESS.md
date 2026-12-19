@@ -45,6 +45,7 @@ Last verified in this session:
 - Added role-level matching UI with ranked scores, component labels, matched skills, missing skills and explainable reasons.
 - Added responsive placement workspace for creating and updating offer, joining, replacement, invoice and payment records.
 - Added bounded candidate CSV import parsing with validation, duplicate detection, dry-run preview and manual-review flags for imported profiles.
+- Added candidate event timeline recording and scoped history retrieval for profile, application, assignment, submission and communication changes.
 
 ## Latest commits
 

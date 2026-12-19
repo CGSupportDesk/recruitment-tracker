@@ -1,6 +1,7 @@
 import base64
 import binascii
 import hashlib
+import json
 from io import BytesIO
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -19,7 +20,7 @@ from sqlalchemy.orm import selectinload
 
 from .config import get_settings
 from .db import get_db
-from .models import Application, AuditEvent, Candidate, Client, ClientSubmission, Communication, Placement, RecruiterTask, Resume, Role, StaffAttendance, StaffUser
+from .models import Application, AuditEvent, Candidate, CandidateEvent, Client, ClientSubmission, Communication, Placement, RecruiterTask, Resume, Role, StaffAttendance, StaffUser
 from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
 from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_scope
 from .services.csv_import import parse_candidate_csv
@@ -62,6 +63,10 @@ def issue_staff_token(user: StaffUser) -> str:
 
 async def write_audit(db: AsyncSession, claims: dict | None, action: str, entity_type: str, entity_id: UUID | None = None, metadata: dict | None = None) -> None:
     db.add(AuditEvent(actor_id=UUID(claims['id']) if claims and claims.get('id') else None, action=action, entity_type=entity_type, entity_id=entity_id, event_metadata=metadata or {}))
+
+
+async def record_candidate_event(db: AsyncSession, candidate_id: UUID, event_type: str, payload: dict, claims: dict | None = None) -> None:
+    db.add(CandidateEvent(candidate_id=candidate_id, event_type=event_type, payload=json.dumps(payload, default=str), created_by=UUID(claims['id']) if claims and claims.get('id') else None))
 
 
 def profile_response(candidate: Candidate) -> CandidateProfileResponse:
@@ -207,6 +212,7 @@ async def update_application(application_id: UUID, payload: ApplicationUpdate, c
                 raise HTTPException(status_code=400, detail='Applications can only be assigned to an HR Executive.')
     for key, value in fields.items():
         setattr(application, key, value)
+    await record_candidate_event(db, application.candidate_id, 'application.updated', {'application_id': application.id, 'fields': sorted(fields)}, claims)
     await write_audit(db, claims, 'application.updated', 'application', application.id, {'fields': sorted(fields)})
     await db.commit()
     await db.refresh(application)
@@ -238,6 +244,7 @@ async def assign_application(application_id: UUID, payload: ApplicationAssignmen
         application.assigned_to = assignee.id
         if application.status == 'New':
             application.status = 'Assigned'
+    await record_candidate_event(db, application.candidate_id, 'application.assigned', {'application_id': application.id, 'assigned_to': application.assigned_to, 'automatic': payload.auto_assign}, claims)
     await write_audit(db, claims, 'application.assigned', 'application', application.id, {'assigned_to': str(application.assigned_to) if application.assigned_to else None, 'automatic': payload.auto_assign})
     await db.commit()
     await db.refresh(application)
@@ -426,7 +433,7 @@ async def public_career_application(payload: PublicApplicationCreate, _: None = 
     candidate.phone = payload.candidate_phone.strip()
     candidate.phone_normalized = ''.join(char for char in candidate.phone if char.isdigit()) or None
     application = Application(candidate_id=candidate.id, role_id=role.id, source='career_portal', status='New')
-    db.add(application); await db.flush(); await write_audit(db, None, 'application.created', 'application', application.id, {'source': 'career_portal', 'role_id': str(role.id)})
+    db.add(application); await db.flush(); await record_candidate_event(db, candidate.id, 'application.created', {'application_id': application.id, 'role_id': role.id, 'source': 'career_portal'}); await write_audit(db, None, 'application.created', 'application', application.id, {'source': 'career_portal', 'role_id': str(role.id)})
     await db.commit()
     return {'candidate_id': candidate.id, 'status': 'received'}
 
@@ -481,6 +488,14 @@ async def get_candidate(candidate_id: UUID, claims: dict = Depends(require_hr), 
     return profile_response(candidate)
 
 
+@app.get('/api/v1/candidates/{candidate_id}/history')
+async def candidate_history(candidate_id: UUID, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    if await get_visible_candidate(candidate_id, claims, db) is None:
+        raise HTTPException(status_code=404, detail='Candidate not found.')
+    events = list((await db.execute(select(CandidateEvent).where(CandidateEvent.candidate_id == candidate_id).order_by(CandidateEvent.created_at.desc()))).scalars().all())
+    return {'candidate_id': candidate_id, 'events': [{'id': event.id, 'event_type': event.event_type, 'payload': json.loads(event.payload), 'created_by': event.created_by, 'created_at': event.created_at} for event in events]}
+
+
 @app.patch('/api/v1/candidates/{candidate_id}', response_model=CandidateProfileResponse)
 async def update_candidate(candidate_id: UUID, payload: CandidateUpdate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> CandidateProfileResponse:
     candidate = await get_visible_candidate(candidate_id, claims, db)
@@ -494,6 +509,7 @@ async def update_candidate(candidate_id: UUID, payload: CandidateUpdate, claims:
     for key, value in values.items():
         setattr(candidate, key, value)
     candidate.extraction_review_required = False
+    await record_candidate_event(db, candidate.id, 'profile.updated', {'fields': sorted(values.keys())}, claims)
     await write_audit(db, claims, 'candidate.updated', 'candidate', candidate.id, {'fields': sorted(values.keys())})
     await db.commit()
     await db.refresh(candidate)
@@ -658,7 +674,7 @@ async def create_client_submission(payload: ClientSubmissionCreate, claims: dict
     if await get_visible_candidate(payload.candidate_id, claims, db) is None:
         raise HTTPException(status_code=403, detail='You do not have access to this candidate.')
     submission = ClientSubmission(**payload.model_dump(), submitted_by=UUID(claims['id']))
-    db.add(submission); await db.flush(); await write_audit(db, claims, 'client_submission.created', 'client_submission', submission.id, {'candidate_id': str(payload.candidate_id), 'role_id': str(payload.role_id)})
+    db.add(submission); await db.flush(); await record_candidate_event(db, payload.candidate_id, 'client_submission.created', {'submission_id': submission.id, 'role_id': payload.role_id}, claims); await write_audit(db, claims, 'client_submission.created', 'client_submission', submission.id, {'candidate_id': str(payload.candidate_id), 'role_id': str(payload.role_id)})
     try:
         await db.commit()
     except IntegrityError as exc:
@@ -691,6 +707,7 @@ async def update_client_submission(submission_id: UUID, payload: ClientSubmissio
         fields['response_at'] = datetime.now(timezone.utc)
     for key, value in fields.items():
         setattr(submission, key, value)
+    await record_candidate_event(db, submission.candidate_id, 'client_submission.updated', {'submission_id': submission.id, 'fields': sorted(fields)}, claims)
     await write_audit(db, claims, 'client_submission.updated', 'client_submission', submission.id, {'fields': sorted(fields)})
     await db.commit()
     await db.refresh(submission)
@@ -826,7 +843,10 @@ async def create_communication(payload: CommunicationCreate, claims: dict = Depe
     if claims.get('role') == 'hr_executive' and payload.candidate_id and await get_visible_candidate(payload.candidate_id, claims, db) is None:
         raise HTTPException(status_code=403, detail='You do not have access to this candidate.')
     communication = Communication(**payload.model_dump(), created_by=UUID(claims['id']))
-    db.add(communication); await db.flush(); await write_audit(db, claims, 'communication.created', 'communication', communication.id, {'channel': communication.channel})
+    db.add(communication); await db.flush()
+    if communication.candidate_id:
+        await record_candidate_event(db, communication.candidate_id, 'communication.created', {'communication_id': communication.id, 'channel': communication.channel, 'direction': communication.direction}, claims)
+    await write_audit(db, claims, 'communication.created', 'communication', communication.id, {'channel': communication.channel})
     await db.commit()
     await db.refresh(communication)
     return communication

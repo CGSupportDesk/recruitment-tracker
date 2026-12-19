@@ -32,3 +32,4 @@
 - Added explainable candidate matching controls to the roles page.
 - Added placement and revenue management workspace.
 - Added secure candidate CSV import with dry-run validation and duplicate detection.
+- Added candidate timeline events and history retrieval across recruitment operations.

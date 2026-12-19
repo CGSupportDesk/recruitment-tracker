@@ -234,6 +234,10 @@ export async function searchOracleCandidates(params: { query?: string; skill?: s
   return apiFetch<{ items: OracleCandidateProfile[]; total: number; page: number; page_size: number }>(`/api/v1/candidates/search?${search.toString()}`);
 }
 
+export async function fetchOracleCandidateHistory(candidateId: string) {
+  return apiFetch<{ candidate_id: string; events: Array<{ id: string; event_type: string; payload: Record<string, unknown>; created_by: string | null; created_at: string }> }>(`/api/v1/candidates/${encodeURIComponent(candidateId)}/history`);
+}
+
 export async function updateOracleCandidate(candidateId: string, payload: Partial<Pick<OracleCandidateProfile, 'full_name' | 'email' | 'phone' | 'location' | 'skills' | 'experience_years' | 'job_titles' | 'previous_companies' | 'education' | 'certifications' | 'keywords'>>) {
   return apiFetch<OracleCandidateProfile>(`/api/v1/candidates/${encodeURIComponent(candidateId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
 }

@@ -9,8 +9,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Retire the legacy Vercel career-upload/application path; new career intake goes through the private Oracle API.
 - [DONE] Add server-side authorization tests for Admin, HR Lead and HR Executive scopes.
 - [DONE] Add Redis-backed rate limiting and fail-closed behavior to public career endpoints.
-- [TODO] Add audit events for user, candidate, assignment, attendance and submission changes.
-- [IN PROGRESS] Add audit events for user, candidate, assignment, attendance and submission changes; Oracle identity/recruitment events are now covered, Vercel legacy events remain.
+- [DONE] Add audit events for user, candidate, assignment, attendance and submission changes.
 - [TODO] Verify retention, deletion and recovery policies for candidate personal data.
 
 ## P1 — role-first product experience
@@ -34,7 +33,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Add Oracle application queue, interview updates, manual assignment and attendance/workload-based auto-assignment.
 - [DONE] Add Oracle client submission response workflow with role protection and timestamps.
 - [DONE] Add read-only Neon/Oracle cutover preflight and explicit staff migration utility.
-- [TODO] Link career applications, candidate profiles, resume records and application history transactionally.
+- [DONE] Link career applications, candidate profiles, resume records and application history transactionally.
 - [DONE] Prevent duplicate candidate applications for the same role at API and database levels.
 - [DONE] Add paginated search, authenticated PDF.js preview and HR profile review/edit workflow.
 - [DONE] Add matching UI with score components, matched skills, missing skills and reasons.
