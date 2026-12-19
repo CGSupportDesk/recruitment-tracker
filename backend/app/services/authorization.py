@@ -23,3 +23,15 @@ def restrict_candidate_scope(statement, claims: dict):
         user_id = UUID(claims['id'])
         statement = statement.where(or_(Candidate.owner_id == user_id, Candidate.applications.any(Application.assigned_to == user_id)))
     return statement
+
+
+def restrict_candidate_or_unlinked_scope(statement, candidate_column, claims: dict):
+    """Limit candidate-linked rows while retaining rows that have no candidate."""
+    if claims.get('role') == 'hr_executive':
+        user_id = UUID(claims['id'])
+        statement = statement.where(or_(
+            candidate_column.is_(None),
+            Candidate.owner_id == user_id,
+            Candidate.applications.any(Application.assigned_to == user_id),
+        ))
+    return statement

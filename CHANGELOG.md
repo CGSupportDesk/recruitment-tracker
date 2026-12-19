@@ -36,3 +36,4 @@
 - Added candidate history access from the Candidates page.
 - Routed Oracle-configured role and candidate mutations to the Oracle data plane.
 - Added bounded, indexed candidate timeline retrieval.
+- Unified HR Executive scope enforcement for candidate-linked tasks and communications.

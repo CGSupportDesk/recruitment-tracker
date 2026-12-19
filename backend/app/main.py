@@ -22,7 +22,7 @@ from .config import get_settings
 from .db import get_db
 from .models import Application, AuditEvent, Candidate, CandidateEvent, Client, ClientSubmission, Communication, Placement, RecruiterTask, Resume, Role, StaffAttendance, StaffUser
 from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, ManualApplicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
-from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_scope
+from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope
 from .services.csv_import import parse_candidate_csv
 from .services.matching import explain_match
 from .services.rate_limit import public_career_rate_limit
@@ -808,8 +808,10 @@ async def update_placement(placement_id: UUID, payload: PlacementUpdate, claims:
 
 @app.get('/api/v1/tasks')
 async def list_tasks(status: str | None = None, _: dict = Depends(require_hr), claims: dict = Depends(current_claims), db: AsyncSession = Depends(get_db)) -> list[RecruiterTask]:
-    statement = select(RecruiterTask).order_by(RecruiterTask.due_at.asc().nulls_last())
-    if claims.get('role') == 'hr_executive': statement = statement.where(RecruiterTask.assignee_id == UUID(claims['id']))
+    statement = select(RecruiterTask).outerjoin(Candidate, RecruiterTask.candidate_id == Candidate.id).order_by(RecruiterTask.due_at.asc().nulls_last())
+    if claims.get('role') == 'hr_executive':
+        statement = statement.where(RecruiterTask.assignee_id == UUID(claims['id']))
+        statement = restrict_candidate_or_unlinked_scope(statement, RecruiterTask.candidate_id, claims)
     if status: statement = statement.where(RecruiterTask.status == status)
     return list((await db.execute(statement)).scalars().all())
 
@@ -854,10 +856,10 @@ async def update_task(task_id: UUID, payload: TaskUpdate, claims: dict = Depends
 
 @app.get('/api/v1/communications')
 async def list_communications(candidate_id: UUID | None = None, client_id: UUID | None = None, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> list[Communication]:
-    statement = select(Communication).order_by(Communication.contact_at.desc())
+    statement = select(Communication).outerjoin(Candidate, Communication.candidate_id == Candidate.id).order_by(Communication.contact_at.desc())
     if candidate_id: statement = statement.where(Communication.candidate_id == candidate_id)
     if client_id: statement = statement.where(Communication.client_id == client_id)
-    if claims.get('role') == 'hr_executive': statement = statement.where(Communication.created_by == UUID(claims['id']))
+    statement = restrict_candidate_or_unlinked_scope(statement, Communication.candidate_id, claims)
     return list((await db.execute(statement)).scalars().all())
 
 

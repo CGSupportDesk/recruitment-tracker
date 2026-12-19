@@ -49,6 +49,7 @@ Last verified in this session:
 - Added a Candidates-page history modal using the Oracle candidate identifier from aggregate data.
 - Routed Oracle-configured role and candidate mutations through the Oracle API, including manual applications and audit-preserving application retention.
 - Bounded candidate history reads to 500 events and added a candidate/date composite index.
+- Unified HR Executive visibility checks for candidate-linked tasks and communications, preserving unlinked client work items; added authorization regression coverage.
 
 ## Latest commits
 

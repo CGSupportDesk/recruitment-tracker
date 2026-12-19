@@ -6,7 +6,7 @@ import pytest
 from fastapi import HTTPException
 from sqlalchemy import select
 
-from backend.app.services.authorization import ensure_admin, ensure_hr, restrict_candidate_scope
+from backend.app.services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope
 from backend.app.models import Candidate
 
 
@@ -53,3 +53,16 @@ def test_lead_candidate_scope_is_not_narrowed_to_single_owner():
     statement = restrict_candidate_scope(select(Candidate), {'role': 'hr_lead'})
 
     assert statement.whereclause is None
+
+
+def test_executive_related_scope_preserves_unlinked_rows_and_checks_candidate_access():
+    statement = restrict_candidate_or_unlinked_scope(
+        select(Candidate),
+        Candidate.id,
+        {'id': '00000000-0000-0000-0000-000000000001', 'role': 'hr_executive'},
+    )
+    sql = str(statement)
+
+    assert 'IS NULL' in sql
+    assert 'owner_id' in sql
+    assert 'assigned_to' in sql
