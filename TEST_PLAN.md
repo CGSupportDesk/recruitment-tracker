@@ -7,6 +7,7 @@
 - `python -m compileall -q backend/app`
 - `pytest backend/tests`
 - `git diff --check`
+- Playwright CLI smoke: local Vite app loads `/` and renders the configured/setup state without application console errors.
 
 These checks are also defined in `.github/workflows/ci.yml` and run on pushes and pull requests targeting `main`.
 
@@ -31,6 +32,8 @@ These checks are also defined in `.github/workflows/ci.yml` and run on pushes an
 
 ### End-to-end
 
+- Completed: unauthenticated local startup smoke and setup-screen render.
+- Pending: authenticated Admin, HR Lead and HR Executive journeys against a running Oracle API.
 - Admin, HR Lead and HR Executive login journeys.
 - Career application to candidate profile to assigned recruiter.
 - Role creation to matching recommendations to client submission.
