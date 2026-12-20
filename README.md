@@ -22,7 +22,7 @@ The career portal upload creates a candidate record before the application is su
 3. Run `backend/docker-compose.yml` on the VM with a real `POSTGRES_PASSWORD`, `JWT_SECRET`, `FRONTEND_ORIGINS=https://truhyre.theclosinggap.net,https://careers.theclosinggap.net`, and `API_PUBLIC_URL=https://api.theclosinggap.net`.
 4. Run `python backend/scripts/apply_migrations.py` against the private Oracle PostgreSQL URL, then verify `/health`, `/ready` and `/api/health` over HTTPS.
 5. Deploy the Vite `dist/` output for the career portal to Hostinger and configure SPA fallback to `index.html`.
-6. Add `truhyre.theclosinggap.net` as a Vercel domain and keep the internal app's same-origin `/api` routes until the Oracle API has the complete legacy clients/roles/auth surface. This avoids a partial cutover.
+6. Add `truhyre.theclosinggap.net` as a Vercel domain only after the Oracle API has passed the readiness and authenticated workflow checks. The hosted frontend routes to `api.theclosinggap.net`; localhost alone retains the legacy-compatible development fallback.
 
 Vercel account eligibility was checked from the authenticated CLI: the available team is currently on the Hobby plan. That is not a verified commercial-production entitlement. Upgrade/use a Vercel Pro or Enterprise team, then add the custom domain and deploy production from that team. The existing corporate Hostinger site is not modified by this repository.
 

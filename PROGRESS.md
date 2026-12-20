@@ -94,6 +94,7 @@ Last verified in this session:
 - Added automated dependency vulnerability gating to the frontend CI job.
 - Made `truhyre.theclosinggap.net` and `careers.theclosinggap.net` route directly to the Oracle API origin, with legacy routing retained only for localhost development.
 - Added routing regression coverage for both hosted domains and configured staging origins.
+- Reconciled release documentation with the actual pre-cutover state; no staging restore, production cutover or deployment approval is being represented as complete.
 
 ## Latest commits
 

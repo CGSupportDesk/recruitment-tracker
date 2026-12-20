@@ -40,4 +40,8 @@ Execution workspace: assigned candidates, personal tasks, calls, interviews, res
 
 ## Definition of ready for production
 
-No known critical security or data-integrity defect; role isolation tested; migrations reproducible; private files verified; backup/restore tested; smoke and regression suites passing; Oracle/Vercel/Hostinger boundaries documented; performance targets measured; deployment approvals recorded.
+No known critical security or data-integrity defect; role isolation tested; migrations reproducible; private files verified; backup/restore tested; smoke and regression suites passing; Oracle/Vercel/Hostinger boundaries documented; performance targets measured; deployment approvals recorded. This is a release gate, not a current status claim: backup/restore rehearsal, performance measurement, controlled data cutover, commercial Vercel eligibility and production approvals remain pending until the evidence is recorded in `PROGRESS.md` and `DEPLOYMENT.md`.
+
+## Current delivery state
+
+The application code, Oracle API surface, role-specific workflows and local regression checks are implemented. The approved Oracle data plane is documented and hosted-domain routing is guarded, but production remains pre-cutover because external Oracle/Vercel/Hostinger access, staff migration, staging restore, performance benchmarks and deployment approvals have not been completed in this repository session.
