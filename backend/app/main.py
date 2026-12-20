@@ -477,6 +477,11 @@ async def update_application(application_id: UUID, payload: ApplicationUpdate, c
             assignee = await db.get(StaffUser, fields['assigned_to'])
             if assignee is None or assignee.role != 'hr_executive':
                 raise HTTPException(status_code=400, detail='Applications can only be assigned to an HR Executive.')
+        if 'status' not in fields:
+            if fields['assigned_to'] and application.status == 'New':
+                fields['status'] = 'Assigned'
+            elif fields['assigned_to'] is None and application.status == 'Assigned':
+                fields['status'] = 'New'
     for key, value in fields.items():
         setattr(application, key, value)
     await record_candidate_event(db, application.candidate_id, 'application.updated', {'application_id': application.id, 'fields': sorted(fields)}, claims)
