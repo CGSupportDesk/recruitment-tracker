@@ -39,8 +39,8 @@
 
 - Severity: Medium for repository delivery
 - Status: BLOCKED pending GitHub transport/connection recovery
-- Evidence: local commits are clean, but `git push origin main` stalled without receiving a remote response; `origin/main` remains at `aea638dd342d25d50ba92c47d988d05fd56a25ac` while local `main` is ahead.
-- Attempted: one bounded push attempt, then a read-only remote verification; no repeated hanging retries.
+- Evidence: local commits are clean, but `git push origin main` stalled without receiving a remote response; `origin/main` remains at `aea638dd342d25d50ba92c47d988d05fd56a25ac` while local `main` is ahead. The connected GitHub reader can inspect the repository but its tree-write operation returned `403 Resource not accessible by integration`.
+- Attempted: one bounded push attempt, read-only remote verification, and one connector-based draft-tree attempt; no repeated hanging or unauthorized retries.
 - Risk: verified local changes are not yet published to the repository or available to Vercel’s Git integration.
 - Next action: restore the GitHub HTTPS/connector path, then push the clean local branch and verify the remote commit and CI result.
 
