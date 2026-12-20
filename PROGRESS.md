@@ -64,6 +64,7 @@ Last verified in this session:
 - Remediated dependency audit findings by upgrading FastAPI/Starlette transitively, python-multipart and PyJWT, and separating test-only Python packages from the production image.
 - Re-ran frontend and backend dependency audits after remediation: npm reported zero high-severity production findings and pip-audit reported no known vulnerabilities.
 - Added explicit accessible names to daily attendance and client-submission controls and updated QA/bug tracking for the remaining authenticated browser suite.
+- Corrected the root README and example environment to make Oracle the production source-of-truth path and clearly label Neon/Vercel routes as legacy migration surfaces.
 
 ## Latest commits
 

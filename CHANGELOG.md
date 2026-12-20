@@ -51,3 +51,4 @@
 - Remediated backend dependency vulnerabilities and separated development/test requirements from runtime packages.
 - Verified the remediated dependency set with npm audit and pip-audit.
 - Improved accessibility labels for attendance and client-submission workflows.
+- Clarified Oracle production setup and legacy Neon migration boundaries in the root documentation.

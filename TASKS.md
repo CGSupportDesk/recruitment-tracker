@@ -26,7 +26,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 
 ## P1 — unified recruitment platform
 
-- [TODO] Choose and execute one PostgreSQL source of truth for Vercel and Oracle.
+- [IN PROGRESS] Choose and execute one PostgreSQL source of truth for Vercel and Oracle; Oracle is documented as the approved production authority, while controlled data migration/cutover remains outstanding.
 - [TODO] Complete Oracle equivalents for clients, roles, candidates, authentication and attendance or implement a secure API gateway.
 - [DONE] Add Oracle staff-account/role registry and username/password auth surface; migrate existing accounts during cutover.
 - [DONE] Add Oracle daily HR attendance API with leave validation and audit events.

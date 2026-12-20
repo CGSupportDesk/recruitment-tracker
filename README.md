@@ -26,21 +26,21 @@ The career portal upload creates a candidate record before the application is su
 
 Vercel account eligibility was checked from the authenticated CLI: the available team is currently on the Hobby plan. That is not a verified commercial-production entitlement. Upgrade/use a Vercel Pro or Enterprise team, then add the custom domain and deploy production from that team. The existing corporate Hostinger site is not modified by this repository.
 
-Internal recruitment tracker for Beyond ClosingGap Private Limited. Built with React, TypeScript, Vite, Tailwind CSS, Lucide React, Recharts, Neon Postgres, and Vercel serverless API routes.
+Internal recruitment operating system for Beyond ClosingGap Private Limited. Built with React, TypeScript, Vite, Tailwind CSS, Lucide React and Recharts. The approved production data plane is the Oracle FastAPI/PostgreSQL/Redis backend described above; the Vercel API/Neon path is retained only as a legacy migration surface until the controlled cutover is complete.
 
 ## What is included
 
-- Protected username/password login through the app's Vercel API.
-- Clients, roles, and candidate submissions stored in Neon Postgres.
-- Server-side database access through `DATABASE_URL`; the browser never receives the Neon connection string.
+- Protected username/password login with Admin, HR Lead and HR Executive roles through the Oracle API.
+- Clients, roles, candidate profiles, applications, assignments, submissions, tasks, attendance, placements and audit history in the Oracle data plane.
+- Private resume storage, queued PDF/DOCX extraction, indexed search, profile review, matching and PDF.js previews.
 - Automatic role aging and completion-date freezing for Filled, Closed, and Cancelled roles.
 - Candidate counts derived from candidate submissions, not manually entered.
 - Dashboard KPIs, charts, oldest active roles, recent candidates, and recent roles.
-- Client search/filter, role search/filter, inline role status changes, candidate inline status/remarks edits.
+- Role-specific dashboards, command centres, candidate history, client submissions and productivity reporting.
 - Reports with client/date/status filters and CSV export.
 - Vercel SPA fallback through `vercel.json`.
 
-## Local setup
+## Local frontend setup
 
 1. Install dependencies.
 
@@ -48,64 +48,46 @@ Internal recruitment tracker for Beyond ClosingGap Private Limited. Built with R
 npm install
 ```
 
-2. Create a Neon project and copy its pooled or direct connection string.
-
-3. Run the SQL migration in `neon/migrations/202610120001_closing_gap_recruitment.sql` from the Neon SQL editor.
-
-4. Generate a password hash for the first staff user.
+2. For the Oracle-backed frontend, copy `.env.example` to `.env.local` and set the HTTPS API origin:
 
 ```bash
-node scripts/hash-password.mjs "your-secure-password"
+VITE_API_BASE_URL=https://api.theclosinggap.net
 ```
 
-5. Insert the first admin user in Neon SQL editor, using the generated hash.
-
-```sql
-insert into public.profiles (email, full_name, password_hash, role)
-values ('admin@closinggap.in', 'Closing Gap Admin', '<generated-hash>', 'admin');
-```
-
-6. Copy `.env.example` to `.env.local` and fill in:
+3. Start the Vite app:
 
 ```bash
-DATABASE_URL=postgresql://user:password@host.neon.tech/dbname?sslmode=require
-JWT_SECRET=replace-with-a-long-random-secret
+npm run dev
 ```
 
-7. Start the app with Vercel's local dev server so the `/api` functions are available.
-
-```bash
-npx vercel dev
-```
+For the full backend, follow [backend/README.md](backend/README.md) and [DEPLOYMENT.md](DEPLOYMENT.md). Apply all Oracle migrations in numeric order before using database-backed routes.
 
 ## Vercel deployment through Git
 
 1. Push this repository to GitHub.
 2. Import the repository in Vercel.
-3. Add the environment variables from `.env.example`.
+3. Add `VITE_API_BASE_URL` pointing to the approved HTTPS Oracle API origin. Do not add database credentials to the frontend project.
 4. Use the default Vite build settings:
    - Build command: `npm run build`
    - Output directory: `dist`
 5. Deploy.
 
-## Neon notes
+## Legacy Neon notes
 
-- The app uses Vercel API routes in `api/` for all database reads and writes.
-- `DATABASE_URL` and `JWT_SECRET` must be Vercel environment variables.
-- Auth is app-managed with bcrypt password hashes in the `profiles` table and signed 12-hour JWT sessions.
-- Admins create users with an assigned username, password, full name, and role (`admin`, `hr_lead`, or `hr_executive`).
-- The app never displays internal role IDs or candidate IDs.
+- The Vercel API routes and Neon migration remain for controlled migration/preflight work only.
+- Do not operate Neon and Oracle as independent production sources of truth.
+- Complete the cutover preflight, approved staff migration and end-to-end validation before retiring the legacy path.
 
 ## Validation checklist
 
-After connecting Neon, verify:
+After connecting the Oracle API in a staging environment, verify:
 
 - Create a client with an onboarding date.
 - Add multiple roles to the same client.
 - Change role status from active to Filled, Closed, or Cancelled and confirm aging freezes.
 - Reopen a role and confirm aging resumes from the original received date.
-- Add candidates using only name, date shared, status, and remarks.
-- Change candidate status directly in the role detail panel.
-- Confirm dashboard, client, and role candidate counts update after add/edit/delete.
+- Upload a resume, confirm extraction/review status, and open the private PDF preview.
+- Create an application, assign it, submit it to a client once, and record the client response.
+- Confirm role-specific dashboard and candidate visibility for all three roles.
 - Export reports as CSV.
 - Build with `npm run build`.
