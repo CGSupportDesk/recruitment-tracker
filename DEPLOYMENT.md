@@ -40,7 +40,7 @@ Never put `DATABASE_URL`, JWT secrets, storage credentials or private resume URL
 
 The Oracle VM must back up the database and the private resume volume independently. The repository includes `infra/backup-oracle.sh`; run it from a restricted service account after setting `DATABASE_URL`, `RESUME_STORAGE_ROOT`, `BACKUP_ROOT`, and an appropriate `RETENTION_DAYS` value. It creates a PostgreSQL custom-format dump, a compressed resume archive, and a SHA-256 manifest. Store the backup directory on a separate attached volume or approved off-host destination.
 
-The backup script rejects broad system paths for `BACKUP_ROOT` and requires a positive integer retention value before running its cleanup step.
+The backup script canonicalizes and rejects broad system paths for `BACKUP_ROOT`, requires an existing resume directory, and requires a positive integer retention value before running its cleanup step. The restore rehearsal canonicalizes `RESTORE_STORAGE_ROOT` before allowing extraction, so symlinks or `..` segments cannot redirect the cleanup outside the approved restore roots.
 
 Example scheduled command:
 

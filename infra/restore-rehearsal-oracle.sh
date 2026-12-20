@@ -18,6 +18,7 @@ case "${RESTORE_DATABASE_URL,,}" in
     ;;
 esac
 
+RESTORE_STORAGE_ROOT="$(realpath -m -- "${RESTORE_STORAGE_ROOT}")"
 case "${RESTORE_STORAGE_ROOT}" in
   /restore/*|/srv/truhyre/restore/*) ;;
   *)

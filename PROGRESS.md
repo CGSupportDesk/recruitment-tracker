@@ -53,6 +53,7 @@ Last verified in this session:
 - Command Centre completion and HR Lead reassignment controls now expose task-specific accessible names, with regression coverage.
 - Reports filter/date controls and CSV export now expose explicit accessible names, with regression coverage.
 - Operational shell checks passed: backup, verification, and restore scripts compile with `bash -n`; backup, restore, and search benchmark guard paths refuse missing/unsafe configuration without touching data or calling an API.
+- Hardened backup and restore path guards by canonicalizing paths before cleanup or extraction and requiring an existing resume source directory.
 - Re-ran the Playwright local startup smoke after the latest build; the setup screen rendered at desktop defaults with zero browser errors or warnings, and the temporary dev server was stopped cleanly.
 - The test plan now explicitly includes interrupted/oversized private resume cleanup as a storage acceptance criterion.
 - Resume queue outages now also record `resume.processing_queue_failed` in candidate history before returning the recoverable 503 response.

@@ -7,10 +7,21 @@ set -euo pipefail
 BACKUP_ROOT="${BACKUP_ROOT:-/srv/truhyre/backups}"
 RETENTION_DAYS="${RETENTION_DAYS:-30}"
 
-if [[ "${BACKUP_ROOT}" != /* || "${BACKUP_ROOT}" == "/" || "${BACKUP_ROOT}" == "/var" || "${BACKUP_ROOT}" == "/home" || "${BACKUP_ROOT}" == "/root" ]]; then
+if [[ ! -d "${RESUME_STORAGE_ROOT}" ]]; then
+  printf 'RESUME_STORAGE_ROOT must point to an existing resume directory.\n' >&2
+  exit 1
+fi
+if [[ "${BACKUP_ROOT}" != /* ]]; then
   printf 'BACKUP_ROOT must be a dedicated absolute backup directory, not a broad system path.\n' >&2
   exit 1
 fi
+BACKUP_ROOT="$(realpath -m -- "${BACKUP_ROOT}")"
+case "${BACKUP_ROOT}" in
+  /|/var|/home|/root)
+    printf 'BACKUP_ROOT must be a dedicated absolute backup directory, not a broad system path.\n' >&2
+    exit 1
+    ;;
+esac
 if [[ ! "${RETENTION_DAYS}" =~ ^[0-9]+$ || "${RETENTION_DAYS}" -lt 1 ]]; then
   printf 'RETENTION_DAYS must be a positive integer.\n' >&2
   exit 1
