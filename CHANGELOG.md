@@ -284,4 +284,5 @@
 - Updated the verified frontend regression baseline to 54 passing tests.
 - Updated GitHub Actions frontend CI from Node 20 to Node 22 to match the supported Vitest, Vite and PDF.js runtime requirements.
 - Verified the Node 22 CI correction remotely: GitHub Actions run `50607845622` passed backend and frontend jobs.
+- Updated the HTML metadata description to use the all-lowercase `truhyre` brand consistently.
 
