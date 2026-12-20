@@ -19,14 +19,14 @@ import type { AuthProfile } from '../lib/apiClient';
 
 const navItems = [
   { label: 'Dashboard', to: '/', icon: LayoutDashboard, roles: ['admin', 'hr_lead', 'hr_executive'] },
-  { label: 'Clients', to: '/clients', icon: Building2, roles: ['admin', 'hr_lead'] },
-  { label: 'Roles', to: '/roles', icon: BriefcaseBusiness, roles: ['admin', 'hr_lead'] },
+  { label: 'My Day', to: '/command-centre', icon: Gauge, roles: ['admin', 'hr_lead', 'hr_executive'] },
   { label: 'Candidates', to: '/candidates', icon: UserRound, roles: ['admin', 'hr_lead', 'hr_executive'] },
   { label: 'Resume DB', to: '/resume-database', icon: FileSearch, roles: ['admin', 'hr_lead', 'hr_executive'] },
-  { label: 'My Day', to: '/command-centre', icon: Gauge, roles: ['admin', 'hr_lead', 'hr_executive'] },
-  { label: 'Attendance', to: '/attendance', icon: CalendarCheck, roles: ['admin', 'hr_lead'] },
-  { label: 'Placements', to: '/placements', icon: BadgeDollarSign, roles: ['admin', 'hr_lead', 'hr_executive'] },
   { label: 'Submissions', to: '/submissions', icon: Send, roles: ['admin', 'hr_lead', 'hr_executive'] },
+  { label: 'Roles', to: '/roles', icon: BriefcaseBusiness, roles: ['admin', 'hr_lead'] },
+  { label: 'Clients', to: '/clients', icon: Building2, roles: ['admin', 'hr_lead'] },
+  { label: 'Placements', to: '/placements', icon: BadgeDollarSign, roles: ['admin', 'hr_lead', 'hr_executive'] },
+  { label: 'Attendance', to: '/attendance', icon: CalendarCheck, roles: ['admin', 'hr_lead'] },
   { label: 'Reports', to: '/reports', icon: FileText, roles: ['admin', 'hr_lead'] },
   { label: 'Settings', to: '/settings', icon: Settings, roles: ['admin'] },
 ];

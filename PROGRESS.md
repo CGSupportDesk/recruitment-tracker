@@ -60,6 +60,7 @@ Last verified in this session:
 - Added Oracle Compose API readiness healthcheck and made Caddy wait for a healthy API before starting.
 - Added an explicit-target, token-gated candidate search load harness with p95 threshold enforcement.
 - Added the internal Client Submissions workspace with Oracle create/list/update integration, duplicate pre-checks and HR Lead/Admin response controls.
+- Reordered role-filtered navigation so Dashboard/My Day, candidate intake, submissions, operational setup, placements, attendance and reporting follow the recruitment workflow hierarchy.
 
 ## Latest commits
 
