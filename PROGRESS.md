@@ -42,6 +42,7 @@ Last verified in this session:
 - Legacy public careers fallback now matches Oracle privacy and role-criteria output.
 - Oracle communication history now applies assigned-candidate or assigned-client visibility for HR Executives, including client-only records.
 - Oracle HR Executive task creation now validates candidate, role and client visibility before storing a work item.
+- Placement creation now rejects cross-client role combinations before writing revenue/placement history.
 - Neon compatibility migrations now include the role fields used by matching, keeping the fallback schema aligned with Oracle and the frontend contract.
 - Frontend/API deployment configs now set CSP, clickjacking, MIME-sniffing, referrer and permissions policies; production header verification remains part of external staging QA.
 - Role-specific navigation and dashboards have been added for Admin, HR Lead and HR Executive.

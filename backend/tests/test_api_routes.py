@@ -323,6 +323,46 @@ def test_client_submission_rejects_resume_from_another_candidate():
     assert response.json()['detail'] == 'The selected resume does not belong to this candidate.'
 
 
+def test_placement_rejects_client_that_does_not_match_role():
+    from backend.app.models import Candidate, Client, Role
+
+    candidate_id = UUID('00000000-0000-0000-0000-000000000036')
+    role_id = UUID('00000000-0000-0000-0000-000000000037')
+    role_client_id = UUID('00000000-0000-0000-0000-000000000038')
+    selected_client_id = UUID('00000000-0000-0000-0000-000000000039')
+
+    candidate = Candidate(id=candidate_id, resume_fingerprint='2' * 64)
+    role = Role(id=role_id, client_id=role_client_id, title='Recruiter')
+    selected_client = Client(id=selected_client_id, client_name='Wrong Client')
+
+    class FakeSession:
+        async def scalar(self, _statement):
+            return candidate
+
+        async def get(self, model, _id):
+            if model is Role:
+                return role
+            if model is Client:
+                return selected_client
+            return None
+
+    async def placement_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = placement_database
+    try:
+        response = TestClient(app).post(
+            '/api/v1/placements',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            json={'candidate_id': str(candidate_id), 'role_id': str(role_id), 'client_id': str(selected_client_id)},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 400
+    assert response.json()['detail'] == 'The selected client does not match the role.'
+
+
 def test_candidate_profile_edit_rejects_duplicate_email_or_phone():
     from backend.app.models import Candidate
 

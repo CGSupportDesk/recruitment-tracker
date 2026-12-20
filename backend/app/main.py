@@ -1045,10 +1045,15 @@ async def list_placements(claims: dict = Depends(require_hr), db: AsyncSession =
 async def create_placement(payload: PlacementCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, dict[str, object]]:
     if await get_visible_candidate(payload.candidate_id, claims, db) is None:
         raise HTTPException(status_code=403, detail='You do not have access to this candidate.')
-    if await db.get(Role, payload.role_id) is None:
+    role = await db.get(Role, payload.role_id)
+    if role is None:
         raise HTTPException(status_code=400, detail='Role not found.')
-    if payload.client_id and await db.get(Client, payload.client_id) is None:
-        raise HTTPException(status_code=400, detail='Client not found.')
+    if payload.client_id:
+        client = await db.get(Client, payload.client_id)
+        if client is None:
+            raise HTTPException(status_code=400, detail='Client not found.')
+        if role.client_id and role.client_id != payload.client_id:
+            raise HTTPException(status_code=400, detail='The selected client does not match the role.')
     if await db.scalar(select(Placement).where(Placement.candidate_id == payload.candidate_id, Placement.role_id == payload.role_id)) is not None:
         raise HTTPException(status_code=409, detail='A placement record already exists for this candidate and role.')
     placement = Placement(**payload.model_dump(), created_by=UUID(claims['id']))
