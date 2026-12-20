@@ -174,7 +174,7 @@ class ClientSubmission(Base):
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
     candidate_id: Mapped[UUID] = mapped_column(ForeignKey('candidates.id', ondelete='CASCADE'), nullable=False)
-    role_id: Mapped[UUID] = mapped_column(ForeignKey('roles.id', ondelete='CASCADE'), nullable=False)
+    role_id: Mapped[UUID] = mapped_column(ForeignKey('roles.id', ondelete='RESTRICT'), nullable=False)
     client_id: Mapped[UUID | None] = mapped_column(ForeignKey('clients.id', ondelete='RESTRICT'), index=True)
     submitted_by: Mapped[UUID | None] = mapped_column(ForeignKey('staff_users.id', ondelete='SET NULL'))
     submitted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
@@ -189,7 +189,7 @@ class Placement(Base):
     __tablename__ = 'placements'
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
     candidate_id: Mapped[UUID] = mapped_column(ForeignKey('candidates.id', ondelete='CASCADE'), nullable=False, index=True)
-    role_id: Mapped[UUID] = mapped_column(ForeignKey('roles.id', ondelete='CASCADE'), nullable=False, index=True)
+    role_id: Mapped[UUID] = mapped_column(ForeignKey('roles.id', ondelete='RESTRICT'), nullable=False, index=True)
     client_id: Mapped[UUID | None] = mapped_column(ForeignKey('clients.id', ondelete='RESTRICT'), index=True)
     status: Mapped[str] = mapped_column(String(32), default='Offer extended')
     offer_date: Mapped[date | None] = mapped_column(Date)

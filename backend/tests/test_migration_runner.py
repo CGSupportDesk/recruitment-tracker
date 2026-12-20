@@ -19,7 +19,7 @@ def test_migration_files_are_numeric_and_include_latest_indexes():
     files = migration_files(Path(__file__).parents[1] / 'migrations')
 
     assert files[0].name.startswith('001_')
-    assert files[-1].name == '020_staff_history_integrity.sql'
+    assert files[-1].name == '021_role_history_integrity.sql'
 
 
 def test_dry_run_documentation_keeps_schema_mutation_explicit():
@@ -64,3 +64,13 @@ def test_staff_history_migration_protects_attendance_and_nulls_historical_attrib
     assert 'staff_attendance_user_id_fkey' in source
     assert 'on delete restrict' in source.lower()
     assert source.lower().count('on delete set null') >= 7
+
+
+def test_role_history_migration_replaces_cascades_with_restrictive_constraints():
+    source = Path(__file__).parents[1].joinpath('migrations', '021_role_history_integrity.sql').read_text(encoding='utf-8')
+
+    assert 'orphaned role_id values exist' in source
+    assert 'client_submissions_role_id_fkey' in source
+    assert 'placements_role_id_fkey' in source
+    assert source.lower().count('on delete restrict') >= 2
+    assert "confdeltype = 'c'" in source
