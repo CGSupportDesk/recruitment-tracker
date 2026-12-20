@@ -43,3 +43,4 @@
 - Added admin-only candidate retention auditing with configurable inactivity threshold and no destructive action.
 - Added Oracle ASGI route tests and FastAPI-compatible task/communication response serialization.
 - Recorded a successful local Playwright startup smoke check.
+- Added mobile and desktop viewport overflow evidence to the QA record.

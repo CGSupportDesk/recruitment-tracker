@@ -56,6 +56,7 @@ Last verified in this session:
 - Added configurable, admin-only read-only candidate retention auditing; no destructive deletion or anonymization was introduced.
 - Added ASGI route contract tests and hardened FastAPI startup by lazily creating the database engine and serializing task/communication responses explicitly.
 - Ran a Playwright CLI smoke against the local Vite app; the setup screen rendered successfully with no application console errors, and the dev server was stopped cleanly.
+- Verified the setup screen at 375x812 and 1440x900; both viewports had equal `scrollWidth` and viewport width, with no horizontal overflow.
 
 ## Latest commits
 

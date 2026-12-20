@@ -7,7 +7,7 @@
 - `python -m compileall -q backend/app`
 - `pytest backend/tests`
 - `git diff --check`
-- Playwright CLI smoke: local Vite app loads `/` and renders the configured/setup state without application console errors.
+- Playwright CLI smoke: local Vite app loads `/` and renders the configured/setup state without application console errors; mobile (375x812) and desktop (1440x900) viewports reported no horizontal overflow.
 
 These checks are also defined in `.github/workflows/ci.yml` and run on pushes and pull requests targeting `main`.
 
