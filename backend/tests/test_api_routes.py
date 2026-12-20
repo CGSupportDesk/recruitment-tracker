@@ -1,3 +1,4 @@
+import asyncio
 import os
 from uuid import UUID
 
@@ -526,6 +527,31 @@ def test_authenticated_resume_upload_rejects_pdf_content_spoofing():
 
     assert response.status_code == 400
     assert response.json()['detail'] == 'The uploaded file is not a valid PDF.'
+
+
+def test_resume_queue_failure_marks_candidate_for_review(monkeypatch):
+    from fastapi import HTTPException
+    from backend.app.main import enqueue_resume_processing, process_resume
+    from backend.app.models import Candidate
+
+    candidate = Candidate(id=UUID('00000000-0000-0000-0000-000000000050'), resume_fingerprint='2' * 64)
+    commits = []
+
+    class FakeSession:
+        def add(self, _item):
+            return None
+
+        async def commit(self):
+            commits.append(True)
+
+    monkeypatch.setattr(process_resume, 'delay', lambda *_args: (_ for _ in ()).throw(RuntimeError('redis unavailable')))
+    with pytest.raises(HTTPException) as error:
+        asyncio.run(enqueue_resume_processing(FakeSession(), candidate, 'candidate/original.pdf'))
+
+    assert error.value.status_code == 503
+    assert candidate.extraction_status == 'failed'
+    assert candidate.extraction_review_required is True
+    assert commits == [True]
 
 
 def test_bulk_resume_upload_rejects_too_many_files_before_database_access():

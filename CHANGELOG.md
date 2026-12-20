@@ -14,6 +14,7 @@
 - Fixed worker duplicate detection to compare only identifiers actually extracted, avoiding false matches against missing phone/email values; made worker tests independently runnable.
 - Added Python dependency auditing to the backend GitHub Actions job to match the documented QA gates.
 - Hardened the resume worker against storage-key path traversal and missing-file reads before extraction.
+- Added explicit resume-queue failure handling: uploads are marked failed for HR review, audited, and return a clear temporary-unavailable response when Celery cannot accept the job.
 
 ## 2026-12-20
 

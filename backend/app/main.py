@@ -3,6 +3,7 @@ import binascii
 import hashlib
 import json
 import asyncio
+import logging
 from io import BytesIO
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -33,6 +34,7 @@ from .services.storage import ALLOWED_EXTENSIONS, save_resume, validate_filename
 from .worker import process_resume
 
 app = FastAPI(title='truhyre Oracle API', version='1.0.0')
+logger = logging.getLogger(__name__)
 settings = get_settings()
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True, allow_methods=['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'], allow_headers=['Authorization', 'Content-Type'])
 bearer = HTTPBearer(auto_error=False)
@@ -70,6 +72,19 @@ async def write_audit(db: AsyncSession, claims: dict | None, action: str, entity
 
 async def record_candidate_event(db: AsyncSession, candidate_id: UUID, event_type: str, payload: dict, claims: dict | None = None) -> None:
     db.add(CandidateEvent(candidate_id=candidate_id, event_type=event_type, payload=json.dumps(payload, default=str), created_by=UUID(claims['id']) if claims and claims.get('id') else None))
+
+
+async def enqueue_resume_processing(db: AsyncSession, candidate: Candidate, storage_key: str, claims: dict | None = None) -> None:
+    try:
+        process_resume.delay(str(candidate.id), storage_key)
+    except Exception as exc:
+        logger.exception('Unable to enqueue resume processing for candidate %s', candidate.id)
+        candidate.extraction_status = 'failed'
+        candidate.extraction_review_required = True
+        candidate.extraction_warnings = json.dumps(['Resume processing could not be queued; HR review is required.'])
+        await write_audit(db, claims, 'resume.processing_queue_failed', 'candidate', candidate.id)
+        await db.commit()
+        raise HTTPException(status_code=503, detail='Resume processing is temporarily unavailable. The upload was saved for HR review.') from exc
 
 
 def profile_response(candidate: Candidate) -> CandidateProfileResponse:
@@ -633,7 +648,7 @@ async def public_career_upload(payload: PublicResumeUpload, _: None = Depends(pu
     resume = Resume(candidate_id=candidate.id, original_filename=payload.filename, storage_key=storage_key, mime_type=mime_type, size_bytes=size, fingerprint=fingerprint)
     db.add(resume); await db.flush(); await write_audit(db, None, 'resume.uploaded', 'resume', resume.id, {'source': 'career_portal', 'mime_type': mime_type})
     await db.commit()
-    process_resume.delay(str(candidate.id), storage_key)
+    await enqueue_resume_processing(db, candidate, storage_key)
     return {'url': f'{settings.api_public_url}/api/v1/candidates/{candidate.id}', 'candidate_id': candidate.id, 'application_token': career_application_token(candidate), 'duplicate': False}
 
 
@@ -720,7 +735,7 @@ async def upload_resume(upload: UploadFile = File(...), claims: dict = Depends(r
     resume = Resume(candidate_id=candidate.id, original_filename=filename, storage_key=storage_key, mime_type=mime_type, size_bytes=size, fingerprint=fingerprint)
     db.add(resume); await db.flush(); await write_audit(db, claims, 'resume.uploaded', 'resume', resume.id, {'mime_type': mime_type})
     await db.commit()
-    process_resume.delay(str(candidate.id), storage_key)
+    await enqueue_resume_processing(db, candidate, storage_key, claims)
     return {'candidate_id': str(candidate.id), 'status': 'queued', 'duplicate': False}
 
 
