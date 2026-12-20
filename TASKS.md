@@ -36,6 +36,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Add Oracle daily HR attendance API with leave validation and audit events.
 - [DONE] Add Oracle client master API with role-linked deletion protection.
 - [DONE] Protect client-linked submissions, placements, recruiter tasks and communications with database foreign keys and deletion guards.
+- [DONE] Protect staff attendance ownership and historical attribution during account deletion.
 - [DONE] Add Oracle role lifecycle API with full recruitment fields and linked-history deletion protection.
 - [DONE] Add Oracle application queue, interview updates, manual assignment and attendance/workload-based auto-assignment.
 - [DONE] Add Oracle client submission response workflow with role protection and timestamps.

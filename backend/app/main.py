@@ -332,10 +332,11 @@ async def delete_staff_user(user_id: UUID, claims: dict = Depends(require_admin)
         select(func.count()).select_from(Candidate).where(Candidate.owner_id == user_id),
         select(func.count()).select_from(Application).where(Application.assigned_to == user_id),
         select(func.count()).select_from(RecruiterTask).where(RecruiterTask.assignee_id == user_id),
+        select(func.count()).select_from(StaffAttendance).where(StaffAttendance.user_id == user_id),
     )
     for statement in ownership_checks:
         if (await db.scalar(statement) or 0) > 0:
-            raise HTTPException(status_code=409, detail='Reassign the user’s candidates, applications and tasks before deleting this account.')
+            raise HTTPException(status_code=409, detail='Reassign the user’s candidates, applications and tasks, or preserve attendance history, before deleting this account.')
     await db.delete(user); await write_audit(db, claims, 'user.deleted', 'staff_user', user_id, {'role': user.role}); await db.commit()
     return {'deleted': str(user_id)}
 

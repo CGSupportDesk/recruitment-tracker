@@ -506,7 +506,35 @@ def test_admin_cannot_delete_user_with_owned_recruitment_records():
         app.dependency_overrides[get_db] = no_database
 
     assert response.status_code == 409
-    assert response.json()['detail'] == 'Reassign the user’s candidates, applications and tasks before deleting this account.'
+    assert 'before deleting this account' in response.json()['detail']
+
+
+def test_admin_cannot_delete_user_with_attendance_history():
+    from backend.app.models import StaffUser
+
+    user_id = UUID('00000000-0000-0000-0000-000000000004')
+
+    class AttendanceUserSession:
+        async def get(self, model, _id):
+            return StaffUser(id=user_id, username='attendee', full_name='Attendee', role='hr_executive') if model is StaffUser else None
+
+        async def scalar(self, statement):
+            return 1 if 'staff_attendance.user_id' in str(statement) else 0
+
+    async def attendance_user_database():
+        yield AttendanceUserSession()
+
+    app.dependency_overrides[get_db] = attendance_user_database
+    try:
+        response = TestClient(app).delete(
+            f'/api/users/{user_id}',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 409
+    assert 'attendance history' in response.json()['detail']
 
 
 @pytest.mark.parametrize('path', [

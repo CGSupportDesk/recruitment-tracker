@@ -27,11 +27,11 @@ class StaffAttendance(Base):
     __tablename__ = 'staff_attendance'
     __table_args__ = (UniqueConstraint('user_id', 'attendance_date', name='uq_staff_attendance_user_date'),)
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
-    user_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False, index=True)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey('staff_users.id', ondelete='RESTRICT'), nullable=False, index=True)
     attendance_date: Mapped[date] = mapped_column(Date, nullable=False, index=True)
     status: Mapped[str] = mapped_column(String(32), nullable=False)
     remark: Mapped[str | None] = mapped_column(Text)
-    marked_by: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    marked_by: Mapped[UUID | None] = mapped_column(ForeignKey('staff_users.id', ondelete='SET NULL'))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
@@ -53,7 +53,7 @@ class Client(Base):
 class AuditEvent(Base):
     __tablename__ = 'audit_events'
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
-    actor_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True), index=True)
+    actor_id: Mapped[UUID | None] = mapped_column(ForeignKey('staff_users.id', ondelete='SET NULL'), index=True)
     action: Mapped[str] = mapped_column(String(80), nullable=False)
     entity_type: Mapped[str] = mapped_column(String(80), nullable=False)
     entity_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True), index=True)
@@ -138,7 +138,7 @@ class CandidateEvent(Base):
     candidate_id: Mapped[UUID] = mapped_column(ForeignKey('candidates.id', ondelete='CASCADE'), nullable=False)
     event_type: Mapped[str] = mapped_column(String(64), nullable=False)
     payload: Mapped[str] = mapped_column(Text, nullable=False)
-    created_by: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    created_by: Mapped[UUID | None] = mapped_column(ForeignKey('staff_users.id', ondelete='SET NULL'))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
@@ -176,7 +176,7 @@ class ClientSubmission(Base):
     candidate_id: Mapped[UUID] = mapped_column(ForeignKey('candidates.id', ondelete='CASCADE'), nullable=False)
     role_id: Mapped[UUID] = mapped_column(ForeignKey('roles.id', ondelete='CASCADE'), nullable=False)
     client_id: Mapped[UUID | None] = mapped_column(ForeignKey('clients.id', ondelete='RESTRICT'), index=True)
-    submitted_by: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    submitted_by: Mapped[UUID | None] = mapped_column(ForeignKey('staff_users.id', ondelete='SET NULL'))
     submitted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     candidate_summary: Mapped[str | None] = mapped_column(Text)
     resume_id: Mapped[UUID | None] = mapped_column(ForeignKey('resumes.id', ondelete='set null'))
@@ -205,7 +205,7 @@ class Placement(Base):
     payment_received_date: Mapped[date | None] = mapped_column(Date)
     payment_amount: Mapped[Decimal | None] = mapped_column(Numeric(14, 2))
     notes: Mapped[str | None] = mapped_column(Text)
-    created_by: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    created_by: Mapped[UUID | None] = mapped_column(ForeignKey('staff_users.id', ondelete='SET NULL'))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
@@ -222,7 +222,7 @@ class RecruiterTask(Base):
     due_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     status: Mapped[str] = mapped_column(String(32), default='Open')
     notes: Mapped[str | None] = mapped_column(Text)
-    created_by: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    created_by: Mapped[UUID | None] = mapped_column(ForeignKey('staff_users.id', ondelete='SET NULL'))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
@@ -237,5 +237,5 @@ class Communication(Base):
     summary: Mapped[str] = mapped_column(Text, nullable=False)
     contact_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     external_reference: Mapped[str | None] = mapped_column(String(255))
-    created_by: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    created_by: Mapped[UUID | None] = mapped_column(ForeignKey('staff_users.id', ondelete='SET NULL'))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
