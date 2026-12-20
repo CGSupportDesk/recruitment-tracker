@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
-import { checkApiHealth, getCurrentProfile, getStoredToken, type AuthProfile } from './lib/apiClient';
+import { checkApiHealth, getCurrentProfile, getStoredToken, usesOracleApi, type AuthProfile } from './lib/apiClient';
 import { useRecruitmentData } from './lib/useRecruitmentData';
 import { ClientsPage } from './pages/ClientsPage';
 import { CandidatesPage } from './pages/CandidatesPage';
@@ -39,6 +39,7 @@ function DataBoundary({ children, loading, error }: { children: ReactNode; loadi
 export default function App() {
   const isCareerPortal = window.location.hostname === 'careers.theclosinggap.net';
   const [isConfigured, setIsConfigured] = useState(false);
+  const [provider, setProvider] = useState<'neon' | 'oracle'>(usesOracleApi ? 'oracle' : 'neon');
   const [isAuthenticated, setIsAuthenticated] = useState(Boolean(getStoredToken()));
   const [profile, setProfile] = useState<AuthProfile | null>(null);
   const [booting, setBooting] = useState(true);
@@ -48,6 +49,7 @@ export default function App() {
     checkApiHealth()
       .then((health) => {
         setIsConfigured(health.configured);
+        setProvider(health.provider);
         if (health.configured && getStoredToken()) {
           return getCurrentProfile().then(({ profile: currentProfile }) => {
             setProfile(currentProfile);
@@ -74,7 +76,7 @@ export default function App() {
 
   if (isCareerPortal) return <CareersPage />;
   if (!booting && window.location.pathname === '/careers') return <Navigate to="/" replace />;
-  if (!booting && !isConfigured) return <SetupRequired />;
+  if (!booting && !isConfigured) return <SetupRequired provider={provider} />;
   if (booting) return <LoadingScreen />;
   if (!isAuthenticated) {
     return (

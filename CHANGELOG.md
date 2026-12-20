@@ -83,3 +83,4 @@
 - Prevented approved hosted portals from silently falling back to incomplete legacy Vercel/Neon API routes when the Oracle API variable is missing.
 - Added unit coverage for hosted Oracle API routing and localhost fallback behavior.
 - Clarified the master plan and README so release-gate language does not imply that the unexecuted production cutover or restore rehearsal is complete.
+- Made the setup screen identify Oracle versus Neon correctly when a configured API is unavailable or incomplete.

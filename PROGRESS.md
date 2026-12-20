@@ -95,6 +95,7 @@ Last verified in this session:
 - Made `truhyre.theclosinggap.net` and `careers.theclosinggap.net` route directly to the Oracle API origin, with legacy routing retained only for localhost development.
 - Added routing regression coverage for both hosted domains and configured staging origins.
 - Reconciled release documentation with the actual pre-cutover state; no staging restore, production cutover or deployment approval is being represented as complete.
+- Corrected provider-aware setup guidance for hosted Oracle failures.
 
 ## Latest commits
 
