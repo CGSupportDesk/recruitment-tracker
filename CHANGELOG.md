@@ -5,6 +5,7 @@
 - Added an inline warning and regression coverage for candidate assignment when the HR team directory is unavailable; candidate review remains usable during the partial outage.
 - Added a visible global notification error state and regression coverage so notification outages are not presented as an empty reminder list.
 - Added a retryable startup-unavailable screen and regression coverage so API outages are not misreported as missing database configuration.
+- Added active-staff validation to protected Oracle dependencies so deleted accounts and stale role claims cannot continue using unexpired JWTs; backend regression coverage now has 133 passing tests.
 - Added accessible names to candidate search, status, assignment, interview date, comments and history controls in the candidate database table.
 - Expanded the Oracle authorization matrix regression tests to cover HR Executive attempts to create, update or delete clients as well as roles.
 - Added anonymous-access regression coverage for private candidate search and resume-content endpoints.

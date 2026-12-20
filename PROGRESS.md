@@ -7,7 +7,7 @@ Last verified in this session:
 - React/Vite frontend builds successfully.
 - ESLint passes.
 - Python backend modules compile.
-- Current local regression baseline: 65 frontend tests and 132 backend tests passing.
+- Current local regression baseline: 65 frontend tests and 133 backend tests passing.
 - Existing internal Vercel API routes cover Neon-backed clients, roles, candidates, attendance, auth and user administration.
 - Oracle backend contains queued PDF/DOCX extraction, full-text/trigram search, matching, submissions, tasks and communications.
 - Career hostname routing and Oracle public career endpoints have been added.
@@ -28,6 +28,7 @@ Last verified in this session:
 - Candidate assignment now reports HR team-directory failures inline while keeping the candidate database visible and usable; the partial-outage path is covered by a regression test.
 - Global notifications now expose a visible service-error state instead of silently appearing empty; the AppShell failure path is covered by a regression test.
 - Startup now distinguishes an unreachable/not-ready API from missing configuration and provides a retryable unavailable state; the screen is covered by a regression test.
+- Protected Oracle endpoints now verify that the JWT subject still exists in `staff_users` and that its role claim is current, invalidating deleted or stale-role sessions; route regression coverage was added.
 - Oracle authorization regression coverage now includes HR Executive client and role administration denials.
 - Anonymous requests to candidate search and private resume content are explicitly covered.
 - Production-host routing now takes precedence over any stale configured API base URL, preventing hosted portals from silently returning to a legacy or incorrect backend.

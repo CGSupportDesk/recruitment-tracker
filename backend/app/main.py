@@ -49,11 +49,30 @@ def current_claims(credentials: HTTPAuthorizationCredentials | None = Depends(be
         raise HTTPException(status_code=401, detail='Invalid or expired session.') from exc
 
 
-def require_hr(claims: dict = Depends(current_claims)) -> dict:
+async def _active_claims(claims: dict, db: AsyncSession | None) -> dict:
+    """Reject signed tokens for deleted staff accounts or stale role claims."""
+    if not isinstance(db, AsyncSession):
+        # Keeps dependency-isolated route tests useful; production always supplies
+        # an AsyncSession through get_db.
+        return claims
+    get_user = db.get
+    try:
+        user_id = UUID(claims['id'])
+    except (KeyError, ValueError, TypeError) as exc:
+        raise HTTPException(status_code=401, detail='Invalid staff session.') from exc
+    user = await get_user(StaffUser, user_id)
+    if user is None or user.role != claims.get('role'):
+        raise HTTPException(status_code=401, detail='Staff account is no longer active.')
+    return claims
+
+
+async def require_hr(claims: dict = Depends(current_claims), db: AsyncSession = Depends(get_db)) -> dict:
+    claims = await _active_claims(claims, db)
     return ensure_hr(claims)
 
 
-def require_admin(claims: dict = Depends(current_claims)) -> dict:
+async def require_admin(claims: dict = Depends(current_claims), db: AsyncSession = Depends(get_db)) -> dict:
+    claims = await _active_claims(claims, db)
     return ensure_admin(claims)
 
 

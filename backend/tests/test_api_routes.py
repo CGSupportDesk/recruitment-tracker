@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 pytest.importorskip('celery')
 import jwt
 from fastapi.testclient import TestClient
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.db import get_db
 from backend.app.main import app
@@ -127,6 +128,27 @@ def test_expired_staff_token_is_rejected():
     response = TestClient(app).get('/api/v1/retention/audit', headers={'Authorization': f'Bearer {expired}'})
 
     assert response.status_code == 401
+
+
+def test_deleted_staff_token_is_rejected_before_protected_endpoint_access():
+    class MissingStaffSession(AsyncSession):
+        def __init__(self):
+            pass
+
+        async def get(self, *_args):
+            return None
+
+    async def missing_staff_database():
+        yield MissingStaffSession()
+
+    app.dependency_overrides[get_db] = missing_staff_database
+    try:
+        response = TestClient(app).get('/api/v1/retention/audit', headers={'Authorization': f'Bearer {token("admin")}'})
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 401
+    assert response.json()['detail'] == 'Staff account is no longer active.'
 
 
 def test_retention_audit_rejects_non_admin_before_database_access():
