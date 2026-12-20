@@ -43,8 +43,11 @@ class CandidateUpdate(BaseModel):
     keywords: str | None = None
 
 
+CandidateApplicationStatus = Literal['New', 'Screening', 'Assigned', 'Interview Scheduled', 'Interviewed', 'Pending', 'Selected', 'Rejected', 'On Hold']
+
+
 class ApplicationUpdate(BaseModel):
-    status: str | None = Field(default=None, max_length=64)
+    status: CandidateApplicationStatus | None = None
     assigned_to: UUID | None = None
     interview_date: date | None = None
     interview_comments: str | None = None
@@ -60,7 +63,7 @@ class ManualApplicationCreate(BaseModel):
     candidate_name: str = Field(min_length=1, max_length=255)
     candidate_email: EmailStr | None = None
     candidate_phone: str | None = Field(default=None, max_length=64)
-    status: str = Field(default='New', max_length=64)
+    status: CandidateApplicationStatus = 'New'
     interview_comments: str | None = None
 
 

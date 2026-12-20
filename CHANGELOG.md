@@ -21,6 +21,7 @@
 - Restored role required-skills and qualification fields across the role form, Oracle/legacy API payloads and recruitment data so candidate matching receives the criteria entered by HR.
 - Fixed client, role and candidate form failures so API errors remain visible and the form can be retried instead of leaving the save action stuck.
 - Preserved the selected status when creating Oracle roles instead of silently defaulting every new role to Open.
+- Constrained manual application and application-update statuses to the supported candidate lifecycle values.
 - Added baseline security headers and a restrictive CSP to the Vercel frontend and Oracle Caddy API proxy configuration.
 
 ## 2026-12-20
