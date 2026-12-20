@@ -7,7 +7,7 @@ Last verified in this session:
 - React/Vite frontend builds successfully.
 - ESLint passes.
 - Python backend modules compile.
-- Current local regression baseline: 86 frontend tests and 183 backend tests passing.
+- Current local regression baseline: 86 frontend tests and 184 backend tests passing.
 - Public career-role listings now have a bounded, ordered response (100 by default, max 200) in addition to rate limiting.
 - Admin retention audits now aggregate candidate and stale-candidate counts in PostgreSQL instead of materializing every candidate activity row in API memory.
 - Concurrent public applications for the same candidate and role now roll back cleanly and return a duplicate conflict instead of an internal error.
