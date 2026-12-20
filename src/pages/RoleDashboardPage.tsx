@@ -38,13 +38,17 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     const date = new Date().toISOString().slice(0, 10);
-    void Promise.all([fetchTeam(), fetchAttendance(date), fetchTeamCommandCentre()])
+    void Promise.allSettled([fetchTeam(), fetchAttendance(date), fetchTeamCommandCentre()])
       .then(([teamResult, attendanceResult, taskResult]) => {
-        setTeam(teamResult.users);
-        setAttendance(attendanceResult.attendance);
-        setTeamTasks(taskResult.tasks);
+        const failures: string[] = [];
+        if (teamResult.status === 'fulfilled') setTeam(teamResult.value.users);
+        else failures.push(teamResult.reason instanceof Error ? teamResult.reason.message : 'Unable to load the HR team.');
+        if (attendanceResult.status === 'fulfilled') setAttendance(attendanceResult.value.attendance);
+        else failures.push(attendanceResult.reason instanceof Error ? attendanceResult.reason.message : 'Unable to load attendance.');
+        if (taskResult.status === 'fulfilled') setTeamTasks(taskResult.value.tasks);
+        else failures.push(taskResult.reason instanceof Error ? taskResult.reason.message : 'Unable to load team tasks.');
+        if (failures.length) setError(failures.join(' '));
       })
-      .catch((reason) => setError(reason instanceof Error ? reason.message : 'Unable to load the team command centre.'))
       .finally(() => setLoading(false));
   }, []);
   async function reassignTask(taskId: string, assigneeId: string) {

@@ -78,4 +78,18 @@ describe('RoleDashboardPage', () => {
     fireEvent.change(assignment, { target: { value: 'exec-1' } });
     await waitFor(() => expect(api.updateOracleTask).toHaveBeenCalledWith('task-2', { assignee_id: 'exec-1' }));
   });
+
+  it('keeps the team command centre usable when attendance is unavailable', async () => {
+    api.fetchTeam.mockResolvedValue({ users: [{ id: 'exec-1', username: 'exec', full_name: 'Executive', role: 'hr_executive' }] });
+    api.fetchAttendance.mockRejectedValue(new Error('Attendance API unavailable'));
+    api.fetchTeamCommandCentre.mockResolvedValue({
+      tasks: [{ id: 'task-3', title: 'Collect feedback', task_type: 'feedback_collection', assignee_id: 'exec-1', assignee_name: 'Executive', due_at: null, status: 'Open', notes: null }],
+      workload: [], scope: 'team',
+    });
+
+    render(<RoleDashboardPage {...baseProps} profile={{ id: 'lead-1', username: 'lead', full_name: 'Lead', role: 'hr_lead' }} />);
+
+    expect(await screen.findByText('Collect feedback')).toBeInTheDocument();
+    expect(screen.getByText('Attendance API unavailable')).toBeInTheDocument();
+  });
 });
