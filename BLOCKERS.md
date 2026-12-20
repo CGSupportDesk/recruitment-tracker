@@ -35,6 +35,15 @@
 - Attempted: added Oracle username/password login, `/api/auth/me`, admin CRUD and duplicate/last-admin safeguards.
 - Next action: migrate existing staff accounts through an approved process, then switch the internal app/API contract as one tested cutover.
 
+### B-005 — GitHub HTTPS push transport unavailable
+
+- Severity: Medium for repository delivery
+- Status: BLOCKED pending GitHub transport/connection recovery
+- Evidence: local commits are clean, but `git push origin main` stalled without receiving a remote response; `origin/main` remains at `aea638dd342d25d50ba92c47d988d05fd56a25ac` while local `main` is ahead.
+- Attempted: one bounded push attempt, then a read-only remote verification; no repeated hanging retries.
+- Risk: verified local changes are not yet published to the repository or available to Vercel’s Git integration.
+- Next action: restore the GitHub HTTPS/connector path, then push the clean local branch and verify the remote commit and CI result.
+
 ## Resolved security issue
 
 The legacy Vercel career upload route was retired with `410 Gone`, and the unused Vercel Blob dependency was removed. The Oracle career path remains the intended private-storage path; signed preview verification is still part of the controlled cutover QA.
