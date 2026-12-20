@@ -12,4 +12,12 @@ describe('SetupRequired', () => {
     expect(screen.getByText(/Set VITE_API_BASE_URL to the HTTPS Oracle API origin/)).toBeInTheDocument();
     expect(screen.queryByText(/Connect Neon/)).not.toBeInTheDocument();
   });
+
+  it('keeps local compatibility setup provider-neutral', () => {
+    render(<SetupRequired />);
+
+    expect(screen.getByRole('heading', { name: 'Connect database to continue' })).toBeInTheDocument();
+    expect(screen.getByText(/local database migrations/)).toBeInTheDocument();
+    expect(screen.queryByText(/Neon|neon/)).not.toBeInTheDocument();
+  });
 });

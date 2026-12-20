@@ -10,7 +10,7 @@ export function SetupRequired({ provider = 'neon' }: { provider?: 'neon' | 'orac
             <Database size={20} />
           </div>
           <div>
-            <h1 className="text-xl font-semibold text-ink">Connect {oracle ? 'Oracle API' : 'Neon'} to continue</h1>
+            <h1 className="text-xl font-semibold text-ink">Connect {oracle ? 'Oracle API' : 'database'} to continue</h1>
             <p className="text-sm text-slate-500">The tracker is built for live database-backed operations.</p>
           </div>
         </div>
@@ -18,7 +18,7 @@ export function SetupRequired({ provider = 'neon' }: { provider?: 'neon' | 'orac
           <div className="rounded-lg border border-slate-100 p-4">
             <Database className="mb-3 text-brand-600" size={20} />
             <h2 className="font-semibold">Run migration</h2>
-            <p className="mt-2 text-sm leading-6 text-slate-500">{oracle ? 'Apply the SQL in backend/migrations to the Oracle PostgreSQL database and verify the migration ledger.' : 'Apply the SQL in neon/migrations to create tables, triggers, indexes, and staff users.'}</p>
+            <p className="mt-2 text-sm leading-6 text-slate-500">{oracle ? 'Apply the SQL in backend/migrations to the Oracle PostgreSQL database and verify the migration ledger.' : 'Apply the local database migrations to create tables, triggers, indexes, and staff users.'}</p>
           </div>
           <div className="rounded-lg border border-slate-100 p-4">
             <Github className="mb-3 text-brand-600" size={20} />
@@ -28,7 +28,7 @@ export function SetupRequired({ provider = 'neon' }: { provider?: 'neon' | 'orac
           <div className="rounded-lg border border-slate-100 p-4">
             <Rocket className="mb-3 text-brand-600" size={20} />
             <h2 className="font-semibold">Set Vercel env</h2>
-            <p className="mt-2 text-sm leading-6 text-slate-500">{oracle ? 'Set VITE_API_BASE_URL to the HTTPS Oracle API origin in the hosted frontend.' : 'Add DATABASE_URL and JWT_SECRET in Vercel before deployment.'}</p>
+            <p className="mt-2 text-sm leading-6 text-slate-500">{oracle ? 'Set VITE_API_BASE_URL to the HTTPS Oracle API origin in the hosted frontend.' : 'Set DATABASE_URL and JWT_SECRET for local development.'}</p>
           </div>
         </div>
       </div>

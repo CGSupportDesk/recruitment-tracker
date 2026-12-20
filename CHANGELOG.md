@@ -211,5 +211,6 @@
 - Added minimum-length validation for the JWT signing secret.
 - Re-verified npm and Python dependency audits with no known vulnerabilities reported.
 - Added offset pagination and a Load more workflow to communication history so bounded reads do not hide older records.
+- Corrected local setup guidance to remove stale Neon branding and verified the mobile setup screen in browser smoke.
 - Updated the verified frontend regression baseline to 54 passing tests.
 
