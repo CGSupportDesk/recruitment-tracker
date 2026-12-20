@@ -4,7 +4,7 @@
 
 - `npm run lint`
 - `npm run build`
-- `npm test` (Vitest/jsdom API-client, API/PDF expired-session recovery, legacy JWT mapping, LoginPage and role-dashboard failure-state coverage)
+- `npm test` (Vitest/jsdom API-client, API/PDF expired-session recovery, legacy JWT mapping, LoginPage, role-dashboard failure-state and provider-aware setup coverage)
 - `python -m compileall -q backend/app backend/scripts`
 - `python backend/scripts/apply_migrations.py --help`
 - `pytest backend/tests` (68 passing; includes expiring-token/auth rate limiting, migration/readiness validation, search/bulk benchmark safety, bulk-upload count enforcement, upload validation, worker failure-state handling, search filter normalization, public application upload-token authorization, team-list scope coverage and an 11-case role-isolation matrix)
