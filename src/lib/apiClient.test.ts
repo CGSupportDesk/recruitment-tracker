@@ -27,6 +27,20 @@ describe('apiClient', () => {
     await expect(apiFetch('/api/auth/login', { method: 'POST' })).rejects.toThrow('Username is required. Password is required.');
   });
 
+  it('clears an expired session and emits a session-expired event on 401', async () => {
+    localStorage.setItem('truhyre-session-token', 'expired-token');
+    const fetchMock = vi.fn().mockResolvedValue({ ok: false, status: 401, json: async () => ({ detail: 'Invalid or expired session.' }) });
+    const listener = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    window.addEventListener('truhyre-session-expired', listener);
+
+    await expect(apiFetch('/api/v1/candidates/search')).rejects.toThrow('Invalid or expired session.');
+
+    expect(localStorage.getItem('truhyre-session-token')).toBeNull();
+    expect(listener).toHaveBeenCalledTimes(1);
+    window.removeEventListener('truhyre-session-expired', listener);
+  });
+
   it('stores the session token returned by login', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
       ok: true,

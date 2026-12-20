@@ -83,6 +83,7 @@ Last verified in this session:
 - Added `backend/scripts/load_bulk.py` for safe staging bulk-resume validation and execution; no external upload was run.
 - Added staff-login rate limiting with separate quota/window settings and regression coverage for quota enforcement.
 - Added expiring staff JWT sessions with configurable lifetime and expired-token regression coverage.
+- Connected API 401 responses to frontend session reset/login recovery and added client regression coverage.
 
 ## Latest commits
 

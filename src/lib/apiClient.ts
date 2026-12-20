@@ -43,6 +43,10 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
   const payload = await response.json().catch(() => null);
 
   if (!response.ok) {
+    if (response.status === 401) {
+      clearToken();
+      if (typeof window !== 'undefined') window.dispatchEvent(new Event('truhyre-session-expired'));
+    }
     const detail = Array.isArray(payload?.detail)
       ? payload.detail.map((item: { msg?: string }) => item.msg).filter(Boolean).join(' ')
       : payload?.detail;

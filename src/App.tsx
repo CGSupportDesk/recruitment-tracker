@@ -63,6 +63,15 @@ export default function App() {
       .finally(() => setBooting(false));
   }, []);
 
+  useEffect(() => {
+    const handleSessionExpired = () => {
+      setIsAuthenticated(false);
+      setProfile(null);
+    };
+    window.addEventListener('truhyre-session-expired', handleSessionExpired);
+    return () => window.removeEventListener('truhyre-session-expired', handleSessionExpired);
+  }, []);
+
   if (isCareerPortal) return <CareersPage />;
   if (!booting && window.location.pathname === '/careers') return <Navigate to="/" replace />;
   if (!booting && !isConfigured) return <SetupRequired />;

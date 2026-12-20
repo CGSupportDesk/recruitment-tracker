@@ -72,3 +72,4 @@
 - Added configurable fail-closed Redis rate limiting to staff login to reduce password-guessing bursts.
 - Documented staff-login rate-limit settings in the backend environment template and operator README.
 - Added configurable staff JWT expiry with `iat`/`exp` claims and rejected expired sessions in API authorization.
+- Added frontend expired-session handling that clears stale tokens and returns the app to login after a 401 response.
