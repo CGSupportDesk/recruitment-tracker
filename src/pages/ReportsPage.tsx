@@ -82,7 +82,7 @@ export function ReportsPage({ clients, roles, candidates }: ReportsPageProps) {
       return clients
         .filter((client) => clientId === 'All' || client.id === clientId)
         .map((client) => {
-          const scopedRoles = roles.filter((role) => role.client_id === client.id);
+          const scopedRoles = filteredRoles.filter((role) => role.client_id === client.id);
           const roleIds = scopedRoles.map((role) => role.id);
           return {
             Client: client.client_name,
@@ -91,7 +91,8 @@ export function ReportsPage({ clients, roles, candidates }: ReportsPageProps) {
             'Active Roles': scopedRoles.filter((role) => ['Open', 'In Progress', 'On Hold'].includes(role.role_status)).length,
             'Candidates Shared': candidates.filter((candidate) => roleIds.includes(candidate.role_id)).length,
           };
-        });
+        })
+        .filter((row) => status === 'All' && !from && !to || row['Total Roles'] > 0);
     }
 
     if (reportType === 'Candidate Submission Report') {
@@ -142,7 +143,7 @@ export function ReportsPage({ clients, roles, candidates }: ReportsPageProps) {
         Status: role.role_status,
       };
     });
-  }, [candidates, clientId, clients, filteredRoles, productivityRows, reportType, roles]);
+  }, [candidates, clientId, clients, filteredRoles, from, productivityRows, reportType, roles, status, to]);
 
   return (
     <section className="glass-panel overflow-hidden">

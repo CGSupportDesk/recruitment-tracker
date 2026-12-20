@@ -201,4 +201,6 @@
 - Updated the verified frontend regression baseline to 49 passing tests.
 - Added placement workflow coverage for creating records from applications and saving lifecycle/invoice fields.
 - Updated the verified frontend regression baseline to 51 passing tests.
+- Fixed Client-wise Role Summary filter leakage and added date-filter/CSV-export regression coverage.
+- Updated the verified frontend regression baseline to 52 passing tests.
 
