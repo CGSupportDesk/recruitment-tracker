@@ -1,4 +1,6 @@
 import asyncio
+import hashlib
+import io
 import os
 from uuid import UUID
 
@@ -838,6 +840,31 @@ def test_authenticated_resume_upload_rejects_pdf_content_spoofing():
 
     assert response.status_code == 400
     assert response.json()['detail'] == 'The uploaded file is not a valid PDF.'
+
+
+def test_duplicate_resume_does_not_disclose_unassigned_candidate_id_to_executive():
+    from fastapi import UploadFile
+    from starlette.datastructures import Headers
+    from backend.app.main import upload_resume
+    from backend.app.models import Candidate
+
+    existing = Candidate(id=UUID('00000000-0000-0000-0000-000000000059'), resume_fingerprint=hashlib.sha256(b'%PDF-1.7').hexdigest())
+
+    class FakeSession:
+        calls = 0
+
+        async def scalar(self, _statement):
+            self.calls += 1
+            return existing if self.calls == 1 else None
+
+    result = asyncio.run(upload_resume(
+        UploadFile(filename='resume.pdf', file=io.BytesIO(b'%PDF-1.7'), headers=Headers({'content-type': 'application/pdf'})),
+        {'id': '00000000-0000-0000-0000-000000000001', 'role': 'hr_executive'},
+        FakeSession(),
+    ))
+
+    assert result['duplicate'] is True
+    assert 'candidate_id' not in result
 
 
 def test_resume_queue_failure_marks_candidate_for_review(monkeypatch):

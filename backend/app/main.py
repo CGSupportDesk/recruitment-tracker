@@ -779,6 +779,8 @@ async def upload_resume(upload: UploadFile = File(...), claims: dict = Depends(r
     await upload.seek(0)
     existing = await db.scalar(select(Candidate).where(Candidate.resume_fingerprint == fingerprint))
     if existing:
+        if claims.get('role') == 'hr_executive' and await get_visible_candidate(existing.id, claims, db) is None:
+            return {'duplicate': True, 'message': 'This resume already exists in the candidate database.'}
         return {'duplicate': True, 'candidate_id': str(existing.id), 'message': 'This resume already exists in the candidate database.'}
     candidate = Candidate(resume_fingerprint=fingerprint, extraction_status='queued', owner_id=UUID(claims['id']) if claims.get('role') == 'hr_executive' else None)
     db.add(candidate)

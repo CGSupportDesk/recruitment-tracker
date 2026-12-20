@@ -187,4 +187,6 @@
 - Updated the verified backend regression baseline to 121 passing tests.
 - Centralized HR Executive task visibility checks across task lists, notifications, and the daily command centre, including candidate, role, and client scope.
 - Updated the verified backend regression baseline to 122 passing tests.
+- Prevented inaccessible duplicate-resume uploads from disclosing an existing candidate ID to HR Executives.
+- Updated the verified backend regression baseline to 123 passing tests.
 
