@@ -5,7 +5,7 @@
 | BUG-001 | High | Mitigated | Privacy | Legacy Vercel career upload could store resumes as publicly readable Blob objects. | POST/upload route now returns 410; verify Oracle private preview before production. |
 | BUG-002 | High | Open | Architecture | Vercel/Neon and Oracle/PostgreSQL are not yet a single authoritative data plane. | Select and implement one source of truth. |
 | BUG-003 | Medium | Resolved | UX/RBAC | Sidebar and dashboard were mostly shared rather than role-specific. | Role-specific navigation and dashboard surfaces are now implemented. |
-| BUG-004 | Medium | Open | QA | No browser E2E or authorization regression suite is committed. | Add Playwright/API tests. |
+| BUG-004 | Medium | In progress | QA | Full browser E2E and role-isolation suite is not yet committed. | API authorization contracts and local Playwright smoke are covered; add authenticated Playwright journeys against Oracle staging. |
 | BUG-005 | High | Resolved | Authorization | Oracle candidate intelligence endpoints did not scope HR Executive access to owned/assigned candidates. | Added owner field, visibility predicate and related-resource guards; add integration regression tests. |
 | BUG-006 | High | In progress | Authorization | Oracle identity registry exists but existing Vercel accounts and internal API cutover are not migrated. | Migrate staff accounts and switch the tested identity/data plane together. |
 | BUG-007 | Medium | Resolved | Privacy/UX | Resume Database lacked a private in-app PDF preview. | Added authenticated bearer fetch and local PDF.js rendering with page controls. |

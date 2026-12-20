@@ -63,6 +63,7 @@ Last verified in this session:
 - Reordered role-filtered navigation so Dashboard/My Day, candidate intake, submissions, operational setup, placements, attendance and reporting follow the recruitment workflow hierarchy.
 - Remediated dependency audit findings by upgrading FastAPI/Starlette transitively, python-multipart and PyJWT, and separating test-only Python packages from the production image.
 - Re-ran frontend and backend dependency audits after remediation: npm reported zero high-severity production findings and pip-audit reported no known vulnerabilities.
+- Added explicit accessible names to daily attendance and client-submission controls and updated QA/bug tracking for the remaining authenticated browser suite.
 
 ## Latest commits
 

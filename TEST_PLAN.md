@@ -50,3 +50,4 @@ These checks are also defined in `.github/workflows/ci.yml` and run on pushes an
 - Bulk intake: asynchronous processing with per-file failure isolation.
 - Responsive smoke at mobile, tablet and desktop widths.
 - Keyboard navigation and accessible labels for all critical forms.
+- Attendance and client-submission controls have explicit accessible names; authenticated keyboard traversal remains part of staging E2E QA.
