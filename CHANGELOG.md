@@ -183,4 +183,6 @@
 - Updated the verified frontend regression baseline to 46 passing tests.
 - Closed a placement authorization gap by requiring HR Executive access to both the candidate and the assigned role for placement reads and updates.
 - Updated the verified backend regression baseline to 120 passing tests.
+- Closed the equivalent client-submission stale-access gap by requiring HR Executive access to both the candidate and assigned role when listing submissions.
+- Updated the verified backend regression baseline to 121 passing tests.
 
