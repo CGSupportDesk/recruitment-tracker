@@ -43,7 +43,7 @@ export async function deleteRoleRecord(id: string) {
 
 export async function createCandidateRecord(payload: Omit<CandidateSubmission, 'id' | 'created_at' | 'updated_at'>) {
   if (usesOracleApi) {
-    await apiFetch('/api/v1/applications/manual', { method: 'POST', body: JSON.stringify({ role_id: payload.role_id, candidate_name: payload.candidate_name, candidate_email: payload.candidate_email, candidate_phone: payload.candidate_phone, status: payload.status, interview_comments: payload.interview_comments }) });
+    await apiFetch('/api/v1/applications/manual', { method: 'POST', body: JSON.stringify({ role_id: payload.role_id, candidate_name: payload.candidate_name, candidate_email: payload.candidate_email, candidate_phone: payload.candidate_phone, status: payload.status, date_shared: payload.date_shared, interview_comments: payload.interview_comments ?? payload.remarks }) });
     return;
   }
   await apiFetch('/api/candidates', { method: 'POST', body: JSON.stringify(payload) });
@@ -65,8 +65,10 @@ export async function updateCandidateRecord(
     }
     const applicationUpdate: Record<string, unknown> = {};
     if (oraclePayload.status !== undefined) applicationUpdate.status = oraclePayload.status;
+    if (oraclePayload.date_shared !== undefined) applicationUpdate.date_shared = oraclePayload.date_shared;
     if (oraclePayload.interview_date !== undefined) applicationUpdate.interview_date = oraclePayload.interview_date;
     if (oraclePayload.interview_comments !== undefined) applicationUpdate.interview_comments = oraclePayload.interview_comments;
+    else if (oraclePayload.remarks !== undefined) applicationUpdate.interview_comments = oraclePayload.remarks;
     if (Object.keys(applicationUpdate).length) await apiFetch(`/api/v1/applications/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(applicationUpdate) });
     const candidateUpdate: Record<string, unknown> = {};
     for (const key of ['candidate_name', 'candidate_email', 'candidate_phone'] as const) if (oraclePayload[key] !== undefined) candidateUpdate[{ candidate_name: 'full_name', candidate_email: 'email', candidate_phone: 'phone' }[key]] = oraclePayload[key];

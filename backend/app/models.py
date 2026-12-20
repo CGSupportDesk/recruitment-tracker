@@ -124,6 +124,7 @@ class Application(Base):
     assigned_to: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     interview_comments: Mapped[str | None] = mapped_column(Text)
     interview_date: Mapped[date | None] = mapped_column(Date)
+    shared_date: Mapped[date] = mapped_column(Date, server_default=func.current_date())
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
     candidate: Mapped[Candidate] = relationship(back_populates='applications')

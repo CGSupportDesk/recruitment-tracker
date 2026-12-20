@@ -168,6 +168,7 @@ def serialize_application(application: Application, candidate: Candidate, role: 
         'status': application.status,
         'assigned_to': application.assigned_to,
         'assigned_name': assignee.full_name if assignee else None,
+        'date_shared': application.shared_date,
         'interview_date': application.interview_date,
         'interview_comments': application.interview_comments,
         'created_at': application.created_at,
@@ -345,7 +346,7 @@ async def create_manual_application(payload: ManualApplicationCreate, claims: di
         candidate = Candidate(full_name=payload.candidate_name.strip(), email=email, email_normalized=email, phone=phone, phone_normalized=phone_normalized, extraction_status='manual_review', extraction_review_required=True, extraction_warnings='Created manually; review profile details.', resume_fingerprint=fingerprint, owner_id=UUID(claims['id']) if claims.get('role') == 'hr_executive' else None)
         db.add(candidate)
         await db.flush()
-    application = Application(candidate_id=candidate.id, role_id=role.id, source='hr_lead', status=payload.status, assigned_to=UUID(claims['id']) if claims.get('role') == 'hr_executive' else None, interview_comments=payload.interview_comments)
+    application = Application(candidate_id=candidate.id, role_id=role.id, source='hr_lead', status=payload.status, assigned_to=UUID(claims['id']) if claims.get('role') == 'hr_executive' else None, interview_comments=payload.interview_comments, shared_date=payload.date_shared or datetime.now(timezone.utc).date())
     db.add(application)
     await db.flush()
     await record_candidate_event(db, candidate.id, 'application.created', {'application_id': application.id, 'role_id': role.id, 'source': 'hr_lead'}, claims)
@@ -362,6 +363,8 @@ async def update_application(application_id: UUID, payload: ApplicationUpdate, c
     if claims.get('role') == 'hr_executive' and application.assigned_to != UUID(claims['id']):
         raise HTTPException(status_code=403, detail='You can only update applications assigned to you.')
     fields = payload.model_dump(exclude_unset=True)
+    if 'date_shared' in fields:
+        fields['shared_date'] = fields.pop('date_shared')
     if 'assigned_to' in fields:
         if claims.get('role') == 'hr_executive':
             raise HTTPException(status_code=403, detail='Use the assignment workflow to reassign applications.')
@@ -503,7 +506,7 @@ async def recruitment_data(claims: dict = Depends(require_hr), db: AsyncSession 
         application_statement = application_statement.where(Application.assigned_to == UUID(claims['id']))
     applications = (await db.execute(application_statement)).all()
     roles = [{'id': role.id, 'client_id': role.client_id, 'job_title': role.title, 'role_received_date': role.received_date, 'budget': role.budget, 'openings': role.openings, 'experience_required': f'{role.min_experience_years}+ years' if role.min_experience_years is not None else None, 'required_skills': role.required_skills, 'job_location': role.location, 'priority': role.priority, 'role_status': role.status, 'qualifications': role.qualifications, 'job_description': role.description, 'internal_notes': role.internal_notes, 'completion_date': role.completion_date, 'client_name': client_name, 'created_at': role.created_at, 'updated_at': role.created_at} for role, client_name in role_rows]
-    candidates = [{'id': application.id, 'candidate_entity_id': candidate.id, 'role_id': application.role_id, 'candidate_name': candidate.full_name or 'Name needs review', 'date_shared': application.created_at.date() if application.created_at else None, 'status': application.status, 'remarks': application.interview_comments, 'candidate_email': candidate.email, 'candidate_phone': candidate.phone, 'resume_url': None, 'source': application.source, 'assigned_to': application.assigned_to, 'assigned_name': assignee.full_name if assignee else None, 'interview_comments': application.interview_comments, 'interview_date': application.interview_date, 'created_at': application.created_at, 'updated_at': application.updated_at} for application, candidate, role, assignee in applications]
+    candidates = [{'id': application.id, 'candidate_entity_id': candidate.id, 'role_id': application.role_id, 'candidate_name': candidate.full_name or 'Name needs review', 'date_shared': application.shared_date, 'status': application.status, 'remarks': application.interview_comments, 'candidate_email': candidate.email, 'candidate_phone': candidate.phone, 'resume_url': None, 'source': application.source, 'assigned_to': application.assigned_to, 'assigned_name': assignee.full_name if assignee else None, 'interview_comments': application.interview_comments, 'interview_date': application.interview_date, 'created_at': application.created_at, 'updated_at': application.updated_at} for application, candidate, role, assignee in applications]
     return {'clients': [serialize_client(client) for client in clients], 'roles': roles, 'candidates': candidates}
 
 
@@ -638,7 +641,7 @@ async def public_career_application(payload: PublicApplicationCreate, _: None = 
         append_extraction_warning(candidate, f'Possible duplicate candidate: {duplicate.id}')
         await record_candidate_event(db, candidate.id, 'candidate.duplicate_detected', {'possible_duplicate_id': duplicate.id, 'match_fields': ['email', 'phone']}, None)
         await write_audit(db, None, 'candidate.duplicate_detected', 'candidate', candidate.id, {'possible_duplicate_id': str(duplicate.id), 'source': 'career_portal'})
-    application = Application(candidate_id=candidate.id, role_id=role.id, source='career_portal', status='New')
+    application = Application(candidate_id=candidate.id, role_id=role.id, source='career_portal', status='New', shared_date=datetime.now(timezone.utc).date())
     db.add(application); await db.flush(); await record_candidate_event(db, candidate.id, 'application.created', {'application_id': application.id, 'role_id': role.id, 'source': 'career_portal'}); await write_audit(db, None, 'application.created', 'application', application.id, {'source': 'career_portal', 'role_id': str(role.id)})
     await db.commit()
     return {'candidate_id': candidate.id, 'status': 'received'}

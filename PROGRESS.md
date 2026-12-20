@@ -36,6 +36,7 @@ Last verified in this session:
 - Public applications now detect matching email/phone identities across different resumes and flag the candidate profile for HR review instead of silently creating an unmarked duplicate.
 - Task status validation now keeps command-centre open, overdue and completed metrics aligned with the supported lifecycle states.
 - HR Executives can now complete daily tasks directly from their dashboard or command-centre view; successful completion removes the task and updates counters immediately.
+- Oracle manual applications now persist the user-entered shared date and candidate remarks through the new indexed `applications.shared_date` field, preserving parity with the legacy intake path.
 - Frontend/API deployment configs now set CSP, clickjacking, MIME-sniffing, referrer and permissions policies; production header verification remains part of external staging QA.
 - Role-specific navigation and dashboards have been added for Admin, HR Lead and HR Executive.
 - HR Executive client/role writes and unassigned candidate deletion are now blocked server-side.

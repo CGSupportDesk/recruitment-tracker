@@ -51,6 +51,7 @@ class ApplicationUpdate(BaseModel):
     assigned_to: UUID | None = None
     interview_date: date | None = None
     interview_comments: str | None = None
+    date_shared: date | None = None
 
 
 class ApplicationAssignment(BaseModel):
@@ -65,6 +66,7 @@ class ManualApplicationCreate(BaseModel):
     candidate_phone: str | None = Field(default=None, max_length=64)
     status: CandidateApplicationStatus = 'New'
     interview_comments: str | None = None
+    date_shared: date | None = None
 
 
 class SearchResponse(BaseModel):

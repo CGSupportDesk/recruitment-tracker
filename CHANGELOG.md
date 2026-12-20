@@ -26,6 +26,7 @@
 - Added email/phone duplicate detection to public career applications, preserving the application while flagging the new profile for HR review and audit.
 - Constrained task status updates to the command-centre lifecycle states used by overdue and productivity calculations.
 - Added visible task-completion actions to the HR Executive and shared daily command-centre views, with live metric updates and recoverable API errors.
+- Added application `shared_date` migration `015` and mapped Oracle manual candidate dates/remarks so the role-side intake form no longer silently drops those fields.
 - Added baseline security headers and a restrictive CSP to the Vercel frontend and Oracle Caddy API proxy configuration.
 
 ## 2026-12-20
