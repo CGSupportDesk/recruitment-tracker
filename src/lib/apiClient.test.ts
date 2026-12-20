@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { apiFetch, deleteUser, login, submitCareerApplication, updateUserPassword } from './apiClient';
+import { apiFetch, deleteUser, fetchResumePreview, login, submitCareerApplication, updateUserPassword } from './apiClient';
 
 describe('apiClient', () => {
   beforeEach(() => {
@@ -35,6 +35,23 @@ describe('apiClient', () => {
     window.addEventListener('truhyre-session-expired', listener);
 
     await expect(apiFetch('/api/v1/candidates/search')).rejects.toThrow('Invalid or expired session.');
+
+    expect(localStorage.getItem('truhyre-session-token')).toBeNull();
+    expect(listener).toHaveBeenCalledTimes(1);
+    window.removeEventListener('truhyre-session-expired', listener);
+  });
+
+  it('applies expired-session recovery to protected PDF previews', async () => {
+    localStorage.setItem('truhyre-session-token', 'expired-token');
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: false,
+      status: 401,
+      json: async () => ({ detail: 'Invalid or expired session.' }),
+    }));
+    const listener = vi.fn();
+    window.addEventListener('truhyre-session-expired', listener);
+
+    await expect(fetchResumePreview('resume-1')).rejects.toThrow('Invalid or expired session.');
 
     expect(localStorage.getItem('truhyre-session-token')).toBeNull();
     expect(listener).toHaveBeenCalledTimes(1);

@@ -84,6 +84,7 @@ Last verified in this session:
 - Added staff-login rate limiting with separate quota/window settings and regression coverage for quota enforcement.
 - Added expiring staff JWT sessions with configurable lifetime and expired-token regression coverage.
 - Connected API 401 responses to frontend session reset/login recovery and added client regression coverage.
+- Covered the direct authenticated PDF-preview request with the same 401 session reset behavior.
 
 ## Latest commits
 

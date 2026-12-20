@@ -44,8 +44,7 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
 
   if (!response.ok) {
     if (response.status === 401) {
-      clearToken();
-      if (typeof window !== 'undefined') window.dispatchEvent(new Event('truhyre-session-expired'));
+      handleUnauthorized();
     }
     const detail = Array.isArray(payload?.detail)
       ? payload.detail.map((item: { msg?: string }) => item.msg).filter(Boolean).join(' ')
@@ -293,6 +292,7 @@ export async function fetchResumePreview(resumeId: string) {
     headers: token ? { Authorization: `Bearer ${token}` } : {},
   });
   if (!response.ok) {
+    if (response.status === 401) handleUnauthorized();
     const payload = await response.json().catch(() => null);
     throw new Error(payload?.detail ?? 'Unable to load the resume preview.');
   }
@@ -331,4 +331,9 @@ export async function getCurrentProfile() {
 
 export function logout() {
   clearToken();
+}
+
+function handleUnauthorized() {
+  clearToken();
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event('truhyre-session-expired'));
 }
