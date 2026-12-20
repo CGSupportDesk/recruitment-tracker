@@ -55,6 +55,7 @@
 - Full backend regression baseline is now 182 passing tests.
 - Bounded candidate search query and skill filter lengths at the API boundary to reduce oversized search requests.
 - Admin user creation now rejects whitespace-only full names before writing an account.
+- Added migration 017 to enforce role-to-client referential integrity and fail fast when pre-existing orphaned role references are detected.
 - Added anonymous-access regression coverage for private candidate search and resume-content endpoints.
 - Re-ran the Python runtime dependency audit successfully; `pip-audit` reported no known vulnerabilities.
 - Forced the two production portal hostnames to use the approved Oracle API origin even if a stale or incorrect Vercel API variable is present; added routing regression coverage.

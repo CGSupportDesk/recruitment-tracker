@@ -19,7 +19,7 @@ def test_migration_files_are_numeric_and_include_latest_indexes():
     files = migration_files(Path(__file__).parents[1] / 'migrations')
 
     assert files[0].name.startswith('001_')
-    assert files[-1].name == '016_staff_session_version.sql'
+    assert files[-1].name == '017_role_client_integrity.sql'
 
 
 def test_dry_run_documentation_keeps_schema_mutation_explicit():
@@ -32,3 +32,10 @@ def test_migration_runner_serializes_concurrent_operators():
     source = Path(__file__).parents[1].joinpath('scripts', 'apply_migrations.py').read_text(encoding='utf-8')
 
     assert "pg_advisory_lock(hashtext('truhyre:schema-migrations'))" in source
+
+
+def test_role_client_integrity_migration_fails_fast_on_orphans():
+    source = Path(__file__).parents[1].joinpath('migrations', '017_role_client_integrity.sql').read_text(encoding='utf-8')
+
+    assert 'orphaned role client_id values exist' in source
+    assert 'on delete restrict' in source.lower()

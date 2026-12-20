@@ -148,7 +148,7 @@ class Role(Base):
         Index('ix_roles_status_received', 'status', 'received_date'),
     )
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
-    client_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    client_id: Mapped[UUID | None] = mapped_column(ForeignKey('clients.id', ondelete='RESTRICT'), index=True)
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     received_date: Mapped[date] = mapped_column(Date, default=date.today)
     budget: Mapped[str | None] = mapped_column(String(128))
