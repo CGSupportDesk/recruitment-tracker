@@ -20,7 +20,7 @@ Last verified in this session:
 - Client Submissions now uses 50-row Oracle pages with total counts and navigation controls.
 - Placements now uses 50-row Oracle pages with total counts and previous/next navigation controls.
 - Placement screen regression coverage now exercises the next-page transition and terminal navigation state.
-- Primary staff, client, role, submission, placement, notification and command-centre list reads now have bounded defaults (500 rows, max 1,000) with regression coverage; aggregate recruitment data and the application queue remain complete until their pagination contract is introduced.
+- Primary staff, client, role, submission, placement, notification and command-centre list reads now have bounded defaults (500 rows, max 1,000) with regression coverage; aggregate recruitment data remains complete while the application queue has an opt-in paginated contract and paginated Candidates screen.
 - Legacy Vercel API routes remain available for local compatibility but now fail closed with `410 Gone` on Vercel production unless an explicit compatibility override is configured; Oracle remains the production API boundary.
 - Backup resume archive validation now rejects special filesystem entries in addition to absolute paths, traversal and links; the safety helper has regression coverage.
 - Oracle backend contains queued PDF/DOCX extraction, full-text/trigram search, matching, submissions, tasks and communications.
