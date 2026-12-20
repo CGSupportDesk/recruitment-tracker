@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { RoleDashboardPage } from './RoleDashboardPage';
@@ -41,5 +41,25 @@ describe('RoleDashboardPage', () => {
     render(<RoleDashboardPage {...baseProps} profile={{ id: 'exec-1', username: 'exec', full_name: 'Executive', role: 'hr_executive' }} />);
 
     expect(await screen.findByText('Command centre unavailable')).toBeInTheDocument();
+  });
+
+  it('lets an HR Executive complete a command-centre task', async () => {
+    api.fetchCommandCentre.mockResolvedValue({
+      date: '2026-10-11',
+      tasks: [{ id: 'task-1', title: 'Call candidate', task_type: 'candidate_call', due_at: null, status: 'Open', notes: null }],
+      overdue_tasks: [],
+      scheduled_interviews: [],
+      pending_calls: [],
+      performance: { open_tasks: 1, overdue_tasks: 0, assigned_candidates: 0, completed_tasks_today: 0, submissions_today: 0 },
+      scope: 'personal',
+    });
+    api.updateOracleTask.mockResolvedValue({});
+
+    render(<RoleDashboardPage {...baseProps} profile={{ id: 'exec-1', username: 'exec', full_name: 'Executive', role: 'hr_executive' }} />);
+
+    expect(await screen.findByText('Call candidate')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Complete' }));
+    await waitFor(() => expect(api.updateOracleTask).toHaveBeenCalledWith('task-1', { status: 'Completed' }));
+    await waitFor(() => expect(screen.queryByText('Call candidate')).not.toBeInTheDocument());
   });
 });
