@@ -1,0 +1,69 @@
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import '@testing-library/jest-dom/vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { CareersPage } from './CareersPage';
+
+const mocks = vi.hoisted(() => ({
+  fetchCareerRoles: vi.fn(),
+  uploadResume: vi.fn(),
+  submitCareerApplication: vi.fn(),
+}));
+
+vi.mock('../lib/apiClient', () => ({
+  fetchCareerRoles: mocks.fetchCareerRoles,
+  uploadResume: mocks.uploadResume,
+  submitCareerApplication: mocks.submitCareerApplication,
+}));
+
+const role = {
+  id: 'role-1', job_title: 'Recruiter', job_location: 'Remote', experience_required: '2 years',
+  required_skills: 'Sourcing', qualifications: 'Graduate', job_description: 'Find candidates.', openings: 2,
+  client_name: 'Acme',
+};
+
+describe('CareersPage', () => {
+  afterEach(() => {
+    cleanup();
+    vi.clearAllMocks();
+  });
+
+  it('loads open roles and submits a resume-linked application', async () => {
+    mocks.fetchCareerRoles.mockResolvedValue({ roles: [role] });
+    mocks.uploadResume.mockResolvedValue({ url: '/private/resume-1', candidate_id: 'candidate-1', application_token: 'token-1' });
+    mocks.submitCareerApplication.mockResolvedValue({ application: { id: 'application-1' } });
+    render(<CareersPage />);
+
+    expect(await screen.findByText('Recruiter')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Candidate One' } });
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'candidate@example.test' } });
+    fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '+1 555 0100' } });
+    fireEvent.change(screen.getByLabelText('Resume'), {
+      target: { files: [new File(['%PDF-1.7'], 'resume.pdf', { type: 'application/pdf' })] },
+    });
+    fireEvent.submit(screen.getByRole('button', { name: 'Submit application' }).closest('form')!);
+
+    await waitFor(() => expect(mocks.submitCareerApplication).toHaveBeenCalledWith(expect.objectContaining({
+      role_id: 'role-1', candidate_name: 'Candidate One', candidate_email: 'candidate@example.test',
+      candidate_phone: '+1 555 0100', resume_url: '/private/resume-1', candidate_id: 'candidate-1', application_token: 'token-1',
+    })));
+    expect(await screen.findByText(/Application received/)).toBeInTheDocument();
+  });
+
+  it('surfaces resume upload failures and does not submit an unlinked application', async () => {
+    mocks.fetchCareerRoles.mockResolvedValue({ roles: [role] });
+    mocks.uploadResume.mockRejectedValue(new Error('Resume upload failed.'));
+    render(<CareersPage />);
+
+    await screen.findByText('Recruiter');
+    fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Candidate One' } });
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'candidate@example.test' } });
+    fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '+1 555 0100' } });
+    fireEvent.change(screen.getByLabelText('Resume'), {
+      target: { files: [new File(['%PDF-1.7'], 'resume.pdf', { type: 'application/pdf' })] },
+    });
+    fireEvent.submit(screen.getByRole('button', { name: 'Submit application' }).closest('form')!);
+
+    expect(await screen.findByText('Resume upload failed.')).toBeInTheDocument();
+    expect(mocks.submitCareerApplication).not.toHaveBeenCalled();
+  });
+});
