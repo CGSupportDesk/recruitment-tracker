@@ -257,6 +257,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <input
+                          aria-label={`Candidate name for ${candidate.candidate_name}`}
                           className="w-full rounded-md border border-transparent px-1 py-1 font-semibold outline-none focus:border-slate-200"
                           defaultValue={candidate.candidate_name}
                           onBlur={(event) => {
@@ -264,18 +265,20 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                           }}
                         />
                         <input
+                          aria-label={`Date shared for ${candidate.candidate_name}`}
                           type="date"
                           className="mt-1 rounded-md border border-slate-200 px-2 py-1 text-xs text-slate-500"
                           value={toDateInputValue(candidate.date_shared)}
                           onChange={(event) => actions.updateCandidate(candidate.id, { date_shared: event.target.value })}
                         />
                       </div>
-                      <button className="rounded-md p-2 text-brand-600 hover:bg-brand-50" onClick={() => void deleteCandidate(candidate)} aria-label="Delete candidate">
+                      <button className="rounded-md p-2 text-brand-600 hover:bg-brand-50" onClick={() => void deleteCandidate(candidate)} aria-label={`Delete ${candidate.candidate_name}`}>
                         <Trash2 size={15} />
                       </button>
                     </div>
                     <div className="mt-3 flex items-center gap-2">
                       <select
+                        aria-label={`Update ${candidate.candidate_name} status`}
                         className="rounded-md border border-slate-200 px-2 py-1 text-xs"
                         value={candidate.status}
                         onChange={(event) => actions.updateCandidate(candidate.id, { status: event.target.value as CandidateStatus })}
@@ -285,6 +288,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                         ))}
                       </select>
                       <input
+                        aria-label={`Remarks for ${candidate.candidate_name}`}
                         className="min-w-0 flex-1 rounded-md border border-slate-200 px-2 py-1 text-xs"
                         placeholder="Remarks"
                         defaultValue={candidate.remarks ?? ''}

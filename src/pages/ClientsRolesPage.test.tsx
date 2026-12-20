@@ -38,7 +38,10 @@ const roles: Role[] = [
   },
 ];
 
-const candidates: CandidateSubmission[] = [];
+const candidates: CandidateSubmission[] = [{
+  id: 'candidate-1', role_id: 'role-2', candidate_name: 'Candidate One', date_shared: '2026-10-03',
+  status: 'Pending', remarks: 'Follow up', created_at: '2026-10-03', updated_at: '2026-10-03',
+}];
 
 const clientActions = {
   createClient: vi.fn().mockResolvedValue(undefined),
@@ -82,5 +85,10 @@ describe('client and role table keyboard interactions', () => {
     expect(screen.getByRole('heading', { name: 'Account Manager' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Edit Account Manager' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Delete Account Manager' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Candidate name for Candidate One')).toBeInTheDocument();
+    expect(screen.getByLabelText('Date shared for Candidate One')).toBeInTheDocument();
+    expect(screen.getByLabelText('Update Candidate One status')).toBeInTheDocument();
+    expect(screen.getByLabelText('Remarks for Candidate One')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Delete Candidate One' })).toBeInTheDocument();
   });
 });
