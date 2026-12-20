@@ -16,6 +16,7 @@ import { PlacementsPage } from './pages/PlacementsPage';
 import { RolesPage } from './pages/RolesPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { SubmissionsPage } from './pages/SubmissionsPage';
+import { CommunicationsPage } from './pages/CommunicationsPage';
 import { SetupRequired } from './pages/SetupRequired';
 
 function LoadingScreen() {
@@ -115,6 +116,7 @@ export default function App() {
           element={profile?.role === 'admin' || profile?.role === 'hr_lead' ? <DataBoundary loading={data.loading} error={data.error}><RolesPage clients={data.clients} roles={data.roles} candidates={data.candidates} actions={data.actions} /></DataBoundary> : <Navigate to="/" replace />}
         />
         <Route path="/candidates" element={<DataBoundary loading={data.loading} error={data.error}><CandidatesPage candidates={data.candidates} roles={data.roles} role={profile?.role ?? 'hr_executive'} updateCandidate={data.actions.updateCandidate} /></DataBoundary>} />
+        <Route path="/communications" element={<CommunicationsPage clients={data.clients} candidates={data.candidates} />} />
         <Route path="/resume-database" element={<ResumeDatabasePage />} />
         <Route path="/command-centre" element={<CommandCentrePage />} />
         {(profile?.role === 'admin' || profile?.role === 'hr_lead') && <Route path="/attendance" element={<AttendancePage />} />}

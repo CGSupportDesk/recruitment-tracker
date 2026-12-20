@@ -188,6 +188,31 @@ export async function updateOracleTask(taskId: string, payload: { assignee_id?: 
   return apiFetch(`/api/v1/tasks/${encodeURIComponent(taskId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
 }
 
+export interface OracleCommunication {
+  id: string;
+  candidate_id: string | null;
+  client_id: string | null;
+  channel: 'call' | 'whatsapp' | 'email' | 'meeting' | 'note';
+  direction: 'inbound' | 'outbound' | 'internal';
+  summary: string;
+  contact_at: string | null;
+  external_reference: string | null;
+  created_by: string;
+  created_at: string;
+}
+
+export async function fetchOracleCommunications(filters: { candidate_id?: string; client_id?: string } = {}) {
+  const query = new URLSearchParams();
+  if (filters.candidate_id) query.set('candidate_id', filters.candidate_id);
+  if (filters.client_id) query.set('client_id', filters.client_id);
+  const suffix = query.toString() ? `?${query.toString()}` : '';
+  return apiFetch<OracleCommunication[]>(`/api/v1/communications${suffix}`);
+}
+
+export async function createOracleCommunication(payload: { candidate_id?: string | null; client_id?: string | null; channel: OracleCommunication['channel']; direction: OracleCommunication['direction']; summary: string; contact_at?: string | null; external_reference?: string | null }) {
+  return apiFetch<OracleCommunication>('/api/v1/communications', { method: 'POST', body: JSON.stringify(payload) });
+}
+
 export interface OracleMatchExplanation {
   candidate_id: string;
   candidate_name: string | null;

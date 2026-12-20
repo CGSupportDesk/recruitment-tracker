@@ -203,4 +203,6 @@
 - Updated the verified frontend regression baseline to 51 passing tests.
 - Fixed Client-wise Role Summary filter leakage and added date-filter/CSV-export regression coverage.
 - Updated the verified frontend regression baseline to 52 passing tests.
+- Added role-scoped Communication History UI and API client contracts for candidate/client notes, channels, directions and searchable timeline entries.
+- Updated the verified frontend regression baseline to 54 passing tests.
 
