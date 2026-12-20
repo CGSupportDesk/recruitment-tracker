@@ -91,6 +91,7 @@ Last verified in this session:
 - Added role-dashboard component tests for HR Lead and HR Executive API failure handling; frontend suite now has 13 passing tests.
 - Added API-level bulk resume count enforcement and regression coverage before database access.
 - Fixed the HR Lead team-list authorization mismatch and added Admin/Lead/Executive route coverage.
+- Added automated dependency vulnerability gating to the frontend CI job.
 
 ## Latest commits
 
