@@ -39,6 +39,7 @@
 - Revalidated the search and bulk-resume benchmark CLI help and staging safety guards; no production benchmark was run.
 - Added accessible alert/status semantics to Login and Admin Settings feedback states and verified their existing regression tests.
 - Moved staff bearer-token storage from persistent localStorage to sessionStorage and added a regression guard against persistent-token authentication.
+- Verified the live Oracle API process smoke: `/health` is healthy and `/ready` fails closed when local PostgreSQL/Redis/migrations are unavailable.
 - Added accessible names to candidate search, status, assignment, interview date, comments and history controls in the candidate database table.
 - Expanded the Oracle authorization matrix regression tests to cover HR Executive attempts to create, update or delete clients as well as roles.
 - Added anonymous-access regression coverage for private candidate search and resume-content endpoints.

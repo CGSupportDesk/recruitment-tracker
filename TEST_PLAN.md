@@ -22,6 +22,7 @@
 - `python backend/scripts/load_search.py` provides an explicit-token staging benchmark and enforces the p95 indexed-search target.
 - Local CLI validation confirms both `load_search.py --help` and `load_bulk.py --help` are executable; no staging credentials or production endpoint were used.
 - Operational guard smoke: `bash -n` passes for all Oracle backup/verification/restore scripts; backup refuses missing credentials, restore refuses non-`STAGING_ONLY`, and the search benchmark refuses absent explicit staging credentials. No staging restore or benchmark was executed.
+- Live local API smoke: Uvicorn started successfully, `/health` returned `status=ok`, and `/ready` returned HTTP 503 with explicit database/migration/Redis `unavailable` checks because no local dependencies were provisioned.
 - Latest operational guard run verified all four Oracle shell scripts with `bash -n`; refusal paths for missing backup credentials, invalid restore confirmation and missing backup directory passed. No staging restore or benchmark was executed.
 - Operational path safety: backup and restore canonicalize configured paths before any cleanup/extraction and reject broad or redirected roots.
 - Archive safety: backup verification rejects absolute, parent-directory, link and special filesystem resume archive members before a restore rehearsal can extract them.

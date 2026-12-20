@@ -29,6 +29,7 @@ Last verified in this session:
 - Search and bulk-resume performance harnesses were revalidated locally; both expose explicit staging-target guards and bounded CLI parameters.
 - Login and Admin Settings error states now expose assistive-technology alert/status semantics with regression assertions.
 - Staff bearer tokens now use session-scoped browser storage; persistent localStorage tokens are ignored and the behavior is regression-tested across API and PDF-preview auth paths.
+- Live local API smoke verified Uvicorn startup and `/health` liveness; `/ready` correctly returned `not_ready` with database, migration and Redis checks unavailable in the dependency-free environment.
 - Primary staff, client, role, submission, placement, notification and command-centre list reads now have bounded defaults (500 rows, max 1,000) with regression coverage; aggregate recruitment data remains complete while the application queue has an opt-in paginated contract and paginated Candidates screen.
 - Legacy Vercel API routes remain available for local compatibility but now fail closed with `410 Gone` on Vercel production unless an explicit compatibility override is configured; Oracle remains the production API boundary.
 - Backup resume archive validation now rejects special filesystem entries in addition to absolute paths, traversal and links; the safety helper has regression coverage.
