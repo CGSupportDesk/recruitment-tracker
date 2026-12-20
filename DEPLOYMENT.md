@@ -63,6 +63,17 @@ Before a restore rehearsal, run the non-destructive artifact verifier against th
 /srv/truhyre/repo/infra/verify-backup-oracle.sh /srv/truhyre/backups/20261012T120000Z
 ```
 
+The repository also includes a guarded staging restore rehearsal. It requires `RESTORE_CONFIRM=STAGING_ONLY`, rejects production-like database URLs, and only permits storage roots under `/restore` or `/srv/truhyre/restore`:
+
+```bash
+RESTORE_CONFIRM=STAGING_ONLY \
+RESTORE_DATABASE_URL='postgresql://truhyre:...@staging-postgres:5432/truhyre_restore' \
+RESTORE_STORAGE_ROOT=/restore/resumes \
+/srv/truhyre/repo/infra/restore-rehearsal-oracle.sh /srv/truhyre/backups/20261012T120000Z
+```
+
+Run this only against disposable staging resources. It restores the dump and resume archive after verifying both artifacts; it must not be pointed at production.
+
 The Oracle audit history is available at `GET /api/v1/audit-events` for Admin users. It records action, entity, actor, metadata and timestamp; it intentionally excludes passwords, resume contents and other unnecessary personal data.
 
 ## Staging search benchmark

@@ -73,6 +73,7 @@ Last verified in this session:
 - Added six frontend Vitest/jsdom tests for API-client and LoginPage contracts, wired `npm test` into CI, and verified npm audit reports zero findings.
 - Aligned career resume file filtering with backend support and hardened the authenticated single-resume endpoint to return 400 for unsupported types.
 - Added a personal Oracle notifications endpoint and header reminder popover for overdue/due-today tasks and scheduled interviews.
+- Added `infra/restore-rehearsal-oracle.sh`; it verifies backup artifacts and restores only to explicitly confirmed staging-style database/storage targets. No restore was executed.
 
 ## Latest commits
 

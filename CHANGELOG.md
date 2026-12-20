@@ -61,3 +61,4 @@
 - Fixed Admin user password-update and delete requests to use the FastAPI path-parameter contract instead of an unsupported query-string ID.
 - Aligned the career file picker with the supported PDF/DOCX formats and converted invalid authenticated resume uploads into explicit 400 responses.
 - Added signed in-app notifications for overdue/due-today tasks and scheduled interviews, refreshed every minute from the Oracle API without external messaging.
+- Added a guarded Oracle staging restore-rehearsal script that requires explicit staging confirmation and rejects production-like targets.

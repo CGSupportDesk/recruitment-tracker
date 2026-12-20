@@ -56,6 +56,6 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [IN PROGRESS] Expand frontend component and API integration tests; API-client contracts and LoginPage success/error states are covered, broader workflow coverage remains outstanding.
 - [TODO] Add Playwright smoke and role-isolation suites.
 - [IN PROGRESS] Add load tests for search and bulk resume intake; bounded indexed-search benchmark is implemented, bulk-intake/load execution remains outstanding.
-- [IN PROGRESS] Add backup/restore verification and health monitoring; backup artifact verification and Compose API readiness healthcheck are implemented, staging restore rehearsal remains outstanding.
+- [IN PROGRESS] Add backup/restore verification and health monitoring; backup artifact verification, Compose API readiness healthcheck and a guarded staging restore command are implemented, but an actual staging rehearsal remains outstanding.
 - [DONE] Add Oracle PostgreSQL/private-resume backup script and restore runbook; restore rehearsal remains outstanding.
 - [IN PROGRESS] Verify mobile, accessibility and cross-browser behavior; local desktop/mobile overflow and critical accessible-name checks pass, authenticated cross-browser verification remains outstanding.
