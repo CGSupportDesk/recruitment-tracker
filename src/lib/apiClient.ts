@@ -5,7 +5,7 @@ export function resolveApiRouting(currentHostname: string, configuredApiBaseUrl:
   const isInternalPortal = currentHostname === 'truhyre.theclosinggap.net';
   const hostedOracleApiBaseUrl = isCareerPortal || isInternalPortal ? 'https://api.theclosinggap.net' : '';
   return {
-    apiBaseUrl: (configuredApiBaseUrl || hostedOracleApiBaseUrl).replace(/\/$/, ''),
+    apiBaseUrl: (hostedOracleApiBaseUrl || configuredApiBaseUrl).replace(/\/$/, ''),
     isCareerPortal,
     usesOracleApi: Boolean(configuredApiBaseUrl) || isCareerPortal || isInternalPortal,
   };

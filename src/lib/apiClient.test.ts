@@ -10,6 +10,7 @@ describe('apiClient', () => {
   it('routes approved hosted portals to Oracle and leaves localhost configurable', () => {
     expect(resolveApiRouting('truhyre.theclosinggap.net', '').apiBaseUrl).toBe('https://api.theclosinggap.net');
     expect(resolveApiRouting('careers.theclosinggap.net', '').usesOracleApi).toBe(true);
+    expect(resolveApiRouting('truhyre.theclosinggap.net', 'https://wrong-api.example.test').apiBaseUrl).toBe('https://api.theclosinggap.net');
     expect(resolveApiRouting('localhost', '').usesOracleApi).toBe(false);
     expect(resolveApiRouting('localhost', 'https://staging-api.example.test/').apiBaseUrl).toBe('https://staging-api.example.test');
   });
