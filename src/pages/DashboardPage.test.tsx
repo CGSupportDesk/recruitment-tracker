@@ -1,0 +1,56 @@
+import { cleanup, render, screen } from '@testing-library/react';
+import '@testing-library/jest-dom/vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { DashboardPage } from './DashboardPage';
+
+vi.mock('recharts', () => {
+  const chart = (props: { children?: import('react').ReactNode }) => <div>{props.children}</div>;
+  const labelList = (props: { dataKey?: string }) => <span data-testid={`numeric-label-${props.dataKey}`}>{props.dataKey} value</span>;
+  return {
+    Bar: chart,
+    BarChart: chart,
+    CartesianGrid: () => null,
+    Cell: () => null,
+    LabelList: labelList,
+    Legend: () => null,
+    Line: chart,
+    LineChart: chart,
+    Pie: chart,
+    PieChart: chart,
+    ResponsiveContainer: chart,
+    Tooltip: () => null,
+    XAxis: () => null,
+    YAxis: () => null,
+  };
+});
+
+describe('DashboardPage charts', () => {
+  afterEach(() => cleanup());
+
+  it('renders numeric label contracts and named empty-state-safe charts', () => {
+    render(<DashboardPage
+      clients={[{
+        id: 'client-1', client_name: 'Acme', onboarding_date: '2026-10-01', contact_person: null,
+        contact_email: null, contact_phone: null, client_status: 'Active', notes: null,
+        created_at: '2026-10-01', updated_at: '2026-10-01',
+      }]}
+      roles={[{
+        id: 'role-1', client_id: 'client-1', job_title: 'Recruiter', role_received_date: '2026-10-01',
+        budget: null, openings: 1, experience_required: '2 years', required_skills: 'Sourcing',
+        job_location: 'Remote', qualifications: null, priority: 'High', role_status: 'Open',
+        job_description: null, internal_notes: null, completion_date: null,
+        created_at: '2026-10-01', updated_at: '2026-10-01',
+      }]}
+      candidates={[{
+        id: 'candidate-1', role_id: 'role-1', candidate_name: 'Candidate One', date_shared: '2026-10-01',
+        status: 'Pending', remarks: null, created_at: '2026-10-01', updated_at: '2026-10-01',
+      }]}
+    />);
+
+    expect(screen.getByText('Monthly Recruitment Activity')).toBeInTheDocument();
+    expect(screen.getByText('Candidates by Status')).toBeInTheDocument();
+    expect(screen.getByText('Roles by Status')).toBeInTheDocument();
+    expect(screen.getByText('Role Aging Distribution')).toBeInTheDocument();
+    expect(screen.getAllByText(/value$/)).toHaveLength(6);
+  });
+});

@@ -46,6 +46,7 @@ Last verified in this session:
 - Role lifecycle guards now prevent client reassignment after history exists and prevent deletion that would cascade placement/revenue records.
 - Role client-history protection now covers both reassignment and clearing the client to null.
 - HR Executive direct submissions and placements now require assigned-role/client visibility, matching the scoped UI.
+- Dashboard chart rendering now has component-level regression coverage for named sections and numeric data labels.
 - Neon compatibility migrations now include the role fields used by matching, keeping the fallback schema aligned with Oracle and the frontend contract.
 - Frontend/API deployment configs now set CSP, clickjacking, MIME-sniffing, referrer and permissions policies; production header verification remains part of external staging QA.
 - Role-specific navigation and dashboards have been added for Admin, HR Lead and HR Executive.
