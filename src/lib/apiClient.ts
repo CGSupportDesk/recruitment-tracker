@@ -114,6 +114,20 @@ export async function deleteUser(userId: string) {
   return apiFetch<{ deleted: string }>(`/api/users/${encodeURIComponent(userId)}`, { method: 'DELETE' });
 }
 
+export interface RetentionAudit {
+  retention_days: number;
+  cutoff_at: string;
+  candidate_count: number;
+  stale_candidate_count: number;
+  resume_bytes: number;
+  action: 'review_only';
+  deletion_enabled: false;
+}
+
+export async function fetchRetentionAudit() {
+  return apiFetch<RetentionAudit>('/api/v1/retention/audit');
+}
+
 export async function fetchTeam() {
   return apiFetch<{ users: Array<{ id: string; username: string; full_name: string; role: AuthProfile['role'] }> }>('/api/users?team=1');
 }

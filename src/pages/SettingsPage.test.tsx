@@ -6,6 +6,7 @@ import type { AuthProfile, ManagedUser } from '../lib/apiClient';
 
 const mocks = vi.hoisted(() => ({
   fetchUsers: vi.fn(),
+  fetchRetentionAudit: vi.fn(),
   updateUserPassword: vi.fn(),
 }));
 
@@ -13,6 +14,7 @@ vi.mock('../lib/apiClient', () => ({
   createUser: vi.fn(),
   deleteUser: vi.fn(),
   fetchUsers: mocks.fetchUsers,
+  fetchRetentionAudit: mocks.fetchRetentionAudit,
   logout: vi.fn(),
   updateUserPassword: mocks.updateUserPassword,
   usesOracleApi: true,
@@ -32,10 +34,13 @@ describe('SettingsPage admin controls', () => {
 
   it('prevents self-delete while allowing admin password updates for managed users', async () => {
     mocks.fetchUsers.mockResolvedValue({ users });
+    mocks.fetchRetentionAudit.mockResolvedValue({ retention_days: 730, cutoff_at: '2024-10-01T00:00:00Z', candidate_count: 12, stale_candidate_count: 3, resume_bytes: 5242880, action: 'review_only', deletion_enabled: false });
     mocks.updateUserPassword.mockResolvedValue({ user: users[1] });
     render(<SettingsPage profile={admin} onLogout={vi.fn()} />);
 
     expect(await screen.findByText('Recruiter User')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Data retention audit' })).toBeInTheDocument();
+    expect(screen.getByText('Potentially stale')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Delete Admin User' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Delete Recruiter User' })).toBeEnabled();
 

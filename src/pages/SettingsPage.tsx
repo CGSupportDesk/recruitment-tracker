@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { KeyRound, LogOut, ShieldCheck, Trash2, UserPlus } from 'lucide-react';
-import { createUser, deleteUser, fetchUsers, logout, type AuthProfile, type ManagedUser, updateUserPassword, usesOracleApi } from '../lib/apiClient';
+import { createUser, deleteUser, fetchRetentionAudit, fetchUsers, logout, type AuthProfile, type ManagedUser, type RetentionAudit, updateUserPassword, usesOracleApi } from '../lib/apiClient';
 
 interface SettingsPageProps {
   profile: AuthProfile | null;
@@ -21,10 +21,11 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
   const [saving, setSaving] = useState(false);
   const [passwords, setPasswords] = useState<Record<string, string>>({});
   const [busyUserId, setBusyUserId] = useState<string | null>(null);
+  const [retentionAudit, setRetentionAudit] = useState<RetentionAudit | null>(null);
 
   useEffect(() => {
     if (profile?.role !== 'admin') return;
-    void fetchUsers().then((result) => setUsers(result.users)).catch((reason) => setError(reason instanceof Error ? reason.message : 'Unable to load users.'));
+    void Promise.all([fetchUsers(), fetchRetentionAudit()]).then(([userResult, audit]) => { setUsers(userResult.users); setRetentionAudit(audit); }).catch((reason) => setError(reason instanceof Error ? reason.message : 'Unable to load admin controls.'));
   }, [profile?.role]);
 
   async function submitUser(event: FormEvent) {
@@ -116,6 +117,24 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
           </form>
           {(error || message) && <div className={`mt-4 rounded-md px-3 py-2 text-sm ${error ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'}`}>{error ?? message}</div>}
           <div className="mt-6 overflow-x-auto"><table className="w-full min-w-[760px] text-left text-sm"><thead><tr className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-400"><th className="px-3 py-3">Full name</th><th className="px-3 py-3">Username</th><th className="px-3 py-3">Access level</th><th className="px-3 py-3">New password</th><th className="px-3 py-3">Actions</th></tr></thead><tbody>{users.map((user) => <tr key={user.id} className="border-b border-slate-50"><td className="px-3 py-3 font-semibold">{user.full_name}</td><td className="px-3 py-3">{user.username}</td><td className="px-3 py-3">{roleLabels[user.role]}</td><td className="px-3 py-3"><input aria-label={`New password for ${user.full_name}`} className="field max-w-52" type="password" placeholder="Set new password" value={passwords[user.id] || ''} onChange={(event) => setPasswords((current) => ({ ...current, [user.id]: event.target.value }))} /></td><td className="px-3 py-3"><div className="flex gap-2"><button aria-label={`Save password for ${user.full_name}`} className="btn-secondary px-3 py-2" disabled={busyUserId === user.id} onClick={() => void changePassword(user)}><KeyRound size={14} />Save password</button><button aria-label={`Delete ${user.full_name}`} className="btn-danger px-3 py-2" disabled={busyUserId === user.id || user.id === profile?.id} onClick={() => void removeUser(user)} title={user.id === profile?.id ? 'You cannot delete your current account' : 'Delete user'}><Trash2 size={14} />Delete</button></div></td></tr>)}</tbody></table></div>
+        </section>
+      )}
+      {profile?.role === 'admin' && retentionAudit && (
+        <section className="glass-panel p-6 xl:col-span-2" aria-labelledby="retention-audit-heading">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-600 text-white"><ShieldCheck size={20} /></div>
+            <div>
+              <h2 id="retention-audit-heading" className="font-semibold">Data retention audit</h2>
+              <p className="text-sm text-slate-500">Read-only review of candidate data that may need an approved retention decision.</p>
+            </div>
+          </div>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="rounded-lg bg-slate-50 p-4"><div className="label">Candidates reviewed</div><div className="mt-1 text-2xl font-semibold">{retentionAudit.candidate_count}</div></div>
+            <div className="rounded-lg bg-amber-50 p-4"><div className="label">Potentially stale</div><div className="mt-1 text-2xl font-semibold text-amber-800">{retentionAudit.stale_candidate_count}</div></div>
+            <div className="rounded-lg bg-slate-50 p-4"><div className="label">Retention window</div><div className="mt-1 text-2xl font-semibold">{retentionAudit.retention_days}d</div></div>
+            <div className="rounded-lg bg-slate-50 p-4"><div className="label">Resume storage</div><div className="mt-1 text-2xl font-semibold">{(retentionAudit.resume_bytes / (1024 * 1024)).toFixed(1)} MB</div></div>
+          </div>
+          <p className="mt-4 text-sm text-slate-500">Status: review only. Automated deletion or anonymization is disabled until an approved retention and legal-hold policy exists.</p>
         </section>
       )}
       <section className="glass-panel p-6">

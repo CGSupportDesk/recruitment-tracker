@@ -7,7 +7,7 @@ Last verified in this session:
 - React/Vite frontend builds successfully.
 - ESLint passes.
 - Python backend modules compile.
-- Current local regression baseline: 57 frontend tests and 131 backend tests passing.
+- Current local regression baseline: 58 frontend tests and 131 backend tests passing.
 - Existing internal Vercel API routes cover Neon-backed clients, roles, candidates, attendance, auth and user administration.
 - Oracle backend contains queued PDF/DOCX extraction, full-text/trigram search, matching, submissions, tasks and communications.
 - Career hostname routing and Oracle public career endpoints have been added.
@@ -52,6 +52,7 @@ Last verified in this session:
 - Re-ran dependency security checks locally: `npm audit --omit=dev --audit-level=high` and `python -m pip_audit -r backend/requirements-dev.txt` both reported no known vulnerabilities.
 - Added offset pagination and a Load more workflow to communication history so bounded reads do not hide older records.
 - Corrected local setup guidance to remove stale Neon branding; Playwright smoke at 375x812 confirms provider-neutral copy with no application console errors.
+- Added an Admin-only read-only retention audit panel showing stale candidate count, retention window and resume storage usage, with no deletion action.
 - Client, role and Admin settings controls now expose accessible names for filters, status changes and user-password actions.
 - Admin self-delete and last-admin safeguards are covered by route tests.
 - Public career application token validation now has separate invalid, expired and candidate-binding regression coverage.
