@@ -68,3 +68,4 @@
 - Added an explicit transaction-safe migration runner with a `schema_migrations` ledger; API startup remains schema-mutation-free.
 - Made `/ready` verify the migration ledger and added the ledger to cutover preflight; migration `--dry-run` now avoids creating schema state.
 - Added an explicit staging-target guard to the search load benchmark; non-staging hosts now require a deliberate override.
+- Added a bounded bulk-resume intake harness with file/type/size validation, dry-run mode, per-file failure reporting and the same non-staging target guard.

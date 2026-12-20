@@ -1,0 +1,28 @@
+from pathlib import Path
+
+import pytest
+
+from backend.scripts.load_bulk import collect_files
+
+
+def test_collect_files_limits_input_to_supported_resume_types(tmp_path):
+    (tmp_path / 'candidate.pdf').write_bytes(b'pdf')
+    (tmp_path / 'candidate.docx').write_bytes(b'docx')
+    (tmp_path / 'notes.txt').write_text('ignore', encoding='utf-8')
+
+    assert [path.name for path in collect_files(tmp_path)] == ['candidate.docx', 'candidate.pdf']
+
+
+def test_collect_files_rejects_more_than_the_bounded_batch(tmp_path):
+    for index in range(3):
+        (tmp_path / f'candidate-{index}.pdf').write_bytes(b'pdf')
+
+    with pytest.raises(ValueError, match='limited to 2'):
+        collect_files(tmp_path, max_files=2)
+
+
+def test_collect_files_rejects_oversized_total(tmp_path):
+    (tmp_path / 'candidate.pdf').write_bytes(b'0123456789')
+
+    with pytest.raises(ValueError, match='total bytes'):
+        collect_files(tmp_path, max_total_bytes=5)

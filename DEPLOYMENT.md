@@ -87,6 +87,16 @@ python backend/scripts/load_search.py --query engineer --requests 100 --concurre
 
 The script defaults to the documented 500 ms p95 target and exits non-zero when the target is missed. It refuses non-staging hosts unless `ALLOW_NONSTAGING_BENCHMARK=1` is set explicitly. Never place a token in source control or run this against production without approval.
 
+For bulk resume intake, validate a bounded staging batch before upload, then run the same command without `--dry-run`:
+
+```bash
+API_BASE_URL='https://staging-api.example.invalid' \
+API_TOKEN='...' \
+python backend/scripts/load_bulk.py ./approved-anonymized-resumes --dry-run
+```
+
+The harness allows at most 25 PDF/DOCX files and 250 MB per request, and reports per-file API failures. It uses the same staging-target guard as the search benchmark.
+
 ## Candidate data retention
 
 `CANDIDATE_RETENTION_DAYS` defaults to 730 days. Admins can review the read-only `GET /api/v1/retention/audit` report before proposing a retention action. The report does not delete or anonymize records. Legal holds, client obligations and the company-approved retention schedule must be reviewed before any destructive policy is implemented.

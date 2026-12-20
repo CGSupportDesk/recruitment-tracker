@@ -80,6 +80,7 @@ Last verified in this session:
 - Added and unit-tested `backend/scripts/apply_migrations.py`, which applies pending SQL migrations in order and records them durably; no live database was changed.
 - Tightened migration readiness: `/ready` now requires a populated schema ledger, cutover preflight inventories it, and dry-run migration inspection remains non-mutating.
 - Hardened the search benchmark against accidental production targeting and added target-validation tests.
+- Added `backend/scripts/load_bulk.py` for safe staging bulk-resume validation and execution; no external upload was run.
 
 ## Latest commits
 
