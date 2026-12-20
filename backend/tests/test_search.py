@@ -15,6 +15,7 @@ def test_keyword_search_keeps_full_text_filter_and_rank_ordering():
 
     assert 'search_document @@ plainto_tsquery' in sql
     assert 'ts_rank(search_document' in sql
+    assert 'coalesce(candidates.full_name' in sql.lower()
     assert 'LIMIT' in sql
 
 

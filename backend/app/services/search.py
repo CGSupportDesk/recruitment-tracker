@@ -32,7 +32,10 @@ def candidate_search_query(query: str | None, role_id: UUID | str | None, skill:
     if role_id:
         statement = statement.join(Application, Application.candidate_id == Candidate.id).where(Application.role_id == role_id)
     if ranked:
-        statement = statement.order_by(text("ts_rank(search_document, plainto_tsquery('simple', :search_query)) desc")).params(search_query=normalized_query)
+        statement = statement.order_by(
+            text("ts_rank(search_document, plainto_tsquery('simple', :search_query)) desc"),
+            func.coalesce(Candidate.full_name, '').asc(),
+        ).params(search_query=normalized_query)
     else:
         statement = statement.order_by(func.coalesce(Candidate.full_name, '').asc())
     if limit is not None:
