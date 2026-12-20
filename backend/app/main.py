@@ -965,7 +965,9 @@ async def upload_resumes_bulk(uploads: list[UploadFile] = File(...), claims: dic
 
 @app.post('/api/v1/resumes/{resume_id}/retry')
 async def retry_resume_processing(resume_id: UUID, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
-    statement = select(Resume).options(selectinload(Resume.candidate)).where(Resume.id == resume_id)
+    # Serialize retries for the same resume so concurrent requests cannot both
+    # observe `failed` and enqueue duplicate extraction jobs.
+    statement = select(Resume).options(selectinload(Resume.candidate)).where(Resume.id == resume_id).with_for_update()
     if claims.get('role') == 'hr_executive':
         statement = statement.join(Candidate, Resume.candidate_id == Candidate.id).where(or_(Candidate.owner_id == UUID(claims['id']), Candidate.applications.any(Application.assigned_to == UUID(claims['id']))))
     resume = await db.scalar(statement)

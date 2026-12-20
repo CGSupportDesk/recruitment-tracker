@@ -34,6 +34,7 @@ Last verified in this session:
 - Application assignment transitions now stay consistent across both HR update routes: assigning moves `New` to `Assigned`, while clearing moves `Assigned` to `New`; the focused API suite passes.
 - HR Executive task updates now reuse the complete candidate/role/client scope predicate, closing an authorization gap where only candidate visibility was checked.
 - The applications queue compatibility path now has a declared, bounded `limit` parameter and no longer fails on default non-paginated requests.
+- Failed-resume retries now lock the resume row during the failed-to-queued transition, preventing duplicate jobs under concurrent retry requests.
 - Primary staff, client, role, submission, placement, notification and command-centre list reads now have bounded defaults (500 rows, max 1,000) with regression coverage; aggregate recruitment data remains complete while the application queue has an opt-in paginated contract and paginated Candidates screen.
 - Legacy Vercel API routes remain available for local compatibility but now fail closed with `410 Gone` on Vercel production unless an explicit compatibility override is configured; Oracle remains the production API boundary.
 - Backup resume archive validation now rejects special filesystem entries in addition to absolute paths, traversal and links; the safety helper has regression coverage.

@@ -47,6 +47,7 @@
 - Hardened HR Executive task updates to enforce candidate, role and client visibility together, preventing updates to out-of-scope linked task contexts.
 - Fixed the non-paginated applications queue path by declaring its bounded `limit` parameter; default queue reads are now regression-tested.
 - Full backend regression baseline is now 179 passing tests after task-scope and applications-queue fixes.
+- Serialized failed-resume retries with a database row lock to prevent duplicate extraction jobs from concurrent retry requests.
 - Added anonymous-access regression coverage for private candidate search and resume-content endpoints.
 - Re-ran the Python runtime dependency audit successfully; `pip-audit` reported no known vulnerabilities.
 - Forced the two production portal hostnames to use the approved Oracle API origin even if a stale or incorrect Vercel API variable is present; added routing regression coverage.
