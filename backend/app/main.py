@@ -328,6 +328,14 @@ async def delete_staff_user(user_id: UUID, claims: dict = Depends(require_admin)
     user = await db.get(StaffUser, user_id)
     if user is None: raise HTTPException(status_code=404, detail='User not found.')
     if user.role == 'admin' and (await db.scalar(select(func.count()).select_from(StaffUser).where(StaffUser.role == 'admin')) or 0) <= 1: raise HTTPException(status_code=400, detail='At least one admin account must remain.')
+    ownership_checks = (
+        select(func.count()).select_from(Candidate).where(Candidate.owner_id == user_id),
+        select(func.count()).select_from(Application).where(Application.assigned_to == user_id),
+        select(func.count()).select_from(RecruiterTask).where(RecruiterTask.assignee_id == user_id),
+    )
+    for statement in ownership_checks:
+        if (await db.scalar(statement) or 0) > 0:
+            raise HTTPException(status_code=409, detail='Reassign the user’s candidates, applications and tasks before deleting this account.')
     await db.delete(user); await write_audit(db, claims, 'user.deleted', 'staff_user', user_id, {'role': user.role}); await db.commit()
     return {'deleted': str(user_id)}
 

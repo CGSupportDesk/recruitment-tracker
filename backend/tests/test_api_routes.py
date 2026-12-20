@@ -481,6 +481,34 @@ def test_admin_cannot_delete_last_admin_account():
     assert response.json()['detail'] == 'At least one admin account must remain.'
 
 
+def test_admin_cannot_delete_user_with_owned_recruitment_records():
+    from backend.app.models import StaffUser
+
+    user_id = UUID('00000000-0000-0000-0000-000000000003')
+
+    class AssignedUserSession:
+        async def get(self, model, _id):
+            return StaffUser(id=user_id, username='recruiter', full_name='Recruiter', role='hr_executive') if model is StaffUser else None
+
+        async def scalar(self, statement):
+            return 1 if 'candidates.owner_id' in str(statement) else 0
+
+    async def assigned_user_database():
+        yield AssignedUserSession()
+
+    app.dependency_overrides[get_db] = assigned_user_database
+    try:
+        response = TestClient(app).delete(
+            f'/api/users/{user_id}',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 409
+    assert response.json()['detail'] == 'Reassign the user’s candidates, applications and tasks before deleting this account.'
+
+
 @pytest.mark.parametrize('path', [
     '/api/v1/candidates/search',
     '/api/v1/resumes/00000000-0000-0000-0000-000000000001/content',
