@@ -7,10 +7,11 @@ Last verified in this session:
 - React/Vite frontend builds successfully.
 - ESLint passes.
 - Python backend modules compile.
-- Current local regression baseline: 67 frontend tests and 168 backend tests passing.
+- Current local regression baseline: 67 frontend tests and 169 backend tests passing.
 - Public career-role listings now have a bounded, ordered response (100 by default, max 200) in addition to rate limiting.
 - Admin retention audits now aggregate candidate and stale-candidate counts in PostgreSQL instead of materializing every candidate activity row in API memory.
 - Concurrent public applications for the same candidate and role now roll back cleanly and return a duplicate conflict instead of an internal error.
+- Concurrent HR manual applications now use the same rollback-and-conflict behavior.
 - Primary staff, application, client, role, submission, placement, notification and command-centre list reads now have bounded defaults (500 rows, max 1,000) with regression coverage.
 - Legacy Vercel API routes remain available for local compatibility but now fail closed with `410 Gone` on Vercel production unless an explicit compatibility override is configured; Oracle remains the production API boundary.
 - Backup resume archive validation now rejects special filesystem entries in addition to absolute paths, traversal and links; the safety helper has regression coverage.

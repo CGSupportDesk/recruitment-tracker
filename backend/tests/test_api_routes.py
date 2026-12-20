@@ -1625,3 +1625,57 @@ def test_public_application_concurrency_duplicate_returns_conflict():
     assert response.status_code == 409
     assert response.json()['detail'] == 'This candidate has already applied for this role.'
     assert session.rolled_back is True
+
+
+def test_manual_application_concurrency_duplicate_returns_conflict():
+    from sqlalchemy.exc import IntegrityError
+    from backend.app.models import Role
+
+    role_id = UUID('00000000-0000-0000-0000-000000000065')
+    role = Role(id=role_id, title='Recruiter', status='Open')
+
+    class FakeSession:
+        def __init__(self):
+            self.flushes = 0
+            self.rolled_back = False
+
+        async def get(self, model, identifier):
+            return role if model is Role and identifier == role_id else None
+
+        async def scalar(self, _statement):
+            return None
+
+        def add(self, _item):
+            return None
+
+        async def flush(self):
+            self.flushes += 1
+            if self.flushes == 2:
+                raise IntegrityError('duplicate application', {}, Exception('unique violation'))
+
+        async def rollback(self):
+            self.rolled_back = True
+
+    session = FakeSession()
+
+    async def manual_database():
+        yield session
+
+    app.dependency_overrides[get_db] = manual_database
+    try:
+        response = TestClient(app).post(
+            '/api/v1/applications/manual',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            json={
+                'role_id': str(role_id),
+                'candidate_name': 'Candidate',
+                'candidate_email': 'candidate@example.com',
+                'candidate_phone': '1234567890',
+            },
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 409
+    assert response.json()['detail'] == 'This candidate has already been added for this role.'
+    assert session.rolled_back is True

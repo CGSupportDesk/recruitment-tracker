@@ -379,11 +379,15 @@ async def create_manual_application(payload: ManualApplicationCreate, claims: di
         db.add(candidate)
         await db.flush()
     application = Application(candidate_id=candidate.id, role_id=role.id, source='hr_lead', status=payload.status, assigned_to=UUID(claims['id']) if claims.get('role') == 'hr_executive' else None, interview_comments=payload.interview_comments, shared_date=payload.date_shared or datetime.now(timezone.utc).date())
-    db.add(application)
-    await db.flush()
-    await record_candidate_event(db, candidate.id, 'application.created', {'application_id': application.id, 'role_id': role.id, 'source': 'hr_lead'}, claims)
-    await write_audit(db, claims, 'application.created', 'application', application.id, {'source': 'hr_lead', 'role_id': str(role.id)})
-    await db.commit()
+    try:
+        db.add(application)
+        await db.flush()
+        await record_candidate_event(db, candidate.id, 'application.created', {'application_id': application.id, 'role_id': role.id, 'source': 'hr_lead'}, claims)
+        await write_audit(db, claims, 'application.created', 'application', application.id, {'source': 'hr_lead', 'role_id': str(role.id)})
+        await db.commit()
+    except IntegrityError as exc:
+        await db.rollback()
+        raise HTTPException(status_code=409, detail='This candidate has already been added for this role.') from exc
     return {'application_id': application.id, 'candidate_id': candidate.id, 'status': application.status}
 
 
