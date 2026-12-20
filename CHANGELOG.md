@@ -4,6 +4,7 @@
 
 - Added an inline warning and regression coverage for candidate assignment when the HR team directory is unavailable; candidate review remains usable during the partial outage.
 - Added a visible global notification error state and regression coverage so notification outages are not presented as an empty reminder list.
+- Added one-year HSTS headers to the Vercel frontend and Oracle Caddy API proxy configuration.
 - Added a retryable startup-unavailable screen and regression coverage so API outages are not misreported as missing database configuration.
 - Added active-staff validation to protected Oracle dependencies so deleted accounts and stale role claims cannot continue using unexpired JWTs; backend regression coverage now has 133 passing tests.
 - Added staff session-version migration and password-reset revocation; the backend regression baseline is now 134 passing tests.
