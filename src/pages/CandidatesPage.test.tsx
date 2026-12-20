@@ -4,11 +4,13 @@ import { MemoryRouter, useNavigate } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CandidatesPage } from './CandidatesPage';
 
-vi.mock('../lib/apiClient', () => ({
+const api = vi.hoisted(() => ({
   fetchTeam: vi.fn().mockResolvedValue({ users: [] }),
   fetchOracleCandidateHistory: vi.fn(),
   usesOracleApi: false,
 }));
+
+vi.mock('../lib/apiClient', () => api);
 
 function ChangeSearchButton() {
   const navigate = useNavigate();
@@ -16,7 +18,10 @@ function ChangeSearchButton() {
 }
 
 describe('CandidatesPage search query', () => {
-  afterEach(() => cleanup());
+  afterEach(() => {
+    cleanup();
+    vi.clearAllMocks();
+  });
 
   it('hydrates and refreshes its filter from router search parameters', async () => {
     render(
@@ -29,5 +34,37 @@ describe('CandidatesPage search query', () => {
     expect(screen.getByPlaceholderText('Search name, email, or owner')).toHaveValue('Initial');
     fireEvent.click(screen.getByRole('button', { name: 'Change search' }));
     await waitFor(() => expect(screen.getByPlaceholderText('Search name, email, or owner')).toHaveValue('Updated'));
+  });
+
+  it('updates assignment, status, interview date, and comments for an HR Lead', async () => {
+    const updateCandidate = vi.fn().mockResolvedValue(undefined);
+    api.fetchTeam.mockResolvedValue({ users: [{ id: 'exec-1', full_name: 'Executive', role: 'hr_executive' }] });
+    const candidate = {
+      id: 'application-1', candidate_entity_id: 'candidate-1', role_id: 'role-1', candidate_name: 'Candidate One',
+      date_shared: '2026-10-01', status: 'New' as const, remarks: null, candidate_email: 'candidate@example.test',
+      candidate_phone: null, interview_comments: null, interview_date: null, created_at: '2026-10-01', updated_at: '2026-10-01',
+    };
+    const role = {
+      id: 'role-1', client_id: 'client-1', job_title: 'Recruiter', role_received_date: '2026-10-01', budget: null,
+      openings: 1, experience_required: null, required_skills: null, job_location: null, qualifications: null,
+      priority: 'High' as const, role_status: 'Open' as const, job_description: null, internal_notes: null,
+      completion_date: null, created_at: '2026-10-01', updated_at: '2026-10-01',
+    };
+
+    render(<MemoryRouter><CandidatesPage candidates={[candidate]} roles={[role]} role="hr_lead" updateCandidate={updateCandidate} /></MemoryRouter>);
+
+    fireEvent.change(await screen.findByLabelText('Assign Candidate One'), { target: { value: 'exec-1' } });
+    fireEvent.change(screen.getByLabelText('Update Candidate One status'), { target: { value: 'Interviewed' } });
+    fireEvent.change(screen.getByLabelText('Interview date for Candidate One'), { target: { value: '2026-10-15' } });
+    const comments = screen.getByLabelText('Interview comments for Candidate One');
+    fireEvent.change(comments, { target: { value: 'Strong interview.' } });
+    fireEvent.blur(comments);
+
+    await waitFor(() => {
+      expect(updateCandidate).toHaveBeenCalledWith('application-1', { assigned_to: 'exec-1', status: 'Assigned' });
+      expect(updateCandidate).toHaveBeenCalledWith('application-1', { status: 'Interviewed' });
+      expect(updateCandidate).toHaveBeenCalledWith('application-1', { interview_date: '2026-10-15' });
+      expect(updateCandidate).toHaveBeenCalledWith('application-1', { interview_comments: 'Strong interview.' });
+    });
   });
 });
