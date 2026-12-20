@@ -56,6 +56,33 @@ def test_retention_audit_rejects_non_admin_before_database_access():
     assert response.json()['detail'] == 'Admin access required.'
 
 
+@pytest.mark.parametrize(
+    ('method', 'path', 'role', 'payload', 'detail'),
+    [
+        ('get', '/api/users', 'hr_lead', None, 'Admin access required.'),
+        ('post', '/api/users', 'hr_lead', {'username': 'new.user', 'full_name': 'New User', 'password': 'password', 'role': 'hr_executive'}, 'Admin access required.'),
+        ('patch', '/api/users/00000000-0000-0000-0000-000000000002', 'hr_lead', {'password': 'password'}, 'Admin access required.'),
+        ('delete', '/api/users/00000000-0000-0000-0000-000000000002', 'hr_lead', None, 'Admin access required.'),
+        ('get', '/api/v1/audit-events', 'hr_lead', None, 'Admin access required.'),
+        ('get', '/api/v1/attendance', 'hr_executive', None, 'HR Lead access required.'),
+        ('post', '/api/v1/attendance', 'hr_executive', {'user_id': '00000000-0000-0000-0000-000000000002', 'attendance_date': '2026-12-20', 'status': 'Present'}, 'HR Lead access required.'),
+        ('post', '/api/v1/roles', 'hr_executive', {'title': 'Recruiter'}, 'HR Lead access required.'),
+        ('patch', '/api/v1/roles/00000000-0000-0000-0000-000000000002', 'hr_executive', {'title': 'Updated recruiter'}, 'HR Lead access required.'),
+        ('delete', '/api/v1/roles/00000000-0000-0000-0000-000000000002', 'hr_executive', None, 'HR Lead access required.'),
+        ('post', '/api/v1/applications/00000000-0000-0000-0000-000000000002/assign', 'hr_executive', {'auto_assign': True}, 'HR Lead access required.'),
+    ],
+)
+def test_role_isolation_matrix_rejects_restricted_operations(method, path, role, payload, detail):
+    request = getattr(TestClient(app), method)
+    request_kwargs = {'headers': {'Authorization': f'Bearer {token(role)}'}}
+    if payload is not None:
+        request_kwargs['json'] = payload
+    response = request(path, **request_kwargs)
+
+    assert response.status_code == 403
+    assert response.json()['detail'] == detail
+
+
 def test_role_matching_rejects_executive_before_database_access():
     response = TestClient(app).get('/api/v1/roles/00000000-0000-0000-0000-000000000001/matches', headers={'Authorization': f'Bearer {token("hr_executive")}'})
 

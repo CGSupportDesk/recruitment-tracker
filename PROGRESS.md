@@ -69,6 +69,7 @@ Last verified in this session:
 - Added public resume upload regression coverage for pre-decode encoded-size rejection and filename/type validation; backend suite is now 29 passing.
 - Added a bounded CSV import read and regression coverage so oversized imports return 413 instead of being silently truncated.
 - Added short-lived signed resume-upload tokens and frontend integration so public applications cannot rely on an untrusted candidate ID alone; backend suite is now 32 passing.
+- Added an 11-case API role-isolation matrix covering Admin, HR Lead and HR Executive boundaries; backend suite is now 43 passing.
 
 ## Latest commits
 
