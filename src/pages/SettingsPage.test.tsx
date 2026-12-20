@@ -65,6 +65,6 @@ describe('SettingsPage admin controls', () => {
 
     expect(await screen.findByText('Recruiter User')).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Data retention audit' })).not.toBeInTheDocument();
-    expect(await screen.findByText('Retention service unavailable')).toBeInTheDocument();
+    expect(await screen.findByRole('alert')).toHaveTextContent('Retention service unavailable');
   });
 });

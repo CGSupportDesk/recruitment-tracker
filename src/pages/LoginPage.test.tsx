@@ -35,7 +35,7 @@ describe('LoginPage', () => {
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'wrong' } });
     fireEvent.click(screen.getByRole('button', { name: /sign in/i }));
 
-    expect(await screen.findByText('Invalid username or password.')).toBeInTheDocument();
+    expect(await screen.findByRole('alert')).toHaveTextContent('Invalid username or password.');
     expect(onLogin).not.toHaveBeenCalled();
   });
 });

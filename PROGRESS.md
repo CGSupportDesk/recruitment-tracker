@@ -27,6 +27,7 @@ Last verified in this session:
 - Security-header regression coverage now protects Vercel and Caddy HSTS/clickjacking configuration.
 - App route authorization regression coverage now verifies Admin/HR Lead Clients access and HR Executive redirection to the dashboard.
 - Search and bulk-resume performance harnesses were revalidated locally; both expose explicit staging-target guards and bounded CLI parameters.
+- Login and Admin Settings error states now expose assistive-technology alert/status semantics with regression assertions.
 - Primary staff, client, role, submission, placement, notification and command-centre list reads now have bounded defaults (500 rows, max 1,000) with regression coverage; aggregate recruitment data remains complete while the application queue has an opt-in paginated contract and paginated Candidates screen.
 - Legacy Vercel API routes remain available for local compatibility but now fail closed with `410 Gone` on Vercel production unless an explicit compatibility override is configured; Oracle remains the production API boundary.
 - Backup resume archive validation now rejects special filesystem entries in addition to absolute paths, traversal and links; the safety helper has regression coverage.
