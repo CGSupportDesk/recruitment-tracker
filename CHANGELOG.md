@@ -35,6 +35,7 @@
 - Added role and candidate creation workflow regression coverage; frontend baseline is now 83 passing tests.
 - Added automated Vercel and Caddy security-header tests; backend baseline is now 175 passing tests.
 - Added App-level route authorization coverage for Clients access and HR Executive redirection; frontend baseline is now 85 passing tests.
+- Documented the paginated application, client-submission and placement API contracts in the Oracle backend README.
 - Added accessible names to candidate search, status, assignment, interview date, comments and history controls in the candidate database table.
 - Expanded the Oracle authorization matrix regression tests to cover HR Executive attempts to create, update or delete clients as well as roles.
 - Added anonymous-access regression coverage for private candidate search and resume-content endpoints.

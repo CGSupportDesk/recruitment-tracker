@@ -37,11 +37,11 @@ The internal aggregate read contract is `GET /api/v1/recruitment-data`; it maps 
 
 Oracle roles are available at `GET/POST/PATCH/DELETE /api/v1/roles`; role creation also returns explainable matching recommendations. Roles with applications or client submissions cannot be deleted.
 
-Career applications are available at `GET /api/v1/applications`, with status/interview updates through `PATCH /api/v1/applications/{id}` and manual or availability/workload-based assignment through `POST /api/v1/applications/{id}/assign`.
+Career applications are available at `GET /api/v1/applications`, with status/interview updates through `PATCH /api/v1/applications/{id}` and manual or availability/workload-based assignment through `POST /api/v1/applications/{id}/assign`. High-volume consumers can opt into `page` and `page_size` query parameters to receive `{ applications, total, page, page_size }`; the Candidates screen uses 50-row pages.
 
-Client submissions support response tracking through `PATCH /api/v1/client-submissions/{id}`. Only Admins and HR Leads can record client responses; non-awaiting statuses automatically receive a response timestamp when one is not supplied.
+Client submissions support response tracking through `PATCH /api/v1/client-submissions/{id}`. Only Admins and HR Leads can record client responses; non-awaiting statuses automatically receive a response timestamp when one is not supplied. The list endpoint accepts optional `page` and `page_size` parameters and returns total metadata when pagination is requested.
 
-Placement lifecycle records are available at `GET/POST/PATCH /api/v1/placements`, covering offers, joining, placement, replacement windows, fees, invoices and payments. HR Executives remain limited to candidates in their ownership/assignment scope.
+Placement lifecycle records are available at `GET/POST/PATCH /api/v1/placements`, covering offers, joining, placement, replacement windows, fees, invoices and payments. HR Executives remain limited to candidates in their ownership/assignment scope. The list endpoint accepts optional `page` and `page_size` parameters and returns total metadata; the Placements screen uses 50-row pages.
 
 Candidate CSV import is available at `POST /api/v1/import/candidates?dry_run=true|false`. Preview mode validates up to 1,000 rows without writing; apply mode requires Admin or HR Lead access and detects existing email, phone and row fingerprints.
 
