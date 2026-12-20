@@ -134,6 +134,17 @@ def test_retention_audit_rejects_non_admin_before_database_access():
     assert response.json()['detail'] == 'Admin access required.'
 
 
+@pytest.mark.parametrize('path', [
+    '/api/v1/candidates/search',
+    '/api/v1/resumes/00000000-0000-0000-0000-000000000001/content',
+])
+def test_private_candidate_and_resume_endpoints_reject_anonymous_access(path):
+    response = TestClient(app).get(path)
+
+    assert response.status_code == 401
+    assert response.json()['detail'] == 'Authentication required.'
+
+
 @pytest.mark.parametrize(
     ('method', 'path', 'role', 'payload', 'detail'),
     [
