@@ -18,6 +18,8 @@
 7. Run smoke and responsive QA.
 8. Obtain explicit authorization for production DNS/custom-domain/cutover actions.
 
+The Compose stack health-checks `/health` before starting Caddy, so the reverse proxy does not become the ready signal while the API is still booting. This checks process readiness only; database migrations and authenticated workflow checks remain part of the release sequence.
+
 ## Neon to Oracle cutover preflight
 
 Run the read-only preflight from a secured operator machine after both database backups exist:

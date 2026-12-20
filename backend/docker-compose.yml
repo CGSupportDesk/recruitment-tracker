@@ -29,6 +29,11 @@ services:
       - resume-data:/var/lib/truhyre/resumes
     expose:
       - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
     depends_on:
       postgres:
         condition: service_healthy
@@ -44,7 +49,8 @@ services:
       - caddy-data:/data
       - caddy-config:/config
     depends_on:
-      - api
+      api:
+        condition: service_healthy
   worker:
     build: .
     command: celery -A app.worker.celery_app worker --loglevel=INFO --concurrency=2

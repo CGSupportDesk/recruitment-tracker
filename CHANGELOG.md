@@ -44,3 +44,4 @@
 - Added Oracle ASGI route tests and FastAPI-compatible task/communication response serialization.
 - Recorded a successful local Playwright startup smoke check.
 - Added mobile and desktop viewport overflow evidence to the QA record.
+- Added API readiness healthchecking to the Oracle Compose deployment.

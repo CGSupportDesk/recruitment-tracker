@@ -56,6 +56,6 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [IN PROGRESS] Add frontend component and API integration tests; Oracle ASGI health/auth/authorization contract tests are now covered, frontend component coverage remains outstanding.
 - [TODO] Add Playwright smoke and role-isolation suites.
 - [TODO] Add load tests for search and bulk resume intake.
-- [IN PROGRESS] Add backup/restore verification and health monitoring; non-destructive backup artifact verification is implemented, staging restore rehearsal remains outstanding.
+- [IN PROGRESS] Add backup/restore verification and health monitoring; backup artifact verification and Compose API readiness healthcheck are implemented, staging restore rehearsal remains outstanding.
 - [DONE] Add Oracle PostgreSQL/private-resume backup script and restore runbook; restore rehearsal remains outstanding.
 - [TODO] Verify mobile, accessibility and cross-browser behavior.
