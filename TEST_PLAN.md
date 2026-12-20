@@ -8,6 +8,7 @@
 - `pytest backend/tests`
 - `git diff --check`
 - Playwright CLI smoke: local Vite app loads `/` and renders the configured/setup state without application console errors; mobile (375x812) and desktop (1440x900) viewports reported no horizontal overflow.
+- `python backend/scripts/load_search.py` provides an explicit-token staging benchmark and enforces the p95 indexed-search target.
 
 These checks are also defined in `.github/workflows/ci.yml` and run on pushes and pull requests targeting `main`.
 
@@ -43,6 +44,7 @@ These checks are also defined in `.github/workflows/ci.yml` and run on pushes an
 ### Non-functional
 
 - Search latency target: p95 under 500 ms for indexed queries on representative data.
+- Load harness: 100 requests at concurrency 10 by default; run only with explicit `API_BASE_URL` and `API_TOKEN` against approved staging data.
 - Dashboard initial data target: p95 under 1.5 s after API response availability.
 - Bulk intake: asynchronous processing with per-file failure isolation.
 - Responsive smoke at mobile, tablet and desktop widths.

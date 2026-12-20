@@ -58,6 +58,7 @@ Last verified in this session:
 - Ran a Playwright CLI smoke against the local Vite app; the setup screen rendered successfully with no application console errors, and the dev server was stopped cleanly.
 - Verified the setup screen at 375x812 and 1440x900; both viewports had equal `scrollWidth` and viewport width, with no horizontal overflow.
 - Added Oracle Compose API readiness healthcheck and made Caddy wait for a healthy API before starting.
+- Added an explicit-target, token-gated candidate search load harness with p95 threshold enforcement.
 
 ## Latest commits
 
