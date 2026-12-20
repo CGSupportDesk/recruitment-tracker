@@ -478,6 +478,17 @@ def test_authenticated_resume_upload_returns_bad_request_for_unsupported_type():
     assert response.json()['detail'] == 'Only PDF and DOCX resumes are supported.'
 
 
+def test_authenticated_resume_upload_rejects_pdf_content_spoofing():
+    response = TestClient(app).post(
+        '/api/v1/resumes',
+        headers={'Authorization': f'Bearer {token("admin")}'},
+        files={'upload': ('resume.pdf', b'not a pdf', 'application/pdf')},
+    )
+
+    assert response.status_code == 400
+    assert response.json()['detail'] == 'The uploaded file is not a valid PDF.'
+
+
 def test_bulk_resume_upload_rejects_too_many_files_before_database_access():
     from backend.app.main import settings
 

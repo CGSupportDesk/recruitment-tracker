@@ -1,5 +1,7 @@
 import hashlib
 import os
+import io
+import zipfile
 from pathlib import Path
 from uuid import UUID
 
@@ -16,6 +18,20 @@ def validate_filename(filename: str, content_type: str | None) -> str:
     if extension not in ALLOWED_EXTENSIONS or content_type not in ALLOWED_MIME_TYPES:
         raise ValueError('Only PDF and DOCX resumes are supported.')
     return extension
+
+
+def validate_resume_content(content: bytes, extension: str) -> None:
+    """Reject files whose bytes do not match the declared resume format."""
+    if extension == '.pdf' and not content.startswith(b'%PDF-'):
+        raise ValueError('The uploaded file is not a valid PDF.')
+    if extension == '.docx':
+        try:
+            with zipfile.ZipFile(io.BytesIO(content)) as archive:
+                names = set(archive.namelist())
+                if '[Content_Types].xml' not in names or 'word/document.xml' not in names:
+                    raise ValueError
+        except (OSError, ValueError, zipfile.BadZipFile) as exc:
+            raise ValueError('The uploaded file is not a valid DOCX document.') from exc
 
 
 async def save_resume(upload: UploadFile, candidate_id: UUID) -> tuple[str, str, int, str]:

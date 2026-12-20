@@ -29,7 +29,7 @@ from .services.csv_import import parse_candidate_csv
 from .services.matching import explain_match
 from .services.rate_limit import public_career_rate_limit, staff_login_rate_limit
 from .services.search import candidate_search_query
-from .services.storage import ALLOWED_EXTENSIONS, save_resume, validate_filename
+from .services.storage import ALLOWED_EXTENSIONS, save_resume, validate_filename, validate_resume_content
 from .worker import process_resume
 
 app = FastAPI(title='truhyre Oracle API', version='1.0.0')
@@ -600,7 +600,7 @@ async def public_career_application(payload: PublicApplicationCreate, _: None = 
 @app.post('/api/careers/upload')
 async def public_career_upload(payload: PublicResumeUpload, _: None = Depends(public_career_rate_limit), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
     try:
-        validate_filename(payload.filename, payload.content_type)
+        extension = validate_filename(payload.filename, payload.content_type)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     try:
@@ -617,6 +617,10 @@ async def public_career_upload(payload: PublicResumeUpload, _: None = Depends(pu
         raise HTTPException(status_code=400, detail='Invalid resume file.') from exc
     if len(raw) > settings.max_resume_bytes:
         raise HTTPException(status_code=413, detail='Resume exceeds the configured size limit.')
+    try:
+        validate_resume_content(raw, extension)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     fingerprint = hashlib.sha256(raw).hexdigest()
     existing = await db.scalar(select(Candidate).where(Candidate.resume_fingerprint == fingerprint))
     if existing:
@@ -685,12 +689,16 @@ async def update_candidate(candidate_id: UUID, payload: CandidateUpdate, claims:
 async def upload_resume(upload: UploadFile = File(...), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
     filename = upload.filename or 'resume'
     try:
-        validate_filename(filename, upload.content_type)
+        extension = validate_filename(filename, upload.content_type)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     raw = await upload.read(settings.max_resume_bytes + 1)
     if len(raw) > settings.max_resume_bytes:
         raise HTTPException(status_code=413, detail='Resume exceeds the configured size limit.')
+    try:
+        validate_resume_content(raw, extension)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     fingerprint = hashlib.sha256(raw).hexdigest()
     await upload.seek(0)
     existing = await db.scalar(select(Candidate).where(Candidate.resume_fingerprint == fingerprint))
