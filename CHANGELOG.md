@@ -197,4 +197,6 @@
 - Updated the verified backend regression baseline to 125 passing tests.
 - Added deterministic profile-field boosts to candidate search ranking while preserving indexed PostgreSQL full-text filtering.
 - Updated the verified backend regression baseline to 126 passing tests.
+- Added frontend attendance workflow coverage for mandatory leave remarks and successful daily saves.
+- Updated the verified frontend regression baseline to 49 passing tests.
 
