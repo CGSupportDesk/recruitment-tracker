@@ -30,6 +30,7 @@
 - Restricted HR Executive client and role list/aggregate reads to records connected to their assigned applications, closing an aggregate-data scope leak.
 - Closed the same aggregate-dashboard scope gap in the legacy Neon route by limiting HR Executive clients and roles to assigned candidate submissions.
 - Aligned the legacy public careers fallback with Oracle by keeping client identities confidential and publishing required skills and qualifications.
+- Closed an Oracle communication-history scope gap: HR Executives can now access client-only notes only for clients linked to their assigned roles.
 - Added the missing Neon role-matching columns so the legacy-compatible role API can persist required skills and qualifications safely.
 - Added baseline security headers and a restrictive CSP to the Vercel frontend and Oracle Caddy API proxy configuration.
 

@@ -25,7 +25,7 @@ from .config import get_settings
 from .db import get_db, session_factory
 from .models import Application, AuditEvent, Candidate, CandidateEvent, Client, ClientSubmission, Communication, Placement, RecruiterTask, Resume, Role, StaffAttendance, StaffUser
 from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, ManualApplicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
-from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_role_scope
+from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_communication_scope, restrict_role_scope
 from .services.csv_import import parse_candidate_csv
 from .services.matching import explain_match
 from .services.rate_limit import public_career_rate_limit, staff_login_rate_limit
@@ -1133,7 +1133,7 @@ async def list_communications(candidate_id: UUID | None = None, client_id: UUID 
     statement = select(Communication).outerjoin(Candidate, Communication.candidate_id == Candidate.id).order_by(Communication.contact_at.desc())
     if candidate_id: statement = statement.where(Communication.candidate_id == candidate_id)
     if client_id: statement = statement.where(Communication.client_id == client_id)
-    statement = restrict_candidate_or_unlinked_scope(statement, Communication.candidate_id, claims)
+    statement = restrict_communication_scope(statement, Communication.client_id, claims)
     return [serialize_communication(item) for item in (await db.execute(statement)).scalars().all()]
 
 
@@ -1146,6 +1146,10 @@ async def create_communication(payload: CommunicationCreate, claims: dict = Depe
     if not payload.candidate_id and not payload.client_id: raise HTTPException(status_code=400, detail='A candidate or client is required.')
     if claims.get('role') == 'hr_executive' and payload.candidate_id and await get_visible_candidate(payload.candidate_id, claims, db) is None:
         raise HTTPException(status_code=403, detail='You do not have access to this candidate.')
+    if claims.get('role') == 'hr_executive' and payload.client_id:
+        visible_client = await db.scalar(restrict_client_scope(select(Client).where(Client.id == payload.client_id), claims))
+        if visible_client is None:
+            raise HTTPException(status_code=403, detail='You do not have access to this client.')
     communication = Communication(**payload.model_dump(), created_by=UUID(claims['id']))
     db.add(communication); await db.flush()
     if communication.candidate_id:

@@ -53,3 +53,18 @@ def restrict_client_scope(statement, claims: dict):
             select(Role.client_id).join(Application, Application.role_id == Role.id).where(Application.assigned_to == user_id)
         ))
     return statement
+
+
+def restrict_communication_scope(statement, client_column, claims: dict):
+    """Limit communication history to visible candidates or assigned clients."""
+    if claims.get('role') == 'hr_executive':
+        user_id = UUID(claims['id'])
+        visible_candidate = or_(
+            Candidate.owner_id == user_id,
+            Candidate.applications.any(Application.assigned_to == user_id),
+        )
+        visible_client = client_column.in_(
+            select(Role.client_id).join(Application, Application.role_id == Role.id).where(Application.assigned_to == user_id)
+        )
+        statement = statement.where(or_(visible_candidate, visible_client))
+    return statement

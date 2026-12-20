@@ -6,8 +6,8 @@ import pytest
 from fastapi import HTTPException
 from sqlalchemy import select
 
-from backend.app.services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_role_scope
-from backend.app.models import Candidate, Client, Role
+from backend.app.services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_communication_scope, restrict_role_scope
+from backend.app.models import Candidate, Client, Communication, Role
 
 
 @pytest.mark.parametrize('role', ['admin', 'hr_lead', 'hr_executive'])
@@ -80,3 +80,16 @@ def test_executive_client_scope_uses_assigned_roles():
     sql = str(statement)
     assert 'roles.client_id' in sql
     assert 'applications.assigned_to' in sql
+
+
+def test_executive_communication_scope_requires_visible_candidate_or_client():
+    statement = restrict_communication_scope(
+        select(Communication).join(Candidate, Communication.candidate_id == Candidate.id),
+        Communication.client_id,
+        {'id': '00000000-0000-0000-0000-000000000001', 'role': 'hr_executive'},
+    )
+    sql = str(statement)
+
+    assert 'owner_id' in sql
+    assert 'applications.assigned_to' in sql
+    assert 'roles.client_id' in sql
