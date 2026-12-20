@@ -327,6 +327,8 @@ async def create_manual_application(payload: ManualApplicationCreate, claims: di
     role = await db.get(Role, payload.role_id)
     if role is None:
         raise HTTPException(status_code=400, detail='Role not found.')
+    if claims.get('role') == 'hr_executive' and await db.scalar(restrict_role_scope(select(Role).where(Role.id == payload.role_id), claims)) is None:
+        raise HTTPException(status_code=403, detail='You do not have access to this role.')
     email = str(payload.candidate_email).lower() if payload.candidate_email else None
     phone = payload.candidate_phone.strip() if payload.candidate_phone else None
     phone_normalized = ''.join(char for char in phone if char.isdigit()) if phone else None

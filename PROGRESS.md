@@ -28,6 +28,7 @@ Last verified in this session:
 - Anonymous requests to candidate search and private resume content are now explicitly covered; backend suite is at 104 passing tests.
 - Production-host routing now takes precedence over any stale configured API base URL, preventing hosted portals from silently returning to a legacy or incorrect backend.
 - Added `AUDIT_MATRIX.md` as the current requirement-to-evidence release record; it confirms local implementation while keeping external cutover and staging gates open.
+- Manual application creation now enforces HR Executive role scope before candidate creation or application writes.
 - Resume worker storage paths are now resolved and constrained beneath the configured private resume root, with traversal regression coverage.
 - Resume upload dispatch failures no longer leave misleading queued records; the candidate is marked failed/review-required and the event is audited.
 - HR can retry failed resume processing through the Oracle API after the worker/Redis dependency recovers.

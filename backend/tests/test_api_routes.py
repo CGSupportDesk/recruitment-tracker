@@ -468,6 +468,42 @@ def test_hr_executive_cannot_submit_visible_candidate_to_unassigned_role():
     assert response.json()['detail'] == 'You do not have access to this role.'
 
 
+def test_hr_executive_cannot_create_manual_application_for_unassigned_role():
+    from backend.app.models import Role
+
+    role_id = UUID('00000000-0000-0000-0000-000000000050')
+    role = Role(id=role_id, title='Recruiter')
+
+    class FakeSession:
+        async def get(self, model, _id):
+            return role if model is Role else None
+
+        async def scalar(self, _statement):
+            return None
+
+    async def submission_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = submission_database
+    try:
+        response = TestClient(app).post(
+            '/api/v1/applications/manual',
+            headers={'Authorization': f'Bearer {token("hr_executive")}'},
+            json={
+                'role_id': str(role_id),
+                'candidate_name': 'Candidate',
+                'candidate_email': 'candidate@example.com',
+                'candidate_phone': '1234567890',
+                'status': 'New',
+            },
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 403
+    assert response.json()['detail'] == 'You do not have access to this role.'
+
+
 def test_submission_inherits_role_client_when_client_is_omitted():
     from backend.app.models import Candidate, ClientSubmission, Role
 
