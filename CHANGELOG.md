@@ -193,4 +193,6 @@
 - Updated the verified backend regression baseline to 124 passing tests.
 - Fixed local/staging career resume uploads to use the Oracle `/api/careers/upload` endpoint instead of the retired legacy upload path.
 - Updated the verified frontend regression baseline to 47 passing tests.
+- Added route-level coverage for rejecting signed public-career applications whose contact identity does not match the existing candidate.
+- Updated the verified backend regression baseline to 125 passing tests.
 
