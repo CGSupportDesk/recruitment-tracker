@@ -61,6 +61,8 @@ Last verified in this session:
 - Added an explicit-target, token-gated candidate search load harness with p95 threshold enforcement.
 - Added the internal Client Submissions workspace with Oracle create/list/update integration, duplicate pre-checks and HR Lead/Admin response controls.
 - Reordered role-filtered navigation so Dashboard/My Day, candidate intake, submissions, operational setup, placements, attendance and reporting follow the recruitment workflow hierarchy.
+- Remediated dependency audit findings by upgrading FastAPI/Starlette transitively, python-multipart and PyJWT, and separating test-only Python packages from the production image.
+- Re-ran frontend and backend dependency audits after remediation: npm reported zero high-severity production findings and pip-audit reported no known vulnerabilities.
 
 ## Latest commits
 

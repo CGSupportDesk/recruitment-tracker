@@ -48,3 +48,5 @@
 - Added a bounded staging candidate-search benchmark with p95 target enforcement.
 - Added the Client Submissions workspace with duplicate prevention and client response tracking.
 - Reordered the role-filtered navigation around daily recruitment workflow priority.
+- Remediated backend dependency vulnerabilities and separated development/test requirements from runtime packages.
+- Verified the remediated dependency set with npm audit and pip-audit.
