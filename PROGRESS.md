@@ -96,6 +96,7 @@ Last verified in this session:
 - Added routing regression coverage for both hosted domains and configured staging origins.
 - Reconciled release documentation with the actual pre-cutover state; no staging restore, production cutover or deployment approval is being represented as complete.
 - Corrected provider-aware setup guidance for hosted Oracle failures.
+- Updated the visible Admin deployment panel to match the Oracle/Vercel/Hostinger boundary.
 
 ## Latest commits
 

@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { KeyRound, LogOut, ShieldCheck, Trash2, UserPlus } from 'lucide-react';
-import { createUser, deleteUser, fetchUsers, logout, type AuthProfile, type ManagedUser, updateUserPassword } from '../lib/apiClient';
+import { createUser, deleteUser, fetchUsers, logout, type AuthProfile, type ManagedUser, updateUserPassword, usesOracleApi } from '../lib/apiClient';
 
 interface SettingsPageProps {
   profile: AuthProfile | null;
@@ -121,13 +121,15 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
       <section className="glass-panel p-6">
         <h2 className="font-semibold">Deployment</h2>
         <div className="mt-4 space-y-4 text-sm leading-6 text-slate-600">
-          <p>Use the Neon migration, then add the server-side database and session variables in Vercel.</p>
-          <div className="rounded-lg bg-slate-950 p-4 font-mono text-xs text-white">
-            DATABASE_URL
-            <br />
-            JWT_SECRET
-          </div>
-          <p>The browser never receives the Neon connection string. All data operations go through authenticated Vercel API routes.</p>
+          {usesOracleApi ? <>
+            <p>Production data is served by the Oracle API. Keep PostgreSQL, Redis, JWT secrets and resume storage on the private API host.</p>
+            <div className="rounded-lg bg-slate-950 p-4 font-mono text-xs text-white">VITE_API_BASE_URL=https://api.theclosinggap.net</div>
+            <p>The browser receives only the HTTPS API origin; database credentials and private resume storage never belong in Vercel or the frontend bundle.</p>
+          </> : <>
+            <p>Local development is using the legacy-compatible API fallback. Configure the Oracle API origin before any hosted deployment.</p>
+            <div className="rounded-lg bg-slate-950 p-4 font-mono text-xs text-white">VITE_API_BASE_URL=https://api.theclosinggap.net</div>
+            <p>Never put database connection strings or JWT secrets in browser-exposed variables.</p>
+          </>}
         </div>
       </section>
     </div>
