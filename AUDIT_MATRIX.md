@@ -6,7 +6,7 @@ This matrix records what is verified in the current repository and what still re
 | --- | --- | --- |
 | Admin, HR Lead and HR Executive roles | Oracle authorization helpers, route guards and backend role-isolation tests | Verified locally |
 | Admin username/password user management | Oracle staff API, duplicate-username constraint handling and admin CRUD tests | Verified locally |
-| Candidate database and resume extraction | Oracle migrations, worker, extractor, private storage and 132 backend tests | Verified locally |
+| Candidate database and resume extraction | Oracle migrations, worker, extractor, private storage and 156 backend tests | Verified locally |
 | Indexed candidate search | PostgreSQL FTS/trigram migrations, weighted profile-field ranking, search service and benchmark safety tests | Implemented; staging benchmark pending |
 | Explainable job matching | Matching service/API, components, missing skills and frontend contract | Verified locally |
 | Career portal intake | Public role/upload/application endpoints, rate limits, signed application token tests | Verified locally; hosted E2E pending |
@@ -15,7 +15,7 @@ This matrix records what is verified in the current repository and what still re
 | Attendance and mandatory leave remarks | Oracle attendance schema/API, HR Lead checks and frontend leave-validation/save coverage | Verified locally; hosted E2E pending |
 | Reports, placements, revenue and invoice tracking | Oracle models/API, report filter/export coverage, placement create/update UI coverage and frontend pages | Verified locally; data-volume testing pending |
 | Private resume preview | Authenticated endpoint, path containment, byte ranges and PDF.js integration | Verified locally |
-| Security headers and dependency audit | `vercel.json`, Caddyfile, npm audit and pip-audit with no findings | Verified locally; hosted header check pending |
+| Security headers and dependency audit | `vercel.json`, Caddyfile, active-staff/session-version validation, protected-GET auth matrix, npm audit and pip-audit with no findings | Verified locally; hosted header check pending |
 | Data privacy and retention | Admin-only read-only retention audit API and panel, configurable `CANDIDATE_RETENTION_DAYS`, no automatic deletion | Partially verified; policy/legal hold approval still required |
 | Cutover write safety | Explicit maintenance confirmation, distinct source/target validation, canonical backup/restore paths and focused policy tests | Verified locally; controlled migration still pending |
 | Responsive/accessibility behavior | Desktop/mobile startup smoke and critical control labels | Partial; authenticated keyboard/cross-browser QA pending |
