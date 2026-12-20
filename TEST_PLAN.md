@@ -16,6 +16,7 @@
 - `python backend/scripts/load_search.py` provides an explicit-token staging benchmark and enforces the p95 indexed-search target.
 - Operational guard smoke: `bash -n` passes for all Oracle backup/verification/restore scripts; backup refuses missing credentials, restore refuses non-`STAGING_ONLY`, and the search benchmark refuses absent explicit staging credentials. No staging restore or benchmark was executed.
 - Operational path safety: backup and restore canonicalize configured paths before any cleanup/extraction and reject broad or redirected roots.
+- Archive safety: backup verification rejects absolute and parent-directory resume archive members before a restore rehearsal can extract them.
 - Cutover safety: preflight dry-run does not require write confirmation; `--apply-staff` rejects missing/incorrect `CUTOVER_CONFIRM` before database connections and accepts only the explicit maintenance token.
 - Cutover target safety: write mode rejects identical source/target endpoints and accepts distinct endpoints.
 

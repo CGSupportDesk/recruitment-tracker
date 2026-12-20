@@ -17,6 +17,9 @@ done
 
 (cd "${BACKUP_DIR}" && sha256sum --check SHA256SUMS)
 pg_restore --list "${BACKUP_DIR}/database.dump" >/dev/null
-tar --list --gzip --file="${BACKUP_DIR}/resumes.tar.gz" >/dev/null
+if ! tar --list --gzip --file="${BACKUP_DIR}/resumes.tar.gz" | awk '$0 ~ /^\// || $0 ~ /(^|\/)\.\.(\/|$)/ { print "Unsafe archive member: " $0 > "/dev/stderr"; bad = 1 } END { exit bad }'; then
+  printf 'Resume archive contains an absolute or parent-directory path.\n' >&2
+  exit 1
+fi
 
 printf 'Backup verification passed: %s\n' "${BACKUP_DIR}"
