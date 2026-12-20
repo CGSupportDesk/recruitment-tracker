@@ -74,9 +74,9 @@ describe('apiClient', () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => [] });
     vi.stubGlobal('fetch', fetchMock);
 
-    await fetchOracleCommunications({ limit: 100, client_id: 'client-1' });
+    await fetchOracleCommunications({ limit: 100, offset: 200, client_id: 'client-1' });
 
-    expect(fetchMock.mock.calls[0][0]).toBe('/api/v1/communications?client_id=client-1&limit=100');
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/v1/communications?client_id=client-1&limit=100&offset=200');
   });
 
   it('stores the session token returned by login', async () => {

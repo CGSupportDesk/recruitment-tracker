@@ -201,11 +201,12 @@ export interface OracleCommunication {
   created_at: string;
 }
 
-export async function fetchOracleCommunications(filters: { candidate_id?: string; client_id?: string; limit?: number } = {}) {
+export async function fetchOracleCommunications(filters: { candidate_id?: string; client_id?: string; limit?: number; offset?: number } = {}) {
   const query = new URLSearchParams();
   if (filters.candidate_id) query.set('candidate_id', filters.candidate_id);
   if (filters.client_id) query.set('client_id', filters.client_id);
   if (filters.limit !== undefined) query.set('limit', String(filters.limit));
+  if (filters.offset !== undefined) query.set('offset', String(filters.offset));
   const suffix = query.toString() ? `?${query.toString()}` : '';
   return apiFetch<OracleCommunication[]>(`/api/v1/communications${suffix}`);
 }

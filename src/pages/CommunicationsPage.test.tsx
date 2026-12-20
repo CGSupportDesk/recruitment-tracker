@@ -43,4 +43,14 @@ describe('CommunicationsPage', () => {
     await waitFor(() => expect(api.createOracleCommunication).toHaveBeenCalledWith(expect.objectContaining({ candidate_id: 'candidate-1', channel: 'whatsapp', summary: 'Sent interview confirmation.' })));
     expect(await screen.findByText('Communication note saved.')).toBeInTheDocument();
   });
+
+  it('loads the next history page without replacing the current timeline', async () => {
+    const firstPage = Array.from({ length: 100 }, (_, index) => ({ id: `communication-${index}`, candidate_id: 'candidate-1', client_id: null, channel: 'note' as const, direction: 'outbound' as const, summary: `History note ${index}`, contact_at: null, external_reference: null, created_by: 'lead-1', created_at: '2026-10-11T10:00:00Z' }));
+    api.fetchOracleCommunications.mockResolvedValueOnce(firstPage).mockResolvedValueOnce([]);
+    render(<CommunicationsPage clients={[client]} candidates={[candidate]} />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Load more communication history' }));
+    await waitFor(() => expect(api.fetchOracleCommunications).toHaveBeenLastCalledWith({ limit: 100, offset: 100 }));
+    expect(screen.getByText('History note 0')).toBeInTheDocument();
+  });
 });
