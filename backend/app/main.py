@@ -635,8 +635,8 @@ async def delete_client(client_id: UUID, claims: dict = Depends(require_hr), db:
 
 
 @app.get('/api/careers')
-async def public_career_roles(_: None = Depends(public_career_rate_limit), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict]]:
-    roles = list((await db.execute(select(Role).where(Role.status.in_(['Open', 'In Progress'])))).scalars().all())
+async def public_career_roles(limit: int = Query(default=100, ge=1, le=200), _: None = Depends(public_career_rate_limit), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict]]:
+    roles = list((await db.execute(select(Role).where(Role.status.in_(['Open', 'In Progress'])).order_by(Role.received_date.desc(), Role.created_at.desc()).limit(limit))).scalars().all())
     return {'roles': [serialize_public_role(role) for role in roles]}
 
 

@@ -1065,6 +1065,31 @@ def test_public_career_listing_is_fail_closed_when_rate_limit_blocks(monkeypatch
     assert response.json()['detail'] == 'Too many requests.'
 
 
+def test_public_career_listing_applies_a_response_limit():
+    from backend.app.main import public_career_roles
+
+    class EmptyResult:
+        def scalars(self):
+            return self
+
+        def all(self):
+            return []
+
+    class ListSession:
+        def __init__(self):
+            self.statement = None
+
+        async def execute(self, statement):
+            self.statement = str(statement)
+            return EmptyResult()
+
+    session = ListSession()
+    result = asyncio.run(public_career_roles(limit=7, _=None, db=session))
+
+    assert result == {'roles': []}
+    assert 'LIMIT :param_' in session.statement
+
+
 def test_public_resume_upload_validates_filename_before_decoding():
     response = TestClient(app).post(
         '/api/careers/upload',
