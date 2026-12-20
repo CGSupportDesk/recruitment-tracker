@@ -351,6 +351,21 @@ async def list_applications(status: str | None = None, claims: dict = Depends(re
     return {'applications': [serialize_application(application, candidate, role, assignee) for application, candidate, role, assignee in rows]}
 
 
+@app.get('/api/v1/applications/{application_id}')
+async def get_application(application_id: UUID, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, dict[str, object]]:
+    application = await db.get(Application, application_id)
+    if application is None:
+        raise HTTPException(status_code=404, detail='Application not found.')
+    if claims.get('role') == 'hr_executive' and application.assigned_to != UUID(claims['id']):
+        raise HTTPException(status_code=403, detail='You can only view applications assigned to you.')
+    candidate = await db.get(Candidate, application.candidate_id)
+    if candidate is None:
+        raise HTTPException(status_code=404, detail='Candidate not found.')
+    role = await db.get(Role, application.role_id) if application.role_id else None
+    assignee = await db.get(StaffUser, application.assigned_to) if application.assigned_to else None
+    return {'application': serialize_application(application, candidate, role, assignee)}
+
+
 @app.post('/api/v1/applications/manual')
 async def create_manual_application(payload: ManualApplicationCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
     role = await db.get(Role, payload.role_id)

@@ -125,6 +125,7 @@ def test_retention_audit_requires_authentication():
     '/api/v1/audit-events',
     '/api/v1/retention/audit',
     '/api/v1/applications',
+    '/api/v1/applications/00000000-0000-0000-0000-000000000001',
     '/api/v1/attendance',
     '/api/v1/clients',
     '/api/v1/recruitment-data',

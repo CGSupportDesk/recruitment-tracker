@@ -146,6 +146,10 @@ export async function fetchOracleApplications(status?: string) {
   return apiFetch<{ applications: Array<Record<string, unknown>> }>(`/api/v1/applications${query}`);
 }
 
+export async function fetchOracleApplication(applicationId: string) {
+  return apiFetch<{ application: Record<string, unknown> }>(`/api/v1/applications/${encodeURIComponent(applicationId)}`);
+}
+
 export async function updateOracleApplication(applicationId: string, payload: { status?: string; interview_date?: string | null; interview_comments?: string | null }) {
   return apiFetch<{ application: Record<string, unknown> }>(`/api/v1/applications/${encodeURIComponent(applicationId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
 }

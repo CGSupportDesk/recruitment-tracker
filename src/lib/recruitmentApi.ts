@@ -1,4 +1,4 @@
-import { apiFetch, usesOracleApi } from './apiClient';
+import { apiFetch, fetchOracleApplication, usesOracleApi } from './apiClient';
 import type { CandidateSubmission, Client, Role } from '../types/recruitment';
 
 export async function fetchRecruitmentData() {
@@ -54,9 +54,7 @@ export async function updateCandidateRecord(
   payload: Partial<Omit<CandidateSubmission, 'id' | 'created_at' | 'updated_at'>>,
 ) {
   if (usesOracleApi) {
-    const applications = await apiFetch<{ applications: Array<Record<string, unknown>> }>('/api/v1/applications');
-    const application = applications.applications.find((item) => item.id === id);
-    if (!application) throw new Error('Application not found.');
+    const { application } = await fetchOracleApplication(id);
     const candidateId = String(application.candidate_id);
     const oraclePayload = payload as Record<string, unknown>;
     if (oraclePayload.assigned_to !== undefined) {
