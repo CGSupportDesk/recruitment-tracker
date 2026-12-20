@@ -82,6 +82,7 @@ Last verified in this session:
 - Hardened the search benchmark against accidental production targeting and added target-validation tests.
 - Added `backend/scripts/load_bulk.py` for safe staging bulk-resume validation and execution; no external upload was run.
 - Added staff-login rate limiting with separate quota/window settings and regression coverage for quota enforcement.
+- Added expiring staff JWT sessions with configurable lifetime and expired-token regression coverage.
 
 ## Latest commits
 

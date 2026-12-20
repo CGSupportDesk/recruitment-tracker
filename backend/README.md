@@ -70,6 +70,7 @@ These APIs are intentionally separate from automatic sending. Communication reco
 
 - Put PostgreSQL, Redis, and the resume volume on private VM storage; expose only the reverse proxy.
 - Set a long random `JWT_SECRET`, a non-default PostgreSQL password, and a restricted `FRONTEND_ORIGINS` value.
+- Set `JWT_EXPIRY_MINUTES` to the approved staff-session lifetime (default 480 minutes); staff tokens expire server-side.
 - Put the API behind HTTPS (Caddy is included as the intended reverse-proxy pattern).
 - Back up the PostgreSQL data volume and resume directory separately. The Always Free VM is not a backup strategy by itself.
 - Set the Vercel project variable `VITE_API_BASE_URL` to the HTTPS API origin only after the Oracle API is healthy.

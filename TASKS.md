@@ -10,6 +10,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Add server-side authorization tests for Admin, HR Lead and HR Executive scopes.
 - [DONE] Add Redis-backed rate limiting and fail-closed behavior to public career endpoints.
 - [DONE] Add Redis-backed rate limiting and fail-closed behavior to staff login.
+- [DONE] Add expiring staff sessions with server-side JWT expiry validation.
 - [DONE] Add audit events for user, candidate, assignment, attendance and submission changes.
 - [IN PROGRESS] Verify retention, deletion and recovery policies for candidate personal data; configurable read-only retention audit is implemented, while deletion/anonymization awaits an approved policy and legal-hold process.
 

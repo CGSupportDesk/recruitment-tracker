@@ -4,6 +4,7 @@ os.environ.setdefault('DATABASE_URL', 'postgresql+asyncpg://test:test@localhost/
 os.environ.setdefault('JWT_SECRET', 'test-secret-with-at-least-32-characters')
 
 import pytest
+from datetime import datetime, timedelta, timezone
 
 pytest.importorskip('celery')
 import jwt
@@ -109,6 +110,17 @@ def test_readiness_returns_503_when_a_dependency_is_unavailable(monkeypatch):
 
 def test_retention_audit_requires_authentication():
     response = TestClient(app).get('/api/v1/retention/audit')
+
+    assert response.status_code == 401
+
+
+def test_expired_staff_token_is_rejected():
+    expired = jwt.encode(
+        {'id': '00000000-0000-0000-0000-000000000001', 'role': 'admin', 'exp': datetime.now(timezone.utc) - timedelta(minutes=1)},
+        'test-secret-with-at-least-32-characters',
+        algorithm='HS256',
+    )
+    response = TestClient(app).get('/api/v1/retention/audit', headers={'Authorization': f'Bearer {expired}'})
 
     assert response.status_code == 401
 

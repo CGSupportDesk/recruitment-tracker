@@ -59,7 +59,8 @@ def staff_payload(user: StaffUser) -> dict:
 
 
 def issue_staff_token(user: StaffUser) -> str:
-    return jwt.encode({'id': str(user.id), 'username': user.username, 'full_name': user.full_name, 'role': user.role}, settings.jwt_secret, algorithm='HS256')
+    issued_at = datetime.now(timezone.utc)
+    return jwt.encode({'id': str(user.id), 'username': user.username, 'full_name': user.full_name, 'role': user.role, 'iat': issued_at, 'exp': issued_at + timedelta(minutes=settings.jwt_expiry_minutes)}, settings.jwt_secret, algorithm='HS256')
 
 
 async def write_audit(db: AsyncSession, claims: dict | None, action: str, entity_type: str, entity_id: UUID | None = None, metadata: dict | None = None) -> None:

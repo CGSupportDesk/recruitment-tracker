@@ -71,3 +71,4 @@
 - Added a bounded bulk-resume intake harness with file/type/size validation, dry-run mode, per-file failure reporting and the same non-staging target guard.
 - Added configurable fail-closed Redis rate limiting to staff login to reduce password-guessing bursts.
 - Documented staff-login rate-limit settings in the backend environment template and operator README.
+- Added configurable staff JWT expiry with `iat`/`exp` claims and rejected expired sessions in API authorization.
