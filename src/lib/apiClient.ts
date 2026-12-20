@@ -86,14 +86,14 @@ export async function createUser(payload: { username: string; full_name: string;
 }
 
 export async function updateUserPassword(userId: string, password: string) {
-  return apiFetch<{ user: ManagedUser }>(`/api/users?id=${encodeURIComponent(userId)}`, {
+  return apiFetch<{ user: ManagedUser }>(`/api/users/${encodeURIComponent(userId)}`, {
     method: 'PATCH',
     body: JSON.stringify({ password }),
   });
 }
 
 export async function deleteUser(userId: string) {
-  return apiFetch<{ deleted: string }>(`/api/users?id=${encodeURIComponent(userId)}`, { method: 'DELETE' });
+  return apiFetch<{ deleted: string }>(`/api/users/${encodeURIComponent(userId)}`, { method: 'DELETE' });
 }
 
 export async function fetchTeam() {

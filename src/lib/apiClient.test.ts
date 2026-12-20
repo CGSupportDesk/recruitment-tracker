@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { apiFetch, login, submitCareerApplication } from './apiClient';
+import { apiFetch, deleteUser, login, submitCareerApplication, updateUserPassword } from './apiClient';
 
 describe('apiClient', () => {
   beforeEach(() => {
@@ -53,5 +53,16 @@ describe('apiClient', () => {
 
     const request = fetchMock.mock.calls[0][1] as RequestInit;
     expect(JSON.parse(String(request.body))).toMatchObject({ candidate_id: 'candidate-1', application_token: 'signed-upload-token' });
+  });
+
+  it('uses the backend path contract for admin password updates and user deletion', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await updateUserPassword('user-1', 'new-password');
+    await deleteUser('user-1');
+
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/users/user-1');
+    expect(fetchMock.mock.calls[1][0]).toBe('/api/users/user-1');
   });
 });
