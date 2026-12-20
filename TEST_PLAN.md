@@ -3,7 +3,7 @@
 ## Current checks
 
 - Latest backend run: 176 tests passed, including reviewed-field preservation during uncertain resume reprocessing, security-header, placement pagination and streamed top-match retention coverage.
-- Latest full regression run: 177 backend tests and 86 frontend tests passed; application queue, Candidates screen, Client Submissions, Placements pagination, Clients, Roles/matching, App route authorization, accessible auth/admin feedback, session-scoped token storage, resume reprocessing integrity, application assignment transitions and Daily HR Command Centre workflow contracts are covered.
+- Latest full regression run: 179 backend tests and 86 frontend tests passed; application queue default and paginated paths, Candidates screen, Client Submissions, Placements pagination, Clients, Roles/matching, App route authorization, accessible auth/admin feedback, session-scoped token storage, resume reprocessing integrity, application assignment transitions, task context authorization and Daily HR Command Centre workflow contracts are covered.
 - Candidates screen, Client Submissions and Placements pagination, Clients, Roles/matching, role/candidate creation, App route authorization and Daily HR Command Centre workflows, status filtering and navigation build/lint verification pass; authenticated browser execution remains pending.
 
 - `npm run lint`
