@@ -49,6 +49,7 @@ Last verified in this session:
 - Dashboard chart rendering now has component-level regression coverage for named sections and numeric data labels.
 - Role-specific navigation now has executable coverage for all three access levels without Fast Refresh lint warnings.
 - Playwright local smoke reverified the setup state at 1440x900 and 375x812; both rendered without browser console errors.
+- Architecture status clarified: Oracle PostgreSQL is the approved production authority; B-001 now tracks the outstanding controlled migration/cutover rather than an unresolved source-of-truth decision.
 - Submission and placement creation now inherit a role's client when callers omit the redundant client ID; regression-tested for both workflows.
 - Global, client and role search controls now expose screen-reader labels for the accessibility pass.
 - The header search is now an operational candidate search instead of a non-functional decorative field.

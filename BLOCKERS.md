@@ -2,15 +2,15 @@
 
 ## Active blockers
 
-### B-001 — authoritative database not selected for production
+### B-001 — controlled Oracle source-of-truth cutover incomplete
 
 - Severity: High
-- Status: BLOCKED pending architecture decision/credentials
+- Status: IN PROGRESS pending controlled migration/cutover
 - Affected areas: internal API, Oracle API, career applications, candidate search, reporting
-- Evidence: Vercel routes use Neon while Oracle backend has its own PostgreSQL compose service and schema.
-- Attempted: documented a safe split-host architecture and added career-host Oracle endpoints.
+- Evidence: Oracle PostgreSQL is the approved production authority, but the legacy Vercel/Neon data plane still exists and has not been migrated or retired.
+- Attempted: documented the Oracle-authoritative architecture, added hosted Oracle routing, cutover preflight and staff migration utilities, and completed local contract/role-isolation QA.
 - Risk: independent databases can show different roles, candidates and applications.
-- Next action: select Oracle PostgreSQL as the authoritative production database and migrate/proxy all internal operations, or explicitly authorize Neon as the authoritative database with Oracle as compute/storage.
+- Next action: execute the approved backup-backed migration, migrate staff identities, switch the hosted frontend/API contract, and verify parity before retiring the legacy Neon path.
 
 ### B-002 — commercial Vercel eligibility
 
@@ -31,7 +31,7 @@
 
 - Severity: High for Oracle internal-app cutover
 - Status: IN PROGRESS pending controlled cutover
-- Evidence: Oracle now owns a `staff_users` table and auth/user-management API, but existing Vercel profiles have not been migrated and the internal frontend still uses the Vercel API surface.
+- Evidence: Oracle now owns a `staff_users` table and auth/user-management API; hosted routing supports Oracle, but existing Vercel profiles have not been migrated and the controlled cutover has not been verified.
 - Attempted: added Oracle username/password login, `/api/auth/me`, admin CRUD and duplicate/last-admin safeguards.
 - Next action: migrate existing staff accounts through an approved process, then switch the internal app/API contract as one tested cutover.
 
