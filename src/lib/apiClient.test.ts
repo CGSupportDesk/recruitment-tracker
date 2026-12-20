@@ -1,0 +1,57 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { apiFetch, login, submitCareerApplication } from './apiClient';
+
+describe('apiClient', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    vi.restoreAllMocks();
+  });
+
+  it('adds the stored bearer token and returns JSON responses', async () => {
+    localStorage.setItem('truhyre-session-token', 'session-token');
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ status: 'ok' }) });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(apiFetch<{ status: string }>('/api/health')).resolves.toEqual({ status: 'ok' });
+    expect(fetchMock).toHaveBeenCalledWith('/api/health', expect.objectContaining({ headers: expect.any(Headers) }));
+    const requestHeaders = fetchMock.mock.calls[0][1].headers as Headers;
+    expect(requestHeaders.get('Authorization')).toBe('Bearer session-token');
+  });
+
+  it('surfaces FastAPI validation details as a useful error', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: false,
+      json: async () => ({ detail: [{ msg: 'Username is required.' }, { msg: 'Password is required.' }] }),
+    }));
+
+    await expect(apiFetch('/api/auth/login', { method: 'POST' })).rejects.toThrow('Username is required. Password is required.');
+  });
+
+  it('stores the session token returned by login', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ token: 'new-token', profile: { id: '1', username: 'admin', full_name: 'Admin', role: 'admin' } }),
+    }));
+
+    await expect(login('admin', 'password')).resolves.toMatchObject({ token: 'new-token' });
+    expect(localStorage.getItem('truhyre-session-token')).toBe('new-token');
+  });
+
+  it('sends the signed career application token in the public application contract', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ status: 'received' }) });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await submitCareerApplication({
+      role_id: 'role-1',
+      candidate_id: 'candidate-1',
+      application_token: 'signed-upload-token',
+      candidate_name: 'Candidate',
+      candidate_email: 'candidate@example.com',
+      candidate_phone: '1234567890',
+      resume_url: 'https://api.example.test/resume',
+    });
+
+    const request = fetchMock.mock.calls[0][1] as RequestInit;
+    expect(JSON.parse(String(request.body))).toMatchObject({ candidate_id: 'candidate-1', application_token: 'signed-upload-token' });
+  });
+});

@@ -1,0 +1,41 @@
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import '@testing-library/jest-dom/vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { LoginPage } from './LoginPage';
+
+describe('LoginPage', () => {
+  afterEach(() => cleanup());
+
+  beforeEach(() => {
+    localStorage.clear();
+    vi.restoreAllMocks();
+  });
+
+  it('submits username/password and returns the authenticated profile', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ token: 'token', profile: { id: '1', username: 'admin', full_name: 'Admin', role: 'admin' } }),
+    }));
+    const onLogin = vi.fn();
+    render(<LoginPage onLogin={onLogin} />);
+
+    fireEvent.change(screen.getByLabelText('Username'), { target: { value: 'admin' } });
+    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'password' } });
+    fireEvent.click(screen.getByRole('button', { name: /sign in/i }));
+
+    await waitFor(() => expect(onLogin).toHaveBeenCalledWith(expect.objectContaining({ username: 'admin', role: 'admin' })));
+  });
+
+  it('renders an API error without invoking the login callback', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, json: async () => ({ detail: 'Invalid username or password.' }) }));
+    const onLogin = vi.fn();
+    render(<LoginPage onLogin={onLogin} />);
+
+    fireEvent.change(screen.getByLabelText('Username'), { target: { value: 'admin' } });
+    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'wrong' } });
+    fireEvent.click(screen.getByRole('button', { name: /sign in/i }));
+
+    expect(await screen.findByText('Invalid username or password.')).toBeInTheDocument();
+    expect(onLogin).not.toHaveBeenCalled();
+  });
+});

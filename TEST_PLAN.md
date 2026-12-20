@@ -4,6 +4,7 @@
 
 - `npm run lint`
 - `npm run build`
+- `npm test` (Vitest/jsdom API-client and LoginPage component coverage)
 - `python -m compileall -q backend/app`
 - `pytest backend/tests` (43 passing; includes bounded imports, public application upload-token authorization and an 11-case role-isolation matrix)
 - `git diff --check`
