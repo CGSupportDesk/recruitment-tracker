@@ -1,0 +1,69 @@
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import '@testing-library/jest-dom/vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { SubmissionsPage } from './SubmissionsPage';
+import type { CandidateSubmission, Client, Role } from '../types/recruitment';
+
+const api = vi.hoisted(() => ({
+  createOracleClientSubmission: vi.fn(),
+  fetchOracleClientSubmissions: vi.fn(),
+  updateOracleClientSubmission: vi.fn(),
+  usesOracleApi: true,
+}));
+
+vi.mock('../lib/apiClient', () => api);
+
+const client: Client = {
+  id: 'client-1', client_name: 'Acme', onboarding_date: '2026-10-01', contact_person: null,
+  contact_email: null, contact_phone: null, client_status: 'Active', notes: null,
+  created_at: '2026-10-01', updated_at: '2026-10-01',
+};
+const role: Role = {
+  id: 'role-1', client_id: 'client-1', job_title: 'Recruiter', role_received_date: '2026-10-01', budget: null,
+  openings: 1, experience_required: '2 years', required_skills: 'Sourcing', job_location: 'Remote', qualifications: null,
+  priority: 'High', role_status: 'Open', job_description: null, internal_notes: null, completion_date: null,
+  created_at: '2026-10-01', updated_at: '2026-10-01',
+};
+const candidate: CandidateSubmission = {
+  id: 'application-1', candidate_entity_id: 'candidate-1', role_id: 'role-1', candidate_name: 'Candidate One',
+  date_shared: '2026-10-01', status: 'Pending', remarks: null, created_at: '2026-10-01', updated_at: '2026-10-01',
+};
+const props = { profile: { id: 'lead-1', username: 'lead', full_name: 'Lead', role: 'hr_lead' as const }, clients: [client], roles: [role], candidates: [candidate] };
+
+describe('SubmissionsPage', () => {
+  afterEach(() => {
+    cleanup();
+    vi.clearAllMocks();
+  });
+
+  it('creates a client submission with the role-linked client', async () => {
+    api.fetchOracleClientSubmissions.mockResolvedValue([]);
+    api.createOracleClientSubmission.mockResolvedValue({ id: 'submission-1', status: 'Awaiting response' });
+    render(<SubmissionsPage {...props} />);
+
+    await screen.findByText('Client submissions');
+    fireEvent.change(screen.getByLabelText('Candidate to submit'), { target: { value: 'candidate-1' } });
+    fireEvent.change(screen.getByLabelText('Role for client submission'), { target: { value: 'role-1' } });
+    fireEvent.change(screen.getByLabelText('Candidate summary'), { target: { value: 'Strong sourcing background.' } });
+    fireEvent.submit(screen.getByRole('button', { name: 'Submit candidate to client' }).closest('form')!);
+
+    await waitFor(() => expect(api.createOracleClientSubmission).toHaveBeenCalledWith({
+      candidate_id: 'candidate-1', role_id: 'role-1', client_id: 'client-1', candidate_summary: 'Strong sourcing background.',
+    }));
+    expect(await screen.findByText('Candidate submitted to the client.')).toBeInTheDocument();
+  });
+
+  it('blocks a duplicate candidate and role before calling the API', async () => {
+    api.fetchOracleClientSubmissions.mockResolvedValue([{ id: 'submission-1', candidate_id: 'candidate-1', role_id: 'role-1', client_id: 'client-1', submitted_by: 'lead-1', submitted_at: '2026-10-01', candidate_summary: 'Existing', client_response: null, response_status: 'Awaiting response' }]);
+    render(<SubmissionsPage {...props} />);
+
+    await screen.findByText('Candidate One');
+    fireEvent.change(screen.getByLabelText('Candidate to submit'), { target: { value: 'candidate-1' } });
+    fireEvent.change(screen.getByLabelText('Role for client submission'), { target: { value: 'role-1' } });
+    fireEvent.change(screen.getByLabelText('Candidate summary'), { target: { value: 'Duplicate attempt' } });
+    fireEvent.submit(screen.getByRole('button', { name: 'Submit candidate to client' }).closest('form')!);
+
+    expect(await screen.findByText('This candidate has already been submitted for this role.')).toBeInTheDocument();
+    expect(api.createOracleClientSubmission).not.toHaveBeenCalled();
+  });
+});

@@ -7,7 +7,7 @@ Last verified in this session:
 - React/Vite frontend builds successfully.
 - ESLint passes.
 - Python backend modules compile.
-- Current local regression baseline: 40 frontend tests and 119 backend tests passing.
+- Current local regression baseline: 42 frontend tests and 119 backend tests passing.
 - Existing internal Vercel API routes cover Neon-backed clients, roles, candidates, attendance, auth and user administration.
 - Oracle backend contains queued PDF/DOCX extraction, full-text/trigram search, matching, submissions, tasks and communications.
 - Career hostname routing and Oracle public career endpoints have been added.
@@ -52,6 +52,7 @@ Last verified in this session:
 - Career application success now clears the native resume picker as well as the React form state, with regression coverage.
 - Command Centre completion and HR Lead reassignment controls now expose task-specific accessible names, with regression coverage.
 - Reports filter/date controls and CSV export now expose explicit accessible names, with regression coverage.
+- Client submission regression coverage now verifies role-linked client creation and duplicate prevention before the API call.
 - Operational shell checks passed: backup, verification, and restore scripts compile with `bash -n`; backup, restore, and search benchmark guard paths refuse missing/unsafe configuration without touching data or calling an API.
 - Hardened backup and restore path guards by canonicalizing paths before cleanup or extraction and requiring an existing resume source directory.
 - Cutover staff migration now requires an explicit `CUTOVER_CONFIRM=APPROVED_MAINTENANCE` token; dry-run remains write-free and the confirmation helper has regression coverage.

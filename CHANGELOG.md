@@ -38,6 +38,7 @@
 - Added an identical-source/target endpoint guard to the cutover staff migration.
 - Added resume archive member-path validation to the backup verifier.
 - Extended resume archive validation to reject symlink and hardlink members.
+- Added client-submission workflow tests for role-linked creation and duplicate prevention.
 - Added a candidate timeline event when resume processing cannot be queued because the worker dependency is unavailable.
 - Hardened admin user creation so a concurrent duplicate-username insert is returned as a clear `409 Conflict` instead of an unhandled database error; added regression coverage.
 - Added private resume byte-range responses (`206 Partial Content`) with invalid-range handling (`416`) so PDF.js can request only the preview bytes it needs.
