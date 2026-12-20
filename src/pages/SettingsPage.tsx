@@ -25,7 +25,10 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
 
   useEffect(() => {
     if (profile?.role !== 'admin') return;
-    void Promise.all([fetchUsers(), fetchRetentionAudit()]).then(([userResult, audit]) => { setUsers(userResult.users); setRetentionAudit(audit); }).catch((reason) => setError(reason instanceof Error ? reason.message : 'Unable to load admin controls.'));
+    void fetchUsers().then((result) => setUsers(result.users)).catch((reason) => setError(reason instanceof Error ? reason.message : 'Unable to load users.'));
+    if (usesOracleApi) {
+      void fetchRetentionAudit().then(setRetentionAudit).catch((reason) => setError(reason instanceof Error ? reason.message : 'Unable to load retention audit.'));
+    }
   }, [profile?.role]);
 
   async function submitUser(event: FormEvent) {

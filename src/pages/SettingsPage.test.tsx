@@ -57,4 +57,14 @@ describe('SettingsPage admin controls', () => {
     expect(screen.queryByText('User management')).not.toBeInTheDocument();
     expect(mocks.fetchUsers).not.toHaveBeenCalled();
   });
+
+  it('keeps user management available when the optional retention audit fails', async () => {
+    mocks.fetchUsers.mockResolvedValue({ users });
+    mocks.fetchRetentionAudit.mockRejectedValue(new Error('Retention service unavailable'));
+    render(<SettingsPage profile={admin} onLogout={vi.fn()} />);
+
+    expect(await screen.findByText('Recruiter User')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Data retention audit' })).not.toBeInTheDocument();
+    expect(await screen.findByText('Retention service unavailable')).toBeInTheDocument();
+  });
 });
