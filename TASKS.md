@@ -27,7 +27,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 ## P1 — unified recruitment platform
 
 - [IN PROGRESS] Choose and execute one PostgreSQL source of truth for Vercel and Oracle; Oracle is documented as the approved production authority, while controlled data migration/cutover remains outstanding.
-- [TODO] Complete Oracle equivalents for clients, roles, candidates, authentication and attendance or implement a secure API gateway.
+- [DONE] Complete Oracle equivalents for clients, roles, candidates, authentication and attendance or implement a secure API gateway.
 - [DONE] Add Oracle staff-account/role registry and username/password auth surface; migrate existing accounts during cutover.
 - [DONE] Add Oracle daily HR attendance API with leave validation and audit events.
 - [DONE] Add Oracle client master API with role-linked deletion protection.
@@ -43,9 +43,8 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 
 ## P2 — operations and analytics
 
-- [TODO] Add Excel/CSV import and export with validation and dry-run preview.
+- [DONE] Add Excel/CSV import and export with validation and dry-run preview.
 - [DONE] Add CSV candidate import with validation, duplicate detection and dry-run preview; reporting already provides CSV export.
-- [TODO] Add offer, joining, placement, replacement and revenue records.
 - [DONE] Add offer, joining, placement, replacement and revenue records.
 - [DONE] Add invoice/payment tracking data and APIs.
 - [DONE] Add responsive placement and revenue management UI.
@@ -59,4 +58,4 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [IN PROGRESS] Add load tests for search and bulk resume intake; bounded indexed-search benchmark is implemented, bulk-intake/load execution remains outstanding.
 - [IN PROGRESS] Add backup/restore verification and health monitoring; backup artifact verification and Compose API readiness healthcheck are implemented, staging restore rehearsal remains outstanding.
 - [DONE] Add Oracle PostgreSQL/private-resume backup script and restore runbook; restore rehearsal remains outstanding.
-- [TODO] Verify mobile, accessibility and cross-browser behavior.
+- [IN PROGRESS] Verify mobile, accessibility and cross-browser behavior; local desktop/mobile overflow and critical accessible-name checks pass, authenticated cross-browser verification remains outstanding.
