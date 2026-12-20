@@ -49,7 +49,7 @@ Last verified in this session:
 - Added a staff-payload regression check confirming password hashes and plaintext password fields are never returned.
 - Closed HR Executive placement client-scope leakage and added a regression test for unauthorized client attachment.
 - Added minimum-length validation for the JWT signing secret and kept the authorization test fixture production-like.
-- Re-ran dependency security checks locally: `npm audit --omit=dev --audit-level=high` and `python -m pip_audit -r backend/requirements-dev.txt` both reported no known vulnerabilities.
+- Re-ran the exact CI dependency security checks locally: `npm audit --audit-level=high` and `python -m pip_audit -r backend/requirements-dev.txt` both reported no known vulnerabilities.
 - Added offset pagination and a Load more workflow to communication history so bounded reads do not hide older records.
 - Corrected local setup guidance to remove stale Neon branding; Playwright smoke at 375x812 confirms provider-neutral copy with no application console errors.
 - Added an Admin-only read-only retention audit panel showing stale candidate count, retention window and resume storage usage, with no deletion action.

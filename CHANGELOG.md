@@ -210,6 +210,7 @@
 - Closed HR Executive placement client-scope leakage and added a regression test for unauthorized client attachment.
 - Added minimum-length validation for the JWT signing secret.
 - Re-verified npm and Python dependency audits with no known vulnerabilities reported.
+- Re-ran the exact CI npm audit command including development dependencies; no vulnerabilities were reported.
 - Added offset pagination and a Load more workflow to communication history so bounded reads do not hide older records.
 - Corrected local setup guidance to remove stale Neon branding and verified the mobile setup screen in browser smoke.
 - Added an Admin-only read-only retention audit panel showing stale candidate count, retention window and resume storage usage.
