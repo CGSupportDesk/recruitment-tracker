@@ -18,7 +18,18 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         : sql.query('select c.*, p.full_name as assigned_name from public.candidate_submissions c left join public.profiles p on p.id = c.assigned_to order by c.date_shared desc'),
     ]);
 
-    send(res, 200, { clients: normalizeRows(clients), roles: normalizeRows(roles), candidates: normalizeRows(candidates) });
+    const normalizedClients = normalizeRows(clients);
+    const normalizedRoles = normalizeRows(roles);
+    if (profile.role === 'hr_executive') {
+      for (const client of normalizedClients) {
+        client.contact_person = null;
+        client.contact_email = null;
+        client.contact_phone = null;
+        client.notes = null;
+      }
+      for (const role of normalizedRoles) role.internal_notes = null;
+    }
+    send(res, 200, { clients: normalizedClients, roles: normalizedRoles, candidates: normalizeRows(candidates) });
   } catch (reason) {
     handleApiError(res, reason);
   }

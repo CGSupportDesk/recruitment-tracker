@@ -7,6 +7,7 @@ from fastapi import HTTPException
 from sqlalchemy import select
 
 from backend.app.services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_communication_scope, restrict_role_scope
+from backend.app.main import serialize_client, serialize_role
 from backend.app.models import Candidate, Client, Communication, Role
 
 
@@ -101,3 +102,17 @@ def test_executive_role_and_client_scopes_are_available_for_task_validation():
 
     assert 'applications.assigned_to' in str(role_statement)
     assert 'applications.assigned_to' in str(client_statement)
+
+
+def test_private_client_and_role_fields_can_be_redacted_for_executives():
+    client = Client(client_name='Acme', contact_person='Private Contact', contact_email='private@example.com', contact_phone='555', notes='Private notes')
+    role = Role(title='Recruiter', internal_notes='Private role notes')
+
+    redacted_client = serialize_client(client, include_private=False)
+    redacted_role = serialize_role(role, include_private=False)
+
+    assert redacted_client['client_name'] == 'Acme'
+    assert redacted_client['contact_email'] is None
+    assert redacted_client['contact_phone'] is None
+    assert redacted_client['notes'] is None
+    assert redacted_role['internal_notes'] is None

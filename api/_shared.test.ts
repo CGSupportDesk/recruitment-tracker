@@ -44,6 +44,8 @@ describe('legacy schema compatibility', () => {
 
     expect(source).toContain("where c.id in (select r.client_id from public.roles r join public.candidate_submissions cs on cs.role_id = r.id where cs.assigned_to = $1)");
     expect(source).toContain("where r.id in (select cs.role_id from public.candidate_submissions cs where cs.assigned_to = $1)");
+    expect(source).toContain('client.contact_email = null');
+    expect(source).toContain('role.internal_notes = null');
   });
 
   it('keeps the legacy public careers fallback privacy-compatible with Oracle', () => {

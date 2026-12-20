@@ -44,6 +44,7 @@
 - Made the header candidate search functional: submit navigates to the candidate database and preserves the query filter.
 - Added an interaction regression test for header-search navigation and URL encoding.
 - Fixed same-route search updates so the candidate filter refreshes when the URL query changes without a page reload.
+- Redacted client contact/notes and role internal notes from HR Executive direct and aggregate responses while retaining assigned client/role names.
 - Added the missing Neon role-matching columns so the legacy-compatible role API can persist required skills and qualifications safely.
 - Added baseline security headers and a restrictive CSP to the Vercel frontend and Oracle Caddy API proxy configuration.
 

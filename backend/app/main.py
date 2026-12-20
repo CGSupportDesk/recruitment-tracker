@@ -464,8 +464,19 @@ async def upsert_attendance(payload: AttendanceUpsert, claims: dict = Depends(re
     return {'attendance': {'id': attendance.id, 'user_id': attendance.user_id, 'attendance_date': attendance.attendance_date, 'status': attendance.status, 'remark': attendance.remark}}
 
 
-def serialize_client(client: Client) -> dict[str, object]:
-    return {'id': client.id, 'client_name': client.client_name, 'onboarding_date': client.onboarding_date, 'contact_person': client.contact_person, 'contact_email': client.contact_email, 'contact_phone': client.contact_phone, 'client_status': client.client_status, 'notes': client.notes, 'created_at': client.created_at, 'updated_at': client.updated_at}
+def serialize_client(client: Client, include_private: bool = True) -> dict[str, object]:
+    return {
+        'id': client.id,
+        'client_name': client.client_name,
+        'onboarding_date': client.onboarding_date,
+        'contact_person': client.contact_person if include_private else None,
+        'contact_email': client.contact_email if include_private else None,
+        'contact_phone': client.contact_phone if include_private else None,
+        'client_status': client.client_status,
+        'notes': client.notes if include_private else None,
+        'created_at': client.created_at,
+        'updated_at': client.updated_at,
+    }
 
 
 def career_application_token(candidate: Candidate) -> str:
@@ -495,7 +506,7 @@ def verify_career_application_token(payload: PublicApplicationCreate) -> dict[st
 async def list_clients(claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
     statement = restrict_client_scope(select(Client).order_by(Client.onboarding_date.desc(), Client.client_name.asc()), claims)
     clients = list((await db.execute(statement)).scalars().all())
-    return {'clients': [serialize_client(client) for client in clients]}
+    return {'clients': [serialize_client(client, claims.get('role') != 'hr_executive') for client in clients]}
 
 
 @app.get('/api/v1/recruitment-data')
@@ -508,9 +519,9 @@ async def recruitment_data(claims: dict = Depends(require_hr), db: AsyncSession 
     if claims.get('role') == 'hr_executive':
         application_statement = application_statement.where(Application.assigned_to == UUID(claims['id']))
     applications = (await db.execute(application_statement)).all()
-    roles = [{'id': role.id, 'client_id': role.client_id, 'job_title': role.title, 'role_received_date': role.received_date, 'budget': role.budget, 'openings': role.openings, 'experience_required': f'{role.min_experience_years}+ years' if role.min_experience_years is not None else None, 'required_skills': role.required_skills, 'job_location': role.location, 'priority': role.priority, 'role_status': role.status, 'qualifications': role.qualifications, 'job_description': role.description, 'internal_notes': role.internal_notes, 'completion_date': role.completion_date, 'client_name': client_name, 'created_at': role.created_at, 'updated_at': role.created_at} for role, client_name in role_rows]
+    roles = [{'id': role.id, 'client_id': role.client_id, 'job_title': role.title, 'role_received_date': role.received_date, 'budget': role.budget, 'openings': role.openings, 'experience_required': f'{role.min_experience_years}+ years' if role.min_experience_years is not None else None, 'required_skills': role.required_skills, 'job_location': role.location, 'priority': role.priority, 'role_status': role.status, 'qualifications': role.qualifications, 'job_description': role.description, 'internal_notes': role.internal_notes if claims.get('role') != 'hr_executive' else None, 'completion_date': role.completion_date, 'client_name': client_name, 'created_at': role.created_at, 'updated_at': role.created_at} for role, client_name in role_rows]
     candidates = [{'id': application.id, 'candidate_entity_id': candidate.id, 'role_id': application.role_id, 'candidate_name': candidate.full_name or 'Name needs review', 'date_shared': application.shared_date, 'status': application.status, 'remarks': application.interview_comments, 'candidate_email': candidate.email, 'candidate_phone': candidate.phone, 'resume_url': None, 'source': application.source, 'assigned_to': application.assigned_to, 'assigned_name': assignee.full_name if assignee else None, 'interview_comments': application.interview_comments, 'interview_date': application.interview_date, 'created_at': application.created_at, 'updated_at': application.updated_at} for application, candidate, role, assignee in applications]
-    return {'clients': [serialize_client(client) for client in clients], 'roles': roles, 'candidates': candidates}
+    return {'clients': [serialize_client(client, claims.get('role') != 'hr_executive') for client in clients], 'roles': roles, 'candidates': candidates}
 
 
 @app.post('/api/v1/import/candidates')
@@ -865,7 +876,7 @@ async def create_role(payload: RoleCreate, claims: dict = Depends(require_hr), d
     return {'role_id': role.id, 'role': serialize_role(role), 'recommendations': recommendations[:50]}
 
 
-def serialize_role(role: Role, client_name: str | None = None) -> dict[str, object]:
+def serialize_role(role: Role, client_name: str | None = None, include_private: bool = True) -> dict[str, object]:
     return {
         'id': role.id,
         'client_id': role.client_id,
@@ -881,7 +892,7 @@ def serialize_role(role: Role, client_name: str | None = None) -> dict[str, obje
         'qualifications': role.qualifications,
         'description': role.description,
         'status': role.status,
-        'internal_notes': role.internal_notes,
+        'internal_notes': role.internal_notes if include_private else None,
         'completion_date': role.completion_date,
         'created_at': role.created_at,
     }
@@ -890,7 +901,7 @@ def serialize_role(role: Role, client_name: str | None = None) -> dict[str, obje
 @app.get('/api/v1/roles')
 async def list_roles(claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
     statement = restrict_role_scope(select(Role, Client.client_name).outerjoin(Client, Client.id == Role.client_id).order_by(Role.received_date.desc(), Role.created_at.desc()), claims)
-    return {'roles': [serialize_role(role, client_name) for role, client_name in (await db.execute(statement)).all()]}
+    return {'roles': [serialize_role(role, client_name, claims.get('role') != 'hr_executive') for role, client_name in (await db.execute(statement)).all()]}
 
 
 @app.patch('/api/v1/roles/{role_id}')
