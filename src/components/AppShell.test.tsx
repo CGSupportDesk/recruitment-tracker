@@ -4,6 +4,7 @@ import { MemoryRouter, useLocation } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppShell } from './AppShell';
 import { navigationForRole } from './navigation';
+import { fetchNotifications } from '../lib/apiClient';
 
 vi.mock('../lib/apiClient', async () => {
   const actual = await vi.importActual<typeof import('../lib/apiClient')>('../lib/apiClient');
@@ -63,5 +64,18 @@ describe('role-specific navigation', () => {
     fireEvent.submit(input.closest('form')!);
 
     expect(locations).toContain('/candidates?search=Jane%20Doe');
+  });
+
+  it('explains when the notification service is unavailable', async () => {
+    vi.mocked(fetchNotifications).mockRejectedValueOnce(new Error('notification service unavailable'));
+
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppShell profile={{ id: 'admin-1', username: 'admin', full_name: 'Admin', role: 'admin' }} />
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Notifications' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Unable to load notifications. Try again shortly.');
   });
 });

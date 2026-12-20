@@ -41,12 +41,15 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
   const navigate = useNavigate();
   const [globalQuery, setGlobalQuery] = useState('');
   const [notifications, setNotifications] = useState<OracleNotification[]>([]);
+  const [notificationError, setNotificationError] = useState<string | null>(null);
   const [showNotifications, setShowNotifications] = useState(false);
 
   useEffect(() => {
     if (!profile) return undefined;
     let active = true;
-    const load = () => void fetchNotifications().then((result) => { if (active) setNotifications(result.notifications); }).catch(() => { if (active) setNotifications([]); });
+    const load = () => void fetchNotifications()
+      .then((result) => { if (active) { setNotifications(result.notifications); setNotificationError(null); } })
+      .catch(() => { if (active) { setNotifications([]); setNotificationError('Unable to load notifications. Try again shortly.'); } });
     load();
     const interval = window.setInterval(load, 60_000);
     return () => { active = false; window.clearInterval(interval); };
@@ -104,7 +107,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
                 </button>
                 {showNotifications && <div className="absolute right-0 z-20 mt-2 w-80 rounded-lg bg-white p-2 text-ink shadow-lift">
                   <div className="border-b border-slate-100 px-3 py-2 text-sm font-semibold">Notifications</div>
-                  {notifications.length ? notifications.map((notification) => <NavLink key={notification.id} to={notification.link} onClick={() => setShowNotifications(false)} className="block rounded-md px-3 py-2 hover:bg-slate-50"><div className={`text-sm font-semibold ${notification.severity === 'urgent' ? 'text-brand-700' : 'text-ink'}`}>{notification.title}</div><div className="mt-1 text-xs text-slate-500">{notification.detail}</div></NavLink>) : <div className="px-3 py-4 text-sm text-slate-500">No reminders right now.</div>}
+                  {notificationError ? <div role="alert" className="px-3 py-4 text-sm text-amber-700">{notificationError}</div> : notifications.length ? notifications.map((notification) => <NavLink key={notification.id} to={notification.link} onClick={() => setShowNotifications(false)} className="block rounded-md px-3 py-2 hover:bg-slate-50"><div className={`text-sm font-semibold ${notification.severity === 'urgent' ? 'text-brand-700' : 'text-ink'}`}>{notification.title}</div><div className="mt-1 text-xs text-slate-500">{notification.detail}</div></NavLink>) : <div className="px-3 py-4 text-sm text-slate-500">No reminders right now.</div>}
                 </div>}
               </div>
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-sm font-bold text-brand-700">
