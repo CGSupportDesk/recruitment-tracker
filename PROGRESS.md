@@ -81,6 +81,7 @@ Last verified in this session:
 - Tightened migration readiness: `/ready` now requires a populated schema ledger, cutover preflight inventories it, and dry-run migration inspection remains non-mutating.
 - Hardened the search benchmark against accidental production targeting and added target-validation tests.
 - Added `backend/scripts/load_bulk.py` for safe staging bulk-resume validation and execution; no external upload was run.
+- Added staff-login rate limiting with separate quota/window settings and regression coverage for quota enforcement.
 
 ## Latest commits
 

@@ -1,6 +1,7 @@
 import asyncio
 from types import SimpleNamespace
 
+import pytest
 from fastapi import HTTPException
 
 from backend.app.services import rate_limit
@@ -82,4 +83,36 @@ def test_public_career_rate_limit_fails_closed_when_redis_is_unavailable(monkeyp
     else:
         raise AssertionError('Expected public career intake to fail closed')
 
+    assert redis.closed is True
+
+
+def test_staff_login_rate_limit_uses_its_own_quota_and_window(monkeypatch):
+    redis = FakeRedis()
+    monkeypatch.setattr(rate_limit.Redis, 'from_url', lambda *_args, **_kwargs: redis)
+    monkeypatch.setattr(
+        rate_limit,
+        'get_settings',
+        lambda: SimpleNamespace(redis_url='redis://test', staff_login_rate_limit=3, staff_login_rate_window_seconds=120),
+    )
+
+    asyncio.run(rate_limit.staff_login_rate_limit(FakeRequest()))
+
+    assert redis.count == 1
+    assert redis.expiry == 120
+    assert redis.closed is True
+
+
+def test_staff_login_rate_limit_rejects_after_quota(monkeypatch):
+    redis = FakeRedis(count=3)
+    monkeypatch.setattr(rate_limit.Redis, 'from_url', lambda *_args, **_kwargs: redis)
+    monkeypatch.setattr(
+        rate_limit,
+        'get_settings',
+        lambda: SimpleNamespace(redis_url='redis://test', staff_login_rate_limit=3, staff_login_rate_window_seconds=120),
+    )
+
+    with pytest.raises(HTTPException) as error:
+        asyncio.run(rate_limit.staff_login_rate_limit(FakeRequest()))
+
+    assert error.value.status_code == 429
     assert redis.closed is True

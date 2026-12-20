@@ -69,3 +69,5 @@
 - Made `/ready` verify the migration ledger and added the ledger to cutover preflight; migration `--dry-run` now avoids creating schema state.
 - Added an explicit staging-target guard to the search load benchmark; non-staging hosts now require a deliberate override.
 - Added a bounded bulk-resume intake harness with file/type/size validation, dry-run mode, per-file failure reporting and the same non-staging target guard.
+- Added configurable fail-closed Redis rate limiting to staff login to reduce password-guessing bursts.
+- Documented staff-login rate-limit settings in the backend environment template and operator README.

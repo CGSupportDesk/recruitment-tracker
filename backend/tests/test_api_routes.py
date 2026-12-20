@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient
 
 from backend.app.db import get_db
 from backend.app.main import app
-from backend.app.services.rate_limit import public_career_rate_limit
+from backend.app.services.rate_limit import public_career_rate_limit, staff_login_rate_limit
 
 
 async def no_database():
@@ -26,6 +26,7 @@ async def no_rate_limit():
 
 
 app.dependency_overrides[public_career_rate_limit] = no_rate_limit
+app.dependency_overrides[staff_login_rate_limit] = no_rate_limit
 
 
 def token(role: str) -> str:

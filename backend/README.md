@@ -27,7 +27,7 @@ The database engine is initialized lazily on the first database-backed request, 
 
 `POST /api/v1/resumes/bulk` processes a batch with per-file results; one invalid file does not abort the rest.
 
-Public career application and resume-upload endpoints are rate-limited through private Redis. Configure `PUBLIC_CAREER_RATE_LIMIT` and `PUBLIC_CAREER_RATE_WINDOW_SECONDS`; if Redis is unavailable, public intake fails closed rather than silently accepting unlimited uploads.
+Public career application and resume-upload endpoints are rate-limited through private Redis. Configure `PUBLIC_CAREER_RATE_LIMIT` and `PUBLIC_CAREER_RATE_WINDOW_SECONDS`; staff login has independent `STAFF_LOGIN_RATE_LIMIT` and `STAFF_LOGIN_RATE_WINDOW_SECONDS` controls. If Redis is unavailable, both public intake and login fail closed rather than silently bypassing abuse controls.
 
 Daily HR attendance is available at `GET/POST /api/v1/attendance`. Admins and HR Leads can mark HR team members as Present, Absent, either half-day, or Leave; Leave requires a remark. The endpoint returns an Absent default for team members without a record for the requested date.
 

@@ -26,7 +26,7 @@ from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceUpsert,
 from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope
 from .services.csv_import import parse_candidate_csv
 from .services.matching import explain_match
-from .services.rate_limit import public_career_rate_limit
+from .services.rate_limit import public_career_rate_limit, staff_login_rate_limit
 from .services.search import candidate_search_query
 from .services.storage import ALLOWED_EXTENSIONS, save_resume, validate_filename
 from .worker import process_resume
@@ -157,7 +157,7 @@ async def api_health() -> dict[str, str | bool]:
 
 
 @app.post('/api/auth/login')
-async def staff_login(payload: StaffLogin, db: AsyncSession = Depends(get_db)) -> dict:
+async def staff_login(payload: StaffLogin, _: None = Depends(staff_login_rate_limit), db: AsyncSession = Depends(get_db)) -> dict:
     user = await db.scalar(select(StaffUser).where(func.lower(StaffUser.username) == payload.username.strip().lower()))
     if user is None or not bcrypt.checkpw(payload.password.encode(), user.password_hash.encode()):
         raise HTTPException(status_code=401, detail='Invalid username or password.')
