@@ -600,7 +600,10 @@ async def update_candidate(candidate_id: UUID, payload: CandidateUpdate, claims:
 @app.post('/api/v1/resumes')
 async def upload_resume(upload: UploadFile = File(...), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
     filename = upload.filename or 'resume'
-    validate_filename(filename, upload.content_type)
+    try:
+        validate_filename(filename, upload.content_type)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     raw = await upload.read(settings.max_resume_bytes + 1)
     if len(raw) > settings.max_resume_bytes:
         raise HTTPException(status_code=413, detail='Resume exceeds the configured size limit.')

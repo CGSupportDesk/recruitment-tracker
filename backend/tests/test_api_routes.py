@@ -134,6 +134,17 @@ def test_candidate_csv_import_rejects_oversized_file_without_truncating():
     assert response.json()['detail'] == 'CSV import exceeds the configured size limit.'
 
 
+def test_authenticated_resume_upload_returns_bad_request_for_unsupported_type():
+    response = TestClient(app).post(
+        '/api/v1/resumes',
+        headers={'Authorization': f'Bearer {token("admin")}'},
+        files={'upload': ('resume.exe', b'not-a-resume', 'application/octet-stream')},
+    )
+
+    assert response.status_code == 400
+    assert response.json()['detail'] == 'Only PDF and DOCX resumes are supported.'
+
+
 def test_public_application_rejects_invalid_upload_token_before_database_access():
     response = TestClient(app).post(
         '/api/careers',

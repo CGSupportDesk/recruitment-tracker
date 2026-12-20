@@ -71,6 +71,7 @@ Last verified in this session:
 - Added short-lived signed resume-upload tokens and frontend integration so public applications cannot rely on an untrusted candidate ID alone; backend suite is now 32 passing.
 - Added an 11-case API role-isolation matrix covering Admin, HR Lead and HR Executive boundaries; backend suite is now 43 passing.
 - Added six frontend Vitest/jsdom tests for API-client and LoginPage contracts, wired `npm test` into CI, and verified npm audit reports zero findings.
+- Aligned career resume file filtering with backend support and hardened the authenticated single-resume endpoint to return 400 for unsupported types.
 
 ## Latest commits
 
