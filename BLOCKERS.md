@@ -25,7 +25,7 @@
 - Severity: High for live cutover
 - Status: BLOCKED pending access
 - Affected areas: Hostinger careers hosting, Oracle VM, DNS, TLS and Vercel custom domain.
-- Evidence update: GitHub and Vercel access are available, but no Oracle VM/SSH/OCI access is configured in this workspace; Oracle rollout remains unexecuted.
+- Evidence update: GitHub and Vercel access are available, but no Oracle VM/SSH/OCI access is configured in this workspace; Oracle rollout remains unexecuted. Live QA confirms the Vercel frontend loads, but it reports that the recruitment API is unreachable.
 - Next action: receive approved Oracle VM access or have an authorised operator execute `bash infra/deploy-oracle.sh` from the Oracle host.
 
 ### B-004 — Oracle identity migration is incomplete
