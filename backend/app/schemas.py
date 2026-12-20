@@ -78,6 +78,7 @@ class RoleCreate(BaseModel):
     budget: str | None = Field(default=None, max_length=128)
     openings: int = Field(default=1, ge=1, le=10000)
     priority: Literal['Low', 'Medium', 'High', 'Urgent'] = 'Medium'
+    status: Literal['Open', 'In Progress', 'On Hold', 'Filled', 'Closed', 'Cancelled'] = 'Open'
     required_skills: str | None = None
     min_experience_years: int | None = Field(default=None, ge=0, le=80)
     location: str | None = None
