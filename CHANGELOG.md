@@ -34,6 +34,7 @@
 - Restricted HR Executive task creation to visible candidates, roles and clients instead of allowing arbitrary unlinked task references.
 - Added placement integrity validation so the selected client must match the role's client before a placement is recorded.
 - Protected recruitment history by blocking role-client moves after applications/submissions and role deletion while placements exist.
+- Closed the null-client edge case so historical roles cannot have their client association cleared.
 - Added the missing Neon role-matching columns so the legacy-compatible role API can persist required skills and qualifications safely.
 - Added baseline security headers and a restrictive CSP to the Vercel frontend and Oracle Caddy API proxy configuration.
 

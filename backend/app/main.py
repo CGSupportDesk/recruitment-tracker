@@ -903,7 +903,7 @@ async def update_role(role_id: UUID, payload: RoleUpdate, claims: dict = Depends
     fields = payload.model_dump(exclude_unset=True)
     if fields.get('client_id') and await db.get(Client, fields['client_id']) is None:
         raise HTTPException(status_code=400, detail='Client not found.')
-    if fields.get('client_id') and fields['client_id'] != role.client_id:
+    if 'client_id' in fields and fields['client_id'] != role.client_id:
         linked_applications = await db.scalar(select(func.count()).select_from(Application).where(Application.role_id == role_id)) or 0
         linked_submissions = await db.scalar(select(func.count()).select_from(ClientSubmission).where(ClientSubmission.role_id == role_id)) or 0
         if linked_applications or linked_submissions:

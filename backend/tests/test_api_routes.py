@@ -389,6 +389,36 @@ def test_role_delete_rejects_linked_placement_history():
     assert 'placements' in response.json()['detail']
 
 
+def test_role_update_rejects_clearing_client_after_application_history():
+    from backend.app.models import Role
+
+    role_id = UUID('00000000-0000-0000-0000-000000000046')
+    role = Role(id=role_id, client_id=UUID('00000000-0000-0000-0000-000000000047'), title='Recruiter')
+
+    class FakeSession:
+        async def get(self, model, _id):
+            return role if model is Role else None
+
+        async def scalar(self, _statement):
+            return 1
+
+    async def role_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = role_database
+    try:
+        response = TestClient(app).patch(
+            f'/api/v1/roles/{role_id}',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            json={'client_id': None},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 409
+    assert 'cannot be moved' in response.json()['detail']
+
+
 def test_candidate_profile_edit_rejects_duplicate_email_or_phone():
     from backend.app.models import Candidate
 
