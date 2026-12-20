@@ -86,6 +86,7 @@ Last verified in this session:
 - Connected API 401 responses to frontend session reset/login recovery and added client regression coverage.
 - Covered the direct authenticated PDF-preview request with the same 401 session reset behavior.
 - Re-ran local Playwright startup smoke at 375x812; setup screen rendered with zero browser errors, and the temporary Vite server was stopped cleanly.
+- Added regression coverage for legacy API JWT error mapping and prevented expired-token details from leaking in responses.
 
 ## Latest commits
 

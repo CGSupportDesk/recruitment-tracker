@@ -74,3 +74,4 @@
 - Added configurable staff JWT expiry with `iat`/`exp` claims and rejected expired sessions in API authorization.
 - Added frontend expired-session handling that clears stale tokens and returns the app to login after a 401 response.
 - Applied the same expired-session recovery to authenticated PDF resume previews.
+- Corrected legacy Vercel API JWT failures to return generic 401 responses instead of 500 errors.

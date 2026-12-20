@@ -77,8 +77,12 @@ export function requireAdmin(req: ApiRequest) {
 }
 
 export function handleApiError(res: ApiResponse, reason: unknown) {
-  const message = reason instanceof Error ? reason.message : 'Unexpected server error.';
-  const status = ['Authentication required.', 'Admin access required.'].includes(message) ? (message === 'Admin access required.' ? 403 : 401) : 500;
+  const errorName = reason instanceof Error ? reason.name : '';
+  const isJwtError = ['JsonWebTokenError', 'TokenExpiredError', 'NotBeforeError'].includes(errorName);
+  const rawMessage = reason instanceof Error ? reason.message : 'Unexpected server error.';
+  const isAuthenticationError = isJwtError || rawMessage === 'Authentication required.';
+  const message = isAuthenticationError ? 'Authentication required.' : rawMessage;
+  const status = message === 'Admin access required.' ? 403 : isAuthenticationError ? 401 : 500;
   send(res, status, { error: message });
 }
 
