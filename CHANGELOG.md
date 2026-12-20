@@ -177,3 +177,8 @@
 - Made Oracle-hosted startup use the dependency-aware `/ready` gate before showing the internal login screen.
 - Added destructive-cleanup guards to the Oracle backup script for backup paths and retention values.
 - Hardened the resume worker so unexpected extraction exceptions produce a reviewable failed profile instead of leaving it stuck in processing.
+## Unreleased
+
+- Added frontend regression coverage for the resume database's HR review/edit, failed extraction retry, and PDF preview workflows.
+- Updated the verified frontend regression baseline to 46 passing tests.
+

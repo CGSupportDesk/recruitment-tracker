@@ -1,0 +1,91 @@
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import '@testing-library/jest-dom/vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ResumeDatabasePage } from './ResumeDatabasePage';
+import type { OracleCandidateProfile } from '../lib/apiClient';
+
+const api = vi.hoisted(() => ({
+  searchOracleCandidates: vi.fn(),
+  updateOracleCandidate: vi.fn(),
+  retryOracleResume: vi.fn(),
+  uploadOracleResumes: vi.fn(),
+  getStoredToken: vi.fn().mockReturnValue(null),
+  getResumePreviewUrl: vi.fn((resumeId: string) => `/resume/${resumeId}`),
+}));
+
+vi.mock('../lib/apiClient', () => api);
+vi.mock('pdfjs-dist', () => ({
+  GlobalWorkerOptions: {},
+  getDocument: vi.fn(() => ({
+    promise: Promise.resolve({
+      numPages: 1,
+      getPage: vi.fn(() => Promise.resolve({
+        getViewport: vi.fn(() => ({ width: 640, height: 900 })),
+        render: vi.fn(() => ({ promise: Promise.resolve() })),
+      })),
+      destroy: vi.fn(),
+    }),
+    destroy: vi.fn(),
+  })),
+}));
+vi.mock('pdfjs-dist/build/pdf.worker.min.mjs?url', () => ({ default: '/pdf.worker.js' }));
+
+const candidate = (overrides: Partial<OracleCandidateProfile> = {}): OracleCandidateProfile => ({
+  id: 'candidate-1', full_name: 'Asha Rao', email: 'asha@example.test', phone: '+91 99999 11111', location: 'Bengaluru',
+  skills: 'React, TypeScript', experience_years: 5, job_titles: 'Frontend Engineer', previous_companies: 'Example Labs',
+  education: 'B.Tech', certifications: null, keywords: 'frontend', extraction_status: 'failed', extraction_review_required: true,
+  extraction_warnings: 'Could not extract phone confidently.', resume_id: 'resume-1', resume_filename: 'asha-rao.pdf',
+  resume_mime_type: 'application/pdf', created_at: '2026-10-01', ...overrides,
+});
+
+describe('ResumeDatabasePage HR review workflow', () => {
+  beforeEach(() => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({} as CanvasRenderingContext2D);
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+    vi.clearAllMocks();
+  });
+
+  it('searches and exposes review, retry, and PDF preview actions for a profile', async () => {
+    api.searchOracleCandidates.mockResolvedValue({ items: [candidate()], total: 1, page: 1, page_size: 10 });
+    api.retryOracleResume.mockResolvedValue({ status: 'queued' });
+
+    render(<ResumeDatabasePage />);
+    fireEvent.click(screen.getByRole('button', { name: 'Search resume database' }));
+
+    expect(await screen.findByText('Asha Rao')).toBeInTheDocument();
+    expect(screen.getByText('HR review required')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Review Asha Rao profile' }));
+    expect(await screen.findByRole('dialog', { name: 'Edit candidate profile' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Close editor' }));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Retry processing for Asha Rao' }));
+    await waitFor(() => expect(api.retryOracleResume).toHaveBeenCalledWith('resume-1'));
+    expect(await screen.findByText('Resume processing has been queued again.')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Preview PDF for Asha Rao' }));
+    expect(await screen.findByRole('dialog', { name: 'Resume preview' })).toBeInTheDocument();
+    expect(screen.getByText('asha-rao.pdf')).toBeInTheDocument();
+  });
+
+  it('saves edited extracted fields and updates the visible profile', async () => {
+    const original = candidate({ extraction_status: 'processed', extraction_review_required: false });
+    const updated = candidate({ full_name: 'Asha Sharma', extraction_status: 'processed', extraction_review_required: false });
+    api.searchOracleCandidates.mockResolvedValue({ items: [original], total: 1, page: 1, page_size: 10 });
+    api.updateOracleCandidate.mockResolvedValue(updated);
+
+    render(<ResumeDatabasePage />);
+    fireEvent.click(screen.getByRole('button', { name: 'Search resume database' }));
+    await screen.findByText('Asha Rao');
+    fireEvent.click(screen.getByRole('button', { name: 'Review Asha Rao profile' }));
+    fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Asha Sharma' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save profile' }));
+
+    await waitFor(() => expect(api.updateOracleCandidate).toHaveBeenCalledWith('candidate-1', expect.objectContaining({ full_name: 'Asha Sharma', experience_years: 5 })));
+    expect(await screen.findByText('Asha Sharma')).toBeInTheDocument();
+    expect(screen.getByText('Candidate profile updated.')).toBeInTheDocument();
+  });
+});
