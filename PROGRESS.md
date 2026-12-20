@@ -53,6 +53,7 @@ Last verified in this session:
 - Global, client and role search controls now expose screen-reader labels for the accessibility pass.
 - The header search is now an operational candidate search instead of a non-functional decorative field.
 - Header-search navigation is covered by a MemoryRouter interaction test, including encoded query text.
+- Candidate search now reacts to subsequent router query changes; the behavior is covered by a CandidatesPage interaction test.
 - Neon compatibility migrations now include the role fields used by matching, keeping the fallback schema aligned with Oracle and the frontend contract.
 - Frontend/API deployment configs now set CSP, clickjacking, MIME-sniffing, referrer and permissions policies; production header verification remains part of external staging QA.
 - Role-specific navigation and dashboards have been added for Admin, HR Lead and HR Executive.

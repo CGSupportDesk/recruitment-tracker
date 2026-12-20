@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ExternalLink, History, Search } from 'lucide-react';
 import { Modal } from '../components/Modal';
 import { fetchOracleCandidateHistory, fetchTeam, usesOracleApi } from '../lib/apiClient';
@@ -15,7 +16,8 @@ interface CandidatesPageProps {
 type HistoryEvent = Awaited<ReturnType<typeof fetchOracleCandidateHistory>>['events'][number];
 
 export function CandidatesPage({ candidates, roles, role, updateCandidate }: CandidatesPageProps) {
-  const [query, setQuery] = useState(() => new URLSearchParams(window.location.search).get('search') ?? '');
+  const [searchParams] = useSearchParams();
+  const [query, setQuery] = useState('');
   const [status, setStatus] = useState('All');
   const [team, setTeam] = useState<Array<{ id: string; full_name: string; role: StaffRole }>>([]);
   const [historyCandidate, setHistoryCandidate] = useState<CandidateSubmission | null>(null);
@@ -23,6 +25,7 @@ export function CandidatesPage({ candidates, roles, role, updateCandidate }: Can
   const [historyLoading, setHistoryLoading] = useState(false);
   const [historyError, setHistoryError] = useState<string | null>(null);
 
+  useEffect(() => { setQuery(searchParams.get('search') ?? ''); }, [searchParams]);
   useEffect(() => { if (role !== 'hr_executive') void fetchTeam().then((data) => setTeam(data.users)).catch(() => undefined); }, [role]);
   const filtered = useMemo(() => candidates.filter((candidate) => `${candidate.candidate_name} ${candidate.candidate_email ?? ''} ${candidate.assigned_name ?? ''}`.toLowerCase().includes(query.toLowerCase()) && (status === 'All' || candidate.status === status)), [candidates, query, status]);
   const jobTitle = (id: string) => roles.find((roleItem) => roleItem.id === id)?.job_title || 'Unknown role';
