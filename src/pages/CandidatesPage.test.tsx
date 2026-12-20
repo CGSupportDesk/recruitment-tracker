@@ -6,6 +6,7 @@ import { CandidatesPage } from './CandidatesPage';
 
 const api = vi.hoisted(() => ({
   fetchTeam: vi.fn().mockResolvedValue({ users: [] }),
+  fetchOracleApplications: vi.fn(),
   fetchOracleCandidateHistory: vi.fn(),
   usesOracleApi: false,
 }));
@@ -21,6 +22,7 @@ describe('CandidatesPage search query', () => {
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();
+    api.usesOracleApi = false;
   });
 
   it('hydrates and refreshes its filter from router search parameters', async () => {
@@ -80,5 +82,33 @@ describe('CandidatesPage search query', () => {
 
     expect(await screen.findByText('Unable to load HR team assignments. You can continue reviewing candidates, but assignment controls may be incomplete.')).toBeInTheDocument();
     expect(screen.getByText('Candidate One')).toBeInTheDocument();
+  });
+
+  it('loads and navigates the paginated Oracle application queue', async () => {
+    api.usesOracleApi = true;
+    api.fetchOracleApplications.mockImplementation((_status: string | undefined, pagination: { page: number }) => Promise.resolve({
+      applications: [{
+        id: `application-${pagination.page}`,
+        candidate_id: `candidate-${pagination.page}`,
+        candidate_name: `Candidate page ${pagination.page}`,
+        role_id: 'role-1',
+        status: 'New',
+        source: 'career_portal',
+        date_shared: '2026-10-01',
+        created_at: '2026-10-01',
+        updated_at: '2026-10-01',
+      }],
+      total: 51,
+      page: pagination.page,
+      page_size: 50,
+    }));
+
+    render(<MemoryRouter><CandidatesPage candidates={[]} roles={[]} role="admin" updateCandidate={vi.fn()} /></MemoryRouter>);
+
+    expect(await screen.findByText('Candidate page 1')).toBeInTheDocument();
+    expect(screen.getByText('Page 1 of 2')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Next candidate page' }));
+    await waitFor(() => expect(screen.getByText('Candidate page 2')).toBeInTheDocument());
+    expect(api.fetchOracleApplications).toHaveBeenCalledWith(undefined, { page: 2, page_size: 50 });
   });
 });
