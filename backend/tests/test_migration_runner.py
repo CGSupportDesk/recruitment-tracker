@@ -19,7 +19,7 @@ def test_migration_files_are_numeric_and_include_latest_indexes():
     files = migration_files(Path(__file__).parents[1] / 'migrations')
 
     assert files[0].name.startswith('001_')
-    assert files[-1].name == '017_role_client_integrity.sql'
+    assert files[-1].name == '018_core_ownership_integrity.sql'
 
 
 def test_dry_run_documentation_keeps_schema_mutation_explicit():
@@ -39,3 +39,10 @@ def test_role_client_integrity_migration_fails_fast_on_orphans():
 
     assert 'orphaned role client_id values exist' in source
     assert 'on delete restrict' in source.lower()
+
+
+def test_core_ownership_migration_checks_orphans_before_constraints():
+    source = Path(__file__).parents[1].joinpath('migrations', '018_core_ownership_integrity.sql').read_text(encoding='utf-8')
+
+    assert 'orphaned core ownership values exist' in source
+    assert source.lower().count('on delete restrict') >= 4

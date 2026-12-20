@@ -57,6 +57,7 @@
 - Admin user creation now rejects whitespace-only full names before writing an account.
 - Added migration 017 to enforce role-to-client referential integrity and fail fast when pre-existing orphaned role references are detected.
 - Prevented deletion of staff accounts that still own candidates, applications or recruiter tasks; reassignment is now required first.
+- Added migration 018 to enforce database-level foreign keys for candidate owners, application roles/assignees and recruiter-task assignees.
 - Added anonymous-access regression coverage for private candidate search and resume-content endpoints.
 - Re-ran the Python runtime dependency audit successfully; `pip-audit` reported no known vulnerabilities.
 - Forced the two production portal hostnames to use the approved Oracle API origin even if a stale or incorrect Vercel API variable is present; added routing regression coverage.

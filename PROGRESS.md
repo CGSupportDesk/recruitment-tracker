@@ -42,6 +42,7 @@ Last verified in this session:
 - Admin-created users now require a non-blank enrolled full name.
 - Role/client history now has database-level referential integrity through migration 017 with `ON DELETE RESTRICT` and an orphan preflight check.
 - Staff deletion now protects candidate, application and recruiter-task ownership by requiring reassignment before account removal.
+- Core ownership columns now have restrictive database foreign keys through migration 018, with fail-fast orphan detection.
 - Primary staff, client, role, submission, placement, notification and command-centre list reads now have bounded defaults (500 rows, max 1,000) with regression coverage; aggregate recruitment data remains complete while the application queue has an opt-in paginated contract and paginated Candidates screen.
 - Legacy Vercel API routes remain available for local compatibility but now fail closed with `410 Gone` on Vercel production unless an explicit compatibility override is configured; Oracle remains the production API boundary.
 - Backup resume archive validation now rejects special filesystem entries in addition to absolute paths, traversal and links; the safety helper has regression coverage.
