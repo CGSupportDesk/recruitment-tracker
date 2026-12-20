@@ -78,3 +78,4 @@
 - Added explicit HR Lead dashboard loading, error and task-reassignment states so failed team requests are not rendered as empty data.
 - Added component regression tests for HR Lead and HR Executive dashboard failure states.
 - Added a server-side maximum bulk-resume file count to prevent direct API callers bypassing intake limits.
+- Allowed HR Leads to load the scoped HR team list required by attendance and team-command-centre workflows while keeping full user management Admin-only.

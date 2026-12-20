@@ -173,7 +173,12 @@ async def staff_me(claims: dict = Depends(require_hr), db: AsyncSession = Depend
 
 
 @app.get('/api/users')
-async def list_staff_users(team: int | None = None, _: dict = Depends(require_admin), db: AsyncSession = Depends(get_db)) -> dict:
+async def list_staff_users(team: int | None = None, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
+    if team == 1:
+        if claims.get('role') == 'hr_executive':
+            raise HTTPException(status_code=403, detail='HR Lead access required.')
+    elif claims.get('role') != 'admin':
+        raise HTTPException(status_code=403, detail='Admin access required.')
     statement = select(StaffUser).order_by(StaffUser.created_at.asc())
     if team == 1: statement = statement.where(StaffUser.role.in_(['hr_lead', 'hr_executive']))
     return {'users': [staff_payload(user) for user in (await db.execute(statement)).scalars().all()]}

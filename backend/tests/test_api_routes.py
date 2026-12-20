@@ -159,6 +159,38 @@ def test_role_isolation_matrix_rejects_restricted_operations(method, path, role,
     assert response.json()['detail'] == detail
 
 
+def test_hr_lead_can_load_team_scope_without_access_to_full_user_management():
+    class EmptyResult:
+        def scalars(self):
+            return self
+
+        def all(self):
+            return []
+
+    class FakeSession:
+        async def execute(self, _statement):
+            return EmptyResult()
+
+    async def team_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = team_database
+    try:
+        response = TestClient(app).get('/api/users?team=1', headers={'Authorization': f'Bearer {token("hr_lead")}'})
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 200
+    assert response.json() == {'users': []}
+
+
+def test_hr_executive_cannot_load_team_scope():
+    response = TestClient(app).get('/api/users?team=1', headers={'Authorization': f'Bearer {token("hr_executive")}'})
+
+    assert response.status_code == 403
+    assert response.json()['detail'] == 'HR Lead access required.'
+
+
 def test_role_matching_rejects_executive_before_database_access():
     response = TestClient(app).get('/api/v1/roles/00000000-0000-0000-0000-000000000001/matches', headers={'Authorization': f'Bearer {token("hr_executive")}'})
 
