@@ -699,8 +699,15 @@ async def public_career_application(payload: PublicApplicationCreate, _: None = 
         await record_candidate_event(db, candidate.id, 'candidate.duplicate_detected', {'possible_duplicate_id': duplicate.id, 'match_fields': ['email', 'phone']}, None)
         await write_audit(db, None, 'candidate.duplicate_detected', 'candidate', candidate.id, {'possible_duplicate_id': str(duplicate.id), 'source': 'career_portal'})
     application = Application(candidate_id=candidate.id, role_id=role.id, source='career_portal', status='New', shared_date=datetime.now(timezone.utc).date())
-    db.add(application); await db.flush(); await record_candidate_event(db, candidate.id, 'application.created', {'application_id': application.id, 'role_id': role.id, 'source': 'career_portal'}); await write_audit(db, None, 'application.created', 'application', application.id, {'source': 'career_portal', 'role_id': str(role.id)})
-    await db.commit()
+    try:
+        db.add(application)
+        await db.flush()
+        await record_candidate_event(db, candidate.id, 'application.created', {'application_id': application.id, 'role_id': role.id, 'source': 'career_portal'})
+        await write_audit(db, None, 'application.created', 'application', application.id, {'source': 'career_portal', 'role_id': str(role.id)})
+        await db.commit()
+    except IntegrityError as exc:
+        await db.rollback()
+        raise HTTPException(status_code=409, detail='This candidate has already applied for this role.') from exc
     return {'candidate_id': candidate.id, 'status': 'received'}
 
 
