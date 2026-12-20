@@ -11,7 +11,7 @@
 - `git diff --check`
 - Accessibility spot check: global, client and role search controls have explicit accessible names.
 - Vercel deployment-header JSON parse validation; production response-header verification remains pending on an accessible staging deployment.
-- `npm audit --omit=dev --audit-level=high` and `pip-audit -r backend/requirements-dev.txt`
+- `npm audit --omit=dev --audit-level=high` and `pip-audit -r backend/requirements.txt` (plus the CI development-dependency audit)
 - Playwright CLI smoke: local Vite app loads `/` and renders the configured/setup state without application console errors; mobile (375x812) and desktop (1440x900) viewports were reverified in this session, while authenticated staging journeys remain pending.
 - `python backend/scripts/load_search.py` provides an explicit-token staging benchmark and enforces the p95 indexed-search target.
 

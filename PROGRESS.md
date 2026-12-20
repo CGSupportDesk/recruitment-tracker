@@ -21,7 +21,7 @@ Last verified in this session:
 - Resume intake now validates PDF magic bytes and DOCX ZIP structure before creating/storage-linking candidate resumes.
 - Candidate profile review edits now enforce duplicate email/phone conflict checks in the Oracle API.
 - Resume extraction duplicate checks now build predicates only for non-empty extracted identifiers, and the worker test module now supplies its own required environment.
-- Backend CI now installs and runs `pip-audit` against development dependencies; local execution was not completed because the package-index lookup stalled.
+- Backend CI installs and runs `pip-audit` against development dependencies; the local runtime dependency audit now completes with no known vulnerabilities.
 - GitHub read access was verified against `origin/main`; connector-based tree publication was denied with HTTP 403, so the local branch remains the authoritative verified snapshot.
 - Candidate table filters and per-row controls now expose explicit accessible names for screen readers and browser automation.
 - Oracle authorization regression coverage now includes HR Executive client and role administration denials; backend suite is at 102 passing tests.
