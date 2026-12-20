@@ -506,6 +506,8 @@ async def assign_application(application_id: UUID, payload: ApplicationAssignmen
             raise HTTPException(status_code=400, detail='Applications can only be assigned to an HR Executive.')
     else:
         application.assigned_to = None
+        if application.status == 'Assigned':
+            application.status = 'New'
         assignee = None
     if assignee:
         application.assigned_to = assignee.id

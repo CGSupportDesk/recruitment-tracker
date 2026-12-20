@@ -1119,6 +1119,56 @@ def test_role_matching_rejects_executive_before_database_access():
     assert response.json()['detail'] == 'HR Lead access required.'
 
 
+def test_clearing_application_assignment_returns_assigned_status_to_new(monkeypatch):
+    from backend.app.main import assign_application
+    from backend.app.models import Application, Candidate, Role
+    from backend.app.schemas import ApplicationAssignment
+
+    application_id = UUID('00000000-0000-0000-0000-000000000050')
+    candidate_id = UUID('00000000-0000-0000-0000-000000000051')
+    role_id = UUID('00000000-0000-0000-0000-000000000052')
+    application = Application(
+        id=application_id,
+        candidate_id=candidate_id,
+        role_id=role_id,
+        status='Assigned',
+        assigned_to=UUID('00000000-0000-0000-0000-000000000053'),
+    )
+    candidate = Candidate(id=candidate_id, full_name='Candidate', resume_fingerprint='5' * 64)
+    role = Role(id=role_id, title='Recruiter')
+
+    class FakeSession:
+        async def get(self, model, entity_id):
+            return {
+                Application: application,
+                Candidate: candidate,
+                Role: role,
+            }.get(model)
+
+        async def commit(self):
+            return None
+
+        async def refresh(self, _item):
+            return None
+
+    async def no_event(*_args, **_kwargs):
+        return None
+
+    monkeypatch.setattr('backend.app.main.record_candidate_event', no_event)
+    monkeypatch.setattr('backend.app.main.write_audit', no_event)
+
+    result = asyncio.run(assign_application(
+        application_id,
+        ApplicationAssignment(),
+        {'id': '00000000-0000-0000-0000-000000000001', 'role': 'admin'},
+        FakeSession(),
+    ))
+
+    assert application.assigned_to is None
+    assert application.status == 'New'
+    assert result['application']['status'] == 'New'
+
+
 def test_notifications_requires_authentication():
     response = TestClient(app).get('/api/v1/notifications')
 

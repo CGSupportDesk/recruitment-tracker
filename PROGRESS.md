@@ -7,7 +7,7 @@ Last verified in this session:
 - React/Vite frontend builds successfully.
 - ESLint passes.
 - Python backend modules compile.
-- Current local regression baseline: 86 frontend tests and 176 backend tests passing.
+- Current local regression baseline: 86 frontend tests and 177 backend tests passing.
 - Public career-role listings now have a bounded, ordered response (100 by default, max 200) in addition to rate limiting.
 - Admin retention audits now aggregate candidate and stale-candidate counts in PostgreSQL instead of materializing every candidate activity row in API memory.
 - Concurrent public applications for the same candidate and role now roll back cleanly and return a duplicate conflict instead of an internal error.
@@ -31,6 +31,7 @@ Last verified in this session:
 - Staff bearer tokens now use session-scoped browser storage; persistent localStorage tokens are ignored and the behavior is regression-tested across API and PDF-preview auth paths.
 - Live local API smoke verified Uvicorn startup and `/health` liveness; `/ready` correctly returned `not_ready` with database, migration and Redis checks unavailable in the dependency-free environment.
 - Resume reprocessing now preserves HR-reviewed structured fields when extraction cannot identify replacements, with regression coverage for skills, titles, companies, education, certifications and keywords.
+- Application assignment transitions now reset an application from `Assigned` to `New` when its assignee is cleared, preventing stale ownership state; the focused API suite passes.
 - Primary staff, client, role, submission, placement, notification and command-centre list reads now have bounded defaults (500 rows, max 1,000) with regression coverage; aggregate recruitment data remains complete while the application queue has an opt-in paginated contract and paginated Candidates screen.
 - Legacy Vercel API routes remain available for local compatibility but now fail closed with `410 Gone` on Vercel production unless an explicit compatibility override is configured; Oracle remains the production API boundary.
 - Backup resume archive validation now rejects special filesystem entries in addition to absolute paths, traversal and links; the safety helper has regression coverage.
