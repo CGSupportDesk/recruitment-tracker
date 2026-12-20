@@ -7,6 +7,8 @@
 - Careers production: static Vite output on Hostinger at `careers.theclosinggap.net`, configured with the Oracle API origin.
 - API production: Oracle VM with private PostgreSQL, Redis, resume volume, FastAPI and Caddy at `api.theclosinggap.net`.
 
+The frontend routes both approved hosted domains directly to `api.theclosinggap.net` even if the Vercel build variable is accidentally omitted. Localhost retains the legacy-compatible fallback for development only; production must still set `VITE_API_BASE_URL` explicitly and verify it in the release checklist.
+
 ## Safe release sequence
 
 1. Run `python backend/scripts/apply_migrations.py --dry-run`, then apply and verify database migrations in a backup-backed environment.

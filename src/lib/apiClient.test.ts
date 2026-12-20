@@ -1,10 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { apiFetch, deleteUser, fetchResumePreview, login, submitCareerApplication, updateUserPassword } from './apiClient';
+import { apiFetch, deleteUser, fetchResumePreview, login, resolveApiRouting, submitCareerApplication, updateUserPassword } from './apiClient';
 
 describe('apiClient', () => {
   beforeEach(() => {
     localStorage.clear();
     vi.restoreAllMocks();
+  });
+
+  it('routes approved hosted portals to Oracle and leaves localhost configurable', () => {
+    expect(resolveApiRouting('truhyre.theclosinggap.net', '').apiBaseUrl).toBe('https://api.theclosinggap.net');
+    expect(resolveApiRouting('careers.theclosinggap.net', '').usesOracleApi).toBe(true);
+    expect(resolveApiRouting('localhost', '').usesOracleApi).toBe(false);
+    expect(resolveApiRouting('localhost', 'https://staging-api.example.test/').apiBaseUrl).toBe('https://staging-api.example.test');
   });
 
   it('adds the stored bearer token and returns JSON responses', async () => {

@@ -80,3 +80,5 @@
 - Added a server-side maximum bulk-resume file count to prevent direct API callers bypassing intake limits.
 - Allowed HR Leads to load the scoped HR team list required by attendance and team-command-centre workflows while keeping full user management Admin-only.
 - Added the high-severity npm audit gate to frontend CI.
+- Prevented approved hosted portals from silently falling back to incomplete legacy Vercel/Neon API routes when the Oracle API variable is missing.
+- Added unit coverage for hosted Oracle API routing and localhost fallback behavior.

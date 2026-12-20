@@ -92,6 +92,8 @@ Last verified in this session:
 - Added API-level bulk resume count enforcement and regression coverage before database access.
 - Fixed the HR Lead team-list authorization mismatch and added Admin/Lead/Executive route coverage.
 - Added automated dependency vulnerability gating to the frontend CI job.
+- Made `truhyre.theclosinggap.net` and `careers.theclosinggap.net` route directly to the Oracle API origin, with legacy routing retained only for localhost development.
+- Added routing regression coverage for both hosted domains and configured staging origins.
 
 ## Latest commits
 

@@ -1,8 +1,20 @@
 const tokenKey = 'truhyre-session-token';
-const isCareerPortal = typeof window !== 'undefined' && window.location.hostname === 'careers.theclosinggap.net';
-const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? '';
-const apiBaseUrl = (configuredApiBaseUrl || (isCareerPortal ? 'https://api.theclosinggap.net' : '')).replace(/\/$/, '');
-export const usesOracleApi = Boolean(configuredApiBaseUrl) || isCareerPortal;
+const hostname = typeof window !== 'undefined' ? window.location.hostname : '';
+export function resolveApiRouting(currentHostname: string, configuredApiBaseUrl: string) {
+  const isCareerPortal = currentHostname === 'careers.theclosinggap.net';
+  const isInternalPortal = currentHostname === 'truhyre.theclosinggap.net';
+  const hostedOracleApiBaseUrl = isCareerPortal || isInternalPortal ? 'https://api.theclosinggap.net' : '';
+  return {
+    apiBaseUrl: (configuredApiBaseUrl || hostedOracleApiBaseUrl).replace(/\/$/, ''),
+    isCareerPortal,
+    usesOracleApi: Boolean(configuredApiBaseUrl) || isCareerPortal || isInternalPortal,
+  };
+}
+
+const routing = resolveApiRouting(hostname, import.meta.env.VITE_API_BASE_URL ?? '');
+const isCareerPortal = routing.isCareerPortal;
+const apiBaseUrl = routing.apiBaseUrl;
+export const usesOracleApi = routing.usesOracleApi;
 
 export interface AuthProfile {
   id: string;
