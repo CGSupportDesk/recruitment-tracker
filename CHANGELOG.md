@@ -207,5 +207,6 @@
 - Added backend communication-route regression coverage for client-note persistence, audit-event creation and required target validation.
 - Bounded communication-history reads to 100 records by default and 500 maximum, with API-client query-contract coverage.
 - Added a staff-payload regression check confirming password hashes and plaintext password fields are never returned.
+- Closed HR Executive placement client-scope leakage and added a regression test for unauthorized client attachment.
 - Updated the verified frontend regression baseline to 54 passing tests.
 

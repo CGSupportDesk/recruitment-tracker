@@ -489,6 +489,51 @@ def test_placement_rejects_client_that_does_not_match_role():
     assert response.json()['detail'] == 'The selected client does not match the role.'
 
 
+def test_executive_placement_rejects_client_outside_assigned_scope():
+    from backend.app.models import Candidate, Client, Role
+
+    candidate_id = UUID('00000000-0000-0000-0000-000000000040')
+    role_id = UUID('00000000-0000-0000-0000-000000000041')
+    client_id = UUID('00000000-0000-0000-0000-000000000042')
+    candidate = Candidate(id=candidate_id, resume_fingerprint='3' * 64)
+    role = Role(id=role_id, title='Recruiter')
+    client = Client(id=client_id, client_name='Restricted Client')
+    scalar_calls = 0
+
+    class FakeSession:
+        async def scalar(self, _statement):
+            nonlocal scalar_calls
+            scalar_calls += 1
+            if scalar_calls == 1:
+                return candidate
+            if scalar_calls == 2:
+                return role
+            return None
+
+        async def get(self, model, _id):
+            if model is Role:
+                return role
+            if model is Client:
+                return client
+            return None
+
+    async def placement_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = placement_database
+    try:
+        response = TestClient(app).post(
+            '/api/v1/placements',
+            headers={'Authorization': f'Bearer {token("hr_executive")}'},
+            json={'candidate_id': str(candidate_id), 'role_id': str(role_id), 'client_id': str(client_id)},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 403
+    assert response.json()['detail'] == 'You do not have access to this client.'
+
+
 def test_role_delete_rejects_linked_placement_history():
     from backend.app.models import Placement, Role
 

@@ -1097,6 +1097,8 @@ async def create_placement(payload: PlacementCreate, claims: dict = Depends(requ
             raise HTTPException(status_code=400, detail='Client not found.')
         if role.client_id and role.client_id != payload.client_id:
             raise HTTPException(status_code=400, detail='The selected client does not match the role.')
+        if claims.get('role') == 'hr_executive' and await db.scalar(restrict_client_scope(select(Client).where(Client.id == payload.client_id), claims)) is None:
+            raise HTTPException(status_code=403, detail='You do not have access to this client.')
     if await db.scalar(select(Placement).where(Placement.candidate_id == payload.candidate_id, Placement.role_id == payload.role_id)) is not None:
         raise HTTPException(status_code=409, detail='A placement record already exists for this candidate and role.')
     placement_values = payload.model_dump()

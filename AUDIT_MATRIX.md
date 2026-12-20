@@ -6,7 +6,7 @@ This matrix records what is verified in the current repository and what still re
 | --- | --- | --- |
 | Admin, HR Lead and HR Executive roles | Oracle authorization helpers, route guards and backend role-isolation tests | Verified locally |
 | Admin username/password user management | Oracle staff API, duplicate-username constraint handling and admin CRUD tests | Verified locally |
-| Candidate database and resume extraction | Oracle migrations, worker, extractor, private storage and 130 backend tests | Verified locally |
+| Candidate database and resume extraction | Oracle migrations, worker, extractor, private storage and 131 backend tests | Verified locally |
 | Indexed candidate search | PostgreSQL FTS/trigram migrations, weighted profile-field ranking, search service and benchmark safety tests | Implemented; staging benchmark pending |
 | Explainable job matching | Matching service/API, components, missing skills and frontend contract | Verified locally |
 | Career portal intake | Public role/upload/application endpoints, rate limits, signed application token tests | Verified locally; hosted E2E pending |

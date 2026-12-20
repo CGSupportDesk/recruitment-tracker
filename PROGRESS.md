@@ -7,7 +7,7 @@ Last verified in this session:
 - React/Vite frontend builds successfully.
 - ESLint passes.
 - Python backend modules compile.
-- Current local regression baseline: 55 frontend tests and 130 backend tests passing.
+- Current local regression baseline: 55 frontend tests and 131 backend tests passing.
 - Existing internal Vercel API routes cover Neon-backed clients, roles, candidates, attendance, auth and user administration.
 - Oracle backend contains queued PDF/DOCX extraction, full-text/trigram search, matching, submissions, tasks and communications.
 - Career hostname routing and Oracle public career endpoints have been added.
@@ -47,6 +47,7 @@ Last verified in this session:
 - Added backend communication-route regression coverage for client-note persistence, audit-event creation and required target validation.
 - Bounded communication-history reads to 100 records by default and 500 maximum, with frontend query-contract coverage.
 - Added a staff-payload regression check confirming password hashes and plaintext password fields are never returned.
+- Closed HR Executive placement client-scope leakage and added a regression test for unauthorized client attachment.
 - Client, role and Admin settings controls now expose accessible names for filters, status changes and user-password actions.
 - Admin self-delete and last-admin safeguards are covered by route tests.
 - Public career application token validation now has separate invalid, expired and candidate-binding regression coverage.
