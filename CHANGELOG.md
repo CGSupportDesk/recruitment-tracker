@@ -63,3 +63,4 @@
 - Added signed in-app notifications for overdue/due-today tasks and scheduled interviews, refreshed every minute from the Oracle API without external messaging.
 - Added a guarded Oracle staging restore-rehearsal script that requires explicit staging confirmation and rejects production-like targets.
 - Added a public `/ready` dependency-readiness endpoint for PostgreSQL and Redis and wired the Compose API healthcheck to it; `/health` remains liveness-only.
+- Added migration `012_recruitment_workload_indexes.sql` for assignment queues, interview schedules, role status, submissions and dashboard ordering.

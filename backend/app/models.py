@@ -110,7 +110,12 @@ class Resume(Base):
 
 class Application(Base):
     __tablename__ = 'applications'
-    __table_args__ = (UniqueConstraint('candidate_id', 'role_id', name='uq_applications_candidate_role'),)
+    __table_args__ = (
+        UniqueConstraint('candidate_id', 'role_id', name='uq_applications_candidate_role'),
+        Index('ix_applications_assigned_status', 'assigned_to', 'status'),
+        Index('ix_applications_assigned_interview', 'assigned_to', 'interview_date'),
+        Index('ix_applications_created', 'created_at'),
+    )
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
     candidate_id: Mapped[UUID] = mapped_column(ForeignKey('candidates.id', ondelete='CASCADE'), nullable=False)
     role_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
@@ -137,6 +142,9 @@ class CandidateEvent(Base):
 
 class Role(Base):
     __tablename__ = 'roles'
+    __table_args__ = (
+        Index('ix_roles_status_received', 'status', 'received_date'),
+    )
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
     client_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     title: Mapped[str] = mapped_column(String(255), nullable=False)
@@ -157,7 +165,10 @@ class Role(Base):
 
 class ClientSubmission(Base):
     __tablename__ = 'client_submissions'
-    __table_args__ = (UniqueConstraint('candidate_id', 'role_id', name='uq_client_submissions_candidate_role'),)
+    __table_args__ = (
+        UniqueConstraint('candidate_id', 'role_id', name='uq_client_submissions_candidate_role'),
+        Index('ix_client_submissions_submitted_at', 'submitted_at'),
+    )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
     candidate_id: Mapped[UUID] = mapped_column(ForeignKey('candidates.id', ondelete='CASCADE'), nullable=False)

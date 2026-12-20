@@ -21,6 +21,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Add Oracle aggregate recruitment-data read contract and cutover-aware frontend data loading.
 - [DONE] Route Oracle-configured role and candidate mutations through Oracle APIs.
 - [DONE] Bound and index candidate timeline retrieval for large histories.
+- [DONE] Add workload indexes for application queues, interviews, role status, client submissions and dashboard ordering.
 - [IN PROGRESS] Enforce HR Lead team scope and HR Executive assigned-candidate scope in every endpoint; candidate/search/resume/submission/task/communication scopes are covered, with endpoint-by-endpoint verification continuing.
 - [DONE] Add task completion and reassignment actions with assignee role validation.
 
