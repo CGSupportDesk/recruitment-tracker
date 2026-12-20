@@ -206,5 +206,6 @@
 - Added role-scoped Communication History UI and API client contracts for candidate/client notes, channels, directions and searchable timeline entries.
 - Added backend communication-route regression coverage for client-note persistence, audit-event creation and required target validation.
 - Bounded communication-history reads to 100 records by default and 500 maximum, with API-client query-contract coverage.
+- Added a staff-payload regression check confirming password hashes and plaintext password fields are never returned.
 - Updated the verified frontend regression baseline to 54 passing tests.
 
