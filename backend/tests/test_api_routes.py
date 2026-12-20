@@ -179,13 +179,11 @@ def test_task_reads_apply_bounded_limits():
 
 def test_primary_list_reads_apply_bounded_limits():
     from backend.app.main import (
-        list_applications,
         list_client_submissions,
         list_clients,
         list_placements,
         list_roles,
         list_staff_users,
-        recruitment_data,
     )
 
     class EmptyResult:
@@ -205,9 +203,7 @@ def test_primary_list_reads_apply_bounded_limits():
 
     for endpoint in (
         list_staff_users,
-        list_applications,
         list_clients,
-        recruitment_data,
         list_roles,
         list_client_submissions,
         list_placements,

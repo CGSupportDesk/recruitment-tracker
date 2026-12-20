@@ -15,7 +15,7 @@
 - Bounded personal task and team-command-centre API reads while preserving full workload aggregates; backend baseline is now 161 passing tests.
 - Added a production fail-closed guard to every legacy Vercel/Neon API handler; Oracle remains the only default production API boundary, and frontend regression coverage is now 67 passing tests.
 - Hardened backup resume archive verification to reject special filesystem members; backend baseline is now 165 passing tests.
-- Bounded primary staff, application, client, role, submission, placement, notification and command-centre list reads to protect database and API response performance; backend baseline is now 166 passing tests.
+- Bounded primary staff, client, role, submission, placement, notification and command-centre list reads to protect database and API response performance; aggregate recruitment data and application-queue completeness were preserved pending pagination.
 - Bounded and ordered public career-role listings to protect public response size; backend baseline is now 167 passing tests.
 - Optimized the admin retention audit to aggregate candidate counts in PostgreSQL, avoiding per-candidate activity materialization.
 - Fixed concurrent public duplicate applications to return a clean 409 conflict after transaction rollback; backend baseline is now 168 passing tests.
