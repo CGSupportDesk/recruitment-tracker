@@ -147,6 +147,9 @@ def test_retention_audit_rejects_non_admin_before_database_access():
         ('post', '/api/v1/roles', 'hr_executive', {'title': 'Recruiter'}, 'HR Lead access required.'),
         ('patch', '/api/v1/roles/00000000-0000-0000-0000-000000000002', 'hr_executive', {'title': 'Updated recruiter'}, 'HR Lead access required.'),
         ('delete', '/api/v1/roles/00000000-0000-0000-0000-000000000002', 'hr_executive', None, 'HR Lead access required.'),
+        ('post', '/api/v1/clients', 'hr_executive', {'client_name': 'Restricted Client', 'onboarding_date': '2026-12-20'}, 'HR Lead access required.'),
+        ('patch', '/api/v1/clients/00000000-0000-0000-0000-000000000002', 'hr_executive', {'client_name': 'Restricted Client'}, 'HR Lead access required.'),
+        ('delete', '/api/v1/clients/00000000-0000-0000-0000-000000000002', 'hr_executive', None, 'HR Lead access required.'),
         ('post', '/api/v1/applications/00000000-0000-0000-0000-000000000002/assign', 'hr_executive', {'auto_assign': True}, 'HR Lead access required.'),
     ],
 )
