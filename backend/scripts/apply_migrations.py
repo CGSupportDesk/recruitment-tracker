@@ -28,6 +28,9 @@ async def apply_migrations(database_url: str, migrations_dir: Path, dry_run: boo
     connection = await asyncpg.connect(normalize_database_url(database_url))
     applied_now: list[str] = []
     try:
+        # Serialize operators (and deployment jobs) sharing the same database.
+        # The lock is connection-scoped and is released automatically on close.
+        await connection.execute("select pg_advisory_lock(hashtext('truhyre:schema-migrations'))")
         ledger_exists = await connection.fetchval("select exists (select 1 from information_schema.tables where table_schema = 'public' and table_name = 'schema_migrations')")
         if not ledger_exists and dry_run:
             applied: set[str] = set()

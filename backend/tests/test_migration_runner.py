@@ -26,3 +26,9 @@ def test_dry_run_documentation_keeps_schema_mutation_explicit():
     source = Path(__file__).parents[1].joinpath('scripts', 'apply_migrations.py').read_text(encoding='utf-8')
 
     assert 'if not ledger_exists and dry_run' in source
+
+
+def test_migration_runner_serializes_concurrent_operators():
+    source = Path(__file__).parents[1].joinpath('scripts', 'apply_migrations.py').read_text(encoding='utf-8')
+
+    assert "pg_advisory_lock(hashtext('truhyre:schema-migrations'))" in source
