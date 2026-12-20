@@ -190,7 +190,15 @@ async def create_staff_user(payload: StaffUserCreate, claims: dict = Depends(req
     if not username or not all(char.isalnum() or char in '._-' for char in username): raise HTTPException(status_code=400, detail='Invalid username.')
     if await db.scalar(select(StaffUser).where(func.lower(StaffUser.username) == username)) is not None: raise HTTPException(status_code=409, detail='That username is already in use.')
     user = StaffUser(username=username, full_name=payload.full_name.strip(), password_hash=bcrypt.hashpw(payload.password.encode(), bcrypt.gensalt()).decode(), role=payload.role)
-    db.add(user); await db.flush(); await write_audit(db, claims, 'user.created', 'staff_user', user.id, {'role': user.role}); await db.commit(); await db.refresh(user)
+    db.add(user)
+    try:
+        # The database unique index is the final authority, protecting against
+        # two admins creating the same username between the pre-check and flush.
+        await db.flush()
+    except IntegrityError as exc:
+        await db.rollback()
+        raise HTTPException(status_code=409, detail='That username is already in use.') from exc
+    await write_audit(db, claims, 'user.created', 'staff_user', user.id, {'role': user.role}); await db.commit(); await db.refresh(user)
     return {'user': staff_payload(user)}
 
 

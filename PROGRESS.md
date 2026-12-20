@@ -11,6 +11,7 @@ Last verified in this session:
 - Oracle backend contains queued PDF/DOCX extraction, full-text/trigram search, matching, submissions, tasks and communications.
 - Career hostname routing and Oracle public career endpoints have been added.
 - Admin password update, deletion safeguards and username uniqueness have been added.
+- Admin username uniqueness is now race-safe: database insert conflicts are mapped to a clear `409` response and covered by regression tests.
 - Role-specific navigation and dashboards have been added for Admin, HR Lead and HR Executive.
 - HR Executive client/role writes and unassigned candidate deletion are now blocked server-side.
 - The legacy Vercel career POST/upload path now returns `410 Gone` so confidential resumes are not stored in public Blob storage.

@@ -191,6 +191,39 @@ def test_hr_executive_cannot_load_team_scope():
     assert response.json()['detail'] == 'HR Lead access required.'
 
 
+def test_admin_user_creation_maps_database_username_race_to_conflict():
+    from sqlalchemy.exc import IntegrityError
+
+    class FakeSession:
+        async def scalar(self, _statement):
+            return None
+
+        def add(self, _item):
+            return None
+
+        async def flush(self):
+            raise IntegrityError('duplicate username', {}, Exception('unique violation'))
+
+        async def rollback(self):
+            return None
+
+    async def duplicate_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = duplicate_database
+    try:
+        response = TestClient(app).post(
+            '/api/users',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            json={'username': 'same.user', 'full_name': 'Same User', 'password': 'password', 'role': 'hr_executive'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 409
+    assert response.json()['detail'] == 'That username is already in use.'
+
+
 def test_role_matching_rejects_executive_before_database_access():
     response = TestClient(app).get('/api/v1/roles/00000000-0000-0000-0000-000000000001/matches', headers={'Authorization': f'Bearer {token("hr_executive")}'})
 

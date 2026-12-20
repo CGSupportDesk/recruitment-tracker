@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-10-11
+
+- Hardened admin user creation so a concurrent duplicate-username insert is returned as a clear `409 Conflict` instead of an unhandled database error; added regression coverage.
+
 ## 2026-12-20
 
 - Added continuity documentation, initial audit, roadmap and QA plan.
