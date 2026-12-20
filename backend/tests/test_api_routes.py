@@ -119,6 +119,36 @@ def test_retention_audit_requires_authentication():
     assert response.status_code == 401
 
 
+@pytest.mark.parametrize('path', [
+    '/api/auth/me',
+    '/api/users',
+    '/api/v1/audit-events',
+    '/api/v1/retention/audit',
+    '/api/v1/applications',
+    '/api/v1/attendance',
+    '/api/v1/clients',
+    '/api/v1/recruitment-data',
+    '/api/v1/candidates/search',
+    '/api/v1/candidates/00000000-0000-0000-0000-000000000001',
+    '/api/v1/candidates/00000000-0000-0000-0000-000000000001/history',
+    '/api/v1/resumes/00000000-0000-0000-0000-000000000001/content',
+    '/api/v1/roles',
+    '/api/v1/roles/00000000-0000-0000-0000-000000000001/matches',
+    '/api/v1/client-submissions',
+    '/api/v1/placements',
+    '/api/v1/tasks',
+    '/api/v1/communications',
+    '/api/v1/notifications',
+    '/api/v1/command-centre',
+    '/api/v1/team-command-centre',
+    '/api/v1/reports/productivity',
+])
+def test_protected_get_surfaces_require_authentication(path):
+    response = TestClient(app).get(path)
+
+    assert response.status_code == 401
+
+
 def test_expired_staff_token_is_rejected():
     expired = jwt.encode(
         {'id': '00000000-0000-0000-0000-000000000001', 'role': 'admin', 'exp': datetime.now(timezone.utc) - timedelta(minutes=1)},
