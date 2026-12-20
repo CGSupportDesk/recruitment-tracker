@@ -6,8 +6,8 @@ import pytest
 from fastapi import HTTPException
 from sqlalchemy import select
 
-from backend.app.services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope
-from backend.app.models import Candidate
+from backend.app.services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_role_scope
+from backend.app.models import Candidate, Client, Role
 
 
 @pytest.mark.parametrize('role', ['admin', 'hr_lead', 'hr_executive'])
@@ -66,3 +66,17 @@ def test_executive_related_scope_preserves_unlinked_rows_and_checks_candidate_ac
     assert 'IS NULL' in sql
     assert 'owner_id' in sql
     assert 'assigned_to' in sql
+
+
+def test_executive_role_scope_uses_assigned_applications():
+    statement = restrict_role_scope(select(Role), {'id': '00000000-0000-0000-0000-000000000001', 'role': 'hr_executive'})
+
+    assert 'applications.assigned_to' in str(statement)
+
+
+def test_executive_client_scope_uses_assigned_roles():
+    statement = restrict_client_scope(select(Client), {'id': '00000000-0000-0000-0000-000000000001', 'role': 'hr_executive'})
+
+    sql = str(statement)
+    assert 'roles.client_id' in sql
+    assert 'applications.assigned_to' in sql

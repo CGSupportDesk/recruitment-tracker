@@ -1,9 +1,9 @@
 from uuid import UUID
 
 from fastapi import HTTPException
-from sqlalchemy import or_
+from sqlalchemy import or_, select
 
-from ..models import Application, Candidate
+from ..models import Application, Candidate, Client, Role
 
 
 def ensure_hr(claims: dict) -> dict:
@@ -33,5 +33,23 @@ def restrict_candidate_or_unlinked_scope(statement, candidate_column, claims: di
             candidate_column.is_(None),
             Candidate.owner_id == user_id,
             Candidate.applications.any(Application.assigned_to == user_id),
+        ))
+    return statement
+
+
+def restrict_role_scope(statement, claims: dict):
+    """Limit role reads for HR Executives to roles on their assigned applications."""
+    if claims.get('role') == 'hr_executive':
+        user_id = UUID(claims['id'])
+        statement = statement.where(Role.id.in_(select(Application.role_id).where(Application.assigned_to == user_id)))
+    return statement
+
+
+def restrict_client_scope(statement, claims: dict):
+    """Limit client reads for HR Executives to clients on their assigned roles."""
+    if claims.get('role') == 'hr_executive':
+        user_id = UUID(claims['id'])
+        statement = statement.where(Client.id.in_(
+            select(Role.client_id).join(Application, Application.role_id == Role.id).where(Application.assigned_to == user_id)
         ))
     return statement
