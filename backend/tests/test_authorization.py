@@ -8,7 +8,7 @@ from sqlalchemy import select
 
 from backend.app.services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_communication_scope, restrict_role_scope
 from backend.app.main import serialize_client, serialize_role
-from backend.app.models import Candidate, Client, Communication, Role
+from backend.app.models import Candidate, Client, Communication, Placement, Role
 
 
 @pytest.mark.parametrize('role', ['admin', 'hr_lead', 'hr_executive'])
@@ -102,6 +102,19 @@ def test_executive_role_and_client_scopes_are_available_for_task_validation():
 
     assert 'applications.assigned_to' in str(role_statement)
     assert 'applications.assigned_to' in str(client_statement)
+
+
+def test_executive_placement_scope_requires_candidate_and_assigned_role():
+    statement = restrict_role_scope(
+        restrict_candidate_scope(
+            select(Placement).join(Candidate, Placement.candidate_id == Candidate.id).join(Role, Placement.role_id == Role.id),
+            {'id': '00000000-0000-0000-0000-000000000001', 'role': 'hr_executive'},
+        ),
+        {'id': '00000000-0000-0000-0000-000000000001', 'role': 'hr_executive'},
+    )
+    sql = str(statement)
+    assert 'owner_id' in sql
+    assert 'roles.id IN' in sql
 
 
 def test_private_client_and_role_fields_can_be_redacted_for_executives():

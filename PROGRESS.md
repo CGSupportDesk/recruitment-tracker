@@ -7,7 +7,7 @@ Last verified in this session:
 - React/Vite frontend builds successfully.
 - ESLint passes.
 - Python backend modules compile.
-- Current local regression baseline: 46 frontend tests and 119 backend tests passing.
+- Current local regression baseline: 46 frontend tests and 120 backend tests passing.
 - Existing internal Vercel API routes cover Neon-backed clients, roles, candidates, attendance, auth and user administration.
 - Oracle backend contains queued PDF/DOCX extraction, full-text/trigram search, matching, submissions, tasks and communications.
 - Career hostname routing and Oracle public career endpoints have been added.
@@ -32,6 +32,7 @@ Last verified in this session:
 - Manual application creation now enforces HR Executive role scope before candidate creation or application writes.
 - Resume database critical controls now have explicit accessible labels, including filters, upload, profile review, retry, preview and pagination actions.
 - Resume Database HR workflows now have component coverage for search results, profile editing, failed extraction retry, and authenticated PDF preview opening.
+- Placement reads and updates now enforce both HR Executive candidate visibility and assigned-role visibility, closing an authorization gap after role reassignment.
 - Client, role and Admin settings controls now expose accessible names for filters, status changes and user-password actions.
 - Admin self-delete and last-admin safeguards are covered by route tests.
 - Public career application token validation now has separate invalid, expired and candidate-binding regression coverage.

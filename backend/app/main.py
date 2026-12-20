@@ -1061,9 +1061,10 @@ def serialize_placement(placement: Placement) -> dict[str, object]:
 
 @app.get('/api/v1/placements')
 async def list_placements(claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
-    statement = select(Placement).order_by(Placement.created_at.desc())
+    statement = select(Placement).join(Candidate, Placement.candidate_id == Candidate.id).join(Role, Placement.role_id == Role.id).order_by(Placement.created_at.desc())
     if claims.get('role') == 'hr_executive':
-        statement = restrict_candidate_scope(statement.join(Candidate, Placement.candidate_id == Candidate.id), claims)
+        statement = restrict_candidate_scope(statement, claims)
+        statement = restrict_role_scope(statement, claims)
     placements = list((await db.execute(statement)).scalars().all())
     return {'placements': [serialize_placement(placement) for placement in placements]}
 
@@ -1104,6 +1105,8 @@ async def update_placement(placement_id: UUID, payload: PlacementUpdate, claims:
         raise HTTPException(status_code=404, detail='Placement not found.')
     if await get_visible_candidate(placement.candidate_id, claims, db) is None:
         raise HTTPException(status_code=403, detail='You do not have access to this candidate.')
+    if claims.get('role') == 'hr_executive' and await db.scalar(restrict_role_scope(select(Role).where(Role.id == placement.role_id), claims)) is None:
+        raise HTTPException(status_code=403, detail='You do not have access to this role.')
     fields = payload.model_dump(exclude_unset=True)
     for key, value in fields.items():
         setattr(placement, key, value)
