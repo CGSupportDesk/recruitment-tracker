@@ -42,6 +42,7 @@
 - Normalized omitted client IDs on submissions and placements to the role's client, preserving complete client history.
 - Added explicit accessible names to the global, client and role search controls instead of relying on placeholder text.
 - Made the header candidate search functional: submit navigates to the candidate database and preserves the query filter.
+- Added an interaction regression test for header-search navigation and URL encoding.
 - Added the missing Neon role-matching columns so the legacy-compatible role API can persist required skills and qualifications safely.
 - Added baseline security headers and a restrictive CSP to the Vercel frontend and Oracle Caddy API proxy configuration.
 
