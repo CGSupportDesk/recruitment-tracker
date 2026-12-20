@@ -25,8 +25,8 @@
 - Severity: High for live cutover
 - Status: BLOCKED pending access
 - Affected areas: Hostinger careers hosting, Oracle VM, DNS, TLS and Vercel custom domain.
-- Evidence update: GitHub and Vercel access are available, but no Oracle VM/SSH/OCI access is configured in this workspace; Oracle rollout remains unexecuted. Live QA confirms the Vercel frontend loads, but it reports that the recruitment API is unreachable.
-- Next action: receive approved Oracle VM access or have an authorised operator execute `bash infra/deploy-oracle.sh` from the Oracle host.
+- Evidence update: GitHub and Vercel access are available, but no Oracle VM/SSH/OCI or DNS-provider access is configured in this workspace; Oracle rollout remains unexecuted. Live QA confirms the Vercel frontend loads, but it reports that the recruitment API is unreachable. Read-only DNS checks show both `api.theclosinggap.net` and `careers.theclosinggap.net` are unresolved; `truhyre.theclosinggap.net` resolves to Vercel.
+- Next action: create the approved DNS records, then receive Oracle VM access or have an authorised operator execute `bash infra/deploy-oracle.sh` from the Oracle host.
 
 ### B-004 — Oracle identity migration is incomplete
 

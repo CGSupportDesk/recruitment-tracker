@@ -9,6 +9,8 @@
 
 The frontend routes both approved hosted domains directly to `api.theclosinggap.net` even if the Vercel build variable is accidentally omitted. Localhost retains the legacy-compatible fallback for development only; production must still set `VITE_API_BASE_URL` explicitly and verify it in the release checklist. Legacy Vercel API handlers fail closed with `410 Gone` when `VERCEL_ENV=production`, unless `ALLOW_LEGACY_VERCEL_API=1` is explicitly set for an approved compatibility exception.
 
+Before hosted smoke testing, publish the approved DNS records for `api.theclosinggap.net` (Oracle VM public IP) and `careers.theclosinggap.net` (Hostinger careers site or its approved hosting target). Verify both names resolve publicly and return HTTPS before treating the Vercel frontend/API integration as live.
+
 The internal frontend keeps the staff bearer token in browser `sessionStorage`, so closing the browser clears the client-side session. Persistent `localStorage` tokens are intentionally ignored; server-side JWT expiry and session-version checks remain authoritative.
 
 ## Safe release sequence
