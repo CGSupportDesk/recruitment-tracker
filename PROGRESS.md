@@ -30,6 +30,7 @@ Last verified in this session:
 - Added `AUDIT_MATRIX.md` as the current requirement-to-evidence release record; it confirms local implementation while keeping external cutover and staging gates open.
 - Manual application creation now enforces HR Executive role scope before candidate creation or application writes.
 - Resume database critical controls now have explicit accessible labels, including filters, upload, profile review, retry, preview and pagination actions.
+- Client, role and Admin settings controls now expose accessible names for filters, status changes and user-password actions.
 - Resume worker storage paths are now resolved and constrained beneath the configured private resume root, with traversal regression coverage.
 - Resume upload dispatch failures no longer leave misleading queued records; the candidate is marked failed/review-required and the event is audited.
 - HR can retry failed resume processing through the Oracle API after the worker/Redis dependency recovers.

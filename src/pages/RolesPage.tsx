@@ -88,7 +88,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
             <input aria-label="Search roles" className="field pl-9" placeholder="Search roles" value={query} onChange={(event) => setQuery(event.target.value)} />
           </label>
-          <select className="field md:w-48" value={status} onChange={(event) => setStatus(event.target.value)}>
+          <select aria-label="Filter roles by status" className="field md:w-48" value={status} onChange={(event) => setStatus(event.target.value)}>
             {['All', ...roleStatuses].map((item) => (
               <option key={item}>{item}</option>
             ))}
@@ -126,6 +126,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                     <td className="table-cell">{roleCounts.rejected}</td>
                     <td className="table-cell">
                       <select
+                        aria-label={`Update ${role.job_title} status`}
                         className="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs"
                         value={role.role_status}
                         onClick={(event) => event.stopPropagation()}
@@ -181,6 +182,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
                 <select
+                  aria-label={`Update ${selectedRole.job_title} status`}
                   className="rounded-md border border-slate-200 px-2 py-1 text-xs"
                   value={selectedRole.role_status}
                   onChange={(event) => actions.updateRole(selectedRole.id, { role_status: event.target.value as RoleStatus })}

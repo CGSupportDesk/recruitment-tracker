@@ -65,7 +65,7 @@ export function ClientsPage({ clients, roles, candidates, actions }: ClientsPage
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
             <input aria-label="Search clients" className="field pl-9" placeholder="Search clients" value={query} onChange={(event) => setQuery(event.target.value)} />
           </label>
-          <select className="field md:w-44" value={status} onChange={(event) => setStatus(event.target.value)}>
+          <select aria-label="Filter clients by status" className="field md:w-44" value={status} onChange={(event) => setStatus(event.target.value)}>
             {['All', 'Active', 'Inactive', 'On Hold'].map((item) => (
               <option key={item}>{item}</option>
             ))}
