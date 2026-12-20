@@ -7,6 +7,7 @@ Last verified in this session:
 - React/Vite frontend builds successfully.
 - ESLint passes.
 - Python backend modules compile.
+- Current local regression baseline: 31 frontend tests and 108 backend tests passing.
 - Existing internal Vercel API routes cover Neon-backed clients, roles, candidates, attendance, auth and user administration.
 - Oracle backend contains queued PDF/DOCX extraction, full-text/trigram search, matching, submissions, tasks and communications.
 - Career hostname routing and Oracle public career endpoints have been added.
@@ -24,14 +25,14 @@ Last verified in this session:
 - Backend CI installs and runs `pip-audit` against development dependencies; the local runtime dependency audit now completes with no known vulnerabilities.
 - GitHub read access was verified against `origin/main`; connector-based tree publication was denied with HTTP 403, so the local branch remains the authoritative verified snapshot.
 - Candidate table filters and per-row controls now expose explicit accessible names for screen readers and browser automation.
-- Oracle authorization regression coverage now includes HR Executive client and role administration denials; backend suite is at 102 passing tests.
-- Anonymous requests to candidate search and private resume content are now explicitly covered; backend suite is at 104 passing tests.
+- Oracle authorization regression coverage now includes HR Executive client and role administration denials.
+- Anonymous requests to candidate search and private resume content are explicitly covered.
 - Production-host routing now takes precedence over any stale configured API base URL, preventing hosted portals from silently returning to a legacy or incorrect backend.
 - Added `AUDIT_MATRIX.md` as the current requirement-to-evidence release record; it confirms local implementation while keeping external cutover and staging gates open.
 - Manual application creation now enforces HR Executive role scope before candidate creation or application writes.
 - Resume database critical controls now have explicit accessible labels, including filters, upload, profile review, retry, preview and pagination actions.
 - Client, role and Admin settings controls now expose accessible names for filters, status changes and user-password actions.
-- Admin self-delete and last-admin safeguards are now covered by route tests; backend suite is at 107 passing tests.
+- Admin self-delete and last-admin safeguards are covered by route tests.
 - Public career application token validation now has separate invalid, expired and candidate-binding regression coverage.
 - Matching no longer awards location points for missing candidate location data; the missing/mismatched location is visible in the explanation.
 - Resume worker storage paths are now resolved and constrained beneath the configured private resume root, with traversal regression coverage.
