@@ -552,7 +552,7 @@ async def delete_client(client_id: UUID, claims: dict = Depends(require_hr), db:
 
 
 @app.get('/api/careers')
-async def public_career_roles(db: AsyncSession = Depends(get_db)) -> dict[str, list[dict]]:
+async def public_career_roles(_: None = Depends(public_career_rate_limit), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict]]:
     roles = list((await db.execute(select(Role).where(Role.status.in_(['Open', 'In Progress'])))).scalars().all())
     return {'roles': [
         {'id': role.id, 'job_title': role.title, 'job_location': role.location, 'experience_required': f'{role.min_experience_years}+ years' if role.min_experience_years is not None else None, 'job_description': role.description, 'openings': 1, 'client_name': 'Confidential client'}

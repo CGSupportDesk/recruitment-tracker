@@ -13,6 +13,7 @@ Last verified in this session:
 - Admin password update, deletion safeguards and username uniqueness have been added.
 - Admin username uniqueness is now race-safe: database insert conflicts are mapped to a clear `409` response and covered by regression tests.
 - Resume previews now honor single HTTP byte-range requests while retaining private, no-store headers; the range path is covered by an API regression test.
+- Public careers role listing now shares the fail-closed rate-limit dependency used by public upload and application submission.
 - Role-specific navigation and dashboards have been added for Admin, HR Lead and HR Executive.
 - HR Executive client/role writes and unassigned candidate deletion are now blocked server-side.
 - The legacy Vercel career POST/upload path now returns `410 Gone` so confidential resumes are not stored in public Blob storage.

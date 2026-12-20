@@ -255,6 +255,22 @@ def test_public_resume_upload_rejects_oversized_encoded_body_before_decoding():
     assert response.json()['detail'] == 'Resume exceeds the configured size limit.'
 
 
+def test_public_career_listing_is_fail_closed_when_rate_limit_blocks(monkeypatch):
+    from fastapi import HTTPException
+
+    async def blocked_rate_limit():
+        raise HTTPException(status_code=429, detail='Too many requests.')
+
+    app.dependency_overrides[public_career_rate_limit] = blocked_rate_limit
+    try:
+        response = TestClient(app).get('/api/careers')
+    finally:
+        app.dependency_overrides[public_career_rate_limit] = no_rate_limit
+
+    assert response.status_code == 429
+    assert response.json()['detail'] == 'Too many requests.'
+
+
 def test_public_resume_upload_validates_filename_before_decoding():
     response = TestClient(app).post(
         '/api/careers/upload',
