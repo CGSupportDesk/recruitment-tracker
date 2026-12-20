@@ -22,6 +22,7 @@ These checks are also defined in `.github/workflows/ci.yml` and run on pushes an
 ### Unit
 
 - Resume extraction: names, emails, phones, experience, skills, missing fields and malformed documents.
+- Resume storage: size-limit and interrupted-stream cleanup must remove partial private files and empty candidate directories.
 - Matching: component scores, missing skills, location, experience and deterministic ranking.
 - Domain utilities: role aging, counts, date handling and status transitions.
 
