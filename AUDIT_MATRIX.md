@@ -6,19 +6,19 @@ This matrix records what is verified in the current repository and what still re
 | --- | --- | --- |
 | Admin, HR Lead and HR Executive roles | Oracle authorization helpers, route guards and backend role-isolation tests | Verified locally |
 | Admin username/password user management | Oracle staff API, duplicate-username constraint handling and admin CRUD tests | Verified locally |
-| Candidate database and resume extraction | Oracle migrations, worker, extractor, private storage, transactional artifact cleanup, resilient bulk intake and 167 backend tests | Verified locally |
+| Candidate database and resume extraction | Oracle migrations, worker, extractor, private storage, transactional artifact cleanup, resilient bulk intake, reviewed-field preservation, serialized retry transitions and 179 backend tests | Verified locally |
 | Indexed candidate search | PostgreSQL FTS/trigram migrations, weighted profile-field ranking, search service and benchmark safety tests | Implemented; staging benchmark pending |
 | Explainable job matching | Matching service/API, components, missing skills, streamed candidate ranking and frontend contract | Verified locally |
 | Career portal intake | Public role/upload/application endpoints, rate limits, signed application token tests and concurrent duplicate-conflict rollback coverage | Verified locally; hosted E2E pending |
 | Client submissions and duplicate prevention | Relationship validation, unique role history, opt-in pagination and submission tests | Verified locally |
-| Tasks, communications and command centre | Scoped APIs, opt-in paginated application queue, bounded task/team reads with complete workload aggregates, paginated Communication History UI, role dashboards, direct application lookup and regression coverage, including Executive denial of team views | Verified locally |
+| Tasks, communications and command centre | Scoped APIs, opt-in paginated application queue, bounded task/team reads with complete workload aggregates, full candidate/role/client task-context authorization, paginated Communication History UI, role dashboards, direct application lookup and regression coverage, including Executive denial of team views | Verified locally |
 | Attendance and mandatory leave remarks | Oracle attendance schema/API, HR Lead checks and frontend leave-validation/save coverage | Verified locally; hosted E2E pending |
 | Reports, placements, revenue and invoice tracking | Oracle models/API, report filter/export coverage, placement create/update UI coverage, 50-row placement pagination and frontend pages | Verified locally; data-volume testing pending |
 | Private resume preview | Authenticated endpoint, path containment, byte ranges and PDF.js integration | Verified locally |
 | Security headers and dependency audit | `vercel.json`, Caddyfile, active-staff/session-version validation, protected-GET auth matrix, npm audit and pip-audit with no findings | Verified locally; hosted header check pending |
 | Data privacy and retention | Admin-only read-only retention audit API and panel, PostgreSQL-aggregated stale counts, configurable `CANDIDATE_RETENTION_DAYS`, no automatic deletion | Partially verified; policy/legal hold approval still required |
 | Cutover write safety | Explicit maintenance confirmation, distinct source/target validation, canonical backup/restore paths and focused policy tests | Verified locally; controlled migration still pending |
-| Responsive/accessibility behavior | Desktop/mobile startup smoke and critical control labels | Partial; authenticated keyboard/cross-browser QA pending |
+| Responsive/accessibility behavior | Desktop/mobile startup smoke, local Playwright retry smoke with zero browser errors/warnings and critical control labels | Partial; authenticated keyboard/cross-browser QA pending |
 | Oracle as single production source of truth | Oracle architecture, migrations, hosted-domain routing and production fail-closed guards on legacy Vercel handlers | Incomplete; controlled migration pending |
 | Production deployment | Local build only; no approved DNS/API/VM/Vercel cutover evidence | Blocked by B-002/B-003/B-005 |
 | Backup restoration and performance targets | Guarded scripts, tested archive-member safety and load harness exist | Incomplete; approved staging execution pending |
