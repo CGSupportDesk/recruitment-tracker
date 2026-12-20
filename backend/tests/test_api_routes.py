@@ -419,6 +419,41 @@ def test_role_update_rejects_clearing_client_after_application_history():
     assert 'cannot be moved' in response.json()['detail']
 
 
+def test_hr_executive_cannot_submit_visible_candidate_to_unassigned_role():
+    from backend.app.models import Candidate, Role
+
+    candidate_id = UUID('00000000-0000-0000-0000-000000000048')
+    role_id = UUID('00000000-0000-0000-0000-000000000049')
+    candidate = Candidate(id=candidate_id, resume_fingerprint='3' * 64)
+    role = Role(id=role_id, title='Recruiter')
+    scalar_calls = 0
+
+    class FakeSession:
+        async def scalar(self, statement):
+            nonlocal scalar_calls
+            scalar_calls += 1
+            return candidate if scalar_calls == 1 else None
+
+        async def get(self, model, _id):
+            return role if model is Role else None
+
+    async def submission_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = submission_database
+    try:
+        response = TestClient(app).post(
+            '/api/v1/client-submissions',
+            headers={'Authorization': f'Bearer {token("hr_executive")}'},
+            json={'candidate_id': str(candidate_id), 'role_id': str(role_id), 'candidate_summary': 'Candidate summary'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 403
+    assert response.json()['detail'] == 'You do not have access to this role.'
+
+
 def test_candidate_profile_edit_rejects_duplicate_email_or_phone():
     from backend.app.models import Candidate
 

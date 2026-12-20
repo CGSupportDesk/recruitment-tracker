@@ -960,12 +960,16 @@ async def create_client_submission(payload: ClientSubmissionCreate, claims: dict
     role = await db.get(Role, payload.role_id)
     if role is None:
         raise HTTPException(status_code=400, detail='Role not found.')
+    if claims.get('role') == 'hr_executive' and await db.scalar(restrict_role_scope(select(Role).where(Role.id == payload.role_id), claims)) is None:
+        raise HTTPException(status_code=403, detail='You do not have access to this role.')
     if payload.client_id:
         client = await db.get(Client, payload.client_id)
         if client is None:
             raise HTTPException(status_code=400, detail='Client not found.')
         if role.client_id and role.client_id != payload.client_id:
             raise HTTPException(status_code=400, detail='The selected client does not match the role.')
+        if claims.get('role') == 'hr_executive' and await db.scalar(restrict_client_scope(select(Client).where(Client.id == payload.client_id), claims)) is None:
+            raise HTTPException(status_code=403, detail='You do not have access to this client.')
     if payload.resume_id:
         resume = await db.get(Resume, payload.resume_id)
         if resume is None or resume.candidate_id != payload.candidate_id:
@@ -1054,6 +1058,8 @@ async def create_placement(payload: PlacementCreate, claims: dict = Depends(requ
     role = await db.get(Role, payload.role_id)
     if role is None:
         raise HTTPException(status_code=400, detail='Role not found.')
+    if claims.get('role') == 'hr_executive' and await db.scalar(restrict_role_scope(select(Role).where(Role.id == payload.role_id), claims)) is None:
+        raise HTTPException(status_code=403, detail='You do not have access to this role.')
     if payload.client_id:
         client = await db.get(Client, payload.client_id)
         if client is None:
