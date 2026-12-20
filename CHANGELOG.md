@@ -23,6 +23,7 @@
 - Preserved the selected status when creating Oracle roles instead of silently defaulting every new role to Open.
 - Constrained manual application and application-update statuses to the supported candidate lifecycle values.
 - Fixed the public careers portal to show each role's configured opening count and published matching criteria instead of hard-coding one opening.
+- Added email/phone duplicate detection to public career applications, preserving the application while flagging the new profile for HR review and audit.
 - Added baseline security headers and a restrictive CSP to the Vercel frontend and Oracle Caddy API proxy configuration.
 
 ## 2026-12-20

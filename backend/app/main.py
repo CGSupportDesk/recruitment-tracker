@@ -74,6 +74,19 @@ async def record_candidate_event(db: AsyncSession, candidate_id: UUID, event_typ
     db.add(CandidateEvent(candidate_id=candidate_id, event_type=event_type, payload=json.dumps(payload, default=str), created_by=UUID(claims['id']) if claims and claims.get('id') else None))
 
 
+def append_extraction_warning(candidate: Candidate, warning: str) -> None:
+    try:
+        warnings = json.loads(candidate.extraction_warnings or '[]')
+        if not isinstance(warnings, list):
+            warnings = [str(warnings)]
+    except (TypeError, ValueError, json.JSONDecodeError):
+        warnings = [candidate.extraction_warnings] if candidate.extraction_warnings else []
+    if warning not in warnings:
+        warnings.append(warning)
+    candidate.extraction_warnings = json.dumps(warnings)
+    candidate.extraction_review_required = True
+
+
 async def enqueue_resume_processing(db: AsyncSession, candidate: Candidate, storage_key: str, claims: dict | None = None) -> None:
     try:
         process_resume.delay(str(candidate.id), storage_key)
@@ -617,6 +630,14 @@ async def public_career_application(payload: PublicApplicationCreate, _: None = 
     candidate.email_normalized = candidate.email
     candidate.phone = payload.candidate_phone.strip()
     candidate.phone_normalized = ''.join(char for char in candidate.phone if char.isdigit()) or None
+    duplicate_filters = [Candidate.email_normalized == candidate.email_normalized]
+    if candidate.phone_normalized:
+        duplicate_filters.append(Candidate.phone_normalized == candidate.phone_normalized)
+    duplicate = await db.scalar(select(Candidate).where(Candidate.id != candidate.id, or_(*duplicate_filters)))
+    if duplicate is not None:
+        append_extraction_warning(candidate, f'Possible duplicate candidate: {duplicate.id}')
+        await record_candidate_event(db, candidate.id, 'candidate.duplicate_detected', {'possible_duplicate_id': duplicate.id, 'match_fields': ['email', 'phone']}, None)
+        await write_audit(db, None, 'candidate.duplicate_detected', 'candidate', candidate.id, {'possible_duplicate_id': str(duplicate.id), 'source': 'career_portal'})
     application = Application(candidate_id=candidate.id, role_id=role.id, source='career_portal', status='New')
     db.add(application); await db.flush(); await record_candidate_event(db, candidate.id, 'application.created', {'application_id': application.id, 'role_id': role.id, 'source': 'career_portal'}); await write_audit(db, None, 'application.created', 'application', application.id, {'source': 'career_portal', 'role_id': str(role.id)})
     await db.commit()

@@ -33,6 +33,7 @@ Last verified in this session:
 - Oracle role creation now accepts the status selected in the role form and keeps the role lifecycle state consistent across the UI and API.
 - Application status validation now rejects unknown lifecycle values before they can corrupt dashboards, reports or queue filters.
 - Public career listings now expose the configured opening count, required skills and qualifications for each open role.
+- Public applications now detect matching email/phone identities across different resumes and flag the candidate profile for HR review instead of silently creating an unmarked duplicate.
 - Frontend/API deployment configs now set CSP, clickjacking, MIME-sniffing, referrer and permissions policies; production header verification remains part of external staging QA.
 - Role-specific navigation and dashboards have been added for Admin, HR Lead and HR Executive.
 - HR Executive client/role writes and unassigned candidate deletion are now blocked server-side.

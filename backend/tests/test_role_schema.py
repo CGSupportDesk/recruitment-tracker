@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from backend.app.main import serialize_public_role
+from backend.app.main import append_extraction_warning, serialize_public_role
 from backend.app.schemas import ApplicationUpdate, RoleCreate
 from types import SimpleNamespace
 
@@ -26,3 +26,13 @@ def test_public_role_contract_uses_configured_openings_and_matching_fields():
     assert result['openings'] == 3
     assert result['required_skills'] == 'Python, SQL'
     assert result['qualifications'] == 'B.Tech'
+
+
+def test_duplicate_warning_preserves_existing_warning_text_and_marks_review():
+    candidate = SimpleNamespace(extraction_warnings='Created from resume', extraction_review_required=False)
+
+    append_extraction_warning(candidate, 'Possible duplicate candidate: candidate-2')
+
+    assert 'Created from resume' in candidate.extraction_warnings
+    assert 'Possible duplicate candidate: candidate-2' in candidate.extraction_warnings
+    assert candidate.extraction_review_required is True
