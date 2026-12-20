@@ -2,7 +2,7 @@ import pytest
 from pydantic import ValidationError
 
 from backend.app.main import append_extraction_warning, serialize_public_role
-from backend.app.schemas import ApplicationUpdate, RoleCreate
+from backend.app.schemas import ApplicationUpdate, RoleCreate, TaskUpdate
 from types import SimpleNamespace
 
 
@@ -36,3 +36,8 @@ def test_duplicate_warning_preserves_existing_warning_text_and_marks_review():
     assert 'Created from resume' in candidate.extraction_warnings
     assert 'Possible duplicate candidate: candidate-2' in candidate.extraction_warnings
     assert candidate.extraction_review_required is True
+
+
+def test_task_status_rejects_unknown_values_used_by_command_centre_metrics():
+    with pytest.raises(ValidationError):
+        TaskUpdate(status='Done')

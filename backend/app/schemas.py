@@ -172,6 +172,7 @@ class PlacementUpdate(BaseModel):
 class TaskCreate(BaseModel):
     title: str = Field(min_length=1, max_length=255)
     task_type: str = Field(min_length=1, max_length=64)
+    status: Literal['Open', 'In Progress', 'Completed', 'Cancelled', 'On Hold'] = 'Open'
     assignee_id: UUID | None = None
     candidate_id: UUID | None = None
     client_id: UUID | None = None
@@ -181,7 +182,7 @@ class TaskCreate(BaseModel):
 
 
 class TaskUpdate(BaseModel):
-    status: str | None = Field(default=None, max_length=32)
+    status: Literal['Open', 'In Progress', 'Completed', 'Cancelled', 'On Hold'] | None = None
     assignee_id: UUID | None = None
     due_at: datetime | None = None
     notes: str | None = None
