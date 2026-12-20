@@ -295,9 +295,11 @@ async def list_staff_users(team: int | None = None, limit: int = Query(default=5
 @app.post('/api/users')
 async def create_staff_user(payload: StaffUserCreate, claims: dict = Depends(require_admin), db: AsyncSession = Depends(get_db)) -> dict:
     username = payload.username.strip().lower()
+    full_name = payload.full_name.strip()
     if not username or not all(char.isalnum() or char in '._-' for char in username): raise HTTPException(status_code=400, detail='Invalid username.')
+    if not full_name: raise HTTPException(status_code=400, detail='Full name is required.')
     if await db.scalar(select(StaffUser).where(func.lower(StaffUser.username) == username)) is not None: raise HTTPException(status_code=409, detail='That username is already in use.')
-    user = StaffUser(username=username, full_name=payload.full_name.strip(), password_hash=bcrypt.hashpw(payload.password.encode(), bcrypt.gensalt()).decode(), role=payload.role)
+    user = StaffUser(username=username, full_name=full_name, password_hash=bcrypt.hashpw(payload.password.encode(), bcrypt.gensalt()).decode(), role=payload.role)
     db.add(user)
     try:
         # The database unique index is the final authority, protecting against

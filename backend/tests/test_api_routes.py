@@ -1144,6 +1144,17 @@ def test_admin_user_creation_maps_database_username_race_to_conflict():
     assert response.json()['detail'] == 'That username is already in use.'
 
 
+def test_admin_user_creation_rejects_blank_full_name_before_database_access():
+    response = TestClient(app).post(
+        '/api/users',
+        headers={'Authorization': f'Bearer {token("admin")}'},
+        json={'username': 'named.user', 'full_name': '   ', 'password': 'password', 'role': 'hr_executive'},
+    )
+
+    assert response.status_code == 400
+    assert response.json()['detail'] == 'Full name is required.'
+
+
 def test_role_matching_rejects_executive_before_database_access():
     response = TestClient(app).get('/api/v1/roles/00000000-0000-0000-0000-000000000001/matches', headers={'Authorization': f'Bearer {token("hr_executive")}'})
 

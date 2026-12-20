@@ -39,6 +39,7 @@ Last verified in this session:
 - Concurrent duplicate resume uploads now roll back cleanly, remove their private artifact and return a `409` response instead of an internal error.
 - Valid career-portal upload tokens remain usable after extraction completes, including resumes where extraction found no email or phone identifier.
 - Candidate search now rejects oversized query and skill filters before database execution.
+- Admin-created users now require a non-blank enrolled full name.
 - Primary staff, client, role, submission, placement, notification and command-centre list reads now have bounded defaults (500 rows, max 1,000) with regression coverage; aggregate recruitment data remains complete while the application queue has an opt-in paginated contract and paginated Candidates screen.
 - Legacy Vercel API routes remain available for local compatibility but now fail closed with `410 Gone` on Vercel production unless an explicit compatibility override is configured; Oracle remains the production API boundary.
 - Backup resume archive validation now rejects special filesystem entries in addition to absolute paths, traversal and links; the safety helper has regression coverage.
