@@ -7,7 +7,7 @@ Last verified in this session:
 - React/Vite frontend builds successfully.
 - ESLint passes.
 - Python backend modules compile.
-- Current local regression baseline: 31 frontend tests and 108 backend tests passing.
+- Current local regression baseline: 31 frontend tests and 110 backend tests passing.
 - Existing internal Vercel API routes cover Neon-backed clients, roles, candidates, attendance, auth and user administration.
 - Oracle backend contains queued PDF/DOCX extraction, full-text/trigram search, matching, submissions, tasks and communications.
 - Career hostname routing and Oracle public career endpoints have been added.
@@ -36,6 +36,7 @@ Last verified in this session:
 - Public career application token validation now has separate invalid, expired and candidate-binding regression coverage.
 - Matching no longer awards location points for missing candidate location data; the missing/mismatched location is visible in the explanation.
 - Ranked candidate search now uses a deterministic name tie-breaker for stable pagination when relevance scores match.
+- Team command-centre and productivity-report HR Lead boundaries are now covered by the authorization matrix; backend suite is at 110 passing tests.
 - Resume worker storage paths are now resolved and constrained beneath the configured private resume root, with traversal regression coverage.
 - Resume upload dispatch failures no longer leave misleading queued records; the candidate is marked failed/review-required and the event is audited.
 - HR can retry failed resume processing through the Oracle API after the worker/Redis dependency recovers.

@@ -16,6 +16,7 @@
 - Corrected explainable matching so missing candidate location data receives no location points and is called out in the match reasons.
 - Made ranked candidate search pagination deterministic with a stable candidate-name tie-breaker after full-text relevance.
 - Updated the backlog scope inventory to include the newly verified manual-application and placement authorization paths.
+- Added role-isolation coverage for HR Executive access to team command-centre and productivity-report endpoints; backend suite now has 110 passing tests.
 - Hardened admin user creation so a concurrent duplicate-username insert is returned as a clear `409 Conflict` instead of an unhandled database error; added regression coverage.
 - Added private resume byte-range responses (`206 Partial Content`) with invalid-range handling (`416`) so PDF.js can request only the preview bytes it needs.
 - Applied fail-closed Redis rate limiting to the public careers role listing as well as upload and submission endpoints.

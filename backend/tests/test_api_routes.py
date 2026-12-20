@@ -191,6 +191,8 @@ def test_private_candidate_and_resume_endpoints_reject_anonymous_access(path):
         ('get', '/api/v1/audit-events', 'hr_lead', None, 'Admin access required.'),
         ('get', '/api/v1/attendance', 'hr_executive', None, 'HR Lead access required.'),
         ('post', '/api/v1/attendance', 'hr_executive', {'user_id': '00000000-0000-0000-0000-000000000002', 'attendance_date': '2026-12-20', 'status': 'Present'}, 'HR Lead access required.'),
+        ('get', '/api/v1/team-command-centre', 'hr_executive', None, 'HR Lead access required.'),
+        ('get', '/api/v1/reports/productivity', 'hr_executive', None, 'HR Lead access required.'),
         ('post', '/api/v1/roles', 'hr_executive', {'title': 'Recruiter'}, 'HR Lead access required.'),
         ('patch', '/api/v1/roles/00000000-0000-0000-0000-000000000002', 'hr_executive', {'title': 'Updated recruiter'}, 'HR Lead access required.'),
         ('delete', '/api/v1/roles/00000000-0000-0000-0000-000000000002', 'hr_executive', None, 'HR Lead access required.'),
