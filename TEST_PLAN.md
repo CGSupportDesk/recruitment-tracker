@@ -2,6 +2,8 @@
 
 ## Current checks
 
+- Latest backend run: 171 tests passed, including streamed top-match retention coverage.
+
 - `npm run lint`
 - `npm run build`
 - Dependency audit: the exact CI commands (`npm audit --audit-level=high` and `python -m pip_audit -r backend/requirements-dev.txt`) currently report no known vulnerabilities.

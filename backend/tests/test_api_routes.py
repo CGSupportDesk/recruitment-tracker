@@ -216,6 +216,47 @@ def test_primary_list_reads_apply_bounded_limits():
         assert all('LIMIT :param_' in statement for statement in session.statements)
 
 
+def test_matching_stream_keeps_only_top_recommendations():
+    from types import SimpleNamespace
+    from backend.app.main import collect_match_recommendations
+
+    candidates = [
+        SimpleNamespace(id=UUID(f'00000000-0000-0000-0000-0000000000{index:02d}'), full_name=f'Candidate {index}', skills=skills, keywords=None, extracted_text=None, experience_years=5, job_titles='Engineer', location='Remote', education='Degree', certifications=None, extraction_review_required=False, availability_status='Available')
+        for index, skills in enumerate(('Python', 'Python FastAPI', 'Python FastAPI Docker'), start=1)
+    ]
+    role = SimpleNamespace(required_skills='Python FastAPI Docker', min_experience_years=3, title='Engineer', location='Remote', qualifications='Degree')
+
+    class Stream:
+        def __init__(self, items):
+            self.items = iter(items)
+            self.closed = False
+
+        def __aiter__(self):
+            return self
+
+        async def __anext__(self):
+            try:
+                return next(self.items)
+            except StopIteration as exc:
+                raise StopAsyncIteration from exc
+
+        async def close(self):
+            self.closed = True
+
+    class MatchSession:
+        def __init__(self):
+            self.stream = Stream(candidates)
+
+        async def stream_scalars(self, _statement):
+            return self.stream
+
+    session = MatchSession()
+    results = asyncio.run(collect_match_recommendations(session, role, 2))
+
+    assert [item.candidate_name for item in results] == ['Candidate 3', 'Candidate 2']
+    assert session.stream.closed is True
+
+
 def test_expired_staff_token_is_rejected():
     expired = jwt.encode(
         {'id': '00000000-0000-0000-0000-000000000001', 'role': 'admin', 'exp': datetime.now(timezone.utc) - timedelta(minutes=1)},

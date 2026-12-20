@@ -8,7 +8,7 @@ This matrix records what is verified in the current repository and what still re
 | Admin username/password user management | Oracle staff API, duplicate-username constraint handling and admin CRUD tests | Verified locally |
 | Candidate database and resume extraction | Oracle migrations, worker, extractor, private storage, transactional artifact cleanup, resilient bulk intake and 167 backend tests | Verified locally |
 | Indexed candidate search | PostgreSQL FTS/trigram migrations, weighted profile-field ranking, search service and benchmark safety tests | Implemented; staging benchmark pending |
-| Explainable job matching | Matching service/API, components, missing skills and frontend contract | Verified locally |
+| Explainable job matching | Matching service/API, components, missing skills, streamed candidate ranking and frontend contract | Verified locally |
 | Career portal intake | Public role/upload/application endpoints, rate limits, signed application token tests and concurrent duplicate-conflict rollback coverage | Verified locally; hosted E2E pending |
 | Client submissions and duplicate prevention | Relationship validation, unique role history and submission tests | Verified locally |
 | Tasks, communications and command centre | Scoped APIs, bounded task/team reads with complete workload aggregates, paginated Communication History UI, role dashboards, direct application lookup and regression coverage, including Executive denial of team views | Verified locally |

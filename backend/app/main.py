@@ -1,6 +1,7 @@
 import base64
 import binascii
 import hashlib
+import heapq
 import json
 import asyncio
 import logging
@@ -173,6 +174,35 @@ async def choose_available_recruiter(db: AsyncSession) -> StaffUser:
         raise HTTPException(status_code=409, detail='No available HR Executive is marked present today.')
     counts = dict((await db.execute(select(Application.assigned_to, func.count(Application.id)).where(Application.assigned_to.in_([user.id for user in available]), Application.status.not_in(['Rejected', 'Selected'])).group_by(Application.assigned_to))).all())
     return min(available, key=lambda user: counts.get(user.id, 0))
+
+
+async def collect_match_recommendations(db: AsyncSession, role: Role, maximum: int) -> list[MatchExplanation]:
+    """Stream completed profiles and retain only the highest-scoring matches."""
+    stream = await db.stream_scalars(select(Candidate).where(Candidate.extraction_status == 'complete'))
+    ranked: list[tuple[float, int, MatchExplanation]] = []
+    sequence = 0
+    try:
+        async for candidate in stream:
+            match = explain_match(candidate, role)
+            explanation = MatchExplanation(
+                candidate_id=candidate.id,
+                candidate_name=candidate.full_name,
+                score=match.score,
+                components=match.components,
+                matched_skills=match.matched_skills,
+                missing_skills=match.missing_skills,
+                reasons=match.reasons,
+                availability=candidate.availability_status,
+            )
+            entry = (explanation.score, sequence, explanation)
+            if len(ranked) < maximum:
+                heapq.heappush(ranked, entry)
+            elif (entry[0], entry[1]) > (ranked[0][0], ranked[0][1]):
+                heapq.heapreplace(ranked, entry)
+            sequence += 1
+    finally:
+        await stream.close()
+    return [entry[2] for entry in sorted(ranked, key=lambda item: (item[0], item[1]), reverse=True)]
 
 
 def serialize_application(application: Application, candidate: Candidate, role: Role | None = None, assignee: StaffUser | None = None) -> dict[str, object]:
@@ -964,14 +994,9 @@ async def create_role(payload: RoleCreate, claims: dict = Depends(require_hr), d
     role = Role(**role_values)
     db.add(role); await db.flush(); await write_audit(db, claims, 'role.created', 'role', role.id)
     await db.flush()
-    candidates = list((await db.execute(select(Candidate).where(Candidate.extraction_status == 'complete'))).scalars().all())
-    recommendations = []
-    for candidate in candidates:
-        match = explain_match(candidate, role)
-        recommendations.append(MatchExplanation(candidate_id=candidate.id, candidate_name=candidate.full_name, score=match.score, components=match.components, matched_skills=match.matched_skills, missing_skills=match.missing_skills, reasons=match.reasons, availability=candidate.availability_status))
+    recommendations = await collect_match_recommendations(db, role, 50)
     await db.commit()
-    recommendations.sort(key=lambda item: item.score, reverse=True)
-    return {'role_id': role.id, 'role': serialize_role(role), 'recommendations': recommendations[:50]}
+    return {'role_id': role.id, 'role': serialize_role(role), 'recommendations': recommendations}
 
 
 def serialize_role(role: Role, client_name: str | None = None, include_private: bool = True) -> dict[str, object]:
@@ -1054,12 +1079,7 @@ async def role_matches(role_id: UUID, claims: dict = Depends(require_hr), db: As
     role = await db.get(Role, role_id)
     if role is None:
         raise HTTPException(status_code=404, detail='Role not found.')
-    candidates = list((await db.execute(select(Candidate).where(Candidate.extraction_status == 'complete'))).scalars().all())
-    results = [
-        MatchExplanation(candidate_id=candidate.id, candidate_name=candidate.full_name, score=(match := explain_match(candidate, role)).score, components=match.components, matched_skills=match.matched_skills, missing_skills=match.missing_skills, reasons=match.reasons, availability=candidate.availability_status)
-        for candidate in candidates
-    ]
-    return sorted(results, key=lambda item: item.score, reverse=True)[:100]
+    return await collect_match_recommendations(db, role, 100)
 
 
 @app.post('/api/v1/client-submissions')
