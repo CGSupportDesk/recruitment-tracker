@@ -1100,6 +1100,14 @@ async def create_task(payload: TaskCreate, claims: dict = Depends(require_hr), d
             raise HTTPException(status_code=400, detail='Tasks can only be assigned to an active HR Lead or HR Executive.')
     if claims.get('role') == 'hr_executive' and payload.candidate_id and await get_visible_candidate(payload.candidate_id, claims, db) is None:
         raise HTTPException(status_code=403, detail='You do not have access to this candidate.')
+    if claims.get('role') == 'hr_executive' and payload.role_id:
+        visible_role = await db.scalar(restrict_role_scope(select(Role).where(Role.id == payload.role_id), claims))
+        if visible_role is None:
+            raise HTTPException(status_code=403, detail='You do not have access to this role.')
+    if claims.get('role') == 'hr_executive' and payload.client_id:
+        visible_client = await db.scalar(restrict_client_scope(select(Client).where(Client.id == payload.client_id), claims))
+        if visible_client is None:
+            raise HTTPException(status_code=403, detail='You do not have access to this client.')
     if claims.get('role') == 'hr_executive':
         payload.assignee_id = UUID(claims['id'])
     task = RecruiterTask(**payload.model_dump(), created_by=UUID(claims['id']))

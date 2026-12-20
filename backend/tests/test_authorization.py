@@ -93,3 +93,11 @@ def test_executive_communication_scope_requires_visible_candidate_or_client():
     assert 'owner_id' in sql
     assert 'applications.assigned_to' in sql
     assert 'roles.client_id' in sql
+
+
+def test_executive_role_and_client_scopes_are_available_for_task_validation():
+    role_statement = restrict_role_scope(select(Role).where(Role.id == '00000000-0000-0000-0000-000000000002'), {'id': '00000000-0000-0000-0000-000000000001', 'role': 'hr_executive'})
+    client_statement = restrict_client_scope(select(Client).where(Client.id == '00000000-0000-0000-0000-000000000003'), {'id': '00000000-0000-0000-0000-000000000001', 'role': 'hr_executive'})
+
+    assert 'applications.assigned_to' in str(role_statement)
+    assert 'applications.assigned_to' in str(client_statement)
