@@ -141,9 +141,13 @@ export async function saveAttendance(payload: { user_id: string; attendance_date
   return apiFetch(usesOracleApi ? '/api/v1/attendance' : '/api/attendance', { method: 'POST', body: JSON.stringify(payload) });
 }
 
-export async function fetchOracleApplications(status?: string) {
-  const query = status ? `?status=${encodeURIComponent(status)}` : '';
-  return apiFetch<{ applications: Array<Record<string, unknown>> }>(`/api/v1/applications${query}`);
+export async function fetchOracleApplications(status?: string, pagination?: { page?: number; page_size?: number }) {
+  const query = new URLSearchParams();
+  if (status) query.set('status', status);
+  if (pagination?.page !== undefined) query.set('page', String(pagination.page));
+  if (pagination?.page_size !== undefined) query.set('page_size', String(pagination.page_size));
+  const suffix = query.toString() ? `?${query.toString()}` : '';
+  return apiFetch<{ applications: Array<Record<string, unknown>>; total?: number; page?: number; page_size?: number }>(`/api/v1/applications${suffix}`);
 }
 
 export async function fetchOracleApplication(applicationId: string) {

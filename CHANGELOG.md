@@ -22,6 +22,7 @@
 - Applied the same concurrency-safe duplicate handling to HR manual applications; backend baseline is now 169 passing tests.
 - Added an authorized single-application Oracle read and switched candidate updates to use it, avoiding full application-queue downloads; baselines are now 68 frontend and 170 backend tests.
 - Streamed job-match candidate reads and retained only the top recommendations to reduce matching memory use; backend baseline is now 171 passing tests.
+- Added opt-in application-queue pagination with total metadata and frontend query support; baselines are now 69 frontend and 172 backend tests.
 - Added accessible names to candidate search, status, assignment, interview date, comments and history controls in the candidate database table.
 - Expanded the Oracle authorization matrix regression tests to cover HR Executive attempts to create, update or delete clients as well as roles.
 - Added anonymous-access regression coverage for private candidate search and resume-content endpoints.

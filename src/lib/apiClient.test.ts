@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { apiFetch, deleteUser, fetchOracleApplication, fetchOracleCommunications, fetchRetentionAudit, fetchResumePreview, getResumePreviewUrl, login, resolveApiRouting, retryOracleResume, searchOracleCandidates, submitCareerApplication, updateUserPassword, uploadResume } from './apiClient';
+import { apiFetch, deleteUser, fetchOracleApplication, fetchOracleApplications, fetchOracleCommunications, fetchRetentionAudit, fetchResumePreview, getResumePreviewUrl, login, resolveApiRouting, retryOracleResume, searchOracleCandidates, submitCareerApplication, updateUserPassword, uploadResume } from './apiClient';
 
 describe('apiClient', () => {
   beforeEach(() => {
@@ -85,6 +85,14 @@ describe('apiClient', () => {
 
     await expect(fetchOracleApplication('application 1')).resolves.toMatchObject({ application: { id: 'application-1' } });
     expect(fetchMock.mock.calls[0][0]).toBe('/api/v1/applications/application%201');
+  });
+
+  it('passes optional application queue pagination parameters', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ applications: [], total: 12, page: 2, page_size: 7 }) });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await fetchOracleApplications('New', { page: 2, page_size: 7 });
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/v1/applications?status=New&page=2&page_size=7');
   });
 
   it('loads the protected admin retention audit endpoint', async () => {

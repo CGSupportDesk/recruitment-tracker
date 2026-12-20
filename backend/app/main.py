@@ -371,14 +371,38 @@ async def retention_audit(_: dict = Depends(require_admin), db: AsyncSession = D
 
 
 @app.get('/api/v1/applications')
-async def list_applications(status: str | None = None, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
+async def list_applications(
+    status: str | None = None,
+    page: int | None = Query(default=None, ge=1, le=10000),
+    page_size: int | None = Query(default=None, ge=1, le=500),
+    claims: dict = Depends(require_hr),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, object]:
     statement = select(Application, Candidate, Role, StaffUser).join(Candidate, Candidate.id == Application.candidate_id).outerjoin(Role, Role.id == Application.role_id).outerjoin(StaffUser, StaffUser.id == Application.assigned_to).order_by(Application.created_at.desc())
     if claims.get('role') == 'hr_executive':
         statement = statement.where(Application.assigned_to == UUID(claims['id']))
     if status:
         statement = statement.where(Application.status == status)
+    pagination_requested = page is not None or page_size is not None
+    if pagination_requested:
+        resolved_page = page or 1
+        resolved_page_size = page_size or 100
+        total_statement = select(func.count(Application.id))
+        if claims.get('role') == 'hr_executive':
+            total_statement = total_statement.where(Application.assigned_to == UUID(claims['id']))
+        if status:
+            total_statement = total_statement.where(Application.status == status)
+        total = int(await db.scalar(total_statement) or 0)
+        statement = statement.limit(resolved_page_size).offset((resolved_page - 1) * resolved_page_size)
+    else:
+        resolved_page = None
+        resolved_page_size = None
+        total = None
     rows = (await db.execute(statement)).all()
-    return {'applications': [serialize_application(application, candidate, role, assignee) for application, candidate, role, assignee in rows]}
+    response: dict[str, object] = {'applications': [serialize_application(application, candidate, role, assignee) for application, candidate, role, assignee in rows]}
+    if pagination_requested:
+        response.update({'total': total, 'page': resolved_page, 'page_size': resolved_page_size})
+    return response
 
 
 @app.get('/api/v1/applications/{application_id}')

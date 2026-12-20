@@ -178,6 +178,32 @@ def test_task_reads_apply_bounded_limits():
     assert 'LIMIT :param_' in team_session.statements[0]
 
 
+def test_application_queue_supports_opt_in_pagination():
+    from backend.app.main import list_applications
+
+    class EmptyResult:
+        def all(self):
+            return []
+
+    class ListSession:
+        def __init__(self):
+            self.statements = []
+
+        async def execute(self, statement):
+            self.statements.append(str(statement))
+            return EmptyResult()
+
+        async def scalar(self, _statement):
+            return 12
+
+    session = ListSession()
+    result = asyncio.run(list_applications(page=2, page_size=7, claims={'role': 'admin'}, db=session))
+
+    assert result == {'applications': [], 'total': 12, 'page': 2, 'page_size': 7}
+    assert 'LIMIT :param_' in session.statements[0]
+    assert 'OFFSET :param_' in session.statements[0]
+
+
 def test_primary_list_reads_apply_bounded_limits():
     from backend.app.main import (
         list_client_submissions,
