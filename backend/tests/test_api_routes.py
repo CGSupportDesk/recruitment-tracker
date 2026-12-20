@@ -966,6 +966,34 @@ def test_public_application_rejects_invalid_upload_token_before_database_access(
     assert response.json()['detail'] == 'The resume upload token is invalid or expired.'
 
 
+def test_public_application_rejects_expired_upload_token_before_database_access():
+    expired_token = jwt.encode(
+        {
+            'sub': '00000000-0000-0000-0000-000000000002',
+            'fingerprint': 'a' * 64,
+            'purpose': 'career_application',
+            'exp': datetime.now(timezone.utc) - timedelta(minutes=1),
+        },
+        'test-secret-with-at-least-32-characters',
+        algorithm='HS256',
+    )
+    response = TestClient(app).post(
+        '/api/careers',
+        json={
+            'role_id': '00000000-0000-0000-0000-000000000001',
+            'candidate_id': '00000000-0000-0000-0000-000000000002',
+            'application_token': expired_token,
+            'candidate_name': 'Candidate',
+            'candidate_email': 'candidate@example.com',
+            'candidate_phone': '1234567890',
+            'resume_url': 'https://api.example.test/resume',
+        },
+    )
+
+    assert response.status_code == 400
+    assert response.json()['detail'] == 'The resume upload token is invalid or expired.'
+
+
 def test_public_application_rejects_token_for_a_different_candidate():
     from backend.app.main import career_application_token
     from backend.app.models import Candidate
