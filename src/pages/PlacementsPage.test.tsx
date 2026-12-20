@@ -65,4 +65,13 @@ describe('PlacementsPage', () => {
     await waitFor(() => expect(api.updateOraclePlacement).toHaveBeenCalledWith('placement-1', expect.objectContaining({ status: 'Placed', invoice_status: 'Sent', fee_amount: 2500 })));
     expect(await screen.findByText('Placement record updated.')).toBeInTheDocument();
   });
+
+  it('keeps placement records visible when the application queue is unavailable', async () => {
+    api.fetchOracleApplications.mockRejectedValue(new Error('Application queue unavailable'));
+    api.fetchOraclePlacements.mockResolvedValue({ placements: [{ id: 'placement-2', candidate_id: 'candidate-2', role_id: 'role-2', client_id: null, status: 'Placed', invoice_status: 'Paid' }] });
+    render(<PlacementsPage />);
+
+    expect(await screen.findByText('Placed')).toBeInTheDocument();
+    expect(screen.getByText('Application queue unavailable')).toBeInTheDocument();
+  });
 });

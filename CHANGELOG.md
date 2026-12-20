@@ -218,5 +218,6 @@
 - Re-ran Oracle backup, verification and restore safety checks with expected fail-closed behavior.
 - Decoupled Admin user management from the optional retention-audit request so a retention-service failure cannot hide user controls.
 - Made the HR Lead command centre resilient to partial API outages, preserving team/task visibility when attendance fails.
+- Made the placement workspace resilient to application-queue outages, preserving existing placement visibility.
 - Updated the verified frontend regression baseline to 54 passing tests.
 

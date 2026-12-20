@@ -23,11 +23,13 @@ export function PlacementsPage() {
 
   async function load() {
     setError(null);
-    try {
-      const [placementResult, applicationResult] = await Promise.all([fetchOraclePlacements(), fetchOracleApplications()]);
-      setPlacements(placementResult.placements);
-      setApplications(applicationResult.applications as unknown as Application[]);
-    } catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to load placements.'); }
+    const [placementResult, applicationResult] = await Promise.allSettled([fetchOraclePlacements(), fetchOracleApplications()]);
+    const failures: string[] = [];
+    if (placementResult.status === 'fulfilled') setPlacements(placementResult.value.placements);
+    else failures.push(placementResult.reason instanceof Error ? placementResult.reason.message : 'Unable to load placement records.');
+    if (applicationResult.status === 'fulfilled') setApplications(applicationResult.value.applications as unknown as Application[]);
+    else failures.push(applicationResult.reason instanceof Error ? applicationResult.reason.message : 'Unable to load applications.');
+    if (failures.length) setError(failures.join(' '));
   }
   useEffect(() => { void load(); }, []);
 
