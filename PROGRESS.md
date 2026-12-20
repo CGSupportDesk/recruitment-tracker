@@ -32,6 +32,7 @@ Last verified in this session:
 - Live local API smoke verified Uvicorn startup and `/health` liveness; `/ready` correctly returned `not_ready` with database, migration and Redis checks unavailable in the dependency-free environment.
 - Resume reprocessing now preserves HR-reviewed structured fields when extraction cannot identify replacements, with regression coverage for skills, titles, companies, education, certifications and keywords.
 - Application assignment transitions now stay consistent across both HR update routes: assigning moves `New` to `Assigned`, while clearing moves `Assigned` to `New`; the focused API suite passes.
+- HR Executive task updates now reuse the complete candidate/role/client scope predicate, closing an authorization gap where only candidate visibility was checked.
 - Primary staff, client, role, submission, placement, notification and command-centre list reads now have bounded defaults (500 rows, max 1,000) with regression coverage; aggregate recruitment data remains complete while the application queue has an opt-in paginated contract and paginated Candidates screen.
 - Legacy Vercel API routes remain available for local compatibility but now fail closed with `410 Gone` on Vercel production unless an explicit compatibility override is configured; Oracle remains the production API boundary.
 - Backup resume archive validation now rejects special filesystem entries in addition to absolute paths, traversal and links; the safety helper has regression coverage.

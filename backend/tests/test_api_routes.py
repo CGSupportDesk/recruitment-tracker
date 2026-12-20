@@ -1169,6 +1169,41 @@ def test_clearing_application_assignment_returns_assigned_status_to_new(monkeypa
     assert result['application']['status'] == 'New'
 
 
+def test_executive_task_update_rejects_out_of_scope_linked_context(monkeypatch):
+    from fastapi import HTTPException
+    from backend.app.main import update_task
+    from backend.app.models import RecruiterTask
+    from backend.app.schemas import TaskUpdate
+
+    task_id = UUID('00000000-0000-0000-0000-000000000060')
+    task = RecruiterTask(
+        id=task_id,
+        title='Collect feedback',
+        task_type='feedback_collection',
+        assignee_id=UUID('00000000-0000-0000-0000-000000000001'),
+        role_id=UUID('00000000-0000-0000-0000-000000000061'),
+        status='Open',
+    )
+
+    class FakeSession:
+        async def get(self, model, entity_id):
+            return task
+
+        async def scalar(self, _statement):
+            return None
+
+    with pytest.raises(HTTPException) as error:
+        asyncio.run(update_task(
+            task_id,
+            TaskUpdate(status='Completed'),
+            {'id': '00000000-0000-0000-0000-000000000001', 'role': 'hr_executive'},
+            FakeSession(),
+        ))
+
+    assert error.value.status_code == 403
+    assert error.value.detail == 'You do not have access to this task context.'
+
+
 def test_notifications_requires_authentication():
     response = TestClient(app).get('/api/v1/notifications')
 

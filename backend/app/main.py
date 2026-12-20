@@ -1351,8 +1351,10 @@ async def update_task(task_id: UUID, payload: TaskUpdate, claims: dict = Depends
     task = await db.get(RecruiterTask, task_id)
     if task is None: raise HTTPException(status_code=404, detail='Task not found.')
     if claims.get('role') == 'hr_executive' and task.assignee_id != UUID(claims['id']): raise HTTPException(status_code=403, detail='You can only update your own tasks.')
-    if claims.get('role') == 'hr_executive' and task.candidate_id and await get_visible_candidate(task.candidate_id, claims, db) is None:
-        raise HTTPException(status_code=403, detail='You do not have access to this candidate.')
+    if claims.get('role') == 'hr_executive':
+        visible_task = await db.scalar(restrict_task_scope(select(RecruiterTask).where(RecruiterTask.id == task_id), RecruiterTask.candidate_id, RecruiterTask.role_id, RecruiterTask.client_id, claims))
+        if visible_task is None:
+            raise HTTPException(status_code=403, detail='You do not have access to this task context.')
     if claims.get('role') == 'hr_executive' and payload.assignee_id not in (None, UUID(claims['id'])): raise HTTPException(status_code=403, detail='You cannot reassign your own task.')
     if payload.assignee_id:
         assignee = await db.get(StaffUser, payload.assignee_id)
