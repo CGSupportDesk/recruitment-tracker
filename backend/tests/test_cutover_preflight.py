@@ -1,6 +1,6 @@
 import pytest
 
-from backend.scripts.cutover_preflight import APPLY_CONFIRMATION, validate_apply_confirmation
+from backend.scripts.cutover_preflight import APPLY_CONFIRMATION, validate_apply_confirmation, validate_cutover_targets
 
 
 def test_cutover_preflight_dry_run_does_not_require_write_confirmation():
@@ -14,3 +14,12 @@ def test_cutover_preflight_requires_explicit_write_confirmation():
 
 def test_cutover_preflight_accepts_explicit_write_confirmation():
     validate_apply_confirmation(True, APPLY_CONFIRMATION)
+
+
+def test_cutover_preflight_rejects_identical_write_targets():
+    with pytest.raises(SystemExit, match='endpoints are identical'):
+        validate_cutover_targets(True, 'postgresql://db.example:5432/truhyre', 'postgresql://db.example:5432/truhyre')
+
+
+def test_cutover_preflight_allows_distinct_write_targets():
+    validate_cutover_targets(True, 'postgresql://neon.example:5432/truhyre', 'postgresql://oracle.example:5432/truhyre')

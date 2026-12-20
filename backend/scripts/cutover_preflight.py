@@ -10,6 +10,7 @@ import argparse
 import asyncio
 import os
 from collections.abc import Iterable
+from urllib.parse import urlparse
 
 SOURCE_TABLES = ('profiles', 'clients', 'roles', 'candidate_submissions')
 TARGET_TABLES = (
@@ -36,6 +37,17 @@ def validate_apply_confirmation(apply_staff: bool, confirmation: str | None) -> 
         raise SystemExit(f'--apply-staff requires CUTOVER_CONFIRM={APPLY_CONFIRMATION}.')
 
 
+def validate_cutover_targets(apply_staff: bool, source_url: str, target_url: str) -> None:
+    if not apply_staff:
+        return
+    source = urlparse(source_url)
+    target = urlparse(target_url)
+    source_endpoint = (source.scheme, source.hostname, source.port, source.path)
+    target_endpoint = (target.scheme, target.hostname, target.port, target.path)
+    if source_endpoint == target_endpoint:
+        raise SystemExit('Refusing staff migration because source and target database endpoints are identical.')
+
+
 async def existing_tables(connection: asyncpg.Connection, tables: Iterable[str]) -> set[str]:
     rows = await connection.fetch(
         "select table_name from information_schema.tables where table_schema = 'public' and table_name = any($1::text[])",
@@ -56,6 +68,7 @@ async def main(apply_staff: bool) -> None:
     if not source_url or not target_url:
         raise SystemExit('Set SOURCE_DATABASE_URL and TARGET_DATABASE_URL.')
     validate_apply_confirmation(apply_staff, os.environ.get('CUTOVER_CONFIRM'))
+    validate_cutover_targets(apply_staff, source_url, target_url)
 
     source = await asyncpg.connect(source_url)
     target = await asyncpg.connect(target_url)

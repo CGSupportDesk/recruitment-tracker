@@ -32,7 +32,7 @@ export TARGET_DATABASE_URL='...Oracle...'
 python backend/scripts/cutover_preflight.py
 ```
 
-The default mode reports the complete Oracle production table inventory, row counts and duplicate usernames, including attendance, submissions, tasks, communications, placements and audit events. `--apply-staff` is a separate, explicit write mode for migrating the existing username/password hashes into Oracle `staff_users`; it requires `CUTOVER_CONFIRM=APPROVED_MAINTENANCE` and must only be run during an approved maintenance window. Client, role and candidate data still require the final Oracle data-model mapping before a full cutover.
+The default mode reports the complete Oracle production table inventory, row counts and duplicate usernames, including attendance, submissions, tasks, communications, placements and audit events. `--apply-staff` is a separate, explicit write mode for migrating the existing username/password hashes into Oracle `staff_users`; it requires `CUTOVER_CONFIRM=APPROVED_MAINTENANCE`, rejects identical source/target database endpoints, and must only be run during an approved maintenance window. Client, role and candidate data still require the final Oracle data-model mapping before a full cutover.
 
 Never put `DATABASE_URL`, JWT secrets, storage credentials or private resume URLs in frontend bundles. Never expose PostgreSQL or Redis ports publicly.
 
