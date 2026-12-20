@@ -762,8 +762,8 @@ async def retry_resume_processing(resume_id: UUID, claims: dict = Depends(requir
     if resume is None or resume.candidate is None:
         raise HTTPException(status_code=404, detail='Resume not found.')
     candidate = resume.candidate
-    if candidate.extraction_status not in {'failed', 'queued'}:
-        raise HTTPException(status_code=409, detail='Only failed or queued resumes can be retried.')
+    if candidate.extraction_status != 'failed':
+        raise HTTPException(status_code=409, detail='Only failed resumes can be retried.')
     root = Path(settings.resume_storage_root).resolve()
     path = (root / resume.storage_key).resolve()
     if root not in path.parents or not path.is_file():

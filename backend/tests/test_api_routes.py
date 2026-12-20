@@ -600,6 +600,35 @@ def test_failed_resume_can_be_retried_by_hr(monkeypatch, tmp_path):
     assert queued == [(str(candidate_id), 'candidate/original.pdf')]
 
 
+def test_queued_resume_cannot_be_retried_twice():
+    from backend.app.models import Candidate, Resume
+
+    candidate_id = UUID('00000000-0000-0000-0000-000000000053')
+    resume_id = UUID('00000000-0000-0000-0000-000000000054')
+    candidate = Candidate(id=candidate_id, extraction_status='queued', resume_fingerprint='5' * 64)
+    resume = Resume(id=resume_id, candidate_id=candidate_id, original_filename='resume.pdf', storage_key='candidate/original.pdf', mime_type='application/pdf', size_bytes=10, fingerprint='6' * 64)
+    resume.candidate = candidate
+
+    class FakeSession:
+        async def scalar(self, _statement):
+            return resume
+
+    async def resume_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = resume_database
+    try:
+        response = TestClient(app).post(
+            f'/api/v1/resumes/{resume_id}/retry',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 409
+    assert response.json()['detail'] == 'Only failed resumes can be retried.'
+
+
 def test_bulk_resume_upload_rejects_too_many_files_before_database_access():
     from backend.app.main import settings
 
