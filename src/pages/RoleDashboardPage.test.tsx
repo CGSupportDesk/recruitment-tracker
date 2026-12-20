@@ -58,8 +58,24 @@ describe('RoleDashboardPage', () => {
     render(<RoleDashboardPage {...baseProps} profile={{ id: 'exec-1', username: 'exec', full_name: 'Executive', role: 'hr_executive' }} />);
 
     expect(await screen.findByText('Call candidate')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Complete' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Complete task: Call candidate' }));
     await waitFor(() => expect(api.updateOracleTask).toHaveBeenCalledWith('task-1', { status: 'Completed' }));
     await waitFor(() => expect(screen.queryByText('Call candidate')).not.toBeInTheDocument());
+  });
+
+  it('labels HR Lead task reassignment by task title', async () => {
+    api.fetchTeam.mockResolvedValue({ users: [{ id: 'exec-1', username: 'exec', full_name: 'Executive', role: 'hr_executive' }] });
+    api.fetchAttendance.mockResolvedValue({ attendance: [] });
+    api.fetchTeamCommandCentre.mockResolvedValue({
+      tasks: [{ id: 'task-2', title: 'Review resume', task_type: 'candidate_call', assignee_id: null, assignee_name: null, due_at: null, status: 'Open', notes: null }],
+      workload: [], scope: 'team',
+    });
+    api.updateOracleTask.mockResolvedValue({});
+
+    render(<RoleDashboardPage {...baseProps} profile={{ id: 'lead-1', username: 'lead', full_name: 'Lead', role: 'hr_lead' }} />);
+
+    const assignment = await screen.findByLabelText('Assign task: Review resume');
+    fireEvent.change(assignment, { target: { value: 'exec-1' } });
+    await waitFor(() => expect(api.updateOracleTask).toHaveBeenCalledWith('task-2', { assignee_id: 'exec-1' }));
   });
 });
