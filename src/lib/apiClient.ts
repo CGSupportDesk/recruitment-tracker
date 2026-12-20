@@ -68,6 +68,10 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
 }
 
 export async function checkApiHealth() {
+  if (usesOracleApi) {
+    const readiness = await apiFetch<{ status: string }>('/ready');
+    return { configured: readiness.status === 'ready', provider: 'oracle' as const };
+  }
   return apiFetch<{ configured: boolean; provider: 'neon' | 'oracle' }>('/api/health');
 }
 

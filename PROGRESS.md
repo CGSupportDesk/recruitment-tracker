@@ -99,6 +99,7 @@ Last verified in this session:
 - Updated the visible Admin deployment panel to match the Oracle/Vercel/Hostinger boundary.
 - Added worker failure-state handling and regression coverage for unexpected resume parser exceptions.
 - Added provider-aware setup-screen regression coverage; frontend suite now has 15 tests.
+- Switched Oracle-hosted frontend startup from liveness-only `/api/health` to dependency-aware `/ready` checks.
 
 ## Latest commits
 
