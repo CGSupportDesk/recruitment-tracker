@@ -38,6 +38,7 @@ Last verified in this session:
 - HR Executives can now complete daily tasks directly from their dashboard or command-centre view; successful completion removes the task and updates counters immediately.
 - Oracle manual applications now persist the user-entered shared date and candidate remarks through the new indexed `applications.shared_date` field, preserving parity with the legacy intake path.
 - HR Executive scope now applies to direct client/role reads and aggregate recruitment data, not only candidate and application rows.
+- Legacy Neon aggregate dashboard reads now scope HR Executive clients and roles to assigned candidate submissions.
 - Neon compatibility migrations now include the role fields used by matching, keeping the fallback schema aligned with Oracle and the frontend contract.
 - Frontend/API deployment configs now set CSP, clickjacking, MIME-sniffing, referrer and permissions policies; production header verification remains part of external staging QA.
 - Role-specific navigation and dashboards have been added for Admin, HR Lead and HR Executive.

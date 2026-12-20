@@ -38,4 +38,11 @@ describe('legacy schema compatibility', () => {
     expect(migration).toContain('add column if not exists required_skills text');
     expect(migration).toContain('add column if not exists qualifications text');
   });
+
+  it('scopes aggregate dashboard clients and roles for HR Executives', () => {
+    const source = readFileSync(resolve(process.cwd(), 'api/data.ts'), 'utf8');
+
+    expect(source).toContain("where c.id in (select r.client_id from public.roles r join public.candidate_submissions cs on cs.role_id = r.id where cs.assigned_to = $1)");
+    expect(source).toContain("where r.id in (select cs.role_id from public.candidate_submissions cs where cs.assigned_to = $1)");
+  });
 });
