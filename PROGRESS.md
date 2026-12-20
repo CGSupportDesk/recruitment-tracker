@@ -7,8 +7,8 @@ Last verified in this session:
 - React/Vite frontend builds successfully.
 - ESLint passes.
 - Python backend modules compile.
-- Current local regression baseline: 65 frontend tests and 161 backend tests passing.
-- Existing internal Vercel API routes cover Neon-backed clients, roles, candidates, attendance, auth and user administration.
+- Current local regression baseline: 67 frontend tests and 161 backend tests passing.
+- Legacy Vercel API routes remain available for local compatibility but now fail closed with `410 Gone` on Vercel production unless an explicit compatibility override is configured; Oracle remains the production API boundary.
 - Oracle backend contains queued PDF/DOCX extraction, full-text/trigram search, matching, submissions, tasks and communications.
 - Career hostname routing and Oracle public career endpoints have been added.
 - Admin password update, deletion safeguards and username uniqueness have been added.

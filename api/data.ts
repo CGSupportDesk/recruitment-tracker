@@ -1,6 +1,7 @@
-import { db, handleApiError, methodNotAllowed, normalizeRows, requireAuth, send, type ApiRequest, type ApiResponse } from './_shared.js';
+import { db, handleApiError, legacyApiDisabled, methodNotAllowed, normalizeRows, requireAuth, send, type ApiRequest, type ApiResponse } from './_shared.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
+  if (legacyApiDisabled(req, res)) return;
   if (req.method !== 'GET') return methodNotAllowed(res);
 
   try {

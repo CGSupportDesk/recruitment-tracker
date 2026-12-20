@@ -35,6 +35,12 @@ export function send(res: ApiResponse, status: number, payload: unknown) {
   res.status(status).json(payload);
 }
 
+export function legacyApiDisabled(_req: ApiRequest, res: ApiResponse) {
+  if (process.env.VERCEL_ENV !== 'production' || process.env.ALLOW_LEGACY_VERCEL_API === '1') return false;
+  send(res, 410, { error: 'Legacy Vercel API is disabled in production; use the Oracle API.' });
+  return true;
+}
+
 export function methodNotAllowed(res: ApiResponse) {
   send(res, 405, { error: 'Method not allowed.' });
 }

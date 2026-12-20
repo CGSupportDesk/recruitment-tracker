@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import { db, handleApiError, methodNotAllowed, readBody, requireAuth, send, type ApiRequest, type ApiResponse, type UserRole } from '../_shared.js';
+import { db, handleApiError, legacyApiDisabled, methodNotAllowed, readBody, requireAuth, send, type ApiRequest, type ApiResponse, type UserRole } from '../_shared.js';
 
 const roles: UserRole[] = ['admin', 'hr_lead', 'hr_executive'];
 
@@ -11,6 +11,7 @@ function publicUser(row: Record<string, unknown>) {
 }
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
+  if (legacyApiDisabled(req, res)) return;
   try {
     const profile = requireAuth(req);
     const sql = db();

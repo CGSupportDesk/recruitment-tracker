@@ -1,8 +1,9 @@
-import { db, deleteRow, handleApiError, methodNotAllowed, readBody, requireAuth, send, updateRow, type ApiRequest, type ApiResponse } from './_shared.js';
+import { db, deleteRow, handleApiError, legacyApiDisabled, methodNotAllowed, readBody, requireAuth, send, updateRow, type ApiRequest, type ApiResponse } from './_shared.js';
 
 const fields = ['role_id', 'candidate_name', 'candidate_email', 'candidate_phone', 'date_shared', 'status', 'remarks', 'resume_url', 'source', 'assigned_to', 'interview_comments', 'interview_date'];
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
+  if (legacyApiDisabled(req, res)) return;
   const id = String(req.query.id ?? '');
 
   try {

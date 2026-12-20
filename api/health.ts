@@ -1,5 +1,6 @@
-import { isConfigured, send, type ApiRequest, type ApiResponse } from './_shared.js';
+import { isConfigured, legacyApiDisabled, send, type ApiRequest, type ApiResponse } from './_shared.js';
 
-export default function handler(_req: ApiRequest, res: ApiResponse) {
+export default function handler(req: ApiRequest, res: ApiResponse) {
+  if (legacyApiDisabled(req, res)) return;
   send(res, 200, { configured: isConfigured, provider: 'neon' });
 }

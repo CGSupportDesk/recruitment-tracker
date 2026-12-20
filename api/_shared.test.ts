@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { handleApiError, type ApiResponse } from './_shared';
+import { handleApiError, legacyApiDisabled, type ApiRequest, type ApiResponse } from './_shared';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -28,6 +28,28 @@ describe('legacy API error handling', () => {
 
     expect(res.status).toHaveBeenCalledWith(403);
     expect(res.json).toHaveBeenCalledWith({ error: 'Admin access required.' });
+  });
+});
+
+describe('legacy production guard', () => {
+  it('fails closed on Vercel production unless explicitly enabled', () => {
+    const res = response();
+    const req = { headers: {}, query: {} } as ApiRequest;
+    vi.stubEnv('VERCEL_ENV', 'production');
+
+    expect(legacyApiDisabled(req, res)).toBe(true);
+    expect(res.status).toHaveBeenCalledWith(410);
+    expect(res.json).toHaveBeenCalledWith({ error: 'Legacy Vercel API is disabled in production; use the Oracle API.' });
+    vi.unstubAllEnvs();
+  });
+
+  it('allows local and explicitly enabled compatibility environments', () => {
+    const req = { headers: {}, query: {} } as ApiRequest;
+    const res = response();
+    vi.stubEnv('VERCEL_ENV', 'production');
+    vi.stubEnv('ALLOW_LEGACY_VERCEL_API', '1');
+    expect(legacyApiDisabled(req, res)).toBe(false);
+    vi.unstubAllEnvs();
   });
 });
 

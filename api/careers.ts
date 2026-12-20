@@ -1,6 +1,7 @@
-import { db, handleApiError, methodNotAllowed, send, type ApiRequest, type ApiResponse } from './_shared.js';
+import { db, handleApiError, legacyApiDisabled, methodNotAllowed, send, type ApiRequest, type ApiResponse } from './_shared.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
+  if (legacyApiDisabled(req, res)) return;
   try {
     if (req.method === 'POST') return send(res, 410, { error: 'Career applications have moved to the private Oracle career API.' });
     if (req.method === 'GET') {

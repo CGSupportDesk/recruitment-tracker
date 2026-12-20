@@ -1,8 +1,9 @@
-import { db, handleApiError, methodNotAllowed, readBody, requireAuth, send, type ApiRequest, type ApiResponse } from './_shared.js';
+import { db, handleApiError, legacyApiDisabled, methodNotAllowed, readBody, requireAuth, send, type ApiRequest, type ApiResponse } from './_shared.js';
 
 const statuses = ['Present', 'Absent', 'Half day - first half', 'Half day - second half', 'Leave'];
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
+  if (legacyApiDisabled(req, res)) return;
   try {
     const profile = requireAuth(req);
     if (!['admin', 'hr_lead'].includes(profile.role)) return send(res, 403, { error: 'HR Lead access required.' });
