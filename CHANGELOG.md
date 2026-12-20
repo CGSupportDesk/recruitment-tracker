@@ -22,6 +22,7 @@
 - Fixed client, role and candidate form failures so API errors remain visible and the form can be retried instead of leaving the save action stuck.
 - Preserved the selected status when creating Oracle roles instead of silently defaulting every new role to Open.
 - Constrained manual application and application-update statuses to the supported candidate lifecycle values.
+- Fixed the public careers portal to show each role's configured opening count and published matching criteria instead of hard-coding one opening.
 - Added baseline security headers and a restrictive CSP to the Vercel frontend and Oracle Caddy API proxy configuration.
 
 ## 2026-12-20

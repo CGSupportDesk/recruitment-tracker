@@ -238,7 +238,7 @@ export async function updateOraclePlacement(placementId: string, payload: Partia
 }
 
 export async function fetchCareerRoles() {
-  return apiFetch<{ roles: Array<{ id: string; job_title: string; job_location: string | null; experience_required: string | null; job_description: string | null; openings: number; client_name: string }> }>('/api/careers');
+  return apiFetch<{ roles: Array<{ id: string; job_title: string; job_location: string | null; experience_required: string | null; required_skills: string | null; qualifications: string | null; job_description: string | null; openings: number; client_name: string }> }>('/api/careers');
 }
 
 export async function uploadResume(file: File) {
