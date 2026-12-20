@@ -204,6 +204,28 @@ def test_application_queue_supports_opt_in_pagination():
     assert 'OFFSET :param_' in session.statements[0]
 
 
+def test_application_queue_default_path_uses_bounded_limit():
+    from backend.app.main import list_applications
+
+    class EmptyResult:
+        def all(self):
+            return []
+
+    class ListSession:
+        def __init__(self):
+            self.statement = None
+
+        async def execute(self, statement):
+            self.statement = str(statement)
+            return EmptyResult()
+
+    session = ListSession()
+    result = asyncio.run(list_applications(limit=7, page=None, page_size=None, claims={'role': 'admin'}, db=session))
+
+    assert result == {'applications': []}
+    assert 'LIMIT :param_' in session.statement
+
+
 def test_placements_support_opt_in_pagination():
     from backend.app.main import list_placements
 

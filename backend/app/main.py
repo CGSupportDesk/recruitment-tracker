@@ -373,6 +373,7 @@ async def retention_audit(_: dict = Depends(require_admin), db: AsyncSession = D
 @app.get('/api/v1/applications')
 async def list_applications(
     status: str | None = None,
+    limit: int = Query(default=500, ge=1, le=1000),
     page: int | None = Query(default=None, ge=1, le=10000),
     page_size: int | None = Query(default=None, ge=1, le=500),
     claims: dict = Depends(require_hr),

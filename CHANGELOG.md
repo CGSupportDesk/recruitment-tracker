@@ -45,6 +45,7 @@
 - Expanded the Oracle authorization matrix regression tests to cover HR Executive attempts to create, update or delete clients as well as roles.
 - Fixed application assignment transitions across both HR update routes so adding an assignee moves `New` to `Assigned`, and clearing an assignee moves `Assigned` back to `New`; added state-transition regression coverage.
 - Hardened HR Executive task updates to enforce candidate, role and client visibility together, preventing updates to out-of-scope linked task contexts.
+- Fixed the non-paginated applications queue path by declaring its bounded `limit` parameter; default queue reads are now regression-tested.
 - Added anonymous-access regression coverage for private candidate search and resume-content endpoints.
 - Re-ran the Python runtime dependency audit successfully; `pip-audit` reported no known vulnerabilities.
 - Forced the two production portal hostnames to use the approved Oracle API origin even if a stale or incorrect Vercel API variable is present; added routing regression coverage.
