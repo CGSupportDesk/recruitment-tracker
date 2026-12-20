@@ -38,12 +38,22 @@ def _first_match(pattern: str, text: str) -> str | None:
     return match.group(1).strip() if match else None
 
 
+def _label_match(labels: str, text: str) -> str | None:
+    return _first_match(rf'^\s*(?:{labels})\s*[:\-]\s*(.+?)\s*$', text)
+
+
 def build_profile(text: str) -> ExtractedProfile:
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     email = _first_match(r'([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})', text)
     phone = _first_match(r'(\+?\d[\d\t ().-]{7,}\d)', text)
     name = lines[0][:255] if lines and not re.search(r'@|resume|curriculum vitae|cv', lines[0], re.I) else None
     experience = _first_match(r'(\d{1,2})\s*\+?\s*(?:years?|yrs?)\s*(?:of)?\s*(?:experience)?', text)
+    location = _label_match(r'location|city|current location|address', text)
+    skills = _label_match(r'skills|technical skills|core competencies|technologies', text)
+    job_titles = _label_match(r'job titles?|current title|designation|role', text)
+    previous_companies = _label_match(r'companies|previous companies|employers|previous employers', text)
+    education = _label_match(r'education|academic background|degree', text)
+    certifications = _label_match(r'certifications?|certificates|professional certifications', text)
     warnings: list[str] = []
     if not name: warnings.append('Full name could not be confidently identified.')
     if not email: warnings.append('Email could not be confidently identified.')
@@ -52,13 +62,13 @@ def build_profile(text: str) -> ExtractedProfile:
         full_name=name,
         email=email.lower() if email else None,
         phone=phone,
-        location=None,
-        skills=None,
+        location=location,
+        skills=skills,
         experience_years=int(experience) if experience else None,
-        job_titles=None,
-        previous_companies=None,
-        education=None,
-        certifications=None,
+        job_titles=job_titles,
+        previous_companies=previous_companies,
+        education=education,
+        certifications=certifications,
         keywords=' '.join(lines[:20])[:4000] if lines else None,
         extracted_text=text,
         warnings=warnings,

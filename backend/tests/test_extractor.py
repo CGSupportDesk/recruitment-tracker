@@ -19,3 +19,22 @@ def test_build_profile_marks_missing_confident_fields_for_review():
     assert profile.email is None
     assert any('Full name' in warning for warning in profile.warnings)
     assert any('Email' in warning for warning in profile.warnings)
+
+
+def test_build_profile_extracts_explicitly_labeled_structured_fields():
+    profile = build_profile(
+        'Jane Doe\n'
+        'Location: Bengaluru\n'
+        'Skills: Python, FastAPI, PostgreSQL\n'
+        'Job Title: Senior Backend Engineer\n'
+        'Previous Companies: Acme Ltd\n'
+        'Education: B.Tech Computer Science\n'
+        'Certifications: AWS Certified Developer\n'
+    )
+
+    assert profile.location == 'Bengaluru'
+    assert profile.skills == 'Python, FastAPI, PostgreSQL'
+    assert profile.job_titles == 'Senior Backend Engineer'
+    assert profile.previous_companies == 'Acme Ltd'
+    assert profile.education == 'B.Tech Computer Science'
+    assert profile.certifications == 'AWS Certified Developer'
