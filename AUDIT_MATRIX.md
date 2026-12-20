@@ -21,7 +21,7 @@ This matrix records what is verified in the current repository and what still re
 | Responsive/accessibility behavior | Desktop/mobile startup smoke and critical control labels | Partial; authenticated keyboard/cross-browser QA pending |
 | Oracle as single production source of truth | Oracle architecture, migrations, hosted-domain routing and production fail-closed guards on legacy Vercel handlers | Incomplete; controlled migration pending |
 | Production deployment | Local build only; no approved DNS/API/VM/Vercel cutover evidence | Blocked by B-002/B-003/B-005 |
-| Backup restoration and performance targets | Guarded scripts and load harness exist | Incomplete; approved staging execution pending |
+| Backup restoration and performance targets | Guarded scripts, tested archive-member safety and load harness exist | Incomplete; approved staging execution pending |
 
 ## Release gate
 

@@ -17,21 +17,10 @@ done
 
 (cd "${BACKUP_DIR}" && sha256sum --check SHA256SUMS)
 pg_restore --list "${BACKUP_DIR}/database.dump" >/dev/null
-if ! python3 - "${BACKUP_DIR}/resumes.tar.gz" <<'PY'
-import sys
-import tarfile
-from pathlib import PurePosixPath
-
-archive_path = sys.argv[1]
-with tarfile.open(archive_path, mode='r:gz') as archive:
-    for member in archive.getmembers():
-        parts = PurePosixPath(member.name).parts
-        if member.name.startswith('/') or '..' in parts or member.issym() or member.islnk():
-            print(f'Unsafe archive member: {member.name}', file=sys.stderr)
-            raise SystemExit(1)
-PY
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+if ! python3 "${SCRIPT_DIR}/verify_resume_archive.py" "${BACKUP_DIR}/resumes.tar.gz"
 then
-  printf 'Resume archive contains an absolute, parent-directory, or link member.\n' >&2
+  printf 'Resume archive contains an unsafe path, link, or special filesystem member.\n' >&2
   exit 1
 fi
 

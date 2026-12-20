@@ -14,6 +14,7 @@
 - Added rollback on resume-storage failure after candidate flush, preventing incomplete candidates from contaminating subsequent bulk uploads; backend baseline is now 160 passing tests.
 - Bounded personal task and team-command-centre API reads while preserving full workload aggregates; backend baseline is now 161 passing tests.
 - Added a production fail-closed guard to every legacy Vercel/Neon API handler; Oracle remains the only default production API boundary, and frontend regression coverage is now 67 passing tests.
+- Hardened backup resume archive verification to reject special filesystem members; backend baseline is now 165 passing tests.
 - Added accessible names to candidate search, status, assignment, interview date, comments and history controls in the candidate database table.
 - Expanded the Oracle authorization matrix regression tests to cover HR Executive attempts to create, update or delete clients as well as roles.
 - Added anonymous-access regression coverage for private candidate search and resume-content endpoints.
