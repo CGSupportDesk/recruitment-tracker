@@ -5,7 +5,7 @@
 - `npm run lint`
 - `npm run build`
 - `python -m compileall -q backend/app`
-- `pytest backend/tests` (29 passing; includes pre-decode public upload size/type guards)
+- `pytest backend/tests` (30 passing; includes pre-decode public upload and bounded CSV import guards)
 - `git diff --check`
 - `npm audit --omit=dev --audit-level=high` and `pip-audit -r backend/requirements-dev.txt`
 - Playwright CLI smoke: local Vite app loads `/` and renders the configured/setup state without application console errors; mobile (375x812) and desktop (1440x900) viewports reported no horizontal overflow.

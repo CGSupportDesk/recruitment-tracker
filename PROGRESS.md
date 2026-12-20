@@ -67,6 +67,7 @@ Last verified in this session:
 - Corrected the root README and example environment to make Oracle the production source-of-truth path and clearly label Neon/Vercel routes as legacy migration surfaces.
 - Expanded the read-only cutover preflight to inventory every Oracle production table and report missing target tables explicitly.
 - Added public resume upload regression coverage for pre-decode encoded-size rejection and filename/type validation; backend suite is now 29 passing.
+- Added a bounded CSV import read and regression coverage so oversized imports return 413 instead of being silently truncated.
 
 ## Latest commits
 

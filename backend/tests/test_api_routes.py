@@ -92,3 +92,16 @@ def test_public_resume_upload_validates_filename_before_decoding():
 
     assert response.status_code == 400
     assert response.json()['detail'] == 'Only PDF and DOCX resumes are supported.'
+
+
+def test_candidate_csv_import_rejects_oversized_file_without_truncating():
+    from backend.app.main import settings
+
+    response = TestClient(app).post(
+        '/api/v1/import/candidates?dry_run=true',
+        headers={'Authorization': f'Bearer {token("admin")}'},
+        files={'file': ('candidates.csv', b'a' * (settings.max_resume_bytes + 1), 'text/csv')},
+    )
+
+    assert response.status_code == 413
+    assert response.json()['detail'] == 'CSV import exceeds the configured size limit.'

@@ -379,7 +379,9 @@ async def import_candidates(file: UploadFile = File(...), dry_run: bool = Query(
         raise HTTPException(status_code=403, detail='Only Admin or HR Lead can import candidates.')
     if not (file.filename or '').lower().endswith('.csv'):
         raise HTTPException(status_code=415, detail='Only UTF-8 CSV files are supported.')
-    raw = await file.read(settings.max_resume_bytes)
+    raw = await file.read(settings.max_resume_bytes + 1)
+    if len(raw) > settings.max_resume_bytes:
+        raise HTTPException(status_code=413, detail='CSV import exceeds the configured size limit.')
     try:
         rows, errors = parse_candidate_csv(raw)
     except ValueError as exc:

@@ -54,3 +54,4 @@
 - Clarified Oracle production setup and legacy Neon migration boundaries in the root documentation.
 - Expanded Neon-to-Oracle preflight coverage to the complete production schema.
 - Hardened public career resume intake by validating filename/type before decoding and rejecting oversized base64 payloads before decode allocation.
+- Prevented oversized candidate CSV imports from being silently truncated at the configured upload boundary.
