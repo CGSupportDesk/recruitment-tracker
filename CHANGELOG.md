@@ -75,3 +75,4 @@
 - Added frontend expired-session handling that clears stale tokens and returns the app to login after a 401 response.
 - Applied the same expired-session recovery to authenticated PDF resume previews.
 - Corrected legacy Vercel API JWT failures to return generic 401 responses instead of 500 errors.
+- Added explicit HR Lead dashboard loading, error and task-reassignment states so failed team requests are not rendered as empty data.
