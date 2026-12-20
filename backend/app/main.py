@@ -753,6 +753,30 @@ async def upload_resumes_bulk(uploads: list[UploadFile] = File(...), claims: dic
     return {'results': results}
 
 
+@app.post('/api/v1/resumes/{resume_id}/retry')
+async def retry_resume_processing(resume_id: UUID, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    statement = select(Resume).options(selectinload(Resume.candidate)).where(Resume.id == resume_id)
+    if claims.get('role') == 'hr_executive':
+        statement = statement.join(Candidate, Resume.candidate_id == Candidate.id).where(or_(Candidate.owner_id == UUID(claims['id']), Candidate.applications.any(Application.assigned_to == UUID(claims['id']))))
+    resume = await db.scalar(statement)
+    if resume is None or resume.candidate is None:
+        raise HTTPException(status_code=404, detail='Resume not found.')
+    candidate = resume.candidate
+    if candidate.extraction_status not in {'failed', 'queued'}:
+        raise HTTPException(status_code=409, detail='Only failed or queued resumes can be retried.')
+    root = Path(settings.resume_storage_root).resolve()
+    path = (root / resume.storage_key).resolve()
+    if root not in path.parents or not path.is_file():
+        raise HTTPException(status_code=404, detail='Resume file not found.')
+    candidate.extraction_status = 'queued'
+    candidate.extraction_review_required = False
+    candidate.extraction_warnings = 'Retry requested by HR.'
+    await write_audit(db, claims, 'resume.processing_retry_requested', 'resume', resume.id)
+    await db.commit()
+    await enqueue_resume_processing(db, candidate, resume.storage_key, claims)
+    return {'resume_id': resume.id, 'candidate_id': candidate.id, 'status': 'queued'}
+
+
 @app.get('/api/v1/resumes/{resume_id}/content', response_model=None)
 async def resume_content(resume_id: UUID, request: Request, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> Response:
     statement = select(Resume).where(Resume.id == resume_id)
