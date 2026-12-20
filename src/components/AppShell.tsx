@@ -111,7 +111,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
                 </div>}
               </div>
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-sm font-bold text-brand-700">
-                CG
+                th
               </div>
             </div>
           </header>

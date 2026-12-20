@@ -276,6 +276,7 @@ Last verified in this session:
 
 - Corrected the frontend CI runtime to Node 22 after the release-gate audit found Node 20 incompatibility; local frontend tests, lint and production build pass.
 - Corrected the remaining visible HTML metadata branding from Closing Gap to lowercase `truhyre`; frontend tests, lint and build pass.
+- Replaced the remaining visible shell initials with lowercase `th`; AppShell tests and lint pass.
 - Live QA confirmed the Vercel frontend loads but is unavailable without the Oracle recruitment API; this remains an external infrastructure blocker, not a frontend rendering failure.
 - Added and ran a read-only hosted endpoint preflight; it identified unresolved API/careers DNS and a 404 response from the resolving internal custom domain.
 - Remote GitHub Actions run `50607845622` passed backend and frontend jobs on commit `39a670a`; the Node 22 CI fix is verified remotely.
