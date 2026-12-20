@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { apiFetch, deleteUser, fetchResumePreview, getResumePreviewUrl, login, resolveApiRouting, retryOracleResume, searchOracleCandidates, submitCareerApplication, updateUserPassword } from './apiClient';
+import { apiFetch, deleteUser, fetchResumePreview, getResumePreviewUrl, login, resolveApiRouting, retryOracleResume, searchOracleCandidates, submitCareerApplication, updateUserPassword, uploadResume } from './apiClient';
 
 describe('apiClient', () => {
   beforeEach(() => {
@@ -96,6 +96,15 @@ describe('apiClient', () => {
 
     const request = fetchMock.mock.calls[0][1] as RequestInit;
     expect(JSON.parse(String(request.body))).toMatchObject({ candidate_id: 'candidate-1', application_token: 'signed-upload-token' });
+  });
+
+  it('uses the Oracle career upload endpoint outside the production careers hostname too', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ url: '/resume', candidate_id: 'candidate-1', application_token: 'token' }) });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await uploadResume(new File(['%PDF-1.7'], 'resume.pdf', { type: 'application/pdf' }));
+
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/careers/upload');
   });
 
   it('uses the backend path contract for admin password updates and user deletion', async () => {

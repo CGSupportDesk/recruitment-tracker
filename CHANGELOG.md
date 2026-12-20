@@ -191,4 +191,6 @@
 - Updated the verified backend regression baseline to 123 passing tests.
 - Hardened public career duplicate handling so existing candidate IDs and application tokens are never returned to a duplicate uploader; duplicate application identity checks are enforced.
 - Updated the verified backend regression baseline to 124 passing tests.
+- Fixed local/staging career resume uploads to use the Oracle `/api/careers/upload` endpoint instead of the retired legacy upload path.
+- Updated the verified frontend regression baseline to 47 passing tests.
 
