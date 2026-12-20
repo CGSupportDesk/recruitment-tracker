@@ -1,4 +1,5 @@
 import os
+from uuid import UUID
 
 os.environ.setdefault('DATABASE_URL', 'postgresql+asyncpg://test:test@localhost/test')
 os.environ.setdefault('JWT_SECRET', 'test-secret-with-at-least-32-characters')
@@ -266,6 +267,45 @@ def test_public_resume_upload_validates_filename_before_decoding():
 
     assert response.status_code == 400
     assert response.json()['detail'] == 'Only PDF and DOCX resumes are supported.'
+
+
+def test_resume_preview_supports_private_byte_ranges(tmp_path, monkeypatch):
+    from backend.app.main import settings
+    from backend.app.models import Resume
+
+    resume_id = UUID('00000000-0000-0000-0000-000000000010')
+    candidate_id = UUID('00000000-0000-0000-0000-000000000011')
+    (tmp_path / 'resume.pdf').write_bytes(b'%PDF-1.7 sample resume bytes')
+    monkeypatch.setattr(settings, 'resume_storage_root', str(tmp_path))
+
+    class FakeSession:
+        async def scalar(self, _statement):
+            return Resume(
+                id=resume_id,
+                candidate_id=candidate_id,
+                original_filename='resume.pdf',
+                storage_key='resume.pdf',
+                mime_type='application/pdf',
+                size_bytes=27,
+                fingerprint='a' * 64,
+            )
+
+    async def resume_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = resume_database
+    try:
+        response = TestClient(app).get(
+            f'/api/v1/resumes/{resume_id}/content',
+            headers={'Authorization': f'Bearer {token("admin")}', 'Range': 'bytes=0-4'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 206
+    assert response.content == b'%PDF-'
+    assert response.headers['content-range'] == 'bytes 0-4/28'
+    assert response.headers['accept-ranges'] == 'bytes'
 
 
 def test_candidate_csv_import_rejects_oversized_file_without_truncating():

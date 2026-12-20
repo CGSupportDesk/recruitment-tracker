@@ -2,6 +2,7 @@ import base64
 import binascii
 import hashlib
 import json
+import asyncio
 from io import BytesIO
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -9,7 +10,7 @@ from uuid import UUID, uuid4
 
 import jwt
 import bcrypt
-from fastapi import Depends, FastAPI, File, HTTPException, Query, UploadFile
+from fastapi import Depends, FastAPI, File, HTTPException, Query, Request, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -78,6 +79,33 @@ def profile_response(candidate: Candidate) -> CandidateProfileResponse:
     response.resume_filename = resume.original_filename if resume else None
     response.resume_mime_type = resume.mime_type if resume else None
     return response
+
+
+def read_file_range(path: Path, start: int, end: int) -> bytes:
+    with path.open('rb') as handle:
+        handle.seek(start)
+        return handle.read(end - start + 1)
+
+
+def parse_byte_range(value: str, size: int) -> tuple[int, int] | None:
+    if not value.startswith('bytes=') or ',' in value:
+        return None
+    bounds = value[6:].strip().split('-', 1)
+    if len(bounds) != 2:
+        return None
+    try:
+        if bounds[0] == '':
+            suffix_length = int(bounds[1])
+            if suffix_length <= 0:
+                return None
+            return max(size - suffix_length, 0), size - 1
+        start = int(bounds[0])
+        end = int(bounds[1]) if bounds[1] else size - 1
+    except ValueError:
+        return None
+    if start < 0 or start >= size or end < start:
+        return None
+    return start, min(end, size - 1)
 
 
 async def get_visible_candidate(candidate_id: UUID, claims: dict, db: AsyncSession) -> Candidate | None:
@@ -680,8 +708,8 @@ async def upload_resumes_bulk(uploads: list[UploadFile] = File(...), claims: dic
     return {'results': results}
 
 
-@app.get('/api/v1/resumes/{resume_id}/content')
-async def resume_content(resume_id: UUID, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> FileResponse:
+@app.get('/api/v1/resumes/{resume_id}/content', response_model=None)
+async def resume_content(resume_id: UUID, request: Request, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> Response:
     statement = select(Resume).where(Resume.id == resume_id)
     if claims.get('role') == 'hr_executive':
         statement = statement.join(Candidate, Resume.candidate_id == Candidate.id).where(or_(Candidate.owner_id == UUID(claims['id']), Candidate.applications.any(Application.assigned_to == UUID(claims['id']))))
@@ -692,7 +720,21 @@ async def resume_content(resume_id: UUID, claims: dict = Depends(require_hr), db
     path = (root / resume.storage_key).resolve()
     if root not in path.parents or not path.is_file():
         raise HTTPException(status_code=404, detail='Resume file not found.')
-    return FileResponse(path, media_type=resume.mime_type, filename=resume.original_filename, headers={'Accept-Ranges': 'bytes', 'Cache-Control': 'private, no-store'})
+    common_headers = {'Accept-Ranges': 'bytes', 'Cache-Control': 'private, no-store'}
+    range_header = request.headers.get('range')
+    if not range_header:
+        return FileResponse(path, media_type=resume.mime_type, filename=resume.original_filename, headers=common_headers)
+    size = path.stat().st_size
+    selected_range = parse_byte_range(range_header, size)
+    if selected_range is None:
+        return JSONResponse(status_code=416, content={'detail': 'Requested byte range is not satisfiable.'}, headers={**common_headers, 'Content-Range': f'bytes */{size}'})
+    start, end = selected_range
+    content = await asyncio.to_thread(read_file_range, path, start, end)
+    return Response(
+        status_code=206,
+        content=content,
+        headers={**common_headers, 'Content-Range': f'bytes {start}-{end}/{size}', 'Content-Length': str(len(content)), 'Content-Type': resume.mime_type},
+    )
 
 
 @app.post('/api/v1/roles')
