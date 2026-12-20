@@ -32,6 +32,7 @@
 - Added Clients screen regression coverage for initial detail loading, filtering, creation, deletion confirmation and recoverable API errors; frontend baseline is now 78 passing tests.
 - Added Daily HR Command Centre regression coverage for metrics, task completion, scheduled interviews and recoverable load errors; frontend baseline is now 81 passing tests.
 - Added role workflow regression coverage for status updates and explainable matching output; frontend baseline is now 82 passing tests.
+- Added role and candidate creation workflow regression coverage; frontend baseline is now 83 passing tests.
 - Added accessible names to candidate search, status, assignment, interview date, comments and history controls in the candidate database table.
 - Expanded the Oracle authorization matrix regression tests to cover HR Executive attempts to create, update or delete clients as well as roles.
 - Added anonymous-access regression coverage for private candidate search and resume-content endpoints.

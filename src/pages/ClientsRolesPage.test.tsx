@@ -117,4 +117,19 @@ describe('client and role table keyboard interactions', () => {
     expect(screen.getByText('Missing: ATS')).toBeInTheDocument();
     expect(screen.getByText('Strong sourcing experience.')).toBeInTheDocument();
   });
+
+  it('creates a role and adds a candidate to the selected role', async () => {
+    render(<RolesPage clients={clients} roles={roles} candidates={candidates} actions={roleActions} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Add Role' }));
+    fireEvent.change(screen.getByLabelText('Job title'), { target: { value: 'Talent Partner' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save role' }));
+    await waitFor(() => expect(roleActions.createRole).toHaveBeenCalledWith(expect.objectContaining({ job_title: 'Talent Partner', client_id: 'client-1' })));
+
+    fireEvent.click(screen.getByRole('row', { name: /Account Manager/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }));
+    fireEvent.change(screen.getByLabelText('Candidate name'), { target: { value: 'Candidate Two' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save candidate' }));
+    await waitFor(() => expect(roleActions.createCandidate).toHaveBeenCalledWith(expect.objectContaining({ role_id: 'role-2', candidate_name: 'Candidate Two', status: 'Pending' })));
+  });
 });
