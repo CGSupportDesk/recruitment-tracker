@@ -1190,11 +1190,12 @@ async def update_task(task_id: UUID, payload: TaskUpdate, claims: dict = Depends
 
 
 @app.get('/api/v1/communications')
-async def list_communications(candidate_id: UUID | None = None, client_id: UUID | None = None, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> list[dict[str, object]]:
+async def list_communications(candidate_id: UUID | None = None, client_id: UUID | None = None, limit: int = Query(default=100, ge=1, le=500), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> list[dict[str, object]]:
     statement = select(Communication).outerjoin(Candidate, Communication.candidate_id == Candidate.id).order_by(Communication.contact_at.desc())
     if candidate_id: statement = statement.where(Communication.candidate_id == candidate_id)
     if client_id: statement = statement.where(Communication.client_id == client_id)
     statement = restrict_communication_scope(statement, Communication.client_id, claims)
+    statement = statement.limit(limit)
     return [serialize_communication(item) for item in (await db.execute(statement)).scalars().all()]
 
 

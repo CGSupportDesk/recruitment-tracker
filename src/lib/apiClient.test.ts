@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { apiFetch, deleteUser, fetchResumePreview, getResumePreviewUrl, login, resolveApiRouting, retryOracleResume, searchOracleCandidates, submitCareerApplication, updateUserPassword, uploadResume } from './apiClient';
+import { apiFetch, deleteUser, fetchOracleCommunications, fetchResumePreview, getResumePreviewUrl, login, resolveApiRouting, retryOracleResume, searchOracleCandidates, submitCareerApplication, updateUserPassword, uploadResume } from './apiClient';
 
 describe('apiClient', () => {
   beforeEach(() => {
@@ -68,6 +68,15 @@ describe('apiClient', () => {
 
   it('builds the protected PDF preview URL for PDF.js range loading', () => {
     expect(getResumePreviewUrl('resume 1')).toBe('/api/v1/resumes/resume%201/content');
+  });
+
+  it('passes the bounded communication history limit to the API', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => [] });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await fetchOracleCommunications({ limit: 100, client_id: 'client-1' });
+
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/v1/communications?client_id=client-1&limit=100');
   });
 
   it('stores the session token returned by login', async () => {

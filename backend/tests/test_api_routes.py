@@ -278,6 +278,15 @@ def test_create_communication_requires_candidate_or_client():
     assert response.json()['detail'] == 'A candidate or client is required.'
 
 
+def test_communication_history_limit_is_validated():
+    response = TestClient(app).get(
+        '/api/v1/communications?limit=0',
+        headers={'Authorization': f'Bearer {token("admin")}'},
+    )
+
+    assert response.status_code == 422
+
+
 def test_hr_lead_can_load_team_scope_without_access_to_full_user_management():
     class EmptyResult:
         def scalars(self):
