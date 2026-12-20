@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { handleApiError, type ApiResponse } from './_shared';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 function response() {
   return {
@@ -26,5 +28,14 @@ describe('legacy API error handling', () => {
 
     expect(res.status).toHaveBeenCalledWith(403);
     expect(res.json).toHaveBeenCalledWith({ error: 'Admin access required.' });
+  });
+});
+
+describe('legacy schema compatibility', () => {
+  it('adds the role fields required by explainable matching', () => {
+    const migration = readFileSync(resolve(process.cwd(), 'neon/migrations/202610120005_role_matching_fields.sql'), 'utf8');
+
+    expect(migration).toContain('add column if not exists required_skills text');
+    expect(migration).toContain('add column if not exists qualifications text');
   });
 });

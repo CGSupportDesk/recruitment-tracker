@@ -28,6 +28,7 @@
 - Added visible task-completion actions to the HR Executive and shared daily command-centre views, with live metric updates and recoverable API errors.
 - Added application `shared_date` migration `015` and mapped Oracle manual candidate dates/remarks so the role-side intake form no longer silently drops those fields.
 - Restricted HR Executive client and role list/aggregate reads to records connected to their assigned applications, closing an aggregate-data scope leak.
+- Added the missing Neon role-matching columns so the legacy-compatible role API can persist required skills and qualifications safely.
 - Added baseline security headers and a restrictive CSP to the Vercel frontend and Oracle Caddy API proxy configuration.
 
 ## 2026-12-20
