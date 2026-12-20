@@ -28,6 +28,7 @@ Last verified in this session:
 - HR can retry failed resume processing through the Oracle API after the worker/Redis dependency recovers.
 - The resume database now exposes the protected retry action and updates the candidate row to queued on success.
 - Resume retry now preserves the single-processing invariant by rejecting already-queued candidates.
+- Role creation and editing now persist and display required skills and qualifications through the frontend and both API paths, enabling the existing explainable matcher to use HR-entered criteria.
 - Frontend/API deployment configs now set CSP, clickjacking, MIME-sniffing, referrer and permissions policies; production header verification remains part of external staging QA.
 - Role-specific navigation and dashboards have been added for Admin, HR Lead and HR Executive.
 - HR Executive client/role writes and unassigned candidate deletion are now blocked server-side.

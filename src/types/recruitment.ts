@@ -25,7 +25,9 @@ export interface Role {
   budget: string | null;
   openings: number;
   experience_required: string | null;
+  required_skills: string | null;
   job_location: string | null;
+  qualifications: string | null;
   priority: RolePriority;
   role_status: RoleStatus;
   job_description: string | null;

@@ -135,7 +135,9 @@ export function RoleForm({ clients, role, defaultClientId, onSubmit, onDone }: R
     budget: '',
     openings: 1,
     experience_required: '',
+    required_skills: '',
     job_location: '',
+    qualifications: '',
     priority: 'Medium' as RolePriority,
     role_status: 'Open' as RoleStatus,
     job_description: '',
@@ -152,7 +154,9 @@ export function RoleForm({ clients, role, defaultClientId, onSubmit, onDone }: R
         budget: role.budget ?? '',
         openings: role.openings,
         experience_required: role.experience_required ?? '',
+        required_skills: role.required_skills ?? '',
         job_location: role.job_location ?? '',
+        qualifications: role.qualifications ?? '',
         priority: role.priority,
         role_status: role.role_status,
         job_description: role.job_description ?? '',
@@ -171,7 +175,9 @@ export function RoleForm({ clients, role, defaultClientId, onSubmit, onDone }: R
       openings: Number(form.openings) || 1,
       budget: form.budget || null,
       experience_required: form.experience_required || null,
+      required_skills: form.required_skills || null,
       job_location: form.job_location || null,
+      qualifications: form.qualifications || null,
       job_description: form.job_description || null,
       internal_notes: form.internal_notes || null,
     });
@@ -230,6 +236,14 @@ export function RoleForm({ clients, role, defaultClientId, onSubmit, onDone }: R
         <label>
           <span className="label">Location</span>
           <input className="field mt-1" value={form.job_location} onChange={(e) => setForm({ ...form, job_location: e.target.value })} />
+        </label>
+        <label>
+          <span className="label">Required skills</span>
+          <input className="field mt-1" placeholder="Python, SQL, React" value={form.required_skills} onChange={(e) => setForm({ ...form, required_skills: e.target.value })} />
+        </label>
+        <label>
+          <span className="label">Qualifications</span>
+          <input className="field mt-1" placeholder="B.Tech, AWS certification" value={form.qualifications} onChange={(e) => setForm({ ...form, qualifications: e.target.value })} />
         </label>
         <label>
           <span className="label">Priority</span>

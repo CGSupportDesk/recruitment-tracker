@@ -198,7 +198,9 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                 ['Budget', selectedRole.budget || '-'],
                 ['Openings', selectedRole.openings],
                 ['Experience', selectedRole.experience_required || '-'],
+                ['Skills', selectedRole.required_skills || '-'],
                 ['Location', selectedRole.job_location || '-'],
+                ['Qualifications', selectedRole.qualifications || '-'],
               ].map(([label, value]) => (
                 <div key={label} className="rounded-lg bg-slate-50 p-3">
                   <div className="label">{label}</div>

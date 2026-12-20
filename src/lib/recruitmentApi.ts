@@ -81,7 +81,7 @@ export async function deleteCandidateRecord(id: string) {
   await apiFetch(`/api/candidate?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
 }
 
-function toOracleRolePayload(payload: Partial<Omit<Role, 'id' | 'created_at' | 'updated_at'>>) {
+export function toOracleRolePayload(payload: Partial<Omit<Role, 'id' | 'created_at' | 'updated_at'>>) {
   const experience = payload.experience_required?.match(/\d+/)?.[0];
   return {
     client_id: payload.client_id,
@@ -90,9 +90,10 @@ function toOracleRolePayload(payload: Partial<Omit<Role, 'id' | 'created_at' | '
     budget: payload.budget,
     openings: payload.openings,
     priority: payload.priority,
-    required_skills: undefined,
+    required_skills: payload.required_skills,
     min_experience_years: experience ? Number(experience) : undefined,
     location: payload.job_location,
+    qualifications: payload.qualifications,
     description: payload.job_description,
     status: payload.role_status,
     internal_notes: payload.internal_notes,
