@@ -47,13 +47,13 @@ async def _process_resume(candidate_id: UUID, storage_key: str) -> None:
                 duplicate_filters.append(Candidate.phone_normalized == candidate.phone_normalized)
             duplicate = await session.scalar(select(Candidate).where(Candidate.id != candidate.id, or_(*duplicate_filters)).limit(1)) if duplicate_filters else None
             candidate.location = candidate.location or profile.location
-            candidate.skills = profile.skills
+            candidate.skills = candidate.skills or profile.skills
             candidate.experience_years = candidate.experience_years or profile.experience_years
-            candidate.job_titles = profile.job_titles
-            candidate.previous_companies = profile.previous_companies
-            candidate.education = profile.education
-            candidate.certifications = profile.certifications
-            candidate.keywords = profile.keywords
+            candidate.job_titles = candidate.job_titles or profile.job_titles
+            candidate.previous_companies = candidate.previous_companies or profile.previous_companies
+            candidate.education = candidate.education or profile.education
+            candidate.certifications = candidate.certifications or profile.certifications
+            candidate.keywords = candidate.keywords or profile.keywords
             candidate.extracted_text = profile.extracted_text
             warnings = list(profile.warnings)
             if duplicate:

@@ -101,6 +101,41 @@ def test_single_extracted_identifier_does_not_compare_missing_identity_fields(mo
     assert [event.event_type for event in session.events] == ['resume.extraction_complete']
 
 
+def test_resume_reprocessing_preserves_existing_reviewed_fields_when_extraction_is_missing(monkeypatch, tmp_path):
+    candidate = Candidate()
+    candidate.id = UUID('00000000-0000-0000-0000-000000000004')
+    candidate.skills = 'Python, PostgreSQL'
+    candidate.job_titles = 'Senior Engineer'
+    candidate.previous_companies = 'Acme Ltd'
+    candidate.education = 'B.Tech Computer Science'
+    candidate.certifications = 'AWS Certified Developer'
+    candidate.keywords = 'reviewed keyword set'
+    session = SuccessfulSession(candidate)
+    (tmp_path / 'candidate').mkdir()
+    (tmp_path / 'candidate' / 'original.pdf').write_bytes(b'placeholder')
+    profile = ExtractedProfile(
+        full_name=None, email=None, phone=None, location=None, skills=None,
+        experience_years=None, job_titles=None, previous_companies=None, education=None,
+        certifications=None, keywords=None, extracted_text='Unstructured resume text', warnings=['Skills could not be confidently identified.'],
+    )
+
+    monkeypatch.setattr(worker, 'session_factory', FakeSessionFactory(session))
+    monkeypatch.setattr(worker, 'get_settings', lambda: SimpleNamespace(resume_storage_root=str(tmp_path)))
+    monkeypatch.setattr(worker, 'extract_text', lambda _path: 'resume text')
+    monkeypatch.setattr(worker, 'build_profile', lambda _text: profile)
+
+    asyncio.run(worker._process_resume(candidate.id, 'candidate/original.pdf'))
+
+    assert candidate.skills == 'Python, PostgreSQL'
+    assert candidate.job_titles == 'Senior Engineer'
+    assert candidate.previous_companies == 'Acme Ltd'
+    assert candidate.education == 'B.Tech Computer Science'
+    assert candidate.certifications == 'AWS Certified Developer'
+    assert candidate.keywords == 'reviewed keyword set'
+    assert candidate.extracted_text == 'Unstructured resume text'
+    assert candidate.extraction_review_required is True
+
+
 def test_worker_rejects_resume_storage_path_traversal(monkeypatch):
     candidate = Candidate()
     candidate.id = UUID('00000000-0000-0000-0000-000000000003')
