@@ -1,0 +1,55 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import '@testing-library/jest-dom/vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { SettingsPage } from './SettingsPage';
+import type { AuthProfile, ManagedUser } from '../lib/apiClient';
+
+const mocks = vi.hoisted(() => ({
+  fetchUsers: vi.fn(),
+  updateUserPassword: vi.fn(),
+}));
+
+vi.mock('../lib/apiClient', () => ({
+  createUser: vi.fn(),
+  deleteUser: vi.fn(),
+  fetchUsers: mocks.fetchUsers,
+  logout: vi.fn(),
+  updateUserPassword: mocks.updateUserPassword,
+  usesOracleApi: true,
+}));
+
+const admin: AuthProfile = { id: 'admin-1', username: 'admin', full_name: 'Admin User', role: 'admin' };
+const users: ManagedUser[] = [
+  { id: admin.id, username: admin.username, full_name: 'Admin User', role: admin.role, created_at: '2026-10-01', updated_at: '2026-10-01' },
+  { id: 'exec-1', username: 'recruiter', full_name: 'Recruiter User', role: 'hr_executive', created_at: '2026-10-01', updated_at: '2026-10-01' },
+];
+
+describe('SettingsPage admin controls', () => {
+  afterEach(() => {
+    cleanup();
+    vi.clearAllMocks();
+  });
+
+  it('prevents self-delete while allowing admin password updates for managed users', async () => {
+    mocks.fetchUsers.mockResolvedValue({ users });
+    mocks.updateUserPassword.mockResolvedValue({ user: users[1] });
+    render(<SettingsPage profile={admin} onLogout={vi.fn()} />);
+
+    expect(await screen.findByText('Recruiter User')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Delete Admin User' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Delete Recruiter User' })).toBeEnabled();
+
+    fireEvent.change(screen.getByLabelText('New password for Recruiter User'), { target: { value: 'admin-set-password' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save password for Recruiter User' }));
+
+    expect(mocks.updateUserPassword).toHaveBeenCalledWith('exec-1', 'admin-set-password');
+    expect(await screen.findByText('Password updated for recruiter.')).toBeInTheDocument();
+  });
+
+  it('does not render admin user management for non-admin roles', () => {
+    render(<SettingsPage profile={{ ...admin, role: 'hr_lead' }} onLogout={vi.fn()} />);
+
+    expect(screen.queryByText('User management')).not.toBeInTheDocument();
+    expect(mocks.fetchUsers).not.toHaveBeenCalled();
+  });
+});

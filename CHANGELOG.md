@@ -27,6 +27,7 @@
 - Added a placement-page regression test for labeled creation controls and the empty state.
 - Added client/role keyboard-selection regression tests for Enter, Space, and record-specific action labels.
 - Added candidate-specific accessible names to inline role-detail controls.
+- Added admin-settings regression coverage for self-delete protection, password updates, and non-admin isolation.
 - Added a candidate timeline event when resume processing cannot be queued because the worker dependency is unavailable.
 - Hardened admin user creation so a concurrent duplicate-username insert is returned as a clear `409 Conflict` instead of an unhandled database error; added regression coverage.
 - Added private resume byte-range responses (`206 Partial Content`) with invalid-range handling (`416`) so PDF.js can request only the preview bytes it needs.
