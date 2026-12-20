@@ -726,7 +726,13 @@ async def public_career_upload(payload: PublicResumeUpload, _: None = Depends(pu
     db.add(candidate)
     await db.flush()
     upload = UploadFile(file=BytesIO(raw), filename=payload.filename, headers={'content-type': payload.content_type})
-    storage_key, _, size, mime_type = await save_resume(upload, candidate.id)
+    try:
+        storage_key, _, size, mime_type = await save_resume(upload, candidate.id)
+    except Exception:
+        rollback = getattr(db, 'rollback', None)
+        if callable(rollback):
+            await rollback()
+        raise
     try:
         resume = Resume(candidate_id=candidate.id, original_filename=payload.filename, storage_key=storage_key, mime_type=mime_type, size_bytes=size, fingerprint=fingerprint)
         db.add(resume); await db.flush(); await write_audit(db, None, 'resume.uploaded', 'resume', resume.id, {'source': 'career_portal', 'mime_type': mime_type})
@@ -822,7 +828,13 @@ async def upload_resume(upload: UploadFile = File(...), claims: dict = Depends(r
     candidate = Candidate(resume_fingerprint=fingerprint, extraction_status='queued', owner_id=UUID(claims['id']) if claims.get('role') == 'hr_executive' else None)
     db.add(candidate)
     await db.flush()
-    storage_key, _, size, mime_type = await save_resume(upload, candidate.id)
+    try:
+        storage_key, _, size, mime_type = await save_resume(upload, candidate.id)
+    except Exception:
+        rollback = getattr(db, 'rollback', None)
+        if callable(rollback):
+            await rollback()
+        raise
     try:
         resume = Resume(candidate_id=candidate.id, original_filename=filename, storage_key=storage_key, mime_type=mime_type, size_bytes=size, fingerprint=fingerprint)
         db.add(resume); await db.flush(); await write_audit(db, claims, 'resume.uploaded', 'resume', resume.id, {'mime_type': mime_type})

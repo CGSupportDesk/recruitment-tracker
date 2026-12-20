@@ -1169,6 +1169,41 @@ def test_resume_database_failure_removes_saved_artifact(monkeypatch, tmp_path):
     assert list(tmp_path.rglob('*')) == []
 
 
+def test_resume_storage_failure_rolls_back_flushed_candidate(monkeypatch):
+    from fastapi import UploadFile
+    from starlette.datastructures import Headers
+    from backend.app.main import upload_resume
+
+    rolled_back = []
+
+    async def failing_save_resume(_upload, _candidate_id):
+        raise OSError('resume volume unavailable')
+
+    monkeypatch.setattr('backend.app.main.save_resume', failing_save_resume)
+
+    class StorageFailureSession:
+        async def scalar(self, _statement):
+            return None
+
+        def add(self, _item):
+            return None
+
+        async def flush(self):
+            return None
+
+        async def rollback(self):
+            rolled_back.append(True)
+
+    with pytest.raises(OSError, match='resume volume unavailable'):
+        asyncio.run(upload_resume(
+            UploadFile(filename='resume.pdf', file=io.BytesIO(b'%PDF-1.7 sample'), headers=Headers({'content-type': 'application/pdf'})),
+            {'id': '00000000-0000-0000-0000-000000000001', 'role': 'admin'},
+            StorageFailureSession(),
+        ))
+
+    assert rolled_back == [True]
+
+
 def test_resume_queue_failure_marks_candidate_for_review(monkeypatch):
     from fastapi import HTTPException
     from backend.app.main import enqueue_resume_processing, process_resume

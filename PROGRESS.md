@@ -7,7 +7,7 @@ Last verified in this session:
 - React/Vite frontend builds successfully.
 - ESLint passes.
 - Python backend modules compile.
-- Current local regression baseline: 65 frontend tests and 159 backend tests passing.
+- Current local regression baseline: 65 frontend tests and 160 backend tests passing.
 - Existing internal Vercel API routes cover Neon-backed clients, roles, candidates, attendance, auth and user administration.
 - Oracle backend contains queued PDF/DOCX extraction, full-text/trigram search, matching, submissions, tasks and communications.
 - Career hostname routing and Oracle public career endpoints have been added.
@@ -34,6 +34,7 @@ Last verified in this session:
 - Re-ran Playwright browser smoke against the local Vite app after startup-state changes: desktop and 375x812 mobile unavailable states rendered with zero console errors.
 - Resume intake now removes saved private artifacts when database persistence fails, while preserving committed files for queue-failure retry; cleanup/path-containment regression coverage was added.
 - Bulk resume intake now isolates unexpected per-file failures, reports a retryable error, and continues processing the remaining bounded batch.
+- Resume storage failures now roll back the flushed candidate transaction before bulk intake continues, preventing incomplete candidate rows from leaking into later uploads.
 - Oracle authorization regression coverage now includes HR Executive client and role administration denials.
 - Anonymous requests to candidate search and private resume content are explicitly covered.
 - Production-host routing now takes precedence over any stale configured API base URL, preventing hosted portals from silently returning to a legacy or incorrect backend.
