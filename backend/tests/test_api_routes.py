@@ -363,6 +363,32 @@ def test_placement_rejects_client_that_does_not_match_role():
     assert response.json()['detail'] == 'The selected client does not match the role.'
 
 
+def test_role_delete_rejects_linked_placement_history():
+    from backend.app.models import Placement, Role
+
+    role_id = UUID('00000000-0000-0000-0000-000000000045')
+    role = Role(id=role_id, title='Recruiter')
+
+    class FakeSession:
+        async def get(self, model, _id):
+            return role if model is Role else None
+
+        async def scalar(self, statement):
+            return 1 if 'placements' in str(statement) else 0
+
+    async def role_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = role_database
+    try:
+        response = TestClient(app).delete(f'/api/v1/roles/{role_id}', headers={'Authorization': f'Bearer {token("admin")}'})
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 409
+    assert 'placements' in response.json()['detail']
+
+
 def test_candidate_profile_edit_rejects_duplicate_email_or_phone():
     from backend.app.models import Candidate
 

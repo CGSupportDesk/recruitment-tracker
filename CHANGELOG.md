@@ -33,6 +33,7 @@
 - Closed an Oracle communication-history scope gap: HR Executives can now access client-only notes only for clients linked to their assigned roles.
 - Restricted HR Executive task creation to visible candidates, roles and clients instead of allowing arbitrary unlinked task references.
 - Added placement integrity validation so the selected client must match the role's client before a placement is recorded.
+- Protected recruitment history by blocking role-client moves after applications/submissions and role deletion while placements exist.
 - Added the missing Neon role-matching columns so the legacy-compatible role API can persist required skills and qualifications safely.
 - Added baseline security headers and a restrictive CSP to the Vercel frontend and Oracle Caddy API proxy configuration.
 

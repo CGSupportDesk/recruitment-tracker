@@ -903,6 +903,11 @@ async def update_role(role_id: UUID, payload: RoleUpdate, claims: dict = Depends
     fields = payload.model_dump(exclude_unset=True)
     if fields.get('client_id') and await db.get(Client, fields['client_id']) is None:
         raise HTTPException(status_code=400, detail='Client not found.')
+    if fields.get('client_id') and fields['client_id'] != role.client_id:
+        linked_applications = await db.scalar(select(func.count()).select_from(Application).where(Application.role_id == role_id)) or 0
+        linked_submissions = await db.scalar(select(func.count()).select_from(ClientSubmission).where(ClientSubmission.role_id == role_id)) or 0
+        if linked_applications or linked_submissions:
+            raise HTTPException(status_code=409, detail='A role with application or client-submission history cannot be moved to another client.')
     if fields.get('status') in {'Filled', 'Closed', 'Cancelled'} and 'completion_date' not in fields:
         fields['completion_date'] = datetime.now(timezone.utc).date()
     if fields.get('status') in {'Open', 'In Progress', 'On Hold'}:
@@ -924,8 +929,9 @@ async def delete_role(role_id: UUID, claims: dict = Depends(require_hr), db: Asy
         raise HTTPException(status_code=404, detail='Role not found.')
     linked_applications = await db.scalar(select(func.count()).select_from(Application).where(Application.role_id == role_id)) or 0
     linked_submissions = await db.scalar(select(func.count()).select_from(ClientSubmission).where(ClientSubmission.role_id == role_id)) or 0
-    if linked_applications or linked_submissions:
-        raise HTTPException(status_code=409, detail='A role with applications or client submissions cannot be deleted.')
+    linked_placements = await db.scalar(select(func.count()).select_from(Placement).where(Placement.role_id == role_id)) or 0
+    if linked_applications or linked_submissions or linked_placements:
+        raise HTTPException(status_code=409, detail='A role with applications, client submissions or placements cannot be deleted.')
     await db.delete(role)
     await write_audit(db, claims, 'role.deleted', 'role', role_id)
     await db.commit()
