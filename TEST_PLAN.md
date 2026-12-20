@@ -14,6 +14,7 @@
 - `npm audit --omit=dev --audit-level=high` and `pip-audit -r backend/requirements.txt` (plus the CI development-dependency audit)
 - Playwright CLI smoke: local Vite app loads `/` and renders the configured/setup state without application console errors; the latest post-build startup smoke reported 0 errors and 0 warnings, while mobile (375x812), desktop (1440x900), and authenticated staging journeys remain pending for a configured staging environment.
 - `python backend/scripts/load_search.py` provides an explicit-token staging benchmark and enforces the p95 indexed-search target.
+- Operational guard smoke: `bash -n` passes for all Oracle backup/verification/restore scripts; backup refuses missing credentials, restore refuses non-`STAGING_ONLY`, and the search benchmark refuses absent explicit staging credentials. No staging restore or benchmark was executed.
 
 These checks are also defined in `.github/workflows/ci.yml` and run on pushes and pull requests targeting `main`. CI installs `backend/requirements-dev.txt`; the production image installs only `backend/requirements.txt`.
 
