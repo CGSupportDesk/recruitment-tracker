@@ -45,4 +45,13 @@ describe('legacy schema compatibility', () => {
     expect(source).toContain("where c.id in (select r.client_id from public.roles r join public.candidate_submissions cs on cs.role_id = r.id where cs.assigned_to = $1)");
     expect(source).toContain("where r.id in (select cs.role_id from public.candidate_submissions cs where cs.assigned_to = $1)");
   });
+
+  it('keeps the legacy public careers fallback privacy-compatible with Oracle', () => {
+    const source = readFileSync(resolve(process.cwd(), 'api/careers.ts'), 'utf8');
+
+    expect(source).toContain("'Confidential client' as client_name");
+    expect(source).toContain('r.required_skills');
+    expect(source).toContain('r.qualifications');
+    expect(source).not.toContain('c.client_name from public.roles');
+  });
 });
