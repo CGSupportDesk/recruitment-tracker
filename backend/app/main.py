@@ -319,14 +319,21 @@ async def retention_audit(_: dict = Depends(require_admin), db: AsyncSession = D
         func.coalesce(application_latest.c.last_application_at, Candidate.updated_at),
         func.coalesce(communication_latest.c.last_contact_at, Candidate.updated_at),
     )
-    rows = list((await db.execute(select(Candidate.id, latest_activity.label('last_activity_at')).outerjoin(event_latest, event_latest.c.candidate_id == Candidate.id).outerjoin(application_latest, application_latest.c.candidate_id == Candidate.id).outerjoin(communication_latest, communication_latest.c.candidate_id == Candidate.id))).all())
+    retention_counts = (await db.execute(
+        select(
+            func.count(Candidate.id).label('candidate_count'),
+            func.count(Candidate.id).filter(latest_activity < cutoff).label('stale_candidate_count'),
+        )
+        .outerjoin(event_latest, event_latest.c.candidate_id == Candidate.id)
+        .outerjoin(application_latest, application_latest.c.candidate_id == Candidate.id)
+        .outerjoin(communication_latest, communication_latest.c.candidate_id == Candidate.id)
+    )).one()
     resume_bytes = int(await db.scalar(select(func.coalesce(func.sum(Resume.size_bytes), 0))) or 0)
-    stale = [row for row in rows if row.last_activity_at < cutoff]
     return {
         'retention_days': settings.candidate_retention_days,
         'cutoff_at': cutoff,
-        'candidate_count': len(rows),
-        'stale_candidate_count': len(stale),
+        'candidate_count': int(retention_counts.candidate_count or 0),
+        'stale_candidate_count': int(retention_counts.stale_candidate_count or 0),
         'resume_bytes': resume_bytes,
         'action': 'review_only',
         'deletion_enabled': False,

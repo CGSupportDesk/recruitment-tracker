@@ -16,7 +16,7 @@ This matrix records what is verified in the current repository and what still re
 | Reports, placements, revenue and invoice tracking | Oracle models/API, report filter/export coverage, placement create/update UI coverage and frontend pages | Verified locally; data-volume testing pending |
 | Private resume preview | Authenticated endpoint, path containment, byte ranges and PDF.js integration | Verified locally |
 | Security headers and dependency audit | `vercel.json`, Caddyfile, active-staff/session-version validation, protected-GET auth matrix, npm audit and pip-audit with no findings | Verified locally; hosted header check pending |
-| Data privacy and retention | Admin-only read-only retention audit API and panel, configurable `CANDIDATE_RETENTION_DAYS`, no automatic deletion | Partially verified; policy/legal hold approval still required |
+| Data privacy and retention | Admin-only read-only retention audit API and panel, PostgreSQL-aggregated stale counts, configurable `CANDIDATE_RETENTION_DAYS`, no automatic deletion | Partially verified; policy/legal hold approval still required |
 | Cutover write safety | Explicit maintenance confirmation, distinct source/target validation, canonical backup/restore paths and focused policy tests | Verified locally; controlled migration still pending |
 | Responsive/accessibility behavior | Desktop/mobile startup smoke and critical control labels | Partial; authenticated keyboard/cross-browser QA pending |
 | Oracle as single production source of truth | Oracle architecture, migrations, hosted-domain routing and production fail-closed guards on legacy Vercel handlers | Incomplete; controlled migration pending |

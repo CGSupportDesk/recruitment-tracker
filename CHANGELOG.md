@@ -17,6 +17,7 @@
 - Hardened backup resume archive verification to reject special filesystem members; backend baseline is now 165 passing tests.
 - Bounded primary staff, application, client, role, submission, placement, notification and command-centre list reads to protect database and API response performance; backend baseline is now 166 passing tests.
 - Bounded and ordered public career-role listings to protect public response size; backend baseline is now 167 passing tests.
+- Optimized the admin retention audit to aggregate candidate counts in PostgreSQL, avoiding per-candidate activity materialization.
 - Added accessible names to candidate search, status, assignment, interview date, comments and history controls in the candidate database table.
 - Expanded the Oracle authorization matrix regression tests to cover HR Executive attempts to create, update or delete clients as well as roles.
 - Added anonymous-access regression coverage for private candidate search and resume-content endpoints.

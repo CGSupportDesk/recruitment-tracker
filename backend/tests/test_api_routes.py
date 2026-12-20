@@ -301,11 +301,8 @@ def test_admin_retention_audit_reports_stale_candidates_and_storage():
     from types import SimpleNamespace
 
     class Result:
-        def all(self):
-            return [
-                SimpleNamespace(last_activity_at=datetime.now(timezone.utc) - timedelta(days=800)),
-                SimpleNamespace(last_activity_at=datetime.now(timezone.utc)),
-            ]
+        def one(self):
+            return SimpleNamespace(candidate_count=2, stale_candidate_count=1)
 
     class FakeSession:
         async def execute(self, _statement):
