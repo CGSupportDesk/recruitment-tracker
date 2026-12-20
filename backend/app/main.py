@@ -974,7 +974,10 @@ async def create_client_submission(payload: ClientSubmissionCreate, claims: dict
         resume = await db.get(Resume, payload.resume_id)
         if resume is None or resume.candidate_id != payload.candidate_id:
             raise HTTPException(status_code=400, detail='The selected resume does not belong to this candidate.')
-    submission = ClientSubmission(**payload.model_dump(), submitted_by=UUID(claims['id']))
+    submission_values = payload.model_dump()
+    if submission_values.get('client_id') is None and role.client_id is not None:
+        submission_values['client_id'] = role.client_id
+    submission = ClientSubmission(**submission_values, submitted_by=UUID(claims['id']))
     db.add(submission); await db.flush(); await record_candidate_event(db, payload.candidate_id, 'client_submission.created', {'submission_id': submission.id, 'role_id': payload.role_id}, claims); await write_audit(db, claims, 'client_submission.created', 'client_submission', submission.id, {'candidate_id': str(payload.candidate_id), 'role_id': str(payload.role_id)})
     try:
         await db.commit()
@@ -1068,7 +1071,10 @@ async def create_placement(payload: PlacementCreate, claims: dict = Depends(requ
             raise HTTPException(status_code=400, detail='The selected client does not match the role.')
     if await db.scalar(select(Placement).where(Placement.candidate_id == payload.candidate_id, Placement.role_id == payload.role_id)) is not None:
         raise HTTPException(status_code=409, detail='A placement record already exists for this candidate and role.')
-    placement = Placement(**payload.model_dump(), created_by=UUID(claims['id']))
+    placement_values = payload.model_dump()
+    if placement_values.get('client_id') is None and role.client_id is not None:
+        placement_values['client_id'] = role.client_id
+    placement = Placement(**placement_values, created_by=UUID(claims['id']))
     db.add(placement)
     await db.flush()
     await write_audit(db, claims, 'placement.created', 'placement', placement.id, {'candidate_id': str(payload.candidate_id), 'role_id': str(payload.role_id), 'status': payload.status})

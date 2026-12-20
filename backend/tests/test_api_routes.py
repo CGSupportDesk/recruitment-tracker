@@ -454,6 +454,98 @@ def test_hr_executive_cannot_submit_visible_candidate_to_unassigned_role():
     assert response.json()['detail'] == 'You do not have access to this role.'
 
 
+def test_submission_inherits_role_client_when_client_is_omitted():
+    from backend.app.models import Candidate, ClientSubmission, Role
+
+    candidate_id = UUID('00000000-0000-0000-0000-000000000050')
+    role_id = UUID('00000000-0000-0000-0000-000000000051')
+    client_id = UUID('00000000-0000-0000-0000-000000000052')
+    candidate = Candidate(id=candidate_id, resume_fingerprint='4' * 64)
+    role = Role(id=role_id, client_id=client_id, title='Recruiter')
+    added = []
+
+    class FakeSession:
+        async def scalar(self, _statement):
+            return candidate
+
+        async def get(self, model, _id):
+            return role if model is Role else None
+
+        def add(self, item):
+            added.append(item)
+
+        async def flush(self):
+            return None
+
+        async def commit(self):
+            return None
+
+    async def submission_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = submission_database
+    try:
+        response = TestClient(app).post(
+            '/api/v1/client-submissions',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            json={'candidate_id': str(candidate_id), 'role_id': str(role_id), 'candidate_summary': 'Candidate summary'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 200
+    assert next(item for item in added if isinstance(item, ClientSubmission)).client_id == client_id
+
+
+def test_placement_inherits_role_client_when_client_is_omitted():
+    from backend.app.models import Candidate, Placement, Role
+
+    candidate_id = UUID('00000000-0000-0000-0000-000000000053')
+    role_id = UUID('00000000-0000-0000-0000-000000000054')
+    client_id = UUID('00000000-0000-0000-0000-000000000055')
+    candidate = Candidate(id=candidate_id, resume_fingerprint='5' * 64)
+    role = Role(id=role_id, client_id=client_id, title='Recruiter')
+    added = []
+    scalar_calls = 0
+
+    class FakeSession:
+        async def scalar(self, _statement):
+            nonlocal scalar_calls
+            scalar_calls += 1
+            return candidate if scalar_calls == 1 else None
+
+        async def get(self, model, _id):
+            return role if model is Role else None
+
+        def add(self, item):
+            added.append(item)
+
+        async def flush(self):
+            return None
+
+        async def commit(self):
+            return None
+
+        async def refresh(self, _item):
+            return None
+
+    async def placement_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = placement_database
+    try:
+        response = TestClient(app).post(
+            '/api/v1/placements',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            json={'candidate_id': str(candidate_id), 'role_id': str(role_id)},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 200
+    assert next(item for item in added if isinstance(item, Placement)).client_id == client_id
+
+
 def test_candidate_profile_edit_rejects_duplicate_email_or_phone():
     from backend.app.models import Candidate
 

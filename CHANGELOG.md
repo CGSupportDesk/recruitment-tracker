@@ -39,6 +39,7 @@
 - Added a DashboardPage regression test covering all four chart sections and six numeric label contracts.
 - Added role-specific navigation regression coverage for Admin, HR Lead and HR Executive menus, and separated navigation policy from the shell component for clean Fast Refresh checks.
 - Reverified local desktop/mobile browser smoke with zero console errors.
+- Normalized omitted client IDs on submissions and placements to the role's client, preserving complete client history.
 - Added the missing Neon role-matching columns so the legacy-compatible role API can persist required skills and qualifications safely.
 - Added baseline security headers and a restrictive CSP to the Vercel frontend and Oracle Caddy API proxy configuration.
 
