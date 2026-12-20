@@ -48,6 +48,7 @@ Last verified in this session:
 - Bounded communication-history reads to 100 records by default and 500 maximum, with frontend query-contract coverage.
 - Added a staff-payload regression check confirming password hashes and plaintext password fields are never returned.
 - Closed HR Executive placement client-scope leakage and added a regression test for unauthorized client attachment.
+- Added minimum-length validation for the JWT signing secret and kept the authorization test fixture production-like.
 - Client, role and Admin settings controls now expose accessible names for filters, status changes and user-password actions.
 - Admin self-delete and last-admin safeguards are covered by route tests.
 - Public career application token validation now has separate invalid, expired and candidate-binding regression coverage.

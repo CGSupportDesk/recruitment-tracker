@@ -1,7 +1,7 @@
 import os
 
 os.environ.setdefault('DATABASE_URL', 'postgresql+asyncpg://test:test@localhost/test')
-os.environ.setdefault('JWT_SECRET', 'test-secret')
+os.environ.setdefault('JWT_SECRET', 'test-secret-with-at-least-32-characters')
 import pytest
 from fastapi import HTTPException
 from sqlalchemy import select

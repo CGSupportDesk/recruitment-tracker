@@ -9,7 +9,7 @@ class Settings(BaseSettings):
 
     database_url: str = Field(alias='DATABASE_URL')
     redis_url: str = Field(default='redis://localhost:6379/0', alias='REDIS_URL')
-    jwt_secret: str = Field(alias='JWT_SECRET')
+    jwt_secret: str = Field(min_length=32, alias='JWT_SECRET')
     jwt_expiry_minutes: int = Field(default=480, ge=5, le=1440, alias='JWT_EXPIRY_MINUTES')
     resume_storage_root: str = Field(default='/var/lib/truhyre/resumes', alias='RESUME_STORAGE_ROOT')
     max_resume_bytes: int = Field(default=10 * 1024 * 1024, alias='MAX_RESUME_BYTES')
