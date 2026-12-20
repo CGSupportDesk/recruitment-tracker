@@ -31,6 +31,7 @@ export function ClientForm({ client, onSubmit, onDone }: ClientFormProps) {
     notes: '',
   });
   const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (client) {
@@ -49,19 +50,26 @@ export function ClientForm({ client, onSubmit, onDone }: ClientFormProps) {
   async function submit(event: FormEvent) {
     event.preventDefault();
     setSaving(true);
-    await onSubmit({
-      ...form,
-      contact_person: form.contact_person || null,
-      contact_email: form.contact_email || null,
-      contact_phone: form.contact_phone || null,
-      notes: form.notes || null,
-    });
-    setSaving(false);
-    onDone();
+    setError(null);
+    try {
+      await onSubmit({
+        ...form,
+        contact_person: form.contact_person || null,
+        contact_email: form.contact_email || null,
+        contact_phone: form.contact_phone || null,
+        notes: form.notes || null,
+      });
+      onDone();
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Unable to save client.');
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
     <form onSubmit={submit} className="grid gap-4">
+      {error && <p role="alert" className="rounded-md bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}
       <div className="grid gap-4 md:grid-cols-2">
         <label>
           <span className="label">Client name</span>
@@ -144,6 +152,7 @@ export function RoleForm({ clients, role, defaultClientId, onSubmit, onDone }: R
     internal_notes: '',
   });
   const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (role) {
@@ -170,23 +179,30 @@ export function RoleForm({ clients, role, defaultClientId, onSubmit, onDone }: R
   async function submit(event: FormEvent) {
     event.preventDefault();
     setSaving(true);
-    await onSubmit({
-      ...form,
-      openings: Number(form.openings) || 1,
-      budget: form.budget || null,
-      experience_required: form.experience_required || null,
-      required_skills: form.required_skills || null,
-      job_location: form.job_location || null,
-      qualifications: form.qualifications || null,
-      job_description: form.job_description || null,
-      internal_notes: form.internal_notes || null,
-    });
-    setSaving(false);
-    onDone();
+    setError(null);
+    try {
+      await onSubmit({
+        ...form,
+        openings: Number(form.openings) || 1,
+        budget: form.budget || null,
+        experience_required: form.experience_required || null,
+        required_skills: form.required_skills || null,
+        job_location: form.job_location || null,
+        qualifications: form.qualifications || null,
+        job_description: form.job_description || null,
+        internal_notes: form.internal_notes || null,
+      });
+      onDone();
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Unable to save role.');
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
     <form onSubmit={submit} className="grid gap-4">
+      {error && <p role="alert" className="rounded-md bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}
       <div className="grid gap-4 md:grid-cols-2">
         <label>
           <span className="label">Client</span>
@@ -298,21 +314,29 @@ export function CandidateForm({ candidate, onSubmit, onDone, roleId }: Candidate
     remarks: candidate?.remarks ?? '',
   });
   const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
     setSaving(true);
-    await onSubmit({
-      role_id: roleId,
-      ...form,
-      remarks: form.remarks || null,
-    });
-    setSaving(false);
-    onDone();
+    setError(null);
+    try {
+      await onSubmit({
+        role_id: roleId,
+        ...form,
+        remarks: form.remarks || null,
+      });
+      onDone();
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Unable to save candidate.');
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
     <form onSubmit={submit} className="grid gap-4">
+      {error && <p role="alert" className="rounded-md bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}
       <label>
         <span className="label">Candidate name</span>
         <input required className="field mt-1" value={form.candidate_name} onChange={(e) => setForm({ ...form, candidate_name: e.target.value })} />

@@ -4,7 +4,7 @@
 
 - `npm run lint`
 - `npm run build`
-- `npm test` (Vitest/jsdom API-client, role payload preservation for skills/qualifications, authenticated PDF preview URL/range contract and expired-session recovery, protected resume retry contract, Oracle readiness routing, legacy JWT mapping, LoginPage, role-dashboard failure-state and provider-aware setup coverage)
+- `npm test` (Vitest/jsdom API-client, role payload preservation for skills/qualifications, recoverable client-form API errors, authenticated PDF preview URL/range contract and expired-session recovery, protected resume retry contract, Oracle readiness routing, legacy JWT mapping, LoginPage, role-dashboard failure-state and provider-aware setup coverage)
 - `python -m compileall -q backend/app backend/scripts`
 - `python backend/scripts/apply_migrations.py --help`
 - `pytest backend/tests` (82 passing; includes expiring-token/auth rate limiting, migration/readiness validation, indexed applied-role search, search/bulk benchmark safety, bulk-upload count enforcement, PDF/DOCX content-signature validation, candidate profile duplicate-identity checks, worker identity/path/queue-failure safety and failure-state handling, HR resume retry and duplicate-queue prevention, search filter normalization, manual-application candidate deduplication, client-submission relationship validation, public career listing rate-limit enforcement, public application upload-token authorization, team-list scope coverage, private resume byte-range responses and an 11-case role-isolation matrix)
