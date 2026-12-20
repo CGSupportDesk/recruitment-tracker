@@ -23,6 +23,7 @@ Last verified in this session:
 - Resume extraction duplicate checks now build predicates only for non-empty extracted identifiers, and the worker test module now supplies its own required environment.
 - Backend CI now installs and runs `pip-audit` against development dependencies; local execution was not completed because the package-index lookup stalled.
 - GitHub read access was verified against `origin/main`; connector-based tree publication was denied with HTTP 403, so the local branch remains the authoritative verified snapshot.
+- Candidate table filters and per-row controls now expose explicit accessible names for screen readers and browser automation.
 - Resume worker storage paths are now resolved and constrained beneath the configured private resume root, with traversal regression coverage.
 - Resume upload dispatch failures no longer leave misleading queued records; the candidate is marked failed/review-required and the event is audited.
 - HR can retry failed resume processing through the Oracle API after the worker/Redis dependency recovers.
