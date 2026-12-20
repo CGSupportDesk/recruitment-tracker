@@ -7,7 +7,7 @@ describe('LoginPage', () => {
   afterEach(() => cleanup());
 
   beforeEach(() => {
-    localStorage.clear();
+    sessionStorage.clear();
     vi.restoreAllMocks();
   });
 

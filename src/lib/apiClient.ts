@@ -28,15 +28,15 @@ export interface AuthSession {
 }
 
 export function getStoredToken() {
-  return localStorage.getItem(tokenKey);
+  return typeof window === 'undefined' ? null : window.sessionStorage.getItem(tokenKey);
 }
 
 export function storeToken(token: string) {
-  localStorage.setItem(tokenKey, token);
+  window.sessionStorage.setItem(tokenKey, token);
 }
 
 export function clearToken() {
-  localStorage.removeItem(tokenKey);
+  if (typeof window !== 'undefined') window.sessionStorage.removeItem(tokenKey);
 }
 
 export async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> {

@@ -3,6 +3,7 @@ import { apiFetch, deleteUser, fetchOracleApplication, fetchOracleApplications, 
 
 describe('apiClient', () => {
   beforeEach(() => {
+    sessionStorage.clear();
     localStorage.clear();
     vi.restoreAllMocks();
   });
@@ -16,7 +17,7 @@ describe('apiClient', () => {
   });
 
   it('adds the stored bearer token and returns JSON responses', async () => {
-    localStorage.setItem('truhyre-session-token', 'session-token');
+    sessionStorage.setItem('truhyre-session-token', 'session-token');
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ status: 'ok' }) });
     vi.stubGlobal('fetch', fetchMock);
 
@@ -24,6 +25,17 @@ describe('apiClient', () => {
     expect(fetchMock).toHaveBeenCalledWith('/api/health', expect.objectContaining({ headers: expect.any(Headers) }));
     const requestHeaders = fetchMock.mock.calls[0][1].headers as Headers;
     expect(requestHeaders.get('Authorization')).toBe('Bearer session-token');
+  });
+
+  it('does not authenticate from persistent localStorage', async () => {
+    localStorage.setItem('truhyre-session-token', 'persistent-token');
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ status: 'ok' }) });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await apiFetch('/api/health');
+
+    const requestHeaders = fetchMock.mock.calls[0][1].headers as Headers;
+    expect(requestHeaders.get('Authorization')).toBeNull();
   });
 
   it('surfaces FastAPI validation details as a useful error', async () => {
@@ -36,7 +48,7 @@ describe('apiClient', () => {
   });
 
   it('clears an expired session and emits a session-expired event on 401', async () => {
-    localStorage.setItem('truhyre-session-token', 'expired-token');
+    sessionStorage.setItem('truhyre-session-token', 'expired-token');
     const fetchMock = vi.fn().mockResolvedValue({ ok: false, status: 401, json: async () => ({ detail: 'Invalid or expired session.' }) });
     const listener = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
@@ -44,13 +56,13 @@ describe('apiClient', () => {
 
     await expect(apiFetch('/api/v1/candidates/search')).rejects.toThrow('Invalid or expired session.');
 
-    expect(localStorage.getItem('truhyre-session-token')).toBeNull();
+    expect(sessionStorage.getItem('truhyre-session-token')).toBeNull();
     expect(listener).toHaveBeenCalledTimes(1);
     window.removeEventListener('truhyre-session-expired', listener);
   });
 
   it('applies expired-session recovery to protected PDF previews', async () => {
-    localStorage.setItem('truhyre-session-token', 'expired-token');
+    sessionStorage.setItem('truhyre-session-token', 'expired-token');
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
       ok: false,
       status: 401,
@@ -61,7 +73,7 @@ describe('apiClient', () => {
 
     await expect(fetchResumePreview('resume-1')).rejects.toThrow('Invalid or expired session.');
 
-    expect(localStorage.getItem('truhyre-session-token')).toBeNull();
+    expect(sessionStorage.getItem('truhyre-session-token')).toBeNull();
     expect(listener).toHaveBeenCalledTimes(1);
     window.removeEventListener('truhyre-session-expired', listener);
   });
@@ -126,7 +138,7 @@ describe('apiClient', () => {
     }));
 
     await expect(login('admin', 'password')).resolves.toMatchObject({ token: 'new-token' });
-    expect(localStorage.getItem('truhyre-session-token')).toBe('new-token');
+    expect(sessionStorage.getItem('truhyre-session-token')).toBe('new-token');
   });
 
   it('sends the signed career application token in the public application contract', async () => {
