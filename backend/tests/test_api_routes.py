@@ -215,6 +215,69 @@ def test_role_isolation_matrix_rejects_restricted_operations(method, path, role,
     assert response.json()['detail'] == detail
 
 
+def test_create_communication_persists_client_note_and_audit_event():
+    from backend.app.models import Communication
+
+    client_id = UUID('00000000-0000-0000-0000-000000000020')
+    communication_id = UUID('00000000-0000-0000-0000-000000000021')
+
+    class FakeSession:
+        def __init__(self):
+            self.added = []
+
+        def add(self, item):
+            self.added.append(item)
+
+        async def flush(self):
+            for item in self.added:
+                if isinstance(item, Communication):
+                    item.id = communication_id
+
+        async def commit(self):
+            return None
+
+        async def refresh(self, _item):
+            return None
+
+    database = FakeSession()
+
+    async def communication_database():
+        yield database
+
+    app.dependency_overrides[get_db] = communication_database
+    try:
+        response = TestClient(app).post(
+            '/api/v1/communications',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            json={
+                'client_id': str(client_id),
+                'channel': 'call',
+                'direction': 'outbound',
+                'summary': 'Discussed interview feedback with client.',
+                'external_reference': 'call-123',
+            },
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 200
+    assert response.json()['id'] == str(communication_id)
+    assert response.json()['client_id'] == str(client_id)
+    assert response.json()['channel'] == 'call'
+    assert any(item.__class__.__name__ == 'AuditEvent' for item in database.added)
+
+
+def test_create_communication_requires_candidate_or_client():
+    response = TestClient(app).post(
+        '/api/v1/communications',
+        headers={'Authorization': f'Bearer {token("admin")}'},
+        json={'channel': 'note', 'summary': 'Unlinked note'},
+    )
+
+    assert response.status_code == 400
+    assert response.json()['detail'] == 'A candidate or client is required.'
+
+
 def test_hr_lead_can_load_team_scope_without_access_to_full_user_management():
     class EmptyResult:
         def scalars(self):
