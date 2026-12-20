@@ -209,5 +209,6 @@
 - Added a staff-payload regression check confirming password hashes and plaintext password fields are never returned.
 - Closed HR Executive placement client-scope leakage and added a regression test for unauthorized client attachment.
 - Added minimum-length validation for the JWT signing secret.
+- Re-verified npm and Python dependency audits with no known vulnerabilities reported.
 - Updated the verified frontend regression baseline to 54 passing tests.
 

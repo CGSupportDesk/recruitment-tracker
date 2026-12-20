@@ -4,6 +4,7 @@
 
 - `npm run lint`
 - `npm run build`
+- Dependency audit: npm production dependencies and Python development dependencies currently report no known vulnerabilities.
 - `npm test` (Vitest/jsdom API-client, DashboardPage chart-label rendering, role-specific navigation policy and unauthenticated policy, header-search navigation interaction, same-route candidate search refresh, legacy Neon schema/privacy compatibility and aggregate scope, role payload preservation for skills/qualifications, recoverable client-form API errors, Executive command-centre task completion, authenticated PDF preview URL/range contract and expired-session recovery, protected resume retry contract, Oracle readiness routing, legacy JWT mapping, LoginPage, role-dashboard failure-state, provider-aware setup, placement-control accessibility, client/role keyboard interaction, inline candidate-control accessibility, admin settings role-isolation, attendance leave-validation/save workflow, communication history load/target validation/save workflow, bounded communication-history API query contract, career application submission/error/reset, Oracle career upload path, placement create/update workflow, Command Centre task-label, ReportsPage control/date-filter/CSV-export behavior, client-submission creation/duplicate/response, candidate pipeline update, and resume database review/retry/preview coverage; 55 tests passing)
 - `python -m compileall -q backend/app backend/scripts`
 - `python backend/scripts/apply_migrations.py --help`
