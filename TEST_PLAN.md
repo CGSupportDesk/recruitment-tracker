@@ -20,6 +20,7 @@
 - `npm audit --omit=dev --audit-level=high` and `pip-audit -r backend/requirements.txt` (plus the CI development-dependency audit)
 - Playwright CLI smoke: local Vite app loads `/` and renders the configured/setup or API-unavailable state without application console errors; latest desktop and mobile smoke at 375x812 pass, while authenticated staging journeys remain pending for a configured staging environment.
 - `python backend/scripts/load_search.py` provides an explicit-token staging benchmark and enforces the p95 indexed-search target.
+- Local CLI validation confirms both `load_search.py --help` and `load_bulk.py --help` are executable; no staging credentials or production endpoint were used.
 - Operational guard smoke: `bash -n` passes for all Oracle backup/verification/restore scripts; backup refuses missing credentials, restore refuses non-`STAGING_ONLY`, and the search benchmark refuses absent explicit staging credentials. No staging restore or benchmark was executed.
 - Latest operational guard run verified all four Oracle shell scripts with `bash -n`; refusal paths for missing backup credentials, invalid restore confirmation and missing backup directory passed. No staging restore or benchmark was executed.
 - Operational path safety: backup and restore canonicalize configured paths before any cleanup/extraction and reject broad or redirected roots.
