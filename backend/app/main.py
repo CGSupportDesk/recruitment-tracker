@@ -354,6 +354,29 @@ def serialize_client(client: Client) -> dict[str, object]:
     return {'id': client.id, 'client_name': client.client_name, 'onboarding_date': client.onboarding_date, 'contact_person': client.contact_person, 'contact_email': client.contact_email, 'contact_phone': client.contact_phone, 'client_status': client.client_status, 'notes': client.notes, 'created_at': client.created_at, 'updated_at': client.updated_at}
 
 
+def career_application_token(candidate: Candidate) -> str:
+    return jwt.encode(
+        {
+            'sub': str(candidate.id),
+            'fingerprint': candidate.resume_fingerprint,
+            'purpose': 'career_application',
+            'exp': datetime.now(timezone.utc) + timedelta(minutes=30),
+        },
+        settings.jwt_secret,
+        algorithm='HS256',
+    )
+
+
+def verify_career_application_token(payload: PublicApplicationCreate) -> dict[str, object]:
+    try:
+        claims = jwt.decode(payload.application_token, settings.jwt_secret, algorithms=['HS256'])
+    except jwt.PyJWTError as exc:
+        raise HTTPException(status_code=400, detail='The resume upload token is invalid or expired.') from exc
+    if claims.get('purpose') != 'career_application' or claims.get('sub') != str(payload.candidate_id):
+        raise HTTPException(status_code=400, detail='The application is not linked to this resume upload.')
+    return claims
+
+
 @app.get('/api/v1/clients')
 async def list_clients(_: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
     clients = list((await db.execute(select(Client).order_by(Client.onboarding_date.desc(), Client.client_name.asc()))).scalars().all())
@@ -468,12 +491,15 @@ async def public_career_roles(db: AsyncSession = Depends(get_db)) -> dict[str, l
 
 @app.post('/api/careers')
 async def public_career_application(payload: PublicApplicationCreate, _: None = Depends(public_career_rate_limit), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    token_claims = verify_career_application_token(payload)
     role = await db.get(Role, payload.role_id)
     candidate = await db.get(Candidate, payload.candidate_id)
     if role is None or role.status not in {'Open', 'In Progress'}:
         raise HTTPException(status_code=400, detail='That role is no longer accepting applications.')
     if candidate is None:
         raise HTTPException(status_code=400, detail='Resume upload could not be linked to a candidate profile.')
+    if token_claims.get('fingerprint') != candidate.resume_fingerprint:
+        raise HTTPException(status_code=400, detail='The application is not linked to this resume upload.')
     existing_application = await db.scalar(select(Application).where(Application.candidate_id == candidate.id, Application.role_id == role.id))
     if existing_application is not None:
         raise HTTPException(status_code=409, detail='This candidate has already applied for this role.')
@@ -511,7 +537,7 @@ async def public_career_upload(payload: PublicResumeUpload, _: None = Depends(pu
     fingerprint = hashlib.sha256(raw).hexdigest()
     existing = await db.scalar(select(Candidate).where(Candidate.resume_fingerprint == fingerprint))
     if existing:
-        return {'url': f'{settings.api_public_url}/api/v1/candidates/{existing.id}', 'candidate_id': existing.id, 'duplicate': True}
+        return {'url': f'{settings.api_public_url}/api/v1/candidates/{existing.id}', 'candidate_id': existing.id, 'application_token': career_application_token(existing), 'duplicate': True}
     candidate = Candidate(resume_fingerprint=fingerprint, extraction_status='queued')
     db.add(candidate)
     await db.flush()
@@ -521,7 +547,7 @@ async def public_career_upload(payload: PublicResumeUpload, _: None = Depends(pu
     db.add(resume); await db.flush(); await write_audit(db, None, 'resume.uploaded', 'resume', resume.id, {'source': 'career_portal', 'mime_type': mime_type})
     await db.commit()
     process_resume.delay(str(candidate.id), storage_key)
-    return {'url': f'{settings.api_public_url}/api/v1/candidates/{candidate.id}', 'candidate_id': candidate.id, 'duplicate': False}
+    return {'url': f'{settings.api_public_url}/api/v1/candidates/{candidate.id}', 'candidate_id': candidate.id, 'application_token': career_application_token(candidate), 'duplicate': False}
 
 
 @app.get('/api/v1/candidates/search', response_model=SearchResponse)

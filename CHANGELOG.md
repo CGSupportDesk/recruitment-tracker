@@ -55,3 +55,4 @@
 - Expanded Neon-to-Oracle preflight coverage to the complete production schema.
 - Hardened public career resume intake by validating filename/type before decoding and rejecting oversized base64 payloads before decode allocation.
 - Prevented oversized candidate CSV imports from being silently truncated at the configured upload boundary.
+- Bound public career applications to short-lived signed resume-upload tokens, preventing client-supplied candidate IDs from changing unrelated profiles.

@@ -105,3 +105,45 @@ def test_candidate_csv_import_rejects_oversized_file_without_truncating():
 
     assert response.status_code == 413
     assert response.json()['detail'] == 'CSV import exceeds the configured size limit.'
+
+
+def test_public_application_rejects_invalid_upload_token_before_database_access():
+    response = TestClient(app).post(
+        '/api/careers',
+        json={
+            'role_id': '00000000-0000-0000-0000-000000000001',
+            'candidate_id': '00000000-0000-0000-0000-000000000002',
+            'application_token': 'invalid-upload-token-that-is-long-enough',
+            'candidate_name': 'Candidate',
+            'candidate_email': 'candidate@example.com',
+            'candidate_phone': '1234567890',
+            'resume_url': 'https://api.example.test/resume',
+        },
+    )
+
+    assert response.status_code == 400
+    assert response.json()['detail'] == 'The resume upload token is invalid or expired.'
+
+
+def test_public_application_rejects_token_for_a_different_candidate():
+    from backend.app.main import career_application_token
+    from backend.app.models import Candidate
+
+    candidate = Candidate(resume_fingerprint='a' * 64)
+    candidate.id = '00000000-0000-0000-0000-000000000001'
+    application_token = career_application_token(candidate)
+    response = TestClient(app).post(
+        '/api/careers',
+        json={
+            'role_id': '00000000-0000-0000-0000-000000000001',
+            'candidate_id': '00000000-0000-0000-0000-000000000002',
+            'application_token': application_token,
+            'candidate_name': 'Candidate',
+            'candidate_email': 'candidate@example.com',
+            'candidate_phone': '1234567890',
+            'resume_url': 'https://api.example.test/resume',
+        },
+    )
+
+    assert response.status_code == 400
+    assert response.json()['detail'] == 'The application is not linked to this resume upload.'

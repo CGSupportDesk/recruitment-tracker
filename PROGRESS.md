@@ -68,6 +68,7 @@ Last verified in this session:
 - Expanded the read-only cutover preflight to inventory every Oracle production table and report missing target tables explicitly.
 - Added public resume upload regression coverage for pre-decode encoded-size rejection and filename/type validation; backend suite is now 29 passing.
 - Added a bounded CSV import read and regression coverage so oversized imports return 413 instead of being silently truncated.
+- Added short-lived signed resume-upload tokens and frontend integration so public applications cannot rely on an untrusted candidate ID alone; backend suite is now 32 passing.
 
 ## Latest commits
 

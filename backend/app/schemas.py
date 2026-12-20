@@ -196,6 +196,7 @@ class CommunicationCreate(BaseModel):
 class PublicApplicationCreate(BaseModel):
     role_id: UUID
     candidate_id: UUID
+    application_token: str = Field(min_length=20, max_length=2048)
     candidate_name: str = Field(min_length=1, max_length=255)
     candidate_email: EmailStr
     candidate_phone: str = Field(min_length=1, max_length=64)

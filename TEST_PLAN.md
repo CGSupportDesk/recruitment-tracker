@@ -5,7 +5,7 @@
 - `npm run lint`
 - `npm run build`
 - `python -m compileall -q backend/app`
-- `pytest backend/tests` (30 passing; includes pre-decode public upload and bounded CSV import guards)
+- `pytest backend/tests` (32 passing; includes bounded imports and public application upload-token authorization)
 - `git diff --check`
 - `npm audit --omit=dev --audit-level=high` and `pip-audit -r backend/requirements-dev.txt`
 - Playwright CLI smoke: local Vite app loads `/` and renders the configured/setup state without application console errors; mobile (375x812) and desktop (1440x900) viewports reported no horizontal overflow.
@@ -29,6 +29,7 @@ These checks are also defined in `.github/workflows/ci.yml` and run on pushes an
 - HR Lead assignment and attendance scope.
 - HR Executive assigned-only candidate/task scope.
 - Public career upload validation, duplicate fingerprint handling and application linking.
+- Public application token expiry and candidate-binding validation.
 - Private resume response and byte-range/PDF preview behavior.
 - Transaction rollback on failed application/submission.
 

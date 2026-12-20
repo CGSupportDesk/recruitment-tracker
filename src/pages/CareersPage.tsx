@@ -20,7 +20,8 @@ export function CareersPage() {
     setBusy(true); setError(null); setMessage(null);
     try {
       const uploaded = await uploadResume(resume);
-      await submitCareerApplication({ ...form, resume_url: uploaded.url, candidate_id: uploaded.candidate_id });
+      if (!uploaded.candidate_id) throw new Error('Resume upload did not return a candidate link.');
+      await submitCareerApplication({ ...form, resume_url: uploaded.url, candidate_id: uploaded.candidate_id, application_token: uploaded.application_token });
       setMessage('Application received. Thank you — the recruitment team will review it shortly.');
       setForm({ role_id: roles[0]?.id || '', candidate_name: '', candidate_email: '', candidate_phone: '' }); setResume(null);
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to submit application.'); } finally { setBusy(false); }

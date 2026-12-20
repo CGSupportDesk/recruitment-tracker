@@ -230,10 +230,10 @@ export async function uploadResume(file: File) {
     reader.readAsDataURL(file);
   });
   const uploadPath = isCareerPortal ? '/api/careers/upload' : '/api/careers?upload=1';
-  return apiFetch<{ url: string; candidate_id?: string }>(uploadPath, { method: 'POST', body: JSON.stringify({ filename: file.name, content_type: file.type, data }) });
+  return apiFetch<{ url: string; candidate_id?: string; application_token: string }>(uploadPath, { method: 'POST', body: JSON.stringify({ filename: file.name, content_type: file.type, data }) });
 }
 
-export async function submitCareerApplication(payload: { role_id: string; candidate_name: string; candidate_email: string; candidate_phone: string; resume_url: string; candidate_id?: string }) {
+export async function submitCareerApplication(payload: { role_id: string; candidate_name: string; candidate_email: string; candidate_phone: string; resume_url: string; candidate_id?: string; application_token: string }) {
   return apiFetch('/api/careers', { method: 'POST', body: JSON.stringify(payload) });
 }
 
