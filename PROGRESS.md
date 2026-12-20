@@ -57,6 +57,7 @@ Last verified in this session:
 - Cutover staff migration now requires an explicit `CUTOVER_CONFIRM=APPROVED_MAINTENANCE` token; dry-run remains write-free and the confirmation helper has regression coverage.
 - Cutover staff migration now also rejects identical source/target database endpoints before opening connections.
 - Backup verification now rejects resume archives containing absolute or parent-directory members before any restore extraction.
+- Backup verification also rejects symlink and hardlink resume archive members using tar metadata inspection.
 - Re-ran the Playwright local startup smoke after the latest build; the setup screen rendered at desktop defaults with zero browser errors or warnings, and the temporary dev server was stopped cleanly.
 - The test plan now explicitly includes interrupted/oversized private resume cleanup as a storage acceptance criterion.
 - Resume queue outages now also record `resume.processing_queue_failed` in candidate history before returning the recoverable 503 response.

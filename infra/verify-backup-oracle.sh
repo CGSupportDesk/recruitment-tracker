@@ -17,8 +17,21 @@ done
 
 (cd "${BACKUP_DIR}" && sha256sum --check SHA256SUMS)
 pg_restore --list "${BACKUP_DIR}/database.dump" >/dev/null
-if ! tar --list --gzip --file="${BACKUP_DIR}/resumes.tar.gz" | awk '$0 ~ /^\// || $0 ~ /(^|\/)\.\.(\/|$)/ { print "Unsafe archive member: " $0 > "/dev/stderr"; bad = 1 } END { exit bad }'; then
-  printf 'Resume archive contains an absolute or parent-directory path.\n' >&2
+if ! python3 - "${BACKUP_DIR}/resumes.tar.gz" <<'PY'
+import sys
+import tarfile
+from pathlib import PurePosixPath
+
+archive_path = sys.argv[1]
+with tarfile.open(archive_path, mode='r:gz') as archive:
+    for member in archive.getmembers():
+        parts = PurePosixPath(member.name).parts
+        if member.name.startswith('/') or '..' in parts or member.issym() or member.islnk():
+            print(f'Unsafe archive member: {member.name}', file=sys.stderr)
+            raise SystemExit(1)
+PY
+then
+  printf 'Resume archive contains an absolute, parent-directory, or link member.\n' >&2
   exit 1
 fi
 
