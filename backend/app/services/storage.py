@@ -45,12 +45,20 @@ async def save_resume(upload: UploadFile, candidate_id: UUID) -> tuple[str, str,
     path = directory / f'original{extension}'
     digest = hashlib.sha256()
     size = 0
-    with path.open('wb') as destination:
-        while chunk := await upload.read(1024 * 1024):
-            size += len(chunk)
-            if size > get_settings().max_resume_bytes:
-                path.unlink(missing_ok=True)
-                raise ValueError('Resume exceeds the configured size limit.')
-            digest.update(chunk)
-            destination.write(chunk)
+    try:
+        with path.open('wb') as destination:
+            while chunk := await upload.read(1024 * 1024):
+                size += len(chunk)
+                if size > get_settings().max_resume_bytes:
+                    raise ValueError('Resume exceeds the configured size limit.')
+                digest.update(chunk)
+                destination.write(chunk)
+    except Exception:
+        path.unlink(missing_ok=True)
+        try:
+            directory.rmdir()
+        except OSError:
+            # Keep the directory if another artifact was written concurrently.
+            pass
+        raise
     return str(path.relative_to(root)), digest.hexdigest(), size, upload.content_type or 'application/octet-stream'
