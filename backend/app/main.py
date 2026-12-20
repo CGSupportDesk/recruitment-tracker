@@ -856,6 +856,19 @@ async def role_matches(role_id: UUID, claims: dict = Depends(require_hr), db: As
 async def create_client_submission(payload: ClientSubmissionCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
     if await get_visible_candidate(payload.candidate_id, claims, db) is None:
         raise HTTPException(status_code=403, detail='You do not have access to this candidate.')
+    role = await db.get(Role, payload.role_id)
+    if role is None:
+        raise HTTPException(status_code=400, detail='Role not found.')
+    if payload.client_id:
+        client = await db.get(Client, payload.client_id)
+        if client is None:
+            raise HTTPException(status_code=400, detail='Client not found.')
+        if role.client_id and role.client_id != payload.client_id:
+            raise HTTPException(status_code=400, detail='The selected client does not match the role.')
+    if payload.resume_id:
+        resume = await db.get(Resume, payload.resume_id)
+        if resume is None or resume.candidate_id != payload.candidate_id:
+            raise HTTPException(status_code=400, detail='The selected resume does not belong to this candidate.')
     submission = ClientSubmission(**payload.model_dump(), submitted_by=UUID(claims['id']))
     db.add(submission); await db.flush(); await record_candidate_event(db, payload.candidate_id, 'client_submission.created', {'submission_id': submission.id, 'role_id': payload.role_id}, claims); await write_audit(db, claims, 'client_submission.created', 'client_submission', submission.id, {'candidate_id': str(payload.candidate_id), 'role_id': str(payload.role_id)})
     try:

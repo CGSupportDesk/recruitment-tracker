@@ -250,6 +250,78 @@ def test_manual_application_reuses_candidate_with_matching_email():
     assert response.json()['candidate_id'] == str(candidate_id)
 
 
+def test_client_submission_rejects_unknown_role_before_insert():
+    from backend.app.models import Candidate, Role
+
+    candidate_id = UUID('00000000-0000-0000-0000-000000000030')
+    candidate = Candidate(id=candidate_id, resume_fingerprint='c' * 64)
+
+    class FakeSession:
+        async def scalar(self, _statement):
+            return candidate
+
+        async def get(self, model, _id):
+            return None if model is Role else None
+
+    async def submission_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = submission_database
+    try:
+        response = TestClient(app).post(
+            '/api/v1/client-submissions',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            json={
+                'candidate_id': str(candidate_id),
+                'role_id': '00000000-0000-0000-0000-000000000031',
+                'candidate_summary': 'Strong recruiter profile',
+            },
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 400
+    assert response.json()['detail'] == 'Role not found.'
+
+
+def test_client_submission_rejects_resume_from_another_candidate():
+    from backend.app.models import Candidate, Resume, Role
+
+    candidate_id = UUID('00000000-0000-0000-0000-000000000032')
+    role_id = UUID('00000000-0000-0000-0000-000000000033')
+    resume_id = UUID('00000000-0000-0000-0000-000000000034')
+    candidate = Candidate(id=candidate_id, resume_fingerprint='d' * 64)
+    role = Role(id=role_id, title='Recruiter')
+    resume = Resume(id=resume_id, candidate_id=UUID('00000000-0000-0000-0000-000000000035'), original_filename='other.pdf', storage_key='other.pdf', mime_type='application/pdf', size_bytes=10, fingerprint='e' * 64)
+
+    class FakeSession:
+        async def scalar(self, _statement):
+            return candidate
+
+        async def get(self, model, _id):
+            if model is Role:
+                return role
+            if model is Resume:
+                return resume
+            return None
+
+    async def submission_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = submission_database
+    try:
+        response = TestClient(app).post(
+            '/api/v1/client-submissions',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            json={'candidate_id': str(candidate_id), 'role_id': str(role_id), 'resume_id': str(resume_id), 'candidate_summary': 'Strong recruiter profile'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 400
+    assert response.json()['detail'] == 'The selected resume does not belong to this candidate.'
+
+
 def test_admin_user_creation_maps_database_username_race_to_conflict():
     from sqlalchemy.exc import IntegrityError
 
