@@ -11,6 +11,14 @@ The frontend routes both approved hosted domains directly to `api.theclosinggap.
 
 Before hosted smoke testing, publish the approved DNS records for `api.theclosinggap.net` (Oracle VM public IP) and `careers.theclosinggap.net` (Hostinger careers site or its approved hosting target). Verify both names resolve publicly and return HTTPS before treating the Vercel frontend/API integration as live.
 
+Run the read-only hosted preflight from a PowerShell workstation:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File infra/verify-hosted-endpoints.ps1
+```
+
+It validates public DNS, TCP 443 and HTTPS responses for the API, careers portal and internal portal, and fails with the exact endpoint that is not ready.
+
 The internal frontend keeps the staff bearer token in browser `sessionStorage`, so closing the browser clears the client-side session. Persistent `localStorage` tokens are intentionally ignored; server-side JWT expiry and session-version checks remain authoritative.
 
 ## Safe release sequence

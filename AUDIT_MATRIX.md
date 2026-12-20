@@ -23,7 +23,7 @@ This matrix records what is verified in the current repository and what still re
 | Cutover write safety | Explicit maintenance confirmation, distinct source/target validation, canonical backup/restore paths, role/client and core ownership orphan preflight and focused policy tests | Verified locally; controlled migration still pending |
 | Responsive/accessibility behavior | Desktop/mobile startup smoke, local Playwright retry smoke with zero browser errors/warnings and critical control labels | Partial; authenticated keyboard/cross-browser QA pending |
 | Oracle as single production source of truth | Oracle architecture, migrations, hosted-domain routing and production fail-closed guards on legacy Vercel handlers | Incomplete; controlled migration pending |
-| Production deployment | Vercel production frontend loads, but `api.theclosinggap.net` and `careers.theclosinggap.net` are unresolved in read-only DNS checks; guarded Oracle rollout script and image assets are locally verified, with no approved Oracle VM execution evidence | Blocked by B-003 |
+| Production deployment | Hosted preflight finds missing DNS for `api.theclosinggap.net` and `careers.theclosinggap.net`; `truhyre.theclosinggap.net` resolves but returns HTTPS 404 at `/`; guarded Oracle rollout script and image assets are locally verified, with no approved Oracle VM execution evidence | Blocked by B-003 |
 | Backup restoration and performance targets | Guarded scripts, tested archive-member safety and load harness exist | Incomplete; approved staging execution pending |
 
 ## Release gate
