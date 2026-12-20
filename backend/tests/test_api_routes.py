@@ -464,6 +464,43 @@ def test_admin_can_edit_user_identity_role_and_password():
     assert all('password' not in item.__dict__ for item in added if item.__class__.__name__ == 'AuditEvent')
 
 
+def test_admin_user_edit_rejects_duplicate_username():
+    from backend.app.models import StaffUser
+
+    admin_id = UUID('00000000-0000-0000-0000-000000000001')
+    user_id = UUID('00000000-0000-0000-0000-000000000008')
+    admin = StaffUser(id=admin_id, username='admin', full_name='Admin', password_hash='admin-hash', role='admin', session_version=1)
+    user = StaffUser(id=user_id, username='old.user', full_name='Old User', password_hash='old-hash', role='hr_executive', session_version=1)
+    duplicate = StaffUser(id=UUID('00000000-0000-0000-0000-000000000009'), username='taken.user', full_name='Taken', password_hash='hash', role='hr_executive')
+
+    class DuplicateSession(AsyncSession):
+        def __init__(self):
+            pass
+
+        async def get(self, _model, entity_id):
+            return admin if entity_id == admin_id else user
+
+        async def scalar(self, _statement):
+            return duplicate
+
+    async def duplicate_database():
+        yield DuplicateSession()
+
+    app.dependency_overrides[get_db] = duplicate_database
+    try:
+        response = TestClient(app).patch(
+            f'/api/users/{user_id}',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            json={'username': 'taken.user'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 409
+    assert response.json()['detail'] == 'That username is already in use.'
+    assert user.username == 'old.user'
+
+
 def test_retention_audit_rejects_non_admin_before_database_access():
     response = TestClient(app).get('/api/v1/retention/audit', headers={'Authorization': f'Bearer {token("hr_lead")}'})
 
