@@ -11,6 +11,7 @@ from fastapi.testclient import TestClient
 
 from backend.app.db import get_db
 from backend.app.main import app
+from backend.app.services.rate_limit import public_career_rate_limit
 
 
 async def no_database():
@@ -18,6 +19,13 @@ async def no_database():
 
 
 app.dependency_overrides[get_db] = no_database
+
+
+async def no_rate_limit():
+    return None
+
+
+app.dependency_overrides[public_career_rate_limit] = no_rate_limit
 
 
 def token(role: str) -> str:
@@ -53,3 +61,34 @@ def test_role_matching_rejects_executive_before_database_access():
 
     assert response.status_code == 403
     assert response.json()['detail'] == 'HR Lead access required.'
+
+
+def test_public_resume_upload_rejects_oversized_encoded_body_before_decoding():
+    from backend.app.main import settings
+
+    encoded_limit = ((settings.max_resume_bytes + 2) // 3) * 4
+    response = TestClient(app).post(
+        '/api/careers/upload',
+        json={
+            'filename': 'resume.pdf',
+            'content_type': 'application/pdf',
+            'data': f"data:application/pdf;base64,{'A' * (encoded_limit + 1)}",
+        },
+    )
+
+    assert response.status_code == 413
+    assert response.json()['detail'] == 'Resume exceeds the configured size limit.'
+
+
+def test_public_resume_upload_validates_filename_before_decoding():
+    response = TestClient(app).post(
+        '/api/careers/upload',
+        json={
+            'filename': 'resume.exe',
+            'content_type': 'application/pdf',
+            'data': 'data:application/pdf;base64,not-valid-base64',
+        },
+    )
+
+    assert response.status_code == 400
+    assert response.json()['detail'] == 'Only PDF and DOCX resumes are supported.'

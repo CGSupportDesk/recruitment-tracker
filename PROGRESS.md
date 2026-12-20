@@ -66,6 +66,7 @@ Last verified in this session:
 - Added explicit accessible names to daily attendance and client-submission controls and updated QA/bug tracking for the remaining authenticated browser suite.
 - Corrected the root README and example environment to make Oracle the production source-of-truth path and clearly label Neon/Vercel routes as legacy migration surfaces.
 - Expanded the read-only cutover preflight to inventory every Oracle production table and report missing target tables explicitly.
+- Added public resume upload regression coverage for pre-decode encoded-size rejection and filename/type validation; backend suite is now 29 passing.
 
 ## Latest commits
 

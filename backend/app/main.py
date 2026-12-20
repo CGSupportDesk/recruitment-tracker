@@ -489,18 +489,23 @@ async def public_career_application(payload: PublicApplicationCreate, _: None = 
 @app.post('/api/careers/upload')
 async def public_career_upload(payload: PublicResumeUpload, _: None = Depends(public_career_rate_limit), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
     try:
+        validate_filename(payload.filename, payload.content_type)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    try:
         header, encoded_body = payload.data.split(',', 1)
         if not header.startswith('data:'):
             raise ValueError
+        max_encoded_bytes = ((settings.max_resume_bytes + 2) // 3) * 4
+        if len(encoded_body) > max_encoded_bytes:
+            raise HTTPException(status_code=413, detail='Resume exceeds the configured size limit.')
         raw = base64.b64decode(encoded_body, validate=True)
+    except HTTPException:
+        raise
     except (ValueError, binascii.Error) as exc:
         raise HTTPException(status_code=400, detail='Invalid resume file.') from exc
     if len(raw) > settings.max_resume_bytes:
         raise HTTPException(status_code=413, detail='Resume exceeds the configured size limit.')
-    try:
-        validate_filename(payload.filename, payload.content_type)
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
     fingerprint = hashlib.sha256(raw).hexdigest()
     existing = await db.scalar(select(Candidate).where(Candidate.resume_fingerprint == fingerprint))
     if existing:
