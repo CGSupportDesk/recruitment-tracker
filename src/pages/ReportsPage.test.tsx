@@ -39,4 +39,13 @@ describe('ReportsPage controls', () => {
     expect(anchorClick).toHaveBeenCalledOnce();
     expect(revokeObjectUrl).toHaveBeenCalledWith('blob:report');
   });
+
+  it('shows an explicit unavailable state for Oracle-only productivity reports', async () => {
+    render(<ReportsPage clients={[]} roles={[]} candidates={[]} />);
+
+    fireEvent.change(screen.getByLabelText('Report type'), { target: { value: 'Team Productivity' } });
+
+    expect(await screen.findByText('Team productivity is available when the Oracle API is configured.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Export current report as CSV' })).toBeDisabled();
+  });
 });

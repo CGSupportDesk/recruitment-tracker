@@ -219,5 +219,6 @@
 - Decoupled Admin user management from the optional retention-audit request so a retention-service failure cannot hide user controls.
 - Made the HR Lead command centre resilient to partial API outages, preserving team/task visibility when attendance fails.
 - Made the placement workspace resilient to application-queue outages, preserving existing placement visibility.
+- Prevented Reports from showing stale Team Productivity rows after a failed or unavailable refresh.
 - Updated the verified frontend regression baseline to 54 passing tests.
 

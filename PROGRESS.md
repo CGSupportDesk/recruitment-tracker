@@ -7,7 +7,7 @@ Last verified in this session:
 - React/Vite frontend builds successfully.
 - ESLint passes.
 - Python backend modules compile.
-- Current local regression baseline: 61 frontend tests and 132 backend tests passing.
+- Current local regression baseline: 62 frontend tests and 132 backend tests passing.
 - Existing internal Vercel API routes cover Neon-backed clients, roles, candidates, attendance, auth and user administration.
 - Oracle backend contains queued PDF/DOCX extraction, full-text/trigram search, matching, submissions, tasks and communications.
 - Career hostname routing and Oracle public career endpoints have been added.
@@ -58,6 +58,7 @@ Last verified in this session:
 - Decoupled Admin user management from the optional retention-audit request so a retention-service failure cannot hide user controls; added regression coverage.
 - Made the HR Lead command centre resilient to partial API outages: team and task data remain usable when attendance fails, with an inline error and regression coverage.
 - Made the placement workspace resilient to application-queue outages: existing placement records remain visible with an inline error and regression coverage.
+- Prevented Reports from showing stale Team Productivity rows after a failed or unavailable refresh; the report now clears data and shows an explicit state.
 - Client, role and Admin settings controls now expose accessible names for filters, status changes and user-password actions.
 - Admin self-delete and last-admin safeguards are covered by route tests.
 - Public career application token validation now has separate invalid, expired and candidate-binding regression coverage.

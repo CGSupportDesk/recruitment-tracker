@@ -41,16 +41,23 @@ export function ReportsPage({ clients, roles, candidates }: ReportsPageProps) {
   const [productivityError, setProductivityError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (reportType !== 'Team Productivity') return;
-    if (!usesOracleApi) {
+    if (reportType !== 'Team Productivity') {
       setProductivityRows([]);
+      setProductivityError(null);
+      return;
+    }
+    setProductivityRows([]);
+    if (!usesOracleApi) {
       setProductivityError('Team productivity is available when the Oracle API is configured.');
       return;
     }
     setProductivityError(null);
     void fetchOracleProductivity(from || undefined, to || undefined)
       .then((result) => setProductivityRows(result.rows))
-      .catch((reason) => setProductivityError(reason instanceof Error ? reason.message : 'Unable to load team productivity.'));
+      .catch((reason) => {
+        setProductivityRows([]);
+        setProductivityError(reason instanceof Error ? reason.message : 'Unable to load team productivity.');
+      });
   }, [from, reportType, to]);
 
   const filteredRoles = useMemo(
