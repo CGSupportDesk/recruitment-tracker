@@ -15,6 +15,7 @@ class FakeSession:
     def __init__(self, candidate):
         self.candidate = candidate
         self.commits = 0
+        self.events = []
 
     async def __aenter__(self):
         return self
@@ -27,6 +28,9 @@ class FakeSession:
 
     async def commit(self):
         self.commits += 1
+
+    def add(self, item):
+        self.events.append(item)
 
 
 class SuccessfulSession(FakeSession):
@@ -68,6 +72,7 @@ def test_unexpected_resume_extraction_failure_marks_candidate_for_review(monkeyp
     assert candidate.extraction_status == 'failed'
     assert candidate.extraction_review_required is True
     assert candidate.extraction_warnings == '["Resume extraction failed unexpectedly; HR review is required."]'
+    assert [event.event_type for event in session.events] == ['resume.extraction_failed']
     assert session.commits == 2
 
 
@@ -93,6 +98,7 @@ def test_single_extracted_identifier_does_not_compare_missing_identity_fields(mo
     assert candidate.extraction_status == 'complete'
     assert candidate.email_normalized == 'candidate@example.com'
     assert 'phone_normalized' not in str(session.duplicate_statement.whereclause)
+    assert [event.event_type for event in session.events] == ['resume.extraction_complete']
 
 
 def test_worker_rejects_resume_storage_path_traversal(monkeypatch):
@@ -107,3 +113,4 @@ def test_worker_rejects_resume_storage_path_traversal(monkeypatch):
 
     assert candidate.extraction_status == 'failed'
     assert candidate.extraction_warnings == '["Resume file not found."]'
+    assert [event.event_type for event in session.events] == ['resume.extraction_failed']

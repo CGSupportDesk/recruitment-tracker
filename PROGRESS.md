@@ -37,6 +37,7 @@ Last verified in this session:
 - Matching no longer awards location points for missing candidate location data; the missing/mismatched location is visible in the explanation.
 - Ranked candidate search now uses a deterministic name tie-breaker for stable pagination when relevance scores match.
 - Team command-centre and productivity-report HR Lead boundaries are now covered by the authorization matrix; backend suite is at 110 passing tests.
+- Background resume workers now record `resume.extraction_complete` or `resume.extraction_failed` in candidate history for HR review.
 - Resume worker storage paths are now resolved and constrained beneath the configured private resume root, with traversal regression coverage.
 - Resume upload dispatch failures no longer leave misleading queued records; the candidate is marked failed/review-required and the event is audited.
 - HR can retry failed resume processing through the Oracle API after the worker/Redis dependency recovers.

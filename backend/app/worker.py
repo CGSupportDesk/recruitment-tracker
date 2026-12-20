@@ -9,7 +9,7 @@ from sqlalchemy import or_, select
 
 from .config import get_settings
 from .db import session_factory
-from .models import Candidate, Resume
+from .models import Candidate, CandidateEvent, Resume
 from .services.extractor import build_profile, extract_text
 
 logger = logging.getLogger(__name__)
@@ -70,4 +70,12 @@ async def _process_resume(candidate_id: UUID, storage_key: str) -> None:
             candidate.extraction_status = 'failed'
             candidate.extraction_review_required = True
             candidate.extraction_warnings = json.dumps(['Resume extraction failed unexpectedly; HR review is required.'])
+        session.add(CandidateEvent(
+            candidate_id=candidate.id,
+            event_type=f'resume.extraction_{candidate.extraction_status}',
+            payload=json.dumps({
+                'status': candidate.extraction_status,
+                'review_required': candidate.extraction_review_required,
+            }),
+        ))
         await session.commit()
