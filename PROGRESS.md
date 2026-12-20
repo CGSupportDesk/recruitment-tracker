@@ -274,6 +274,8 @@ Last verified in this session:
 
 ## Latest commits
 
+- Corrected the frontend CI runtime to Node 22 after the release-gate audit found Node 20 incompatibility; local frontend tests, lint and production build pass.
+
 - `0f71a87` Validate recruiter task assignees.
 - `f1b53cb` Add authorization regression coverage.
 - `8ba630b` Add public career rate limiting.

@@ -282,4 +282,5 @@
 - Made the placement workspace resilient to application-queue outages, preserving existing placement visibility.
 - Prevented Reports from showing stale Team Productivity rows after a failed or unavailable refresh.
 - Updated the verified frontend regression baseline to 54 passing tests.
+- Updated GitHub Actions frontend CI from Node 20 to Node 22 to match the supported Vitest, Vite and PDF.js runtime requirements.
 
