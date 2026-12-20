@@ -27,6 +27,7 @@ TARGET_TABLES = (
     'communications',
     'placements',
     'audit_events',
+    'schema_migrations',
 )
 
 

@@ -7,7 +7,7 @@
 - `npm test` (Vitest/jsdom API-client and LoginPage component coverage)
 - `python -m compileall -q backend/app backend/scripts`
 - `python backend/scripts/apply_migrations.py --help`
-- `pytest backend/tests` (52 passing; includes migration-runner validation, upload validation, search filter normalization, public application upload-token authorization, notifications authentication, dependency readiness and an 11-case role-isolation matrix)
+- `pytest backend/tests` (53 passing; includes migration-runner/readiness validation, upload validation, search filter normalization, public application upload-token authorization, notifications authentication, dependency readiness and an 11-case role-isolation matrix)
 - `git diff --check`
 - `npm audit --omit=dev --audit-level=high` and `pip-audit -r backend/requirements-dev.txt`
 - Playwright CLI smoke: local Vite app loads `/` and renders the configured/setup state without application console errors; mobile (375x812) and desktop (1440x900) viewports reported no horizontal overflow.

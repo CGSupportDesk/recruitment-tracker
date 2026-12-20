@@ -73,7 +73,7 @@ def test_readiness_returns_200_when_database_and_redis_are_available(monkeypatch
     response = TestClient(app).get('/ready')
 
     assert response.status_code == 200
-    assert response.json() == {'status': 'ready', 'checks': {'database': 'ok', 'redis': 'ok'}}
+    assert response.json() == {'status': 'ready', 'checks': {'database': 'ok', 'migrations': 'ok', 'redis': 'ok'}}
 
 
 def test_readiness_returns_503_when_a_dependency_is_unavailable(monkeypatch):
@@ -103,7 +103,7 @@ def test_readiness_returns_503_when_a_dependency_is_unavailable(monkeypatch):
     response = TestClient(app).get('/ready')
 
     assert response.status_code == 503
-    assert response.json() == {'status': 'not_ready', 'checks': {'database': 'unavailable', 'redis': 'unavailable'}}
+    assert response.json() == {'status': 'not_ready', 'checks': {'database': 'unavailable', 'migrations': 'unavailable', 'redis': 'unavailable'}}
 
 
 def test_retention_audit_requires_authentication():

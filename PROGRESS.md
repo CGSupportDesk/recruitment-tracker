@@ -78,6 +78,7 @@ Last verified in this session:
 - Added and model-aligned workload indexes for application assignment/status/interview queries, role status ordering, submission history and dashboard recency.
 - Hardened resume search so blank filters do not trigger broad wildcard scans; added trigram indexes for dedicated substring fields and unit coverage.
 - Added and unit-tested `backend/scripts/apply_migrations.py`, which applies pending SQL migrations in order and records them durably; no live database was changed.
+- Tightened migration readiness: `/ready` now requires a populated schema ledger, cutover preflight inventories it, and dry-run migration inspection remains non-mutating.
 
 ## Latest commits
 

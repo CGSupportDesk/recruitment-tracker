@@ -20,3 +20,9 @@ def test_migration_files_are_numeric_and_include_latest_indexes():
 
     assert files[0].name.startswith('001_')
     assert files[-1].name == '013_candidate_filter_trigram_indexes.sql'
+
+
+def test_dry_run_documentation_keeps_schema_mutation_explicit():
+    source = Path(__file__).parents[1].joinpath('scripts', 'apply_migrations.py').read_text(encoding='utf-8')
+
+    assert 'if not ledger_exists and dry_run' in source

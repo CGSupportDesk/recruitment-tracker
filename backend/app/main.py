@@ -14,7 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from redis.asyncio import Redis
-from sqlalchemy import and_, func, or_, select
+from sqlalchemy import and_, func, or_, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -126,13 +126,18 @@ async def health() -> dict[str, str]:
 @app.get('/ready')
 async def readiness() -> JSONResponse:
     """Check dependencies without exposing connection details or requiring auth."""
-    checks: dict[str, str] = {'database': 'unknown', 'redis': 'unknown'}
+    checks: dict[str, str] = {'database': 'unknown', 'migrations': 'unknown', 'redis': 'unknown'}
     try:
         async with session_factory()() as db:
             await db.execute(select(1))
-        checks['database'] = 'ok'
+            checks['database'] = 'ok'
+            await db.execute(text('select 1 from public.schema_migrations limit 1'))
+            checks['migrations'] = 'ok'
     except Exception:
-        checks['database'] = 'unavailable'
+        if checks['database'] == 'unknown':
+            checks['database'] = 'unavailable'
+        if checks['migrations'] == 'unknown':
+            checks['migrations'] = 'unavailable'
     redis = Redis.from_url(settings.redis_url, decode_responses=True)
     try:
         await redis.ping()

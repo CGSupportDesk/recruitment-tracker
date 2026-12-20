@@ -28,15 +28,19 @@ async def apply_migrations(database_url: str, migrations_dir: Path, dry_run: boo
     connection = await asyncpg.connect(normalize_database_url(database_url))
     applied_now: list[str] = []
     try:
-        await connection.execute(
-            '''
-            create table if not exists schema_migrations (
-              version varchar(255) primary key,
-              applied_at timestamptz not null default now()
+        ledger_exists = await connection.fetchval("select exists (select 1 from information_schema.tables where table_schema = 'public' and table_name = 'schema_migrations')")
+        if not ledger_exists and dry_run:
+            applied: set[str] = set()
+        else:
+            await connection.execute(
+                '''
+                create table if not exists schema_migrations (
+                  version varchar(255) primary key,
+                  applied_at timestamptz not null default now()
+                )
+                '''
             )
-            '''
-        )
-        applied = {row['version'] for row in await connection.fetch('select version from schema_migrations')}
+            applied = {row['version'] for row in await connection.fetch('select version from schema_migrations')}
         for path in migration_files(migrations_dir):
             if path.name in applied:
                 print(f'SKIP {path.name}')
