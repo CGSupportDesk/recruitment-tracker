@@ -13,6 +13,7 @@
 - Added accessible names to client/role status filters, role lifecycle controls and Admin user-password actions.
 - Added route regression coverage for self-delete and last-admin deletion safeguards; backend suite now has 107 passing tests.
 - Added explicit expired career-application-token coverage; backend suite now has 108 passing tests.
+- Corrected explainable matching so missing candidate location data receives no location points and is called out in the match reasons.
 - Hardened admin user creation so a concurrent duplicate-username insert is returned as a clear `409 Conflict` instead of an unhandled database error; added regression coverage.
 - Added private resume byte-range responses (`206 Partial Content`) with invalid-range handling (`416`) so PDF.js can request only the preview bytes it needs.
 - Applied fail-closed Redis rate limiting to the public careers role listing as well as upload and submission endpoints.

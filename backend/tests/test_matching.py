@@ -31,6 +31,7 @@ def test_explain_match_reports_components_and_missing_skills():
     assert result.components['skills'] == 33.33
     assert result.components['experience'] == 20.0
     assert result.components['job_title'] == 15.0
+    assert result.components['location'] == 10.0
 
 
 def test_explain_match_does_not_invent_experience_or_qualification():
@@ -48,4 +49,6 @@ def test_explain_match_does_not_invent_experience_or_qualification():
 
     assert result.components['experience'] == 0.0
     assert result.components['qualifications'] == 0.0
+    assert result.components['location'] == 0.0
+    assert 'Location is missing or does not match the role requirement' in result.reasons
     assert 'Profile requires HR review before relying on extracted details' in result.reasons

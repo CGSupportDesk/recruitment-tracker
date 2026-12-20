@@ -31,10 +31,12 @@ def explain_match(candidate: Candidate, role: Role) -> MatchResult:
         experience_score = min(candidate.experience_years / max(role.min_experience_years, 1), 1.0) * 20
     title_tokens = _tokens(role.title)
     title_score = 15.0 if title_tokens & _tokens(candidate.job_titles) else 0.0
-    location_score = 10.0 if not role.location or not candidate.location or role.location.lower() in candidate.location.lower() else 0.0
+    location_matches = bool(role.location and candidate.location and role.location.lower() in candidate.location.lower())
+    location_score = 10.0 if not role.location or location_matches else 0.0
     qualification_score = 5.0 if not role.qualifications or _tokens(role.qualifications) & _tokens(' '.join(filter(None, [candidate.education, candidate.certifications]))) else 0.0
     components = {'skills': round(skill_score, 2), 'experience': round(experience_score, 2), 'job_title': title_score, 'location': location_score, 'qualifications': qualification_score}
     reasons = [f'{len(matched)} of {len(required)} required skills matched' if required else 'No required skills were supplied']
     if candidate.experience_years is not None: reasons.append(f'{candidate.experience_years} years of experience found')
+    if role.location and not location_matches: reasons.append('Location is missing or does not match the role requirement')
     if candidate.extraction_review_required: reasons.append('Profile requires HR review before relying on extracted details')
     return MatchResult(score=round(sum(components.values()), 2), components=components, matched_skills=matched, missing_skills=missing, reasons=reasons)

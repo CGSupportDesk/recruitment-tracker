@@ -33,6 +33,7 @@ Last verified in this session:
 - Client, role and Admin settings controls now expose accessible names for filters, status changes and user-password actions.
 - Admin self-delete and last-admin safeguards are now covered by route tests; backend suite is at 107 passing tests.
 - Public career application token validation now has separate invalid, expired and candidate-binding regression coverage.
+- Matching no longer awards location points for missing candidate location data; the missing/mismatched location is visible in the explanation.
 - Resume worker storage paths are now resolved and constrained beneath the configured private resume root, with traversal regression coverage.
 - Resume upload dispatch failures no longer leave misleading queued records; the candidate is marked failed/review-required and the event is audited.
 - HR can retry failed resume processing through the Oracle API after the worker/Redis dependency recovers.
