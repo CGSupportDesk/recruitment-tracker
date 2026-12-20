@@ -37,7 +37,12 @@ async def _process_resume(candidate_id: UUID, storage_key: str) -> None:
             candidate.email_normalized = (candidate.email or '').strip().lower() or None
             candidate.phone = candidate.phone or profile.phone
             candidate.phone_normalized = ''.join(char for char in (candidate.phone or '') if char.isdigit()) or None
-            duplicate = await session.scalar(select(Candidate).where(Candidate.id != candidate.id, or_(Candidate.email_normalized == candidate.email_normalized, Candidate.phone_normalized == candidate.phone_normalized)).limit(1)) if candidate.email_normalized or candidate.phone_normalized else None
+            duplicate_filters = []
+            if candidate.email_normalized:
+                duplicate_filters.append(Candidate.email_normalized == candidate.email_normalized)
+            if candidate.phone_normalized:
+                duplicate_filters.append(Candidate.phone_normalized == candidate.phone_normalized)
+            duplicate = await session.scalar(select(Candidate).where(Candidate.id != candidate.id, or_(*duplicate_filters)).limit(1)) if duplicate_filters else None
             candidate.location = candidate.location or profile.location
             candidate.skills = profile.skills
             candidate.experience_years = candidate.experience_years or profile.experience_years

@@ -11,6 +11,7 @@
 - Switched the internal PDF preview to PDF.js URL/range loading with authenticated headers instead of downloading the complete resume Blob first.
 - Added content-signature validation for uploaded PDFs and DOCX packages so filename/MIME spoofing is rejected before storage and processing.
 - Prevented candidate profile edits from assigning an email or phone number already belonging to another candidate.
+- Fixed worker duplicate detection to compare only identifiers actually extracted, avoiding false matches against missing phone/email values; made worker tests independently runnable.
 
 ## 2026-12-20
 
