@@ -29,6 +29,24 @@ describe('PlacementsPage', () => {
     expect(screen.getByText('No placement records yet.')).toBeInTheDocument();
   });
 
+  it('navigates placement pages when the API reports more than one page', async () => {
+    api.fetchOracleApplications.mockResolvedValue({ applications: [] });
+    api.fetchOraclePlacements.mockImplementation(({ page }: { page: number }) => Promise.resolve({
+      placements: [{ id: `placement-${page}`, candidate_id: `candidate-${page}`, role_id: `role-${page}`, client_id: null, status: 'Placed', invoice_status: 'Paid' }],
+      total: 51,
+      page,
+      page_size: 50,
+    }));
+    render(<PlacementsPage />);
+
+    expect(await screen.findByText('Page 1 of 2')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Next placement page' }));
+
+    await waitFor(() => expect(api.fetchOraclePlacements).toHaveBeenCalledWith({ page: 2, page_size: 50 }));
+    expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Next placement page' })).toBeDisabled();
+  });
+
   it('creates a placement from an application and refreshes the records', async () => {
     api.fetchOracleApplications.mockResolvedValue({ applications: [{ id: 'application-1', candidate_id: 'candidate-1', candidate_name: 'Candidate One', role_id: 'role-1', role_title: 'Recruiter' }] });
     api.fetchOraclePlacements.mockResolvedValue({ placements: [] });

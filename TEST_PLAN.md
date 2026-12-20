@@ -3,7 +3,7 @@
 ## Current checks
 
 - Latest backend run: 173 tests passed, including placement pagination and streamed top-match retention coverage.
-- Latest full regression run: 173 backend tests and 73 frontend tests passed; application queue, Candidates screen, Client Submissions and Placements pagination contracts are covered.
+- Latest full regression run: 173 backend tests and 74 frontend tests passed; application queue, Candidates screen, Client Submissions and Placements pagination contracts are covered.
 - Candidates screen, Client Submissions and Placements pagination, status filtering and navigation build/lint verification pass; authenticated browser execution remains pending.
 
 - `npm run lint`
