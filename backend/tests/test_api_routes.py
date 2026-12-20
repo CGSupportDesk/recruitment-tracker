@@ -134,6 +134,42 @@ def test_retention_audit_rejects_non_admin_before_database_access():
     assert response.json()['detail'] == 'Admin access required.'
 
 
+def test_admin_cannot_delete_current_account():
+    response = TestClient(app).delete(
+        '/api/users/00000000-0000-0000-0000-000000000001',
+        headers={'Authorization': f'Bearer {token("admin")}'},
+    )
+
+    assert response.status_code == 400
+    assert response.json()['detail'] == 'You cannot delete the account you are currently using.'
+
+
+def test_admin_cannot_delete_last_admin_account():
+    from backend.app.models import StaffUser
+
+    class SingleAdminSession:
+        async def get(self, model, _id):
+            return StaffUser(id=_id, username='other.admin', full_name='Other Admin', role='admin') if model is StaffUser else None
+
+        async def scalar(self, _statement):
+            return 1
+
+    async def single_admin_database():
+        yield SingleAdminSession()
+
+    app.dependency_overrides[get_db] = single_admin_database
+    try:
+        response = TestClient(app).delete(
+            '/api/users/00000000-0000-0000-0000-000000000002',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 400
+    assert response.json()['detail'] == 'At least one admin account must remain.'
+
+
 @pytest.mark.parametrize('path', [
     '/api/v1/candidates/search',
     '/api/v1/resumes/00000000-0000-0000-0000-000000000001/content',
