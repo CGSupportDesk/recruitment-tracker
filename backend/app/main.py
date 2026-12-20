@@ -763,8 +763,6 @@ async def public_career_application(payload: PublicApplicationCreate, _: None = 
             raise HTTPException(status_code=409, detail='This resume is already linked to another candidate identity.')
         if candidate.phone_normalized and candidate.phone_normalized != incoming_phone_normalized:
             raise HTTPException(status_code=409, detail='This resume is already linked to another candidate identity.')
-    elif candidate.full_name or candidate.extraction_status != 'queued':
-        raise HTTPException(status_code=409, detail='This resume is already in the candidate database; please contact recruitment.')
     candidate.full_name = candidate.full_name or payload.candidate_name.strip()
     candidate.email = candidate.email or incoming_email
     candidate.email_normalized = candidate.email_normalized or incoming_email

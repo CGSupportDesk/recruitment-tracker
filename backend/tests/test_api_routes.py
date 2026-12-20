@@ -1785,8 +1785,10 @@ def test_public_application_rejects_identity_mismatch_for_existing_candidate():
         async def commit(self):
             return None
 
+    database = FakeSession()
+
     async def career_database():
-        yield FakeSession()
+        yield database
 
     app.dependency_overrides[get_db] = career_database
     try:
@@ -1807,6 +1809,71 @@ def test_public_application_rejects_identity_mismatch_for_existing_candidate():
 
     assert response.status_code == 409
     assert response.json()['detail'] == 'This resume is already linked to another candidate identity.'
+
+
+def test_public_application_accepts_valid_token_after_extraction_completes_without_identifiers():
+    from backend.app.main import career_application_token
+    from backend.app.models import Application, Candidate, Role
+
+    candidate_id = UUID('00000000-0000-0000-0000-000000000065')
+    role_id = UUID('00000000-0000-0000-0000-000000000066')
+    candidate = Candidate(
+        id=candidate_id,
+        full_name='Extracted Candidate',
+        extraction_status='complete',
+        resume_fingerprint='d' * 64,
+    )
+    role = Role(id=role_id, title='Recruiter', status='Open')
+
+    class FakeSession:
+        def __init__(self):
+            self.added = []
+
+        async def get(self, model, identifier):
+            if model is Candidate and identifier == candidate_id:
+                return candidate
+            if model is Role and identifier == role_id:
+                return role
+            return None
+
+        async def scalar(self, _statement):
+            return None
+
+        def add(self, item):
+            self.added.append(item)
+
+        async def flush(self):
+            return None
+
+        async def commit(self):
+            return None
+
+    database = FakeSession()
+
+    async def career_database():
+        yield database
+
+    app.dependency_overrides[get_db] = career_database
+    try:
+        response = TestClient(app).post(
+            '/api/careers',
+            json={
+                'role_id': str(role_id),
+                'candidate_id': str(candidate_id),
+                'application_token': career_application_token(candidate),
+                'candidate_name': 'Applicant Name',
+                'candidate_email': 'applicant@example.com',
+                'candidate_phone': '9999999999',
+                'resume_url': 'https://api.example.test/resume',
+            },
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 200
+    assert response.json()['status'] == 'received'
+    assert candidate.email_normalized == 'applicant@example.com'
+    assert any(isinstance(item, Application) for item in database.added)
 
 
 def test_public_application_concurrency_duplicate_returns_conflict():
