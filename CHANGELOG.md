@@ -10,6 +10,7 @@
 - Added indexed role-specific candidate search through the Oracle applications join and exposed the API-client role filter contract.
 - Switched the internal PDF preview to PDF.js URL/range loading with authenticated headers instead of downloading the complete resume Blob first.
 - Added content-signature validation for uploaded PDFs and DOCX packages so filename/MIME spoofing is rejected before storage and processing.
+- Prevented candidate profile edits from assigning an email or phone number already belonging to another candidate.
 
 ## 2026-12-20
 

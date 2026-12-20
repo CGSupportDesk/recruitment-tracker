@@ -322,6 +322,45 @@ def test_client_submission_rejects_resume_from_another_candidate():
     assert response.json()['detail'] == 'The selected resume does not belong to this candidate.'
 
 
+def test_candidate_profile_edit_rejects_duplicate_email_or_phone():
+    from backend.app.models import Candidate
+
+    candidate_id = UUID('00000000-0000-0000-0000-000000000040')
+    existing_id = UUID('00000000-0000-0000-0000-000000000041')
+    candidate = Candidate(id=candidate_id, resume_fingerprint='f' * 64)
+    duplicate = Candidate(id=existing_id, email_normalized='taken@example.com', resume_fingerprint='1' * 64)
+
+    class FakeSession:
+        async def scalar(self, statement):
+            # First call resolves the visible candidate; the next call checks duplicates.
+            return candidate if 'candidates.email_normalized' not in str(statement) else duplicate
+
+        async def commit(self):
+            return None
+
+        async def refresh(self, _item):
+            return None
+
+        def add(self, _item):
+            return None
+
+    async def candidate_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = candidate_database
+    try:
+        response = TestClient(app).patch(
+            f'/api/v1/candidates/{candidate_id}',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            json={'email': 'taken@example.com'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 409
+    assert response.json()['detail'] == 'Another candidate already uses that email or phone number.'
+
+
 def test_admin_user_creation_maps_database_username_race_to_conflict():
     from sqlalchemy.exc import IntegrityError
 

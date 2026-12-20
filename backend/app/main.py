@@ -675,6 +675,15 @@ async def update_candidate(candidate_id: UUID, payload: CandidateUpdate, claims:
         values['email_normalized'] = values['email'].strip().lower() if values['email'] else None
     if 'phone' in values:
         values['phone_normalized'] = ''.join(char for char in (values['phone'] or '') if char.isdigit()) or None
+    duplicate_filters = []
+    if values.get('email_normalized'):
+        duplicate_filters.append(Candidate.email_normalized == values['email_normalized'])
+    if values.get('phone_normalized'):
+        duplicate_filters.append(Candidate.phone_normalized == values['phone_normalized'])
+    if duplicate_filters:
+        duplicate = await db.scalar(select(Candidate).where(Candidate.id != candidate.id, or_(*duplicate_filters)))
+        if duplicate is not None:
+            raise HTTPException(status_code=409, detail='Another candidate already uses that email or phone number.')
     for key, value in values.items():
         setattr(candidate, key, value)
     candidate.extraction_review_required = False

@@ -19,6 +19,7 @@ Last verified in this session:
 - Candidate search now supports an indexed applied-role filter in addition to full-text name, skills, companies, education, certifications and keywords.
 - Internal PDF previews now use PDF.js range loading against the private authenticated endpoint, reducing initial transfer for supported documents.
 - Resume intake now validates PDF magic bytes and DOCX ZIP structure before creating/storage-linking candidate resumes.
+- Candidate profile review edits now enforce duplicate email/phone conflict checks in the Oracle API.
 - Role-specific navigation and dashboards have been added for Admin, HR Lead and HR Executive.
 - HR Executive client/role writes and unassigned candidate deletion are now blocked server-side.
 - The legacy Vercel career POST/upload path now returns `410 Gone` so confidential resumes are not stored in public Blob storage.
