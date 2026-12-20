@@ -15,6 +15,7 @@ Last verified in this session:
 - Candidate updates now resolve one authorized Oracle application directly instead of downloading the entire application queue.
 - Job matching now streams completed candidate profiles and retains only the top recommendations, avoiding full-table candidate materialization.
 - The Oracle application queue now exposes an opt-in page/page-size/total contract for high-volume consumers while preserving the existing complete-response compatibility path.
+- The Oracle Candidates screen now consumes that contract with 50-row pages, server-side status filtering, total counts and previous/next controls.
 - Primary staff, client, role, submission, placement, notification and command-centre list reads now have bounded defaults (500 rows, max 1,000) with regression coverage; aggregate recruitment data and the application queue remain complete until their pagination contract is introduced.
 - Legacy Vercel API routes remain available for local compatibility but now fail closed with `410 Gone` on Vercel production unless an explicit compatibility override is configured; Oracle remains the production API boundary.
 - Backup resume archive validation now rejects special filesystem entries in addition to absolute paths, traversal and links; the safety helper has regression coverage.

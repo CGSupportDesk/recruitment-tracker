@@ -62,6 +62,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Add a scoped single-application read so candidate updates do not download the complete application queue.
 - [DONE] Stream job matching and retain only top recommendations to reduce candidate-table memory pressure.
 - [DONE] Add an opt-in paginated application-queue API contract with total counts for high-volume consumers.
+- [DONE] Wire application-queue pagination into the Oracle Candidates screen with status filtering and navigation controls.
 - [IN PROGRESS] Expand frontend component and API integration tests; API-client contracts and LoginPage success/error states are covered, broader workflow coverage remains outstanding.
 - [IN PROGRESS] Add Playwright smoke and role-isolation suites; local unauthenticated startup smoke passes at desktop and mobile widths, while authenticated staging journeys remain pending.
 - [IN PROGRESS] Add load tests for search and bulk resume intake; bounded search and bulk-intake harnesses are implemented, approved staging execution remains outstanding.
