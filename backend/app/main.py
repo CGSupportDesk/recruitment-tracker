@@ -655,6 +655,8 @@ async def upload_resume(upload: UploadFile = File(...), claims: dict = Depends(r
 
 @app.post('/api/v1/resumes/bulk')
 async def upload_resumes_bulk(uploads: list[UploadFile] = File(...), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
+    if len(uploads) > settings.max_bulk_resume_count:
+        raise HTTPException(status_code=413, detail=f'Bulk resume uploads are limited to {settings.max_bulk_resume_count} files per request.')
     results: list[dict[str, str | bool]] = []
     for upload in uploads:
         try:

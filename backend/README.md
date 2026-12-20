@@ -25,7 +25,7 @@ The database engine is initialized lazily on the first database-backed request, 
 
 `POST /api/v1/resumes` accepts PDF and DOCX uploads up to the configured size limit. The API stores the original file, fingerprints it with SHA-256, creates a queued candidate record, and sends a Celery job to Redis. The worker extracts text with PyMuPDF or python-docx, fills only fields it can identify, and marks the profile for HR review when extraction is uncertain.
 
-`POST /api/v1/resumes/bulk` processes a batch with per-file results; one invalid file does not abort the rest.
+`POST /api/v1/resumes/bulk` processes a batch with per-file results; one invalid file does not abort the rest. The API enforces `MAX_BULK_RESUME_COUNT` (default 25) as a server-side batch-size guard.
 
 Public career application and resume-upload endpoints are rate-limited through private Redis. Configure `PUBLIC_CAREER_RATE_LIMIT` and `PUBLIC_CAREER_RATE_WINDOW_SECONDS`; staff login has independent `STAFF_LOGIN_RATE_LIMIT` and `STAFF_LOGIN_RATE_WINDOW_SECONDS` controls. If Redis is unavailable, both public intake and login fail closed rather than silently bypassing abuse controls.
 

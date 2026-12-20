@@ -89,6 +89,7 @@ Last verified in this session:
 - Added regression coverage for legacy API JWT error mapping and prevented expired-token details from leaking in responses.
 - Hardened the HR Lead dashboard against partial/failed team API loads and reassignment failures.
 - Added role-dashboard component tests for HR Lead and HR Executive API failure handling; frontend suite now has 13 passing tests.
+- Added API-level bulk resume count enforcement and regression coverage before database access.
 
 ## Latest commits
 

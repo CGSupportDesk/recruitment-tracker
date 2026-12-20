@@ -227,6 +227,16 @@ def test_authenticated_resume_upload_returns_bad_request_for_unsupported_type():
     assert response.json()['detail'] == 'Only PDF and DOCX resumes are supported.'
 
 
+def test_bulk_resume_upload_rejects_too_many_files_before_database_access():
+    from backend.app.main import settings
+
+    files = [('uploads', (f'resume-{index}.pdf', b'%PDF-1.7', 'application/pdf')) for index in range(settings.max_bulk_resume_count + 1)]
+    response = TestClient(app).post('/api/v1/resumes/bulk', headers={'Authorization': f'Bearer {token("admin")}'}, files=files)
+
+    assert response.status_code == 413
+    assert response.json()['detail'] == f'Bulk resume uploads are limited to {settings.max_bulk_resume_count} files per request.'
+
+
 def test_public_application_rejects_invalid_upload_token_before_database_access():
     response = TestClient(app).post(
         '/api/careers',
