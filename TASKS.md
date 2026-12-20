@@ -38,6 +38,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Protect client-linked submissions, placements, recruiter tasks and communications with database foreign keys and deletion guards.
 - [DONE] Protect staff attendance ownership and historical attribution during account deletion.
 - [DONE] Prevent role deletion from cascading away client-submission or placement history.
+- [DONE] Validate task and communication linked references before database inserts.
 - [DONE] Add Oracle role lifecycle API with full recruitment fields and linked-history deletion protection.
 - [DONE] Add Oracle application queue, interview updates, manual assignment and attendance/workload-based auto-assignment.
 - [DONE] Add Oracle client submission response workflow with role protection and timestamps.

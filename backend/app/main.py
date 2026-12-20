@@ -1357,6 +1357,18 @@ def serialize_task_record(task: RecruiterTask) -> dict[str, object]:
 async def create_task(payload: TaskCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
     if claims.get('role') == 'hr_executive' and payload.assignee_id not in (None, UUID(claims['id'])):
         raise HTTPException(status_code=403, detail='You can only create tasks for yourself.')
+    if payload.candidate_id and await db.get(Candidate, payload.candidate_id) is None:
+        raise HTTPException(status_code=400, detail='Candidate not found.')
+    selected_role = None
+    if payload.role_id:
+        selected_role = await db.get(Role, payload.role_id)
+        if selected_role is None:
+            raise HTTPException(status_code=400, detail='Role not found.')
+    if payload.client_id:
+        if await db.get(Client, payload.client_id) is None:
+            raise HTTPException(status_code=400, detail='Client not found.')
+        if selected_role and selected_role.client_id and selected_role.client_id != payload.client_id:
+            raise HTTPException(status_code=400, detail='The selected client does not match the role.')
     if payload.assignee_id:
         assignee = await db.get(StaffUser, payload.assignee_id)
         if assignee is None or assignee.role not in {'hr_lead', 'hr_executive'}:
@@ -1418,6 +1430,10 @@ def serialize_communication(item: Communication) -> dict[str, object]:
 @app.post('/api/v1/communications')
 async def create_communication(payload: CommunicationCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
     if not payload.candidate_id and not payload.client_id: raise HTTPException(status_code=400, detail='A candidate or client is required.')
+    if payload.candidate_id and await db.get(Candidate, payload.candidate_id) is None:
+        raise HTTPException(status_code=400, detail='Candidate not found.')
+    if payload.client_id and await db.get(Client, payload.client_id) is None:
+        raise HTTPException(status_code=400, detail='Client not found.')
     if claims.get('role') == 'hr_executive' and payload.candidate_id and await get_visible_candidate(payload.candidate_id, claims, db) is None:
         raise HTTPException(status_code=403, detail='You do not have access to this candidate.')
     if claims.get('role') == 'hr_executive' and payload.client_id:

@@ -537,6 +537,58 @@ def test_admin_cannot_delete_user_with_attendance_history():
     assert 'attendance history' in response.json()['detail']
 
 
+def test_task_creation_rejects_unknown_candidate_before_database_insert():
+    from backend.app.models import Candidate
+
+    candidate_id = UUID('00000000-0000-0000-0000-000000000005')
+
+    class FakeSession:
+        async def get(self, model, _id):
+            return None if model is Candidate else None
+
+    async def task_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = task_database
+    try:
+        response = TestClient(app).post(
+            '/api/v1/tasks',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            json={'title': 'Call candidate', 'task_type': 'candidate_call', 'candidate_id': str(candidate_id)},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 400
+    assert response.json()['detail'] == 'Candidate not found.'
+
+
+def test_communication_creation_rejects_unknown_client_before_database_insert():
+    from backend.app.models import Client
+
+    client_id = UUID('00000000-0000-0000-0000-000000000006')
+
+    class FakeSession:
+        async def get(self, model, _id):
+            return None if model is Client else None
+
+    async def communication_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = communication_database
+    try:
+        response = TestClient(app).post(
+            '/api/v1/communications',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            json={'client_id': str(client_id), 'channel': 'call', 'summary': 'Follow up'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 400
+    assert response.json()['detail'] == 'Client not found.'
+
+
 @pytest.mark.parametrize('path', [
     '/api/v1/candidates/search',
     '/api/v1/resumes/00000000-0000-0000-0000-000000000001/content',
@@ -591,7 +643,7 @@ def test_role_isolation_matrix_rejects_restricted_operations(method, path, role,
 
 
 def test_create_communication_persists_client_note_and_audit_event():
-    from backend.app.models import Communication
+    from backend.app.models import Client, Communication
 
     client_id = UUID('00000000-0000-0000-0000-000000000020')
     communication_id = UUID('00000000-0000-0000-0000-000000000021')
@@ -599,6 +651,9 @@ def test_create_communication_persists_client_note_and_audit_event():
     class FakeSession:
         def __init__(self):
             self.added = []
+
+        async def get(self, model, _id):
+            return Client(id=client_id, client_name='Client') if model is Client else None
 
         def add(self, item):
             self.added.append(item)
