@@ -149,6 +149,34 @@ def test_protected_get_surfaces_require_authentication(path):
     assert response.status_code == 401
 
 
+def test_task_reads_apply_bounded_limits():
+    from backend.app.main import list_tasks, team_command_centre
+
+    class EmptyResult:
+        def all(self):
+            return []
+
+        def scalars(self):
+            return self
+
+    class TaskSession:
+        def __init__(self):
+            self.statements = []
+
+        async def execute(self, statement):
+            self.statements.append(str(statement))
+            return EmptyResult()
+
+    task_session = TaskSession()
+    assert asyncio.run(list_tasks(limit=7, _={'role': 'admin'}, claims={'role': 'admin'}, db=task_session)) == []
+    assert 'LIMIT :param_' in task_session.statements[0]
+
+    team_session = TaskSession()
+    result = asyncio.run(team_command_centre(limit=3, claims={'role': 'admin'}, db=team_session))
+    assert result['tasks'] == []
+    assert 'LIMIT :param_' in team_session.statements[0]
+
+
 def test_expired_staff_token_is_rejected():
     expired = jwt.encode(
         {'id': '00000000-0000-0000-0000-000000000001', 'role': 'admin', 'exp': datetime.now(timezone.utc) - timedelta(minutes=1)},

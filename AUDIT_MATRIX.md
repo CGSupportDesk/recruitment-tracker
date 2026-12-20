@@ -11,7 +11,7 @@ This matrix records what is verified in the current repository and what still re
 | Explainable job matching | Matching service/API, components, missing skills and frontend contract | Verified locally |
 | Career portal intake | Public role/upload/application endpoints, rate limits, signed application token tests | Verified locally; hosted E2E pending |
 | Client submissions and duplicate prevention | Relationship validation, unique role history and submission tests | Verified locally |
-| Tasks, communications and command centre | Scoped APIs, paginated Communication History UI, role dashboards and regression coverage, including Executive denial of team views | Verified locally |
+| Tasks, communications and command centre | Scoped APIs, bounded task/team reads with complete workload aggregates, paginated Communication History UI, role dashboards and regression coverage, including Executive denial of team views | Verified locally |
 | Attendance and mandatory leave remarks | Oracle attendance schema/API, HR Lead checks and frontend leave-validation/save coverage | Verified locally; hosted E2E pending |
 | Reports, placements, revenue and invoice tracking | Oracle models/API, report filter/export coverage, placement create/update UI coverage and frontend pages | Verified locally; data-volume testing pending |
 | Private resume preview | Authenticated endpoint, path containment, byte ranges and PDF.js integration | Verified locally |

@@ -1181,12 +1181,13 @@ async def update_placement(placement_id: UUID, payload: PlacementUpdate, claims:
 
 
 @app.get('/api/v1/tasks')
-async def list_tasks(status: str | None = None, _: dict = Depends(require_hr), claims: dict = Depends(current_claims), db: AsyncSession = Depends(get_db)) -> list[dict[str, object]]:
+async def list_tasks(status: str | None = None, limit: int = Query(default=100, ge=1, le=500), _: dict = Depends(require_hr), claims: dict = Depends(current_claims), db: AsyncSession = Depends(get_db)) -> list[dict[str, object]]:
     statement = select(RecruiterTask).outerjoin(Candidate, RecruiterTask.candidate_id == Candidate.id).order_by(RecruiterTask.due_at.asc().nulls_last())
     if claims.get('role') == 'hr_executive':
         statement = statement.where(RecruiterTask.assignee_id == UUID(claims['id']))
         statement = restrict_task_scope(statement, RecruiterTask.candidate_id, RecruiterTask.role_id, RecruiterTask.client_id, claims)
     if status: statement = statement.where(RecruiterTask.status == status)
+    statement = statement.limit(limit)
     return [serialize_task_record(task) for task in (await db.execute(statement)).scalars().all()]
 
 
@@ -1349,16 +1350,14 @@ async def command_centre(claims: dict = Depends(require_hr), db: AsyncSession = 
 
 
 @app.get('/api/v1/team-command-centre')
-async def team_command_centre(claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+async def team_command_centre(limit: int = Query(default=250, ge=1, le=500), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
     if claims.get('role') == 'hr_executive':
         raise HTTPException(status_code=403, detail='HR Lead access required.')
-    task_scope = select(RecruiterTask, StaffUser).outerjoin(StaffUser, StaffUser.id == RecruiterTask.assignee_id).where(RecruiterTask.status != 'Completed').order_by(RecruiterTask.due_at.asc().nulls_last())
+    task_scope = select(RecruiterTask, StaffUser).outerjoin(StaffUser, StaffUser.id == RecruiterTask.assignee_id).where(RecruiterTask.status != 'Completed').order_by(RecruiterTask.due_at.asc().nulls_last()).limit(limit)
     task_rows = (await db.execute(task_scope)).all()
     team = list((await db.execute(select(StaffUser).where(StaffUser.role.in_(['hr_lead', 'hr_executive'])).order_by(StaffUser.full_name.asc()))).scalars().all())
-    task_counts: dict[UUID, int] = {}
-    for task, _ in task_rows:
-        if task.assignee_id:
-            task_counts[task.assignee_id] = task_counts.get(task.assignee_id, 0) + 1
+    task_count_rows = (await db.execute(select(RecruiterTask.assignee_id, func.count(RecruiterTask.id)).where(RecruiterTask.status != 'Completed').group_by(RecruiterTask.assignee_id))).all()
+    task_counts = {assignee_id: count for assignee_id, count in task_count_rows if assignee_id}
     return {
         'tasks': [{'id': task.id, 'title': task.title, 'task_type': task.task_type, 'assignee_id': task.assignee_id, 'assignee_name': assignee.full_name if assignee else None, 'due_at': task.due_at, 'status': task.status, 'notes': task.notes} for task, assignee in task_rows],
         'workload': [{'user_id': user.id, 'full_name': user.full_name, 'role': user.role, 'open_tasks': task_counts.get(user.id, 0)} for user in team],
