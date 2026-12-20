@@ -213,5 +213,6 @@
 - Added offset pagination and a Load more workflow to communication history so bounded reads do not hide older records.
 - Corrected local setup guidance to remove stale Neon branding and verified the mobile setup screen in browser smoke.
 - Added an Admin-only read-only retention audit panel showing stale candidate count, retention window and resume storage usage.
+- Added backend success-path coverage for retention counts, resume storage bytes and disabled destructive actions.
 - Updated the verified frontend regression baseline to 54 passing tests.
 

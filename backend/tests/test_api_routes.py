@@ -136,6 +136,39 @@ def test_retention_audit_rejects_non_admin_before_database_access():
     assert response.json()['detail'] == 'Admin access required.'
 
 
+def test_admin_retention_audit_reports_stale_candidates_and_storage():
+    from types import SimpleNamespace
+
+    class Result:
+        def all(self):
+            return [
+                SimpleNamespace(last_activity_at=datetime.now(timezone.utc) - timedelta(days=800)),
+                SimpleNamespace(last_activity_at=datetime.now(timezone.utc)),
+            ]
+
+    class FakeSession:
+        async def execute(self, _statement):
+            return Result()
+
+        async def scalar(self, _statement):
+            return 5 * 1024 * 1024
+
+    async def retention_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = retention_database
+    try:
+        response = TestClient(app).get('/api/v1/retention/audit', headers={'Authorization': f'Bearer {token("admin")}'})
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 200
+    assert response.json()['candidate_count'] == 2
+    assert response.json()['stale_candidate_count'] == 1
+    assert response.json()['resume_bytes'] == 5 * 1024 * 1024
+    assert response.json()['deletion_enabled'] is False
+
+
 def test_admin_cannot_delete_current_account():
     response = TestClient(app).delete(
         '/api/users/00000000-0000-0000-0000-000000000001',
