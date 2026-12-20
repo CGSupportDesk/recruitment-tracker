@@ -11,7 +11,13 @@ docker compose up -d --build
 
 The production image installs `requirements.txt` only. Install `requirements-dev.txt` in a development or CI environment to add pytest, pytest-asyncio and httpx without shipping test tooling in the API image.
 
-Apply every SQL file in `migrations/` in numeric filename order with a migration runner or the PostgreSQL client before using the API. The current sequence ends at `011_candidate_event_index.sql`; do not skip later files when upgrading an existing database.
+Apply migrations explicitly before using the API. The repository includes a transaction-safe runner with a `schema_migrations` ledger:
+
+```bash
+python backend/scripts/apply_migrations.py
+```
+
+It applies pending `backend/migrations/*.sql` files in numeric filename order and records each completed file. Use `--dry-run` to inspect pending work; do not rely on API startup to mutate the schema.
 
 The database engine is initialized lazily on the first database-backed request, allowing `/health` and authentication/authorization checks to start independently while PostgreSQL connectivity is being established.
 

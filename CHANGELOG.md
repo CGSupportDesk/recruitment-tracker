@@ -65,3 +65,4 @@
 - Added a public `/ready` dependency-readiness endpoint for PostgreSQL and Redis and wired the Compose API healthcheck to it; `/health` remains liveness-only.
 - Added migration `012_recruitment_workload_indexes.sql` for assignment queues, interview schedules, role status, submissions and dashboard ordering.
 - Normalized whitespace-only candidate search filters and added migration `013_candidate_filter_trigram_indexes.sql` for skills, job titles and previous companies.
+- Added an explicit transaction-safe migration runner with a `schema_migrations` ledger; API startup remains schema-mutation-free.

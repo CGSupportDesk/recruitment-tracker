@@ -77,6 +77,7 @@ Last verified in this session:
 - Added `/ready` dependency checks with 200/503 semantics for PostgreSQL and Redis and updated Compose/Caddy startup gating to use it.
 - Added and model-aligned workload indexes for application assignment/status/interview queries, role status ordering, submission history and dashboard recency.
 - Hardened resume search so blank filters do not trigger broad wildcard scans; added trigram indexes for dedicated substring fields and unit coverage.
+- Added and unit-tested `backend/scripts/apply_migrations.py`, which applies pending SQL migrations in order and records them durably; no live database was changed.
 
 ## Latest commits
 
