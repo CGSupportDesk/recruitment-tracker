@@ -107,7 +107,7 @@ export function ClientsPage({ clients, roles, candidates, actions }: ClientsPage
                             event.stopPropagation();
                             setClientModal(client);
                           }}
-                          aria-label="Edit client"
+                          aria-label={`Edit ${client.client_name}`}
                         >
                           <Edit3 size={16} />
                         </button>
@@ -117,7 +117,7 @@ export function ClientsPage({ clients, roles, candidates, actions }: ClientsPage
                             event.stopPropagation();
                             void deleteClient(client);
                           }}
-                          aria-label="Delete client"
+                          aria-label={`Delete ${client.client_name}`}
                         >
                           <Trash2 size={16} />
                         </button>

@@ -145,7 +145,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                             event.stopPropagation();
                             setRoleModal(role);
                           }}
-                          aria-label="Edit role"
+                          aria-label={`Edit ${role.job_title}`}
                         >
                           <Edit3 size={16} />
                         </button>
@@ -155,7 +155,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                             event.stopPropagation();
                             void deleteRole(role);
                           }}
-                          aria-label="Delete role"
+                          aria-label={`Delete ${role.job_title}`}
                         >
                           <Trash2 size={16} />
                         </button>
