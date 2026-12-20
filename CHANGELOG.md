@@ -50,6 +50,7 @@
 - Serialized failed-resume retries with a database row lock to prevent duplicate extraction jobs from concurrent retry requests.
 - Hardened Oracle Compose operations with restart policies, Redis health checks and healthy Redis dependency gating for API and worker services.
 - Serialized migration operators with a PostgreSQL advisory lock to prevent concurrent schema-ledger races.
+- Made concurrent duplicate resume uploads return a clean conflict and remove the just-written private artifact in both internal and public intake paths.
 - Added anonymous-access regression coverage for private candidate search and resume-content endpoints.
 - Re-ran the Python runtime dependency audit successfully; `pip-audit` reported no known vulnerabilities.
 - Forced the two production portal hostnames to use the approved Oracle API origin even if a stale or incorrect Vercel API variable is present; added routing regression coverage.

@@ -825,6 +825,12 @@ async def public_career_upload(payload: PublicResumeUpload, _: None = Depends(pu
     upload = UploadFile(file=BytesIO(raw), filename=payload.filename, headers={'content-type': payload.content_type})
     try:
         storage_key, _, size, mime_type = await save_resume(upload, candidate.id)
+    except IntegrityError as exc:
+        rollback = getattr(db, 'rollback', None)
+        if callable(rollback):
+            await rollback()
+        remove_saved_resume(storage_key)
+        raise HTTPException(status_code=409, detail='This resume is already in the candidate database.') from exc
     except Exception:
         rollback = getattr(db, 'rollback', None)
         if callable(rollback):
@@ -834,6 +840,12 @@ async def public_career_upload(payload: PublicResumeUpload, _: None = Depends(pu
         resume = Resume(candidate_id=candidate.id, original_filename=payload.filename, storage_key=storage_key, mime_type=mime_type, size_bytes=size, fingerprint=fingerprint)
         db.add(resume); await db.flush(); await write_audit(db, None, 'resume.uploaded', 'resume', resume.id, {'source': 'career_portal', 'mime_type': mime_type})
         await db.commit()
+    except IntegrityError as exc:
+        rollback = getattr(db, 'rollback', None)
+        if callable(rollback):
+            await rollback()
+        remove_saved_resume(storage_key)
+        raise HTTPException(status_code=409, detail='This resume is already in the candidate database; please contact recruitment.') from exc
     except Exception:
         rollback = getattr(db, 'rollback', None)
         if callable(rollback):
@@ -936,6 +948,12 @@ async def upload_resume(upload: UploadFile = File(...), claims: dict = Depends(r
         resume = Resume(candidate_id=candidate.id, original_filename=filename, storage_key=storage_key, mime_type=mime_type, size_bytes=size, fingerprint=fingerprint)
         db.add(resume); await db.flush(); await write_audit(db, claims, 'resume.uploaded', 'resume', resume.id, {'mime_type': mime_type})
         await db.commit()
+    except IntegrityError as exc:
+        rollback = getattr(db, 'rollback', None)
+        if callable(rollback):
+            await rollback()
+        remove_saved_resume(storage_key)
+        raise HTTPException(status_code=409, detail='This resume is already in the candidate database.') from exc
     except Exception:
         rollback = getattr(db, 'rollback', None)
         if callable(rollback):

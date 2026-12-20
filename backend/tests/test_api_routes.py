@@ -1464,6 +1464,45 @@ def test_resume_database_failure_removes_saved_artifact(monkeypatch, tmp_path):
     assert list(tmp_path.rglob('*')) == []
 
 
+def test_public_resume_duplicate_race_returns_conflict_and_removes_artifact(monkeypatch, tmp_path):
+    import base64
+    from fastapi import HTTPException
+    from sqlalchemy.exc import IntegrityError
+    from backend.app.main import public_career_upload, settings
+    from backend.app.schemas import PublicResumeUpload
+
+    monkeypatch.setattr(settings, 'resume_storage_root', str(tmp_path))
+
+    class DuplicateSession:
+        async def scalar(self, _statement):
+            return None
+
+        def add(self, _item):
+            return None
+
+        async def flush(self):
+            return None
+
+        async def commit(self):
+            raise IntegrityError('duplicate resume', {}, Exception('unique violation'))
+
+        async def rollback(self):
+            return None
+
+    payload = PublicResumeUpload(
+        filename='resume.pdf',
+        content_type='application/pdf',
+        data=f"data:application/pdf;base64,{base64.b64encode(b'%PDF-1.7 sample').decode()}",
+    )
+
+    with pytest.raises(HTTPException) as error:
+        asyncio.run(public_career_upload(payload, None, DuplicateSession()))
+
+    assert error.value.status_code == 409
+    assert error.value.detail == 'This resume is already in the candidate database; please contact recruitment.'
+    assert list(tmp_path.rglob('*')) == []
+
+
 def test_resume_storage_failure_rolls_back_flushed_candidate(monkeypatch):
     from fastapi import UploadFile
     from starlette.datastructures import Headers

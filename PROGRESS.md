@@ -36,6 +36,7 @@ Last verified in this session:
 - The applications queue compatibility path now has a declared, bounded `limit` parameter and no longer fails on default non-paginated requests.
 - Failed-resume retries now lock the resume row during the failed-to-queued transition, preventing duplicate jobs under concurrent retry requests.
 - Migration execution now acquires a database-scoped advisory lock, preventing concurrent operators from racing on the schema ledger.
+- Concurrent duplicate resume uploads now roll back cleanly, remove their private artifact and return a `409` response instead of an internal error.
 - Primary staff, client, role, submission, placement, notification and command-centre list reads now have bounded defaults (500 rows, max 1,000) with regression coverage; aggregate recruitment data remains complete while the application queue has an opt-in paginated contract and paginated Candidates screen.
 - Legacy Vercel API routes remain available for local compatibility but now fail closed with `410 Gone` on Vercel production unless an explicit compatibility override is configured; Oracle remains the production API boundary.
 - Backup resume archive validation now rejects special filesystem entries in addition to absolute paths, traversal and links; the safety helper has regression coverage.
