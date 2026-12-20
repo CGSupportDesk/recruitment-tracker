@@ -199,4 +199,6 @@
 - Updated the verified backend regression baseline to 126 passing tests.
 - Added frontend attendance workflow coverage for mandatory leave remarks and successful daily saves.
 - Updated the verified frontend regression baseline to 49 passing tests.
+- Added placement workflow coverage for creating records from applications and saving lifecycle/invoice fields.
+- Updated the verified frontend regression baseline to 51 passing tests.
 
