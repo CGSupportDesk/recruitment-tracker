@@ -45,6 +45,7 @@ Last verified in this session:
 - Client and role table record selection now works from the keyboard as well as pointer input.
 - Placement creation and save controls now expose clear accessible names.
 - Placement creation control labels and the empty state now have component-test coverage.
+- Re-ran the Playwright local startup smoke after the latest build; the setup screen rendered at desktop defaults with zero browser errors or warnings, and the temporary dev server was stopped cleanly.
 - The test plan now explicitly includes interrupted/oversized private resume cleanup as a storage acceptance criterion.
 - Resume queue outages now also record `resume.processing_queue_failed` in candidate history before returning the recoverable 503 response.
 - Resume worker storage paths are now resolved and constrained beneath the configured private resume root, with traversal regression coverage.
