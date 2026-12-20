@@ -848,6 +848,9 @@ async def upload_resumes_bulk(uploads: list[UploadFile] = File(...), claims: dic
             results.append(result)
         except (HTTPException, ValueError) as exc:
             results.append({'filename': upload.filename or 'resume', 'error': str(exc.detail if isinstance(exc, HTTPException) else exc)})
+        except Exception:
+            logger.exception('Unexpected bulk resume failure for %s', upload.filename or 'resume')
+            results.append({'filename': upload.filename or 'resume', 'error': 'Resume upload failed unexpectedly. HR can retry this file.'})
     return {'results': results}
 
 

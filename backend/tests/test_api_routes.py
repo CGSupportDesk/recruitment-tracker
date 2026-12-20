@@ -1281,6 +1281,30 @@ def test_bulk_resume_upload_rejects_too_many_files_before_database_access():
     assert response.json()['detail'] == f'Bulk resume uploads are limited to {settings.max_bulk_resume_count} files per request.'
 
 
+def test_bulk_resume_upload_reports_unexpected_file_failure_and_continues(monkeypatch):
+    from fastapi import UploadFile
+    from backend.app.main import upload_resumes_bulk
+
+    calls = 0
+
+    async def fake_upload_resume(_upload, _claims, _db):
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            raise RuntimeError('unexpected worker/database failure')
+        return {'candidate_id': 'candidate-2', 'status': 'queued', 'duplicate': False}
+
+    monkeypatch.setattr('backend.app.main.upload_resume', fake_upload_resume)
+    result = asyncio.run(upload_resumes_bulk(
+        [UploadFile(file=io.BytesIO(), filename='first.pdf'), UploadFile(file=io.BytesIO(), filename='second.pdf')],
+        {'id': '00000000-0000-0000-0000-000000000001', 'role': 'admin'},
+        object(),
+    ))
+
+    assert result['results'][0] == {'filename': 'first.pdf', 'error': 'Resume upload failed unexpectedly. HR can retry this file.'}
+    assert result['results'][1]['status'] == 'queued'
+
+
 def test_public_application_rejects_invalid_upload_token_before_database_access():
     response = TestClient(app).post(
         '/api/careers',
