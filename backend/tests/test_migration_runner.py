@@ -19,7 +19,7 @@ def test_migration_files_are_numeric_and_include_latest_indexes():
     files = migration_files(Path(__file__).parents[1] / 'migrations')
 
     assert files[0].name.startswith('001_')
-    assert files[-1].name == '015_application_shared_date.sql'
+    assert files[-1].name == '016_staff_session_version.sql'
 
 
 def test_dry_run_documentation_keeps_schema_mutation_explicit():

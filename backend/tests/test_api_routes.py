@@ -151,6 +151,45 @@ def test_deleted_staff_token_is_rejected_before_protected_endpoint_access():
     assert response.json()['detail'] == 'Staff account is no longer active.'
 
 
+def test_admin_password_reset_revokes_existing_staff_tokens():
+    from backend.app.models import StaffUser
+
+    user_id = UUID('00000000-0000-0000-0000-000000000001')
+    user = StaffUser(id=user_id, username='admin', full_name='Admin', password_hash='old-hash', role='admin', session_version=1)
+
+    class PasswordSession(AsyncSession):
+        def __init__(self):
+            pass
+
+        async def get(self, _model, _id):
+            return user
+
+        def add(self, _item):
+            return None
+
+        async def commit(self):
+            return None
+
+        async def refresh(self, _item):
+            return None
+
+    async def password_database():
+        yield PasswordSession()
+
+    app.dependency_overrides[get_db] = password_database
+    try:
+        response = TestClient(app).patch(
+            f'/api/users/{user_id}',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            json={'password': 'new-password'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 200
+    assert user.session_version == 2
+
+
 def test_retention_audit_rejects_non_admin_before_database_access():
     response = TestClient(app).get('/api/v1/retention/audit', headers={'Authorization': f'Bearer {token("hr_lead")}'})
 

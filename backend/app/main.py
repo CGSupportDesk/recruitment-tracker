@@ -61,7 +61,7 @@ async def _active_claims(claims: dict, db: AsyncSession | None) -> dict:
     except (KeyError, ValueError, TypeError) as exc:
         raise HTTPException(status_code=401, detail='Invalid staff session.') from exc
     user = await get_user(StaffUser, user_id)
-    if user is None or user.role != claims.get('role'):
+    if user is None or user.role != claims.get('role') or (getattr(user, 'session_version', 1) or 1) != (claims.get('session_version', 1) or 1):
         raise HTTPException(status_code=401, detail='Staff account is no longer active.')
     return claims
 
@@ -82,7 +82,7 @@ def staff_payload(user: StaffUser) -> dict:
 
 def issue_staff_token(user: StaffUser) -> str:
     issued_at = datetime.now(timezone.utc)
-    return jwt.encode({'id': str(user.id), 'username': user.username, 'full_name': user.full_name, 'role': user.role, 'iat': issued_at, 'exp': issued_at + timedelta(minutes=settings.jwt_expiry_minutes)}, settings.jwt_secret, algorithm='HS256')
+    return jwt.encode({'id': str(user.id), 'username': user.username, 'full_name': user.full_name, 'role': user.role, 'session_version': getattr(user, 'session_version', None) or 1, 'iat': issued_at, 'exp': issued_at + timedelta(minutes=settings.jwt_expiry_minutes)}, settings.jwt_secret, algorithm='HS256')
 
 
 async def write_audit(db: AsyncSession, claims: dict | None, action: str, entity_type: str, entity_id: UUID | None = None, metadata: dict | None = None) -> None:
@@ -284,6 +284,7 @@ async def update_staff_password(user_id: UUID, payload: StaffPasswordUpdate, cla
     user = await db.get(StaffUser, user_id)
     if user is None: raise HTTPException(status_code=404, detail='User not found.')
     user.password_hash = bcrypt.hashpw(payload.password.encode(), bcrypt.gensalt()).decode()
+    user.session_version = (user.session_version or 1) + 1
     await write_audit(db, claims, 'user.password_updated', 'staff_user', user.id); await db.commit(); await db.refresh(user)
     return {'user': staff_payload(user)}
 
