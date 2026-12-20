@@ -22,6 +22,18 @@ The internal frontend keeps the staff bearer token in browser `sessionStorage`, 
 7. Run smoke and responsive QA.
 8. Obtain explicit authorization for production DNS/custom-domain/cutover actions.
 
+### Manual Oracle API rollout
+
+The repository includes a guarded rollout script at `infra/deploy-oracle.sh`. Copy the repository to the Oracle VM at `/srv/truhyre/repository`, create the restricted `backend/.env`, and run this only during an approved maintenance window:
+
+```bash
+DEPLOY_CONFIRM=APPROVED_MAINTENANCE \
+TRUHYRE_REPO_DIR=/srv/truhyre/repository \
+bash infra/deploy-oracle.sh
+```
+
+It refuses dirty checkouts and missing production configuration, fast-forwards from `origin/main`, builds the API/worker images, applies migrations, restarts the API services and checks local `/ready`. It does not run automatically from GitHub pushes.
+
 The Compose stack uses `unless-stopped` restart policies, waits for PostgreSQL and Redis health before starting the API/worker, and health-checks `/ready` before starting Caddy. The reverse proxy therefore does not become the ready signal while PostgreSQL, Redis or the migration ledger is unavailable. `/health` remains a lightweight process liveness check; authenticated workflow checks remain part of the release sequence.
 
 ## Neon to Oracle cutover preflight

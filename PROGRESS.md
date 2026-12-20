@@ -7,7 +7,7 @@ Last verified in this session:
 - React/Vite frontend builds successfully.
 - ESLint passes.
 - Python backend modules compile.
-- Current local regression baseline: 88 frontend tests and 196 backend tests passing.
+- Current local regression baseline: 88 frontend tests and 197 backend tests passing.
 - Public career-role listings now have a bounded, ordered response (100 by default, max 200) in addition to rate limiting.
 - Admin retention audits now aggregate candidate and stale-candidate counts in PostgreSQL instead of materializing every candidate activity row in API memory.
 - Concurrent public applications for the same candidate and role now roll back cleanly and return a duplicate conflict instead of an internal error.
@@ -48,6 +48,7 @@ Last verified in this session:
 - Client-submission and placement role references now use `ON DELETE RESTRICT` through migration 021, preventing direct role deletion from cascading away recruitment history.
 - Task and communication creation now validates candidate, client and role references before insert, returning clear 400 errors instead of database-level 500 failures.
 - Admin user management now supports editing full name, username, role and optional password in one protected workflow; edits are audited and revoke existing sessions.
+- Oracle deployment assets now include the migration scripts in the API image and a guarded manual rollout script with explicit maintenance confirmation and readiness verification.
 - Primary staff, client, role, submission, placement, notification and command-centre list reads now have bounded defaults (500 rows, max 1,000) with regression coverage; aggregate recruitment data remains complete while the application queue has an opt-in paginated contract and paginated Candidates screen.
 - Legacy Vercel API routes remain available for local compatibility but now fail closed with `410 Gone` on Vercel production unless an explicit compatibility override is configured; Oracle remains the production API boundary.
 - Backup resume archive validation now rejects special filesystem entries in addition to absolute paths, traversal and links; the safety helper has regression coverage.

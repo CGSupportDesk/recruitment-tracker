@@ -74,3 +74,10 @@ def test_role_history_migration_replaces_cascades_with_restrictive_constraints()
     assert 'placements_role_id_fkey' in source
     assert source.lower().count('on delete restrict') >= 2
     assert "confdeltype = 'c'" in source
+
+
+def test_production_api_image_contains_deployment_scripts():
+    source = Path(__file__).parents[1].joinpath('Dockerfile').read_text(encoding='utf-8')
+
+    assert 'COPY migrations ./migrations' in source
+    assert 'COPY scripts ./scripts' in source

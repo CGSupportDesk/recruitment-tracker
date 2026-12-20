@@ -25,7 +25,8 @@
 - Severity: High for live cutover
 - Status: BLOCKED pending access
 - Affected areas: Hostinger careers hosting, Oracle VM, DNS, TLS and Vercel custom domain.
-- Next action: receive approved access or have an authorised operator execute the documented DNS/deployment checklist.
+- Evidence update: GitHub and Vercel access are available, but no Oracle VM/SSH/OCI access is configured in this workspace; Oracle rollout remains unexecuted.
+- Next action: receive approved Oracle VM access or have an authorised operator execute `bash infra/deploy-oracle.sh` from the Oracle host.
 
 ### B-004 — Oracle identity migration is incomplete
 
@@ -35,14 +36,14 @@
 - Attempted: added Oracle username/password login, `/api/auth/me`, admin CRUD and duplicate/last-admin safeguards.
 - Next action: migrate existing staff accounts through an approved process, then switch the internal app/API contract as one tested cutover.
 
-### B-005 — GitHub HTTPS push transport unavailable
+### B-005 — GitHub repository publication
 
 - Severity: Medium for repository delivery
-- Status: BLOCKED pending GitHub transport/connection recovery
-- Evidence: local commits are clean, but `git push origin main` stalled without receiving a remote response; `origin/main` remains at `aea638dd342d25d50ba92c47d988d05fd56a25ac` while local `main` is ahead. The connected GitHub reader can inspect the repository but its tree-write operation returned `403 Resource not accessible by integration`.
-- Attempted: one bounded push attempt, read-only remote verification, and one connector-based draft-tree attempt; no repeated hanging or unauthorized retries.
-- Risk: verified local changes are not yet published to the repository or available to Vercel’s Git integration.
-- Next action: restore the GitHub HTTPS/connector path, then push the clean local branch and verify the remote commit and CI result.
+- Status: RESOLVED
+- Evidence: `git push origin main` succeeded through commit `5028b1c`, and the Vercel production deployment completed from the verified frontend commit `08b9d83`.
+- Attempted: restored the repository push path and verified the resulting remote update.
+- Risk: none for repository publication; Oracle deployment remains covered by B-003.
+- Next action: monitor CI and execute the guarded Oracle rollout after approved VM access is available.
 
 ## Resolved security issue
 
