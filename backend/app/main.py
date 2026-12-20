@@ -723,8 +723,12 @@ async def delete_client(client_id: UUID, claims: dict = Depends(require_hr), db:
     if client is None:
         raise HTTPException(status_code=404, detail='Client not found.')
     linked_roles = await db.scalar(select(func.count()).select_from(Role).where(Role.client_id == client_id)) or 0
-    if linked_roles:
-        raise HTTPException(status_code=409, detail='A client with linked roles cannot be deleted. Mark it inactive instead.')
+    linked_submissions = await db.scalar(select(func.count()).select_from(ClientSubmission).where(ClientSubmission.client_id == client_id)) or 0
+    linked_placements = await db.scalar(select(func.count()).select_from(Placement).where(Placement.client_id == client_id)) or 0
+    linked_tasks = await db.scalar(select(func.count()).select_from(RecruiterTask).where(RecruiterTask.client_id == client_id)) or 0
+    linked_communications = await db.scalar(select(func.count()).select_from(Communication).where(Communication.client_id == client_id)) or 0
+    if linked_roles or linked_submissions or linked_placements or linked_tasks or linked_communications:
+        raise HTTPException(status_code=409, detail='A client with linked recruitment history cannot be deleted. Mark it inactive instead.')
     await db.delete(client)
     await write_audit(db, claims, 'client.deleted', 'client', client_id)
     await db.commit()

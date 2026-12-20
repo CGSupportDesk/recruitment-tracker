@@ -58,6 +58,8 @@
 - Added migration 017 to enforce role-to-client referential integrity and fail fast when pre-existing orphaned role references are detected.
 - Prevented deletion of staff accounts that still own candidates, applications or recruiter tasks; reassignment is now required first.
 - Added migration 018 to enforce database-level foreign keys for candidate owners, application roles/assignees and recruiter-task assignees.
+- Added migration 019 to enforce restrictive client foreign keys for submissions, placements, recruiter tasks and communications, with fail-fast orphan detection and supporting indexes.
+- Hardened client deletion to reject linked recruitment history across roles, submissions, placements, tasks and communications; added regression coverage.
 - Added anonymous-access regression coverage for private candidate search and resume-content endpoints.
 - Re-ran the Python runtime dependency audit successfully; `pip-audit` reported no known vulnerabilities.
 - Forced the two production portal hostnames to use the approved Oracle API origin even if a stale or incorrect Vercel API variable is present; added routing regression coverage.

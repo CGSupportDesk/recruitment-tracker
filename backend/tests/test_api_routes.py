@@ -907,6 +907,33 @@ def test_role_delete_rejects_linked_placement_history():
     assert 'placements' in response.json()['detail']
 
 
+def test_client_delete_rejects_linked_recruitment_history():
+    from backend.app.models import Client
+
+    client_id = UUID('00000000-0000-0000-0000-000000000043')
+    client = Client(id=client_id, client_name='History Client')
+
+    class FakeSession:
+        async def get(self, model, _id):
+            return client if model is Client else None
+
+        async def scalar(self, statement):
+            # The first count is roles; the second is client submissions.
+            return 0 if 'roles' in str(statement) else 1
+
+    async def client_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = client_database
+    try:
+        response = TestClient(app).delete(f'/api/v1/clients/{client_id}', headers={'Authorization': f'Bearer {token("admin")}'} )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 409
+    assert 'recruitment history' in response.json()['detail']
+
+
 def test_role_update_rejects_clearing_client_after_application_history():
     from backend.app.models import Role
 
