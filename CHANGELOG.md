@@ -76,3 +76,4 @@
 - Applied the same expired-session recovery to authenticated PDF resume previews.
 - Corrected legacy Vercel API JWT failures to return generic 401 responses instead of 500 errors.
 - Added explicit HR Lead dashboard loading, error and task-reassignment states so failed team requests are not rendered as empty data.
+- Added component regression tests for HR Lead and HR Executive dashboard failure states.
