@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ClientsPage } from './ClientsPage';
@@ -7,8 +7,10 @@ import type { CandidateSubmission, Client, Role } from '../types/recruitment';
 
 vi.mock('../lib/apiClient', () => ({
   fetchOracleRoleMatches: vi.fn(),
-  usesOracleApi: false,
+  usesOracleApi: true,
 }));
+
+import { fetchOracleRoleMatches } from '../lib/apiClient';
 
 const clients: Client[] = [
   {
@@ -90,5 +92,29 @@ describe('client and role table keyboard interactions', () => {
     expect(screen.getByLabelText('Update Candidate One status')).toBeInTheDocument();
     expect(screen.getByLabelText('Remarks for Candidate One')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Delete Candidate One' })).toBeInTheDocument();
+  });
+
+  it('updates role status and renders explainable match results', async () => {
+    vi.mocked(fetchOracleRoleMatches).mockResolvedValue([{
+      candidate_id: 'candidate-1',
+      candidate_name: 'Candidate One',
+      score: 82,
+      components: { skills: 90, experience: 70 },
+      matched_skills: ['Sourcing'],
+      missing_skills: ['ATS'],
+      reasons: ['Strong sourcing experience.'],
+      availability: 'Available now',
+    }]);
+    render(<RolesPage clients={clients} roles={roles} candidates={candidates} actions={roleActions} />);
+
+    fireEvent.change(screen.getAllByLabelText('Update Recruiter status')[0], { target: { value: 'Filled' } });
+    expect(roleActions.updateRole).toHaveBeenCalledWith('role-1', { role_status: 'Filled' });
+    fireEvent.click(screen.getByRole('button', { name: 'Find matches' }));
+
+    await waitFor(() => expect(fetchOracleRoleMatches).toHaveBeenCalledWith('role-1'));
+    expect(await screen.findByText('82% match')).toBeInTheDocument();
+    expect(screen.getByText('Matches: Sourcing')).toBeInTheDocument();
+    expect(screen.getByText('Missing: ATS')).toBeInTheDocument();
+    expect(screen.getByText('Strong sourcing experience.')).toBeInTheDocument();
   });
 });
