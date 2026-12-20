@@ -27,6 +27,18 @@ function LoadingScreen() {
   );
 }
 
+export function ApiUnavailableScreen() {
+  return (
+    <div className="grid min-h-screen place-items-center bg-canvas px-4">
+      <div className="max-w-md rounded-lg bg-white p-8 text-center shadow-soft">
+        <h1 className="text-xl font-semibold text-ink">truhyre is temporarily unavailable</h1>
+        <p className="mt-3 text-sm leading-6 text-slate-500">The recruitment API could not be reached. Please try again shortly or contact your administrator if the issue continues.</p>
+        <button className="btn-primary mt-5" onClick={() => window.location.reload()}>Retry connection</button>
+      </div>
+    </div>
+  );
+}
+
 function DataBoundary({ children, loading, error }: { children: ReactNode; loading: boolean; error: string | null }) {
   if (loading) {
     return <div className="glass-panel p-8 text-center text-sm font-semibold text-slate-500">Loading live recruitment data...</div>;
@@ -44,6 +56,7 @@ export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(Boolean(getStoredToken()));
   const [profile, setProfile] = useState<AuthProfile | null>(null);
   const [booting, setBooting] = useState(true);
+  const [startupError, setStartupError] = useState(false);
   const data = useRecruitmentData(isAuthenticated);
 
   useEffect(() => {
@@ -60,6 +73,7 @@ export default function App() {
         return undefined;
       })
       .catch(() => {
+        setStartupError(true);
         setIsAuthenticated(false);
         setProfile(null);
       })
@@ -76,6 +90,7 @@ export default function App() {
   }, []);
 
   if (isCareerPortal) return <CareersPage />;
+  if (!booting && startupError) return <ApiUnavailableScreen />;
   if (!booting && window.location.pathname === '/careers') return <Navigate to="/" replace />;
   if (!booting && !isConfigured) return <SetupRequired provider={provider} />;
   if (booting) return <LoadingScreen />;
