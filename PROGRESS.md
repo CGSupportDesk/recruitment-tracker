@@ -65,6 +65,7 @@ Last verified in this session:
 - Re-ran frontend and backend dependency audits after remediation: npm reported zero high-severity production findings and pip-audit reported no known vulnerabilities.
 - Added explicit accessible names to daily attendance and client-submission controls and updated QA/bug tracking for the remaining authenticated browser suite.
 - Corrected the root README and example environment to make Oracle the production source-of-truth path and clearly label Neon/Vercel routes as legacy migration surfaces.
+- Expanded the read-only cutover preflight to inventory every Oracle production table and report missing target tables explicitly.
 
 ## Latest commits
 

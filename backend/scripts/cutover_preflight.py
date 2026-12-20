@@ -13,7 +13,21 @@ import asyncpg
 
 
 SOURCE_TABLES = ('profiles', 'clients', 'roles', 'candidate_submissions')
-TARGET_TABLES = ('staff_users', 'candidates', 'resumes', 'applications', 'roles')
+TARGET_TABLES = (
+    'staff_users',
+    'staff_attendance',
+    'clients',
+    'roles',
+    'candidates',
+    'resumes',
+    'applications',
+    'candidate_events',
+    'client_submissions',
+    'recruiter_tasks',
+    'communications',
+    'placements',
+    'audit_events',
+)
 
 
 async def existing_tables(connection: asyncpg.Connection, tables: Iterable[str]) -> set[str]:
@@ -41,6 +55,8 @@ async def main(apply_staff: bool) -> None:
         target_tables = await existing_tables(target, TARGET_TABLES)
         print(f'Source tables: {sorted(source_tables)}')
         print(f'Target tables: {sorted(target_tables)}')
+        missing_target_tables = sorted(set(TARGET_TABLES) - target_tables)
+        print(f'Missing target tables: {missing_target_tables or "none"}')
         for table in sorted(source_tables):
             print(f'source.{table}: {await count(source, table)} rows')
         for table in sorted(target_tables):
