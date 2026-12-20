@@ -492,6 +492,16 @@ def test_private_candidate_and_resume_endpoints_reject_anonymous_access(path):
     assert response.json()['detail'] == 'Authentication required.'
 
 
+def test_candidate_search_rejects_unbounded_filter_input_at_api_boundary():
+    response = TestClient(app).get(
+        '/api/v1/candidates/search',
+        headers={'Authorization': f'Bearer {token("admin")}'},
+        params={'query': 'x' * 201},
+    )
+
+    assert response.status_code == 422
+
+
 @pytest.mark.parametrize(
     ('method', 'path', 'role', 'payload', 'detail'),
     [
