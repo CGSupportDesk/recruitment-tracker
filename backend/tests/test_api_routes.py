@@ -204,6 +204,35 @@ def test_application_queue_supports_opt_in_pagination():
     assert 'OFFSET :param_' in session.statements[0]
 
 
+def test_placements_support_opt_in_pagination():
+    from backend.app.main import list_placements
+
+    class EmptyResult:
+        def scalars(self):
+            return self
+
+        def all(self):
+            return []
+
+    class ListSession:
+        def __init__(self):
+            self.statements = []
+
+        async def execute(self, statement):
+            self.statements.append(str(statement))
+            return EmptyResult()
+
+        async def scalar(self, _statement):
+            return 12
+
+    session = ListSession()
+    result = asyncio.run(list_placements(page=2, page_size=7, claims={'role': 'admin'}, db=session))
+
+    assert result == {'placements': [], 'total': 12, 'page': 2, 'page_size': 7}
+    assert 'LIMIT :param_' in session.statements[0]
+    assert 'OFFSET :param_' in session.statements[0]
+
+
 def test_primary_list_reads_apply_bounded_limits():
     from backend.app.main import (
         list_client_submissions,
@@ -237,7 +266,7 @@ def test_primary_list_reads_apply_bounded_limits():
     ):
         session = ListSession()
         arguments = {'limit': 7, 'claims': {'role': 'admin'}, 'db': session}
-        if endpoint is list_client_submissions:
+        if endpoint in (list_client_submissions, list_placements):
             arguments.update({'page': None, 'page_size': None})
         result = asyncio.run(endpoint(**arguments))
         assert result is not None

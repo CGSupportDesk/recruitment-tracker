@@ -1221,13 +1221,31 @@ def serialize_placement(placement: Placement) -> dict[str, object]:
 
 
 @app.get('/api/v1/placements')
-async def list_placements(limit: int = Query(default=500, ge=1, le=1000), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
-    statement = select(Placement).join(Candidate, Placement.candidate_id == Candidate.id).join(Role, Placement.role_id == Role.id).order_by(Placement.created_at.desc()).limit(limit)
+async def list_placements(limit: int = Query(default=500, ge=1, le=1000), page: int | None = Query(default=None, ge=1, le=10000), page_size: int | None = Query(default=None, ge=1, le=500), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    statement = select(Placement).join(Candidate, Placement.candidate_id == Candidate.id).join(Role, Placement.role_id == Role.id).order_by(Placement.created_at.desc())
     if claims.get('role') == 'hr_executive':
         statement = restrict_candidate_scope(statement, claims)
         statement = restrict_role_scope(statement, claims)
+    pagination_requested = page is not None or page_size is not None
+    if pagination_requested:
+        resolved_page = page or 1
+        resolved_page_size = page_size or 100
+        total_statement = select(func.count(Placement.id)).join(Candidate, Placement.candidate_id == Candidate.id).join(Role, Placement.role_id == Role.id)
+        if claims.get('role') == 'hr_executive':
+            total_statement = restrict_candidate_scope(total_statement, claims)
+            total_statement = restrict_role_scope(total_statement, claims)
+        total = int(await db.scalar(total_statement) or 0)
+        statement = statement.limit(resolved_page_size).offset((resolved_page - 1) * resolved_page_size)
+    else:
+        resolved_page = None
+        resolved_page_size = None
+        total = None
+        statement = statement.limit(limit)
     placements = list((await db.execute(statement)).scalars().all())
-    return {'placements': [serialize_placement(placement) for placement in placements]}
+    response: dict[str, object] = {'placements': [serialize_placement(placement) for placement in placements]}
+    if pagination_requested:
+        response.update({'total': total, 'page': resolved_page, 'page_size': resolved_page_size})
+    return response
 
 
 @app.post('/api/v1/placements')

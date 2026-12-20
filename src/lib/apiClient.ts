@@ -277,8 +277,12 @@ export interface OraclePlacement {
   notes: string | null;
 }
 
-export async function fetchOraclePlacements() {
-  return apiFetch<{ placements: OraclePlacement[] }>('/api/v1/placements');
+export async function fetchOraclePlacements(pagination?: { page?: number; page_size?: number }) {
+  const query = new URLSearchParams();
+  if (pagination?.page !== undefined) query.set('page', String(pagination.page));
+  if (pagination?.page_size !== undefined) query.set('page_size', String(pagination.page_size));
+  const suffix = query.toString() ? `?${query.toString()}` : '';
+  return apiFetch<{ placements: OraclePlacement[]; total?: number; page?: number; page_size?: number }>(`/api/v1/placements${suffix}`);
 }
 
 export async function createOraclePlacement(payload: { candidate_id: string; role_id: string; client_id?: string | null; status?: string; offer_date?: string | null; notes?: string | null }) {

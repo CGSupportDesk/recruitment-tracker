@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { apiFetch, deleteUser, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchRetentionAudit, fetchResumePreview, getResumePreviewUrl, login, resolveApiRouting, retryOracleResume, searchOracleCandidates, submitCareerApplication, updateUserPassword, uploadResume } from './apiClient';
+import { apiFetch, deleteUser, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, getResumePreviewUrl, login, resolveApiRouting, retryOracleResume, searchOracleCandidates, submitCareerApplication, updateUserPassword, uploadResume } from './apiClient';
 
 describe('apiClient', () => {
   beforeEach(() => {
@@ -101,6 +101,14 @@ describe('apiClient', () => {
 
     await fetchOracleClientSubmissions({ page: 2, page_size: 7 });
     expect(fetchMock.mock.calls[0][0]).toBe('/api/v1/client-submissions?page=2&page_size=7');
+  });
+
+  it('passes placement pagination parameters', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ placements: [], total: 12, page: 2, page_size: 7 }) });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await fetchOraclePlacements({ page: 2, page_size: 7 });
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/v1/placements?page=2&page_size=7');
   });
 
   it('loads the protected admin retention audit endpoint', async () => {

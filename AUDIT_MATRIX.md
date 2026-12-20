@@ -13,7 +13,7 @@ This matrix records what is verified in the current repository and what still re
 | Client submissions and duplicate prevention | Relationship validation, unique role history, opt-in pagination and submission tests | Verified locally |
 | Tasks, communications and command centre | Scoped APIs, opt-in paginated application queue, bounded task/team reads with complete workload aggregates, paginated Communication History UI, role dashboards, direct application lookup and regression coverage, including Executive denial of team views | Verified locally |
 | Attendance and mandatory leave remarks | Oracle attendance schema/API, HR Lead checks and frontend leave-validation/save coverage | Verified locally; hosted E2E pending |
-| Reports, placements, revenue and invoice tracking | Oracle models/API, report filter/export coverage, placement create/update UI coverage and frontend pages | Verified locally; data-volume testing pending |
+| Reports, placements, revenue and invoice tracking | Oracle models/API, report filter/export coverage, placement create/update UI coverage, 50-row placement pagination and frontend pages | Verified locally; data-volume testing pending |
 | Private resume preview | Authenticated endpoint, path containment, byte ranges and PDF.js integration | Verified locally |
 | Security headers and dependency audit | `vercel.json`, Caddyfile, active-staff/session-version validation, protected-GET auth matrix, npm audit and pip-audit with no findings | Verified locally; hosted header check pending |
 | Data privacy and retention | Admin-only read-only retention audit API and panel, PostgreSQL-aggregated stale counts, configurable `CANDIDATE_RETENTION_DAYS`, no automatic deletion | Partially verified; policy/legal hold approval still required |
