@@ -192,6 +192,64 @@ def test_hr_executive_cannot_load_team_scope():
     assert response.json()['detail'] == 'HR Lead access required.'
 
 
+def test_manual_application_reuses_candidate_with_matching_email():
+    from datetime import date
+    from backend.app.models import Candidate, Role
+
+    role_id = UUID('00000000-0000-0000-0000-000000000020')
+    candidate_id = UUID('00000000-0000-0000-0000-000000000021')
+    role = Role(id=role_id, title='Recruiter', received_date=date.today())
+    candidate = Candidate(
+        id=candidate_id,
+        full_name='Existing Candidate',
+        email='existing@example.com',
+        email_normalized='existing@example.com',
+        phone_normalized='919999999999',
+        resume_fingerprint='b' * 64,
+    )
+
+    class FakeSession:
+        def __init__(self):
+            self.scalar_calls = 0
+
+        async def get(self, model, _id):
+            return role if model is Role else None
+
+        async def scalar(self, _statement):
+            self.scalar_calls += 1
+            return candidate if self.scalar_calls == 1 else None
+
+        def add(self, _item):
+            return None
+
+        async def flush(self):
+            return None
+
+        async def commit(self):
+            return None
+
+    async def manual_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = manual_database
+    try:
+        response = TestClient(app).post(
+            '/api/v1/applications/manual',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            json={
+                'role_id': str(role_id),
+                'candidate_name': 'Existing Candidate',
+                'candidate_email': 'EXISTING@example.com',
+                'candidate_phone': '+91 999999999999',
+            },
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 200
+    assert response.json()['candidate_id'] == str(candidate_id)
+
+
 def test_admin_user_creation_maps_database_username_race_to_conflict():
     from sqlalchemy.exc import IntegrityError
 

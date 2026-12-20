@@ -301,10 +301,22 @@ async def create_manual_application(payload: ManualApplicationCreate, claims: di
     email = str(payload.candidate_email).lower() if payload.candidate_email else None
     phone = payload.candidate_phone.strip() if payload.candidate_phone else None
     phone_normalized = ''.join(char for char in phone if char.isdigit()) if phone else None
-    fingerprint = hashlib.sha256(f'manual|{payload.candidate_name.strip().lower()}|{email or ""}|{phone_normalized or ""}|{uuid4()}'.encode()).hexdigest()
-    candidate = Candidate(full_name=payload.candidate_name.strip(), email=email, email_normalized=email, phone=phone, phone_normalized=phone_normalized, extraction_status='manual_review', extraction_review_required=True, extraction_warnings='Created manually; review profile details.', resume_fingerprint=fingerprint, owner_id=UUID(claims['id']) if claims.get('role') == 'hr_executive' else None)
-    db.add(candidate)
-    await db.flush()
+    duplicate_filters = []
+    if email:
+        duplicate_filters.append(Candidate.email_normalized == email)
+    if phone_normalized:
+        duplicate_filters.append(Candidate.phone_normalized == phone_normalized)
+    candidate = await db.scalar(select(Candidate).where(or_(*duplicate_filters))) if duplicate_filters else None
+    if candidate is not None:
+        if claims.get('role') == 'hr_executive' and await get_visible_candidate(candidate.id, claims, db) is None:
+            raise HTTPException(status_code=403, detail='This candidate is assigned to another HR Executive.')
+        if await db.scalar(select(Application).where(Application.candidate_id == candidate.id, Application.role_id == role.id)) is not None:
+            raise HTTPException(status_code=409, detail='This candidate has already been added for this role.')
+    else:
+        fingerprint = hashlib.sha256(f'manual|{payload.candidate_name.strip().lower()}|{email or ""}|{phone_normalized or ""}|{uuid4()}'.encode()).hexdigest()
+        candidate = Candidate(full_name=payload.candidate_name.strip(), email=email, email_normalized=email, phone=phone, phone_normalized=phone_normalized, extraction_status='manual_review', extraction_review_required=True, extraction_warnings='Created manually; review profile details.', resume_fingerprint=fingerprint, owner_id=UUID(claims['id']) if claims.get('role') == 'hr_executive' else None)
+        db.add(candidate)
+        await db.flush()
     application = Application(candidate_id=candidate.id, role_id=role.id, source='hr_lead', status=payload.status, assigned_to=UUID(claims['id']) if claims.get('role') == 'hr_executive' else None, interview_comments=payload.interview_comments)
     db.add(application)
     await db.flush()
