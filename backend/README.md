@@ -49,6 +49,8 @@ Candidate timelines are available at `GET /api/v1/candidates/{id}/history?limit=
 
 Admins can call `GET /api/v1/retention/audit` for a read-only report of candidate inactivity and resume storage volume using `CANDIDATE_RETENTION_DAYS` (730 days by default). It never deletes or anonymizes data; any retention action requires an approved policy, legal-hold review and a separately authorized implementation.
 
+Admin user management supports creating, editing and deleting staff accounts through `/api/users`. Admin edits can change the enrolled full name, normalized username, role and password; username uniqueness, last-admin, self-access and ownership safeguards are enforced server-side, and identity/password changes revoke existing sessions.
+
 When `VITE_API_BASE_URL` is configured, role and candidate mutations use Oracle endpoints as well as Oracle reads. Manual candidate creation uses `/api/v1/applications/manual`; applications are retained for audit history instead of being deleted.
 
 ## Search

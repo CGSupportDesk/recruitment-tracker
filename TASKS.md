@@ -5,7 +5,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 ## P0 — security and data integrity
 
 - [DONE] Admin-managed username/password authentication and role enum.
-- [DONE] Admin password update, user deletion safeguards and case-insensitive username uniqueness.
+- [DONE] Admin user creation, full identity/role/password editing, user deletion safeguards and case-insensitive username uniqueness.
 - [DONE] Retire the legacy Vercel career-upload/application path; new career intake goes through the private Oracle API.
 - [DONE] Add server-side authorization tests for Admin, HR Lead and HR Executive scopes.
 - [DONE] Add Redis-backed rate limiting and fail-closed behavior to public career endpoints.

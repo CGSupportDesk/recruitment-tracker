@@ -7,6 +7,7 @@ import type { AuthProfile, ManagedUser } from '../lib/apiClient';
 const mocks = vi.hoisted(() => ({
   fetchUsers: vi.fn(),
   fetchRetentionAudit: vi.fn(),
+  updateUser: vi.fn(),
   updateUserPassword: vi.fn(),
 }));
 
@@ -16,6 +17,7 @@ vi.mock('../lib/apiClient', () => ({
   fetchUsers: mocks.fetchUsers,
   fetchRetentionAudit: mocks.fetchRetentionAudit,
   logout: vi.fn(),
+  updateUser: mocks.updateUser,
   updateUserPassword: mocks.updateUserPassword,
   usesOracleApi: true,
 }));
@@ -56,6 +58,24 @@ describe('SettingsPage admin controls', () => {
 
     expect(screen.queryByText('User management')).not.toBeInTheDocument();
     expect(mocks.fetchUsers).not.toHaveBeenCalled();
+  });
+
+  it('allows an admin to edit a managed user identity, role and password', async () => {
+    mocks.fetchUsers.mockResolvedValue({ users });
+    mocks.fetchRetentionAudit.mockResolvedValue({ retention_days: 730, cutoff_at: '2024-10-01T00:00:00Z', candidate_count: 12, stale_candidate_count: 3, resume_bytes: 5242880, action: 'review_only', deletion_enabled: false });
+    mocks.updateUser.mockResolvedValue({ user: { ...users[1], username: 'updated.recruiter', full_name: 'Updated Recruiter', role: 'hr_lead' } });
+    render(<SettingsPage profile={admin} onLogout={vi.fn()} />);
+
+    expect(await screen.findByText('Recruiter User')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Edit Recruiter User' }));
+    fireEvent.change(screen.getByLabelText('Edit full name for Recruiter User'), { target: { value: 'Updated Recruiter' } });
+    fireEvent.change(screen.getByLabelText('Edit username for Recruiter User'), { target: { value: 'updated.recruiter' } });
+    fireEvent.change(screen.getByLabelText('Edit access level for Recruiter User'), { target: { value: 'hr_lead' } });
+    fireEvent.change(screen.getByLabelText('Edit password for Recruiter User'), { target: { value: 'admin-set' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes for Recruiter User' }));
+
+    expect(mocks.updateUser).toHaveBeenCalledWith('exec-1', { full_name: 'Updated Recruiter', username: 'updated.recruiter', role: 'hr_lead', password: 'admin-set' });
+    expect(await screen.findByText('User updated.recruiter updated.')).toBeInTheDocument();
   });
 
   it('keeps user management available when the optional retention audit fails', async () => {

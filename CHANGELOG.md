@@ -63,6 +63,7 @@
 - Added migration 020 for staff attendance ownership and historical attribution integrity; attendance prevents account deletion while nullable audit/creator references are cleared safely with `ON DELETE SET NULL`.
 - Added migration 021 to replace cascading role deletion on client submissions and placements with restrictive foreign keys, preserving recruitment history during direct or concurrent deletes.
 - Added API-boundary validation for task and communication candidate/client/role references, preventing invalid IDs from becoming database errors.
+- Added complete Admin user editing for full name, username, access level and optional password, with audit logging, session revocation and frontend regression coverage.
 - Added anonymous-access regression coverage for private candidate search and resume-content endpoints.
 - Re-ran the Python runtime dependency audit successfully; `pip-audit` reported no known vulnerabilities.
 - Forced the two production portal hostnames to use the approved Oracle API origin even if a stale or incorrect Vercel API variable is present; added routing regression coverage.

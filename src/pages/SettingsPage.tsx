@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { KeyRound, LogOut, ShieldCheck, Trash2, UserPlus } from 'lucide-react';
-import { createUser, deleteUser, fetchRetentionAudit, fetchUsers, logout, type AuthProfile, type ManagedUser, type RetentionAudit, updateUserPassword, usesOracleApi } from '../lib/apiClient';
+import { Edit3, KeyRound, LogOut, Save, ShieldCheck, Trash2, UserPlus, X } from 'lucide-react';
+import { createUser, deleteUser, fetchRetentionAudit, fetchUsers, logout, type AuthProfile, type ManagedUser, type RetentionAudit, updateUser, updateUserPassword, usesOracleApi } from '../lib/apiClient';
 
 interface SettingsPageProps {
   profile: AuthProfile | null;
@@ -21,6 +21,8 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
   const [saving, setSaving] = useState(false);
   const [passwords, setPasswords] = useState<Record<string, string>>({});
   const [busyUserId, setBusyUserId] = useState<string | null>(null);
+  const [editingUserId, setEditingUserId] = useState<string | null>(null);
+  const [edits, setEdits] = useState<Record<string, { full_name: string; username: string; role: AuthProfile['role']; password: string }>>({});
   const [retentionAudit, setRetentionAudit] = useState<RetentionAudit | null>(null);
 
   useEffect(() => {
@@ -67,6 +69,24 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
       setUsers((current) => current.filter((item) => item.id !== user.id));
       setMessage(`User ${user.username} deleted.`);
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to delete user.'); } finally { setBusyUserId(null); }
+  }
+
+  function beginEdit(user: ManagedUser) {
+    setEditingUserId(user.id);
+    setEdits((current) => ({ ...current, [user.id]: { full_name: user.full_name, username: user.username, role: user.role, password: '' } }));
+    setError(null); setMessage(null);
+  }
+
+  async function saveEdit(user: ManagedUser) {
+    const edit = edits[user.id];
+    if (!edit) return;
+    setBusyUserId(user.id); setError(null); setMessage(null);
+    try {
+      const result = await updateUser(user.id, { full_name: edit.full_name, username: edit.username, role: edit.role, ...(edit.password ? { password: edit.password } : {}) });
+      setUsers((current) => current.map((item) => item.id === user.id ? result.user : item));
+      setEditingUserId(null);
+      setMessage(`User ${result.user.username} updated.`);
+    } catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to update user.'); } finally { setBusyUserId(null); }
   }
 
   return (
@@ -119,7 +139,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
             <div className="md:col-span-2 xl:col-span-4"><button className="btn-primary" disabled={saving}><UserPlus size={16} />{saving ? 'Creating user...' : 'Create user'}</button></div>
           </form>
           {(error || message) && <div role={error ? 'alert' : 'status'} aria-live="polite" className={`mt-4 rounded-md px-3 py-2 text-sm ${error ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'}`}>{error ?? message}</div>}
-          <div className="mt-6 overflow-x-auto"><table className="w-full min-w-[760px] text-left text-sm"><thead><tr className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-400"><th className="px-3 py-3">Full name</th><th className="px-3 py-3">Username</th><th className="px-3 py-3">Access level</th><th className="px-3 py-3">New password</th><th className="px-3 py-3">Actions</th></tr></thead><tbody>{users.map((user) => <tr key={user.id} className="border-b border-slate-50"><td className="px-3 py-3 font-semibold">{user.full_name}</td><td className="px-3 py-3">{user.username}</td><td className="px-3 py-3">{roleLabels[user.role]}</td><td className="px-3 py-3"><input aria-label={`New password for ${user.full_name}`} className="field max-w-52" type="password" placeholder="Set new password" value={passwords[user.id] || ''} onChange={(event) => setPasswords((current) => ({ ...current, [user.id]: event.target.value }))} /></td><td className="px-3 py-3"><div className="flex gap-2"><button aria-label={`Save password for ${user.full_name}`} className="btn-secondary px-3 py-2" disabled={busyUserId === user.id} onClick={() => void changePassword(user)}><KeyRound size={14} />Save password</button><button aria-label={`Delete ${user.full_name}`} className="btn-danger px-3 py-2" disabled={busyUserId === user.id || user.id === profile?.id} onClick={() => void removeUser(user)} title={user.id === profile?.id ? 'You cannot delete your current account' : 'Delete user'}><Trash2 size={14} />Delete</button></div></td></tr>)}</tbody></table></div>
+          <div className="mt-6 overflow-x-auto"><table className="w-full min-w-[860px] text-left text-sm"><thead><tr className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-400"><th className="px-3 py-3">Full name</th><th className="px-3 py-3">Username</th><th className="px-3 py-3">Access level</th><th className="px-3 py-3">Password</th><th className="px-3 py-3">Actions</th></tr></thead><tbody>{users.map((user) => { const edit = edits[user.id]; const isEditing = editingUserId === user.id && edit; return <tr key={user.id} className="border-b border-slate-50">{isEditing ? <><td className="px-3 py-3"><input aria-label={`Edit full name for ${user.full_name}`} className="field" value={edit.full_name} onChange={(event) => setEdits((current) => ({ ...current, [user.id]: { ...edit, full_name: event.target.value } }))} /></td><td className="px-3 py-3"><input aria-label={`Edit username for ${user.full_name}`} className="field" value={edit.username} onChange={(event) => setEdits((current) => ({ ...current, [user.id]: { ...edit, username: event.target.value } }))} /></td><td className="px-3 py-3"><select aria-label={`Edit access level for ${user.full_name}`} className="field" value={edit.role} onChange={(event) => setEdits((current) => ({ ...current, [user.id]: { ...edit, role: event.target.value as AuthProfile['role'] } }))}><option value="admin">Admin</option><option value="hr_lead">HR Lead</option><option value="hr_executive">HR Executive</option></select></td><td className="px-3 py-3"><input aria-label={`Edit password for ${user.full_name}`} className="field" type="password" placeholder="Leave blank to keep" value={edit.password} onChange={(event) => setEdits((current) => ({ ...current, [user.id]: { ...edit, password: event.target.value } }))} /></td><td className="px-3 py-3"><div className="flex gap-2"><button aria-label={`Save changes for ${user.full_name}`} className="btn-primary px-3 py-2" disabled={busyUserId === user.id} onClick={() => void saveEdit(user)}><Save size={14} />Save</button><button aria-label={`Cancel editing ${user.full_name}`} className="btn-secondary px-3 py-2" disabled={busyUserId === user.id} onClick={() => setEditingUserId(null)}><X size={14} />Cancel</button></div></td></> : <><td className="px-3 py-3 font-semibold">{user.full_name}</td><td className="px-3 py-3">{user.username}</td><td className="px-3 py-3">{roleLabels[user.role]}</td><td className="px-3 py-3"><input aria-label={`New password for ${user.full_name}`} className="field max-w-52" type="password" placeholder="Set new password" value={passwords[user.id] || ''} onChange={(event) => setPasswords((current) => ({ ...current, [user.id]: event.target.value }))} /></td><td className="px-3 py-3"><div className="flex flex-wrap gap-2"><button aria-label={`Edit ${user.full_name}`} className="btn-secondary px-3 py-2" onClick={() => beginEdit(user)}><Edit3 size={14} />Edit</button><button aria-label={`Save password for ${user.full_name}`} className="btn-secondary px-3 py-2" disabled={busyUserId === user.id} onClick={() => void changePassword(user)}><KeyRound size={14} />Password</button><button aria-label={`Delete ${user.full_name}`} className="btn-danger px-3 py-2" disabled={busyUserId === user.id || user.id === profile?.id} onClick={() => void removeUser(user)} title={user.id === profile?.id ? 'You cannot delete your current account' : 'Delete user'}><Trash2 size={14} />Delete</button></div></td></> }</tr>; })}</tbody></table></div>
         </section>
       )}
       {profile?.role === 'admin' && retentionAudit && (

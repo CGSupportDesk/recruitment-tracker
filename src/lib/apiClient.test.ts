@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { apiFetch, deleteUser, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, getResumePreviewUrl, login, resolveApiRouting, retryOracleResume, searchOracleCandidates, submitCareerApplication, updateUserPassword, uploadResume } from './apiClient';
+import { apiFetch, deleteUser, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, getResumePreviewUrl, login, resolveApiRouting, retryOracleResume, searchOracleCandidates, submitCareerApplication, updateUser, updateUserPassword, uploadResume } from './apiClient';
 
 describe('apiClient', () => {
   beforeEach(() => {
@@ -177,6 +177,16 @@ describe('apiClient', () => {
 
     expect(fetchMock.mock.calls[0][0]).toBe('/api/users/user-1');
     expect(fetchMock.mock.calls[1][0]).toBe('/api/users/user-1');
+  });
+
+  it('sends the complete admin user edit payload to the protected user endpoint', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ user: { id: 'user-1' } }) });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await updateUser('user-1', { username: 'updated.user', full_name: 'Updated User', role: 'hr_lead', password: 'admin-set' });
+
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/users/user-1');
+    expect(JSON.parse((fetchMock.mock.calls[0][1] as RequestInit).body as string)).toEqual({ username: 'updated.user', full_name: 'Updated User', role: 'hr_lead', password: 'admin-set' });
   });
 
   it('passes role filters to the indexed Oracle candidate search', async () => {

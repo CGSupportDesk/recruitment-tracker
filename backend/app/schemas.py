@@ -228,8 +228,11 @@ class StaffUserCreate(BaseModel):
     role: str = Field(pattern='^(admin|hr_lead|hr_executive)$')
 
 
-class StaffPasswordUpdate(BaseModel):
-    password: str = Field(min_length=1)
+class StaffUserUpdate(BaseModel):
+    username: str | None = Field(default=None, min_length=1, max_length=120)
+    full_name: str | None = Field(default=None, min_length=1, max_length=255)
+    role: Literal['admin', 'hr_lead', 'hr_executive'] | None = None
+    password: str | None = Field(default=None, min_length=1)
 
 
 class AttendanceUpsert(BaseModel):

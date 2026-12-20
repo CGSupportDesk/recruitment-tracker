@@ -25,7 +25,7 @@ from sqlalchemy.orm import selectinload
 from .config import get_settings
 from .db import get_db, session_factory
 from .models import Application, AuditEvent, Candidate, CandidateEvent, Client, ClientSubmission, Communication, Placement, RecruiterTask, Resume, Role, StaffAttendance, StaffUser
-from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, ManualApplicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
+from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, ManualApplicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffUserCreate, StaffUserUpdate, TaskCreate, TaskUpdate
 from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_communication_scope, restrict_role_scope, restrict_task_scope
 from .services.csv_import import parse_candidate_csv
 from .services.matching import explain_match
@@ -313,12 +313,49 @@ async def create_staff_user(payload: StaffUserCreate, claims: dict = Depends(req
 
 
 @app.patch('/api/users/{user_id}')
-async def update_staff_password(user_id: UUID, payload: StaffPasswordUpdate, claims: dict = Depends(require_admin), db: AsyncSession = Depends(get_db)) -> dict:
+async def update_staff_user(user_id: UUID, payload: StaffUserUpdate, claims: dict = Depends(require_admin), db: AsyncSession = Depends(get_db)) -> dict:
     user = await db.get(StaffUser, user_id)
     if user is None: raise HTTPException(status_code=404, detail='User not found.')
-    user.password_hash = bcrypt.hashpw(payload.password.encode(), bcrypt.gensalt()).decode()
+    fields = payload.model_dump(exclude_unset=True)
+    if not fields:
+        raise HTTPException(status_code=400, detail='At least one user field is required.')
+    if 'username' in fields:
+        username = (fields['username'] or '').strip().lower()
+        if not username or not all(char.isalnum() or char in '._-' for char in username):
+            raise HTTPException(status_code=400, detail='Invalid username.')
+        if await db.scalar(select(StaffUser).where(func.lower(StaffUser.username) == username, StaffUser.id != user_id)) is not None:
+            raise HTTPException(status_code=409, detail='That username is already in use.')
+        fields['username'] = username
+    if 'full_name' in fields:
+        full_name = (fields['full_name'] or '').strip()
+        if not full_name:
+            raise HTTPException(status_code=400, detail='Full name is required.')
+        fields['full_name'] = full_name
+    if 'role' in fields and fields['role'] is None:
+        raise HTTPException(status_code=400, detail='Access level is required.')
+    if user_id == UUID(claims['id']) and fields.get('role') not in (None, 'admin'):
+        raise HTTPException(status_code=400, detail='You cannot remove your own Admin access.')
+    if user.role == 'admin' and fields.get('role') and fields['role'] != 'admin':
+        admin_count = await db.scalar(select(func.count()).select_from(StaffUser).where(StaffUser.role == 'admin')) or 0
+        if admin_count <= 1:
+            raise HTTPException(status_code=400, detail='At least one admin account must remain.')
+    changed_fields = []
+    if 'username' in fields:
+        user.username = fields['username']; changed_fields.append('username')
+    if 'full_name' in fields:
+        user.full_name = fields['full_name']; changed_fields.append('full_name')
+    if 'role' in fields:
+        user.role = fields['role']; changed_fields.append('role')
+    if 'password' in fields:
+        user.password_hash = bcrypt.hashpw(fields['password'].encode(), bcrypt.gensalt()).decode()
+        changed_fields.append('password')
     user.session_version = (user.session_version or 1) + 1
-    await write_audit(db, claims, 'user.password_updated', 'staff_user', user.id); await db.commit(); await db.refresh(user)
+    try:
+        await db.flush()
+    except IntegrityError as exc:
+        await db.rollback()
+        raise HTTPException(status_code=409, detail='That username is already in use.') from exc
+    await write_audit(db, claims, 'user.updated', 'staff_user', user.id, {'fields': [field for field in changed_fields if field != 'password'], 'password_updated': 'password' in changed_fields}); await db.commit(); await db.refresh(user)
     return {'user': staff_payload(user)}
 
 

@@ -385,6 +385,9 @@ def test_admin_password_reset_revokes_existing_staff_tokens():
         def add(self, _item):
             return None
 
+        async def flush(self):
+            return None
+
         async def commit(self):
             return None
 
@@ -406,6 +409,59 @@ def test_admin_password_reset_revokes_existing_staff_tokens():
 
     assert response.status_code == 200
     assert user.session_version == 2
+
+
+def test_admin_can_edit_user_identity_role_and_password():
+    from backend.app.models import StaffUser
+
+    user_id = UUID('00000000-0000-0000-0000-000000000007')
+    admin = StaffUser(id=UUID('00000000-0000-0000-0000-000000000001'), username='admin', full_name='Admin', password_hash='admin-hash', role='admin', session_version=1)
+    user = StaffUser(id=user_id, username='old.user', full_name='Old User', password_hash='old-hash', role='hr_executive', session_version=1)
+    added = []
+
+    class EditSession(AsyncSession):
+        def __init__(self):
+            pass
+
+        async def get(self, _model, _id):
+            return admin if _id == admin.id else user
+
+        async def scalar(self, _statement):
+            return None
+
+        def add(self, item):
+            added.append(item)
+
+        async def flush(self):
+            return None
+
+        async def commit(self):
+            return None
+
+        async def refresh(self, _item):
+            return None
+
+    async def edit_database():
+        yield EditSession()
+
+    app.dependency_overrides[get_db] = edit_database
+    try:
+        response = TestClient(app).patch(
+            f'/api/users/{user_id}',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            json={'username': 'new.user', 'full_name': 'New User', 'role': 'hr_lead', 'password': 'new-password'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 200
+    assert user.username == 'new.user'
+    assert user.full_name == 'New User'
+    assert user.role == 'hr_lead'
+    assert user.session_version == 2
+    assert user.password_hash != 'old-hash'
+    assert response.json()['user']['username'] == 'new.user'
+    assert all('password' not in item.__dict__ for item in added if item.__class__.__name__ == 'AuditEvent')
 
 
 def test_retention_audit_rejects_non_admin_before_database_access():
