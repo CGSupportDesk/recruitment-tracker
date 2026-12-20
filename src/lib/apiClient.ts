@@ -126,6 +126,26 @@ export async function updateOracleClientSubmission(submissionId: string, payload
   return apiFetch<{ submission: Record<string, unknown> }>(`/api/v1/client-submissions/${encodeURIComponent(submissionId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
 }
 
+export interface OracleClientSubmission {
+  id: string;
+  candidate_id: string;
+  role_id: string;
+  client_id: string | null;
+  submitted_by: string | null;
+  submitted_at: string;
+  candidate_summary: string | null;
+  client_response: string | null;
+  response_status: string;
+}
+
+export async function fetchOracleClientSubmissions() {
+  return apiFetch<OracleClientSubmission[]>('/api/v1/client-submissions');
+}
+
+export async function createOracleClientSubmission(payload: { candidate_id: string; role_id: string; client_id?: string | null; candidate_summary: string; resume_id?: string | null }) {
+  return apiFetch<{ id: string; status: string }>('/api/v1/client-submissions', { method: 'POST', body: JSON.stringify(payload) });
+}
+
 export async function fetchTeamCommandCentre() {
   return apiFetch<{
     tasks: Array<{ id: string; title: string; task_type: string; assignee_id: string | null; assignee_name: string | null; due_at: string | null; status: string; notes: string | null }>;

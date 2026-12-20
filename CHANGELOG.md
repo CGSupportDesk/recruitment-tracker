@@ -46,3 +46,4 @@
 - Added mobile and desktop viewport overflow evidence to the QA record.
 - Added API readiness healthchecking to the Oracle Compose deployment.
 - Added a bounded staging candidate-search benchmark with p95 target enforcement.
+- Added the Client Submissions workspace with duplicate prevention and client response tracking.

@@ -15,6 +15,7 @@ import { ReportsPage } from './pages/ReportsPage';
 import { PlacementsPage } from './pages/PlacementsPage';
 import { RolesPage } from './pages/RolesPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { SubmissionsPage } from './pages/SubmissionsPage';
 import { SetupRequired } from './pages/SetupRequired';
 
 function LoadingScreen() {
@@ -107,6 +108,7 @@ export default function App() {
         <Route path="/command-centre" element={<CommandCentrePage />} />
         {(profile?.role === 'admin' || profile?.role === 'hr_lead') && <Route path="/attendance" element={<AttendancePage />} />}
         <Route path="/placements" element={<PlacementsPage />} />
+        <Route path="/submissions" element={<SubmissionsPage profile={profile!} clients={data.clients} roles={data.roles} candidates={data.candidates} />} />
         <Route
           path="/reports"
           element={profile?.role === 'admin' || profile?.role === 'hr_lead' ? <DataBoundary loading={data.loading} error={data.error}><ReportsPage clients={data.clients} roles={data.roles} candidates={data.candidates} /></DataBoundary> : <Navigate to="/" replace />}

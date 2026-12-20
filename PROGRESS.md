@@ -59,6 +59,7 @@ Last verified in this session:
 - Verified the setup screen at 375x812 and 1440x900; both viewports had equal `scrollWidth` and viewport width, with no horizontal overflow.
 - Added Oracle Compose API readiness healthcheck and made Caddy wait for a healthy API before starting.
 - Added an explicit-target, token-gated candidate search load harness with p95 threshold enforcement.
+- Added the internal Client Submissions workspace with Oracle create/list/update integration, duplicate pre-checks and HR Lead/Admin response controls.
 
 ## Latest commits
 

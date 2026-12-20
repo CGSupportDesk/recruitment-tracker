@@ -1,0 +1,47 @@
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { Save, Send } from 'lucide-react';
+import { createOracleClientSubmission, fetchOracleClientSubmissions, updateOracleClientSubmission, usesOracleApi, type AuthProfile, type OracleClientSubmission } from '../lib/apiClient';
+import type { CandidateSubmission, Client, Role } from '../types/recruitment';
+
+type Props = { profile: AuthProfile; clients: Client[]; roles: Role[]; candidates: CandidateSubmission[] };
+const responseStatuses = ['Awaiting response', 'Interested', 'Interview requested', 'Rejected', 'Selected', 'On hold'];
+
+export function SubmissionsPage({ profile, clients, roles, candidates }: Props) {
+  const [submissions, setSubmissions] = useState<OracleClientSubmission[]>([]);
+  const [candidateId, setCandidateId] = useState('');
+  const [roleId, setRoleId] = useState('');
+  const [summary, setSummary] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+  const [responseDrafts, setResponseDrafts] = useState<Record<string, { status: string; response: string }>>({});
+  const selectableCandidates = candidates.filter((candidate) => candidate.candidate_entity_id);
+  const selectedRole = roles.find((role) => role.id === roleId);
+  const candidateNames = useMemo(() => new Map(candidates.map((candidate) => [candidate.candidate_entity_id, candidate.candidate_name])), [candidates]);
+  const roleNames = useMemo(() => new Map(roles.map((role) => [role.id, role.job_title])), [roles]);
+  const clientNames = useMemo(() => new Map(clients.map((client) => [client.id, client.client_name])), [clients]);
+  const canRecordResponse = profile.role === 'admin' || profile.role === 'hr_lead';
+
+  async function load() {
+    if (!usesOracleApi) return;
+    try { setSubmissions(await fetchOracleClientSubmissions()); } catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to load client submissions.'); }
+  }
+  useEffect(() => { void load(); }, []);
+
+  async function create(event: FormEvent) {
+    event.preventDefault();
+    if (!candidateId || !roleId || !summary.trim()) { setError('Select a candidate, role and add a candidate summary.'); return; }
+    if (submissions.some((item) => item.candidate_id === candidateId && item.role_id === roleId)) { setError('This candidate has already been submitted for this role.'); return; }
+    setBusy(true); setError(null); setMessage(null);
+    try { await createOracleClientSubmission({ candidate_id: candidateId, role_id: roleId, client_id: selectedRole?.client_id || null, candidate_summary: summary.trim() }); setCandidateId(''); setRoleId(''); setSummary(''); setMessage('Candidate submitted to the client.'); await load(); } catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to create client submission.'); } finally { setBusy(false); }
+  }
+
+  async function saveResponse(item: OracleClientSubmission) {
+    const draft = responseDrafts[item.id] || { status: item.response_status, response: item.client_response || '' };
+    setBusy(true); setError(null); setMessage(null);
+    try { await updateOracleClientSubmission(item.id, { response_status: draft.status, client_response: draft.response || null }); setMessage('Client response saved.'); await load(); } catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to save client response.'); } finally { setBusy(false); }
+  }
+
+  if (!usesOracleApi) return <div className="glass-panel p-8 text-center text-sm text-slate-500">Client submissions are available when the Oracle API is configured.</div>;
+  return <div className="grid gap-6"><section className="glass-panel p-5"><div className="flex items-center gap-3"><Send className="text-brand-600" size={20} /><div><h2 className="text-lg font-semibold">Client submissions</h2><p className="mt-1 text-sm text-slate-500">Submit candidates once per role and keep every client response in the recruitment history.</p></div></div><form onSubmit={(event) => void create(event)} className="mt-5 grid gap-3 lg:grid-cols-[1fr_1fr_1fr_auto]"><select className="field" value={candidateId} onChange={(event) => setCandidateId(event.target.value)}><option value="">Select candidate</option>{selectableCandidates.map((candidate) => <option key={candidate.candidate_entity_id} value={candidate.candidate_entity_id}>{candidate.candidate_name}</option>)}</select><select className="field" value={roleId} onChange={(event) => setRoleId(event.target.value)}><option value="">Select role</option>{roles.map((role) => <option key={role.id} value={role.id}>{role.job_title} — {clientNames.get(role.client_id) || 'Client'}</option>)}</select><input className="field" placeholder="Candidate summary" value={summary} onChange={(event) => setSummary(event.target.value)} /><button className="btn-primary" disabled={busy || !selectableCandidates.length}><Send size={15} />Submit</button></form>{(error || message) && <div className={`mt-4 rounded-md px-3 py-2 text-sm ${error ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'}`}>{error || message}</div>}</section><section className="glass-panel overflow-hidden"><div className="border-b border-slate-100 p-5 font-semibold">Submission history ({submissions.length})</div><div className="divide-y divide-slate-100">{submissions.map((item) => { const draft = responseDrafts[item.id] || { status: item.response_status, response: item.client_response || '' }; const submissionRole = roles.find((role) => role.id === item.role_id); return <article key={item.id} className="grid gap-4 p-5 xl:grid-cols-[1fr_1fr_180px_1fr_auto]"><div><div className="font-semibold">{candidateNames.get(item.candidate_id) || 'Candidate'}</div><div className="mt-1 text-xs text-slate-500">Submitted {new Date(item.submitted_at).toLocaleDateString()}</div></div><div><div className="font-semibold">{roleNames.get(item.role_id) || 'Role'}</div><div className="mt-1 text-xs text-slate-500">{clientNames.get(item.client_id || submissionRole?.client_id || '') || 'Confidential client'}</div></div><div><span className="inline-flex rounded-full bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700">{item.response_status}</span></div><div>{canRecordResponse ? <textarea className="field min-h-20" placeholder="Client response" value={draft.response} onChange={(event) => setResponseDrafts((current) => ({ ...current, [item.id]: { ...draft, response: event.target.value } }))} /> : <p className="text-sm text-slate-600">{item.client_response || 'Response pending.'}</p>}</div>{canRecordResponse && <div className="flex items-end gap-2"><select className="field" value={draft.status} onChange={(event) => setResponseDrafts((current) => ({ ...current, [item.id]: { ...draft, status: event.target.value } }))}>{responseStatuses.map((status) => <option key={status}>{status}</option>)}</select><button type="button" className="btn-secondary" disabled={busy} onClick={() => void saveResponse(item)}><Save size={15} />Save</button></div>}</article>; })}{!submissions.length && <div className="p-10 text-center text-sm text-slate-500">No client submissions yet.</div>}</div></section></div>;
+}
