@@ -30,7 +30,7 @@ from .services.csv_import import parse_candidate_csv
 from .services.matching import explain_match
 from .services.rate_limit import public_career_rate_limit, staff_login_rate_limit
 from .services.search import candidate_search_query
-from .services.storage import ALLOWED_EXTENSIONS, save_resume, validate_filename, validate_resume_content
+from .services.storage import ALLOWED_EXTENSIONS, remove_saved_resume, save_resume, validate_filename, validate_resume_content
 from .worker import process_resume
 
 app = FastAPI(title='truhyre Oracle API', version='1.0.0')
@@ -727,9 +727,16 @@ async def public_career_upload(payload: PublicResumeUpload, _: None = Depends(pu
     await db.flush()
     upload = UploadFile(file=BytesIO(raw), filename=payload.filename, headers={'content-type': payload.content_type})
     storage_key, _, size, mime_type = await save_resume(upload, candidate.id)
-    resume = Resume(candidate_id=candidate.id, original_filename=payload.filename, storage_key=storage_key, mime_type=mime_type, size_bytes=size, fingerprint=fingerprint)
-    db.add(resume); await db.flush(); await write_audit(db, None, 'resume.uploaded', 'resume', resume.id, {'source': 'career_portal', 'mime_type': mime_type})
-    await db.commit()
+    try:
+        resume = Resume(candidate_id=candidate.id, original_filename=payload.filename, storage_key=storage_key, mime_type=mime_type, size_bytes=size, fingerprint=fingerprint)
+        db.add(resume); await db.flush(); await write_audit(db, None, 'resume.uploaded', 'resume', resume.id, {'source': 'career_portal', 'mime_type': mime_type})
+        await db.commit()
+    except Exception:
+        rollback = getattr(db, 'rollback', None)
+        if callable(rollback):
+            await rollback()
+        remove_saved_resume(storage_key)
+        raise
     await enqueue_resume_processing(db, candidate, storage_key)
     return {'url': f'{settings.api_public_url}/api/v1/candidates/{candidate.id}', 'candidate_id': candidate.id, 'application_token': career_application_token(candidate), 'duplicate': False}
 
@@ -816,9 +823,16 @@ async def upload_resume(upload: UploadFile = File(...), claims: dict = Depends(r
     db.add(candidate)
     await db.flush()
     storage_key, _, size, mime_type = await save_resume(upload, candidate.id)
-    resume = Resume(candidate_id=candidate.id, original_filename=filename, storage_key=storage_key, mime_type=mime_type, size_bytes=size, fingerprint=fingerprint)
-    db.add(resume); await db.flush(); await write_audit(db, claims, 'resume.uploaded', 'resume', resume.id, {'mime_type': mime_type})
-    await db.commit()
+    try:
+        resume = Resume(candidate_id=candidate.id, original_filename=filename, storage_key=storage_key, mime_type=mime_type, size_bytes=size, fingerprint=fingerprint)
+        db.add(resume); await db.flush(); await write_audit(db, claims, 'resume.uploaded', 'resume', resume.id, {'mime_type': mime_type})
+        await db.commit()
+    except Exception:
+        rollback = getattr(db, 'rollback', None)
+        if callable(rollback):
+            await rollback()
+        remove_saved_resume(storage_key)
+        raise
     await enqueue_resume_processing(db, candidate, storage_key, claims)
     return {'candidate_id': str(candidate.id), 'status': 'queued', 'duplicate': False}
 

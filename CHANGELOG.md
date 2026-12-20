@@ -9,6 +9,7 @@
 - Added staff session-version migration and password-reset revocation; the backend regression baseline is now 134 passing tests.
 - Added a protected-GET authentication matrix covering all internal Oracle read surfaces; backend coverage now stands at 156 passing tests.
 - Re-ran browser smoke at desktop and 375x812 mobile widths after startup-state changes; both rendered cleanly with zero console errors.
+- Added transactional resume-artifact cleanup on database persistence failure, with private-path containment and regression coverage; backend baseline is now 158 passing tests.
 - Added accessible names to candidate search, status, assignment, interview date, comments and history controls in the candidate database table.
 - Expanded the Oracle authorization matrix regression tests to cover HR Executive attempts to create, update or delete clients as well as roles.
 - Added anonymous-access regression coverage for private candidate search and resume-content endpoints.

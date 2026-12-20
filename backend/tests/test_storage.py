@@ -37,3 +37,10 @@ def test_read_failure_removes_partial_file(monkeypatch, tmp_path):
         asyncio.run(storage.save_resume(Upload([b'%PDF', OSError('stream failed')]), UUID('00000000-0000-0000-0000-000000000002')))
 
     assert list(tmp_path.rglob('*')) == []
+
+
+def test_remove_saved_resume_rejects_paths_outside_storage(monkeypatch, tmp_path):
+    monkeypatch.setattr(storage, 'get_settings', lambda: SimpleNamespace(resume_storage_root=str(tmp_path), max_resume_bytes=100))
+
+    with pytest.raises(ValueError, match='Invalid resume storage path'):
+        storage.remove_saved_resume('../outside.pdf')

@@ -62,3 +62,17 @@ async def save_resume(upload: UploadFile, candidate_id: UUID) -> tuple[str, str,
             pass
         raise
     return str(path.relative_to(root)), digest.hexdigest(), size, upload.content_type or 'application/octet-stream'
+
+
+def remove_saved_resume(storage_key: str) -> None:
+    """Remove a resume artifact only when its resolved path stays under storage root."""
+    root = Path(get_settings().resume_storage_root).resolve()
+    path = (root / storage_key).resolve()
+    if root not in path.parents:
+        raise ValueError('Invalid resume storage path.')
+    path.unlink(missing_ok=True)
+    if path.parent != root:
+        try:
+            path.parent.rmdir()
+        except OSError:
+            pass
