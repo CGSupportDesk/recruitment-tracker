@@ -645,11 +645,21 @@ async def public_career_application(payload: PublicApplicationCreate, _: None = 
     existing_application = await db.scalar(select(Application).where(Application.candidate_id == candidate.id, Application.role_id == role.id))
     if existing_application is not None:
         raise HTTPException(status_code=409, detail='This candidate has already applied for this role.')
-    candidate.full_name = payload.candidate_name.strip()
-    candidate.email = str(payload.candidate_email).lower()
-    candidate.email_normalized = candidate.email
-    candidate.phone = payload.candidate_phone.strip()
-    candidate.phone_normalized = ''.join(char for char in candidate.phone if char.isdigit()) or None
+    incoming_email = str(payload.candidate_email).strip().lower()
+    incoming_phone = payload.candidate_phone.strip()
+    incoming_phone_normalized = ''.join(char for char in incoming_phone if char.isdigit()) or None
+    if candidate.email_normalized or candidate.phone_normalized:
+        if candidate.email_normalized and candidate.email_normalized != incoming_email:
+            raise HTTPException(status_code=409, detail='This resume is already linked to another candidate identity.')
+        if candidate.phone_normalized and candidate.phone_normalized != incoming_phone_normalized:
+            raise HTTPException(status_code=409, detail='This resume is already linked to another candidate identity.')
+    elif candidate.full_name or candidate.extraction_status != 'queued':
+        raise HTTPException(status_code=409, detail='This resume is already in the candidate database; please contact recruitment.')
+    candidate.full_name = candidate.full_name or payload.candidate_name.strip()
+    candidate.email = candidate.email or incoming_email
+    candidate.email_normalized = candidate.email_normalized or incoming_email
+    candidate.phone = candidate.phone or incoming_phone
+    candidate.phone_normalized = candidate.phone_normalized or incoming_phone_normalized
     duplicate_filters = [Candidate.email_normalized == candidate.email_normalized]
     if candidate.phone_normalized:
         duplicate_filters.append(Candidate.phone_normalized == candidate.phone_normalized)
@@ -691,7 +701,7 @@ async def public_career_upload(payload: PublicResumeUpload, _: None = Depends(pu
     fingerprint = hashlib.sha256(raw).hexdigest()
     existing = await db.scalar(select(Candidate).where(Candidate.resume_fingerprint == fingerprint))
     if existing:
-        return {'url': f'{settings.api_public_url}/api/v1/candidates/{existing.id}', 'candidate_id': existing.id, 'application_token': career_application_token(existing), 'duplicate': True}
+        raise HTTPException(status_code=409, detail='This resume is already in the candidate database; please contact recruitment.')
     candidate = Candidate(resume_fingerprint=fingerprint, extraction_status='queued')
     db.add(candidate)
     await db.flush()

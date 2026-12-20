@@ -768,6 +768,34 @@ def test_public_resume_upload_validates_filename_before_decoding():
     assert response.json()['detail'] == 'Only PDF and DOCX resumes are supported.'
 
 
+def test_public_resume_upload_rejects_duplicate_without_exposing_candidate_token():
+    import base64
+    from backend.app.models import Candidate
+
+    class FakeSession:
+        async def scalar(self, _statement):
+            return Candidate(id=UUID('00000000-0000-0000-0000-000000000060'), resume_fingerprint='unused')
+
+    async def duplicate_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = duplicate_database
+    try:
+        response = TestClient(app).post(
+            '/api/careers/upload',
+            json={
+                'filename': 'resume.pdf',
+                'content_type': 'application/pdf',
+                'data': f"data:application/pdf;base64,{base64.b64encode(b'%PDF-1.7').decode()}",
+            },
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 409
+    assert response.json()['detail'] == 'This resume is already in the candidate database; please contact recruitment.'
+
+
 def test_resume_preview_supports_private_byte_ranges(tmp_path, monkeypatch):
     from backend.app.main import settings
     from backend.app.models import Resume

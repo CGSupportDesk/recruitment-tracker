@@ -189,4 +189,6 @@
 - Updated the verified backend regression baseline to 122 passing tests.
 - Prevented inaccessible duplicate-resume uploads from disclosing an existing candidate ID to HR Executives.
 - Updated the verified backend regression baseline to 123 passing tests.
+- Hardened public career duplicate handling so existing candidate IDs and application tokens are never returned to a duplicate uploader; duplicate application identity checks are enforced.
+- Updated the verified backend regression baseline to 124 passing tests.
 
