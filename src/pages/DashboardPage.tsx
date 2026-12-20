@@ -48,6 +48,10 @@ function ChartEmptyState({ message = 'No data available' }: { message?: string }
   return <div className="grid h-full place-items-center rounded-md bg-slate-50 text-sm font-medium text-slate-400">{message}</div>;
 }
 
+function ChartValueSummary({ items }: { items: Array<{ name: string; value: number }> }) {
+  return <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">{items.map((item) => <div key={item.name} aria-label={`${item.name}: ${item.value}`} className="rounded-md bg-slate-50 px-2 py-2 text-center"><div className="text-lg font-semibold text-ink">{item.value}</div><div className="truncate text-[10px] font-semibold uppercase tracking-wide text-slate-500" title={item.name}>{item.name}</div></div>)}</div>;
+}
+
 export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
   const activeRoles = roles.filter(isActiveRole);
   const filledRoles = roles.filter((role) => role.role_status === 'Filled');
@@ -180,6 +184,7 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
               </BarChart>
             </ResponsiveContainer> : <ChartEmptyState message="No role status data yet" />}
           </div>
+          <ChartValueSummary items={rolesByStatus} />
         </div>
         <div className="glass-panel p-5">
           <h2 className="mb-4 font-semibold">Role Aging Distribution</h2>
@@ -196,6 +201,7 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
               </BarChart>
             </ResponsiveContainer> : <ChartEmptyState message="No active role aging data yet" />}
           </div>
+          <ChartValueSummary items={agingDistribution} />
         </div>
       </section>
 

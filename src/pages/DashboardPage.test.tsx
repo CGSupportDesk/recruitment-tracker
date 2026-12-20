@@ -52,5 +52,7 @@ describe('DashboardPage charts', () => {
     expect(screen.getByText('Roles by Status')).toBeInTheDocument();
     expect(screen.getByText('Role Aging Distribution')).toBeInTheDocument();
     expect(screen.getAllByText(/value$/)).toHaveLength(6);
+    expect(screen.getByLabelText('Open: 1')).toBeInTheDocument();
+    expect(screen.getByLabelText('Critical: 1')).toBeInTheDocument();
   });
 });

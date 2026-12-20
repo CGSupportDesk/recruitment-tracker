@@ -286,4 +286,5 @@
 - Verified the Node 22 CI correction remotely: GitHub Actions run `50607845622` passed backend and frontend jobs.
 - Updated the HTML metadata description to use the all-lowercase `truhyre` brand consistently.
 - Replaced the remaining visible `CG` shell avatar with the lowercase `th` truhyre mark.
+- Added explicit numeric summaries beneath role-status and aging charts so zero-value categories remain visible outside the chart canvas.
 
