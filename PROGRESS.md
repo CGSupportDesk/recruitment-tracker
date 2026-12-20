@@ -276,6 +276,7 @@ Last verified in this session:
 
 - Corrected the frontend CI runtime to Node 22 after the release-gate audit found Node 20 incompatibility; local frontend tests, lint and production build pass.
 - Live QA confirmed the Vercel frontend loads but is unavailable without the Oracle recruitment API; this remains an external infrastructure blocker, not a frontend rendering failure.
+- Remote GitHub Actions run `50607845622` passed backend and frontend jobs on commit `39a670a`; the Node 22 CI fix is verified remotely.
 
 - `0f71a87` Validate recruiter task assignees.
 - `f1b53cb` Add authorization regression coverage.
