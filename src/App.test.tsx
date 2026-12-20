@@ -1,20 +1,55 @@
-import { render, screen } from '@testing-library/react';
+import { cleanup, waitFor, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
-import { describe, expect, it, vi } from 'vitest';
-import { ApiUnavailableScreen } from './App';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { MemoryRouter } from 'react-router-dom';
+import App from './App';
 
-describe('ApiUnavailableScreen', () => {
-  it('explains an unavailable API and provides a retry action', () => {
-    const reload = vi.fn();
-    vi.stubGlobal('location', { ...window.location, reload });
+const api = vi.hoisted(() => ({
+  checkApiHealth: vi.fn(),
+  getCurrentProfile: vi.fn(),
+  getStoredToken: vi.fn(),
+  usesOracleApi: true,
+}));
 
-    render(<ApiUnavailableScreen />);
+const recruitment = vi.hoisted(() => ({
+  useRecruitmentData: vi.fn(),
+}));
 
-    expect(screen.getByRole('heading', { name: 'truhyre is temporarily unavailable' })).toBeInTheDocument();
-    expect(screen.getByText(/recruitment API could not be reached/i)).toBeInTheDocument();
-    screen.getByRole('button', { name: 'Retry connection' }).click();
-    expect(reload).toHaveBeenCalled();
+vi.mock('./lib/apiClient', () => api);
+vi.mock('./lib/useRecruitmentData', () => recruitment);
+vi.mock('./components/AppShell', async () => {
+  const { Outlet } = await vi.importActual<typeof import('react-router-dom')>('react-router-dom');
+  return { AppShell: () => <Outlet /> };
+});
+vi.mock('./pages/ClientsPage', () => ({ ClientsPage: () => <div>Clients route</div> }));
+vi.mock('./pages/RoleDashboardPage', () => ({ RoleDashboardPage: () => <div>Dashboard route</div> }));
 
-    vi.unstubAllGlobals();
+function profile(role: 'admin' | 'hr_lead' | 'hr_executive') {
+  return { id: `${role}-1`, username: role, full_name: role, role };
+}
+
+function renderAt(role: 'admin' | 'hr_lead' | 'hr_executive') {
+  api.getStoredToken.mockReturnValue('session-token');
+  api.checkApiHealth.mockResolvedValue({ configured: true, provider: 'oracle' });
+  api.getCurrentProfile.mockResolvedValue({ profile: profile(role) });
+  recruitment.useRecruitmentData.mockReturnValue({ clients: [], roles: [], candidates: [], loading: false, error: null, actions: {} });
+  return render(<MemoryRouter initialEntries={['/clients']}><App /></MemoryRouter>);
+}
+
+describe('App route authorization', () => {
+  afterEach(() => {
+    cleanup();
+    vi.clearAllMocks();
+  });
+
+  it.each(['admin', 'hr_lead'] as const)('allows %s to open Clients', async (role) => {
+    renderAt(role);
+    expect(await screen.findByText('Clients route')).toBeInTheDocument();
+  });
+
+  it('redirects HR Executive away from Clients to the dashboard', async () => {
+    renderAt('hr_executive');
+    await waitFor(() => expect(screen.getByText('Dashboard route')).toBeInTheDocument());
+    expect(screen.queryByText('Clients route')).not.toBeInTheDocument();
   });
 });
