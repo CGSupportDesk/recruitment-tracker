@@ -11,7 +11,7 @@
 - `git diff --check`
 - Vercel deployment-header JSON parse validation; production response-header verification remains pending on an accessible staging deployment.
 - `npm audit --omit=dev --audit-level=high` and `pip-audit -r backend/requirements-dev.txt`
-- Playwright CLI smoke: local Vite app loads `/` and renders the configured/setup state without application console errors; mobile (375x812) and desktop (1440x900) viewports have passed local smoke, while authenticated staging journeys remain pending.
+- Playwright CLI smoke: local Vite app loads `/` and renders the configured/setup state without application console errors; mobile (375x812) and desktop (1440x900) viewports were reverified in this session, while authenticated staging journeys remain pending.
 - `python backend/scripts/load_search.py` provides an explicit-token staging benchmark and enforces the p95 indexed-search target.
 
 These checks are also defined in `.github/workflows/ci.yml` and run on pushes and pull requests targeting `main`. CI installs `backend/requirements-dev.txt`; the production image installs only `backend/requirements.txt`.
