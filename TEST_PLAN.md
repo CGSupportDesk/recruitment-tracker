@@ -16,6 +16,7 @@
 - Playwright CLI smoke: local Vite app loads `/` and renders the configured/setup state without application console errors; latest mobile smoke at 375x812 also passes, while desktop (1440x900) and authenticated staging journeys remain pending for a configured staging environment.
 - `python backend/scripts/load_search.py` provides an explicit-token staging benchmark and enforces the p95 indexed-search target.
 - Operational guard smoke: `bash -n` passes for all Oracle backup/verification/restore scripts; backup refuses missing credentials, restore refuses non-`STAGING_ONLY`, and the search benchmark refuses absent explicit staging credentials. No staging restore or benchmark was executed.
+- Latest operational guard run verified all four Oracle shell scripts with `bash -n`; refusal paths for missing backup credentials, invalid restore confirmation and missing backup directory passed. No staging restore or benchmark was executed.
 - Operational path safety: backup and restore canonicalize configured paths before any cleanup/extraction and reject broad or redirected roots.
 - Archive safety: backup verification rejects absolute and parent-directory resume archive members before a restore rehearsal can extract them.
 - Archive safety also rejects symlink and hardlink members before extraction.

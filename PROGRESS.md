@@ -54,6 +54,7 @@ Last verified in this session:
 - Corrected local setup guidance to remove stale Neon branding; Playwright smoke at 375x812 confirms provider-neutral copy with no application console errors.
 - Added an Admin-only read-only retention audit panel showing stale candidate count, retention window and resume storage usage, with no deletion action.
 - Added backend success-path coverage for retention counts, resume storage bytes and disabled destructive actions.
+- Re-ran Oracle operational safety checks: backup/verification/restore scripts pass `bash -n`; missing backup credentials, invalid restore confirmation and missing backup directory all fail closed.
 - Client, role and Admin settings controls now expose accessible names for filters, status changes and user-password actions.
 - Admin self-delete and last-admin safeguards are covered by route tests.
 - Public career application token validation now has separate invalid, expired and candidate-binding regression coverage.
