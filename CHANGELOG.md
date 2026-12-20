@@ -18,6 +18,7 @@
 - Updated the backlog scope inventory to include the newly verified manual-application and placement authorization paths.
 - Added role-isolation coverage for HR Executive access to team command-centre and productivity-report endpoints; backend suite now has 110 passing tests.
 - Added candidate timeline events for background resume extraction completion and failure outcomes.
+- Added a candidate timeline event when resume processing cannot be queued because the worker dependency is unavailable.
 - Hardened admin user creation so a concurrent duplicate-username insert is returned as a clear `409 Conflict` instead of an unhandled database error; added regression coverage.
 - Added private resume byte-range responses (`206 Partial Content`) with invalid-range handling (`416`) so PDF.js can request only the preview bytes it needs.
 - Applied fail-closed Redis rate limiting to the public careers role listing as well as upload and submission endpoints.

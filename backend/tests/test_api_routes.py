@@ -635,7 +635,7 @@ def test_placement_inherits_role_client_when_client_is_omitted():
 
 
 def test_candidate_profile_edit_rejects_duplicate_email_or_phone():
-    from backend.app.models import Candidate
+    from backend.app.models import Candidate, CandidateEvent
 
     candidate_id = UUID('00000000-0000-0000-0000-000000000040')
     existing_id = UUID('00000000-0000-0000-0000-000000000041')
@@ -843,14 +843,15 @@ def test_authenticated_resume_upload_rejects_pdf_content_spoofing():
 def test_resume_queue_failure_marks_candidate_for_review(monkeypatch):
     from fastapi import HTTPException
     from backend.app.main import enqueue_resume_processing, process_resume
-    from backend.app.models import Candidate
+    from backend.app.models import Candidate, CandidateEvent
 
     candidate = Candidate(id=UUID('00000000-0000-0000-0000-000000000050'), resume_fingerprint='2' * 64)
     commits = []
+    events = []
 
     class FakeSession:
-        def add(self, _item):
-            return None
+        def add(self, item):
+            events.append(item)
 
         async def commit(self):
             commits.append(True)
@@ -862,6 +863,7 @@ def test_resume_queue_failure_marks_candidate_for_review(monkeypatch):
     assert error.value.status_code == 503
     assert candidate.extraction_status == 'failed'
     assert candidate.extraction_review_required is True
+    assert [event.event_type for event in events if isinstance(event, CandidateEvent)] == ['resume.processing_queue_failed']
     assert commits == [True]
 
 

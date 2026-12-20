@@ -95,6 +95,7 @@ async def enqueue_resume_processing(db: AsyncSession, candidate: Candidate, stor
         candidate.extraction_status = 'failed'
         candidate.extraction_review_required = True
         candidate.extraction_warnings = json.dumps(['Resume processing could not be queued; HR review is required.'])
+        await record_candidate_event(db, candidate.id, 'resume.processing_queue_failed', {'status': 'failed', 'review_required': True}, claims)
         await write_audit(db, claims, 'resume.processing_queue_failed', 'candidate', candidate.id)
         await db.commit()
         raise HTTPException(status_code=503, detail='Resume processing is temporarily unavailable. The upload was saved for HR review.') from exc
