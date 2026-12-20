@@ -38,3 +38,10 @@ def test_build_profile_extracts_explicitly_labeled_structured_fields():
     assert profile.previous_companies == 'Acme Ltd'
     assert profile.education == 'B.Tech Computer Science'
     assert profile.certifications == 'AWS Certified Developer'
+
+
+def test_build_profile_extracts_common_section_heading_values():
+    profile = build_profile('Jane Doe\nSKILLS\nPython\nFastAPI\nEDUCATION\nB.Tech Computer Science\nEXPERIENCE\n8 years experience')
+
+    assert profile.skills == 'Python FastAPI'
+    assert profile.education == 'B.Tech Computer Science'
