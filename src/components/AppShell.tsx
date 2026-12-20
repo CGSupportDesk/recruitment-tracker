@@ -16,7 +16,7 @@ import {
   Settings,
   type LucideIcon,
 } from 'lucide-react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { fetchNotifications, type AuthProfile, type OracleNotification } from '../lib/apiClient';
 import { navigationForRole } from './navigation';
 
@@ -36,6 +36,8 @@ const navIcons: Record<string, LucideIcon> = {
 
 export function AppShell({ profile }: { profile: AuthProfile | null }) {
   const items = navigationForRole(profile?.role ?? null);
+  const navigate = useNavigate();
+  const [globalQuery, setGlobalQuery] = useState('');
   const [notifications, setNotifications] = useState<OracleNotification[]>([]);
   const [showNotifications, setShowNotifications] = useState(false);
 
@@ -83,14 +85,16 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
               <h1 className="mt-2 text-2xl font-semibold lowercase">truhyre</h1>
             </div>
             <div className="flex items-center gap-3">
-              <label className="relative hidden sm:block">
+              <form className="relative hidden sm:block" onSubmit={(event) => { event.preventDefault(); const query = globalQuery.trim(); if (query) navigate(`/candidates?search=${encodeURIComponent(query)}`); }}>
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-white/55" size={16} />
                 <input
                   className="h-10 w-[280px] rounded-md border border-white/10 bg-brand-900/20 pl-9 pr-3 text-sm text-white outline-none placeholder:text-white/55 focus:border-white/30"
-                  aria-label="Search clients and roles"
-                  placeholder="Search clients, roles"
+                  aria-label="Search candidates"
+                  placeholder="Search candidates"
+                  value={globalQuery}
+                  onChange={(event) => setGlobalQuery(event.target.value)}
                 />
-              </label>
+              </form>
               <div className="relative">
                 <button className="relative rounded-md p-2.5 text-white/80 hover:bg-white/10" aria-label="Notifications" aria-expanded={showNotifications} onClick={() => setShowNotifications((current) => !current)}>
                 <Bell size={18} />

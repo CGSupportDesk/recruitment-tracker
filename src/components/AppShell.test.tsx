@@ -27,4 +27,8 @@ describe('role-specific navigation', () => {
     expect(labels).not.toContain('Reports');
     expect(labels).not.toContain('Settings');
   });
+
+  it('keeps the navigation policy pure for unauthenticated shells', () => {
+    expect(navigationForRole(null)).toEqual([]);
+  });
 });

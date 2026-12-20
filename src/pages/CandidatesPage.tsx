@@ -15,7 +15,7 @@ interface CandidatesPageProps {
 type HistoryEvent = Awaited<ReturnType<typeof fetchOracleCandidateHistory>>['events'][number];
 
 export function CandidatesPage({ candidates, roles, role, updateCandidate }: CandidatesPageProps) {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(() => new URLSearchParams(window.location.search).get('search') ?? '');
   const [status, setStatus] = useState('All');
   const [team, setTeam] = useState<Array<{ id: string; full_name: string; role: StaffRole }>>([]);
   const [historyCandidate, setHistoryCandidate] = useState<CandidateSubmission | null>(null);
