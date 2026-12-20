@@ -76,6 +76,7 @@ Last verified in this session:
 - Added `infra/restore-rehearsal-oracle.sh`; it verifies backup artifacts and restores only to explicitly confirmed staging-style database/storage targets. No restore was executed.
 - Added `/ready` dependency checks with 200/503 semantics for PostgreSQL and Redis and updated Compose/Caddy startup gating to use it.
 - Added and model-aligned workload indexes for application assignment/status/interview queries, role status ordering, submission history and dashboard recency.
+- Hardened resume search so blank filters do not trigger broad wildcard scans; added trigram indexes for dedicated substring fields and unit coverage.
 
 ## Latest commits
 

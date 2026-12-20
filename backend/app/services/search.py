@@ -6,8 +6,10 @@ from ..models import Candidate
 def candidate_search_query(query: str | None, role_id: str | None, skill: str | None, min_experience: int | None, limit: int | None = 100, offset: int = 0) -> Select:
     statement = select(Candidate)
     ranked = False
-    if query:
-        pattern = f'%{query.strip()}%'
+    normalized_query = query.strip() if query and query.strip() else None
+    normalized_skill = skill.strip() if skill and skill.strip() else None
+    if normalized_query:
+        pattern = f'%{normalized_query}%'
         statement = statement.where(or_(
             text("search_document @@ plainto_tsquery('simple', :search_query)"),
             Candidate.full_name.ilike(pattern),
@@ -19,16 +21,16 @@ def candidate_search_query(query: str | None, role_id: str | None, skill: str | 
             Candidate.certifications.ilike(pattern),
             Candidate.keywords.ilike(pattern),
             Candidate.extracted_text.ilike(pattern),
-        )).params(search_query=query.strip())
+        )).params(search_query=normalized_query)
         ranked = True
-    if skill:
-        statement = statement.where(Candidate.skills.ilike(f'%{skill.strip()}%'))
+    if normalized_skill:
+        statement = statement.where(Candidate.skills.ilike(f'%{normalized_skill}%'))
     if min_experience is not None:
         statement = statement.where(Candidate.experience_years >= min_experience)
     # role_id is reserved for the applications join once role records are moved to Oracle.
     del role_id
     if ranked:
-        statement = statement.order_by(text("ts_rank(search_document, plainto_tsquery('simple', :search_query)) desc")).params(search_query=query.strip())
+        statement = statement.order_by(text("ts_rank(search_document, plainto_tsquery('simple', :search_query)) desc")).params(search_query=normalized_query)
     else:
         statement = statement.order_by(func.coalesce(Candidate.full_name, '').asc())
     if limit is not None:
