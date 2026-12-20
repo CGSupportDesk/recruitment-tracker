@@ -10,7 +10,7 @@
 - `pytest backend/tests` (64 passing; includes expiring-token/auth rate limiting, migration/readiness validation, search/bulk benchmark safety, upload validation, search filter normalization, public application upload-token authorization and an 11-case role-isolation matrix)
 - `git diff --check`
 - `npm audit --omit=dev --audit-level=high` and `pip-audit -r backend/requirements-dev.txt`
-- Playwright CLI smoke: local Vite app loads `/` and renders the configured/setup state without application console errors; mobile (375x812) and desktop (1440x900) viewports reported no horizontal overflow.
+- Playwright CLI smoke: local Vite app loads `/` and renders the configured/setup state without application console errors; mobile (375x812) and desktop (1440x900) viewports have passed local smoke, while authenticated staging journeys remain pending.
 - `python backend/scripts/load_search.py` provides an explicit-token staging benchmark and enforces the p95 indexed-search target.
 
 These checks are also defined in `.github/workflows/ci.yml` and run on pushes and pull requests targeting `main`. CI installs `backend/requirements-dev.txt`; the production image installs only `backend/requirements.txt`.

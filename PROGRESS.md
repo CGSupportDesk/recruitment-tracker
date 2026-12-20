@@ -85,6 +85,7 @@ Last verified in this session:
 - Added expiring staff JWT sessions with configurable lifetime and expired-token regression coverage.
 - Connected API 401 responses to frontend session reset/login recovery and added client regression coverage.
 - Covered the direct authenticated PDF-preview request with the same 401 session reset behavior.
+- Re-ran local Playwright startup smoke at 375x812; setup screen rendered with zero browser errors, and the temporary Vite server was stopped cleanly.
 
 ## Latest commits
 
