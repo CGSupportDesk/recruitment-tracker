@@ -87,6 +87,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-white/55" size={16} />
                 <input
                   className="h-10 w-[280px] rounded-md border border-white/10 bg-brand-900/20 pl-9 pr-3 text-sm text-white outline-none placeholder:text-white/55 focus:border-white/30"
+                  aria-label="Search clients and roles"
                   placeholder="Search clients, roles"
                 />
               </label>

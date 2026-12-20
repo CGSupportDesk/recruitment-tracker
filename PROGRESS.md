@@ -50,6 +50,7 @@ Last verified in this session:
 - Role-specific navigation now has executable coverage for all three access levels without Fast Refresh lint warnings.
 - Playwright local smoke reverified the setup state at 1440x900 and 375x812; both rendered without browser console errors.
 - Submission and placement creation now inherit a role's client when callers omit the redundant client ID; regression-tested for both workflows.
+- Global, client and role search controls now expose screen-reader labels for the accessibility pass.
 - Neon compatibility migrations now include the role fields used by matching, keeping the fallback schema aligned with Oracle and the frontend contract.
 - Frontend/API deployment configs now set CSP, clickjacking, MIME-sniffing, referrer and permissions policies; production header verification remains part of external staging QA.
 - Role-specific navigation and dashboards have been added for Admin, HR Lead and HR Executive.

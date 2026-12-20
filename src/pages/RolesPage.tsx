@@ -86,7 +86,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
         <div className="flex flex-col gap-3 border-b border-slate-100 p-4 md:flex-row">
           <label className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
-            <input className="field pl-9" placeholder="Search roles" value={query} onChange={(event) => setQuery(event.target.value)} />
+            <input aria-label="Search roles" className="field pl-9" placeholder="Search roles" value={query} onChange={(event) => setQuery(event.target.value)} />
           </label>
           <select className="field md:w-48" value={status} onChange={(event) => setStatus(event.target.value)}>
             {['All', ...roleStatuses].map((item) => (
