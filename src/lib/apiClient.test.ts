@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { apiFetch, deleteUser, fetchResumePreview, getResumePreviewUrl, login, resolveApiRouting, searchOracleCandidates, submitCareerApplication, updateUserPassword } from './apiClient';
+import { apiFetch, deleteUser, fetchResumePreview, getResumePreviewUrl, login, resolveApiRouting, retryOracleResume, searchOracleCandidates, submitCareerApplication, updateUserPassword } from './apiClient';
 
 describe('apiClient', () => {
   beforeEach(() => {
@@ -115,5 +115,15 @@ describe('apiClient', () => {
     await searchOracleCandidates({ role_id: 'role-1', page: 1, page_size: 10 });
 
     expect(fetchMock.mock.calls[0][0]).toBe('/api/v1/candidates/search?role_id=role-1&page=1&page_size=10');
+  });
+
+  it('uses the protected resume retry endpoint', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ resume_id: 'resume-1', candidate_id: 'candidate-1', status: 'queued' }) });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await retryOracleResume('resume-1');
+
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/v1/resumes/resume-1/retry');
+    expect((fetchMock.mock.calls[0][1] as RequestInit).method).toBe('POST');
   });
 });
