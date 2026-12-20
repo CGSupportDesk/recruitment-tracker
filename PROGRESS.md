@@ -97,6 +97,7 @@ Last verified in this session:
 - Reconciled release documentation with the actual pre-cutover state; no staging restore, production cutover or deployment approval is being represented as complete.
 - Corrected provider-aware setup guidance for hosted Oracle failures.
 - Updated the visible Admin deployment panel to match the Oracle/Vercel/Hostinger boundary.
+- Added worker failure-state handling and regression coverage for unexpected resume parser exceptions.
 
 ## Latest commits
 

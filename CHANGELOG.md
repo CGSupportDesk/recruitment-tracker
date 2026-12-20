@@ -85,3 +85,4 @@
 - Clarified the master plan and README so release-gate language does not imply that the unexecuted production cutover or restore rehearsal is complete.
 - Made the setup screen identify Oracle versus Neon correctly when a configured API is unavailable or incomplete.
 - Replaced stale Neon/Vercel deployment instructions in Admin Settings with Oracle API guidance and secret-handling rules.
+- Hardened the resume worker so unexpected extraction exceptions produce a reviewable failed profile instead of leaving it stuck in processing.

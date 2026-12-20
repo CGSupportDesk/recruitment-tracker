@@ -1,5 +1,6 @@
 import asyncio
 import json
+import logging
 from pathlib import Path
 from uuid import UUID
 
@@ -10,6 +11,8 @@ from .config import get_settings
 from .db import session_factory
 from .models import Candidate, Resume
 from .services.extractor import build_profile, extract_text
+
+logger = logging.getLogger(__name__)
 
 celery_app = Celery('truhyre', broker=get_settings().redis_url, backend=get_settings().redis_url)
 
@@ -54,4 +57,9 @@ async def _process_resume(candidate_id: UUID, storage_key: str) -> None:
             candidate.extraction_status = 'failed'
             candidate.extraction_review_required = True
             candidate.extraction_warnings = json.dumps([str(exc)])
+        except Exception:
+            logger.exception('Unexpected resume extraction failure for candidate %s', candidate_id)
+            candidate.extraction_status = 'failed'
+            candidate.extraction_review_required = True
+            candidate.extraction_warnings = json.dumps(['Resume extraction failed unexpectedly; HR review is required.'])
         await session.commit()

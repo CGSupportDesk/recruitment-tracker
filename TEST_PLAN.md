@@ -7,7 +7,7 @@
 - `npm test` (Vitest/jsdom API-client, API/PDF expired-session recovery, legacy JWT mapping, LoginPage and role-dashboard failure-state coverage)
 - `python -m compileall -q backend/app backend/scripts`
 - `python backend/scripts/apply_migrations.py --help`
-- `pytest backend/tests` (67 passing; includes expiring-token/auth rate limiting, migration/readiness validation, search/bulk benchmark safety, bulk-upload count enforcement, upload validation, search filter normalization, public application upload-token authorization, team-list scope coverage and an 11-case role-isolation matrix)
+- `pytest backend/tests` (68 passing; includes expiring-token/auth rate limiting, migration/readiness validation, search/bulk benchmark safety, bulk-upload count enforcement, upload validation, worker failure-state handling, search filter normalization, public application upload-token authorization, team-list scope coverage and an 11-case role-isolation matrix)
 - `git diff --check`
 - `npm audit --omit=dev --audit-level=high` and `pip-audit -r backend/requirements-dev.txt`
 - Playwright CLI smoke: local Vite app loads `/` and renders the configured/setup state without application console errors; mobile (375x812) and desktop (1440x900) viewports have passed local smoke, while authenticated staging journeys remain pending.
