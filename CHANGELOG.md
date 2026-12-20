@@ -24,6 +24,7 @@
 - Made client and role row action labels identify the specific record being edited or deleted.
 - Made client and role table rows keyboard-operable with Enter and Space for accessible record selection.
 - Added accessible names to placement creation and save controls.
+- Added a placement-page regression test for labeled creation controls and the empty state.
 - Added a candidate timeline event when resume processing cannot be queued because the worker dependency is unavailable.
 - Hardened admin user creation so a concurrent duplicate-username insert is returned as a clear `409 Conflict` instead of an unhandled database error; added regression coverage.
 - Added private resume byte-range responses (`206 Partial Content`) with invalid-range handling (`416`) so PDF.js can request only the preview bytes it needs.
