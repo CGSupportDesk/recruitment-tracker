@@ -85,7 +85,7 @@ API_BASE_URL='https://staging-api.example.invalid' API_TOKEN='...' \
 python backend/scripts/load_search.py --query engineer --requests 100 --concurrency 10
 ```
 
-The script defaults to the documented 500 ms p95 target and exits non-zero when the target is missed. Never place a token in source control or run this against production without approval.
+The script defaults to the documented 500 ms p95 target and exits non-zero when the target is missed. It refuses non-staging hosts unless `ALLOW_NONSTAGING_BENCHMARK=1` is set explicitly. Never place a token in source control or run this against production without approval.
 
 ## Candidate data retention
 

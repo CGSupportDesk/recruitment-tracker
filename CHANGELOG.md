@@ -67,3 +67,4 @@
 - Normalized whitespace-only candidate search filters and added migration `013_candidate_filter_trigram_indexes.sql` for skills, job titles and previous companies.
 - Added an explicit transaction-safe migration runner with a `schema_migrations` ledger; API startup remains schema-mutation-free.
 - Made `/ready` verify the migration ledger and added the ledger to cutover preflight; migration `--dry-run` now avoids creating schema state.
+- Added an explicit staging-target guard to the search load benchmark; non-staging hosts now require a deliberate override.

@@ -9,8 +9,20 @@ import asyncio
 import os
 import statistics
 import time
+from urllib.parse import urlparse
 
 import httpx
+
+
+def validate_benchmark_target(base_url: str, allow_nonstaging: bool = False) -> str:
+    parsed = urlparse(base_url)
+    host = (parsed.hostname or '').lower()
+    if parsed.scheme not in {'http', 'https'} or not host:
+        raise ValueError('API_BASE_URL must be an absolute HTTP(S) URL.')
+    local = host in {'localhost', '127.0.0.1', '::1'}
+    if not local and 'staging' not in host and not allow_nonstaging:
+        raise ValueError('Refusing a non-staging benchmark target; set ALLOW_NONSTAGING_BENCHMARK=1 only with explicit approval.')
+    return base_url.rstrip('/')
 
 
 async def run_request(client: httpx.AsyncClient, semaphore: asyncio.Semaphore, query: str) -> tuple[float, int]:
@@ -47,6 +59,10 @@ def main() -> int:
     token = os.environ.get('API_TOKEN')
     if not base_url or not token:
         raise SystemExit('Set API_BASE_URL and API_TOKEN explicitly for an approved staging environment.')
+    try:
+        base_url = validate_benchmark_target(base_url, os.environ.get('ALLOW_NONSTAGING_BENCHMARK') == '1')
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
     if args.requests < 1 or args.concurrency < 1 or args.concurrency > args.requests:
         raise SystemExit('requests must be >= 1 and concurrency must be between 1 and requests.')
     results = asyncio.run(benchmark(base_url, token, args.query, args.requests, args.concurrency))
