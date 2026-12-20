@@ -100,6 +100,7 @@ Last verified in this session:
 - Added worker failure-state handling and regression coverage for unexpected resume parser exceptions.
 - Added provider-aware setup-screen regression coverage; frontend suite now has 15 tests.
 - Switched Oracle-hosted frontend startup from liveness-only `/api/health` to dependency-aware `/ready` checks.
+- Hardened backup retention cleanup against broad paths and invalid retention configuration.
 
 ## Latest commits
 

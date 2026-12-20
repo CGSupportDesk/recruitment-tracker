@@ -87,4 +87,5 @@
 - Replaced stale Neon/Vercel deployment instructions in Admin Settings with Oracle API guidance and secret-handling rules.
 - Added a setup-screen regression test to preserve provider-specific deployment guidance.
 - Made Oracle-hosted startup use the dependency-aware `/ready` gate before showing the internal login screen.
+- Added destructive-cleanup guards to the Oracle backup script for backup paths and retention values.
 - Hardened the resume worker so unexpected extraction exceptions produce a reviewable failed profile instead of leaving it stuck in processing.
