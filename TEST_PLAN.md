@@ -9,6 +9,7 @@
 - `python backend/scripts/apply_migrations.py --help`
 - `pytest backend/tests` (81 passing; includes expiring-token/auth rate limiting, migration/readiness validation, indexed applied-role search, search/bulk benchmark safety, bulk-upload count enforcement, PDF/DOCX content-signature validation, candidate profile duplicate-identity checks, worker identity/path/queue-failure safety and failure-state handling, HR resume retry, search filter normalization, manual-application candidate deduplication, client-submission relationship validation, public career listing rate-limit enforcement, public application upload-token authorization, team-list scope coverage, private resume byte-range responses and an 11-case role-isolation matrix)
 - `git diff --check`
+- Vercel deployment-header JSON parse validation; production response-header verification remains pending on an accessible staging deployment.
 - `npm audit --omit=dev --audit-level=high` and `pip-audit -r backend/requirements-dev.txt`
 - Playwright CLI smoke: local Vite app loads `/` and renders the configured/setup state without application console errors; mobile (375x812) and desktop (1440x900) viewports have passed local smoke, while authenticated staging journeys remain pending.
 - `python backend/scripts/load_search.py` provides an explicit-token staging benchmark and enforces the p95 indexed-search target.

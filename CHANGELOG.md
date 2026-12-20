@@ -17,6 +17,7 @@
 - Added explicit resume-queue failure handling: uploads are marked failed for HR review, audited, and return a clear temporary-unavailable response when Celery cannot accept the job.
 - Added a protected HR resume-processing retry endpoint for failed/queued resumes, with candidate-scope checks, storage validation and audit logging.
 - Added a visible “Retry processing” action to the HR resume database for failed resume extractions.
+- Added baseline security headers and a restrictive CSP to the Vercel frontend and Oracle Caddy API proxy configuration.
 
 ## 2026-12-20
 
