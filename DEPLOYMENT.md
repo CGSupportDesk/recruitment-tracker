@@ -13,7 +13,7 @@ The internal frontend keeps the staff bearer token in browser `sessionStorage`, 
 
 ## Safe release sequence
 
-1. Run `python backend/scripts/apply_migrations.py --dry-run`, then apply and verify database migrations in a backup-backed environment.
+1. Run `python backend/scripts/apply_migrations.py --dry-run`, then apply and verify database migrations 001–021 in a backup-backed environment.
 2. Run lint, build, Python compile/tests and API integration tests.
 3. Deploy Oracle API privately and verify health, CORS, authentication, storage and worker processing.
 4. Verify public career application creates exactly one candidate/application transaction.

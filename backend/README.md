@@ -31,11 +31,11 @@ Public career application and resume-upload endpoints are rate-limited through p
 
 Daily HR attendance is available at `GET/POST /api/v1/attendance`. Admins and HR Leads can mark HR team members as Present, Absent, either half-day, or Leave; Leave requires a remark. The endpoint returns an Absent default for team members without a record for the requested date.
 
-Client master records are available at `GET/POST/PATCH/DELETE /api/v1/clients`. Admins and HR Leads can manage clients; deletion is rejected when roles are linked, protecting recruitment history.
+Client master records are available at `GET/POST/PATCH/DELETE /api/v1/clients`. Admins and HR Leads can manage clients; deletion is rejected when any roles, submissions, placements, tasks or communications are linked, protecting recruitment history.
 
 The internal aggregate read contract is `GET /api/v1/recruitment-data`; it maps Oracle clients, roles and visible applications into the existing dashboard data shape. The frontend selects it automatically when `VITE_API_BASE_URL` is configured.
 
-Oracle roles are available at `GET/POST/PATCH/DELETE /api/v1/roles`; role creation also returns explainable matching recommendations. Roles with applications or client submissions cannot be deleted.
+Oracle roles are available at `GET/POST/PATCH/DELETE /api/v1/roles`; role creation also returns explainable matching recommendations. Roles with applications, client submissions or placements cannot be deleted, and database constraints prevent direct deletion from cascading history.
 
 Career applications are available at `GET /api/v1/applications`, with status/interview updates through `PATCH /api/v1/applications/{id}` and manual or availability/workload-based assignment through `POST /api/v1/applications/{id}/assign`. High-volume consumers can opt into `page` and `page_size` query parameters to receive `{ applications, total, page, page_size }`; the Candidates screen uses 50-row pages.
 
