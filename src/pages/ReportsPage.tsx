@@ -152,18 +152,18 @@ export function ReportsPage({ clients, roles, candidates }: ReportsPageProps) {
           <p className="mt-1 text-sm text-slate-500">Filter operational reports and export CSV files.</p>
           {productivityError && <p className="mt-2 text-sm text-rose-700">{productivityError}</p>}
         </div>
-        <button className="btn-primary" disabled={!rows.length} onClick={() => downloadCsv(`${reportType.toLowerCase().replace(/\s+/g, '-')}.csv`, rows)}>
+        <button aria-label="Export current report as CSV" className="btn-primary" disabled={!rows.length} onClick={() => downloadCsv(`${reportType.toLowerCase().replace(/\s+/g, '-')}.csv`, rows)}>
           <Download size={16} />
           Export CSV
         </button>
       </div>
       <div className="grid gap-3 border-b border-slate-100 p-4 md:grid-cols-5">
-        <select className="field" value={reportType} onChange={(event) => setReportType(event.target.value)}>
+        <select aria-label="Report type" className="field" value={reportType} onChange={(event) => setReportType(event.target.value)}>
           {reportTypes.map((item) => (
             <option key={item}>{item}</option>
           ))}
         </select>
-        <select className="field" value={clientId} onChange={(event) => setClientId(event.target.value)}>
+        <select aria-label="Filter report by client" className="field" value={clientId} onChange={(event) => setClientId(event.target.value)}>
           <option>All</option>
           {clients.map((client) => (
             <option key={client.id} value={client.id}>
@@ -171,14 +171,14 @@ export function ReportsPage({ clients, roles, candidates }: ReportsPageProps) {
             </option>
           ))}
         </select>
-        <select className="field" value={status} onChange={(event) => setStatus(event.target.value)}>
+        <select aria-label="Filter report by status" className="field" value={status} onChange={(event) => setStatus(event.target.value)}>
           <option>All</option>
           {roleStatuses.map((item) => (
             <option key={item}>{item}</option>
           ))}
         </select>
-        <input type="date" className="field" value={from} onChange={(event) => setFrom(event.target.value)} />
-        <input type="date" className="field" value={to} onChange={(event) => setTo(event.target.value)} />
+        <input aria-label="Report start date" type="date" className="field" value={from} onChange={(event) => setFrom(event.target.value)} />
+        <input aria-label="Report end date" type="date" className="field" value={to} onChange={(event) => setTo(event.target.value)} />
       </div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[900px]">
