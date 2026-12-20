@@ -66,4 +66,20 @@ describe('SubmissionsPage', () => {
     expect(await screen.findByText('This candidate has already been submitted for this role.')).toBeInTheDocument();
     expect(api.createOracleClientSubmission).not.toHaveBeenCalled();
   });
+
+  it('allows an HR Lead to save a client response and status', async () => {
+    api.fetchOracleClientSubmissions.mockResolvedValue([{ id: 'submission-1', candidate_id: 'candidate-1', role_id: 'role-1', client_id: 'client-1', submitted_by: 'lead-1', submitted_at: '2026-10-01', candidate_summary: 'Existing', client_response: null, response_status: 'Awaiting response' }]);
+    api.updateOracleClientSubmission.mockResolvedValue({ id: 'submission-1', response_status: 'Selected' });
+    render(<SubmissionsPage {...props} />);
+
+    const response = await screen.findByLabelText('Client response for Candidate One');
+    fireEvent.change(response, { target: { value: 'Client wants to proceed.' } });
+    fireEvent.change(screen.getByLabelText('Response status for Candidate One'), { target: { value: 'Selected' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save response for Candidate One' }));
+
+    await waitFor(() => expect(api.updateOracleClientSubmission).toHaveBeenCalledWith('submission-1', {
+      response_status: 'Selected', client_response: 'Client wants to proceed.',
+    }));
+    expect(await screen.findByText('Client response saved.')).toBeInTheDocument();
+  });
 });
