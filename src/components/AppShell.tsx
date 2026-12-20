@@ -7,33 +7,35 @@ import {
   FileText,
   LayoutDashboard,
   Search,
-  Settings,
   UserRound,
   CalendarCheck,
   FileSearch,
   Gauge,
   BadgeDollarSign,
   Send,
+  Settings,
+  type LucideIcon,
 } from 'lucide-react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { fetchNotifications, type AuthProfile, type OracleNotification } from '../lib/apiClient';
+import { navigationForRole } from './navigation';
 
-const navItems = [
-  { label: 'Dashboard', to: '/', icon: LayoutDashboard, roles: ['admin', 'hr_lead', 'hr_executive'] },
-  { label: 'My Day', to: '/command-centre', icon: Gauge, roles: ['admin', 'hr_lead', 'hr_executive'] },
-  { label: 'Candidates', to: '/candidates', icon: UserRound, roles: ['admin', 'hr_lead', 'hr_executive'] },
-  { label: 'Resume DB', to: '/resume-database', icon: FileSearch, roles: ['admin', 'hr_lead', 'hr_executive'] },
-  { label: 'Submissions', to: '/submissions', icon: Send, roles: ['admin', 'hr_lead', 'hr_executive'] },
-  { label: 'Roles', to: '/roles', icon: BriefcaseBusiness, roles: ['admin', 'hr_lead'] },
-  { label: 'Clients', to: '/clients', icon: Building2, roles: ['admin', 'hr_lead'] },
-  { label: 'Placements', to: '/placements', icon: BadgeDollarSign, roles: ['admin', 'hr_lead', 'hr_executive'] },
-  { label: 'Attendance', to: '/attendance', icon: CalendarCheck, roles: ['admin', 'hr_lead'] },
-  { label: 'Reports', to: '/reports', icon: FileText, roles: ['admin', 'hr_lead'] },
-  { label: 'Settings', to: '/settings', icon: Settings, roles: ['admin'] },
-];
+const navIcons: Record<string, LucideIcon> = {
+  Dashboard: LayoutDashboard,
+  'My Day': Gauge,
+  Candidates: UserRound,
+  'Resume DB': FileSearch,
+  Submissions: Send,
+  Roles: BriefcaseBusiness,
+  Clients: Building2,
+  Placements: BadgeDollarSign,
+  Attendance: CalendarCheck,
+  Reports: FileText,
+  Settings,
+} as const;
 
 export function AppShell({ profile }: { profile: AuthProfile | null }) {
-  const items = navItems.filter((item) => profile?.role && item.roles.includes(profile.role));
+  const items = navigationForRole(profile?.role ?? null);
   const [notifications, setNotifications] = useState<OracleNotification[]>([]);
   const [showNotifications, setShowNotifications] = useState(false);
 
@@ -66,7 +68,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
                     }`
                   }
                 >
-                  <item.icon size={18} />
+                  {(() => { const Icon = navIcons[item.label]; return <Icon size={18} />; })()}
                   {item.label}
                 </NavLink>
               ))}
@@ -115,7 +117,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
                   }`
                 }
               >
-                <item.icon size={16} />
+                {(() => { const Icon = navIcons[item.label]; return <Icon size={16} />; })()}
                 {item.label}
               </NavLink>
             ))}
