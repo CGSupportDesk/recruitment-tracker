@@ -7,7 +7,8 @@ Last verified in this session:
 - React/Vite frontend builds successfully.
 - ESLint passes.
 - Python backend modules compile.
-- Current local regression baseline: 67 frontend tests and 165 backend tests passing.
+- Current local regression baseline: 67 frontend tests and 166 backend tests passing.
+- Primary staff, application, client, role, submission, placement, notification and command-centre list reads now have bounded defaults (500 rows, max 1,000) with regression coverage.
 - Legacy Vercel API routes remain available for local compatibility but now fail closed with `410 Gone` on Vercel production unless an explicit compatibility override is configured; Oracle remains the production API boundary.
 - Backup resume archive validation now rejects special filesystem entries in addition to absolute paths, traversal and links; the safety helper has regression coverage.
 - Oracle backend contains queued PDF/DOCX extraction, full-text/trigram search, matching, submissions, tasks and communications.

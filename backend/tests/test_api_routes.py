@@ -177,6 +177,48 @@ def test_task_reads_apply_bounded_limits():
     assert 'LIMIT :param_' in team_session.statements[0]
 
 
+def test_primary_list_reads_apply_bounded_limits():
+    from backend.app.main import (
+        list_applications,
+        list_client_submissions,
+        list_clients,
+        list_placements,
+        list_roles,
+        list_staff_users,
+        recruitment_data,
+    )
+
+    class EmptyResult:
+        def all(self):
+            return []
+
+        def scalars(self):
+            return self
+
+    class ListSession:
+        def __init__(self):
+            self.statements = []
+
+        async def execute(self, statement):
+            self.statements.append(str(statement))
+            return EmptyResult()
+
+    for endpoint in (
+        list_staff_users,
+        list_applications,
+        list_clients,
+        recruitment_data,
+        list_roles,
+        list_client_submissions,
+        list_placements,
+    ):
+        session = ListSession()
+        result = asyncio.run(endpoint(limit=7, claims={'role': 'admin'}, db=session))
+        assert result is not None
+        assert session.statements
+        assert all('LIMIT :param_' in statement for statement in session.statements)
+
+
 def test_expired_staff_token_is_rejected():
     expired = jwt.encode(
         {'id': '00000000-0000-0000-0000-000000000001', 'role': 'admin', 'exp': datetime.now(timezone.utc) - timedelta(minutes=1)},

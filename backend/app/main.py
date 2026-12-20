@@ -250,7 +250,7 @@ async def staff_me(claims: dict = Depends(require_hr), db: AsyncSession = Depend
 
 
 @app.get('/api/users')
-async def list_staff_users(team: int | None = None, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
+async def list_staff_users(team: int | None = None, limit: int = Query(default=500, ge=1, le=1000), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
     if team == 1:
         if claims.get('role') == 'hr_executive':
             raise HTTPException(status_code=403, detail='HR Lead access required.')
@@ -258,6 +258,7 @@ async def list_staff_users(team: int | None = None, claims: dict = Depends(requi
         raise HTTPException(status_code=403, detail='Admin access required.')
     statement = select(StaffUser).order_by(StaffUser.created_at.asc())
     if team == 1: statement = statement.where(StaffUser.role.in_(['hr_lead', 'hr_executive']))
+    statement = statement.limit(limit)
     return {'users': [staff_payload(user) for user in (await db.execute(statement)).scalars().all()]}
 
 
@@ -333,12 +334,13 @@ async def retention_audit(_: dict = Depends(require_admin), db: AsyncSession = D
 
 
 @app.get('/api/v1/applications')
-async def list_applications(status: str | None = None, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
+async def list_applications(status: str | None = None, limit: int = Query(default=500, ge=1, le=1000), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
     statement = select(Application, Candidate, Role, StaffUser).join(Candidate, Candidate.id == Application.candidate_id).outerjoin(Role, Role.id == Application.role_id).outerjoin(StaffUser, StaffUser.id == Application.assigned_to).order_by(Application.created_at.desc())
     if claims.get('role') == 'hr_executive':
         statement = statement.where(Application.assigned_to == UUID(claims['id']))
     if status:
         statement = statement.where(Application.status == status)
+    statement = statement.limit(limit)
     rows = (await db.execute(statement)).all()
     return {'applications': [serialize_application(application, candidate, role, assignee) for application, candidate, role, assignee in rows]}
 
@@ -526,21 +528,22 @@ def verify_career_application_token(payload: PublicApplicationCreate) -> dict[st
 
 
 @app.get('/api/v1/clients')
-async def list_clients(claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
-    statement = restrict_client_scope(select(Client).order_by(Client.onboarding_date.desc(), Client.client_name.asc()), claims)
+async def list_clients(limit: int = Query(default=500, ge=1, le=1000), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
+    statement = restrict_client_scope(select(Client).order_by(Client.onboarding_date.desc(), Client.client_name.asc()).limit(limit), claims)
     clients = list((await db.execute(statement)).scalars().all())
     return {'clients': [serialize_client(client, claims.get('role') != 'hr_executive') for client in clients]}
 
 
 @app.get('/api/v1/recruitment-data')
-async def recruitment_data(claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
-    client_statement = restrict_client_scope(select(Client).order_by(Client.onboarding_date.desc(), Client.client_name.asc()), claims)
+async def recruitment_data(limit: int = Query(default=500, ge=1, le=1000), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
+    client_statement = restrict_client_scope(select(Client).order_by(Client.onboarding_date.desc(), Client.client_name.asc()).limit(limit), claims)
     clients = list((await db.execute(client_statement)).scalars().all())
-    role_statement = restrict_role_scope(select(Role, Client.client_name).outerjoin(Client, Client.id == Role.client_id).order_by(Role.received_date.desc(), Role.created_at.desc()), claims)
+    role_statement = restrict_role_scope(select(Role, Client.client_name).outerjoin(Client, Client.id == Role.client_id).order_by(Role.received_date.desc(), Role.created_at.desc()).limit(limit), claims)
     role_rows = (await db.execute(role_statement)).all()
     application_statement = select(Application, Candidate, Role, StaffUser).join(Candidate, Candidate.id == Application.candidate_id).outerjoin(Role, Role.id == Application.role_id).outerjoin(StaffUser, StaffUser.id == Application.assigned_to).order_by(Application.created_at.desc())
     if claims.get('role') == 'hr_executive':
         application_statement = application_statement.where(Application.assigned_to == UUID(claims['id']))
+    application_statement = application_statement.limit(limit)
     applications = (await db.execute(application_statement)).all()
     roles = [{'id': role.id, 'client_id': role.client_id, 'job_title': role.title, 'role_received_date': role.received_date, 'budget': role.budget, 'openings': role.openings, 'experience_required': f'{role.min_experience_years}+ years' if role.min_experience_years is not None else None, 'required_skills': role.required_skills, 'job_location': role.location, 'priority': role.priority, 'role_status': role.status, 'qualifications': role.qualifications, 'job_description': role.description, 'internal_notes': role.internal_notes if claims.get('role') != 'hr_executive' else None, 'completion_date': role.completion_date, 'client_name': client_name, 'created_at': role.created_at, 'updated_at': role.created_at} for role, client_name in role_rows]
     candidates = [{'id': application.id, 'candidate_entity_id': candidate.id, 'role_id': application.role_id, 'candidate_name': candidate.full_name or 'Name needs review', 'date_shared': application.shared_date, 'status': application.status, 'remarks': application.interview_comments, 'candidate_email': candidate.email, 'candidate_phone': candidate.phone, 'resume_url': None, 'source': application.source, 'assigned_to': application.assigned_to, 'assigned_name': assignee.full_name if assignee else None, 'interview_comments': application.interview_comments, 'interview_date': application.interview_date, 'created_at': application.created_at, 'updated_at': application.updated_at} for application, candidate, role, assignee in applications]
@@ -963,8 +966,8 @@ def serialize_role(role: Role, client_name: str | None = None, include_private: 
 
 
 @app.get('/api/v1/roles')
-async def list_roles(claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
-    statement = restrict_role_scope(select(Role, Client.client_name).outerjoin(Client, Client.id == Role.client_id).order_by(Role.received_date.desc(), Role.created_at.desc()), claims)
+async def list_roles(limit: int = Query(default=500, ge=1, le=1000), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
+    statement = restrict_role_scope(select(Role, Client.client_name).outerjoin(Client, Client.id == Role.client_id).order_by(Role.received_date.desc(), Role.created_at.desc()).limit(limit), claims)
     return {'roles': [serialize_role(role, client_name, claims.get('role') != 'hr_executive') for role, client_name in (await db.execute(statement)).all()]}
 
 
@@ -1063,13 +1066,14 @@ async def create_client_submission(payload: ClientSubmissionCreate, claims: dict
 
 
 @app.get('/api/v1/client-submissions')
-async def list_client_submissions(candidate_id: UUID | None = None, role_id: UUID | None = None, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> list[dict]:
+async def list_client_submissions(candidate_id: UUID | None = None, role_id: UUID | None = None, limit: int = Query(default=500, ge=1, le=1000), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> list[dict]:
     statement = select(ClientSubmission).order_by(ClientSubmission.submitted_at.desc())
     if candidate_id: statement = statement.where(ClientSubmission.candidate_id == candidate_id)
     if role_id: statement = statement.where(ClientSubmission.role_id == role_id)
     if claims.get('role') == 'hr_executive':
         statement = restrict_candidate_scope(statement.join(Candidate, ClientSubmission.candidate_id == Candidate.id), claims)
         statement = restrict_role_scope(statement.join(Role, ClientSubmission.role_id == Role.id), claims)
+    statement = statement.limit(limit)
     return [
         {'id': item.id, 'candidate_id': item.candidate_id, 'role_id': item.role_id, 'client_id': item.client_id, 'submitted_by': item.submitted_by, 'submitted_at': item.submitted_at, 'candidate_summary': item.candidate_summary, 'client_response': item.client_response, 'response_status': item.response_status}
         for item in (await db.execute(statement)).scalars().all()
@@ -1122,8 +1126,8 @@ def serialize_placement(placement: Placement) -> dict[str, object]:
 
 
 @app.get('/api/v1/placements')
-async def list_placements(claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
-    statement = select(Placement).join(Candidate, Placement.candidate_id == Candidate.id).join(Role, Placement.role_id == Role.id).order_by(Placement.created_at.desc())
+async def list_placements(limit: int = Query(default=500, ge=1, le=1000), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
+    statement = select(Placement).join(Candidate, Placement.candidate_id == Candidate.id).join(Role, Placement.role_id == Role.id).order_by(Placement.created_at.desc()).limit(limit)
     if claims.get('role') == 'hr_executive':
         statement = restrict_candidate_scope(statement, claims)
         statement = restrict_role_scope(statement, claims)
@@ -1275,7 +1279,7 @@ async def create_communication(payload: CommunicationCreate, claims: dict = Depe
 
 
 @app.get('/api/v1/notifications')
-async def notifications(claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+async def notifications(limit: int = Query(default=500, ge=1, le=1000), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
     """Return personal in-app reminders without sending external messages."""
     user_id = UUID(claims['id'])
     now = datetime.now(timezone.utc)
@@ -1286,12 +1290,12 @@ async def notifications(claims: dict = Depends(require_hr), db: AsyncSession = D
         RecruiterTask.due_at.is_not(None),
         RecruiterTask.due_at <= day_end,
     ).order_by(RecruiterTask.due_at.asc())
-    task_scope = restrict_task_scope(task_scope, RecruiterTask.candidate_id, RecruiterTask.role_id, RecruiterTask.client_id, claims)
+    task_scope = restrict_task_scope(task_scope, RecruiterTask.candidate_id, RecruiterTask.role_id, RecruiterTask.client_id, claims).limit(limit)
     tasks = list((await db.execute(task_scope)).scalars().all())
     interview_scope = select(Application, Candidate).join(Candidate, Application.candidate_id == Candidate.id).where(
         Application.assigned_to == user_id,
         Application.interview_date == now.date(),
-    ).order_by(Application.interview_date.asc())
+    ).order_by(Application.interview_date.asc()).limit(limit)
     interviews = list((await db.execute(interview_scope)).all())
     items: list[dict[str, object]] = [
         {
@@ -1318,16 +1322,16 @@ async def notifications(claims: dict = Depends(require_hr), db: AsyncSession = D
 
 
 @app.get('/api/v1/command-centre')
-async def command_centre(claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
+async def command_centre(limit: int = Query(default=500, ge=1, le=1000), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
     """Return the signed-in recruiter's daily work queue and measurable activity."""
     user_id = UUID(claims['id'])
     now = datetime.now(timezone.utc)
     day_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
     day_end = day_start + timedelta(days=1)
     task_scope = select(RecruiterTask).where(RecruiterTask.assignee_id == user_id, RecruiterTask.status != 'Completed').order_by(RecruiterTask.due_at.asc().nulls_last())
-    task_scope = restrict_task_scope(task_scope, RecruiterTask.candidate_id, RecruiterTask.role_id, RecruiterTask.client_id, claims)
+    task_scope = restrict_task_scope(task_scope, RecruiterTask.candidate_id, RecruiterTask.role_id, RecruiterTask.client_id, claims).limit(limit)
     tasks = list((await db.execute(task_scope)).scalars().all())
-    interview_scope = select(Application, Candidate).join(Candidate, Application.candidate_id == Candidate.id).where(Application.assigned_to == user_id, Application.interview_date >= day_start.date(), Application.interview_date < day_end.date()).order_by(Application.interview_date.asc())
+    interview_scope = select(Application, Candidate).join(Candidate, Application.candidate_id == Candidate.id).where(Application.assigned_to == user_id, Application.interview_date >= day_start.date(), Application.interview_date < day_end.date()).order_by(Application.interview_date.asc()).limit(limit)
     interviews = [
         {'application_id': application.id, 'candidate_id': candidate.id, 'candidate_name': candidate.full_name, 'status': application.status, 'interview_date': application.interview_date}
         for application, candidate in (await db.execute(interview_scope)).all()
