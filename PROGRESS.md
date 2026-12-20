@@ -7,7 +7,7 @@ Last verified in this session:
 - React/Vite frontend builds successfully.
 - ESLint passes.
 - Python backend modules compile.
-- Current local regression baseline: 40 frontend tests and 114 backend tests passing.
+- Current local regression baseline: 40 frontend tests and 117 backend tests passing.
 - Existing internal Vercel API routes cover Neon-backed clients, roles, candidates, attendance, auth and user administration.
 - Oracle backend contains queued PDF/DOCX extraction, full-text/trigram search, matching, submissions, tasks and communications.
 - Career hostname routing and Oracle public career endpoints have been added.
@@ -54,6 +54,7 @@ Last verified in this session:
 - Reports filter/date controls and CSV export now expose explicit accessible names, with regression coverage.
 - Operational shell checks passed: backup, verification, and restore scripts compile with `bash -n`; backup, restore, and search benchmark guard paths refuse missing/unsafe configuration without touching data or calling an API.
 - Hardened backup and restore path guards by canonicalizing paths before cleanup or extraction and requiring an existing resume source directory.
+- Cutover staff migration now requires an explicit `CUTOVER_CONFIRM=APPROVED_MAINTENANCE` token; dry-run remains write-free and the confirmation helper has regression coverage.
 - Re-ran the Playwright local startup smoke after the latest build; the setup screen rendered at desktop defaults with zero browser errors or warnings, and the temporary dev server was stopped cleanly.
 - The test plan now explicitly includes interrupted/oversized private resume cleanup as a storage acceptance criterion.
 - Resume queue outages now also record `resume.processing_queue_failed` in candidate history before returning the recoverable 503 response.

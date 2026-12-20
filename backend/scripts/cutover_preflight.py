@@ -4,13 +4,12 @@ Default mode only inspects schema/counts and reports collisions. It never writes
 Use --apply-staff only during an approved maintenance window after backups.
 """
 
+from __future__ import annotations
+
 import argparse
 import asyncio
 import os
 from collections.abc import Iterable
-
-import asyncpg
-
 
 SOURCE_TABLES = ('profiles', 'clients', 'roles', 'candidate_submissions')
 TARGET_TABLES = (
@@ -29,6 +28,12 @@ TARGET_TABLES = (
     'audit_events',
     'schema_migrations',
 )
+APPLY_CONFIRMATION = 'APPROVED_MAINTENANCE'
+
+
+def validate_apply_confirmation(apply_staff: bool, confirmation: str | None) -> None:
+    if apply_staff and confirmation != APPLY_CONFIRMATION:
+        raise SystemExit(f'--apply-staff requires CUTOVER_CONFIRM={APPLY_CONFIRMATION}.')
 
 
 async def existing_tables(connection: asyncpg.Connection, tables: Iterable[str]) -> set[str]:
@@ -44,10 +49,13 @@ async def count(connection: asyncpg.Connection, table: str) -> int:
 
 
 async def main(apply_staff: bool) -> None:
+    import asyncpg
+
     source_url = os.environ.get('SOURCE_DATABASE_URL')
     target_url = os.environ.get('TARGET_DATABASE_URL')
     if not source_url or not target_url:
         raise SystemExit('Set SOURCE_DATABASE_URL and TARGET_DATABASE_URL.')
+    validate_apply_confirmation(apply_staff, os.environ.get('CUTOVER_CONFIRM'))
 
     source = await asyncpg.connect(source_url)
     target = await asyncpg.connect(target_url)
