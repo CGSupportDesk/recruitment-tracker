@@ -25,6 +25,7 @@
 - Added opt-in application-queue pagination with total metadata and frontend query support; baselines are now 69 frontend and 172 backend tests.
 - Wired Oracle application pagination into the Candidates screen with 50-row pages, status filtering and navigation controls.
 - Added Candidates screen pagination regression coverage; frontend baseline is now 70 passing tests.
+- Added opt-in client-submission pagination and wired the Submissions screen to page through 50 records at a time; frontend baseline is now 72 passing tests.
 - Added accessible names to candidate search, status, assignment, interview date, comments and history controls in the candidate database table.
 - Expanded the Oracle authorization matrix regression tests to cover HR Executive attempts to create, update or delete clients as well as roles.
 - Added anonymous-access regression coverage for private candidate search and resume-content endpoints.

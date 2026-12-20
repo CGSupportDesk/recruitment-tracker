@@ -82,4 +82,19 @@ describe('SubmissionsPage', () => {
     }));
     expect(await screen.findByText('Client response saved.')).toBeInTheDocument();
   });
+
+  it('navigates paginated client submissions', async () => {
+    api.fetchOracleClientSubmissions.mockImplementation((_pagination: { page: number }) => Promise.resolve({
+      submissions: [{ id: `submission-${_pagination.page}`, candidate_id: 'candidate-1', role_id: 'role-1', client_id: 'client-1', submitted_by: 'lead-1', submitted_at: '2026-10-01', candidate_summary: 'Existing', client_response: null, response_status: 'Awaiting response' }],
+      total: 51,
+      page: _pagination.page,
+      page_size: 50,
+    }));
+    render(<SubmissionsPage {...props} />);
+
+    expect(await screen.findByText('Submission history (51)')).toBeInTheDocument();
+    expect(screen.getByText('Page 1 of 2')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Next submission page' }));
+    await waitFor(() => expect(api.fetchOracleClientSubmissions).toHaveBeenCalledWith({ page: 2, page_size: 50 }));
+  });
 });

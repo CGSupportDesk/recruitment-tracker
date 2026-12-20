@@ -236,7 +236,10 @@ def test_primary_list_reads_apply_bounded_limits():
         list_placements,
     ):
         session = ListSession()
-        result = asyncio.run(endpoint(limit=7, claims={'role': 'admin'}, db=session))
+        arguments = {'limit': 7, 'claims': {'role': 'admin'}, 'db': session}
+        if endpoint is list_client_submissions:
+            arguments.update({'page': None, 'page_size': None})
+        result = asyncio.run(endpoint(**arguments))
         assert result is not None
         assert session.statements
         assert all('LIMIT :param_' in statement for statement in session.statements)

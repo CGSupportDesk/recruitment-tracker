@@ -10,7 +10,7 @@ This matrix records what is verified in the current repository and what still re
 | Indexed candidate search | PostgreSQL FTS/trigram migrations, weighted profile-field ranking, search service and benchmark safety tests | Implemented; staging benchmark pending |
 | Explainable job matching | Matching service/API, components, missing skills, streamed candidate ranking and frontend contract | Verified locally |
 | Career portal intake | Public role/upload/application endpoints, rate limits, signed application token tests and concurrent duplicate-conflict rollback coverage | Verified locally; hosted E2E pending |
-| Client submissions and duplicate prevention | Relationship validation, unique role history and submission tests | Verified locally |
+| Client submissions and duplicate prevention | Relationship validation, unique role history, opt-in pagination and submission tests | Verified locally |
 | Tasks, communications and command centre | Scoped APIs, opt-in paginated application queue, bounded task/team reads with complete workload aggregates, paginated Communication History UI, role dashboards, direct application lookup and regression coverage, including Executive denial of team views | Verified locally |
 | Attendance and mandatory leave remarks | Oracle attendance schema/API, HR Lead checks and frontend leave-validation/save coverage | Verified locally; hosted E2E pending |
 | Reports, placements, revenue and invoice tracking | Oracle models/API, report filter/export coverage, placement create/update UI coverage and frontend pages | Verified locally; data-volume testing pending |

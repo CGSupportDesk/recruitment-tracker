@@ -178,8 +178,12 @@ export interface OracleClientSubmission {
   response_status: string;
 }
 
-export async function fetchOracleClientSubmissions() {
-  return apiFetch<OracleClientSubmission[]>('/api/v1/client-submissions');
+export async function fetchOracleClientSubmissions(pagination?: { page?: number; page_size?: number }) {
+  const query = new URLSearchParams();
+  if (pagination?.page !== undefined) query.set('page', String(pagination.page));
+  if (pagination?.page_size !== undefined) query.set('page_size', String(pagination.page_size));
+  const suffix = query.toString() ? `?${query.toString()}` : '';
+  return apiFetch<OracleClientSubmission[] | { submissions: OracleClientSubmission[]; total: number; page: number; page_size: number }>(`/api/v1/client-submissions${suffix}`);
 }
 
 export async function createOracleClientSubmission(payload: { candidate_id: string; role_id: string; client_id?: string | null; candidate_summary: string; resume_id?: string | null }) {

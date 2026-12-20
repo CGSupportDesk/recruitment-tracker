@@ -398,6 +398,7 @@ async def list_applications(
         resolved_page = None
         resolved_page_size = None
         total = None
+        statement = statement.limit(limit)
     rows = (await db.execute(statement)).all()
     response: dict[str, object] = {'applications': [serialize_application(application, candidate, role, assignee) for application, candidate, role, assignee in rows]}
     if pagination_requested:
@@ -1141,18 +1142,37 @@ async def create_client_submission(payload: ClientSubmissionCreate, claims: dict
 
 
 @app.get('/api/v1/client-submissions')
-async def list_client_submissions(candidate_id: UUID | None = None, role_id: UUID | None = None, limit: int = Query(default=500, ge=1, le=1000), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> list[dict]:
+async def list_client_submissions(candidate_id: UUID | None = None, role_id: UUID | None = None, limit: int = Query(default=500, ge=1, le=1000), page: int | None = Query(default=None, ge=1, le=10000), page_size: int | None = Query(default=None, ge=1, le=500), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> list[dict] | dict[str, object]:
     statement = select(ClientSubmission).order_by(ClientSubmission.submitted_at.desc())
     if candidate_id: statement = statement.where(ClientSubmission.candidate_id == candidate_id)
     if role_id: statement = statement.where(ClientSubmission.role_id == role_id)
     if claims.get('role') == 'hr_executive':
         statement = restrict_candidate_scope(statement.join(Candidate, ClientSubmission.candidate_id == Candidate.id), claims)
         statement = restrict_role_scope(statement.join(Role, ClientSubmission.role_id == Role.id), claims)
-    statement = statement.limit(limit)
-    return [
+    pagination_requested = page is not None or page_size is not None
+    if pagination_requested:
+        resolved_page = page or 1
+        resolved_page_size = page_size or 100
+        total_statement = select(func.count(ClientSubmission.id))
+        if candidate_id: total_statement = total_statement.where(ClientSubmission.candidate_id == candidate_id)
+        if role_id: total_statement = total_statement.where(ClientSubmission.role_id == role_id)
+        if claims.get('role') == 'hr_executive':
+            total_statement = restrict_candidate_scope(total_statement.join(Candidate, ClientSubmission.candidate_id == Candidate.id), claims)
+            total_statement = restrict_role_scope(total_statement.join(Role, ClientSubmission.role_id == Role.id), claims)
+        total = int(await db.scalar(total_statement) or 0)
+        statement = statement.limit(resolved_page_size).offset((resolved_page - 1) * resolved_page_size)
+    else:
+        resolved_page = None
+        resolved_page_size = None
+        total = None
+        statement = statement.limit(limit)
+    items = [
         {'id': item.id, 'candidate_id': item.candidate_id, 'role_id': item.role_id, 'client_id': item.client_id, 'submitted_by': item.submitted_by, 'submitted_at': item.submitted_at, 'candidate_summary': item.candidate_summary, 'client_response': item.client_response, 'response_status': item.response_status}
         for item in (await db.execute(statement)).scalars().all()
     ]
+    if pagination_requested:
+        return {'submissions': items, 'total': total, 'page': resolved_page, 'page_size': resolved_page_size}
+    return items
 
 
 @app.patch('/api/v1/client-submissions/{submission_id}')
