@@ -19,6 +19,17 @@ def test_keyword_search_keeps_full_text_filter_and_rank_ordering():
     assert 'LIMIT' in sql
 
 
+def test_keyword_search_prioritizes_exact_profile_fields_in_rank_ordering():
+    statement = candidate_search_query('python engineer', None, None, None, limit=25)
+    sql = str(statement.compile(dialect=postgresql.dialect()))
+
+    assert 'CASE WHEN (candidates.full_name' in sql
+    assert 'candidates.job_titles' in sql
+    assert 'candidates.skills' in sql
+    assert 'candidates.experience_years' in sql
+    assert 'candidates.location' in sql
+
+
 def test_role_filter_joins_applications_for_role_specific_search():
     statement = candidate_search_query(None, 'role-123', None, None, limit=None)
     sql = str(statement.compile(dialect=postgresql.dialect()))

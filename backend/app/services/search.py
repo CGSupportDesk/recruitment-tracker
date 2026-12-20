@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from sqlalchemy import Select, func, or_, select, text
+from sqlalchemy import Select, String, case, func, or_, select, text
 
 from ..models import Application, Candidate
 
@@ -32,8 +32,20 @@ def candidate_search_query(query: str | None, role_id: UUID | str | None, skill:
     if role_id:
         statement = statement.join(Application, Application.candidate_id == Candidate.id).where(Application.role_id == role_id)
     if ranked:
+        weighted_rank = (
+            text("ts_rank(search_document, plainto_tsquery('simple', :search_query))")
+            + case((Candidate.full_name.ilike(pattern), 0.50), else_=0.0)
+            + case((Candidate.job_titles.ilike(pattern), 0.40), else_=0.0)
+            + case((Candidate.skills.ilike(pattern), 0.35), else_=0.0)
+            + case((Candidate.experience_years.cast(String).ilike(pattern), 0.25), else_=0.0)
+            + case((Candidate.location.ilike(pattern), 0.20), else_=0.0)
+            + case((Candidate.education.ilike(pattern), 0.15), else_=0.0)
+            + case((Candidate.certifications.ilike(pattern), 0.10), else_=0.0)
+            + case((Candidate.keywords.ilike(pattern), 0.15), else_=0.0)
+            + case((Candidate.previous_companies.ilike(pattern), 0.10), else_=0.0)
+        )
         statement = statement.order_by(
-            text("ts_rank(search_document, plainto_tsquery('simple', :search_query)) desc"),
+            weighted_rank.desc(),
             func.coalesce(Candidate.full_name, '').asc(),
         ).params(search_query=normalized_query)
     else:

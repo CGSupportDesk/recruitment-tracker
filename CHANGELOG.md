@@ -195,4 +195,6 @@
 - Updated the verified frontend regression baseline to 47 passing tests.
 - Added route-level coverage for rejecting signed public-career applications whose contact identity does not match the existing candidate.
 - Updated the verified backend regression baseline to 125 passing tests.
+- Added deterministic profile-field boosts to candidate search ranking while preserving indexed PostgreSQL full-text filtering.
+- Updated the verified backend regression baseline to 126 passing tests.
 
