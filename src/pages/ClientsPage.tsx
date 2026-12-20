@@ -89,7 +89,14 @@ export function ClientsPage({ clients, roles, candidates, actions }: ClientsPage
                   <tr
                     key={client.id}
                     className="cursor-pointer hover:bg-slate-50"
+                    tabIndex={0}
                     onClick={() => setSelectedClient(client)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        setSelectedClient(client);
+                      }
+                    }}
                   >
                     <td className="table-cell font-semibold">{client.client_name}</td>
                     <td className="table-cell">{formatDate(client.onboarding_date)}</td>

@@ -42,6 +42,7 @@ Last verified in this session:
 - Resume extraction now populates structured fields when they are explicitly labeled in the document; unlabeled fields remain null for HR review.
 - Resume extraction also reads values beneath recognized section headings and stops at the next known section boundary.
 - Client and role table action controls now expose record-specific accessible names.
+- Client and role table record selection now works from the keyboard as well as pointer input.
 - The test plan now explicitly includes interrupted/oversized private resume cleanup as a storage acceptance criterion.
 - Resume queue outages now also record `resume.processing_queue_failed` in candidate history before returning the recoverable 503 response.
 - Resume worker storage paths are now resolved and constrained beneath the configured private resume root, with traversal regression coverage.

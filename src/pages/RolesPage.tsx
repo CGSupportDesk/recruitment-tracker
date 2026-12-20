@@ -111,7 +111,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
               {filtered.map((role) => {
                 const roleCounts = countsForRole(role.id, candidates);
                 return (
-                  <tr key={role.id} className="cursor-pointer hover:bg-slate-50" onClick={() => setSelectedRoleId(role.id)}>
+                  <tr key={role.id} className="cursor-pointer hover:bg-slate-50" tabIndex={0} onClick={() => setSelectedRoleId(role.id)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setSelectedRoleId(role.id); } }}>
                     <td className="table-cell">{clientName(role.client_id, clients)}</td>
                     <td className="table-cell font-semibold">{role.job_title}</td>
                     <td className="table-cell">{formatDate(role.role_received_date)}</td>
