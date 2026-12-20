@@ -185,4 +185,6 @@
 - Updated the verified backend regression baseline to 120 passing tests.
 - Closed the equivalent client-submission stale-access gap by requiring HR Executive access to both the candidate and assigned role when listing submissions.
 - Updated the verified backend regression baseline to 121 passing tests.
+- Centralized HR Executive task visibility checks across task lists, notifications, and the daily command centre, including candidate, role, and client scope.
+- Updated the verified backend regression baseline to 122 passing tests.
 

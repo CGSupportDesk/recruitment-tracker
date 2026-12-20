@@ -25,7 +25,7 @@ from .config import get_settings
 from .db import get_db, session_factory
 from .models import Application, AuditEvent, Candidate, CandidateEvent, Client, ClientSubmission, Communication, Placement, RecruiterTask, Resume, Role, StaffAttendance, StaffUser
 from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, ManualApplicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
-from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_communication_scope, restrict_role_scope
+from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_communication_scope, restrict_role_scope, restrict_task_scope
 from .services.csv_import import parse_candidate_csv
 from .services.matching import explain_match
 from .services.rate_limit import public_career_rate_limit, staff_login_rate_limit
@@ -1122,7 +1122,7 @@ async def list_tasks(status: str | None = None, _: dict = Depends(require_hr), c
     statement = select(RecruiterTask).outerjoin(Candidate, RecruiterTask.candidate_id == Candidate.id).order_by(RecruiterTask.due_at.asc().nulls_last())
     if claims.get('role') == 'hr_executive':
         statement = statement.where(RecruiterTask.assignee_id == UUID(claims['id']))
-        statement = restrict_candidate_or_unlinked_scope(statement, RecruiterTask.candidate_id, claims)
+        statement = restrict_task_scope(statement, RecruiterTask.candidate_id, RecruiterTask.role_id, RecruiterTask.client_id, claims)
     if status: statement = statement.where(RecruiterTask.status == status)
     return [serialize_task_record(task) for task in (await db.execute(statement)).scalars().all()]
 
@@ -1221,6 +1221,7 @@ async def notifications(claims: dict = Depends(require_hr), db: AsyncSession = D
         RecruiterTask.due_at.is_not(None),
         RecruiterTask.due_at <= day_end,
     ).order_by(RecruiterTask.due_at.asc())
+    task_scope = restrict_task_scope(task_scope, RecruiterTask.candidate_id, RecruiterTask.role_id, RecruiterTask.client_id, claims)
     tasks = list((await db.execute(task_scope)).scalars().all())
     interview_scope = select(Application, Candidate).join(Candidate, Application.candidate_id == Candidate.id).where(
         Application.assigned_to == user_id,
@@ -1259,6 +1260,7 @@ async def command_centre(claims: dict = Depends(require_hr), db: AsyncSession = 
     day_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
     day_end = day_start + timedelta(days=1)
     task_scope = select(RecruiterTask).where(RecruiterTask.assignee_id == user_id, RecruiterTask.status != 'Completed').order_by(RecruiterTask.due_at.asc().nulls_last())
+    task_scope = restrict_task_scope(task_scope, RecruiterTask.candidate_id, RecruiterTask.role_id, RecruiterTask.client_id, claims)
     tasks = list((await db.execute(task_scope)).scalars().all())
     interview_scope = select(Application, Candidate).join(Candidate, Application.candidate_id == Candidate.id).where(Application.assigned_to == user_id, Application.interview_date >= day_start.date(), Application.interview_date < day_end.date()).order_by(Application.interview_date.asc())
     interviews = [

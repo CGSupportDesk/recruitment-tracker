@@ -6,9 +6,9 @@ import pytest
 from fastapi import HTTPException
 from sqlalchemy import select
 
-from backend.app.services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_communication_scope, restrict_role_scope
+from backend.app.services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_communication_scope, restrict_role_scope, restrict_task_scope
 from backend.app.main import serialize_client, serialize_role
-from backend.app.models import Candidate, Client, ClientSubmission, Communication, Placement, Role
+from backend.app.models import Candidate, Client, ClientSubmission, Communication, Placement, RecruiterTask, Role
 
 
 @pytest.mark.parametrize('role', ['admin', 'hr_lead', 'hr_executive'])
@@ -128,6 +128,21 @@ def test_executive_submission_scope_requires_candidate_and_assigned_role():
     sql = str(statement)
     assert 'owner_id' in sql
     assert 'roles.id IN' in sql
+
+
+def test_executive_task_scope_keeps_unlinked_tasks_but_checks_all_linked_dimensions():
+    statement = restrict_task_scope(
+        select(RecruiterTask),
+        RecruiterTask.candidate_id,
+        RecruiterTask.role_id,
+        RecruiterTask.client_id,
+        {'id': '00000000-0000-0000-0000-000000000001', 'role': 'hr_executive'},
+    )
+    sql = str(statement)
+    assert 'candidate_id IS NULL' in sql
+    assert 'role_id IS NULL' in sql
+    assert 'client_id IS NULL' in sql
+    assert 'applications.assigned_to' in sql
 
 
 def test_private_client_and_role_fields_can_be_redacted_for_executives():
