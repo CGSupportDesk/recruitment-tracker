@@ -1,0 +1,86 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import '@testing-library/jest-dom/vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ClientsPage } from './ClientsPage';
+import { RolesPage } from './RolesPage';
+import type { CandidateSubmission, Client, Role } from '../types/recruitment';
+
+vi.mock('../lib/apiClient', () => ({
+  fetchOracleRoleMatches: vi.fn(),
+  usesOracleApi: false,
+}));
+
+const clients: Client[] = [
+  {
+    id: 'client-1', client_name: 'Acme', onboarding_date: '2026-10-01', contact_person: 'A One',
+    contact_email: 'a@example.test', contact_phone: null, client_status: 'Active', notes: null,
+    created_at: '2026-10-01', updated_at: '2026-10-01',
+  },
+  {
+    id: 'client-2', client_name: 'Beta', onboarding_date: '2026-10-02', contact_person: 'B Two',
+    contact_email: 'b@example.test', contact_phone: null, client_status: 'On Hold', notes: null,
+    created_at: '2026-10-02', updated_at: '2026-10-02',
+  },
+];
+
+const roles: Role[] = [
+  {
+    id: 'role-1', client_id: 'client-1', job_title: 'Recruiter', role_received_date: '2026-10-01', budget: null,
+    openings: 1, experience_required: '2 years', required_skills: 'Sourcing', job_location: 'Remote',
+    qualifications: null, priority: 'High', role_status: 'Open', job_description: null, internal_notes: null,
+    completion_date: null, created_at: '2026-10-01', updated_at: '2026-10-01',
+  },
+  {
+    id: 'role-2', client_id: 'client-2', job_title: 'Account Manager', role_received_date: '2026-10-02', budget: null,
+    openings: 2, experience_required: '3 years', required_skills: 'Accounts', job_location: 'Hybrid',
+    qualifications: null, priority: 'Medium', role_status: 'In Progress', job_description: null, internal_notes: null,
+    completion_date: null, created_at: '2026-10-02', updated_at: '2026-10-02',
+  },
+];
+
+const candidates: CandidateSubmission[] = [];
+
+const clientActions = {
+  createClient: vi.fn().mockResolvedValue(undefined),
+  updateClient: vi.fn().mockResolvedValue(undefined),
+  deleteClient: vi.fn().mockResolvedValue(undefined),
+  createRole: vi.fn().mockResolvedValue(undefined),
+};
+
+const roleActions = {
+  createRole: vi.fn().mockResolvedValue(undefined),
+  updateRole: vi.fn().mockResolvedValue(undefined),
+  deleteRole: vi.fn().mockResolvedValue(undefined),
+  createCandidate: vi.fn().mockResolvedValue(undefined),
+  updateCandidate: vi.fn().mockResolvedValue(undefined),
+  deleteCandidate: vi.fn().mockResolvedValue(undefined),
+};
+
+describe('client and role table keyboard interactions', () => {
+  afterEach(() => {
+    cleanup();
+    vi.clearAllMocks();
+  });
+
+  it('selects a client row with Enter and keeps record-specific actions labeled', () => {
+    render(<ClientsPage clients={clients} roles={roles} candidates={candidates} actions={clientActions} />);
+
+    const betaRow = screen.getByRole('row', { name: /Beta/ });
+    fireEvent.keyDown(betaRow, { key: 'Enter' });
+
+    expect(screen.getByRole('heading', { name: 'Beta' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Edit Beta' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Delete Beta' })).toBeInTheDocument();
+  });
+
+  it('selects a role row with Space and keeps record-specific actions labeled', () => {
+    render(<RolesPage clients={clients} roles={roles} candidates={candidates} actions={roleActions} />);
+
+    const betaRoleRow = screen.getByRole('row', { name: /Account Manager/ });
+    fireEvent.keyDown(betaRoleRow, { key: ' ' });
+
+    expect(screen.getByRole('heading', { name: 'Account Manager' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Edit Account Manager' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Delete Account Manager' })).toBeInTheDocument();
+  });
+});
