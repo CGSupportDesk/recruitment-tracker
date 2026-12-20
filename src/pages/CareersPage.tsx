@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { BriefcaseBusiness, CheckCircle2, Upload } from 'lucide-react';
 import { fetchCareerRoles, submitCareerApplication, uploadResume } from '../lib/apiClient';
 
@@ -11,6 +11,7 @@ export function CareersPage() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const resumeInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     void fetchCareerRoles().then((data) => {
@@ -28,7 +29,9 @@ export function CareersPage() {
       if (!uploaded.candidate_id) throw new Error('Resume upload did not return a candidate link.');
       await submitCareerApplication({ ...form, resume_url: uploaded.url, candidate_id: uploaded.candidate_id, application_token: uploaded.application_token });
       setMessage('Application received. Thank you — the recruitment team will review it shortly.');
-      setForm({ role_id: roles[0]?.id || '', candidate_name: '', candidate_email: '', candidate_phone: '' }); setResume(null);
+      setForm({ role_id: roles[0]?.id || '', candidate_name: '', candidate_email: '', candidate_phone: '' });
+      setResume(null);
+      if (resumeInputRef.current) resumeInputRef.current.value = '';
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to submit application.'); } finally { setBusy(false); }
   }
 
@@ -42,7 +45,7 @@ export function CareersPage() {
           <label><span className="label">Full name</span><input className="field mt-1" value={form.candidate_name} onChange={(event) => setForm({ ...form, candidate_name: event.target.value })} required /></label>
           <label><span className="label">Email</span><input className="field mt-1" type="email" value={form.candidate_email} onChange={(event) => setForm({ ...form, candidate_email: event.target.value })} required /></label>
           <label><span className="label">Phone</span><input className="field mt-1" value={form.candidate_phone} onChange={(event) => setForm({ ...form, candidate_phone: event.target.value })} required /></label>
-          <label><span className="label">Resume</span><input className="field mt-1" type="file" accept=".pdf,.docx" onChange={(event) => setResume(event.target.files?.[0] || null)} required /></label>
+          <label><span className="label">Resume</span><input ref={resumeInputRef} className="field mt-1" type="file" accept=".pdf,.docx" onChange={(event) => setResume(event.target.files?.[0] || null)} required /></label>
           {error && <div className="rounded-md bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</div>}{message && <div className="flex gap-2 rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-700"><CheckCircle2 size={17} />{message}</div>}
           <button className="btn-primary" disabled={busy || !roles.length}><Upload size={16} />{busy ? 'Submitting...' : 'Submit application'}</button>
         </form></section>

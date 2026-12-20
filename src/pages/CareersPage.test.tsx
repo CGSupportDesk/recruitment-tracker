@@ -47,6 +47,7 @@ describe('CareersPage', () => {
       candidate_phone: '+1 555 0100', resume_url: '/private/resume-1', candidate_id: 'candidate-1', application_token: 'token-1',
     })));
     expect(await screen.findByText(/Application received/)).toBeInTheDocument();
+    expect((screen.getByLabelText('Resume') as HTMLInputElement).value).toBe('');
   });
 
   it('surfaces resume upload failures and does not submit an unlinked application', async () => {
