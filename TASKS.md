@@ -49,7 +49,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Add invoice/payment tracking data and APIs.
 - [DONE] Add responsive placement and revenue management UI.
 - [DONE] Add Oracle-backed team productivity report with date range, task, candidate and submission metrics.
-- [TODO] Add notifications and reminders without automatic external messaging until providers are approved.
+- [DONE] Add in-app notifications and reminders for overdue/due-today tasks and scheduled interviews; external messaging remains intentionally unconfigured.
 
 ## P3 — quality and operations
 

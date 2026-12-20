@@ -72,6 +72,7 @@ Last verified in this session:
 - Added an 11-case API role-isolation matrix covering Admin, HR Lead and HR Executive boundaries; backend suite is now 43 passing.
 - Added six frontend Vitest/jsdom tests for API-client and LoginPage contracts, wired `npm test` into CI, and verified npm audit reports zero findings.
 - Aligned career resume file filtering with backend support and hardened the authenticated single-resume endpoint to return 400 for unsupported types.
+- Added a personal Oracle notifications endpoint and header reminder popover for overdue/due-today tasks and scheduled interviews.
 
 ## Latest commits
 

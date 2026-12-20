@@ -307,6 +307,20 @@ export async function fetchCommandCentre() {
   }>('/api/v1/command-centre');
 }
 
+export interface OracleNotification {
+  id: string;
+  kind: 'task' | 'interview';
+  title: string;
+  detail: string;
+  due_at: string;
+  severity: 'urgent' | 'normal';
+  link: string;
+}
+
+export async function fetchNotifications() {
+  return apiFetch<{ notifications: OracleNotification[]; count: number }>('/api/v1/notifications');
+}
+
 export async function getCurrentProfile() {
   return apiFetch<{ profile: AuthProfile }>('/api/auth/me');
 }

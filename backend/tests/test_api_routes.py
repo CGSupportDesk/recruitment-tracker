@@ -90,6 +90,12 @@ def test_role_matching_rejects_executive_before_database_access():
     assert response.json()['detail'] == 'HR Lead access required.'
 
 
+def test_notifications_requires_authentication():
+    response = TestClient(app).get('/api/v1/notifications')
+
+    assert response.status_code == 401
+
+
 def test_public_resume_upload_rejects_oversized_encoded_body_before_decoding():
     from backend.app.main import settings
 

@@ -949,6 +949,48 @@ async def create_communication(payload: CommunicationCreate, claims: dict = Depe
     return serialize_communication(communication)
 
 
+@app.get('/api/v1/notifications')
+async def notifications(claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    """Return personal in-app reminders without sending external messages."""
+    user_id = UUID(claims['id'])
+    now = datetime.now(timezone.utc)
+    day_end = now.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)
+    task_scope = select(RecruiterTask).where(
+        RecruiterTask.assignee_id == user_id,
+        RecruiterTask.status != 'Completed',
+        RecruiterTask.due_at.is_not(None),
+        RecruiterTask.due_at <= day_end,
+    ).order_by(RecruiterTask.due_at.asc())
+    tasks = list((await db.execute(task_scope)).scalars().all())
+    interview_scope = select(Application, Candidate).join(Candidate, Application.candidate_id == Candidate.id).where(
+        Application.assigned_to == user_id,
+        Application.interview_date == now.date(),
+    ).order_by(Application.interview_date.asc())
+    interviews = list((await db.execute(interview_scope)).all())
+    items: list[dict[str, object]] = [
+        {
+            'id': f'task-{task.id}',
+            'kind': 'task',
+            'title': task.title,
+            'detail': 'Overdue task' if task.due_at and task.due_at < now else 'Due today',
+            'due_at': task.due_at,
+            'severity': 'urgent' if task.due_at and task.due_at < now else 'normal',
+            'link': '/command-centre',
+        }
+        for task in tasks
+    ]
+    items.extend({
+        'id': f'interview-{application.id}',
+        'kind': 'interview',
+        'title': f'Interview: {candidate.full_name or "Candidate needs review"}',
+        'detail': 'Scheduled today',
+        'due_at': now,
+        'severity': 'normal',
+        'link': '/command-centre',
+    } for application, candidate in interviews)
+    return {'notifications': items, 'count': len(items)}
+
+
 @app.get('/api/v1/command-centre')
 async def command_centre(claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
     """Return the signed-in recruiter's daily work queue and measurable activity."""
