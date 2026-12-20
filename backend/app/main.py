@@ -11,15 +11,16 @@ import jwt
 import bcrypt
 from fastapi import Depends, FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from redis.asyncio import Redis
 from sqlalchemy import and_, func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from .config import get_settings
-from .db import get_db
+from .db import get_db, session_factory
 from .models import Application, AuditEvent, Candidate, CandidateEvent, Client, ClientSubmission, Communication, Placement, RecruiterTask, Resume, Role, StaffAttendance, StaffUser
 from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, ManualApplicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffPasswordUpdate, StaffUserCreate, TaskCreate, TaskUpdate
 from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope
@@ -120,6 +121,29 @@ def serialize_application(application: Application, candidate: Candidate, role: 
 @app.get('/health')
 async def health() -> dict[str, str]:
     return {'status': 'ok', 'service': 'truhyre-oracle-api'}
+
+
+@app.get('/ready')
+async def readiness() -> JSONResponse:
+    """Check dependencies without exposing connection details or requiring auth."""
+    checks: dict[str, str] = {'database': 'unknown', 'redis': 'unknown'}
+    try:
+        async with session_factory()() as db:
+            await db.execute(select(1))
+        checks['database'] = 'ok'
+    except Exception:
+        checks['database'] = 'unavailable'
+    redis = Redis.from_url(settings.redis_url, decode_responses=True)
+    try:
+        await redis.ping()
+        checks['redis'] = 'ok'
+    except Exception:
+        checks['redis'] = 'unavailable'
+    finally:
+        await redis.aclose()
+    if all(value == 'ok' for value in checks.values()):
+        return JSONResponse(status_code=200, content={'status': 'ready', 'checks': checks})
+    return JSONResponse(status_code=503, content={'status': 'not_ready', 'checks': checks})
 
 
 @app.get('/api/health')

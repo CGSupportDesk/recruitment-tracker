@@ -74,6 +74,7 @@ Last verified in this session:
 - Aligned career resume file filtering with backend support and hardened the authenticated single-resume endpoint to return 400 for unsupported types.
 - Added a personal Oracle notifications endpoint and header reminder popover for overdue/due-today tasks and scheduled interviews.
 - Added `infra/restore-rehearsal-oracle.sh`; it verifies backup artifacts and restores only to explicitly confirmed staging-style database/storage targets. No restore was executed.
+- Added `/ready` dependency checks with 200/503 semantics for PostgreSQL and Redis and updated Compose/Caddy startup gating to use it.
 
 ## Latest commits
 

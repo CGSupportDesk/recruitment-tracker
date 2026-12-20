@@ -43,6 +43,69 @@ def test_health_is_public_and_identifies_oracle_service():
     assert response.json() == {'status': 'ok', 'service': 'truhyre-oracle-api'}
 
 
+def test_readiness_returns_200_when_database_and_redis_are_available(monkeypatch):
+    from backend.app import main
+
+    class FakeSession:
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *_):
+            return None
+
+        async def execute(self, _statement):
+            return None
+
+    class FakeRedis:
+        @classmethod
+        def from_url(cls, *_args, **_kwargs):
+            return cls()
+
+        async def ping(self):
+            return True
+
+        async def aclose(self):
+            return None
+
+    monkeypatch.setattr(main, 'session_factory', lambda: (lambda: FakeSession()))
+    monkeypatch.setattr(main, 'Redis', FakeRedis)
+
+    response = TestClient(app).get('/ready')
+
+    assert response.status_code == 200
+    assert response.json() == {'status': 'ready', 'checks': {'database': 'ok', 'redis': 'ok'}}
+
+
+def test_readiness_returns_503_when_a_dependency_is_unavailable(monkeypatch):
+    from backend.app import main
+
+    class FailingSession:
+        async def __aenter__(self):
+            raise RuntimeError('database unavailable')
+
+        async def __aexit__(self, *_):
+            return None
+
+    class FakeRedis:
+        @classmethod
+        def from_url(cls, *_args, **_kwargs):
+            return cls()
+
+        async def ping(self):
+            raise RuntimeError('redis unavailable')
+
+        async def aclose(self):
+            return None
+
+    monkeypatch.setattr(main, 'session_factory', lambda: (lambda: FailingSession()))
+    monkeypatch.setattr(main, 'Redis', FakeRedis)
+
+    response = TestClient(app).get('/ready')
+
+    assert response.status_code == 503
+    assert response.json() == {'status': 'not_ready', 'checks': {'database': 'unavailable', 'redis': 'unavailable'}}
+
+
 def test_retention_audit_requires_authentication():
     response = TestClient(app).get('/api/v1/retention/audit')
 
