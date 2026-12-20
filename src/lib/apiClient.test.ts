@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { apiFetch, deleteUser, fetchResumePreview, login, resolveApiRouting, submitCareerApplication, updateUserPassword } from './apiClient';
+import { apiFetch, deleteUser, fetchResumePreview, login, resolveApiRouting, searchOracleCandidates, submitCareerApplication, updateUserPassword } from './apiClient';
 
 describe('apiClient', () => {
   beforeEach(() => {
@@ -102,5 +102,14 @@ describe('apiClient', () => {
 
     expect(fetchMock.mock.calls[0][0]).toBe('/api/users/user-1');
     expect(fetchMock.mock.calls[1][0]).toBe('/api/users/user-1');
+  });
+
+  it('passes role filters to the indexed Oracle candidate search', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ items: [], total: 0, page: 1, page_size: 10 }) });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await searchOracleCandidates({ role_id: 'role-1', page: 1, page_size: 10 });
+
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/v1/candidates/search?role_id=role-1&page=1&page_size=10');
   });
 });

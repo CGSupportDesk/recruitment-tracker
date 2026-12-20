@@ -7,6 +7,7 @@
 - Applied fail-closed Redis rate limiting to the public careers role listing as well as upload and submission endpoints.
 - Updated manual HR applications to detect and reuse existing candidates by normalized email or phone, prevent duplicate role applications, and preserve HR Executive ownership scope.
 - Validated client submissions against existing roles, clients, role/client relationships and candidate-owned resumes before insert.
+- Added indexed role-specific candidate search through the Oracle applications join and exposed the API-client role filter contract.
 
 ## 2026-12-20
 

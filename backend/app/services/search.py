@@ -1,9 +1,11 @@
+from uuid import UUID
+
 from sqlalchemy import Select, func, or_, select, text
 
-from ..models import Candidate
+from ..models import Application, Candidate
 
 
-def candidate_search_query(query: str | None, role_id: str | None, skill: str | None, min_experience: int | None, limit: int | None = 100, offset: int = 0) -> Select:
+def candidate_search_query(query: str | None, role_id: UUID | str | None, skill: str | None, min_experience: int | None, limit: int | None = 100, offset: int = 0) -> Select:
     statement = select(Candidate)
     ranked = False
     normalized_query = query.strip() if query and query.strip() else None
@@ -27,8 +29,8 @@ def candidate_search_query(query: str | None, role_id: str | None, skill: str | 
         statement = statement.where(Candidate.skills.ilike(f'%{normalized_skill}%'))
     if min_experience is not None:
         statement = statement.where(Candidate.experience_years >= min_experience)
-    # role_id is reserved for the applications join once role records are moved to Oracle.
-    del role_id
+    if role_id:
+        statement = statement.join(Application, Application.candidate_id == Candidate.id).where(Application.role_id == role_id)
     if ranked:
         statement = statement.order_by(text("ts_rank(search_document, plainto_tsquery('simple', :search_query)) desc")).params(search_query=normalized_query)
     else:

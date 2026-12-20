@@ -16,3 +16,11 @@ def test_keyword_search_keeps_full_text_filter_and_rank_ordering():
     assert 'search_document @@ plainto_tsquery' in sql
     assert 'ts_rank(search_document' in sql
     assert 'LIMIT' in sql
+
+
+def test_role_filter_joins_applications_for_role_specific_search():
+    statement = candidate_search_query(None, 'role-123', None, None, limit=None)
+    sql = str(statement.compile(dialect=postgresql.dialect()))
+
+    assert 'JOIN applications' in sql
+    assert 'applications.role_id' in sql

@@ -634,10 +634,11 @@ async def public_career_upload(payload: PublicResumeUpload, _: None = Depends(pu
 
 
 @app.get('/api/v1/candidates/search', response_model=SearchResponse)
-async def search_candidates(query: str | None = None, skill: str | None = None, min_experience: int | None = Query(default=None, ge=0, le=80), page: int = Query(default=1, ge=1, le=10000), page_size: int = Query(default=25, ge=1, le=100), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> SearchResponse:
+async def search_candidates(query: str | None = None, role_id: UUID | None = None, skill: str | None = None, min_experience: int | None = Query(default=None, ge=0, le=80), page: int = Query(default=1, ge=1, le=10000), page_size: int = Query(default=25, ge=1, le=100), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> SearchResponse:
     offset = (page - 1) * page_size
-    statement = restrict_candidate_scope(candidate_search_query(query, None, skill, min_experience, limit=page_size, offset=offset).options(selectinload(Candidate.resumes)), claims)
-    count_statement = restrict_candidate_scope(candidate_search_query(query, None, skill, min_experience, limit=None).with_only_columns(func.count(Candidate.id)).order_by(None), claims)
+    role_filter = role_id
+    statement = restrict_candidate_scope(candidate_search_query(query, role_filter, skill, min_experience, limit=page_size, offset=offset).options(selectinload(Candidate.resumes)), claims)
+    count_statement = restrict_candidate_scope(candidate_search_query(query, role_filter, skill, min_experience, limit=None).with_only_columns(func.count(Candidate.id)).order_by(None), claims)
     result = await db.execute(statement)
     items = list(result.scalars().all())
     total = int(await db.scalar(count_statement) or 0)

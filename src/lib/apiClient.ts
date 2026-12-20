@@ -278,9 +278,14 @@ export interface OracleCandidateProfile {
   created_at: string;
 }
 
-export async function searchOracleCandidates(params: { query?: string; skill?: string; min_experience?: string; page?: number; page_size?: number }) {
+export async function fetchOracleRoles() {
+  return apiFetch<{ roles: Array<{ id: string; title: string; client_name: string | null }> }>('/api/v1/roles');
+}
+
+export async function searchOracleCandidates(params: { query?: string; role_id?: string; skill?: string; min_experience?: string; page?: number; page_size?: number }) {
   const search = new URLSearchParams();
   if (params.query) search.set('query', params.query);
+  if (params.role_id) search.set('role_id', params.role_id);
   if (params.skill) search.set('skill', params.skill);
   if (params.min_experience) search.set('min_experience', params.min_experience);
   if (params.page) search.set('page', String(params.page));

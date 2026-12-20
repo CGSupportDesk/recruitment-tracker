@@ -16,6 +16,7 @@ Last verified in this session:
 - Public careers role listing now shares the fail-closed rate-limit dependency used by public upload and application submission.
 - Manual application intake now reuses matching candidate profiles and blocks duplicate role applications, with a regression test for normalized email matching.
 - Client submission intake now rejects unknown or mismatched role/client/resume references before creating history records.
+- Candidate search now supports an indexed applied-role filter in addition to full-text name, skills, companies, education, certifications and keywords.
 - Role-specific navigation and dashboards have been added for Admin, HR Lead and HR Executive.
 - HR Executive client/role writes and unassigned candidate deletion are now blocked server-side.
 - The legacy Vercel career POST/upload path now returns `410 Gone` so confidential resumes are not stored in public Blob storage.
