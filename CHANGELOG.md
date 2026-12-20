@@ -13,6 +13,7 @@
 - Prevented candidate profile edits from assigning an email or phone number already belonging to another candidate.
 - Fixed worker duplicate detection to compare only identifiers actually extracted, avoiding false matches against missing phone/email values; made worker tests independently runnable.
 - Added Python dependency auditing to the backend GitHub Actions job to match the documented QA gates.
+- Hardened the resume worker against storage-key path traversal and missing-file reads before extraction.
 
 ## 2026-12-20
 

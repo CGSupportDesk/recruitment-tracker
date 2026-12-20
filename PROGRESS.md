@@ -22,6 +22,7 @@ Last verified in this session:
 - Candidate profile review edits now enforce duplicate email/phone conflict checks in the Oracle API.
 - Resume extraction duplicate checks now build predicates only for non-empty extracted identifiers, and the worker test module now supplies its own required environment.
 - Backend CI now installs and runs `pip-audit` against development dependencies; local execution was not completed because the package-index lookup stalled.
+- Resume worker storage paths are now resolved and constrained beneath the configured private resume root, with traversal regression coverage.
 - Role-specific navigation and dashboards have been added for Admin, HR Lead and HR Executive.
 - HR Executive client/role writes and unassigned candidate deletion are now blocked server-side.
 - The legacy Vercel career POST/upload path now returns `410 Gone` so confidential resumes are not stored in public Blob storage.

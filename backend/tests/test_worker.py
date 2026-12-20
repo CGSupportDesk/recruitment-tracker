@@ -1,5 +1,6 @@
 import asyncio
 import os
+from types import SimpleNamespace
 from uuid import UUID
 
 os.environ.setdefault('DATABASE_URL', 'postgresql+asyncpg://test:test@localhost/test')
@@ -46,12 +47,15 @@ class FakeSessionFactory:
         return lambda: self.session
 
 
-def test_unexpected_resume_extraction_failure_marks_candidate_for_review(monkeypatch):
+def test_unexpected_resume_extraction_failure_marks_candidate_for_review(monkeypatch, tmp_path):
     candidate = Candidate()
     candidate.id = UUID('00000000-0000-0000-0000-000000000001')
     session = FakeSession(candidate)
+    (tmp_path / 'candidate').mkdir()
+    (tmp_path / 'candidate' / 'original.pdf').write_bytes(b'placeholder')
 
     monkeypatch.setattr(worker, 'session_factory', FakeSessionFactory(session))
+    monkeypatch.setattr(worker, 'get_settings', lambda: SimpleNamespace(resume_storage_root=str(tmp_path)))
     monkeypatch.setattr(worker, 'extract_text', lambda _path: 'resume text')
 
     def fail_build_profile(_text):
@@ -67,10 +71,12 @@ def test_unexpected_resume_extraction_failure_marks_candidate_for_review(monkeyp
     assert session.commits == 2
 
 
-def test_single_extracted_identifier_does_not_compare_missing_identity_fields(monkeypatch):
+def test_single_extracted_identifier_does_not_compare_missing_identity_fields(monkeypatch, tmp_path):
     candidate = Candidate()
     candidate.id = UUID('00000000-0000-0000-0000-000000000002')
     session = SuccessfulSession(candidate)
+    (tmp_path / 'candidate').mkdir()
+    (tmp_path / 'candidate' / 'original.pdf').write_bytes(b'placeholder')
     profile = ExtractedProfile(
         full_name='Candidate', email='candidate@example.com', phone=None, location=None, skills=None,
         experience_years=None, job_titles=None, previous_companies=None, education=None,
@@ -78,6 +84,7 @@ def test_single_extracted_identifier_does_not_compare_missing_identity_fields(mo
     )
 
     monkeypatch.setattr(worker, 'session_factory', FakeSessionFactory(session))
+    monkeypatch.setattr(worker, 'get_settings', lambda: SimpleNamespace(resume_storage_root=str(tmp_path)))
     monkeypatch.setattr(worker, 'extract_text', lambda _path: 'resume text')
     monkeypatch.setattr(worker, 'build_profile', lambda _text: profile)
 
@@ -86,3 +93,17 @@ def test_single_extracted_identifier_does_not_compare_missing_identity_fields(mo
     assert candidate.extraction_status == 'complete'
     assert candidate.email_normalized == 'candidate@example.com'
     assert 'phone_normalized' not in str(session.duplicate_statement.whereclause)
+
+
+def test_worker_rejects_resume_storage_path_traversal(monkeypatch):
+    candidate = Candidate()
+    candidate.id = UUID('00000000-0000-0000-0000-000000000003')
+    session = FakeSession(candidate)
+
+    monkeypatch.setattr(worker, 'session_factory', FakeSessionFactory(session))
+    monkeypatch.setattr(worker, 'extract_text', lambda _path: (_ for _ in ()).throw(AssertionError('file must not be read')))
+
+    asyncio.run(worker._process_resume(candidate.id, '../outside.pdf'))
+
+    assert candidate.extraction_status == 'failed'
+    assert candidate.extraction_warnings == '["Resume file not found."]'

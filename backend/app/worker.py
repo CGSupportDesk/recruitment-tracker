@@ -30,7 +30,10 @@ async def _process_resume(candidate_id: UUID, storage_key: str) -> None:
         candidate.extraction_status = 'processing'
         await session.commit()
         try:
-            path = Path(get_settings().resume_storage_root) / storage_key
+            root = Path(get_settings().resume_storage_root).resolve()
+            path = (root / storage_key).resolve()
+            if root not in path.parents or not path.is_file():
+                raise OSError('Resume file not found.')
             profile = build_profile(extract_text(path))
             candidate.full_name = candidate.full_name or profile.full_name
             candidate.email = candidate.email or profile.email
