@@ -8,6 +8,7 @@
 - Updated manual HR applications to detect and reuse existing candidates by normalized email or phone, prevent duplicate role applications, and preserve HR Executive ownership scope.
 - Validated client submissions against existing roles, clients, role/client relationships and candidate-owned resumes before insert.
 - Added indexed role-specific candidate search through the Oracle applications join and exposed the API-client role filter contract.
+- Switched the internal PDF preview to PDF.js URL/range loading with authenticated headers instead of downloading the complete resume Blob first.
 
 ## 2026-12-20
 

@@ -320,6 +320,10 @@ export async function fetchResumePreview(resumeId: string) {
   return response.blob();
 }
 
+export function getResumePreviewUrl(resumeId: string) {
+  return `${apiBaseUrl}/api/v1/resumes/${encodeURIComponent(resumeId)}/content`;
+}
+
 export async function fetchCommandCentre() {
   return apiFetch<{
     date: string;

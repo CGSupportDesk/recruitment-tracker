@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { apiFetch, deleteUser, fetchResumePreview, login, resolveApiRouting, searchOracleCandidates, submitCareerApplication, updateUserPassword } from './apiClient';
+import { apiFetch, deleteUser, fetchResumePreview, getResumePreviewUrl, login, resolveApiRouting, searchOracleCandidates, submitCareerApplication, updateUserPassword } from './apiClient';
 
 describe('apiClient', () => {
   beforeEach(() => {
@@ -63,6 +63,10 @@ describe('apiClient', () => {
     expect(localStorage.getItem('truhyre-session-token')).toBeNull();
     expect(listener).toHaveBeenCalledTimes(1);
     window.removeEventListener('truhyre-session-expired', listener);
+  });
+
+  it('builds the protected PDF preview URL for PDF.js range loading', () => {
+    expect(getResumePreviewUrl('resume 1')).toBe('/api/v1/resumes/resume%201/content');
   });
 
   it('stores the session token returned by login', async () => {
