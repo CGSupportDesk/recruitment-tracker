@@ -13,7 +13,7 @@
 - Accessibility spot check: global, client and role search controls have explicit accessible names.
 - Vercel deployment-header JSON parse validation; production response-header verification remains pending on an accessible staging deployment.
 - `npm audit --omit=dev --audit-level=high` and `pip-audit -r backend/requirements.txt` (plus the CI development-dependency audit)
-- Playwright CLI smoke: local Vite app loads `/` and renders the configured/setup state without application console errors; latest mobile smoke at 375x812 also passes, while desktop (1440x900) and authenticated staging journeys remain pending for a configured staging environment.
+- Playwright CLI smoke: local Vite app loads `/` and renders the configured/setup or API-unavailable state without application console errors; latest desktop and mobile smoke at 375x812 pass, while authenticated staging journeys remain pending for a configured staging environment.
 - `python backend/scripts/load_search.py` provides an explicit-token staging benchmark and enforces the p95 indexed-search target.
 - Operational guard smoke: `bash -n` passes for all Oracle backup/verification/restore scripts; backup refuses missing credentials, restore refuses non-`STAGING_ONLY`, and the search benchmark refuses absent explicit staging credentials. No staging restore or benchmark was executed.
 - Latest operational guard run verified all four Oracle shell scripts with `bash -n`; refusal paths for missing backup credentials, invalid restore confirmation and missing backup directory passed. No staging restore or benchmark was executed.

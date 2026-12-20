@@ -31,6 +31,7 @@ Last verified in this session:
 - Protected Oracle endpoints now verify that the JWT subject still exists in `staff_users` and that its role claim is current, invalidating deleted or stale-role sessions; route regression coverage was added.
 - Added staff `session_version` migration and password-reset invalidation so Admin password changes revoke existing sessions for that account.
 - Added an unauthenticated access matrix covering every protected GET surface in the Oracle API.
+- Re-ran Playwright browser smoke against the local Vite app after startup-state changes: desktop and 375x812 mobile unavailable states rendered with zero console errors.
 - Oracle authorization regression coverage now includes HR Executive client and role administration denials.
 - Anonymous requests to candidate search and private resume content are explicitly covered.
 - Production-host routing now takes precedence over any stale configured API base URL, preventing hosted portals from silently returning to a legacy or incorrect backend.
