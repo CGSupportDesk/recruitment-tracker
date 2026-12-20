@@ -7,7 +7,7 @@ Last verified in this session:
 - React/Vite frontend builds successfully.
 - ESLint passes.
 - Python backend modules compile.
-- Current local regression baseline: 86 frontend tests and 181 backend tests passing.
+- Current local regression baseline: 86 frontend tests and 182 backend tests passing.
 - Public career-role listings now have a bounded, ordered response (100 by default, max 200) in addition to rate limiting.
 - Admin retention audits now aggregate candidate and stale-candidate counts in PostgreSQL instead of materializing every candidate activity row in API memory.
 - Concurrent public applications for the same candidate and role now roll back cleanly and return a duplicate conflict instead of an internal error.
@@ -37,6 +37,7 @@ Last verified in this session:
 - Failed-resume retries now lock the resume row during the failed-to-queued transition, preventing duplicate jobs under concurrent retry requests.
 - Migration execution now acquires a database-scoped advisory lock, preventing concurrent operators from racing on the schema ledger.
 - Concurrent duplicate resume uploads now roll back cleanly, remove their private artifact and return a `409` response instead of an internal error.
+- Valid career-portal upload tokens remain usable after extraction completes, including resumes where extraction found no email or phone identifier.
 - Primary staff, client, role, submission, placement, notification and command-centre list reads now have bounded defaults (500 rows, max 1,000) with regression coverage; aggregate recruitment data remains complete while the application queue has an opt-in paginated contract and paginated Candidates screen.
 - Legacy Vercel API routes remain available for local compatibility but now fail closed with `410 Gone` on Vercel production unless an explicit compatibility override is configured; Oracle remains the production API boundary.
 - Backup resume archive validation now rejects special filesystem entries in addition to absolute paths, traversal and links; the safety helper has regression coverage.

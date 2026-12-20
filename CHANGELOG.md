@@ -51,6 +51,8 @@
 - Hardened Oracle Compose operations with restart policies, Redis health checks and healthy Redis dependency gating for API and worker services.
 - Serialized migration operators with a PostgreSQL advisory lock to prevent concurrent schema-ledger races.
 - Made concurrent duplicate resume uploads return a clean conflict and remove the just-written private artifact in both internal and public intake paths.
+- Fixed a career-portal timing race so valid signed upload tokens remain usable after background extraction completes, even when the resume yielded no email or phone identifier.
+- Full backend regression baseline is now 182 passing tests.
 - Added anonymous-access regression coverage for private candidate search and resume-content endpoints.
 - Re-ran the Python runtime dependency audit successfully; `pip-audit` reported no known vulnerabilities.
 - Forced the two production portal hostnames to use the approved Oracle API origin even if a stale or incorrect Vercel API variable is present; added routing regression coverage.
