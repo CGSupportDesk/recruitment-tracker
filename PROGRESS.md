@@ -9,7 +9,7 @@
 - Live verification passed: `https://careers.theclosinggap.net/` returns the truhyre HTML shell with the expected Vite asset references, and the production JavaScript/CSS assets return HTTP 200.
 - Added the Vercel ownership TXT record `_vercel.theclosinggap.net` in Hostinger with the exact token required by the `recruitment-tracker` project. Public DNS now resolves the record, and `https://truhyre.theclosinggap.net/` returns the Vercel-hosted truhyre HTML shell with HTTP 200.
 - Vercel's Domains screen still displayed `Verification Required` during the manual refresh immediately after DNS propagation; the live custom domain itself is serving the correct production deployment. Recheck the Vercel status panel later and remove only the obsolete duplicate truhyre verification TXT if Vercel marks the domain valid and confirms it is no longer needed.
-- Oracle VM TCP/22 is reachable but SSH is timing out during the banner exchange after the package installer stalled; no paid resource or upgrade was selected.
+- Reused the existing logged-in OCI browser session to verify the Oracle VM is `Running` on `VM.Standard.E2.1.Micro`; OCI diagnostics report metrics and console history `Succeeded`, while the public subnet still exposes a `Connect public subnet to internet` quick action. The API `/health` and `/ready` endpoints continue to time out from the workspace; no reboot, upgrade, or paid resource was selected.
 - Frontend regression suite re-run after a transient timeout: all 22 test files and 88 tests pass.
 
 Last verified in this session:
