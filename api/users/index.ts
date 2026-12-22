@@ -61,12 +61,33 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
 
     if (req.method === 'PATCH') {
       if (profile.role !== 'admin') return send(res, 403, { error: 'Admin access required.' });
-      const body = readBody<{ password?: string }>(req);
-      if (!body.password) return send(res, 400, { error: 'A new password is required.' });
-      const passwordHash = await bcrypt.hash(body.password, 12);
+      const body = readBody<{ username?: string; full_name?: string; password?: string; role?: UserRole }>(req);
+      const username = body.username?.trim().toLowerCase();
+      const fullName = body.full_name?.trim();
+      if (username !== undefined && (!username || !/^[a-z0-9._-]+$/.test(username))) {
+        return send(res, 400, { error: 'Username may contain only lowercase letters, numbers, dots, underscores, and hyphens.' });
+      }
+      if (fullName !== undefined && !fullName) return send(res, 400, { error: 'Full name cannot be empty.' });
+      if (body.role !== undefined && !roles.includes(body.role)) return send(res, 400, { error: 'Invalid user role.' });
+      if (body.role && body.role !== 'admin') {
+        const target = await sql.query('select role from public.profiles where id = $1 limit 1', [userId]);
+        if (target[0]?.role === 'admin') {
+          const admins = await sql.query("select count(*)::int as count from public.profiles where role = 'admin'");
+          if (admins[0]?.count <= 1) return send(res, 400, { error: 'At least one admin account must remain.' });
+        }
+      }
+      const assignments: string[] = [];
+      const values: unknown[] = [];
+      if (username !== undefined) { assignments.push(`username = $${values.length + 1}`); values.push(username); }
+      if (fullName !== undefined) { assignments.push(`full_name = $${values.length + 1}`); values.push(fullName); }
+      if (body.role !== undefined) { assignments.push(`role = $${values.length + 1}`); values.push(body.role); }
+      if (body.password) { assignments.push(`password_hash = $${values.length + 1}`); values.push(await bcrypt.hash(body.password, 12)); }
+      if (!assignments.length) return send(res, 400, { error: 'Provide at least one user field to update.' });
+      assignments.push('updated_at = now()');
+      values.push(userId);
       const rows = await sql.query(
-        'update public.profiles set password_hash = $1, updated_at = now() where id = $2 returning id, username, full_name, role, created_at, updated_at',
-        [passwordHash, userId],
+        `update public.profiles set ${assignments.join(', ')} where id = $${values.length} returning id, username, full_name, role, created_at, updated_at`,
+        values,
       );
       if (!rows.length) return send(res, 404, { error: 'User not found.' });
       return send(res, 200, { user: publicUser(rows[0]) });

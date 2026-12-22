@@ -105,21 +105,21 @@ export async function createUser(payload: { username: string; full_name: string;
 }
 
 export async function updateUserPassword(userId: string, password: string) {
-  return apiFetch<{ user: ManagedUser }>(`/api/users/${encodeURIComponent(userId)}`, {
+  return apiFetch<{ user: ManagedUser }>(`/api/users?id=${encodeURIComponent(userId)}`, {
     method: 'PATCH',
     body: JSON.stringify({ password }),
   });
 }
 
 export async function updateUser(userId: string, payload: { username?: string; full_name?: string; role?: AuthProfile['role']; password?: string }) {
-  return apiFetch<{ user: ManagedUser }>(`/api/users/${encodeURIComponent(userId)}`, {
+  return apiFetch<{ user: ManagedUser }>(`/api/users?id=${encodeURIComponent(userId)}`, {
     method: 'PATCH',
     body: JSON.stringify(payload),
   });
 }
 
 export async function deleteUser(userId: string) {
-  return apiFetch<{ deleted: string }>(`/api/users/${encodeURIComponent(userId)}`, { method: 'DELETE' });
+  return apiFetch<{ deleted: string }>(`/api/users?id=${encodeURIComponent(userId)}`, { method: 'DELETE' });
 }
 
 export interface RetentionAudit {

@@ -176,8 +176,8 @@ describe('apiClient', () => {
     await updateUserPassword('user-1', 'new-password');
     await deleteUser('user-1');
 
-    expect(fetchMock.mock.calls[0][0]).toBe('/api/users/user-1');
-    expect(fetchMock.mock.calls[1][0]).toBe('/api/users/user-1');
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/users?id=user-1');
+    expect(fetchMock.mock.calls[1][0]).toBe('/api/users?id=user-1');
   });
 
   it('sends the complete admin user edit payload to the protected user endpoint', async () => {
@@ -186,7 +186,7 @@ describe('apiClient', () => {
 
     await updateUser('user-1', { username: 'updated.user', full_name: 'Updated User', role: 'hr_lead', password: 'admin-set' });
 
-    expect(fetchMock.mock.calls[0][0]).toBe('/api/users/user-1');
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/users?id=user-1');
     expect(JSON.parse((fetchMock.mock.calls[0][1] as RequestInit).body as string)).toEqual({ username: 'updated.user', full_name: 'Updated User', role: 'hr_lead', password: 'admin-set' });
   });
 
