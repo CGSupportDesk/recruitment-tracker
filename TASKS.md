@@ -2,6 +2,12 @@
 
 Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 
+## ACTIVE DELIVERY DIRECTIVE — HIGHEST PRIORITY
+
+- Make the complete website functional end-to-end across `truhyre.theclosinggap.net`, `careers.theclosinggap.net` and `api.theclosinggap.net`.
+- Treat live usability, API reachability, role workflows, data persistence and verified QA as higher priority than adding new features.
+- Continue autonomously for the active execution window, making routine technical decisions without repeatedly requesting confirmation. Do not incur costs, expose secrets, delete data or make irreversible production changes.
+
 ## P0 — security and data integrity
 
 - [DONE] Admin-managed username/password authentication and role enum.

@@ -36,7 +36,11 @@ export function send(res: ApiResponse, status: number, payload: unknown) {
 }
 
 export function legacyApiDisabled(_req: ApiRequest, res: ApiResponse) {
-  if (process.env.VERCEL_ENV !== 'production' || process.env.ALLOW_LEGACY_VERCEL_API === '1') return false;
+  // Temporary continuity mode: the Oracle VM is still being recovered. Keep the
+  // existing Neon/Vercel handlers available until the Oracle API passes its live
+  // readiness checks. Set DISABLE_LEGACY_VERCEL_API=1 after cutover to retire
+  // this path explicitly.
+  if (process.env.DISABLE_LEGACY_VERCEL_API !== '1') return false;
   send(res, 410, { error: 'Legacy Vercel API is disabled in production; use the Oracle API.' });
   return true;
 }

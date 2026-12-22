@@ -4,6 +4,10 @@
 
 Build truhyre as a secure recruitment-agency operating system for Beyond Closing Gap Pvt Ltd. The product must make the next action obvious for each role: Admin controls the organisation, HR Leads coordinate the team and pipeline, and HR Executives complete assigned recruitment work.
 
+## Highest-priority delivery objective
+
+The immediate objective is a fully functional website, end to end: the public careers portal, authenticated internal application and Oracle API must be reachable, integrated, persistent and verified through QA. Stabilize and prove the existing workflows before expanding feature scope.
+
 ## Approved hosting boundary
 
 - `theclosinggap.net`: existing Hostinger corporate site; leave unchanged.

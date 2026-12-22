@@ -287,6 +287,8 @@ Last verified in this session:
 
 ## Latest commits
 
+- Restored the existing Neon/Vercel API as an explicit continuity fallback while Oracle VM deployment is blocked by the 1 GB guest repeatedly becoming unresponsive during container-runtime installation. Added the `DISABLE_LEGACY_VERCEL_API=1` retirement switch; local frontend tests (88), lint and production build pass.
+
 - Published and live-verified the careers frontend shell plus seven compiled assets through Hostinger File Manager; `careers.theclosinggap.net` returns the truhyre shell and HTTP 200 assets. Local commits `1c4d123` and `ba688fc` contain the deployment record and current blocker state; GitHub remote publication is pending transport recovery.
 
 - Corrected the frontend CI runtime to Node 22 after the release-gate audit found Node 20 incompatibility; local frontend tests, lint and production build pass.
