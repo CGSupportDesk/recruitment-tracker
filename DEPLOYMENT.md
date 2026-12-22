@@ -3,13 +3,13 @@
 ## Environments
 
 - Local: Vite frontend and Vercel-compatible API routes; Oracle backend may run through Docker Compose.
-- Internal production: Vercel project mapped to `truhyre.theclosinggap.net` after commercial eligibility is verified.
+- Internal production: Vercel Hobby project mapped to `truhyre.theclosinggap.net`; the user has prohibited paid upgrades. The domain currently serves the production frontend over HTTPS, while commercial eligibility remains a separate governance check.
 - Careers production: static Vite output on Hostinger at `careers.theclosinggap.net`, configured with the Oracle API origin.
 - API production: Oracle VM with private PostgreSQL, Redis, resume volume, FastAPI and Caddy at `api.theclosinggap.net`.
 
 The frontend routes both approved hosted domains directly to `api.theclosinggap.net` even if the Vercel build variable is accidentally omitted. Localhost retains the legacy-compatible fallback for development only; production must still set `VITE_API_BASE_URL` explicitly and verify it in the release checklist. Legacy Vercel API handlers fail closed with `410 Gone` when `VERCEL_ENV=production`, unless `ALLOW_LEGACY_VERCEL_API=1` is explicitly set for an approved compatibility exception.
 
-Before hosted smoke testing, publish the approved DNS records for `api.theclosinggap.net` (Oracle VM public IP) and `careers.theclosinggap.net` (Hostinger careers site or its approved hosting target). Verify both names resolve publicly and return HTTPS before treating the Vercel frontend/API integration as live.
+Before hosted smoke testing, publish the approved DNS records for `api.theclosinggap.net` (Oracle VM public IP), `careers.theclosinggap.net` (Hostinger careers site or its approved hosting target) and `_vercel.theclosinggap.net` (the Vercel ownership TXT record when required). Verify the careers and internal frontend names resolve publicly and return HTTPS. Do not treat the full Vercel/frontend/API integration as live until the Oracle API is reachable and ready.
 
 Run the read-only hosted preflight from a PowerShell workstation:
 

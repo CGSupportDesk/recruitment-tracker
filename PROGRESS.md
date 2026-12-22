@@ -7,6 +7,8 @@
 - Confirmed Hostinger's `careers.theclosinggap.net` document root is `/domains/theclosinggap.net/public_html/careers`; the corporate root remains `/domains/theclosinggap.net/public_html` and was not modified.
 - Published the built careers shell and all seven compiled assets directly into the careers document root and `/assets` folder through Hostinger File Manager; the corporate `/public_html` root was not touched.
 - Live verification passed: `https://careers.theclosinggap.net/` returns the truhyre HTML shell with the expected Vite asset references, and the production JavaScript/CSS assets return HTTP 200.
+- Added the Vercel ownership TXT record `_vercel.theclosinggap.net` in Hostinger with the exact token required by the `recruitment-tracker` project. Public DNS now resolves the record, and `https://truhyre.theclosinggap.net/` returns the Vercel-hosted truhyre HTML shell with HTTP 200.
+- Vercel's Domains screen still displayed `Verification Required` during the manual refresh immediately after DNS propagation; the live custom domain itself is serving the correct production deployment. Recheck the Vercel status panel later and remove only the obsolete duplicate truhyre verification TXT if Vercel marks the domain valid and confirms it is no longer needed.
 - Oracle VM TCP/22 is reachable but SSH is timing out during the banner exchange after the package installer stalled; no paid resource or upgrade was selected.
 - Frontend regression suite re-run after a transient timeout: all 22 test files and 88 tests pass.
 

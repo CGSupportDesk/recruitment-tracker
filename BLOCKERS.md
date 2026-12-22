@@ -18,15 +18,16 @@
 - Status: BLOCKED pending plan/account change
 - Evidence: authenticated Vercel CLI reported the available team plan as Hobby.
 - Attempted: verified account/team metadata without changing billing.
-- Next action: upgrade/use an eligible commercial team before production custom-domain deployment.
+- Current free-state note: the user explicitly prohibited payment or upgrades. The existing Hobby project is serving `truhyre.theclosinggap.net` over HTTPS, but commercial eligibility for a business production workload remains unverified.
+- Next action: obtain a business/commercial eligibility decision before treating this free Hobby deployment as the final commercial production arrangement; do not upgrade or incur cost automatically.
 
 ### B-003 — external infrastructure access
 
 - Severity: High for live cutover
 - Status: BLOCKED pending access
 - Affected areas: Hostinger careers hosting, Oracle VM, DNS, TLS and Vercel custom domain.
-- Evidence update: the approved Oracle VM exists at `129.203.56.175` and TCP/22 is reachable, but SSH now times out during the banner exchange after the prerequisite installer stalled. The OCI console is currently logged out/unavailable in the browser, so a safe console reboot cannot be initiated from this workspace. Hostinger access is available: `careers.theclosinggap.net` maps to `/public_html/careers`, and the truhyre shell plus seven compiled assets are published there without touching `/public_html`.
-- Next action: recover the existing Oracle VM/SSH service from the OCI console, then execute the guarded Oracle rollout. Hostinger careers static publication is complete; no paid plan or SSH upgrade was selected.
+- Evidence update: the approved Oracle VM exists at `129.203.56.175` and TCP/22 is reachable, but SSH now times out during the banner exchange after the prerequisite installer stalled. The OCI console is currently logged out/unavailable in the browser, so a safe console reboot cannot be initiated from this workspace. Hostinger access is available: `careers.theclosinggap.net` maps to `/public_html/careers`, and the truhyre shell plus seven compiled assets are published there without touching `/public_html`. The Vercel custom domain is attached and serving HTTP 200; its required TXT verification record is publicly resolvable.
+- Next action: recover the existing Oracle VM/SSH service from the OCI console, then execute the guarded Oracle rollout. Hostinger careers and Vercel internal frontend publication are complete; no paid plan, upgrade or billable resource was selected.
 
 ### B-004 — Oracle identity migration is incomplete
 
@@ -39,10 +40,10 @@
 ### B-005 — GitHub repository publication
 
 - Severity: Medium for repository delivery
-- Status: RESOLVED
+- Status: IN PROGRESS
 - Evidence: `git push origin main` succeeded through commit `5028b1c`, and the Vercel production deployment completed from the verified frontend commit `08b9d83`.
 - Attempted: restored the repository push path and verified the resulting remote update.
-- Current note: the local documentation commit `1c4d123` is verified, but subsequent `git push origin main` attempts are hanging without server output; `git ls-remote` still reports remote `main` at `ba7a1e9`. The GitHub connector also rejected a safe fast-forward ref update, so the remote was not falsely reported as updated.
+- Current note: the local documentation commits through the current deployment record are verified, but subsequent `git push origin main` attempts are hanging without server output; `git ls-remote` still reports remote `main` at `ba7a1e9`. The GitHub connector also rejected a safe fast-forward ref update, so the remote was not falsely reported as updated.
 - Risk: the verified documentation delta is local-only until GitHub transport recovers; Oracle deployment remains covered by B-003.
 - Next action: retry the normal Git push when GitHub transport is responsive, then monitor CI and execute the guarded Oracle rollout after approved VM access is available.
 
