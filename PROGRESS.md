@@ -5,8 +5,8 @@
 ## Current deployment session
 
 - Confirmed Hostinger's `careers.theclosinggap.net` document root is `/domains/theclosinggap.net/public_html/careers`; the corporate root remains `/domains/theclosinggap.net/public_html` and was not modified.
-- Uploaded the built careers archive to the careers document root. Hostinger reports the upload completed successfully.
-- Confirmed `https://careers.theclosinggap.net/` resolves with HTTPS and HTTP 200; it still serves the existing placeholder until the archive is extracted.
+- Published the built careers shell and all seven compiled assets directly into the careers document root and `/assets` folder through Hostinger File Manager; the corporate `/public_html` root was not touched.
+- Live verification passed: `https://careers.theclosinggap.net/` returns the truhyre HTML shell with the expected Vite asset references, and the production JavaScript/CSS assets return HTTP 200.
 - Oracle VM TCP/22 is reachable but SSH is timing out during the banner exchange after the package installer stalled; no paid resource or upgrade was selected.
 - Frontend regression suite re-run after a transient timeout: all 22 test files and 88 tests pass.
 
