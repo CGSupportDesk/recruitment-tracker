@@ -282,6 +282,8 @@ Last verified in this session:
 
 ## Latest commits
 
+- Published and live-verified the careers frontend shell plus seven compiled assets through Hostinger File Manager; `careers.theclosinggap.net` returns the truhyre shell and HTTP 200 assets. Local commits `1c4d123` and `ba688fc` contain the deployment record and current blocker state; GitHub remote publication is pending transport recovery.
+
 - Corrected the frontend CI runtime to Node 22 after the release-gate audit found Node 20 incompatibility; local frontend tests, lint and production build pass.
 - Corrected the remaining visible HTML metadata branding from Closing Gap to lowercase `truhyre`; frontend tests, lint and build pass.
 - Replaced the remaining visible shell initials with lowercase `th`; AppShell tests and lint pass.
