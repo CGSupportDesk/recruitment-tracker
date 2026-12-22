@@ -44,7 +44,7 @@ bash infra/deploy-oracle.sh
 
 It refuses dirty checkouts and missing production configuration, fast-forwards from `origin/main`, builds the API/worker images, applies migrations, restarts the API services and checks local `/ready`. It does not run automatically from GitHub pushes.
 
-The Compose stack uses `unless-stopped` restart policies, waits for PostgreSQL and Redis health before starting the API/worker, and health-checks `/ready` before starting Caddy. The reverse proxy therefore does not become the ready signal while PostgreSQL, Redis or the migration ledger is unavailable. `/health` remains a lightweight process liveness check; authenticated workflow checks remain part of the release sequence.
+The Compose stack uses `unless-stopped` restart policies, waits for PostgreSQL and Redis health before starting the API/worker, and health-checks `/ready` before starting Caddy. The reverse proxy therefore does not become the ready signal while PostgreSQL, Redis or the migration ledger is unavailable. `/ready` bounds each dependency probe with `READINESS_TIMEOUT_SECONDS` (5 seconds by default), so an unavailable dependency produces a prompt 503 instead of hanging. `/health` remains a lightweight process liveness check; authenticated workflow checks remain part of the release sequence.
 
 ## Neon to Oracle cutover preflight
 

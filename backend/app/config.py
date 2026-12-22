@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     staff_login_rate_limit: int = Field(default=10, alias='STAFF_LOGIN_RATE_LIMIT')
     staff_login_rate_window_seconds: int = Field(default=300, alias='STAFF_LOGIN_RATE_WINDOW_SECONDS')
     candidate_retention_days: int = Field(default=730, ge=1, alias='CANDIDATE_RETENTION_DAYS')
+    readiness_timeout_seconds: float = Field(default=5.0, gt=0, le=30, alias='READINESS_TIMEOUT_SECONDS')
 
     @property
     def cors_origins(self) -> list[str]:

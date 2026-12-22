@@ -235,12 +235,16 @@ async def health() -> dict[str, str]:
 async def readiness() -> JSONResponse:
     """Check dependencies without exposing connection details or requiring auth."""
     checks: dict[str, str] = {'database': 'unknown', 'migrations': 'unknown', 'redis': 'unknown'}
-    try:
+
+    async def check_database() -> None:
         async with session_factory()() as db:
             await db.execute(select(1))
             checks['database'] = 'ok'
             await db.execute(text('select 1 from public.schema_migrations limit 1'))
             checks['migrations'] = 'ok'
+
+    try:
+        await asyncio.wait_for(check_database(), timeout=settings.readiness_timeout_seconds)
     except Exception:
         if checks['database'] == 'unknown':
             checks['database'] = 'unavailable'
@@ -248,7 +252,7 @@ async def readiness() -> JSONResponse:
             checks['migrations'] = 'unavailable'
     redis = Redis.from_url(settings.redis_url, decode_responses=True)
     try:
-        await redis.ping()
+        await asyncio.wait_for(redis.ping(), timeout=settings.readiness_timeout_seconds)
         checks['redis'] = 'ok'
     except Exception:
         checks['redis'] = 'unavailable'

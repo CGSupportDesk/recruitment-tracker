@@ -113,6 +113,41 @@ def test_readiness_returns_503_when_a_dependency_is_unavailable(monkeypatch):
     assert response.json() == {'status': 'not_ready', 'checks': {'database': 'unavailable', 'migrations': 'unavailable', 'redis': 'unavailable'}}
 
 
+def test_readiness_times_out_slow_dependencies_instead_of_hanging(monkeypatch):
+    from backend.app import main
+
+    class SlowSession:
+        async def __aenter__(self):
+            await asyncio.sleep(1)
+            return self
+
+        async def __aexit__(self, *_):
+            return None
+
+        async def execute(self, _statement):
+            return None
+
+    class SlowRedis:
+        @classmethod
+        def from_url(cls, *_args, **_kwargs):
+            return cls()
+
+        async def ping(self):
+            await asyncio.sleep(1)
+
+        async def aclose(self):
+            return None
+
+    monkeypatch.setattr(main, 'session_factory', lambda: (lambda: SlowSession()))
+    monkeypatch.setattr(main, 'Redis', SlowRedis)
+    monkeypatch.setattr(main.settings, 'readiness_timeout_seconds', 0.01)
+
+    response = TestClient(app).get('/ready')
+
+    assert response.status_code == 503
+    assert response.json() == {'status': 'not_ready', 'checks': {'database': 'unavailable', 'migrations': 'unavailable', 'redis': 'unavailable'}}
+
+
 def test_retention_audit_requires_authentication():
     response = TestClient(app).get('/api/v1/retention/audit')
 
