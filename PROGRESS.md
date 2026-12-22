@@ -22,6 +22,7 @@ Last verified in this session:
 - Admin retention audits now aggregate candidate and stale-candidate counts in PostgreSQL instead of materializing every candidate activity row in API memory.
 - Concurrent public applications for the same candidate and role now roll back cleanly and return a duplicate conflict instead of an internal error.
 - Concurrent HR manual applications now use the same rollback-and-conflict behavior.
+- Repository secret scan found no tracked provider credentials or user passwords; `.gitignore` now explicitly excludes PEM/private-key files, database dumps and compressed backup archives.
 - Candidate updates now resolve one authorized Oracle application directly instead of downloading the entire application queue.
 - Job matching now streams completed candidate profiles and retains only the top recommendations, avoiding full-table candidate materialization.
 - The Oracle application queue now exposes an opt-in page/page-size/total contract for high-volume consumers while preserving the existing complete-response compatibility path.

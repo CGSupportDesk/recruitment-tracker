@@ -10,3 +10,11 @@ vite.config.d.ts
 __pycache__/
 *.pyc
 output/playwright/
+# Never commit infrastructure credentials or backup artifacts.
+*.pem
+*.key
+*.p12
+*.pfx
+*.dump
+*.sql.gz
+*.tar.gz
