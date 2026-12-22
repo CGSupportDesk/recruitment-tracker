@@ -43,7 +43,7 @@
 - Status: IN PROGRESS
 - Evidence: `git push origin main` succeeded through commit `5028b1c`, and the Vercel production deployment completed from the verified frontend commit `08b9d83`.
 - Attempted: restored the repository push path and verified the resulting remote update.
-- Current note: the local documentation commits through the current deployment record are verified, but subsequent `git push origin main` attempts are hanging without server output; `git ls-remote` still reports remote `main` at `ba7a1e9`. The GitHub connector also rejected a safe fast-forward ref update, so the remote was not falsely reported as updated.
+- Current note: the local documentation commits through the current deployment record are verified, but subsequent `git push origin main` attempts are hanging without server output; `git ls-remote` still reports remote `main` at `3117fee`. The connected GitHub writer can read the repository but its contents writer returns HTTP 403 `Resource not accessible by integration`, so the remote was not falsely reported as updated.
 - Risk: the verified documentation delta is local-only until GitHub transport recovers; Oracle deployment remains covered by B-003.
 - Next action: retry the normal Git push when GitHub transport is responsive, then monitor CI and execute the guarded Oracle rollout after approved VM access is available.
 
