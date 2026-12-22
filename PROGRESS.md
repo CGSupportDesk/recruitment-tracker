@@ -2,6 +2,14 @@
 
 ## Current baseline
 
+## Current deployment session
+
+- Confirmed Hostinger's `careers.theclosinggap.net` document root is `/domains/theclosinggap.net/public_html/careers`; the corporate root remains `/domains/theclosinggap.net/public_html` and was not modified.
+- Uploaded the built careers archive to the careers document root. Hostinger reports the upload completed successfully.
+- Confirmed `https://careers.theclosinggap.net/` resolves with HTTPS and HTTP 200; it still serves the existing placeholder until the archive is extracted.
+- Oracle VM TCP/22 is reachable but SSH is timing out during the banner exchange after the package installer stalled; no paid resource or upgrade was selected.
+- Frontend regression suite re-run after a transient timeout: all 22 test files and 88 tests pass.
+
 Last verified in this session:
 
 - React/Vite frontend builds successfully.
