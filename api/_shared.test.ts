@@ -72,8 +72,8 @@ describe('legacy schema compatibility', () => {
     const source = readFileSync(resolve(process.cwd(), 'api/careers.ts'), 'utf8');
 
     expect(source).toContain("'Confidential client' as client_name");
-    expect(source).toContain('r.required_skills');
-    expect(source).toContain('r.qualifications');
+    expect(source).toContain('null::text as required_skills');
+    expect(source).toContain('null::text as qualifications');
     expect(source).not.toContain('c.client_name from public.roles');
   });
 });
