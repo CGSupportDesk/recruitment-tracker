@@ -2,6 +2,8 @@
 
 ## 2026-10-11
 
+- Initiated a controlled graceful reboot of the Oracle Always Free API VM after NSG ingress was verified but guest ports and SSH remained unresponsive; force reboot was not selected. API smoke verification remains pending the OCI instance returning to `Running`.
+
 - Added an inline warning and regression coverage for candidate assignment when the HR team directory is unavailable; candidate review remains usable during the partial outage.
 - Added a visible global notification error state and regression coverage so notification outages are not presented as an empty reminder list.
 - Added one-year HSTS headers to the Vercel frontend and Oracle Caddy API proxy configuration.
