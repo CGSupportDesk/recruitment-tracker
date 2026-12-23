@@ -2,7 +2,7 @@
 
 ## Current baseline
 
-- Latest verified frontend baseline: 24 test files / 106 tests passing with one worker, ESLint clean and production Vite build successful.
+- Latest verified frontend baseline: 24 test files / 107 tests passing with one worker, ESLint clean and production Vite build successful.
 - Latest verified backend baseline: 205 tests passing with one existing pytest deprecation warning and no test failures.
 - The latest production deployment is Vercel `recruitment-tracker-lqdue6t56-cgs-upport-desk-s-projects.vercel.app`, marked Ready and Production Current after commit `4236bf5`.
 - Role dashboards now have distinct colour-coded metric and priority sections for Admin, HR Lead and HR Executive; candidate search is server-side and paginated when the Oracle API is active.
@@ -10,6 +10,7 @@
 - Careers discovery UX is live: role search, location filtering, visible result counts, compact expandable details, and a sticky application panel were verified in the browser against 27 live roles; searching `Senior` reduced the visible set to 11 matching roles.
 - Admin smoke verification passed on Vercel: username/password login opened the role-aware dashboard, and dashboard charts exposed labels and numeric values. A protected-route boot race was fixed so authenticated deep links wait for the profile before authorization redirects.
 - Commit `946beb8` is pushed to `main`; the protected-route fix is ready for the next Vercel deployment.
+- Commit `b4e4f50` adds regression coverage for the protected-route bootstrap race; the full frontend baseline remains 107 passing tests and the backend baseline remains 205 passing tests.
 
 ## Current deployment session
 
