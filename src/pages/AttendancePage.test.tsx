@@ -22,7 +22,7 @@ describe('AttendancePage daily HR workflow', () => {
 
     await screen.findByText('Executive One');
     fireEvent.change(screen.getByLabelText('Attendance status for Executive One'), { target: { value: 'Leave' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Save attendance for Executive One' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save all attendance' }));
 
     expect(await screen.findByText('Leave remark is required for Executive One.')).toBeInTheDocument();
     expect(api.saveAttendance).not.toHaveBeenCalled();
@@ -36,9 +36,9 @@ describe('AttendancePage daily HR workflow', () => {
     await screen.findByText('Executive One');
     fireEvent.change(screen.getByLabelText('Attendance status for Executive One'), { target: { value: 'Leave' } });
     fireEvent.change(screen.getByLabelText('Attendance remark for Executive One'), { target: { value: 'Medical leave' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Save attendance for Executive One' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save all attendance' }));
 
     await waitFor(() => expect(api.saveAttendance).toHaveBeenCalledWith(expect.objectContaining({ user_id: 'exec-1', status: 'Leave', remark: 'Medical leave' })));
-    expect(await screen.findByText('Attendance saved.')).toBeInTheDocument();
+    expect(await screen.findByText('Attendance saved for 1 team member.')).toBeInTheDocument();
   });
 });
