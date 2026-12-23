@@ -358,3 +358,4 @@ Last verified in this session:
 - Browser QA confirmed open-role cards render, the role selector is populated, and the application button is enabled.
 - Local verification: ESLint, API client tests (23/23), and production build passed.
 - Oracle recovery was resumed after the console returned the existing VM to `Running`. SSH initially passed health checks, but a reduced prerequisite DNF install caused the 1 GB guest to stop responding again; the OCI console still reports `Running` while SSH times out. The rollout remains safely parked with no paid resources, data deletion, or production cutover.
+- Rechecked the logged-in Oracle console after the latest package-install freeze. A normal reboot was accepted with force reboot disabled, but the VM remains in `Stopping` and OCI disables further recovery actions during that operation; SSH is still unavailable. The Oracle rollout remains safely parked.
