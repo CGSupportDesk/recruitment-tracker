@@ -6,6 +6,7 @@
 - Latest verified backend baseline: 205 tests passing with one existing pytest deprecation warning and no test failures.
 - The latest production deployment is Vercel `recruitment-tracker-lqdue6t56-cgs-upport-desk-s-projects.vercel.app`, marked Ready and Production Current after commit `4236bf5`.
 - Role dashboards now have distinct colour-coded metric and priority sections for Admin, HR Lead and HR Executive; candidate search is server-side and paginated when the Oracle API is active.
+- Resume Database now performs an initial search on page open in both Oracle and continuity modes; the live continuity environment currently has no stored resume profiles, so it presents a clear upload/broaden-search state rather than a misleading Oracle-only message.
 
 ## Current deployment session
 
