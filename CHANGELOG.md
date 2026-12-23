@@ -302,3 +302,4 @@
 - Added live continuity resume extraction for PDF and DOCX uploads, structured profile fields, searchable metadata, HR review edits and safe uncertainty warnings when Oracle is unavailable.
 - Linked careers portal applications to the continuity resume profile pipeline, preserving the application id, extracted profile and duplicate-profile review warning.
 - Added a Neon continuity retry endpoint for failed resume extraction so the Resume Database retry action works before Oracle cutover.
+- Restored public careers role skills and qualifications while continuing to hide client identity.

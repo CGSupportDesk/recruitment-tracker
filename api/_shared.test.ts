@@ -68,12 +68,12 @@ describe('legacy schema compatibility', () => {
     expect(source).toContain('role.internal_notes = null');
   });
 
-  it('keeps the legacy public careers fallback privacy-compatible with Oracle', () => {
+  it('keeps public careers role details useful without exposing client identity', () => {
     const source = readFileSync(resolve(process.cwd(), 'api/careers.ts'), 'utf8');
 
     expect(source).toContain("'Confidential client' as client_name");
-    expect(source).toContain('null::text as required_skills');
-    expect(source).toContain('null::text as qualifications');
+    expect(source).toContain('r.required_skills');
+    expect(source).toContain('r.qualifications');
     expect(source).not.toContain('c.client_name from public.roles');
   });
 
