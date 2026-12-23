@@ -142,13 +142,13 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
             </div>
           </header>
 
-          <nav className="mb-5 grid grid-flow-col auto-cols-fr rounded-lg bg-white p-1 shadow-soft lg:hidden">
+          <nav className="mb-5 flex gap-1 overflow-x-auto rounded-2xl border border-white/70 bg-white/95 p-1.5 shadow-soft backdrop-blur lg:hidden" aria-label="Primary navigation">
             {items.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `flex flex-col items-center gap-1 rounded-md px-1 py-2 text-[10px] font-semibold ${
+                  `flex min-w-[72px] shrink-0 flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold ${
                     isActive ? 'bg-brand-600 text-white' : 'text-slate-500'
                   }`
                 }
