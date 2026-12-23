@@ -2,6 +2,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { apiFetch, deleteUser, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, getResumePreviewUrl, login, resolveApiRouting, retryOracleResume, searchOracleCandidates, submitCareerApplication, updateUser, updateUserPassword, uploadResume } from './apiClient';
 
 describe('apiClient', () => {
+  it('rejects an HTML SPA fallback returned for an API request', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => null });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(apiFetch('/api/v1/command-centre')).rejects.toThrow('invalid response');
+  });
   beforeEach(() => {
     sessionStorage.clear();
     localStorage.clear();

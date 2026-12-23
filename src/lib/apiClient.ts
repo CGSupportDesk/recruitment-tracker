@@ -54,6 +54,10 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
   const response = await fetch(`${apiBaseUrl}${path}`, { ...options, headers });
   const payload = await response.json().catch(() => null);
 
+  if (response.ok && payload === null) {
+    throw new Error('The API returned an invalid response. Please retry or contact your administrator.');
+  }
+
   if (!response.ok) {
     if (response.status === 401) {
       handleUnauthorized();
