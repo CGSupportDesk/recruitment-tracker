@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Edit3, FileText, Plus, Search, Sparkles, Trash2, UserPlus } from 'lucide-react';
 import { AgingBadge, Badge } from '../components/Badge';
 import { CandidateForm, RoleForm } from '../components/Forms';
@@ -31,6 +31,14 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
   const [matches, setMatches] = useState<OracleMatchExplanation[]>([]);
   const [matchesBusy, setMatchesBusy] = useState(false);
   const [matchesError, setMatchesError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setSelectedRoleId((current) => {
+      if (!roles.length) return null;
+      if (current && roles.some((role) => role.id === current)) return current;
+      return roles[0].id;
+    });
+  }, [roles]);
 
   const filtered = useMemo(
     () =>

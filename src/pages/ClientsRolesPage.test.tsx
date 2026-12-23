@@ -102,6 +102,14 @@ describe('client and role table keyboard interactions', () => {
     expect(screen.getByRole('button', { name: 'Delete Candidate One' })).toBeInTheDocument();
   });
 
+  it('selects the first role when async data arrives after the page mounts', async () => {
+    const { rerender } = render(<RolesPage clients={clients} roles={[]} candidates={candidates} actions={roleActions} />);
+
+    rerender(<RolesPage clients={clients} roles={roles} candidates={candidates} actions={roleActions} />);
+
+    expect(await screen.findByRole('heading', { name: 'Recruiter' })).toBeInTheDocument();
+  });
+
   it('updates role status and renders explainable match results', async () => {
     vi.mocked(fetchOracleRoleMatches).mockResolvedValue([{
       candidate_id: 'candidate-1',
