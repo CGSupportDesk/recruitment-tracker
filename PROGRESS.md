@@ -357,6 +357,7 @@ Last verified in this session:
 - Release security audit: `npm audit --audit-level=high` reports 0 vulnerabilities on the current dependency tree. OCI still reports the Oracle VM as `Stopping` with Start disabled; no infrastructure mutation was attempted.
 - The new hosted continuity preflight passed against live services: DNS resolved for all three hosts, the internal and careers shells returned HTTP 200, continuity health reported provider `neon`, public careers returned 27 roles, and the protected data endpoint correctly returned HTTP 401. The script is compatible with the available Windows PowerShell runtime.
 - GitHub Actions run 124 for the latest main commit completed successfully; the frontend and backend CI jobs both passed their dependency audit, test, lint/build and compile checks.
+- Oracle recovery advanced to a responsive guest and a persistent 2 GB swap file was added to the existing 30 GB boot volume (24 GB was free); this is a no-cost, reversible memory safeguard. DNF repository metadata still overwhelmed the 498 MiB VM during the PostgreSQL/Redis transaction, so package installation stopped with no database, API service or resume data installed. The native installer now skips already-installed RPMs, uses the actual `git-core`/`file-libs` package names and disables unrelated repositories with bounded network retries.
 
 - Commit `1315606` adds public careers CORS support and is pushed to `main`.
 - Vercel now returns `Access-Control-Allow-Origin: https://careers.theclosinggap.net`.

@@ -34,16 +34,27 @@ fi
 # the next recovery attempt has a useful diagnostic instead of hanging.
 run_dnf_install() {
   local package="$1"
+  if rpm -q "$package" >/dev/null 2>&1; then
+    echo "${package} is already installed; skipping."
+    return 0
+  fi
   echo "Installing ${package} (timeout: ${DNF_TIMEOUT_SECONDS}s)..."
   timeout --foreground "${DNF_TIMEOUT_SECONDS}" \
-    sudo dnf -y --setopt=install_weak_deps=False --setopt=tsflags=nodocs install "${package}"
+    sudo dnf -y \
+      --disablerepo=docker-ce-stable \
+      --disablerepo=ol9_ksplice \
+      --setopt=install_weak_deps=False \
+      --setopt=tsflags=nodocs \
+      --setopt=timeout=30 \
+      --setopt=retries=1 \
+      install "${package}"
 }
 
 echo 'Oracle guest resources before package installation:'
 free -h || true
 df -h / || true
 
-for package in git python3 python3-pip python3-devel gcc libmagic postgresql-server redis; do
+for package in git-core python3 python3-pip python3-devel gcc file-libs postgresql-server redis; do
   run_dnf_install "${package}"
 done
 

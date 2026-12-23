@@ -33,6 +33,7 @@
 - Added `infra/verify-hosted-continuity.ps1` for repeatable hosted smoke checks: DNS, internal/careers shells, continuity health, public career data, unauthenticated protected-data rejection, and optional Oracle `/ready` validation.
 - Added a manual `truhyre-hosted-smoke` GitHub Actions workflow; it runs the continuity preflight after a deployment and can optionally require Oracle readiness.
 - GitHub Actions run 124 passed on main, confirming the committed frontend and backend CI gates are green.
+- `bash -n infra/deploy-oracle-native.sh` passed after the bounded DNF and installed-package detection changes; the installer was not rerun after the guest freeze.
 - The local Docker daemon was unavailable during this session, so `docker build -f backend/Dockerfile backend` could not execute; Dockerfile content and the image-script inclusion test passed, and no Oracle deployment was attempted.
 - Operational path safety: backup and restore canonicalize configured paths before any cleanup/extraction and reject broad or redirected roots.
 - Archive safety: backup verification rejects absolute, parent-directory, link and special filesystem resume archive members before a restore rehearsal can extract them.
