@@ -48,7 +48,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   let lastError: unknown;
   for (const key of keys) {
     try {
-      const result = await callGroq(key, process.env.GROQ_MODEL || 'llama-3.1-8b-instant', prompts[body.mode], body.content.trim());
+        const result = await callGroq(key, process.env.GROQ_MODEL || 'openai/gpt-oss-20b', prompts[body.mode], body.content.trim());
       send(res, 200, { result, provider: 'groq' });
       return;
     } catch (error) { lastError = error; }

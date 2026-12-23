@@ -40,5 +40,5 @@ async def assist_with_groq(settings: Settings, mode: str, content: str) -> str:
             return await asyncio.to_thread(_call_groq, key, settings.groq_model, system_prompt, content)
         except (error.HTTPError, error.URLError, TimeoutError, RuntimeError) as exc:
             last_error = exc
-            logger.warning('Groq provider %d failed; trying the next provider when available.', index + 1)
+            logger.warning('Groq provider %d failed (%s): %s; trying the next provider when available.', index + 1, type(exc).__name__, str(exc)[:240])
     raise RuntimeError('AI assistance is temporarily unavailable.') from last_error
