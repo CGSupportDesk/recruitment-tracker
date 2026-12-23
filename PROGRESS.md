@@ -15,6 +15,8 @@
 
 ## Current deployment session
 
+- Oracle recovery was rechecked through the logged-in console. The existing VM is the only instance. A memory-conscious native retry was attempted using a single PostgreSQL package with weak dependencies disabled; SSH stopped completing its banner during the transaction, so the deployment was stopped and a normal console reboot was initiated. No new resource, paid plan, data deletion or production cutover was performed.
+
 - Confirmed Hostinger's `careers.theclosinggap.net` document root is `/domains/theclosinggap.net/public_html/careers`; the corporate root remains `/domains/theclosinggap.net/public_html` and was not modified.
 - Published the built careers shell and all seven compiled assets directly into the careers document root and `/assets` folder through Hostinger File Manager; the corporate `/public_html` root was not touched.
 - Live verification passed: `https://careers.theclosinggap.net/` returns the truhyre HTML shell with the expected Vite asset references, and the production JavaScript/CSS assets return HTTP 200.
