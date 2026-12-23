@@ -40,6 +40,8 @@ const candidate = (overrides: Partial<OracleCandidateProfile> = {}): OracleCandi
 describe('ResumeDatabasePage HR review workflow', () => {
   beforeEach(() => {
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({} as CanvasRenderingContext2D);
+    Object.defineProperty(URL, 'createObjectURL', { configurable: true, value: vi.fn(() => 'blob:resume') });
+    Object.defineProperty(URL, 'revokeObjectURL', { configurable: true, value: vi.fn() });
   });
 
   afterEach(() => {
@@ -95,5 +97,19 @@ describe('ResumeDatabasePage HR review workflow', () => {
     await waitFor(() => expect(api.updateOracleCandidate).toHaveBeenCalledWith('candidate-1', expect.objectContaining({ full_name: 'Asha Sharma', experience_years: 5 })));
     expect(await screen.findByText('Asha Sharma')).toBeInTheDocument();
     expect(screen.getByText('Candidate profile updated.')).toBeInTheDocument();
+  });
+
+  it('downloads stored DOCX resumes through the authenticated content endpoint', async () => {
+    api.searchOracleCandidates.mockResolvedValue({ items: [candidate({ resume_filename: 'asha-rao.docx', resume_mime_type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' })], total: 1, page: 1, page_size: 10 });
+    api.fetchResumePreview.mockResolvedValue(new Blob(['docx']));
+    const anchorClick = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+
+    render(<ResumeDatabasePage />);
+    expect(await screen.findByText('Resume: asha-rao.docx')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Download resume for Asha Rao' }));
+
+    await waitFor(() => expect(api.fetchResumePreview).toHaveBeenCalledWith('resume-1'));
+    expect(anchorClick).toHaveBeenCalled();
+    expect(screen.getByText('asha-rao.docx is ready.')).toBeInTheDocument();
   });
 });

@@ -11,6 +11,7 @@
 - Admin smoke verification passed on Vercel: username/password login opened the role-aware dashboard, and dashboard charts exposed labels and numeric values. A protected-route boot race was fixed so authenticated deep links wait for the profile before authorization redirects.
 - Commit `946beb8` is pushed to `main`; the protected-route fix is ready for the next Vercel deployment.
 - Commit `b4e4f50` adds regression coverage for the protected-route bootstrap race; the full frontend baseline remains 107 passing tests and the backend baseline remains 205 passing tests.
+- Resume DB now exposes a protected download action for stored DOCX/non-PDF resumes in addition to PDF.js preview. The supplied local archive was dry-run validated at 5,641 supported files / 5,549 unique files / 92 exact duplicates / 1,525,767,868 bytes; import remains correctly held until the Oracle private resume volume is available.
 
 ## Current deployment session
 

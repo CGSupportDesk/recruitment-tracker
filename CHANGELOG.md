@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — Resume access and import readiness
+
+- Added an authenticated `Download resume` action for stored DOCX/non-PDF resumes in Resume DB; PDF resumes retain the in-app PDF.js preview. Both paths use the protected resume-content endpoint and never expose storage paths.
+- Added regression coverage for DOCX access and validated the supplied archive in dry-run mode: 5,641 supported files, 5,549 unique files, 92 exact duplicates, and 1,525,767,868 bytes. No upload was performed while Oracle remained unreachable.
+
 ## 2026-12-23 — Careers discovery and deep-link UX
 
 - Added public role search, location filtering, visible role counts, compact expandable role details, a sticky application panel, and accessible loading/error feedback to reduce clicks and scanning effort on the careers portal (commit `946beb8`).
