@@ -12,7 +12,9 @@ class Settings(BaseSettings):
     jwt_secret: str = Field(min_length=32, alias='JWT_SECRET')
     jwt_expiry_minutes: int = Field(default=480, ge=5, le=1440, alias='JWT_EXPIRY_MINUTES')
     resume_storage_root: str = Field(default='/var/lib/truhyre/resumes', alias='RESUME_STORAGE_ROOT')
-    max_resume_bytes: int = Field(default=10 * 1024 * 1024, alias='MAX_RESUME_BYTES')
+    # The archive importer contains resumes up to 11.2 MiB. Keep a bounded
+    # upload limit while allowing those legitimate files through.
+    max_resume_bytes: int = Field(default=15 * 1024 * 1024, alias='MAX_RESUME_BYTES')
     max_bulk_resume_count: int = Field(default=25, ge=1, le=100, alias='MAX_BULK_RESUME_COUNT')
     frontend_origins: str = Field(default='', alias='FRONTEND_ORIGINS')
     api_public_url: str = Field(default='', alias='API_PUBLIC_URL')
