@@ -52,10 +52,10 @@
 
 - Severity: High for the public career portal
 - Status: BLOCKED pending correct Hostinger subdomain directory access
-- Evidence: `careers.theclosinggap.net` returns HTTP 200 but serves an older Vite bundle (`index-DuDJcyfN.js`) than the current repository. The authenticated Hostinger file-manager shortcut labeled for the careers subdomain resolves its browser to `/domains/theclosinggap.net` and displays the corporate `public_html` root (513.5 MB), not `/domains/careers.theclosinggap.net/public_html`.
+- Evidence: `careers.theclosinggap.net` returns HTTP 200 but serves an older Vite bundle (`index-DuDJcyfN.js`) than the current repository. The authenticated Hostinger file manager initially resolves to `/domains/theclosinggap.net`, but read-only inspection confirmed the intended careers target is `/domains/theclosinggap.net/public_html/careers`, which contains the existing careers files and is separate from the corporate root.
 - Risk: publishing into the visible directory could overwrite the unchanged corporate website; the latest continuity career-application fix is therefore not yet live on the public careers hostname.
-- Attempted: prepared the current `dist` archive locally and inspected the authenticated Hostinger file manager. No upload, DNS edit, billing change or corporate-site mutation was made.
-- Next action: obtain a Hostinger file-manager/FTP target that explicitly resolves to the careers subdomain directory, then publish the archive and verify the live bundle and career submission flow.
+- Attempted: prepared a current `truhyre-careers-dist-live-20261223.zip` archive and confirmed the exact careers folder. The Hostinger upload control did not expose a file picker in the authenticated browser session, so no upload, DNS edit, billing change or corporate-site mutation was made.
+- Next action: use a verified Hostinger upload/FTP path to publish only into `/domains/theclosinggap.net/public_html/careers`, then verify the live bundle and career submission flow.
 
 ## Resolved security issue
 
