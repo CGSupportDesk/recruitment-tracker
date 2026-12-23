@@ -82,4 +82,11 @@ describe('legacy schema compatibility', () => {
 
     expect(source).toContain('select job_title,job_location,experience_required,required_skills,qualifications from public.roles');
   });
+
+  it('returns call and follow-up tasks in the continuity command centre', () => {
+    const source = readFileSync(resolve(process.cwd(), 'api/data.ts'), 'utf8');
+
+    expect(source).toContain('const pendingCalls = tasks.filter');
+    expect(source).toContain('pending_calls: pendingCalls');
+  });
 });
