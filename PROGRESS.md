@@ -352,6 +352,8 @@ Last verified in this session:
 
 ## Latest production verification
 
+- Regression verification on the current main branch: frontend Vitest 24 files/109 tests passed, ESLint passed, the TypeScript/Vite production build passed, and the backend suite passed 205 tests with one existing pytest-asyncio deprecation warning. Live HEAD/health checks also returned HTTP 200 for the internal app, careers portal and internal health endpoint. Oracle SSH still times out during banner exchange, so no guest deployment or cutover mutation was attempted.
+
 - Commit `1315606` adds public careers CORS support and is pushed to `main`.
 - Vercel now returns `Access-Control-Allow-Origin: https://careers.theclosinggap.net`.
 - Hostinger careers was rebuilt from current `dist` output and extracted into `/domains/theclosinggap.net/public_html/careers` only.
