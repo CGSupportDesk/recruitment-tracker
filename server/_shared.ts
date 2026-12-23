@@ -12,7 +12,18 @@ export type ApiRequest = {
 export type ApiResponse = {
   status: (code: number) => ApiResponse;
   json: (payload: unknown) => void;
+  setHeader?: (name: string, value: string | string[]) => void;
 };
+
+export function setPublicCors(req: ApiRequest, res: ApiResponse) {
+  const origin = Array.isArray(req.headers.origin) ? req.headers.origin[0] : req.headers.origin;
+  if (origin === 'https://careers.theclosinggap.net' || origin === 'https://truhyre.theclosinggap.net') {
+    res.setHeader?.('Access-Control-Allow-Origin', origin);
+    res.setHeader?.('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader?.('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    res.setHeader?.('Vary', 'Origin');
+  }
+}
 
 type JwtProfile = {
   id: string;
