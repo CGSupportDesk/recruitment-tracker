@@ -43,7 +43,7 @@
 
 - Severity: Medium for repository delivery
 - Status: RESOLVED for the current development branch
-- Evidence: `git push origin main` succeeded through commit `216b1a0`, including the latest hosted continuity dashboard fix. Vercel production is serving the resulting frontend deployment.
+- Evidence: `git push origin main` remains healthy through commit `4344703`, including the latest continuity matching fix. Vercel production is serving the resulting frontend deployment.
 - Attempted: restored the repository push path and verified the resulting remote update.
 - Current note: GitHub transport is currently responsive and the remote branch contains the verified continuity fixes. Oracle deployment and cutover remain covered by B-003/B-004.
 - Next action: monitor CI and execute the guarded Oracle rollout after approved VM access is available.
@@ -51,11 +51,11 @@
 ### B-006 — Hostinger careers static bundle publication
 
 - Severity: High for the public career portal
-- Status: BLOCKED pending correct Hostinger subdomain directory access
-- Evidence: `careers.theclosinggap.net` returns HTTP 200 but serves an older Vite bundle (`index-DuDJcyfN.js`) than the current repository. The authenticated Hostinger file manager initially resolves to `/domains/theclosinggap.net`, but read-only inspection confirmed the intended careers target is `/domains/theclosinggap.net/public_html/careers`, which contains the existing careers files and is separate from the corporate root.
-- Risk: publishing into the visible directory could overwrite the unchanged corporate website; the latest continuity career-application fix is therefore not yet live on the public careers hostname.
-- Attempted: prepared a current `truhyre-careers-dist-live-20261223.zip` archive and confirmed the exact careers folder. The Hostinger upload control did not expose a file picker in the authenticated browser session, so no upload, DNS edit, billing change or corporate-site mutation was made.
-- Next action: use a verified Hostinger upload/FTP path to publish only into `/domains/theclosinggap.net/public_html/careers`, then verify the live bundle and career submission flow.
+- Status: RESOLVED after verified publication
+- Evidence: Hostinger extraction confirmed 8 items replaced in `/domains/theclosinggap.net/public_html/careers`; `careers.theclosinggap.net` returns HTTP 200 and the frontend routes API calls to `truhyre.theclosinggap.net`. The target is separate from the corporate root.
+- Risk: none identified after target verification; the corporate root was not changed.
+- Completed: uploaded and extracted `truhyre-careers-dist-live-20261223.zip` with explicit replacement approval; live page/API-boundary checks passed. No DNS, billing change or corporate-site mutation was made.
+- Next action: keep the careers publication verified during future releases; focus remaining cutover work on B-001/B-003/B-004.
 
 ## Resolved security issue
 
