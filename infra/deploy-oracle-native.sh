@@ -92,6 +92,7 @@ sudo -u "$APP_USER" "$VENV_DIR/bin/python" -m pip install --no-cache-dir --upgra
 sudo -u "$APP_USER" "$VENV_DIR/bin/pip" install --no-cache-dir -r "$REPO_DIR/backend/requirements.txt"
 
 db_password_sql="${POSTGRES_PASSWORD//\'/\'\'}"
+db_password_urlencoded="$($PYTHON_BIN -c 'import sys; from urllib.parse import quote; print(quote(sys.argv[1], safe=""))' "$POSTGRES_PASSWORD")"
 if sudo -u postgres psql -tAc "select 1 from pg_roles where rolname = 'truhyre'" | grep -q 1; then
   sudo -u postgres psql -v ON_ERROR_STOP=1 -c "alter role truhyre with login password '${db_password_sql}'"
 else
@@ -103,7 +104,7 @@ fi
 
 sudo install -d -o "$APP_USER" -g "$APP_USER" -m 0750 "$REPO_DIR/backend"
 sudo tee "$REPO_DIR/backend/.env" >/dev/null <<EOF
-DATABASE_URL=postgresql+asyncpg://truhyre:${POSTGRES_PASSWORD}@127.0.0.1:5432/truhyre
+DATABASE_URL=postgresql+asyncpg://truhyre:${db_password_urlencoded}@127.0.0.1:5432/truhyre
 REDIS_URL=redis://127.0.0.1:6379/0
 JWT_SECRET=${JWT_SECRET}
 JWT_EXPIRY_MINUTES=${JWT_EXPIRY_MINUTES:-480}
