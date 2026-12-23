@@ -18,6 +18,7 @@
 - Hostinger careers cutover is now complete: the current build was uploaded and extracted with replacement into `/domains/theclosinggap.net/public_html/careers`. Live HTML references `assets/index-D1q2RpX_.js`, and the live bundle resolves hosted careers traffic directly to `https://api.theclosinggap.net` with Oracle mode enabled. The accidental archive upload to the corporate root was moved into the careers directory; the corporate root now has no copy of that archive and its existing files were not changed.
 - The Vercel stale-alias blocker remains only for the internal `truhyre.theclosinggap.net` deployment. Careers is no longer part of that cutover gap.
 - Consolidated the legacy Vercel API surface from 14 to exactly 12 function entry points, preserving continuity AI assistance and authenticated profile lookup through shared handlers. Production build and lint pass; deployment retry is waiting on the already-exhausted free daily deployment quota.
+- Fresh live Oracle regression sweep passed HTTP 200 for authenticated profile, clients, roles, applications, candidate search, tasks, communications, notifications, chat, presence, command centre, team command centre, productivity, retention audit, readiness and public careers endpoints. `npm audit --audit-level=high` still reports zero vulnerabilities.
 
 ## Current baseline
 
