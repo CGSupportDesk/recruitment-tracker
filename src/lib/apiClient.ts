@@ -271,7 +271,7 @@ export async function createOracleTask(payload: { title: string; task_type?: str
 }
 
 export async function requestAIAssist(mode: 'polish_note' | 'summarize_note' | 'next_actions', content: string) {
-  return apiFetch<{ result: string; provider: string }>(usesOracleApi ? '/api/v1/ai/assist' : '/api/ai', { method: 'POST', body: JSON.stringify({ mode, content }) });
+  return apiFetch<{ result: string; provider: string }>(usesOracleApi ? '/api/v1/ai/assist' : '/api/ai/assist', { method: 'POST', body: JSON.stringify({ mode, content }) });
 }
 
 export interface OracleCommunication {
@@ -548,7 +548,7 @@ export async function fetchNotifications() {
 }
 
 export async function getCurrentProfile() {
-  return apiFetch<{ profile: AuthProfile }>('/api/auth/me');
+  return apiFetch<{ profile: AuthProfile }>(usesOracleApi ? '/api/auth/me' : '/api/auth/login?me=1');
 }
 
 export function logout() {

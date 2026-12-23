@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { apiFetch, deleteUser, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, getResumePreviewUrl, login, resolveApiRouting, retryOracleResume, searchOracleCandidates, sendPresenceHeartbeat, submitCareerApplication, updateUser, updateUserPassword, uploadResume } from './apiClient';
+import { apiFetch, deleteUser, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, getCurrentProfile, getResumePreviewUrl, login, requestAIAssist, resolveApiRouting, retryOracleResume, searchOracleCandidates, sendPresenceHeartbeat, submitCareerApplication, updateUser, updateUserPassword, uploadResume } from './apiClient';
 
 describe('apiClient', () => {
   it('rejects an HTML SPA fallback returned for an API request', async () => {
@@ -156,6 +156,17 @@ describe('apiClient', () => {
 
     await expect(login('admin', 'password')).resolves.toMatchObject({ token: 'new-token' });
     expect(sessionStorage.getItem('truhyre-session-token')).toBe('new-token');
+  });
+
+  it('uses the consolidated continuity handlers for AI assist and profile bootstrap', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ result: 'ok', provider: 'local-fallback', profile: { id: '1' } }) });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await requestAIAssist('polish_note', 'A note');
+    await getCurrentProfile();
+
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/ai/assist');
+    expect(fetchMock.mock.calls[1][0]).toBe('/api/auth/login?me=1');
   });
 
   it('sends the signed career application token in the public application contract', async () => {

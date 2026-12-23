@@ -1,8 +1,17 @@
 import bcrypt from 'bcryptjs';
-import { db, handleApiError, legacyApiDisabled, methodNotAllowed, readBody, send, signProfile, type ApiRequest, type ApiResponse } from '../../server/_shared.js';
+import { db, handleApiError, legacyApiDisabled, methodNotAllowed, readBody, requireAuth, send, signProfile, type ApiRequest, type ApiResponse } from '../../server/_shared.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (legacyApiDisabled(req, res)) return;
+  const isProfileRequest = req.method === 'GET' && req.query?.me === '1';
+  if (isProfileRequest) {
+    try {
+      const profile = requireAuth(req);
+      return send(res, 200, { profile });
+    } catch (reason) {
+      return handleApiError(res, reason);
+    }
+  }
   if (req.method !== 'POST') return methodNotAllowed(res);
 
   try {
