@@ -309,3 +309,8 @@
 - Added a Neon continuity retry endpoint for failed resume extraction so the Resume Database retry action works before Oracle cutover.
 - Restored public careers role skills and qualifications while continuing to hide client identity.
 - Upgraded continuity job matching to include extracted resume profiles and explainable skill, title, experience, location, qualification and missing-skill components.
+
+## 2026-12-23 — Careers portal CORS fix
+
+- Added explicit CORS headers and `OPTIONS` handling to the continuity careers API for `careers.theclosinggap.net`.
+- Rebuilt and replaced only the Hostinger careers directory; live browser QA now renders open roles and enables the application form.

@@ -340,3 +340,11 @@ Last verified in this session:
 - `0f71a87` Validate recruiter task assignees.
 - `f1b53cb` Add authorization regression coverage.
 - `8ba630b` Add public career rate limiting.
+
+## Latest production verification
+
+- Commit `1315606` adds public careers CORS support and is pushed to `main`.
+- Vercel now returns `Access-Control-Allow-Origin: https://careers.theclosinggap.net`.
+- Hostinger careers was rebuilt from current `dist` output and extracted into `/domains/theclosinggap.net/public_html/careers` only.
+- Browser QA confirmed open-role cards render, the role selector is populated, and the application button is enabled.
+- Local verification: ESLint, API client tests (23/23), and production build passed.
