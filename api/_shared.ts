@@ -34,8 +34,7 @@ export function db() {
 
 export async function ensureContinuityTables() {
   const sql = db();
-  await sql.query(`
-    create table if not exists public.client_submissions (
+  await sql.query(`create table if not exists public.client_submissions (
       id uuid primary key,
       candidate_id uuid not null,
       role_id uuid not null,
@@ -47,8 +46,8 @@ export async function ensureContinuityTables() {
       response_status text not null default 'Awaiting response',
       response_at timestamptz,
       unique (candidate_id, role_id)
-    );
-    create table if not exists public.continuity_communications (
+    )`);
+  await sql.query(`create table if not exists public.continuity_communications (
       id uuid primary key,
       candidate_id uuid,
       client_id uuid,
@@ -59,8 +58,8 @@ export async function ensureContinuityTables() {
       external_reference text,
       created_by uuid,
       created_at timestamptz not null default now()
-    );
-    create table if not exists public.continuity_placements (
+    )`);
+  await sql.query(`create table if not exists public.continuity_placements (
       id uuid primary key,
       candidate_id uuid not null,
       role_id uuid not null,
@@ -81,8 +80,7 @@ export async function ensureContinuityTables() {
       notes text,
       created_by uuid,
       created_at timestamptz not null default now()
-    );
-  `);
+    )`);
   return sql;
 }
 
