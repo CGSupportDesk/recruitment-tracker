@@ -137,6 +137,18 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         const submissions = await sql.query('select count(*)::int as count from public.candidate_submissions where assigned_to = $1 and date_shared = $2', [profile.id, today]);
         return send(res, 200, { date: today, tasks, overdue_tasks: overdue, scheduled_interviews: interviews, pending_calls: [], performance: { open_tasks: metrics[0]?.open_tasks ?? 0, overdue_tasks: metrics[0]?.overdue_tasks ?? 0, assigned_candidates: assigned[0]?.count ?? 0, completed_tasks_today: metrics[0]?.completed_tasks_today ?? 0, submissions_today: submissions[0]?.count ?? 0 }, scope: 'continuity' });
       }
+      if (resource === 'notifications' && req.method === 'GET') {
+        const now = new Date();
+        const today = now.toISOString().slice(0, 10);
+        const dayEnd = new Date(`${today}T23:59:59.999Z`).toISOString();
+        const tasks = await continuitySql.query('select id,title,due_at from public.continuity_tasks where assignee_id = $1 and status <> \'Completed\' and due_at is not null and due_at <= $2::timestamptz order by due_at asc limit 500', [profile.id, dayEnd]);
+        const interviews = await sql.query('select id,candidate_name from public.candidate_submissions where assigned_to = $1 and interview_date = $2 order by candidate_name asc limit 500', [profile.id, today]);
+        const notifications = [
+          ...tasks.map((task) => ({ id: `task-${task.id}`, kind: 'task', title: task.title, detail: new Date(task.due_at).getTime() < now.getTime() ? 'Overdue task' : 'Due today', due_at: task.due_at, severity: new Date(task.due_at).getTime() < now.getTime() ? 'urgent' : 'normal', link: '/command-centre' })),
+          ...interviews.map((interview) => ({ id: `interview-${interview.id}`, kind: 'interview', title: `Interview: ${interview.candidate_name || 'Candidate needs review'}`, detail: 'Scheduled today', due_at: now.toISOString(), severity: 'normal', link: '/command-centre' })),
+        ];
+        return send(res, 200, { notifications, count: notifications.length });
+      }
       if (resource === 'team-command-centre' && req.method === 'GET') {
         const tasks = await continuitySql.query("select t.id,t.title,t.task_type,t.assignee_id,t.due_at,t.status,t.notes,p.full_name as assignee_name from public.continuity_tasks t left join public.profiles p on p.id = t.assignee_id where t.status <> 'Completed' order by t.due_at nulls last, t.created_at desc limit 100");
         const workload = await sql.query("select p.id as user_id,p.full_name,p.role,count(t.id) filter (where t.status <> 'Completed')::int as open_tasks from public.profiles p left join public.continuity_tasks t on t.assignee_id = p.id where p.role in ('hr_lead','hr_executive') group by p.id,p.full_name,p.role order by p.full_name asc");

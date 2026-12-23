@@ -522,8 +522,7 @@ export interface OracleNotification {
 }
 
 export async function fetchNotifications() {
-  if (!usesOracleApi) return { notifications: [], count: 0 };
-  return apiFetch<{ notifications: OracleNotification[]; count: number }>('/api/v1/notifications');
+  return apiFetch<{ notifications: OracleNotification[]; count: number }>(usesOracleApi ? '/api/v1/notifications' : '/api/data?resource=notifications');
 }
 
 export async function getCurrentProfile() {
