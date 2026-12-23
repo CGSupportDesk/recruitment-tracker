@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 — Careers discovery and deep-link UX
+
+- Added public role search, location filtering, visible role counts, compact expandable role details, a sticky application panel, and accessible loading/error feedback to reduce clicks and scanning effort on the careers portal (commit `946beb8`).
+- Fixed the authenticated-profile boot race so admin-only deep links do not redirect to the dashboard before the session profile is loaded.
+- Verified the careers bundle live on Hostinger and smoke-tested admin login plus labelled dashboard chart values on Vercel.
+
 ## 2026-10-11
 
 - Made the Resume Database load profiles automatically when opened, added continuity-mode support to the initial view, and replaced the Oracle-only empty-state copy with an actionable message (commit `907c0e6`).

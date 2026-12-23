@@ -93,7 +93,10 @@ export default function App() {
   if (!booting && startupError) return <ApiUnavailableScreen />;
   if (!booting && window.location.pathname === '/careers') return <Navigate to="/" replace />;
   if (!booting && !isConfigured) return <SetupRequired provider={provider} />;
-  if (booting) return <LoadingScreen />;
+  // Keep the requested deep link in place until the session profile is known.
+  // Without this guard, admin-only routes could briefly see a null profile and
+  // redirect to the dashboard during a cold load.
+  if (booting || (isAuthenticated && !profile)) return <LoadingScreen />;
   if (!isAuthenticated) {
     return (
       <LoginPage
