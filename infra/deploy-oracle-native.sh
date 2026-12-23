@@ -18,6 +18,7 @@ STORAGE_DIR="${RESUME_STORAGE_HOST_PATH:-/var/lib/truhyre/resumes}"
 VENV_DIR="${TRUHYRE_VENV_DIR:-/srv/truhyre/venv}"
 APP_USER="${TRUHYRE_APP_USER:-truhyre}"
 DNF_TIMEOUT_SECONDS="${DNF_TIMEOUT_SECONDS:-180}"
+PYTHON_BIN="${TRUHYRE_PYTHON_BIN:-/usr/bin/python3.12}"
 
 if ! [[ "$DNF_TIMEOUT_SECONDS" =~ ^[1-9][0-9]*$ ]]; then
   echo 'Refusing deployment: DNF_TIMEOUT_SECONDS must be a positive integer.' >&2
@@ -54,9 +55,14 @@ echo 'Oracle guest resources before package installation:'
 free -h || true
 df -h / || true
 
-for package in git-core python3 python3-devel gcc file-libs postgresql-server redis; do
+for package in git-core python3.12 python3.12-devel gcc file-libs postgresql-server redis; do
   run_dnf_install "${package}"
 done
+
+if [[ ! -x "$PYTHON_BIN" ]]; then
+  echo "Required Python interpreter not found at ${PYTHON_BIN}. Set TRUHYRE_PYTHON_BIN or install Python 3.12 before rollout." >&2
+  exit 2
+fi
 
 if ! sudo -u postgres test -s /var/lib/pgsql/data/PG_VERSION; then
   sudo postgresql-setup --initdb
@@ -77,7 +83,7 @@ fi
 
 sudo install -d -o "$APP_USER" -g "$APP_USER" "$VENV_DIR"
 if [[ ! -x "$VENV_DIR/bin/python" ]]; then
-  sudo -u "$APP_USER" python3 -m venv "$VENV_DIR"
+  sudo -u "$APP_USER" "$PYTHON_BIN" -m venv "$VENV_DIR"
 fi
 if ! sudo -u "$APP_USER" "$VENV_DIR/bin/python" -m pip --version >/dev/null 2>&1; then
   sudo -u "$APP_USER" "$VENV_DIR/bin/python" -m ensurepip --upgrade
