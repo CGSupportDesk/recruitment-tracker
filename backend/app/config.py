@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     staff_login_rate_window_seconds: int = Field(default=300, alias='STAFF_LOGIN_RATE_WINDOW_SECONDS')
     candidate_retention_days: int = Field(default=730, ge=1, alias='CANDIDATE_RETENTION_DAYS')
     readiness_timeout_seconds: float = Field(default=5.0, gt=0, le=30, alias='READINESS_TIMEOUT_SECONDS')
+    require_resume_storage_ready: bool = Field(default=False, alias='REQUIRE_RESUME_STORAGE_READY')
+    min_resume_free_bytes: int = Field(default=0, ge=0, alias='MIN_RESUME_FREE_BYTES')
 
     @property
     def cors_origins(self) -> list[str]:

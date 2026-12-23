@@ -74,6 +74,7 @@ These APIs are intentionally separate from automatic sending. Communication reco
 
 - Put PostgreSQL, Redis, and the resume volume on private VM storage; expose only the reverse proxy.
 - Create and mount a dedicated Oracle Block Volume for resumes, for example at `/mnt/truhyre-resumes`, then set `RESUME_STORAGE_HOST_PATH=/mnt/truhyre-resumes` in `backend/.env`. Keep `RESUME_STORAGE_ROOT=/var/lib/truhyre/resumes` inside the containers. The deployment script refuses to roll out when the path is missing or, when `RESUME_STORAGE_MOUNTPOINT` is set, not mounted.
+- Set `REQUIRE_RESUME_STORAGE_READY=true` and `MIN_RESUME_FREE_BYTES=10737418240` in production. The `/ready` endpoint then fails closed if the private resume directory is absent, unwritable, or has less than 10 GB free, and Caddy will wait for the API to become ready.
 - Set a long random `JWT_SECRET`, a non-default PostgreSQL password, and a restricted `FRONTEND_ORIGINS` value.
 - Set `JWT_EXPIRY_MINUTES` to the approved staff-session lifetime (default 480 minutes); staff tokens expire server-side.
 - Put the API behind HTTPS (Caddy is included as the intended reverse-proxy pattern).

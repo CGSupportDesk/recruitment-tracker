@@ -83,6 +83,42 @@ def test_readiness_returns_200_when_database_and_redis_are_available(monkeypatch
     assert response.json() == {'status': 'ready', 'checks': {'database': 'ok', 'migrations': 'ok', 'redis': 'ok'}}
 
 
+def test_readiness_can_fail_closed_when_resume_volume_is_unavailable(monkeypatch, tmp_path):
+    from backend.app import main
+
+    class FakeSession:
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *_):
+            return None
+
+        async def execute(self, _statement):
+            return None
+
+    class FakeRedis:
+        @classmethod
+        def from_url(cls, *_args, **_kwargs):
+            return cls()
+
+        async def ping(self):
+            return True
+
+        async def aclose(self):
+            return None
+
+    monkeypatch.setattr(main, 'session_factory', lambda: (lambda: FakeSession()))
+    monkeypatch.setattr(main, 'Redis', FakeRedis)
+    monkeypatch.setattr(main.settings, 'require_resume_storage_ready', True)
+    monkeypatch.setattr(main.settings, 'resume_storage_root', str(tmp_path / 'missing-volume'))
+    monkeypatch.setattr(main.settings, 'min_resume_free_bytes', 1)
+
+    response = TestClient(app).get('/ready')
+
+    assert response.status_code == 503
+    assert response.json()['checks'] == {'database': 'ok', 'migrations': 'ok', 'redis': 'ok', 'resume_storage': 'unavailable'}
+
+
 def test_readiness_returns_503_when_a_dependency_is_unavailable(monkeypatch):
     from backend.app import main
 
