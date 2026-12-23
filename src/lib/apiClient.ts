@@ -442,7 +442,7 @@ export async function searchOracleCandidates(params: { query?: string; role_id?:
 }
 
 export async function fetchOracleCandidateHistory(candidateId: string) {
-  return apiFetch<{ candidate_id: string; events: Array<{ id: string; event_type: string; payload: Record<string, unknown>; created_by: string | null; created_at: string }> }>(`/api/v1/candidates/${encodeURIComponent(candidateId)}/history`);
+  return apiFetch<{ candidate_id: string; events: Array<{ id: string; event_type: string; payload: Record<string, unknown>; created_by: string | null; created_at: string }> }>(usesOracleApi ? `/api/v1/candidates/${encodeURIComponent(candidateId)}/history` : `/api/data?resource=candidate-history&candidate_id=${encodeURIComponent(candidateId)}`);
 }
 
 export async function updateOracleCandidate(candidateId: string, payload: Partial<Pick<OracleCandidateProfile, 'full_name' | 'email' | 'phone' | 'location' | 'skills' | 'experience_years' | 'job_titles' | 'previous_companies' | 'education' | 'certifications' | 'keywords'>>) {

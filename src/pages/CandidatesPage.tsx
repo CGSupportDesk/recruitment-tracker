@@ -89,9 +89,10 @@ export function CandidatesPage({ candidates, roles, role, updateCandidate }: Can
 
   async function openHistory(candidate: CandidateSubmission) {
     setHistoryCandidate(candidate); setHistory([]); setHistoryError(null);
-    if (!usesOracleApi || !candidate.candidate_entity_id) { setHistoryError('Candidate history is available after the Oracle API is configured.'); return; }
+    const candidateId = candidate.candidate_entity_id || candidate.id;
+    if (!candidateId) { setHistoryError('Candidate history is unavailable because this candidate has no identifier.'); return; }
     setHistoryLoading(true);
-    try { setHistory((await fetchOracleCandidateHistory(candidate.candidate_entity_id)).events); } catch (reason) { setHistoryError(reason instanceof Error ? reason.message : 'Unable to load candidate history.'); } finally { setHistoryLoading(false); }
+    try { setHistory((await fetchOracleCandidateHistory(candidateId)).events); } catch (reason) { setHistoryError(reason instanceof Error ? reason.message : 'Unable to load candidate history.'); } finally { setHistoryLoading(false); }
   }
 
   return <div className="glass-panel overflow-hidden">

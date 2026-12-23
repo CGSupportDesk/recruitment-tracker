@@ -21,6 +21,27 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         const rows = await sql.query(`select c.id, c.id as candidate_id, c.role_id, c.candidate_name, c.status, c.interview_date, c.interview_comments, c.assigned_to, r.job_title as role_title from public.candidate_submissions c left join public.roles r on r.id = c.role_id where ${where} order by c.date_shared desc limit $${values.length + 1} offset $${values.length + 2}`, [...values, pageSize, (page - 1) * pageSize]);
         return send(res, 200, { applications: rows, total: count[0]?.total ?? 0, page, page_size: pageSize });
       }
+      if (resource === 'candidate-history' && req.method === 'GET') {
+        const candidateId = typeof req.query.candidate_id === 'string' ? req.query.candidate_id : null;
+        if (!candidateId) return send(res, 400, { error: 'Candidate id is required.' });
+        const candidateRows = await sql.query('select c.*, r.job_title as role_title from public.candidate_submissions c left join public.roles r on r.id = c.role_id where c.id = $1 limit 1', [candidateId]);
+        const candidate = candidateRows[0];
+        if (!candidate) return send(res, 404, { error: 'Candidate not found.' });
+        if (profile.role === 'hr_executive' && candidate.assigned_to !== profile.id) return send(res, 403, { error: 'You can only view history for candidates assigned to you.' });
+        const [communications, submissions, placements] = await Promise.all([
+          continuitySql.query('select * from public.continuity_communications where candidate_id = $1 order by contact_at asc nulls last, created_at asc', [candidateId]),
+          continuitySql.query('select * from public.client_submissions where candidate_id = $1 order by submitted_at asc', [candidateId]),
+          continuitySql.query('select * from public.continuity_placements where candidate_id = $1 order by created_at asc', [candidateId]),
+        ]);
+        const events = [
+          { id: `candidate-created-${candidate.id}`, event_type: 'candidate.created', payload: { candidate_name: candidate.candidate_name, role_title: candidate.role_title, source: candidate.source, status: candidate.status }, created_by: null, created_at: candidate.created_at },
+          { id: `candidate-updated-${candidate.id}`, event_type: 'candidate.updated', payload: { status: candidate.status, interview_date: candidate.interview_date, interview_comments: candidate.interview_comments, assigned_to: candidate.assigned_to, remarks: candidate.remarks }, created_by: null, created_at: candidate.updated_at },
+          ...communications.map((row) => ({ id: `communication-${row.id}`, event_type: `communication.${row.channel}`, payload: row, created_by: row.created_by, created_at: row.contact_at ?? row.created_at })),
+          ...submissions.map((row) => ({ id: `client-submission-${row.id}`, event_type: 'client.submission', payload: row, created_by: row.submitted_by, created_at: row.submitted_at })),
+          ...placements.map((row) => ({ id: `placement-${row.id}`, event_type: 'placement.updated', payload: row, created_by: row.created_by, created_at: row.updated_at ?? row.created_at })),
+        ].sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime());
+        return send(res, 200, { candidate_id: candidateId, events });
+      }
       if (resource === 'client-submissions') {
         const id = typeof req.query.id === 'string' ? req.query.id : null;
         if (req.method === 'GET') {
