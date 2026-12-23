@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import { db, handleApiError, legacyApiDisabled, methodNotAllowed, readBody, requireAuth, send, type ApiRequest, type ApiResponse, type UserRole } from '../_shared.js';
+import { db, handleApiError, legacyApiDisabled, methodNotAllowed, readBody, requireAuth, send, type ApiRequest, type ApiResponse, type UserRole } from '../../server/_shared.js';
 
 const roles: UserRole[] = ['admin', 'hr_lead', 'hr_executive'];
 

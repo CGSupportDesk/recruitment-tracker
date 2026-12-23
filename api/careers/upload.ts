@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { handleApiError, legacyApiDisabled, methodNotAllowed, readBody, send, type ApiRequest, type ApiResponse } from '../_shared.js';
+import { handleApiError, legacyApiDisabled, methodNotAllowed, readBody, send, type ApiRequest, type ApiResponse } from '../../server/_shared.js';
 
 const MAX_INLINE_RESUME_BYTES = 2 * 1024 * 1024;
 

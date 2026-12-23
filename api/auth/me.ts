@@ -1,4 +1,4 @@
-import { handleApiError, legacyApiDisabled, methodNotAllowed, requireAuth, send, type ApiRequest, type ApiResponse } from '../_shared.js';
+import { handleApiError, legacyApiDisabled, methodNotAllowed, requireAuth, send, type ApiRequest, type ApiResponse } from '../../server/_shared.js';
 
 export default function handler(req: ApiRequest, res: ApiResponse) {
   if (legacyApiDisabled(req, res)) return;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildResumeProfile } from './resumeExtraction.js';
+import { buildResumeProfile } from '../server/resumeExtraction.js';
 
 describe('resume extraction profile builder', () => {
   it('extracts labeled fields without inventing missing values', () => {

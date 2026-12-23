@@ -49,8 +49,8 @@ function profile(text) {
   const phone = first(/(\+?\d[\d\t ().-]{7,}\d)/, text);
   const firstLine = lines[0] || '';
   const fullName = firstLine && !/@|resume|curriculum vitae|cv/i.test(firstLine) ? firstLine.slice(0, 255) : null;
-  const location = first(/^\s*(?:location|city|current location|address)\s*[:\-]\s*(.+?)\s*$/im, text);
-  const titleText = first(/^\s*(?:job title|job titles|current title|designation|role)\s*[:\-]\s*(.+?)\s*$/im, text);
+  const location = first(/^\s*(?:location|city|current location|address)\s*[:-]\s*(.+?)\s*$/im, text);
+  const titleText = first(/^\s*(?:job title|job titles|current title|designation|role)\s*[:-]\s*(.+?)\s*$/im, text);
   const title = titleText?.split(/[|;,]/)[0]?.trim().slice(0, 255) || null;
   return { full_name: fullName, email, phone, location, latest_designation: title };
 }

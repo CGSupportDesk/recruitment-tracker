@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { handleApiError, legacyApiDisabled, type ApiRequest, type ApiResponse } from './_shared.js';
+import { handleApiError, legacyApiDisabled, type ApiRequest, type ApiResponse } from '../server/_shared.js';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 

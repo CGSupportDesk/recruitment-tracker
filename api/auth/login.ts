@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import { db, handleApiError, legacyApiDisabled, methodNotAllowed, readBody, send, signProfile, type ApiRequest, type ApiResponse } from '../_shared.js';
+import { db, handleApiError, legacyApiDisabled, methodNotAllowed, readBody, send, signProfile, type ApiRequest, type ApiResponse } from '../../server/_shared.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (legacyApiDisabled(req, res)) return;

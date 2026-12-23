@@ -1,5 +1,5 @@
-import { continuityId, db, ensureContinuityTables, handleApiError, legacyApiDisabled, methodNotAllowed, normalizeRows, readBody, requireAuth, send, type ApiRequest, type ApiResponse } from './_shared.js';
-import { extractResumeProfile } from './resumeExtraction.js';
+import { continuityId, db, ensureContinuityTables, handleApiError, legacyApiDisabled, methodNotAllowed, normalizeRows, readBody, requireAuth, send, type ApiRequest, type ApiResponse } from '../server/_shared.js';
+import { extractResumeProfile } from '../server/resumeExtraction.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (legacyApiDisabled(req, res)) return;

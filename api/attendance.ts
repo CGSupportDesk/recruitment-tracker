@@ -1,4 +1,4 @@
-import { db, handleApiError, legacyApiDisabled, methodNotAllowed, readBody, requireAuth, send, type ApiRequest, type ApiResponse } from './_shared.js';
+import { db, handleApiError, legacyApiDisabled, methodNotAllowed, readBody, requireAuth, send, type ApiRequest, type ApiResponse } from '../server/_shared.js';
 
 const statuses = ['Present', 'Absent', 'Half day - first half', 'Half day - second half', 'Leave'];
 
