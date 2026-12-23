@@ -357,3 +357,4 @@ Last verified in this session:
 - Hostinger careers was rebuilt from current `dist` output and extracted into `/domains/theclosinggap.net/public_html/careers` only.
 - Browser QA confirmed open-role cards render, the role selector is populated, and the application button is enabled.
 - Local verification: ESLint, API client tests (23/23), and production build passed.
+- Oracle recovery was resumed after the console returned the existing VM to `Running`. SSH initially passed health checks, but a reduced prerequisite DNF install caused the 1 GB guest to stop responding again; the OCI console still reports `Running` while SSH times out. The rollout remains safely parked with no paid resources, data deletion, or production cutover.
