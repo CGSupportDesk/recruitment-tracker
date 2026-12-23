@@ -145,7 +145,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       if (resource === 'matches' && req.method === 'GET') {
         const roleId = typeof req.query.role_id === 'string' ? req.query.role_id : null;
         if (!roleId) return send(res, 400, { error: 'Role id is required.' });
-        const roleRows = await sql.query('select job_title,required_skills,job_location,experience_required from public.roles where id = $1 limit 1', [roleId]);
+        const roleRows = await sql.query('select job_title,job_location,experience_required from public.roles where id = $1 limit 1', [roleId]);
         if (!roleRows.length) return send(res, 404, { error: 'Role not found.' });
         const roleRow = roleRows[0];
         const candidates = profile.role === 'hr_executive'
