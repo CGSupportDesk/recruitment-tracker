@@ -1,5 +1,7 @@
 # Changelog
 
+- Hardened the native Oracle rollout for the 1 GB Always Free VM: package installation is now one bounded DNF transaction at a time with a configurable timeout and pre-install memory/disk diagnostics, reducing the risk of another guest-wide freeze during recovery.
+
 ## 2026-12-24 — Admin credential form QA
 
 - Hardened the admin user-management password controls with standard username/password autofill metadata, explicit per-user form association, and regression coverage. Full frontend and backend suites remain green after the live QA fix.

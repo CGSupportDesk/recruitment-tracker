@@ -17,9 +17,26 @@ BRANCH="${TRUHYRE_BRANCH:-main}"
 STORAGE_DIR="${RESUME_STORAGE_HOST_PATH:-/var/lib/truhyre/resumes}"
 VENV_DIR="${TRUHYRE_VENV_DIR:-/srv/truhyre/venv}"
 APP_USER="${TRUHYRE_APP_USER:-truhyre}"
+DNF_TIMEOUT_SECONDS="${DNF_TIMEOUT_SECONDS:-180}"
 
-sudo dnf -y --setopt=install_weak_deps=False --setopt=tsflags=nodocs install \
-  git postgresql-server redis python3 python3-pip python3-devel gcc libmagic
+# The Always Free E2.1.Micro has only 1 GB RAM. A single large DNF
+# transaction can exhaust the guest and leave SSH unavailable. Install each
+# package in a bounded transaction so a problematic package fails cleanly and
+# the next recovery attempt has a useful diagnostic instead of hanging.
+run_dnf_install() {
+  local package="$1"
+  echo "Installing ${package} (timeout: ${DNF_TIMEOUT_SECONDS}s)..."
+  timeout --foreground "${DNF_TIMEOUT_SECONDS}" \
+    sudo dnf -y --setopt=install_weak_deps=False --setopt=tsflags=nodocs install "${package}"
+}
+
+echo 'Oracle guest resources before package installation:'
+free -h || true
+df -h / || true
+
+for package in git python3 python3-pip python3-devel gcc libmagic postgresql-server redis; do
+  run_dnf_install "${package}"
+done
 
 if [[ ! -f /var/lib/pgsql/data/PG_VERSION ]]; then
   sudo postgresql-setup --initdb
