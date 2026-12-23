@@ -300,3 +300,4 @@
 - Fixed continuity candidate matching to load required skills and qualifications before calculating explainable match scores; added a regression test for the selected scoring inputs.
 - Fixed the continuity Daily Command Centre to return pending call, interview-confirmation, feedback-collection and client-follow-up tasks instead of an always-empty list.
 - Added live continuity resume extraction for PDF and DOCX uploads, structured profile fields, searchable metadata, HR review edits and safe uncertainty warnings when Oracle is unavailable.
+- Linked careers portal applications to the continuity resume profile pipeline, preserving the application id, extracted profile and duplicate-profile review warning.

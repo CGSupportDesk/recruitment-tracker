@@ -98,6 +98,7 @@ export async function ensureContinuityTables() {
     )`);
   await sql.query(`create table if not exists public.continuity_resume_intake (
       id uuid primary key,
+      application_id uuid,
       original_filename text not null,
       mime_type text not null,
       size_bytes integer not null,
@@ -121,6 +122,7 @@ export async function ensureContinuityTables() {
       created_at timestamptz not null default now()
     )`);
   await sql.query(`alter table public.continuity_resume_intake
+    add column if not exists application_id uuid,
     add column if not exists full_name text,
     add column if not exists email text,
     add column if not exists phone text,

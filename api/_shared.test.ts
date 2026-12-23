@@ -89,4 +89,12 @@ describe('legacy schema compatibility', () => {
     expect(source).toContain('const pendingCalls = tasks.filter');
     expect(source).toContain('pending_calls: pendingCalls');
   });
+
+  it('links career submissions to the resume extraction pipeline', () => {
+    const source = readFileSync(resolve(process.cwd(), 'api/careers.ts'), 'utf8');
+
+    expect(source).toContain('extractResumeProfile(resumeUrl, mimeType)');
+    expect(source).toContain('application_id');
+    expect(source).toContain('continuity_resume_intake');
+  });
 });
