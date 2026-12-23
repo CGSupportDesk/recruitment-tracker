@@ -302,6 +302,41 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
           returning id,original_filename,mime_type,size_bytes,full_name,email,phone,location,skills,experience_years,job_titles,previous_companies,education,certifications,keywords,extraction_status,extraction_review_required,extraction_warnings,created_at`, [resumeId, filename, mimeType, sizeBytes, dataUrl, extracted?.full_name ?? null, extracted?.email ?? null, extracted?.phone ?? null, extracted?.location ?? null, extracted?.skills ?? null, extracted?.experience_years ?? null, extracted?.job_titles ?? null, extracted?.previous_companies ?? null, extracted?.education ?? null, extracted?.certifications ?? null, extracted?.keywords ?? null, extracted?.extracted_text ?? null, extractionStatus, JSON.stringify(warnings), profile.id]);
         return send(res, 201, rows[0]);
       }
+      if (resource === 'resume-profile-bulk' && req.method === 'POST') {
+        if (!['admin', 'hr_lead'].includes(profile.role)) return send(res, 403, { error: 'HR Lead access required.' });
+        const body = readBody<Record<string, unknown>>(req);
+        const profiles = Array.isArray(body.profiles) ? body.profiles : [];
+        if (!profiles.length || profiles.length > 500) return send(res, 400, { error: 'Send between 1 and 500 profiles per batch.' });
+        const imported: unknown[] = [];
+        const skipped: Array<{ filename: string; reason: string }> = [];
+        for (const item of profiles) {
+          if (!item || typeof item !== 'object') { skipped.push({ filename: '', reason: 'Invalid profile.' }); continue; }
+          const candidate = item as Record<string, unknown>;
+          const filename = typeof candidate.filename === 'string' ? candidate.filename.trim() : '';
+          const mimeType = typeof candidate.mime_type === 'string' ? candidate.mime_type : '';
+          const sizeBytes = Number(candidate.size_bytes ?? 0);
+          const fingerprint = typeof candidate.fingerprint === 'string' ? candidate.fingerprint.trim().toLowerCase() : '';
+          if (!filename || !['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(mimeType) || !Number.isFinite(sizeBytes) || sizeBytes <= 0 || !fingerprint) {
+            skipped.push({ filename, reason: 'Missing filename, supported MIME type, size or fingerprint.' });
+            continue;
+          }
+          const email = typeof candidate.email === 'string' && candidate.email.trim() ? candidate.email.trim().toLowerCase() : null;
+          const phone = typeof candidate.phone === 'string' && candidate.phone.trim() ? candidate.phone.trim() : null;
+          const duplicate = await continuitySql.query(`select id from public.continuity_resume_intake where file_fingerprint = $1 or ($2::text is not null and lower(email) = $2) or ($3::text is not null and phone = $3) limit 1`, [fingerprint, email, phone]);
+          if (duplicate.length) { skipped.push({ filename, reason: 'Duplicate email, phone or resume fingerprint.' }); continue; }
+          const rows = await continuitySql.query(`insert into public.continuity_resume_intake
+            (id,original_filename,mime_type,size_bytes,data_url,storage_key,storage_status,file_fingerprint,full_name,email,phone,location,job_titles,extraction_status,extraction_review_required,extraction_warnings,uploaded_by)
+            values ($1,$2,$3,$4,null,$5,'pending_external_storage',$6,$7,$8,$9,$10,$11,'profile_imported',true,$12,$13)
+            returning id,original_filename,size_bytes,full_name,email,phone,location,job_titles,storage_status,extraction_status,created_at`,
+            [continuityId(), filename, mimeType, sizeBytes, typeof candidate.storage_key === 'string' ? candidate.storage_key : null, fingerprint,
+              typeof candidate.full_name === 'string' ? candidate.full_name.trim() || null : null, email, phone,
+              typeof candidate.location === 'string' ? candidate.location.trim() || null : null,
+              typeof candidate.latest_designation === 'string' ? candidate.latest_designation.trim() || null : null,
+              JSON.stringify(['Profile imported; original resume storage is pending object-storage configuration.']), profile.id]);
+          imported.push(rows[0]);
+        }
+        return send(res, 201, { imported, skipped, imported_count: imported.length, skipped_count: skipped.length });
+      }
       if (resource === 'resume-profile' && req.method === 'PATCH') {
         const resumeId = typeof req.query.id === 'string' ? req.query.id : null;
         if (!resumeId) return send(res, 400, { error: 'Resume id is required.' });

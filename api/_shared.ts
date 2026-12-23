@@ -102,7 +102,10 @@ export async function ensureContinuityTables() {
       original_filename text not null,
       mime_type text not null,
       size_bytes integer not null,
-      data_url text not null,
+      data_url text,
+      storage_key text,
+      storage_status text not null default 'inline',
+      file_fingerprint text,
       full_name text,
       email text,
       phone text,
@@ -123,6 +126,9 @@ export async function ensureContinuityTables() {
     )`);
   await sql.query(`alter table public.continuity_resume_intake
     add column if not exists application_id uuid,
+    add column if not exists storage_key text,
+    add column if not exists storage_status text not null default 'inline',
+    add column if not exists file_fingerprint text,
     add column if not exists full_name text,
     add column if not exists email text,
     add column if not exists phone text,
@@ -135,6 +141,7 @@ export async function ensureContinuityTables() {
     add column if not exists certifications text,
     add column if not exists keywords text,
     add column if not exists extracted_text text`);
+  await sql.query(`create unique index if not exists continuity_resume_fingerprint_idx on public.continuity_resume_intake(file_fingerprint) where file_fingerprint is not null`);
   await sql.query(`create table if not exists public.continuity_chat_messages (
       id uuid primary key,
       sender_id uuid not null,
