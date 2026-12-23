@@ -45,20 +45,15 @@ fi
 sudo -u "$APP_USER" "$VENV_DIR/bin/python" -m pip install --no-cache-dir --upgrade pip
 sudo -u "$APP_USER" "$VENV_DIR/bin/pip" install --no-cache-dir -r "$REPO_DIR/backend/requirements.txt"
 
-sudo -u postgres psql -v ON_ERROR_STOP=1 \
-  --set=db_password="$POSTGRES_PASSWORD" <<'SQL'
-DO $$
-BEGIN
-  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'truhyre') THEN
-    CREATE ROLE truhyre LOGIN PASSWORD :'db_password';
-  ELSE
-    ALTER ROLE truhyre WITH LOGIN PASSWORD :'db_password';
-  END IF;
-END
-$$;
-SELECT 'CREATE DATABASE truhyre OWNER truhyre'
-WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'truhyre')\gexec
-SQL
+db_password_sql="${POSTGRES_PASSWORD//\'/\'\'}"
+if sudo -u postgres psql -tAc "select 1 from pg_roles where rolname = 'truhyre'" | grep -q 1; then
+  sudo -u postgres psql -v ON_ERROR_STOP=1 -c "alter role truhyre with login password '${db_password_sql}'"
+else
+  sudo -u postgres psql -v ON_ERROR_STOP=1 -c "create role truhyre login password '${db_password_sql}'"
+fi
+if ! sudo -u postgres psql -tAc "select 1 from pg_database where datname = 'truhyre'" | grep -q 1; then
+  sudo -u postgres createdb -O truhyre truhyre
+fi
 
 sudo install -d -o "$APP_USER" -g "$APP_USER" -m 0750 "$REPO_DIR/backend"
 sudo tee "$REPO_DIR/backend/.env" >/dev/null <<EOF
