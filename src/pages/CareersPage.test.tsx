@@ -67,4 +67,23 @@ describe('CareersPage', () => {
     expect(await screen.findByText('Resume upload failed.')).toBeInTheDocument();
     expect(mocks.submitCareerApplication).not.toHaveBeenCalled();
   });
+
+  it('submits continuity uploads that return a resume link without an Oracle candidate id', async () => {
+    mocks.fetchCareerRoles.mockResolvedValue({ roles: [role] });
+    mocks.uploadResume.mockResolvedValue({ url: 'data:application/pdf;base64,JVBERi0x', application_token: 'continuity-token' });
+    mocks.submitCareerApplication.mockResolvedValue({ application: { id: 'application-1' } });
+    render(<CareersPage />);
+
+    await screen.findByText('Recruiter');
+    fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Continuity Candidate' } });
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'continuity@example.test' } });
+    fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '+1 555 0101' } });
+    fireEvent.change(screen.getByLabelText('Resume'), { target: { files: [new File(['%PDF-1.7'], 'resume.pdf', { type: 'application/pdf' })] } });
+    fireEvent.submit(screen.getByRole('button', { name: 'Submit application' }).closest('form')!);
+
+    await waitFor(() => expect(mocks.submitCareerApplication).toHaveBeenCalledWith(expect.objectContaining({
+      candidate_name: 'Continuity Candidate', resume_url: 'data:application/pdf;base64,JVBERi0x', application_token: 'continuity-token',
+    })));
+    expect(mocks.submitCareerApplication.mock.calls[0][0]).not.toHaveProperty('candidate_id');
+  });
 });
