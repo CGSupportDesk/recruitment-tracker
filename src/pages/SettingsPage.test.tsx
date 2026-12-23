@@ -51,6 +51,7 @@ describe('SettingsPage admin controls', () => {
     expect(screen.getByText('Potentially stale')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Delete Admin User' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Delete Recruiter User' })).toBeEnabled();
+    expect(screen.getByLabelText('New password for Recruiter User')).toHaveAttribute('autocomplete', 'new-password');
 
     fireEvent.change(screen.getByLabelText('New password for Recruiter User'), { target: { value: 'admin-set-password' } });
     fireEvent.click(screen.getByRole('button', { name: 'Save password for Recruiter User' }));
@@ -74,6 +75,7 @@ describe('SettingsPage admin controls', () => {
 
     expect(await screen.findByText('Recruiter User')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Edit Recruiter User' }));
+    expect(screen.getByLabelText('Edit password for Recruiter User')).toHaveAttribute('autocomplete', 'new-password');
     fireEvent.change(screen.getByLabelText('Edit full name for Recruiter User'), { target: { value: 'Updated Recruiter' } });
     fireEvent.change(screen.getByLabelText('Edit username for Recruiter User'), { target: { value: 'updated.recruiter' } });
     fireEvent.change(screen.getByLabelText('Edit access level for Recruiter User'), { target: { value: 'hr_lead' } });
