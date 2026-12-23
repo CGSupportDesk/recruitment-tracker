@@ -104,4 +104,13 @@ describe('legacy schema compatibility', () => {
     expect(source).toContain("resource === 'resume-retry'");
     expect(source).toContain('extractResumeProfile(existing[0].data_url, existing[0].mime_type)');
   });
+
+  it('includes extracted resume profiles in continuity matching with explainable components', () => {
+    const source = readFileSync(resolve(process.cwd(), 'api/data.ts'), 'utf8');
+
+    expect(source).toContain('from public.continuity_resume_intake');
+    expect(source).toContain('requiredExperience');
+    expect(source).toContain('matchedQualifications');
+    expect(source).toContain('source: candidate.source');
+  });
 });

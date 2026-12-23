@@ -315,6 +315,7 @@ Last verified in this session:
 - Career portal submissions now create a linked continuity resume profile from the uploaded data URL; extraction failures do not reject the application and are marked for HR review. Full frontend suite now passes 97 tests.
 - Added continuity resume retry processing and routed the fallback client to it; full frontend suite passes 98 tests and backend suite passes 200 tests.
 - Public careers listings now expose the configured role skills and qualifications, while retaining the `Confidential client` privacy boundary.
+- Continuity matching now searches both application records and completed extracted resumes, with explainable component scoring and source/resume linkage. Full frontend suite passes 99 tests; backend suite passes 200 tests.
 
 - Restored the existing Neon/Vercel API as an explicit continuity fallback while Oracle VM deployment is blocked by the 1 GB guest repeatedly becoming unresponsive during container-runtime installation. Added the `DISABLE_LEGACY_VERCEL_API=1` retirement switch; local frontend tests (88), lint and production build pass.
 - Live smoke after Vercel rollout: `truhyre.theclosinggap.net` and `careers.theclosinggap.net` return HTTP 200; `/api/health` and public `/api/careers` return 200; protected `/api/data` returns 401 without a session; unsupported upload methods return 405. Oracle remains intentionally unclaimed as live until its guest runtime and readiness checks pass.

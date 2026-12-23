@@ -303,3 +303,4 @@
 - Linked careers portal applications to the continuity resume profile pipeline, preserving the application id, extracted profile and duplicate-profile review warning.
 - Added a Neon continuity retry endpoint for failed resume extraction so the Resume Database retry action works before Oracle cutover.
 - Restored public careers role skills and qualifications while continuing to hide client identity.
+- Upgraded continuity job matching to include extracted resume profiles and explainable skill, title, experience, location, qualification and missing-skill components.

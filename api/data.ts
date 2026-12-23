@@ -235,21 +235,45 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         const roleRows = await sql.query('select job_title,job_location,experience_required,required_skills,qualifications from public.roles where id = $1 limit 1', [roleId]);
         if (!roleRows.length) return send(res, 404, { error: 'Role not found.' });
         const roleRow = roleRows[0];
-        const candidates = profile.role === 'hr_executive'
+        const submissionRows = profile.role === 'hr_executive'
           ? await sql.query('select id,candidate_name,candidate_email,candidate_phone,interview_comments,remarks,assigned_to,status from public.candidate_submissions where assigned_to = $1', [profile.id])
           : await sql.query('select id,candidate_name,candidate_email,candidate_phone,interview_comments,remarks,assigned_to,status from public.candidate_submissions');
+        const resumeRows = profile.role === 'hr_executive'
+          ? await continuitySql.query('select r.id as resume_id,r.full_name,r.email,r.phone,r.location,r.skills,r.experience_years,r.job_titles,r.previous_companies,r.education,r.certifications,r.keywords,r.application_id from public.continuity_resume_intake r join public.candidate_submissions c on c.id = r.application_id where c.assigned_to = $1 and r.extraction_status = \'complete\'', [profile.id])
+          : await continuitySql.query('select id as resume_id,full_name,email,phone,location,skills,experience_years,job_titles,previous_companies,education,certifications,keywords,application_id from public.continuity_resume_intake where extraction_status = \'complete\'');
+        const candidates = [
+          ...submissionRows.map((candidate) => ({ id: String(candidate.id), candidate_name: candidate.candidate_name, candidate_email: candidate.candidate_email, candidate_phone: candidate.candidate_phone, location: null, skills: null, experience_years: null, job_titles: null, previous_companies: null, education: null, certifications: null, keywords: [candidate.interview_comments, candidate.remarks].filter(Boolean).join(' '), source: 'application', resume_id: null })),
+          ...resumeRows.map((candidate) => ({ id: String(candidate.resume_id), candidate_name: candidate.full_name, candidate_email: candidate.email, candidate_phone: candidate.phone, location: candidate.location, skills: candidate.skills, experience_years: candidate.experience_years, job_titles: candidate.job_titles, previous_companies: candidate.previous_companies, education: candidate.education, certifications: candidate.certifications, keywords: candidate.keywords, source: 'resume', resume_id: String(candidate.resume_id) })),
+        ];
         const requiredSkills = String(roleRow.required_skills ?? '').split(/[,;|]/).map((item) => item.trim()).filter(Boolean);
+        const requiredQualifications = String(roleRow.qualifications ?? '').split(/[,;|]/).map((item) => item.trim()).filter(Boolean);
         const title = String(roleRow.job_title ?? '').toLowerCase();
+        const requiredExperience = Number(String(roleRow.experience_required ?? '').match(/\d+/)?.[0] ?? 0);
+        const roleLocation = String(roleRow.job_location ?? '').trim().toLowerCase();
         const matches = candidates.map((candidate) => {
-          const text = [candidate.candidate_name,candidate.candidate_email,candidate.candidate_phone,candidate.interview_comments,candidate.remarks].filter(Boolean).join(' ').toLowerCase();
+          const text = [candidate.candidate_name,candidate.candidate_email,candidate.candidate_phone,candidate.location,candidate.skills,candidate.job_titles,candidate.previous_companies,candidate.education,candidate.certifications,candidate.keywords].filter(Boolean).join(' ').toLowerCase();
           const matchedSkills = requiredSkills.filter((skill) => text.includes(skill.toLowerCase()));
           const missingSkills = requiredSkills.filter((skill) => !matchedSkills.includes(skill));
-          const titleMatched = title && text.includes(title);
-          const score = requiredSkills.length ? Math.round((matchedSkills.length / requiredSkills.length) * 80 + (titleMatched ? 20 : 0)) : (titleMatched ? 20 : 0);
+          const titleMatched = Boolean(title && (String(candidate.job_titles ?? '').toLowerCase().includes(title) || text.includes(title)));
+          const experienceMatched = requiredExperience > 0 && Number(candidate.experience_years ?? 0) >= requiredExperience;
+          const locationMatched = Boolean(roleLocation && candidate.location && (String(candidate.location).toLowerCase().includes(roleLocation) || roleLocation.includes(String(candidate.location).toLowerCase())));
+          const matchedQualifications = requiredQualifications.filter((qualification) => text.includes(qualification.toLowerCase()));
+          const qualificationMatched = requiredQualifications.length > 0 && matchedQualifications.length > 0;
+          const components = {
+            skills: requiredSkills.length ? Math.round((matchedSkills.length / requiredSkills.length) * 50) : 0,
+            title: titleMatched ? 15 : 0,
+            experience: requiredExperience > 0 && experienceMatched ? 15 : 0,
+            location: roleLocation && locationMatched ? 10 : 0,
+            qualifications: requiredQualifications.length ? Math.round((matchedQualifications.length / requiredQualifications.length) * 10) : 0,
+          };
+          const score = Object.values(components).reduce((total, value) => total + value, 0);
           const reasons = matchedSkills.length ? [`Matched skills: ${matchedSkills.join(', ')}`] : ['No required skills found in the available candidate fields.'];
           if (titleMatched) reasons.push('Candidate text includes the role title.');
-          reasons.push('Experience, location and qualifications were not available in continuity data.');
-          return { candidate_id: String(candidate.id), candidate_name: candidate.candidate_name ?? null, score, components: { skills: requiredSkills.length ? Math.round((matchedSkills.length / requiredSkills.length) * 80) : 0, title: titleMatched ? 20 : 0, experience: 0, location: 0, qualifications: 0 }, matched_skills: matchedSkills, missing_skills: missingSkills, reasons, availability: null };
+          if (experienceMatched) reasons.push(`Experience meets the ${requiredExperience}+ year requirement.`);
+          if (locationMatched) reasons.push('Candidate location matches the role location.');
+          if (qualificationMatched) reasons.push(`Matched qualifications: ${matchedQualifications.join(', ')}`);
+          if (missingSkills.length) reasons.push(`Missing skills: ${missingSkills.join(', ')}`);
+          return { candidate_id: String(candidate.id), candidate_name: candidate.candidate_name ?? null, score, components, matched_skills: matchedSkills, missing_skills: missingSkills, reasons, availability: null, source: candidate.source, resume_id: candidate.resume_id };
         }).sort((a,b) => b.score - a.score || String(a.candidate_name ?? '').localeCompare(String(b.candidate_name ?? '')));
         return send(res, 200, matches);
       }
