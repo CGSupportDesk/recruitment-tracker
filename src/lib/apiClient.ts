@@ -414,6 +414,7 @@ export interface OracleNotification {
 }
 
 export async function fetchNotifications() {
+  if (!usesOracleApi) return { notifications: [], count: 0 };
   return apiFetch<{ notifications: OracleNotification[]; count: number }>('/api/v1/notifications');
 }
 

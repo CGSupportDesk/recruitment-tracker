@@ -168,7 +168,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
             <div className="rounded-lg bg-slate-950 p-4 font-mono text-xs text-white">VITE_API_BASE_URL=https://api.theclosinggap.net</div>
             <p>The browser receives only the HTTPS API origin; database credentials and private resume storage never belong in Vercel or the frontend bundle.</p>
           </> : <>
-            <p>Local development is using the legacy-compatible API fallback. Configure the Oracle API origin before any hosted deployment.</p>
+            <p>The hosted app is using the continuity Neon API while the Oracle API is being recovered. Keep this mode temporary and switch to the Oracle origin after its readiness check passes.</p>
             <div className="rounded-lg bg-slate-950 p-4 font-mono text-xs text-white">VITE_API_BASE_URL=https://api.theclosinggap.net</div>
             <p>Never put database connection strings or JWT secrets in browser-exposed variables.</p>
           </>}
