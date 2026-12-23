@@ -1618,24 +1618,29 @@ def serialize_presence(user: StaffUser, presence: StaffPresence | None, now: dat
 
 
 @app.post('/api/v1/presence')
-async def heartbeat_presence(claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, bool]:
+async def heartbeat_presence(payload: dict[str, object] | None = None, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, bool]:
     user_id = UUID(claims['id'])
     now = datetime.now(timezone.utc)
+    # The browser sends active=false when the page is visible but has had no
+    # recent interaction. That keeps platform minutes honest without needing a
+    # desktop agent or counting an abandoned tab as work time.
+    active = not payload or payload.get('active') is not False
     presence = await db.get(StaffPresence, user_id)
     if presence is None:
-        presence = StaffPresence(user_id=user_id, status='available', last_seen_at=now, active_seconds_today=0, active_date=now.date())
+        presence = StaffPresence(user_id=user_id, status='available', last_seen_at=now if active else None, active_seconds_today=0, active_date=now.date())
         db.add(presence)
     else:
         previous_seen = presence.last_seen_at
-        if presence.active_date != now.date():
+        if active and presence.active_date != now.date():
             presence.active_seconds_today = 0
             presence.active_date = now.date()
-        elif previous_seen is not None:
+        elif active and previous_seen is not None:
             elapsed = max(0, min(60, int((now - previous_seen).total_seconds())))
             presence.active_seconds_today += elapsed
-        if presence.status != 'ooo':
+        if active and presence.status != 'ooo':
             presence.status = 'available'
-        presence.last_seen_at = now
+        if active:
+            presence.last_seen_at = now
         presence.updated_at = now
     await db.commit()
     return {'ok': True}

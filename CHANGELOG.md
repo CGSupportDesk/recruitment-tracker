@@ -293,3 +293,4 @@
 - Added admin-only Team availability monitoring with Available, Away and OOO states, five-minute inactivity detection, platform-active minutes, and a clear browser limitation for laptop-wide usage.
 - Added authenticated presence heartbeats for the Neon continuity API and Oracle API, including daily active-time rollover and admin status overrides.
 - Added migration `023_staff_presence.sql` for Oracle PostgreSQL and expanded frontend/backend regression coverage.
+- Improved presence accuracy: active minutes now require recent visible-page interaction, while inactive/background tabs stop advancing time and become Away after the five-minute threshold.

@@ -77,4 +77,4 @@ These checks are also defined in `.github/workflows/ci.yml` and run on pushes an
 - Responsive smoke at mobile, tablet and desktop widths.
 - Keyboard navigation and accessible labels for all critical forms.
 - Attendance and client-submission controls have explicit accessible names; authenticated keyboard traversal remains part of staging E2E QA.
-- Presence QA: frontend lint, production build, and 90 frontend tests pass; backend suite passes 198 tests. The live smoke check will confirm the admin presence endpoint and Settings panel after Vercel rollout.
+- Presence QA: frontend lint, production build, and 91 frontend tests pass; backend suite passes 198 tests. The live smoke check will confirm the admin presence endpoint and Settings panel after Vercel rollout.

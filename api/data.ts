@@ -173,12 +173,15 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       }
       if (resource === 'presence') {
         if (req.method === 'POST') {
+          const body = readBody<Record<string, unknown>>(req);
+          const isActive = body.active !== false;
           await continuitySql.query(`insert into public.continuity_presence (user_id,status,last_seen_at,active_seconds_today,active_date)
-            values ($1,'available',now(),0,current_date)
+            values ($1,'available',case when $2::boolean then now() else null end,0,current_date)
             on conflict (user_id) do update set
-              status = case when continuity_presence.status = 'ooo' then 'ooo' else 'available' end,
-              active_seconds_today = case when continuity_presence.active_date = current_date then continuity_presence.active_seconds_today + least(greatest(coalesce(extract(epoch from (now() - continuity_presence.last_seen_at))::int, 0), 0), 60) else 0 end,
-              active_date = current_date, last_seen_at = now(), updated_at = now()`, [profile.id]);
+              status = case when $2::boolean and continuity_presence.status <> 'ooo' then 'available' else continuity_presence.status end,
+              active_seconds_today = case when $2::boolean and continuity_presence.active_date = current_date then continuity_presence.active_seconds_today + least(greatest(coalesce(extract(epoch from (now() - continuity_presence.last_seen_at))::int, 0), 0), 60) when $2::boolean then 0 else continuity_presence.active_seconds_today end,
+              active_date = case when $2::boolean then current_date else continuity_presence.active_date end,
+              last_seen_at = case when $2::boolean then now() else continuity_presence.last_seen_at end, updated_at = now()`, [profile.id, isActive]);
           return send(res, 200, { ok: true });
         }
         if (profile.role !== 'admin') return send(res, 403, { error: 'Admin access required.' });

@@ -554,8 +554,8 @@ export interface PresenceRecord {
   laptop_tracking_available: boolean;
 }
 
-export async function sendPresenceHeartbeat() {
-  return apiFetch<{ ok: boolean }>(usesOracleApi ? '/api/v1/presence' : '/api/data?resource=presence', { method: 'POST' });
+export async function sendPresenceHeartbeat(active = true) {
+  return apiFetch<{ ok: boolean }>(usesOracleApi ? '/api/v1/presence' : '/api/data?resource=presence', { method: 'POST', body: JSON.stringify({ active }) });
 }
 
 export async function fetchPresence() {

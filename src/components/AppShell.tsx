@@ -50,6 +50,10 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
   useEffect(() => {
     if (!profile) return undefined;
     let active = true;
+    let lastUserActivityAt = Date.now();
+    const markUserActivity = () => { lastUserActivityAt = Date.now(); };
+    const activityEvents: Array<keyof WindowEventMap> = ['pointerdown', 'keydown', 'touchstart', 'focus'];
+    activityEvents.forEach((eventName) => window.addEventListener(eventName, markUserActivity, { passive: true }));
     const load = () => void fetchNotifications()
       .then((result) => { if (active) { setNotifications(result.notifications); setNotificationError(null); } })
       .catch(() => { if (active) { setNotifications([]); setNotificationError('Unable to load notifications. Try again shortly.'); } });
@@ -58,10 +62,13 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
     loadChat();
     const interval = window.setInterval(load, 60_000);
     const chatInterval = window.setInterval(loadChat, 15_000);
-    const heartbeat = () => void sendPresenceHeartbeat().catch(() => undefined);
+    const heartbeat = () => {
+      const isActive = document.visibilityState === 'visible' && Date.now() - lastUserActivityAt < 90_000;
+      void sendPresenceHeartbeat(isActive).catch(() => undefined);
+    };
     heartbeat();
     const heartbeatInterval = window.setInterval(heartbeat, 30_000);
-    return () => { active = false; window.clearInterval(interval); window.clearInterval(chatInterval); window.clearInterval(heartbeatInterval); };
+    return () => { active = false; activityEvents.forEach((eventName) => window.removeEventListener(eventName, markUserActivity)); window.clearInterval(interval); window.clearInterval(chatInterval); window.clearInterval(heartbeatInterval); };
   }, [profile]);
 
   return (
