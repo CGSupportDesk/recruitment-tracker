@@ -6,7 +6,7 @@
 - Oracle is the live API authority at `https://api.theclosinggap.net`. Public `/ready` returns HTTP 200 with PostgreSQL, migrations, Redis and resume storage healthy; API and worker services are active on the VM.
 - Oracle live checkout is `858aebb`, which includes the tested Briefcase AI resilience fix. Authenticated AI assistance returns Groq output when Groq permits the Oracle egress and a clearly labeled `local-fallback` result when Groq returns Cloudflare 403/1010.
 - Live Oracle smoke passed for authentication, user management, clients, roles, candidate search, tasks, communications, notifications, chat, presence and both command-centre endpoints. Duplicate usernames are rejected with HTTP 409.
-- Current local QA baseline: 210 backend tests passed, 109 frontend tests passed, ESLint passed, production Vite build passed, and `npm audit --audit-level=high` found zero vulnerabilities.
+- Current local QA baseline: 210 backend tests passed, 111 frontend tests passed, ESLint passed, production Vite build passed, and `npm audit --audit-level=high` found zero vulnerabilities.
 - `truhyre.theclosinggap.net` still serves the older Vercel/Neon continuity deployment. The authenticated Vercel account does not list the old project; importing `CGSupportDesk/recruitment-tracker` into a replacement project is prepared but paused at Vercel email verification. No Vercel production cutover is claimed.
 - Groq API keys remain server-side only. Both-key failover is implemented; Groq’s rejection of the Oracle IP is documented as an external provider restriction.
 
