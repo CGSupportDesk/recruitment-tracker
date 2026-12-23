@@ -1,4 +1,4 @@
-import { Activity, BriefcaseBusiness, CheckCircle2, Clock, Users, type LucideIcon } from 'lucide-react';
+import { Activity, ArrowUpRight, BriefcaseBusiness, CheckCircle2, Clock, Plus, Search, Users, type LucideIcon } from 'lucide-react';
 import {
   Bar,
   BarChart,
@@ -25,16 +25,24 @@ interface DashboardProps {
   candidates: CandidateSubmission[];
 }
 
-function KpiCard({ label, value, detail, icon: Icon }: { label: string; value: string | number; detail: string; icon: typeof Users }) {
+type KpiTone = 'red' | 'violet' | 'amber';
+
+function KpiCard({ label, value, detail, icon: Icon, tone }: { label: string; value: string | number; detail: string; icon: typeof Users; tone: KpiTone }) {
+  const tones: Record<KpiTone, string> = {
+    red: 'from-brand-800/95 via-brand-700/90 to-rose-700/90',
+    violet: 'from-violet-950/95 via-violet-800/90 to-fuchsia-700/90',
+    amber: 'from-slate-950/95 via-slate-800/90 to-amber-800/90',
+  };
   return (
-    <div className="rounded-lg bg-brand-900/35 p-6 text-white shadow-lift backdrop-blur">
+    <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${tones[tone]} p-6 text-white shadow-lift backdrop-blur`}>
+      <div className="pointer-events-none absolute -right-8 -top-10 h-32 w-32 rounded-full bg-white/10 blur-xl" />
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-xs font-medium text-white/65">{label}</p>
           <div className="mt-3 text-3xl font-light">{value}</div>
           <p className="mt-2 text-xs text-white/55">{detail}</p>
         </div>
-        <Icon className="text-white/45" size={24} />
+        <div className="rounded-xl bg-white/15 p-2.5 text-white/80"><Icon size={21} /></div>
       </div>
     </div>
   );
@@ -68,14 +76,17 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
     value: roles.filter((role) => role.role_status === status).length,
   }));
   const candidatesByStatus = [
-    { name: 'Pending', value: candidateCounts.pending, color: '#d97706' },
-    { name: 'Selected', value: candidateCounts.selected, color: '#059669' },
-    { name: 'Rejected', value: candidateCounts.rejected, color: '#d01d24' },
+    { name: 'Pending', value: candidateCounts.pending, color: '#f59e0b' },
+    { name: 'Selected', value: candidateCounts.selected, color: '#0f9f8f' },
+    { name: 'Rejected', value: candidateCounts.rejected, color: '#e11d48' },
   ];
-  const agingDistribution = ['Fresh', 'Monitor', 'Attention', 'Critical'].map((label) => ({
+  const agingDistribution = ['Fresh', 'Monitor', 'Attention', 'Critical'].map((label, index) => ({
     name: label,
     value: activeRoles.filter((role) => agingBand(roleAging(role)).label === label).length,
+    color: ['#0ea5e9', '#7c3aed', '#f59e0b', '#e11d48'][index],
   }));
+  const roleStatusColors = ['#0ea5e9', '#7c3aed', '#f59e0b', '#0f9f8f', '#64748b', '#e11d48'];
+  const rolesByStatusWithColor = rolesByStatus.map((item, index) => ({ ...item, color: roleStatusColors[index] }));
 
   const monthly = Array.from(
     [...roles.map((role) => role.role_received_date), ...candidates.map((candidate) => candidate.date_shared)]
@@ -95,27 +106,40 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
   const oldestActive = [...activeRoles].sort((a, b) => roleAging(b) - roleAging(a)).slice(0, 5);
   const recentCandidates = candidates.slice(0, 5);
   const recentRoles = roles.slice(0, 5);
-  const secondaryMetrics: Array<{ label: string; value: number; icon: LucideIcon }> = [
-    { label: 'Total Clients', value: clients.length, icon: Users },
-    { label: 'Active Clients', value: clients.filter((client) => client.client_status === 'Active').length, icon: CheckCircle2 },
-    { label: 'Total Roles', value: roles.length, icon: BriefcaseBusiness },
-    { label: 'Selected Candidates', value: candidateCounts.selected, icon: Activity },
+  const secondaryMetrics: Array<{ label: string; value: number; icon: LucideIcon; color: string }> = [
+    { label: 'Total Clients', value: clients.length, icon: Users, color: 'text-sky-600 bg-sky-50' },
+    { label: 'Active Clients', value: clients.filter((client) => client.client_status === 'Active').length, icon: CheckCircle2, color: 'text-emerald-600 bg-emerald-50' },
+    { label: 'Total Roles', value: roles.length, icon: BriefcaseBusiness, color: 'text-violet-600 bg-violet-50' },
+    { label: 'Selected Candidates', value: candidateCounts.selected, icon: Activity, color: 'text-amber-600 bg-amber-50' },
   ];
 
   return (
     <div className="space-y-6">
-      <section className="grid gap-5 xl:grid-cols-3">
-        <KpiCard label="Active Roles" value={activeRoles.length} detail={`${filledRoles.length} filled roles`} icon={BriefcaseBusiness} />
-        <KpiCard label="Total Candidates Shared" value={candidateCounts.total} detail={`${candidateCounts.pending} pending feedback`} icon={Users} />
-        <KpiCard label="Average Active Aging" value={`${averageAging}d`} detail={`${activeRoleStatuses.join(', ')} roles`} icon={Clock} />
+      <section className="grid gap-5 md:grid-cols-3">
+        <KpiCard label="Active Roles" value={activeRoles.length} detail={`${filledRoles.length} filled roles`} icon={BriefcaseBusiness} tone="red" />
+        <KpiCard label="Total Candidates Shared" value={candidateCounts.total} detail={`${candidateCounts.pending} pending feedback`} icon={Users} tone="violet" />
+        <KpiCard label="Average Active Aging" value={`${averageAging}d`} detail={`${activeRoleStatuses.join(', ')} roles`} icon={Clock} tone="amber" />
+      </section>
+
+      <section className="glass-panel flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="eyebrow">Move work forward</p>
+          <p className="mt-1 text-sm font-semibold text-ink">Start with the actions you use most.</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <a className="quick-action" href="/roles"><Plus size={14} className="text-brand-600" />Create role<ArrowUpRight size={13} className="text-slate-400" /></a>
+          <a className="quick-action" href="/candidates"><Users size={14} className="text-violet-600" />Review candidates<ArrowUpRight size={13} className="text-slate-400" /></a>
+          <a className="quick-action" href="/resume-database"><Search size={14} className="text-sky-600" />Search resumes<ArrowUpRight size={13} className="text-slate-400" /></a>
+          <a className="quick-action" href="/command-centre"><Clock size={14} className="text-amber-600" />Open My Day<ArrowUpRight size={13} className="text-slate-400" /></a>
+        </div>
       </section>
 
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        {secondaryMetrics.map(({ label, value, icon: Icon }) => (
-          <div key={label} className="glass-panel p-5">
+        {secondaryMetrics.map(({ label, value, icon: Icon, color }) => (
+          <div key={label} className="glass-panel border-l-4 border-l-slate-200 p-5">
             <div className="flex items-center justify-between">
               <p className="text-sm font-medium text-slate-500">{label}</p>
-              <Icon className="text-brand-600" size={18} />
+              <div className={`rounded-xl p-2 ${color}`}><Icon size={18} /></div>
             </div>
             <div className="mt-3 text-2xl font-semibold">{value}</div>
           </div>
@@ -178,13 +202,14 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
                 <XAxis dataKey="name" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} />
                 <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
                 <Tooltip />
-                <Bar dataKey="value" fill="#d01d24" radius={[6, 6, 0, 0]}>
+              <Bar dataKey="value" radius={[6, 6, 0, 0]}>
+                {rolesByStatusWithColor.map((entry) => <Cell key={entry.name} fill={entry.color} />)}
                   <LabelList dataKey="value" position="top" fill="#151922" fontSize={11} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer> : <ChartEmptyState message="No role status data yet" />}
           </div>
-          <ChartValueSummary items={rolesByStatus} />
+          <ChartValueSummary items={rolesByStatusWithColor} />
         </div>
         <div className="glass-panel p-5">
           <h2 className="mb-4 font-semibold">Role Aging Distribution</h2>
@@ -195,7 +220,8 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
                 <XAxis dataKey="name" tickLine={false} axisLine={false} />
                 <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
                 <Tooltip />
-                <Bar dataKey="value" fill="#151922" radius={[6, 6, 0, 0]}>
+              <Bar dataKey="value" radius={[6, 6, 0, 0]}>
+                {agingDistribution.map((entry) => <Cell key={entry.name} fill={entry.color} />)}
                   <LabelList dataKey="value" position="top" fill="#151922" fontSize={11} />
                 </Bar>
               </BarChart>
