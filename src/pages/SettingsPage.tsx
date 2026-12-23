@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Edit3, KeyRound, LogOut, Save, ShieldCheck, Trash2, UserPlus, X } from 'lucide-react';
+import { AdminPresencePanel } from '../components/AdminPresencePanel';
 import { createUser, deleteUser, fetchRetentionAudit, fetchUsers, logout, type AuthProfile, type ManagedUser, type RetentionAudit, updateUser, updateUserPassword, usesOracleApi } from '../lib/apiClient';
 
 interface SettingsPageProps {
@@ -160,6 +161,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
           <p className="mt-4 text-sm text-slate-500">Status: review only. Automated deletion or anonymization is disabled until an approved retention and legal-hold policy exists.</p>
         </section>
       )}
+      {profile?.role === 'admin' && <AdminPresencePanel />}
       <section className="glass-panel p-6">
         <h2 className="font-semibold">Deployment</h2>
         <div className="mt-4 space-y-4 text-sm leading-6 text-slate-600">

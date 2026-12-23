@@ -18,7 +18,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { fetchChat, fetchNotifications, type AuthProfile, type OracleNotification } from '../lib/apiClient';
+import { fetchChat, fetchNotifications, sendPresenceHeartbeat, type AuthProfile, type OracleNotification } from '../lib/apiClient';
 import { navigationForRole } from './navigation';
 import { TeamChat } from './TeamChat';
 
@@ -58,7 +58,10 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
     loadChat();
     const interval = window.setInterval(load, 60_000);
     const chatInterval = window.setInterval(loadChat, 15_000);
-    return () => { active = false; window.clearInterval(interval); window.clearInterval(chatInterval); };
+    const heartbeat = () => void sendPresenceHeartbeat().catch(() => undefined);
+    heartbeat();
+    const heartbeatInterval = window.setInterval(heartbeat, 30_000);
+    return () => { active = false; window.clearInterval(interval); window.clearInterval(chatInterval); window.clearInterval(heartbeatInterval); };
   }, [profile]);
 
   return (

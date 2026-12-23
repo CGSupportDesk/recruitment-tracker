@@ -1,12 +1,13 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SettingsPage } from './SettingsPage';
 import type { AuthProfile, ManagedUser } from '../lib/apiClient';
 
 const mocks = vi.hoisted(() => ({
   fetchUsers: vi.fn(),
   fetchRetentionAudit: vi.fn(),
+  fetchPresence: vi.fn(),
   updateUser: vi.fn(),
   updateUserPassword: vi.fn(),
 }));
@@ -16,6 +17,7 @@ vi.mock('../lib/apiClient', () => ({
   deleteUser: vi.fn(),
   fetchUsers: mocks.fetchUsers,
   fetchRetentionAudit: mocks.fetchRetentionAudit,
+  fetchPresence: mocks.fetchPresence,
   logout: vi.fn(),
   updateUser: mocks.updateUser,
   updateUserPassword: mocks.updateUserPassword,
@@ -32,6 +34,10 @@ describe('SettingsPage admin controls', () => {
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();
+  });
+
+  beforeEach(() => {
+    mocks.fetchPresence.mockResolvedValue({ users: [] });
   });
 
   it('prevents self-delete while allowing admin password updates for managed users', async () => {

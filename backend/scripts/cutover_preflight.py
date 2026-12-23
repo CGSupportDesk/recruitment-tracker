@@ -28,6 +28,7 @@ TARGET_TABLES = (
     'placements',
     'chat_messages',
     'chat_reads',
+    'staff_presence',
     'audit_events',
     'schema_migrations',
 )

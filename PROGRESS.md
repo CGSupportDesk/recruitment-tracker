@@ -301,6 +301,8 @@ Last verified in this session:
 
 ## Latest commits
 
+- Added admin-only team presence tracking: users send a 30-second heartbeat while signed in; the Admin Settings screen shows effective Available/Away/OOO state, last seen time and platform-active minutes for the current day. Away is derived after five minutes without a heartbeat. Laptop-wide usage is deliberately reported as unavailable because a browser cannot measure other laptop applications. Neon continuity and Oracle API contracts are implemented; Oracle migration `023_staff_presence.sql` is pending application on the Oracle host.
+
 - Restored the existing Neon/Vercel API as an explicit continuity fallback while Oracle VM deployment is blocked by the 1 GB guest repeatedly becoming unresponsive during container-runtime installation. Added the `DISABLE_LEGACY_VERCEL_API=1` retirement switch; local frontend tests (88), lint and production build pass.
 - Live smoke after Vercel rollout: `truhyre.theclosinggap.net` and `careers.theclosinggap.net` return HTTP 200; `/api/health` and public `/api/careers` return 200; protected `/api/data` returns 401 without a session; unsupported upload methods return 405. Oracle remains intentionally unclaimed as live until its guest runtime and readiness checks pass.
 

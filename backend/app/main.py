@@ -24,7 +24,7 @@ from sqlalchemy.orm import selectinload
 
 from .config import get_settings
 from .db import get_db, session_factory
-from .models import Application, AuditEvent, Candidate, CandidateEvent, ChatMessage, ChatRead, Client, ClientSubmission, Communication, Placement, RecruiterTask, Resume, Role, StaffAttendance, StaffUser
+from .models import Application, AuditEvent, Candidate, CandidateEvent, ChatMessage, ChatRead, Client, ClientSubmission, Communication, Placement, RecruiterTask, Resume, Role, StaffAttendance, StaffPresence, StaffUser
 from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceBatch, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ChatMessageCreate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, ManualApplicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffUserCreate, StaffUserUpdate, TaskCreate, TaskUpdate
 from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_communication_scope, restrict_role_scope, restrict_task_scope
 from .services.csv_import import parse_candidate_csv
@@ -1591,6 +1591,83 @@ async def mark_chat_read(claims: dict = Depends(require_hr), db: AsyncSession = 
         db.add(ChatRead(user_id=user_id, last_read_at=datetime.now(timezone.utc)))
     await db.commit()
     return {'read': True}
+
+
+def serialize_presence(user: StaffUser, presence: StaffPresence | None, now: datetime) -> dict[str, object]:
+    last_seen = presence.last_seen_at if presence else None
+    status = presence.status if presence else 'available'
+    if status == 'ooo':
+        effective_status = 'ooo'
+    elif last_seen is None or last_seen < now - timedelta(minutes=5):
+        effective_status = 'away'
+    else:
+        effective_status = 'available'
+    active_seconds = presence.active_seconds_today if presence and presence.active_date == now.date() else 0
+    return {
+        'id': user.id,
+        'username': user.username,
+        'full_name': user.full_name,
+        'role': user.role,
+        'status': status,
+        'effective_status': effective_status,
+        'last_seen_at': last_seen,
+        'platform_minutes_today': active_seconds // 60,
+        'laptop_minutes_today': None,
+        'laptop_tracking_available': False,
+    }
+
+
+@app.post('/api/v1/presence')
+async def heartbeat_presence(claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, bool]:
+    user_id = UUID(claims['id'])
+    now = datetime.now(timezone.utc)
+    presence = await db.get(StaffPresence, user_id)
+    if presence is None:
+        presence = StaffPresence(user_id=user_id, status='available', last_seen_at=now, active_seconds_today=0, active_date=now.date())
+        db.add(presence)
+    else:
+        previous_seen = presence.last_seen_at
+        if presence.active_date != now.date():
+            presence.active_seconds_today = 0
+            presence.active_date = now.date()
+        elif previous_seen is not None:
+            elapsed = max(0, min(60, int((now - previous_seen).total_seconds())))
+            presence.active_seconds_today += elapsed
+        if presence.status != 'ooo':
+            presence.status = 'available'
+        presence.last_seen_at = now
+        presence.updated_at = now
+    await db.commit()
+    return {'ok': True}
+
+
+@app.get('/api/v1/presence')
+async def list_presence(claims: dict = Depends(require_admin), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    now = datetime.now(timezone.utc)
+    rows = (await db.execute(select(StaffUser, StaffPresence).outerjoin(StaffPresence, StaffPresence.user_id == StaffUser.id).order_by(StaffUser.full_name.asc()))).all()
+    return {'users': [serialize_presence(user, presence, now) for user, presence in rows]}
+
+
+@app.patch('/api/v1/presence/{user_id}')
+async def update_presence(user_id: UUID, payload: dict[str, str], claims: dict = Depends(require_admin), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    status = payload.get('status')
+    if status not in {'available', 'away', 'ooo'}:
+        raise HTTPException(status_code=400, detail='Status must be available, away or ooo.')
+    user = await db.get(StaffUser, user_id)
+    if user is None:
+        raise HTTPException(status_code=404, detail='User not found.')
+    now = datetime.now(timezone.utc)
+    presence = await db.get(StaffPresence, user_id)
+    if presence is None:
+        presence = StaffPresence(user_id=user_id, status=status, last_seen_at=now if status == 'available' else None, active_seconds_today=0, active_date=now.date())
+        db.add(presence)
+    else:
+        presence.status = status
+        presence.last_seen_at = now if status == 'available' else presence.last_seen_at
+        presence.updated_at = now
+    await db.commit()
+    await db.refresh(presence)
+    return {'presence': serialize_presence(user, presence, now)}
 
 
 @app.get('/api/v1/command-centre')

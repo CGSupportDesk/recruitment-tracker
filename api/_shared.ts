@@ -118,6 +118,14 @@ export async function ensureContinuityTables() {
       user_id uuid primary key,
       last_read_at timestamptz not null default now()
     )`);
+  await sql.query(`create table if not exists public.continuity_presence (
+      user_id uuid primary key,
+      status text not null default 'available' check (status in ('available', 'away', 'ooo')),
+      last_seen_at timestamptz,
+      active_seconds_today integer not null default 0,
+      active_date date not null default current_date,
+      updated_at timestamptz not null default now()
+    )`);
   return sql;
 }
 

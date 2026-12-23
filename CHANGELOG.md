@@ -290,3 +290,6 @@
 - Replaced the remaining visible `CG` shell avatar with the lowercase `th` truhyre mark.
 - Added explicit numeric summaries beneath role-status and aging charts so zero-value categories remain visible outside the chart canvas.
 
+- Added admin-only Team availability monitoring with Available, Away and OOO states, five-minute inactivity detection, platform-active minutes, and a clear browser limitation for laptop-wide usage.
+- Added authenticated presence heartbeats for the Neon continuity API and Oracle API, including daily active-time rollover and admin status overrides.
+- Added migration `023_staff_presence.sql` for Oracle PostgreSQL and expanded frontend/backend regression coverage.

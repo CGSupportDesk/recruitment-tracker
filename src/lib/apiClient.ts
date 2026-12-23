@@ -541,6 +541,31 @@ export async function markChatRead() {
   return apiFetch<{ read: boolean }>(usesOracleApi ? '/api/v1/chat/read' : '/api/data?resource=chat-read', { method: 'POST' });
 }
 
+export interface PresenceRecord {
+  id: string;
+  username: string;
+  full_name: string;
+  role: AuthProfile['role'];
+  status: 'available' | 'away' | 'ooo';
+  effective_status: 'available' | 'away' | 'ooo';
+  last_seen_at: string | null;
+  platform_minutes_today: number;
+  laptop_minutes_today: number | null;
+  laptop_tracking_available: boolean;
+}
+
+export async function sendPresenceHeartbeat() {
+  return apiFetch<{ ok: boolean }>(usesOracleApi ? '/api/v1/presence' : '/api/data?resource=presence', { method: 'POST' });
+}
+
+export async function fetchPresence() {
+  return apiFetch<{ users: PresenceRecord[] }>(usesOracleApi ? '/api/v1/presence' : '/api/data?resource=presence');
+}
+
+export async function updatePresenceStatus(userId: string, status: PresenceRecord['status']) {
+  return apiFetch<{ presence: PresenceRecord }>(usesOracleApi ? `/api/v1/presence/${encodeURIComponent(userId)}` : `/api/data?resource=presence&user_id=${encodeURIComponent(userId)}`, { method: 'PATCH', body: JSON.stringify({ status }) });
+}
+
 export async function fetchNotifications() {
   return apiFetch<{ notifications: OracleNotification[]; count: number }>(usesOracleApi ? '/api/v1/notifications' : '/api/data?resource=notifications');
 }

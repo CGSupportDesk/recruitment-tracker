@@ -171,6 +171,33 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         await continuitySql.query('insert into public.continuity_chat_reads (user_id,last_read_at) values ($1,now()) on conflict (user_id) do update set last_read_at = excluded.last_read_at', [profile.id]);
         return send(res, 200, { read: true });
       }
+      if (resource === 'presence') {
+        if (req.method === 'POST') {
+          await continuitySql.query(`insert into public.continuity_presence (user_id,status,last_seen_at,active_seconds_today,active_date)
+            values ($1,'available',now(),0,current_date)
+            on conflict (user_id) do update set
+              status = case when continuity_presence.status = 'ooo' then 'ooo' else 'available' end,
+              active_seconds_today = case when continuity_presence.active_date = current_date then continuity_presence.active_seconds_today + least(greatest(coalesce(extract(epoch from (now() - continuity_presence.last_seen_at))::int, 0), 0), 60) else 0 end,
+              active_date = current_date, last_seen_at = now(), updated_at = now()`, [profile.id]);
+          return send(res, 200, { ok: true });
+        }
+        if (profile.role !== 'admin') return send(res, 403, { error: 'Admin access required.' });
+        if (req.method === 'GET') {
+          const rows = await continuitySql.query(`select p.id,p.username,p.full_name,p.role,coalesce(pr.status,'available') as status,pr.last_seen_at,
+            case when pr.active_date = current_date then coalesce(pr.active_seconds_today,0) else 0 end as active_seconds_today,
+            case when pr.status = 'ooo' then 'ooo' when pr.last_seen_at is null or pr.last_seen_at < now() - interval '5 minutes' then 'away' else 'available' end as effective_status
+            from public.profiles p left join public.continuity_presence pr on pr.user_id = p.id order by p.full_name asc`);
+          return send(res, 200, { users: rows.map((row) => ({ ...row, platform_minutes_today: Math.floor(Number(row.active_seconds_today ?? 0) / 60), laptop_minutes_today: null, laptop_tracking_available: false })) });
+        }
+        if (req.method === 'PATCH') {
+          const userId = typeof req.query.user_id === 'string' ? req.query.user_id : null;
+          const body = readBody<Record<string, unknown>>(req);
+          if (!userId || !['available','away','ooo'].includes(String(body.status))) return send(res, 400, { error: 'A valid user id and status are required.' });
+          const rows = await continuitySql.query(`insert into public.continuity_presence (user_id,status,last_seen_at,active_date) values ($1,$2,now(),current_date)
+            on conflict (user_id) do update set status = excluded.status, last_seen_at = case when excluded.status = 'available' then now() else continuity_presence.last_seen_at end, updated_at = now() returning *`, [userId, String(body.status)]);
+          return send(res, 200, { presence: rows[0] });
+        }
+      }
       if (resource === 'team-command-centre' && req.method === 'GET') {
         const tasks = await continuitySql.query("select t.id,t.title,t.task_type,t.assignee_id,t.due_at,t.status,t.notes,p.full_name as assignee_name from public.continuity_tasks t left join public.profiles p on p.id = t.assignee_id where t.status <> 'Completed' order by t.due_at nulls last, t.created_at desc limit 100");
         const workload = await sql.query("select p.id as user_id,p.full_name,p.role,count(t.id) filter (where t.status <> 'Completed')::int as open_tasks from public.profiles p left join public.continuity_tasks t on t.assignee_id = p.id where p.role in ('hr_lead','hr_executive') group by p.id,p.full_name,p.role order by p.full_name asc");

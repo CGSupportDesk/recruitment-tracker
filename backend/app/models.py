@@ -37,6 +37,16 @@ class ChatRead(Base):
     last_read_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
 
+class StaffPresence(Base):
+    __tablename__ = 'staff_presence'
+    user_id: Mapped[UUID] = mapped_column(ForeignKey('staff_users.id', ondelete='CASCADE'), primary_key=True)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default='available')
+    last_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    active_seconds_today: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    active_date: Mapped[date] = mapped_column(Date, nullable=False, server_default=func.current_date())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
 class StaffAttendance(Base):
     __tablename__ = 'staff_attendance'
     __table_args__ = (UniqueConstraint('user_id', 'attendance_date', name='uq_staff_attendance_user_date'),)
