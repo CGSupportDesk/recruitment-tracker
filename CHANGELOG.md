@@ -2,6 +2,8 @@
 
 ## 2026-10-11
 
+- Fixed a live continuity regression where `/api/careers` returned HTTP 500 against an older Neon roles schema missing `required_skills` and `qualifications`; added a safe fallback, deployed commit `0cf4b2e`, and verified the hosted endpoint returns HTTP 200 with the client identity boundary intact.
+
 - Initiated a controlled graceful reboot of the Oracle Always Free API VM after NSG ingress was verified but guest ports and SSH remained unresponsive; force reboot was not selected. API smoke verification remains pending the OCI instance returning to `Running`.
 
 - Added an inline warning and regression coverage for candidate assignment when the HR team directory is unavailable; candidate review remains usable during the partial outage.
