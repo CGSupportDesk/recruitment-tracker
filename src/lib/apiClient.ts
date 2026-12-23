@@ -472,6 +472,12 @@ export async function retryOracleResume(resumeId: string) {
 }
 
 export async function fetchResumePreview(resumeId: string) {
+  if (!usesOracleApi) {
+    const result = await apiFetch<{ data_url: string }>(`/api/data?resource=resume-content&id=${encodeURIComponent(resumeId)}`);
+    const response = await fetch(result.data_url);
+    if (!response.ok) throw new Error('Unable to decode the resume preview.');
+    return response.blob();
+  }
   const token = getStoredToken();
   const response = await fetch(`${apiBaseUrl}/api/v1/resumes/${encodeURIComponent(resumeId)}/content`, {
     headers: token ? { Authorization: `Bearer ${token}` } : {},

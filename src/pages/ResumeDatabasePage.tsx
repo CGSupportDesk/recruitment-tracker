@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ChevronLeft, ChevronRight, Edit3, FileSearch, Save, Search, Upload, X } from 'lucide-react';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-import { getResumePreviewUrl, getStoredToken, retryOracleResume, searchOracleCandidates, updateOracleCandidate, uploadOracleResumes, type OracleCandidateProfile } from '../lib/apiClient';
+import { fetchResumePreview, retryOracleResume, searchOracleCandidates, updateOracleCandidate, uploadOracleResumes, type OracleCandidateProfile } from '../lib/apiClient';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
 
@@ -16,10 +16,14 @@ function PdfPreview({ resumeId, filename, onClose }: { resumeId: string; filenam
     let cancelled = false;
     let loadingTask: ReturnType<typeof pdfjsLib.getDocument> | null = null;
     setPdf(null); setPage(1); setError(null);
-    const token = getStoredToken();
-    loadingTask = pdfjsLib.getDocument({ url: getResumePreviewUrl(resumeId), httpHeaders: token ? { Authorization: `Bearer ${token}` } : {}, rangeChunkSize: 65536, disableAutoFetch: true });
-    void loadingTask.promise.then((document) => { if (cancelled) void loadingTask?.destroy(); else setPdf(document); }).catch(() => setError('Unable to render this PDF preview.'));
-    return () => { cancelled = true; void loadingTask?.destroy(); };
+    let objectUrl: string | null = null;
+    void fetchResumePreview(resumeId).then((blob) => {
+      if (cancelled) return;
+      objectUrl = URL.createObjectURL(blob);
+      loadingTask = pdfjsLib.getDocument({ url: objectUrl, rangeChunkSize: 65536, disableAutoFetch: true });
+      return loadingTask.promise;
+    }).then((document) => { if (document && !cancelled) setPdf(document); }).catch(() => setError('Unable to render this PDF preview.'));
+    return () => { cancelled = true; void loadingTask?.destroy(); if (objectUrl) URL.revokeObjectURL(objectUrl); };
   }, [resumeId]);
 
   useEffect(() => {

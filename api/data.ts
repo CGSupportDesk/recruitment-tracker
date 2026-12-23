@@ -206,6 +206,13 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         const items = rows.map((row) => ({ id: String(row.id), full_name: null, email: null, phone: null, location: null, skills: null, experience_years: null, job_titles: null, previous_companies: null, education: null, certifications: null, keywords: null, extraction_status: row.extraction_status, extraction_review_required: true, extraction_warnings: row.extraction_warnings, resume_id: String(row.id), resume_filename: row.original_filename, resume_mime_type: row.mime_type, created_at: row.created_at }));
         return send(res, 200, { items: items.slice((page - 1) * pageSize, page * pageSize), total: items.length, page, page_size: pageSize });
       }
+      if (resource === 'resume-content' && req.method === 'GET') {
+        const resumeId = typeof req.query.id === 'string' ? req.query.id : null;
+        if (!resumeId) return send(res, 400, { error: 'Resume id is required.' });
+        const rows = await continuitySql.query('select mime_type,data_url from public.continuity_resume_intake where id = $1 limit 1', [resumeId]);
+        if (!rows.length) return send(res, 404, { error: 'Resume not found.' });
+        return send(res, 200, { mime_type: rows[0].mime_type, data_url: rows[0].data_url });
+      }
       return methodNotAllowed(res);
     }
     if (req.method !== 'GET') return methodNotAllowed(res);

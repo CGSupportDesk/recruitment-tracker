@@ -9,8 +9,7 @@ const api = vi.hoisted(() => ({
   updateOracleCandidate: vi.fn(),
   retryOracleResume: vi.fn(),
   uploadOracleResumes: vi.fn(),
-  getStoredToken: vi.fn().mockReturnValue(null),
-  getResumePreviewUrl: vi.fn((resumeId: string) => `/resume/${resumeId}`),
+  fetchResumePreview: vi.fn().mockResolvedValue(new Blob(['pdf']))
 }));
 
 vi.mock('../lib/apiClient', () => api);
