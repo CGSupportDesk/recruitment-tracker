@@ -10,6 +10,8 @@
 - Evidence: the guarded Oracle Groq endpoint and Vercel continuity handler are implemented, but `https://truhyre.theclosinggap.net/api/ai` currently serves the SPA fallback instead of the new function. The available Vercel CLI token is invalid, so the production deployment/environment cannot be verified or updated through the CLI.
 - Security posture: neither API key is committed to Git or browser code. The Oracle private environment was configured; Vercel keys remain unset until a valid deployment credential is available.
 - Next action: use a valid Vercel deployment credential or the authenticated Vercel project UI to deploy `main` and set `GROQ_API_KEY_1`, `GROQ_API_KEY_2`, and `GROQ_MODEL` as server-side production variables, then verify the protected endpoint returns 401 without a token and AI output with an authenticated session.
+- Oracle update: the private environment contains both keys and the model `openai/gpt-oss-20b`; both providers were exercised through the authenticated Oracle route. Groq returned HTTP 403 with Cloudflare code `1010` from the Oracle VM for both keys, so the guarded fallback is functioning but the provider is rejecting the Oracle egress IP. The keys were not exposed in logs or committed to Git. This is an external provider/network restriction, not a frontend or authentication defect.
+- Next action: keep AI optional and fail closed in the UI; use a valid Vercel deployment or another approved server-side egress for Groq if AI assistance is required in production. Do not expose the keys in browser code.
 
 ### B-001 — controlled Oracle source-of-truth cutover incomplete
 
