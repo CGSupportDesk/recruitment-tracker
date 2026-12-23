@@ -23,6 +23,7 @@ vi.mock('./components/AppShell', async () => {
 });
 vi.mock('./pages/ClientsPage', () => ({ ClientsPage: () => <div>Clients route</div> }));
 vi.mock('./pages/RoleDashboardPage', () => ({ RoleDashboardPage: () => <div>Dashboard route</div> }));
+vi.mock('./pages/SettingsPage', () => ({ SettingsPage: () => <div>Settings route</div> }));
 
 function profile(role: 'admin' | 'hr_lead' | 'hr_executive') {
   return { id: `${role}-1`, username: role, full_name: role, role };
@@ -51,5 +52,19 @@ describe('App route authorization', () => {
     renderAt('hr_executive');
     await waitFor(() => expect(screen.getByText('Dashboard route')).toBeInTheDocument());
     expect(screen.queryByText('Clients route')).not.toBeInTheDocument();
+  });
+
+  it('keeps an admin deep link while the session profile is bootstrapping', async () => {
+    api.getStoredToken.mockReturnValue('session-token');
+    api.checkApiHealth.mockResolvedValue({ configured: true, provider: 'oracle' });
+    let resolveProfile!: (value: { profile: ReturnType<typeof profile> }) => void;
+    api.getCurrentProfile.mockReturnValue(new Promise((resolve) => { resolveProfile = resolve; }));
+    recruitment.useRecruitmentData.mockReturnValue({ clients: [], roles: [], candidates: [], loading: false, error: null, actions: {} });
+
+    render(<MemoryRouter initialEntries={['/settings']}><App /></MemoryRouter>);
+    expect(screen.getByText('Loading truhyre...')).toBeInTheDocument();
+
+    resolveProfile({ profile: profile('admin') });
+    expect(await screen.findByText('Settings route')).toBeInTheDocument();
   });
 });
