@@ -128,3 +128,13 @@ The harness allows at most 25 PDF/DOCX files and 250 MB per request, and reports
 ## Candidate data retention
 
 `CANDIDATE_RETENTION_DAYS` defaults to 730 days. Admins can review the read-only `GET /api/v1/retention/audit` report before proposing a retention action. The report does not delete or anonymize records. Legal holds, client obligations and the company-approved retention schedule must be reviewed before any destructive policy is implemented.
+## Latest verified careers publication
+
+- Date: 2026-12-23
+- Host: Hostinger Premium
+- Target: `/domains/theclosinggap.net/public_html/careers`
+- Archive: `truhyre-careers-dist-live-20261223.zip`
+- Result: extracted successfully with explicit replacement approval
+- Smoke checks: `https://careers.theclosinggap.net/`, `https://careers.theclosinggap.net/api/health`, and `https://careers.theclosinggap.net/api/careers` returned HTTP 200.
+- Scope protection: the corporate root `theclosinggap.net` was not modified.
+
