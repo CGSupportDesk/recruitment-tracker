@@ -182,6 +182,11 @@ if [[ ! -x /usr/local/bin/caddy ]]; then
   rm -f /tmp/caddy
 fi
 sudo install -d -m 0755 /etc/caddy
+if command -v firewall-cmd >/dev/null 2>&1; then
+  sudo firewall-cmd --permanent --add-service=http
+  sudo firewall-cmd --permanent --add-service=https
+  sudo firewall-cmd --reload
+fi
 sudo tee /etc/caddy/Caddyfile >/dev/null <<'EOF'
 api.theclosinggap.net {
     header {
