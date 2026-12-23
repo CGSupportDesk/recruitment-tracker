@@ -1,5 +1,7 @@
 # Changelog
 
+- Oracle recovery completed: opened guest HTTP/HTTPS firewall services, obtained the public API certificate, verified `/ready` and `/api/health`, seeded the requested Admin account on the empty Oracle identity table, and switched hosted production routing defaults to the verified Oracle API origin.
+
 - Added guarded Groq AI assistance for Briefcase note polishing with ordered primary/fallback keys, server-side-only secrets, and continuity/Vercel API support. Added fallback and fail-closed tests; live Vercel deployment remains pending valid deployment credentials.
 
 - Hardened the native Oracle rollout for the 1 GB Always Free VM: package installation is now one bounded DNF transaction at a time with a configurable timeout and pre-install memory/disk diagnostics, reducing the risk of another guest-wide freeze during recovery.

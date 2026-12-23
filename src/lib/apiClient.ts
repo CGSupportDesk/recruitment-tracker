@@ -2,13 +2,16 @@ const tokenKey = 'truhyre-session-token';
 const hostname = typeof window !== 'undefined' ? window.location.hostname : '';
 export function resolveApiRouting(currentHostname: string, configuredApiBaseUrl: string) {
   const isCareerPortal = currentHostname === 'careers.theclosinggap.net';
-  // Temporary continuity routing while the Oracle VM is being rebuilt. The
-  // Vercel API uses the same Neon schema and remains the working fallback.
-  const hostedContinuityApiBaseUrl = isCareerPortal ? 'https://truhyre.theclosinggap.net' : '';
+  const isHostedInternalApp = currentHostname === 'truhyre.theclosinggap.net';
+  // Hosted production now uses the verified Oracle origin by default. Local
+  // development can still opt into an explicit API base URL, while the legacy
+  // Vercel/Neon path remains available for controlled migration work.
+  const hostedOracleApiBaseUrl = isCareerPortal || isHostedInternalApp ? 'https://api.theclosinggap.net' : '';
+  const resolvedApiBaseUrl = configuredApiBaseUrl || hostedOracleApiBaseUrl;
   return {
-    apiBaseUrl: (hostedContinuityApiBaseUrl || configuredApiBaseUrl).replace(/\/$/, ''),
+    apiBaseUrl: resolvedApiBaseUrl.replace(/\/$/, ''),
     isCareerPortal,
-    usesOracleApi: Boolean(configuredApiBaseUrl),
+    usesOracleApi: Boolean(configuredApiBaseUrl || hostedOracleApiBaseUrl),
   };
 }
 
