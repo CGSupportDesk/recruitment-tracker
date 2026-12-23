@@ -133,8 +133,8 @@ The harness allows at most 25 PDF/DOCX files and 250 MB per request, and reports
 - Date: 2026-12-23
 - Host: Hostinger Premium
 - Target: `/domains/theclosinggap.net/public_html/careers`
-- Archive: `truhyre-careers-dist-live-20261223.zip`
-- Result: extracted successfully with explicit replacement approval
-- Smoke checks: `https://careers.theclosinggap.net/`, `https://careers.theclosinggap.net/api/health`, and `https://careers.theclosinggap.net/api/careers` returned HTTP 200.
+- Archive: `truhyre-careers-current-dc99ee6a-8c4a-477a-a28d-90387e98c8fe.zip`
+- Result: uploaded and extracted successfully with explicit replacement approval; live asset is `assets/index-D1q2RpX_.js`.
+- Smoke checks: `https://careers.theclosinggap.net/` returned HTTP 200, the compiled asset returned HTTP 200, and its runtime API origin is `https://api.theclosinggap.net` with Oracle mode enabled.
 - Scope protection: the corporate root `theclosinggap.net` was not modified.
 

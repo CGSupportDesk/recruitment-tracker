@@ -2,7 +2,7 @@
 
 ## Current verified baseline — Oracle recovery and Vercel handoff
 
-- GitHub `main` is current through `b2f06b8`; the worktree is clean before this documentation update.
+- GitHub `main` is current through `e86c0b1`; the worktree is clean before this documentation update.
 - Oracle is the live API authority at `https://api.theclosinggap.net`. Public `/ready` returns HTTP 200 with PostgreSQL, migrations, Redis and resume storage healthy; API and worker services are active on the VM.
 - Oracle live checkout is `b2f06b8`, which includes the tested Briefcase AI resilience and contactless duplicate-protection fixes. Authenticated AI assistance returns Groq output when Groq permits the Oracle egress and a clearly labeled `local-fallback` result when Groq returns Cloudflare 403/1010.
 - Live Oracle smoke passed for authentication, user management, clients, roles, candidate search, tasks, communications, notifications, chat, presence and both command-centre endpoints. Duplicate usernames are rejected with HTTP 409.
@@ -15,6 +15,8 @@
 - Browser smoke confirmed the impact: login, dashboard metrics and chart labels/numbers work, while Briefcase AI receives HTTP 405 from the stale Vercel `/api/v1/ai/assist` path and displays `Request failed.` The Oracle AI endpoint is healthy; the frontend alias needs one successful deployment after quota reset.
 - Additional live Playwright smoke passed for the Admin Dashboard (chart labels and numbers), My Day, Clients, Attendance (single `Save attendance` control), and Admin Settings (user edit/password/delete safeguards and availability panel). The current Briefcase AI smoke is the remaining Vercel cutover failure documented in B-007.
 - Groq API keys remain server-side only. Both-key failover is implemented; Groq’s rejection of the Oracle IP is documented as an external provider restriction.
+- Hostinger careers cutover is now complete: the current build was uploaded and extracted with replacement into `/domains/theclosinggap.net/public_html/careers`. Live HTML references `assets/index-D1q2RpX_.js`, and the live bundle resolves hosted careers traffic directly to `https://api.theclosinggap.net` with Oracle mode enabled. The accidental archive upload to the corporate root was moved into the careers directory; the corporate root now has no copy of that archive and its existing files were not changed.
+- The Vercel stale-alias blocker remains only for the internal `truhyre.theclosinggap.net` deployment. Careers is no longer part of that cutover gap.
 
 ## Current baseline
 
