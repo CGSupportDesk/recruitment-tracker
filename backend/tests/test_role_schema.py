@@ -1,7 +1,9 @@
+import asyncio
+
 import pytest
 from pydantic import ValidationError
 
-from backend.app.main import append_extraction_warning, serialize_public_role
+from backend.app.main import append_extraction_warning, record_candidate_event, serialize_public_role
 from backend.app.schemas import ApplicationUpdate, ManualApplicationCreate, RoleCreate, TaskUpdate
 from types import SimpleNamespace
 
@@ -47,3 +49,15 @@ def test_manual_application_accepts_shared_date_for_oracle_parity():
     payload = ManualApplicationCreate(role_id='00000000-0000-0000-0000-000000000001', candidate_name='Candidate', date_shared='2026-10-01')
 
     assert payload.date_shared.isoformat() == '2026-10-01'
+
+
+def test_candidate_event_payload_matches_oracle_jsonb_contract():
+    added = []
+
+    class FakeSession:
+        def add(self, value):
+            added.append(value)
+
+    asyncio.run(record_candidate_event(FakeSession(), '00000000-0000-0000-0000-000000000001', 'application.created', {'role_id': 'role-1'}))
+
+    assert added[0].payload == {'role_id': 'role-1'}

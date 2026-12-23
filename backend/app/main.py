@@ -95,7 +95,7 @@ async def write_audit(db: AsyncSession, claims: dict | None, action: str, entity
 
 
 async def record_candidate_event(db: AsyncSession, candidate_id: UUID, event_type: str, payload: dict, claims: dict | None = None) -> None:
-    db.add(CandidateEvent(candidate_id=candidate_id, event_type=event_type, payload=json.dumps(payload, default=str), created_by=UUID(claims['id']) if claims and claims.get('id') else None))
+    db.add(CandidateEvent(candidate_id=candidate_id, event_type=event_type, payload=json.loads(json.dumps(payload, default=str)), created_by=UUID(claims['id']) if claims and claims.get('id') else None))
 
 
 def append_extraction_warning(candidate: Candidate, warning: str) -> None:
@@ -986,7 +986,7 @@ async def candidate_history(candidate_id: UUID, limit: int = Query(default=100, 
     if await get_visible_candidate(candidate_id, claims, db) is None:
         raise HTTPException(status_code=404, detail='Candidate not found.')
     events = list((await db.execute(select(CandidateEvent).where(CandidateEvent.candidate_id == candidate_id).order_by(CandidateEvent.created_at.desc()).limit(limit))).scalars().all())
-    return {'candidate_id': candidate_id, 'limit': limit, 'events': [{'id': event.id, 'event_type': event.event_type, 'payload': json.loads(event.payload), 'created_by': event.created_by, 'created_at': event.created_at} for event in events]}
+    return {'candidate_id': candidate_id, 'limit': limit, 'events': [{'id': event.id, 'event_type': event.event_type, 'payload': event.payload if isinstance(event.payload, dict) else json.loads(event.payload), 'created_by': event.created_by, 'created_at': event.created_at} for event in events]}
 
 
 @app.patch('/api/v1/candidates/{candidate_id}', response_model=CandidateProfileResponse)
