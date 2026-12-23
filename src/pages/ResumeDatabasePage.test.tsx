@@ -79,6 +79,9 @@ describe('ResumeDatabasePage HR review workflow', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Preview PDF for Asha Rao' }));
     expect(await screen.findByRole('dialog', { name: 'Resume preview' })).toBeInTheDocument();
     expect(screen.getByText('asha-rao.pdf')).toBeInTheDocument();
+    const anchorClick = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+    fireEvent.click(screen.getByRole('button', { name: 'Download resume' }));
+    expect(anchorClick).toHaveBeenCalled();
   });
 
   it('saves edited extracted fields and updates the visible profile', async () => {
