@@ -157,9 +157,10 @@ export async function saveAttendanceBatch(records: Array<{ user_id: string; atte
   return apiFetch(usesOracleApi ? '/api/v1/attendance/batch' : '/api/attendance', { method: 'POST', body: JSON.stringify({ records }) });
 }
 
-export async function fetchOracleApplications(status?: string, pagination?: { page?: number; page_size?: number }) {
+export async function fetchOracleApplications(status?: string, pagination?: { page?: number; page_size?: number }, searchQuery?: string) {
   const query = new URLSearchParams();
   if (status) query.set('status', status);
+  if (searchQuery?.trim()) query.set('query', searchQuery.trim());
   if (pagination?.page !== undefined) query.set('page', String(pagination.page));
   if (pagination?.page_size !== undefined) query.set('page_size', String(pagination.page_size));
   const suffix = query.toString() ? `?${query.toString()}` : '';

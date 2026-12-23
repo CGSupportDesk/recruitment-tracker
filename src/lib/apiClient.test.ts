@@ -114,6 +114,15 @@ describe('apiClient', () => {
     expect(fetchMock.mock.calls[0][0]).toBe('/api/data?resource=applications&status=New&page=2&page_size=7');
   });
 
+  it('passes a global application search term with pagination', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ applications: [], total: 0, page: 1, page_size: 50 }) });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await fetchOracleApplications(undefined, { page: 1, page_size: 50 }, 'Senior Recruiter');
+
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/data?resource=applications&query=Senior+Recruiter&page=1&page_size=50');
+  });
+
   it('passes client-submission pagination parameters', async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ submissions: [], total: 12, page: 2, page_size: 7 }) });
     vi.stubGlobal('fetch', fetchMock);

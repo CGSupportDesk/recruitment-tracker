@@ -16,9 +16,14 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         const values: unknown[] = [];
         const predicates = ['true'];
         if (typeof req.query.status === 'string') { values.push(req.query.status); predicates.push(`c.status = $${values.length}`); }
+        if (typeof req.query.query === 'string' && req.query.query.trim()) {
+          values.push(`%${req.query.query.trim()}%`);
+          const placeholder = `$${values.length}`;
+          predicates.push(`(c.candidate_name ilike ${placeholder} or c.candidate_email ilike ${placeholder} or c.candidate_phone ilike ${placeholder} or r.job_title ilike ${placeholder})`);
+        }
         if (profile.role === 'hr_executive') { values.push(profile.id); predicates.push(`c.assigned_to = $${values.length}`); }
         const where = predicates.join(' and ');
-        const count = await sql.query(`select count(*)::int as total from public.candidate_submissions c where ${where}`, values);
+        const count = await sql.query(`select count(*)::int as total from public.candidate_submissions c left join public.roles r on r.id = c.role_id where ${where}`, values);
         const rows = await sql.query(`select c.id, c.id as candidate_id, c.role_id, c.candidate_name, c.status, c.interview_date, c.interview_comments, c.assigned_to, r.job_title as role_title from public.candidate_submissions c left join public.roles r on r.id = c.role_id where ${where} order by c.date_shared desc limit $${values.length + 1} offset $${values.length + 2}`, [...values, pageSize, (page - 1) * pageSize]);
         return send(res, 200, { applications: rows, total: count[0]?.total ?? 0, page, page_size: pageSize });
       }

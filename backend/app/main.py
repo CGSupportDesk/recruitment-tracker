@@ -435,6 +435,7 @@ async def retention_audit(_: dict = Depends(require_admin), db: AsyncSession = D
 @app.get('/api/v1/applications')
 async def list_applications(
     status: str | None = None,
+    query: str | None = Query(default=None, max_length=200),
     limit: int = Query(default=500, ge=1, le=1000),
     page: int | None = Query(default=None, ge=1, le=10000),
     page_size: int | None = Query(default=None, ge=1, le=500),
@@ -446,11 +447,29 @@ async def list_applications(
         statement = statement.where(Application.assigned_to == UUID(claims['id']))
     if status:
         statement = statement.where(Application.status == status)
+    query_text = query.strip() if isinstance(query, str) else ''
+    search_pattern = f'%{query_text}%' if query_text else None
+    if search_pattern:
+        statement = statement.where(or_(
+            Candidate.full_name.ilike(search_pattern),
+            Candidate.email.ilike(search_pattern),
+            Candidate.phone.ilike(search_pattern),
+            Role.title.ilike(search_pattern),
+            StaffUser.full_name.ilike(search_pattern),
+        ))
     pagination_requested = page is not None or page_size is not None
     if pagination_requested:
         resolved_page = page or 1
         resolved_page_size = page_size or 100
         total_statement = select(func.count(Application.id))
+        if search_pattern:
+            total_statement = total_statement.join(Candidate, Candidate.id == Application.candidate_id).outerjoin(Role, Role.id == Application.role_id).outerjoin(StaffUser, StaffUser.id == Application.assigned_to).where(or_(
+                Candidate.full_name.ilike(search_pattern),
+                Candidate.email.ilike(search_pattern),
+                Candidate.phone.ilike(search_pattern),
+                Role.title.ilike(search_pattern),
+                StaffUser.full_name.ilike(search_pattern),
+            ))
         if claims.get('role') == 'hr_executive':
             total_statement = total_statement.where(Application.assigned_to == UUID(claims['id']))
         if status:

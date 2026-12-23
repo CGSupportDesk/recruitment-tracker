@@ -69,7 +69,11 @@ export function CandidatesPage({ candidates, roles, role, updateCandidate }: Can
     setPageLoading(true);
     setPageError(null);
     try {
-      const result = await fetchOracleApplications(status === 'All' ? undefined : status, { page: nextPage, page_size: APPLICATION_PAGE_SIZE });
+      const applicationStatus = status === 'All' ? undefined : status;
+      const pagination = { page: nextPage, page_size: APPLICATION_PAGE_SIZE };
+      const result = query.trim()
+        ? await fetchOracleApplications(applicationStatus, pagination, query)
+        : await fetchOracleApplications(applicationStatus, pagination);
       setPageCandidates(result.applications.map(applicationToCandidate));
       setPage(result.page ?? nextPage);
       setTotalCandidates(result.total ?? result.applications.length);
@@ -78,13 +82,16 @@ export function CandidatesPage({ candidates, roles, role, updateCandidate }: Can
     } finally {
       setPageLoading(false);
     }
-  }, [status]);
+  }, [query, status]);
   useEffect(() => {
     if (!usesOracleApi) return;
-    void loadOraclePage(1);
-  }, [candidates, loadOraclePage]);
+    const timer = window.setTimeout(() => void loadOraclePage(1), query.trim() ? 250 : 0);
+    return () => window.clearTimeout(timer);
+  }, [candidates, loadOraclePage, query]);
   const visibleCandidates = usesOracleApi ? pageCandidates : candidates;
-  const filtered = useMemo(() => visibleCandidates.filter((candidate) => `${candidate.candidate_name} ${candidate.candidate_email ?? ''} ${candidate.assigned_name ?? ''}`.toLowerCase().includes(query.toLowerCase()) && (!usesOracleApi && status !== 'All' ? candidate.status === status : true)), [query, status, visibleCandidates]);
+  const filtered = useMemo(() => usesOracleApi
+    ? visibleCandidates
+    : visibleCandidates.filter((candidate) => `${candidate.candidate_name} ${candidate.candidate_email ?? ''} ${candidate.assigned_name ?? ''}`.toLowerCase().includes(query.toLowerCase()) && (status === 'All' || candidate.status === status)), [query, status, visibleCandidates]);
   const jobTitle = (id: string) => roles.find((roleItem) => roleItem.id === id)?.job_title || 'Unknown role';
 
   async function openHistory(candidate: CandidateSubmission) {

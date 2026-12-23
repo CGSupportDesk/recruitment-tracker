@@ -275,6 +275,33 @@ def test_application_queue_supports_opt_in_pagination():
     assert 'OFFSET :param_' in session.statements[0]
 
 
+def test_application_queue_searches_candidate_role_and_owner_fields():
+    from backend.app.main import list_applications
+
+    class EmptyResult:
+        def all(self):
+            return []
+
+    class ListSession:
+        def __init__(self):
+            self.statements = []
+
+        async def execute(self, statement):
+            self.statements.append(str(statement))
+            return EmptyResult()
+
+        async def scalar(self, _statement):
+            return 0
+
+    session = ListSession()
+    result = asyncio.run(list_applications(query='Senior Recruiter', page=1, page_size=10, claims={'role': 'admin'}, db=session))
+
+    assert result == {'applications': [], 'total': 0, 'page': 1, 'page_size': 10}
+    # SQLAlchemy renders PostgreSQL ``ilike`` as ``LIKE lower(...)`` in the
+    # compiled statement used by this lightweight test session.
+    assert session.statements[0].count('lower(') >= 5
+
+
 def test_application_queue_default_path_uses_bounded_limit():
     from backend.app.main import list_applications
 

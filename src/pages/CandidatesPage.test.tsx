@@ -111,4 +111,19 @@ describe('CandidatesPage search query', () => {
     await waitFor(() => expect(screen.getByText('Candidate page 2')).toBeInTheDocument());
     expect(api.fetchOracleApplications).toHaveBeenCalledWith(undefined, { page: 2, page_size: 50 });
   });
+
+  it('sends the candidate search term to the paginated Oracle queue', async () => {
+    api.usesOracleApi = true;
+    api.fetchOracleApplications.mockResolvedValue({
+      applications: [{ id: 'application-1', candidate_id: 'candidate-1', candidate_name: 'Senior Recruiter', role_id: 'role-1', status: 'New', date_shared: '2026-10-01', created_at: '2026-10-01', updated_at: '2026-10-01' }],
+      total: 1,
+      page: 1,
+      page_size: 50,
+    });
+
+    render(<MemoryRouter initialEntries={['/candidates?search=Senior%20Recruiter']}><CandidatesPage candidates={[]} roles={[]} role="admin" updateCandidate={vi.fn()} /></MemoryRouter>);
+
+    expect(await screen.findByText('Senior Recruiter')).toBeInTheDocument();
+    await waitFor(() => expect(api.fetchOracleApplications).toHaveBeenCalledWith(undefined, { page: 1, page_size: 50 }, 'Senior Recruiter'));
+  });
 });
