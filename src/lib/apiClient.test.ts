@@ -196,13 +196,13 @@ describe('apiClient', () => {
     expect(JSON.parse((fetchMock.mock.calls[0][1] as RequestInit).body as string)).toEqual({ username: 'updated.user', full_name: 'Updated User', role: 'hr_lead', password: 'admin-set' });
   });
 
-  it('passes role filters to the indexed Oracle candidate search', async () => {
+  it('uses the indexed continuity resume search when Oracle is unavailable', async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ items: [], total: 0, page: 1, page_size: 10 }) });
     vi.stubGlobal('fetch', fetchMock);
 
     await searchOracleCandidates({ role_id: 'role-1', page: 1, page_size: 10 });
 
-    expect(fetchMock.mock.calls[0][0]).toBe('/api/data');
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/data?resource=resume-search&query=&page=1&page_size=10');
   });
 
   it('uses the protected resume retry endpoint', async () => {

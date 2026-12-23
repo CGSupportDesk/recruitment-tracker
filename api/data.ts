@@ -1,4 +1,5 @@
 import { continuityId, db, ensureContinuityTables, handleApiError, legacyApiDisabled, methodNotAllowed, normalizeRows, readBody, requireAuth, send, type ApiRequest, type ApiResponse } from './_shared.js';
+import { extractResumeProfile } from './resumeExtraction.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (legacyApiDisabled(req, res)) return;
@@ -260,15 +261,48 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         const sizeBytes = Number(body.size_bytes ?? 0);
         if (!filename || !dataUrl.startsWith('data:') || !Number.isFinite(sizeBytes) || sizeBytes <= 0 || sizeBytes > 2 * 1024 * 1024) return send(res, 400, { error: 'Resume must be a valid file no larger than 2 MB.' });
         if (!['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(mimeType)) return send(res, 400, { error: 'Only PDF and DOCX resumes are supported.' });
-        const rows = await continuitySql.query('insert into public.continuity_resume_intake (id,original_filename,mime_type,size_bytes,data_url,extraction_warnings,uploaded_by) values ($1,$2,$3,$4,$5,$6,$7) returning id,original_filename,mime_type,size_bytes,extraction_status,extraction_review_required,extraction_warnings,created_at', [continuityId(), filename, mimeType, sizeBytes, dataUrl, 'Automatic extraction is pending the Oracle resume worker; HR review is required.', profile.id]);
+        const resumeId = continuityId();
+        let extracted: Awaited<ReturnType<typeof extractResumeProfile>> | null = null;
+        let extractionStatus = 'complete';
+        let warnings: string[] = [];
+        try {
+          extracted = await extractResumeProfile(dataUrl, mimeType);
+          warnings = extracted.warnings;
+        } catch (reason) {
+          extractionStatus = 'failed';
+          warnings = [reason instanceof Error ? reason.message : 'Resume extraction failed; HR review is required.'];
+        }
+        const rows = await continuitySql.query(`insert into public.continuity_resume_intake
+          (id,original_filename,mime_type,size_bytes,data_url,full_name,email,phone,location,skills,experience_years,job_titles,previous_companies,education,certifications,keywords,extracted_text,extraction_status,extraction_review_required,extraction_warnings,uploaded_by)
+          values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,true,$19,$20)
+          returning id,original_filename,mime_type,size_bytes,full_name,email,phone,location,skills,experience_years,job_titles,previous_companies,education,certifications,keywords,extraction_status,extraction_review_required,extraction_warnings,created_at`, [resumeId, filename, mimeType, sizeBytes, dataUrl, extracted?.full_name ?? null, extracted?.email ?? null, extracted?.phone ?? null, extracted?.location ?? null, extracted?.skills ?? null, extracted?.experience_years ?? null, extracted?.job_titles ?? null, extracted?.previous_companies ?? null, extracted?.education ?? null, extracted?.certifications ?? null, extracted?.keywords ?? null, extracted?.extracted_text ?? null, extractionStatus, JSON.stringify(warnings), profile.id]);
         return send(res, 201, rows[0]);
+      }
+      if (resource === 'resume-profile' && req.method === 'PATCH') {
+        const resumeId = typeof req.query.id === 'string' ? req.query.id : null;
+        if (!resumeId) return send(res, 400, { error: 'Resume id is required.' });
+        const body = readBody<Record<string, unknown>>(req);
+        const allowed = ['full_name','email','phone','location','skills','experience_years','job_titles','previous_companies','education','certifications','keywords'];
+        const entries = Object.entries(body).filter(([key, value]) => allowed.includes(key) && value !== undefined);
+        if (!entries.length) return send(res, 400, { error: 'No profile changes supplied.' });
+        const assignments = entries.map(([key], index) => `${key} = $${index + 1}`).join(', ');
+        const rows = await continuitySql.query(`update public.continuity_resume_intake set ${assignments}, extraction_review_required = false where id = $${entries.length + 1} returning id,original_filename,mime_type,size_bytes,full_name,email,phone,location,skills,experience_years,job_titles,previous_companies,education,certifications,keywords,extraction_status,extraction_review_required,extraction_warnings,created_at`, [...entries.map(([, value]) => value), resumeId]);
+        if (!rows.length) return send(res, 404, { error: 'Resume not found.' });
+        return send(res, 200, rows[0]);
       }
       if (resource === 'resume-search' && req.method === 'GET') {
         const queryText = typeof req.query.query === 'string' ? req.query.query.trim().toLowerCase() : '';
+        const skillText = typeof req.query.skill === 'string' ? req.query.skill.trim().toLowerCase() : '';
+        const minExperience = Number(req.query.min_experience ?? '');
         const page = Math.max(Number(req.query.page ?? 1) || 1, 1);
         const pageSize = Math.min(Math.max(Number(req.query.page_size ?? 10) || 10, 1), 100);
-        const rows = await continuitySql.query("select id,original_filename,mime_type,extraction_status,extraction_review_required,extraction_warnings,created_at from public.continuity_resume_intake where ($1 = '' or lower(original_filename) like '%' || $1 || '%') order by created_at desc", [queryText]);
-        const items = rows.map((row) => ({ id: String(row.id), full_name: null, email: null, phone: null, location: null, skills: null, experience_years: null, job_titles: null, previous_companies: null, education: null, certifications: null, keywords: null, extraction_status: row.extraction_status, extraction_review_required: true, extraction_warnings: row.extraction_warnings, resume_id: String(row.id), resume_filename: row.original_filename, resume_mime_type: row.mime_type, created_at: row.created_at }));
+        const rows = await continuitySql.query(`select id,original_filename,mime_type,full_name,email,phone,location,skills,experience_years,job_titles,previous_companies,education,certifications,keywords,extraction_status,extraction_review_required,extraction_warnings,created_at
+          from public.continuity_resume_intake
+          where ($1 = '' or lower(concat_ws(' ',original_filename,full_name,email,phone,location,skills,job_titles,previous_companies,education,certifications,keywords,extracted_text)) like '%' || $1 || '%')
+            and ($2 = '' or lower(coalesce(skills,'')) like '%' || $2 || '%')
+            and ($3::boolean = false or experience_years >= $4)
+          order by created_at desc`, [queryText, skillText, Number.isFinite(minExperience), Number.isFinite(minExperience) ? minExperience : 0]);
+        const items = rows.map((row) => ({ id: String(row.id), full_name: row.full_name, email: row.email, phone: row.phone, location: row.location, skills: row.skills, experience_years: row.experience_years, job_titles: row.job_titles, previous_companies: row.previous_companies, education: row.education, certifications: row.certifications, keywords: row.keywords, extraction_status: row.extraction_status, extraction_review_required: row.extraction_review_required, extraction_warnings: row.extraction_warnings, resume_id: String(row.id), resume_filename: row.original_filename, resume_mime_type: row.mime_type, created_at: row.created_at }));
         return send(res, 200, { items: items.slice((page - 1) * pageSize, page * pageSize), total: items.length, page, page_size: pageSize });
       }
       if (resource === 'resume-content' && req.method === 'GET') {

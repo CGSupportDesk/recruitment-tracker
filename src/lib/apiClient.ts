@@ -391,45 +391,12 @@ export async function fetchOracleRoles() {
 
 export async function searchOracleCandidates(params: { query?: string; role_id?: string; skill?: string; min_experience?: string; page?: number; page_size?: number }) {
   if (!usesOracleApi) {
-    if (params.query?.toLowerCase().endsWith('.pdf') || params.query?.toLowerCase().endsWith('.docx')) {
-      const search = new URLSearchParams({ resource: 'resume-search', query: params.query });
-      if (params.page) search.set('page', String(params.page));
-      if (params.page_size) search.set('page_size', String(params.page_size));
-      return apiFetch<{ items: OracleCandidateProfile[]; total: number; page: number; page_size: number }>(`/api/data?${search.toString()}`);
-    }
-    const result = await apiFetch<{ candidates: Array<Record<string, unknown>> }>('/api/data');
-    const query = `${params.query ?? ''} ${params.skill ?? ''}`.trim().toLowerCase();
-    const matches = (result.candidates ?? []).filter((candidate) => {
-      const haystack = [candidate.candidate_name, candidate.candidate_email, candidate.candidate_phone, candidate.interview_comments, candidate.remarks]
-        .filter(Boolean)
-        .join(' ')
-        .toLowerCase();
-      return !query || haystack.includes(query);
-    });
-    const page = params.page ?? 1;
-    const pageSize = params.page_size ?? 10;
-    const items: OracleCandidateProfile[] = matches.slice((page - 1) * pageSize, page * pageSize).map((candidate) => ({
-      id: String(candidate.id),
-      full_name: (candidate.candidate_name as string | null) ?? null,
-      email: (candidate.candidate_email as string | null) ?? null,
-      phone: (candidate.candidate_phone as string | null) ?? null,
-      location: null,
-      skills: null,
-      experience_years: null,
-      job_titles: null,
-      previous_companies: null,
-      education: null,
-      certifications: null,
-      keywords: null,
-      extraction_status: 'legacy profile',
-      extraction_review_required: true,
-      extraction_warnings: 'Resume extraction is available after the Oracle API is configured.',
-      resume_id: null,
-      resume_filename: null,
-      resume_mime_type: null,
-      created_at: String(candidate.created_at ?? new Date().toISOString()),
-    }));
-    return { items, total: matches.length, page, page_size: pageSize };
+    const search = new URLSearchParams({ resource: 'resume-search', query: params.query ?? '' });
+    if (params.skill) search.set('skill', params.skill);
+    if (params.min_experience) search.set('min_experience', params.min_experience);
+    if (params.page) search.set('page', String(params.page));
+    if (params.page_size) search.set('page_size', String(params.page_size));
+    return apiFetch<{ items: OracleCandidateProfile[]; total: number; page: number; page_size: number }>(`/api/data?${search.toString()}`);
   }
   const search = new URLSearchParams();
   if (params.query) search.set('query', params.query);
@@ -446,6 +413,7 @@ export async function fetchOracleCandidateHistory(candidateId: string) {
 }
 
 export async function updateOracleCandidate(candidateId: string, payload: Partial<Pick<OracleCandidateProfile, 'full_name' | 'email' | 'phone' | 'location' | 'skills' | 'experience_years' | 'job_titles' | 'previous_companies' | 'education' | 'certifications' | 'keywords'>>) {
+  if (!usesOracleApi) return apiFetch<OracleCandidateProfile>(`/api/data?resource=resume-profile&id=${encodeURIComponent(candidateId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
   return apiFetch<OracleCandidateProfile>(`/api/v1/candidates/${encodeURIComponent(candidateId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
 }
 
