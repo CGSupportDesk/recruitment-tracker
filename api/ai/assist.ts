@@ -25,26 +25,34 @@ async function callGroq(key: string, model: string, systemPrompt: string, conten
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (legacyApiDisabled(req, res)) return;
   if (req.method !== 'POST') { res.setHeader?.('Allow', 'POST'); send(res, 405, { error: 'Method not allowed.' }); return; }
+  let claims: ReturnType<typeof requireAuth>;
   try {
-    const claims = requireAuth(req);
-    if (!['admin', 'hr_lead', 'hr_executive'].includes(claims.role)) { send(res, 403, { error: 'HR access required.' }); return; }
-    const body = (typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {}) as { mode?: AssistMode; content?: string };
-    if (!body.mode || !prompts[body.mode] || typeof body.content !== 'string' || !body.content.trim() || body.content.length > 6000) {
-      send(res, 400, { error: 'A valid AI assistance mode and content are required.' }); return;
-    }
-    const keys = [process.env.GROQ_API_KEY_1, process.env.GROQ_API_KEY_2].filter((key): key is string => Boolean(key?.trim()));
-    if (!keys.length) { send(res, 503, { error: 'AI assistance is not configured.' }); return; }
-    let lastError: unknown;
-    for (const key of keys) {
-      try {
-        const result = await callGroq(key, process.env.GROQ_MODEL || 'llama-3.1-8b-instant', prompts[body.mode], body.content.trim());
-        send(res, 200, { result, provider: 'groq' });
-        return;
-      } catch (error) { lastError = error; }
-    }
-    console.error('Groq providers unavailable', lastError instanceof Error ? lastError.message : 'unknown error');
-    send(res, 503, { error: 'AI assistance is temporarily unavailable.' });
+    claims = requireAuth(req);
   } catch (error) {
     send(res, 401, { error: error instanceof Error ? error.message : 'Authentication required.' });
+    return;
   }
+  if (!['admin', 'hr_lead', 'hr_executive'].includes(claims.role)) { send(res, 403, { error: 'HR access required.' }); return; }
+  let body: { mode?: AssistMode; content?: string };
+  try {
+    body = (typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {}) as { mode?: AssistMode; content?: string };
+  } catch {
+    send(res, 400, { error: 'Request body must be valid JSON.' });
+    return;
+  }
+  if (!body.mode || !prompts[body.mode] || typeof body.content !== 'string' || !body.content.trim() || body.content.length > 6000) {
+    send(res, 400, { error: 'A valid AI assistance mode and content are required.' }); return;
+  }
+  const keys = [process.env.GROQ_API_KEY_1, process.env.GROQ_API_KEY_2].filter((key): key is string => Boolean(key?.trim()));
+  if (!keys.length) { send(res, 503, { error: 'AI assistance is not configured.' }); return; }
+  let lastError: unknown;
+  for (const key of keys) {
+    try {
+      const result = await callGroq(key, process.env.GROQ_MODEL || 'llama-3.1-8b-instant', prompts[body.mode], body.content.trim());
+      send(res, 200, { result, provider: 'groq' });
+      return;
+    } catch (error) { lastError = error; }
+  }
+  console.error('Groq providers unavailable', lastError instanceof Error ? lastError.message : 'unknown error');
+  send(res, 503, { error: 'AI assistance is temporarily unavailable.' });
 }
