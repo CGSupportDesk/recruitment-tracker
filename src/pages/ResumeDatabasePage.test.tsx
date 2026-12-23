@@ -48,6 +48,15 @@ describe('ResumeDatabasePage HR review workflow', () => {
     vi.clearAllMocks();
   });
 
+  it('loads existing profiles when the database page opens', async () => {
+    api.searchOracleCandidates.mockResolvedValue({ items: [candidate()], total: 1, page: 1, page_size: 10 });
+
+    render(<ResumeDatabasePage />);
+
+    expect(await screen.findByText('Asha Rao')).toBeInTheDocument();
+    expect(api.searchOracleCandidates).toHaveBeenCalledWith({ query: '', skill: '', min_experience: '', page: 1, page_size: 10 });
+  });
+
   it('searches and exposes review, retry, and PDF preview actions for a profile', async () => {
     api.searchOracleCandidates.mockResolvedValue({ items: [candidate()], total: 1, page: 1, page_size: 10 });
     api.retryOracleResume.mockResolvedValue({ status: 'queued' });
