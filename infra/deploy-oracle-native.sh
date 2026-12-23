@@ -127,7 +127,18 @@ if [[ ! -x /usr/local/bin/caddy ]]; then
   rm -f /tmp/caddy
 fi
 sudo install -d -m 0755 /etc/caddy
-sudo install -m 0644 "$REPO_DIR/infra/Caddyfile" /etc/caddy/Caddyfile
+sudo tee /etc/caddy/Caddyfile >/dev/null <<'EOF'
+api.theclosinggap.net {
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        Referrer-Policy strict-origin-when-cross-origin
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    }
+    reverse_proxy 127.0.0.1:8000
+}
+EOF
 sudo tee /etc/systemd/system/truhyre-caddy.service >/dev/null <<'EOF'
 [Unit]
 Description=truhyre HTTPS reverse proxy
