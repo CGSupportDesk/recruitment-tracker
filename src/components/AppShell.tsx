@@ -3,6 +3,7 @@ import {
   BarChart3,
   Bell,
   BriefcaseBusiness,
+  NotebookPen,
   Building2,
   FileText,
   LayoutDashboard,
@@ -25,6 +26,7 @@ import { TeamChat } from './TeamChat';
 const navIcons: Record<string, LucideIcon> = {
   Dashboard: LayoutDashboard,
   'My Day': Gauge,
+  Briefcase: NotebookPen,
   Candidates: UserRound,
   'Resume DB': FileSearch,
   Submissions: Send,

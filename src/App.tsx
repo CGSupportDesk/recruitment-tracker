@@ -18,6 +18,7 @@ import { SettingsPage } from './pages/SettingsPage';
 import { SubmissionsPage } from './pages/SubmissionsPage';
 import { CommunicationsPage } from './pages/CommunicationsPage';
 import { SetupRequired } from './pages/SetupRequired';
+import { BriefcasePage } from './pages/BriefcasePage';
 
 function LoadingScreen() {
   return (
@@ -135,6 +136,7 @@ export default function App() {
         />
         <Route path="/candidates" element={<DataBoundary loading={data.loading} error={data.error}><CandidatesPage candidates={data.candidates} roles={data.roles} role={profile?.role ?? 'hr_executive'} updateCandidate={data.actions.updateCandidate} /></DataBoundary>} />
         <Route path="/communications" element={<CommunicationsPage clients={data.clients} candidates={data.candidates} />} />
+        <Route path="/briefcase" element={<BriefcasePage profile={profile!} clients={data.clients} candidates={data.candidates} />} />
         <Route path="/resume-database" element={<ResumeDatabasePage />} />
         <Route path="/command-centre" element={<CommandCentrePage />} />
         {(profile?.role === 'admin' || profile?.role === 'hr_lead') && <Route path="/attendance" element={<AttendancePage />} />}

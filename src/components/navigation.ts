@@ -5,6 +5,7 @@ type NavigationItem = { label: string; to: string; roles: readonly AuthProfile['
 export const navItems: readonly NavigationItem[] = [
   { label: 'Dashboard', to: '/', roles: ['admin', 'hr_lead', 'hr_executive'] },
   { label: 'My Day', to: '/command-centre', roles: ['admin', 'hr_lead', 'hr_executive'] },
+  { label: 'Briefcase', to: '/briefcase', roles: ['admin', 'hr_lead', 'hr_executive'] },
   { label: 'Candidates', to: '/candidates', roles: ['admin', 'hr_lead', 'hr_executive'] },
   { label: 'Communications', to: '/communications', roles: ['admin', 'hr_lead', 'hr_executive'] },
   { label: 'Resume DB', to: '/resume-database', roles: ['admin', 'hr_lead', 'hr_executive'] },
