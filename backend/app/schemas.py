@@ -9,6 +9,11 @@ class ChatMessageCreate(BaseModel):
     message: str = Field(min_length=1, max_length=2000)
 
 
+class AIAssistRequest(BaseModel):
+    mode: Literal['polish_note', 'summarize_note', 'next_actions']
+    content: str = Field(min_length=1, max_length=6000)
+
+
 class CandidateProfileResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: UUID

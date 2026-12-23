@@ -26,6 +26,9 @@ class Settings(BaseSettings):
     readiness_timeout_seconds: float = Field(default=5.0, gt=0, le=30, alias='READINESS_TIMEOUT_SECONDS')
     require_resume_storage_ready: bool = Field(default=False, alias='REQUIRE_RESUME_STORAGE_READY')
     min_resume_free_bytes: int = Field(default=0, ge=0, alias='MIN_RESUME_FREE_BYTES')
+    groq_api_key_1: str = Field(default='', alias='GROQ_API_KEY_1')
+    groq_api_key_2: str = Field(default='', alias='GROQ_API_KEY_2')
+    groq_model: str = Field(default='llama-3.1-8b-instant', alias='GROQ_MODEL')
 
     @property
     def cors_origins(self) -> list[str]:

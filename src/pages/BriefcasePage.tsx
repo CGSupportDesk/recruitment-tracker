@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { BookOpen, CheckCircle2, ExternalLink, FileText, ListTodo, NotebookPen, Save, Sparkles } from 'lucide-react';
-import { createOracleCommunication, createOracleTask } from '../lib/apiClient';
+import { createOracleCommunication, createOracleTask, requestAIAssist } from '../lib/apiClient';
 import type { AuthProfile } from '../lib/apiClient';
 import type { CandidateSubmission, Client } from '../types/recruitment';
 
@@ -67,6 +67,14 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
     finally { setBusy(false); }
   }
 
+  async function polishWithAI() {
+    if (!body.trim()) { setMessage('Write a note first.'); return; }
+    setBusy(true);
+    try { const result = await requestAIAssist('polish_note', body.trim()); setBody(result.result); setMessage('Note polished with AI. Please review before saving.'); }
+    catch (reason) { setMessage(reason instanceof Error ? reason.message : 'AI assistance is unavailable.'); }
+    finally { setBusy(false); }
+  }
+
   return <div className="grid gap-6">
     <section className="glass-panel overflow-hidden">
       <div className="bg-gradient-to-r from-emerald-700 via-teal-600 to-sky-600 p-6 text-white">
@@ -78,5 +86,6 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
       </div>
     </section>
     <section className="glass-panel overflow-hidden"><div className="flex items-center justify-between border-b border-slate-100 p-5"><div><h3 className="font-semibold">Recent notes</h3><p className="mt-1 text-sm text-slate-500">Your last 40 quick captures on this device.</p></div><CheckCircle2 size={18} className="text-emerald-600" /></div>{notes.length ? <div className="divide-y divide-slate-100">{notes.map((note) => <article key={note.id} className="p-5"><div className="flex items-start justify-between gap-4"><div><h4 className="font-semibold">{note.title}</h4><p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-slate-600">{note.body}</p></div><time className="shrink-0 text-xs text-slate-400">{new Date(note.createdAt).toLocaleString()}</time></div></article>)}</div> : <div className="p-10 text-center text-sm text-slate-500">No notes yet. Capture your first thought above.</div>}</section>
+    <section className="glass-panel flex flex-wrap items-center justify-between gap-3 p-5"><div><h3 className="font-semibold">AI assist</h3><p className="mt-1 text-sm text-slate-500">Polishes the current note without inventing missing facts. Review before saving.</p></div><button className="btn-outline" disabled={busy} onClick={() => void polishWithAI()}><Sparkles size={15} />Polish current note</button></section>
   </div>;
 }

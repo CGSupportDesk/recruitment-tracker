@@ -27,7 +27,7 @@ from sqlalchemy.orm import selectinload
 from .config import get_settings
 from .db import get_db, session_factory
 from .models import Application, AuditEvent, Candidate, CandidateEvent, ChatMessage, ChatRead, Client, ClientSubmission, Communication, Placement, RecruiterTask, Resume, Role, StaffAttendance, StaffPresence, StaffUser
-from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceBatch, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ChatMessageCreate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, ManualApplicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffUserCreate, StaffUserUpdate, TaskCreate, TaskUpdate
+from .schemas import AIAssistRequest, ApplicationAssignment, ApplicationUpdate, AttendanceBatch, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ChatMessageCreate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, ManualApplicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffUserCreate, StaffUserUpdate, TaskCreate, TaskUpdate
 from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_communication_scope, restrict_role_scope, restrict_task_scope
 from .services.csv_import import parse_candidate_csv
 from .services.matching import explain_match
@@ -35,6 +35,7 @@ from .services.rate_limit import public_career_rate_limit, staff_login_rate_limi
 from .services.search import candidate_search_query
 from .services.storage import ALLOWED_EXTENSIONS, remove_saved_resume, save_resume, validate_filename, validate_resume_content
 from .services.presence import elapsed_active_seconds
+from .services.groq import assist_with_groq
 from .worker import process_resume
 
 app = FastAPI(title='truhyre Oracle API', version='1.0.0')
@@ -1620,6 +1621,15 @@ async def mark_chat_read(claims: dict = Depends(require_hr), db: AsyncSession = 
         db.add(ChatRead(user_id=user_id, last_read_at=datetime.now(timezone.utc)))
     await db.commit()
     return {'read': True}
+
+
+@app.post('/api/v1/ai/assist')
+async def ai_assist(payload: AIAssistRequest, _: dict = Depends(require_hr)) -> dict[str, str]:
+    try:
+        result = await assist_with_groq(settings, payload.mode, payload.content.strip())
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    return {'result': result, 'provider': 'groq'}
 
 
 def serialize_presence(user: StaffUser, presence: StaffPresence | None, now: datetime) -> dict[str, object]:

@@ -1,0 +1,31 @@
+import asyncio
+
+from backend.app.config import Settings
+from backend.app.services import groq
+
+
+def test_groq_uses_second_key_when_first_provider_fails(monkeypatch):
+    calls: list[str] = []
+
+    def fake_call(key, model, system_prompt, content):
+        calls.append(key)
+        if key == 'first':
+            raise RuntimeError('temporary provider failure')
+        return 'fallback result'
+
+    monkeypatch.setattr(groq, '_call_groq', fake_call)
+    settings = Settings(database_url='postgresql://test', jwt_secret='x' * 32, groq_api_key_1='first', groq_api_key_2='second')
+
+    assert asyncio.run(groq.assist_with_groq(settings, 'polish_note', 'draft')) == 'fallback result'
+    assert calls == ['first', 'second']
+
+
+def test_groq_without_keys_fails_closed():
+    settings = Settings(database_url='postgresql://test', jwt_secret='x' * 32)
+
+    try:
+        asyncio.run(groq.assist_with_groq(settings, 'polish_note', 'draft'))
+    except RuntimeError as error:
+        assert str(error) == 'AI assistance is not configured.'
+    else:
+        raise AssertionError('Expected AI assistance to fail closed when unconfigured')

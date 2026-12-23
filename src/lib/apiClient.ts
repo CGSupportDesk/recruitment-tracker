@@ -267,6 +267,10 @@ export async function createOracleTask(payload: { title: string; task_type?: str
   return apiFetch(usesOracleApi ? '/api/v1/tasks' : '/api/data?resource=tasks', { method: 'POST', body: JSON.stringify(payload) });
 }
 
+export async function requestAIAssist(mode: 'polish_note' | 'summarize_note' | 'next_actions', content: string) {
+  return apiFetch<{ result: string; provider: string }>('/api/v1/ai/assist', { method: 'POST', body: JSON.stringify({ mode, content }) });
+}
+
 export interface OracleCommunication {
   id: string;
   candidate_id: string | null;

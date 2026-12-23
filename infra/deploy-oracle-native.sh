@@ -120,6 +120,9 @@ STAFF_LOGIN_RATE_WINDOW_SECONDS=${STAFF_LOGIN_RATE_WINDOW_SECONDS:-300}
 CANDIDATE_RETENTION_DAYS=${CANDIDATE_RETENTION_DAYS:-730}
 REQUIRE_RESUME_STORAGE_READY=${REQUIRE_RESUME_STORAGE_READY:-true}
 MIN_RESUME_FREE_BYTES=${MIN_RESUME_FREE_BYTES:-10737418240}
+GROQ_API_KEY_1=${GROQ_API_KEY_1:-}
+GROQ_API_KEY_2=${GROQ_API_KEY_2:-}
+GROQ_MODEL=${GROQ_MODEL:-llama-3.1-8b-instant}
 EOF
 # systemd reads EnvironmentFile before dropping to the service user. Keep the
 # file private while making it readable by the root-owned systemd manager and
