@@ -1,0 +1,53 @@
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import '@testing-library/jest-dom/vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { AdminPresencePanel } from './AdminPresencePanel';
+
+const mocks = vi.hoisted(() => ({ fetchPresence: vi.fn(), updatePresenceStatus: vi.fn() }));
+
+vi.mock('../lib/apiClient', () => ({
+  fetchPresence: mocks.fetchPresence,
+  updatePresenceStatus: mocks.updatePresenceStatus,
+}));
+
+const user = {
+  id: 'user-1',
+  username: 'recruiter',
+  full_name: 'Recruiter User',
+  role: 'hr_executive' as const,
+  status: 'available' as const,
+  effective_status: 'available' as const,
+  last_seen_at: '2026-12-23T10:00:00Z',
+  platform_minutes_today: 42,
+  laptop_minutes_today: null,
+  laptop_tracking_available: false,
+};
+
+describe('AdminPresencePanel', () => {
+  afterEach(() => {
+    cleanup();
+    vi.clearAllMocks();
+  });
+
+  it('shows effective availability, platform minutes and the laptop limitation', async () => {
+    mocks.fetchPresence.mockResolvedValue({ users: [user] });
+    render(<AdminPresencePanel />);
+
+    expect(await screen.findByText('Recruiter User')).toBeInTheDocument();
+    expect(screen.getByText('42 min')).toBeInTheDocument();
+    expect(screen.getByText('Not available from browser')).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Set status for Recruiter User' })).toHaveValue('available');
+  });
+
+  it('lets an admin set OOO and refreshes the table', async () => {
+    mocks.fetchPresence.mockResolvedValue({ users: [user] });
+    mocks.updatePresenceStatus.mockResolvedValue({ presence: { ...user, status: 'ooo', effective_status: 'ooo' } });
+    render(<AdminPresencePanel />);
+
+    const select = await screen.findByRole('combobox', { name: 'Set status for Recruiter User' });
+    fireEvent.change(select, { target: { value: 'ooo' } });
+
+    await waitFor(() => expect(mocks.updatePresenceStatus).toHaveBeenCalledWith('user-1', 'ooo'));
+    await waitFor(() => expect(mocks.fetchPresence).toHaveBeenCalledTimes(2));
+  });
+});
