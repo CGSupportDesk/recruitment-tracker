@@ -290,6 +290,24 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         if (!rows.length) return send(res, 404, { error: 'Resume not found.' });
         return send(res, 200, rows[0]);
       }
+      if (resource === 'resume-retry' && req.method === 'POST') {
+        const resumeId = typeof req.query.id === 'string' ? req.query.id : null;
+        if (!resumeId) return send(res, 400, { error: 'Resume id is required.' });
+        const existing = await continuitySql.query('select data_url,mime_type from public.continuity_resume_intake where id = $1 limit 1', [resumeId]);
+        if (!existing.length) return send(res, 404, { error: 'Resume not found.' });
+        let extracted: Awaited<ReturnType<typeof extractResumeProfile>> | null = null;
+        let extractionStatus = 'complete';
+        let warnings: string[] = [];
+        try {
+          extracted = await extractResumeProfile(existing[0].data_url, existing[0].mime_type);
+          warnings = extracted.warnings;
+        } catch (reason) {
+          extractionStatus = 'failed';
+          warnings = [reason instanceof Error ? reason.message : 'Resume extraction failed; HR review is required.'];
+        }
+        const rows = await continuitySql.query(`update public.continuity_resume_intake set full_name=$1,email=$2,phone=$3,location=$4,skills=$5,experience_years=$6,job_titles=$7,previous_companies=$8,education=$9,certifications=$10,keywords=$11,extracted_text=$12,extraction_status=$13,extraction_review_required=true,extraction_warnings=$14 where id=$15 returning id,original_filename,mime_type,size_bytes,full_name,email,phone,location,skills,experience_years,job_titles,previous_companies,education,certifications,keywords,extraction_status,extraction_review_required,extraction_warnings,created_at`, [extracted?.full_name ?? null, extracted?.email ?? null, extracted?.phone ?? null, extracted?.location ?? null, extracted?.skills ?? null, extracted?.experience_years ?? null, extracted?.job_titles ?? null, extracted?.previous_companies ?? null, extracted?.education ?? null, extracted?.certifications ?? null, extracted?.keywords ?? null, extracted?.extracted_text ?? null, extractionStatus, JSON.stringify(warnings), resumeId]);
+        return send(res, 200, rows[0]);
+      }
       if (resource === 'resume-search' && req.method === 'GET') {
         const queryText = typeof req.query.query === 'string' ? req.query.query.trim().toLowerCase() : '';
         const skillText = typeof req.query.skill === 'string' ? req.query.skill.trim().toLowerCase() : '';

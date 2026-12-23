@@ -205,13 +205,13 @@ describe('apiClient', () => {
     expect(fetchMock.mock.calls[0][0]).toBe('/api/data?resource=resume-search&query=&page=1&page_size=10');
   });
 
-  it('uses the protected resume retry endpoint', async () => {
+  it('uses the continuity resume retry endpoint when Oracle is not configured', async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ resume_id: 'resume-1', candidate_id: 'candidate-1', status: 'queued' }) });
     vi.stubGlobal('fetch', fetchMock);
 
     await retryOracleResume('resume-1');
 
-    expect(fetchMock.mock.calls[0][0]).toBe('/api/v1/resumes/resume-1/retry');
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/data?resource=resume-retry&id=resume-1');
     expect((fetchMock.mock.calls[0][1] as RequestInit).method).toBe('POST');
   });
 

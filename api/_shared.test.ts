@@ -97,4 +97,11 @@ describe('legacy schema compatibility', () => {
     expect(source).toContain('application_id');
     expect(source).toContain('continuity_resume_intake');
   });
+
+  it('keeps continuity resume retry on the same extraction path', () => {
+    const source = readFileSync(resolve(process.cwd(), 'api/data.ts'), 'utf8');
+
+    expect(source).toContain("resource === 'resume-retry'");
+    expect(source).toContain('extractResumeProfile(existing[0].data_url, existing[0].mime_type)');
+  });
 });

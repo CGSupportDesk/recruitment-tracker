@@ -436,6 +436,7 @@ export async function uploadOracleResumes(files: FileList | File[]) {
 }
 
 export async function retryOracleResume(resumeId: string) {
+  if (!usesOracleApi) return apiFetch<Record<string, unknown>>(`/api/data?resource=resume-retry&id=${encodeURIComponent(resumeId)}`, { method: 'POST' });
   return apiFetch<{ resume_id: string; candidate_id: string; status: string }>(`/api/v1/resumes/${encodeURIComponent(resumeId)}/retry`, { method: 'POST' });
 }
 
