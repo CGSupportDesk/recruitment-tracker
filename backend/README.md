@@ -27,6 +27,8 @@ The database engine is initialized lazily on the first database-backed request, 
 
 `POST /api/v1/resumes/bulk` processes a batch with per-file results; one invalid file does not abort the rest. The API enforces `MAX_BULK_RESUME_COUNT` (default 25) as a server-side batch-size guard.
 
+For a large archive, use `python backend/scripts/import_resume_archive.py <folder> --dry-run` first. The importer scans recursively, removes exact duplicate files, and writes no data during validation. To upload, set `API_BASE_URL`, `API_TOKEN`, and `ALLOW_NONSTAGING_BENCHMARK=1` explicitly, then add `--upload`; it checkpoints successful fingerprints in `.truhyre-resume-import.json` so interrupted runs can resume. Use this only after the Oracle API and private resume volume are healthy.
+
 Public career application and resume-upload endpoints are rate-limited through private Redis. Configure `PUBLIC_CAREER_RATE_LIMIT` and `PUBLIC_CAREER_RATE_WINDOW_SECONDS`; staff login has independent `STAFF_LOGIN_RATE_LIMIT` and `STAFF_LOGIN_RATE_WINDOW_SECONDS` controls. If Redis is unavailable, both public intake and login fail closed rather than silently bypassing abuse controls.
 
 Daily HR attendance is available at `GET/POST /api/v1/attendance`. Admins and HR Leads can mark HR team members as Present, Absent, either half-day, or Leave; Leave requires a remark. The endpoint returns an Absent default for team members without a record for the requested date.
