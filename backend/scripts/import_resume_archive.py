@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+from contextlib import ExitStack
 import hashlib
 import json
 import mimetypes
@@ -96,17 +97,21 @@ def chunked(items: list[tuple[Path, str, int]], size: int) -> list[list[tuple[Pa
 
 
 async def upload_batch(client: httpx.AsyncClient, batch: list[tuple[Path, str, int]]) -> list[dict[str, Any]]:
-    payload = []
-    for path, _, _ in batch:
-        mime = mimetypes.types_map.get(path.suffix.lower(), 'application/octet-stream')
-        payload.append(('uploads', (path.name, path.read_bytes(), mime)))
-    response = await client.post('/api/v1/resumes/bulk', files=payload)
-    response.raise_for_status()
-    body = response.json()
-    results = body.get('results')
-    if not isinstance(results, list) or len(results) != len(batch):
-        raise ValueError('Oracle API returned an invalid bulk result count.')
-    return results
+    # Keep file contents on disk while httpx streams the multipart request. A
+    # batch is capped by bytes, but reading the whole batch would still create
+    # a large transient RAM spike on the small Oracle VM.
+    with ExitStack() as files:
+        payload = []
+        for path, _, _ in batch:
+            mime = mimetypes.types_map.get(path.suffix.lower(), 'application/octet-stream')
+            payload.append(('uploads', (path.name, files.enter_context(path.open('rb')), mime)))
+        response = await client.post('/api/v1/resumes/bulk', files=payload)
+        response.raise_for_status()
+        body = response.json()
+        results = body.get('results')
+        if not isinstance(results, list) or len(results) != len(batch):
+            raise ValueError('Oracle API returned an invalid bulk result count.')
+        return results
 
 
 async def import_archive(
