@@ -2,6 +2,8 @@
 
 ## 2026-10-11
 
+- Refreshed the role-specific dashboards with a clearer visual hierarchy: Admin, HR Lead and HR Executive views now use distinct colour-coded metric cards and priority sections while preserving their existing permissions and workflows (commit `4236bf5`).
+- Added server-side candidate search across name, email, phone, role and owner for both Oracle and continuity API paths, with paginated result totals and debounced search from the Candidates screen (commit `66ca818`).
 - Fixed a live continuity regression where `/api/careers` returned HTTP 500 against an older Neon roles schema missing `required_skills` and `qualifications`; added a safe fallback, deployed commit `0cf4b2e`, and verified the hosted endpoint returns HTTP 200 with the client identity boundary intact.
 
 - Initiated a controlled graceful reboot of the Oracle Always Free API VM after NSG ingress was verified but guest ports and SSH remained unresponsive; force reboot was not selected. API smoke verification remains pending the OCI instance returning to `Running`.

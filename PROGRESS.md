@@ -2,6 +2,11 @@
 
 ## Current baseline
 
+- Latest verified frontend baseline: 24 test files / 104 tests passing, ESLint clean and production Vite build successful.
+- Latest verified backend baseline: 205 tests passing with one existing pytest deprecation warning and no test failures.
+- The latest production deployment is Vercel `recruitment-tracker-lqdue6t56-cgs-upport-desk-s-projects.vercel.app`, marked Ready and Production Current after commit `4236bf5`.
+- Role dashboards now have distinct colour-coded metric and priority sections for Admin, HR Lead and HR Executive; candidate search is server-side and paginated when the Oracle API is active.
+
 ## Current deployment session
 
 - Confirmed Hostinger's `careers.theclosinggap.net` document root is `/domains/theclosinggap.net/public_html/careers`; the corporate root remains `/domains/theclosinggap.net/public_html` and was not modified.
