@@ -19,3 +19,7 @@ Resume files are confidential. Public Blob access is not acceptable for producti
 ## D-005 — conservative business permissions
 
 Where policy is undefined, executives are limited to assigned work, leads to team work, and admins to organisation-wide control. External communications and financial actions require explicit provider/policy decisions.
+
+## D-006 — Oracle owns resume binaries at scale
+
+Candidate metadata belongs in Oracle PostgreSQL, while original PDF/DOCX files belong in private Oracle storage (a mounted Always Free block volume or private Object Storage bucket) and are referenced by a non-public `storage_key`. Resume binaries must not be stored as PostgreSQL `data_url` values once the library approaches the free Neon limit. The current 5,641-file import is intentionally held for the Oracle cutover; the local source is approximately 1.49 GB and the planned library is at least 10 GB.

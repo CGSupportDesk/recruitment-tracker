@@ -31,7 +31,7 @@ async function filesUnder(directory) {
 }
 async function textFrom(bytes, mime) {
   if (mime === 'application/pdf') {
-    const document = await getDocument({ data: new Uint8Array(bytes), useWorkerFetch: false }).promise;
+    const document = await getDocument({ data: new Uint8Array(bytes), useWorkerFetch: false, verbosity: 0 }).promise;
     const pages = [];
     for (let pageNumber = 1; pageNumber <= document.numPages; pageNumber += 1) {
       const page = await document.getPage(pageNumber);
@@ -64,11 +64,19 @@ async function makeRecord(file) {
 }
 const all = await filesUnder(root);
 console.log(`Found ${all.length} PDF/DOCX resumes.`);
-const records = [];
-for (let index = 0; index < all.length; index += 1) {
-  records.push(await makeRecord(all[index]));
-  if ((index + 1) % 100 === 0 || index + 1 === all.length) console.log(`Processed ${index + 1}/${all.length}`);
+const records = new Array(all.length);
+let cursor = 0;
+let completed = 0;
+async function worker() {
+  while (true) {
+    const index = cursor++;
+    if (index >= all.length) return;
+    records[index] = await makeRecord(all[index]);
+    completed += 1;
+    if (completed % 100 === 0 || completed === all.length) console.log(`Processed ${completed}/${all.length}`);
+  }
 }
+await Promise.all(Array.from({ length: Math.min(8, all.length) }, () => worker()));
 if (dryRun) {
   const withName = records.filter((item) => item.full_name).length;
   const withContact = records.filter((item) => item.email || item.phone).length;

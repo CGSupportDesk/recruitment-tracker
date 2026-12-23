@@ -11,6 +11,7 @@
 - Attempted: documented the Oracle-authoritative architecture, added hosted Oracle routing, cutover preflight and staff migration utilities, and completed local contract/role-isolation QA.
 - Risk: independent databases can show different roles, candidates and applications.
 - Next action: execute the approved backup-backed migration, migrate staff identities, switch the hosted frontend/API contract, and verify parity before retiring the legacy Neon path.
+- Resume-import note: the supplied stack contains 5,678 files, including 5,641 PDF/DOCX files totaling approximately 1.49 GB. Profile extraction/import tooling is ready, but binary ingestion is held for Oracle private storage so the free Neon PostgreSQL project is not exceeded.
 
 ### B-002 — commercial Vercel eligibility
 
