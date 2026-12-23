@@ -34,7 +34,10 @@ services:
       DATABASE_URL: postgresql+asyncpg://truhyre:${POSTGRES_PASSWORD}@postgres:5432/truhyre
       REDIS_URL: redis://redis:6379/0
     volumes:
-      - resume-data:/var/lib/truhyre/resumes
+      # Bind the resume library to the mounted Oracle volume. The default keeps
+      # local development convenient; production must set this to the attached
+      # block-volume mount (for example /mnt/truhyre-resumes).
+      - ${RESUME_STORAGE_HOST_PATH:-./data/resumes}:/var/lib/truhyre/resumes
     expose:
       - "8000"
     healthcheck:
@@ -69,7 +72,7 @@ services:
       DATABASE_URL: postgresql+asyncpg://truhyre:${POSTGRES_PASSWORD}@postgres:5432/truhyre
       REDIS_URL: redis://redis:6379/0
     volumes:
-      - resume-data:/var/lib/truhyre/resumes
+      - ${RESUME_STORAGE_HOST_PATH:-./data/resumes}:/var/lib/truhyre/resumes
     depends_on:
       postgres:
         condition: service_healthy
@@ -78,6 +81,5 @@ services:
 volumes:
   postgres-data:
   redis-data:
-  resume-data:
   caddy-data:
   caddy-config:

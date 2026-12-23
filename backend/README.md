@@ -1,6 +1,6 @@
 # truhyre Oracle backend
 
-This service is designed to run on an Oracle Always Free ARM VM. PostgreSQL and Redis run privately on the VM; the API is the only public application service. Resumes are stored under `RESUME_STORAGE_ROOT` on an attached block volume and are served only through authenticated API requests.
+This service is designed to run on an Oracle Always Free ARM VM. PostgreSQL and Redis run privately on the VM; the API is the only public application service. Resumes are stored under `RESUME_STORAGE_ROOT` on an attached block volume and are served only through authenticated API requests. The Docker Compose deployment bind-mounts `RESUME_STORAGE_HOST_PATH` into the API and worker containers; set it to the mounted resume volume in production so the files never silently land on the boot disk.
 
 ## Local run
 
@@ -71,6 +71,7 @@ These APIs are intentionally separate from automatic sending. Communication reco
 ## Production requirements
 
 - Put PostgreSQL, Redis, and the resume volume on private VM storage; expose only the reverse proxy.
+- Create and mount a dedicated Oracle Block Volume for resumes, for example at `/mnt/truhyre-resumes`, then set `RESUME_STORAGE_HOST_PATH=/mnt/truhyre-resumes` in `backend/.env`. Keep `RESUME_STORAGE_ROOT=/var/lib/truhyre/resumes` inside the containers. The deployment script refuses to roll out when the path is missing or, when `RESUME_STORAGE_MOUNTPOINT` is set, not mounted.
 - Set a long random `JWT_SECRET`, a non-default PostgreSQL password, and a restricted `FRONTEND_ORIGINS` value.
 - Set `JWT_EXPIRY_MINUTES` to the approved staff-session lifetime (default 480 minutes); staff tokens expire server-side.
 - Put the API behind HTTPS (Caddy is included as the intended reverse-proxy pattern).

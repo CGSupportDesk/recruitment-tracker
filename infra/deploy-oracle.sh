@@ -12,6 +12,7 @@ fi
 REPO_DIR="${TRUHYRE_REPO_DIR:-/srv/truhyre/repository}"
 BRANCH="${TRUHYRE_BRANCH:-main}"
 COMPOSE_FILE="$REPO_DIR/backend/docker-compose.yml"
+RESUME_STORAGE_HOST_PATH="${RESUME_STORAGE_HOST_PATH:-/mnt/truhyre-resumes}"
 
 if [[ ! -d "$REPO_DIR/.git" || ! -f "$COMPOSE_FILE" || ! -f "$REPO_DIR/backend/.env" ]]; then
   echo 'Refusing deployment: repository, backend compose file or backend/.env is missing.' >&2
@@ -19,6 +20,14 @@ if [[ ! -d "$REPO_DIR/.git" || ! -f "$COMPOSE_FILE" || ! -f "$REPO_DIR/backend/.
 fi
 if [[ -n "$(git -C "$REPO_DIR" status --porcelain)" ]]; then
   echo 'Refusing deployment: the Oracle checkout has uncommitted changes.' >&2
+  exit 2
+fi
+if [[ ! -d "$RESUME_STORAGE_HOST_PATH" || ! -w "$RESUME_STORAGE_HOST_PATH" ]]; then
+  echo "Refusing deployment: resume storage path is missing or not writable: $RESUME_STORAGE_HOST_PATH" >&2
+  exit 2
+fi
+if [[ -n "${RESUME_STORAGE_MOUNTPOINT:-}" ]] && ! mountpoint -q "$RESUME_STORAGE_MOUNTPOINT"; then
+  echo "Refusing deployment: expected resume volume is not mounted at $RESUME_STORAGE_MOUNTPOINT" >&2
   exit 2
 fi
 
