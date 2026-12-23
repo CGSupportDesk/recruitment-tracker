@@ -73,7 +73,7 @@ sudo useradd --system --home-dir /srv/truhyre --shell /sbin/nologin "$APP_USER" 
 sudo install -d -o "$APP_USER" -g "$APP_USER" -m 0700 "$STORAGE_DIR"
 sudo install -d -o "$APP_USER" -g "$APP_USER" -m 0750 /srv/truhyre
 
-if [[ ! -d "$REPO_DIR/.git" ]]; then
+if ! sudo test -d "$REPO_DIR/.git"; then
   sudo git clone --branch "$BRANCH" --single-branch https://github.com/CGSupportDesk/recruitment-tracker.git "$REPO_DIR"
   sudo chown -R "$APP_USER":"$APP_USER" "$REPO_DIR"
 else
