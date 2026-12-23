@@ -242,6 +242,10 @@ class AttendanceUpsert(BaseModel):
     remark: str | None = Field(default=None, max_length=2000)
 
 
+class AttendanceBatch(BaseModel):
+    records: list[AttendanceUpsert] = Field(min_length=1, max_length=500)
+
+
 class ClientCreate(BaseModel):
     client_name: str = Field(min_length=1, max_length=255)
     onboarding_date: date

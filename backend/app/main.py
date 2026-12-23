@@ -25,7 +25,7 @@ from sqlalchemy.orm import selectinload
 from .config import get_settings
 from .db import get_db, session_factory
 from .models import Application, AuditEvent, Candidate, CandidateEvent, Client, ClientSubmission, Communication, Placement, RecruiterTask, Resume, Role, StaffAttendance, StaffUser
-from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, ManualApplicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffUserCreate, StaffUserUpdate, TaskCreate, TaskUpdate
+from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceBatch, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, ManualApplicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffUserCreate, StaffUserUpdate, TaskCreate, TaskUpdate
 from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_communication_scope, restrict_role_scope, restrict_task_scope
 from .services.csv_import import parse_candidate_csv
 from .services.matching import explain_match
@@ -627,6 +627,27 @@ async def upsert_attendance(payload: AttendanceUpsert, claims: dict = Depends(re
     await db.commit()
     await db.refresh(attendance)
     return {'attendance': {'id': attendance.id, 'user_id': attendance.user_id, 'attendance_date': attendance.attendance_date, 'status': attendance.status, 'remark': attendance.remark}}
+
+
+@app.post('/api/v1/attendance/batch')
+async def upsert_attendance_batch(payload: AttendanceBatch, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    if claims.get('role') == 'hr_executive':
+        raise HTTPException(status_code=403, detail='HR Lead access required.')
+    members = {member.id: member for member in (await db.execute(select(StaffUser).where(StaffUser.id.in_([item.user_id for item in payload.records]), StaffUser.role.in_(['hr_lead', 'hr_executive'])))).scalars().all()}
+    if len(members) != len({item.user_id for item in payload.records}):
+        raise HTTPException(status_code=400, detail='Attendance can only be recorded for HR team members.')
+    for item in payload.records:
+        if item.status == 'Leave' and not (item.remark or '').strip():
+            raise HTTPException(status_code=400, detail='A leave remark is required for every employee marked on leave.')
+        attendance = await db.scalar(select(StaffAttendance).where(StaffAttendance.user_id == item.user_id, StaffAttendance.attendance_date == item.attendance_date))
+        if attendance is None:
+            attendance = StaffAttendance(user_id=item.user_id, attendance_date=item.attendance_date, marked_by=UUID(claims['id']))
+            db.add(attendance)
+        attendance.status = item.status
+        attendance.remark = item.remark.strip() if item.remark else None
+        attendance.marked_by = UUID(claims['id'])
+    await db.commit()
+    return {'saved': len(payload.records)}
 
 
 def serialize_client(client: Client, include_private: bool = True) -> dict[str, object]:

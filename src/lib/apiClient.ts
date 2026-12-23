@@ -153,6 +153,10 @@ export async function saveAttendance(payload: { user_id: string; attendance_date
   return apiFetch(usesOracleApi ? '/api/v1/attendance' : '/api/attendance', { method: 'POST', body: JSON.stringify(payload) });
 }
 
+export async function saveAttendanceBatch(records: Array<{ user_id: string; attendance_date: string; status: string; remark?: string | null }>) {
+  return apiFetch(usesOracleApi ? '/api/v1/attendance/batch' : '/api/attendance', { method: 'POST', body: JSON.stringify({ records }) });
+}
+
 export async function fetchOracleApplications(status?: string, pagination?: { page?: number; page_size?: number }) {
   const query = new URLSearchParams();
   if (status) query.set('status', status);
