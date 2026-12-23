@@ -76,4 +76,10 @@ describe('legacy schema compatibility', () => {
     expect(source).toContain('null::text as qualifications');
     expect(source).not.toContain('c.client_name from public.roles');
   });
+
+  it('selects matching inputs before calculating continuity match scores', () => {
+    const source = readFileSync(resolve(process.cwd(), 'api/data.ts'), 'utf8');
+
+    expect(source).toContain('select job_title,job_location,experience_required,required_skills,qualifications from public.roles');
+  });
 });

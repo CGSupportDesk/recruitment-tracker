@@ -297,3 +297,4 @@
 - Added Admin Team availability component tests covering status display, platform minutes, laptop-tracking limitation and OOO override refresh behavior.
 - Hardened Oracle presence minute accounting with a bounded elapsed-time helper and regression tests for missing, future and long heartbeat gaps.
 - Published the current careers portal build to Hostinger at `/domains/theclosinggap.net/public_html/careers` after explicit replacement approval; live careers page and API smoke checks returned HTTP 200.
+- Fixed continuity candidate matching to load required skills and qualifications before calculating explainable match scores; added a regression test for the selected scoring inputs.
