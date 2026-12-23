@@ -134,8 +134,8 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
           </div>
           <form onSubmit={submitUser} className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             <label><span className="label">Full name</span><input className="field mt-1" autoComplete="name" value={form.full_name} onChange={(event) => setForm({ ...form, full_name: event.target.value })} required /></label>
-            <label><span className="label">Username</span><input className="field mt-1" autoComplete="username" value={form.username} onChange={(event) => setForm({ ...form, username: event.target.value })} required /></label>
-            <label><span className="label">Password</span><input className="field mt-1" type="password" autoComplete="new-password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} required /></label>
+            <label><span className="label">Username</span><input className="field mt-1" name="username" autoComplete="username" value={form.username} onChange={(event) => setForm({ ...form, username: event.target.value })} required /></label>
+            <label><span className="label">Password</span><input className="field mt-1" name="password" type="password" autoComplete="new-password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} required /></label>
             <label><span className="label">Access level</span><select aria-label="New user access level" className="field mt-1" value={form.role} onChange={(event) => setForm({ ...form, role: event.target.value as AuthProfile['role'] })}><option value="hr_lead">HR Lead</option><option value="hr_executive">HR Executive</option><option value="admin">Admin</option></select></label>
             <div className="md:col-span-2 xl:col-span-4"><button className="btn-primary" disabled={saving}><UserPlus size={16} />{saving ? 'Creating user...' : 'Create user'}</button></div>
           </form>
