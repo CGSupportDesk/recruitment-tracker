@@ -356,6 +356,7 @@ Last verified in this session:
 - Post-push live smoke confirmed the internal app and careers portal return HTTP 200, the continuity health endpoint reports `configured: true` with provider `neon`, and public careers data returns HTTP 200 with role records. `api.theclosinggap.net/ready` still times out, confirming the Oracle origin is not ready for cutover.
 - Release security audit: `npm audit --audit-level=high` reports 0 vulnerabilities on the current dependency tree. OCI still reports the Oracle VM as `Stopping` with Start disabled; no infrastructure mutation was attempted.
 - The new hosted continuity preflight passed against live services: DNS resolved for all three hosts, the internal and careers shells returned HTTP 200, continuity health reported provider `neon`, public careers returned 27 roles, and the protected data endpoint correctly returned HTTP 401. The script is compatible with the available Windows PowerShell runtime.
+- GitHub Actions run 124 for the latest main commit completed successfully; the frontend and backend CI jobs both passed their dependency audit, test, lint/build and compile checks.
 
 - Commit `1315606` adds public careers CORS support and is pushed to `main`.
 - Vercel now returns `Access-Control-Allow-Origin: https://careers.theclosinggap.net`.
