@@ -122,6 +122,7 @@ Last verified in this session:
 - Live Playwright smoke after commit `216b1a0`: direct `/command-centre` renders the Daily HR Command Centre with metrics and empty-state panels; `/reports` renders live client-wise rows and Team Productivity renders team rows. No invalid-response hang was observed.
 - Current frontend QA baseline: 22 test files and 89 tests passing; ESLint and production Vite build passing.
 - Added authenticated Neon continuity persistence for client submissions, communication history, applications and placements, consolidated into the existing `/api/data` function to stay within Vercel Hobby's 12-function limit. Live smoke returned HTTP 200 for all four resources and HTTP 400 for invalid write payloads; production deployment `dpl_43Uxfufph3XfYCQyKNFBZqJFeVBq` is ready.
+- Added Neon continuity task persistence, HR Lead task creation/reassignment, Daily Command Centre task metrics, and conservative explainable role matching. Live smoke returned command-centre scope `continuity` and 40 ranked candidate results with reasons; the latest production deployment `dpl_9Fv4P8iiJJikWPN1YdsNbyHmk7W9` is ready.
 - Corrected local setup guidance to remove stale Neon branding; Playwright smoke at 375x812 confirms provider-neutral copy with no application console errors.
 - Added an Admin-only read-only retention audit panel showing stale candidate count, retention window and resume storage usage, with no deletion action.
 - Added backend success-path coverage for retention counts, resume storage bytes and disabled destructive actions.
