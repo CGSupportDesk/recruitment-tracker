@@ -258,6 +258,10 @@ export async function updateOracleTask(taskId: string, payload: { assignee_id?: 
   return apiFetch(usesOracleApi ? `/api/v1/tasks/${encodeURIComponent(taskId)}` : `/api/data?resource=tasks&id=${encodeURIComponent(taskId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
 }
 
+export async function createOracleTask(payload: { title: string; task_type?: string; assignee_id: string; due_at?: string | null; notes?: string | null }) {
+  return apiFetch(usesOracleApi ? '/api/v1/tasks' : '/api/data?resource=tasks', { method: 'POST', body: JSON.stringify(payload) });
+}
+
 export interface OracleCommunication {
   id: string;
   candidate_id: string | null;
