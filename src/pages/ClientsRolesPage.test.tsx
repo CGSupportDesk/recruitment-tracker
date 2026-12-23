@@ -78,6 +78,14 @@ describe('client and role table keyboard interactions', () => {
     expect(screen.getByRole('button', { name: 'Delete Beta' })).toBeInTheDocument();
   });
 
+  it('selects the first client when async data arrives after the page mounts', async () => {
+    const { rerender } = render(<ClientsPage clients={[]} roles={roles} candidates={candidates} actions={clientActions} />);
+
+    rerender(<ClientsPage clients={clients} roles={roles} candidates={candidates} actions={clientActions} />);
+
+    expect(await screen.findByRole('heading', { name: 'Acme' })).toBeInTheDocument();
+  });
+
   it('selects a role row with Space and keeps record-specific actions labeled', () => {
     render(<RolesPage clients={clients} roles={roles} candidates={candidates} actions={roleActions} />);
 
