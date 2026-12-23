@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24 — Admin credential form QA
+
+- Hardened the admin user-management password controls with standard username/password autofill metadata, explicit per-user form association, and regression coverage. Full frontend and backend suites remain green after the live QA fix.
+
 ## 2026-12-23 — Resume access and import readiness
 
 - Added authenticated `Download resume` actions for stored DOCX/non-PDF resumes and the PDF.js preview modal in Resume DB. Both paths use the protected resume-content endpoint and never expose storage paths.
