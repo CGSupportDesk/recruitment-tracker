@@ -58,7 +58,7 @@ for package in git-core python3 python3-devel gcc file-libs postgresql-server re
   run_dnf_install "${package}"
 done
 
-if [[ ! -f /var/lib/pgsql/data/PG_VERSION ]]; then
+if ! sudo -u postgres test -s /var/lib/pgsql/data/PG_VERSION; then
   sudo postgresql-setup --initdb
 fi
 sudo systemctl enable --now postgresql redis
