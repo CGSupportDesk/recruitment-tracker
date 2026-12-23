@@ -20,12 +20,12 @@
 - Severity: High
 - Status: IN PROGRESS pending controlled migration/cutover
 - Affected areas: internal API, Oracle API, career applications, candidate search, reporting
-- Evidence: Oracle PostgreSQL is the approved production authority, but the legacy Vercel/Neon data plane still exists and is temporarily serving continuity traffic while the Oracle VM is recovered.
+- Evidence: Oracle PostgreSQL is the approved production authority, but the legacy Vercel/Neon data plane still exists and is temporarily serving continuity traffic while the hosted frontend cutover remains incomplete.
 - Attempted: documented the Oracle-authoritative architecture, added hosted Oracle routing, cutover preflight and staff migration utilities, and completed local contract/role-isolation QA.
 - Risk: independent databases can show different roles, candidates and applications.
 - Next action: execute the approved backup-backed migration, migrate staff identities, switch the hosted frontend/API contract, and verify parity before retiring the legacy Neon path.
 - Resume-import note: validation found 5,641 source files, 5,549 unique supported PDF/DOCX files, 92 exact duplicates and approximately 1.56 GB. Profile extraction/import tooling is ready; binary ingestion is held for Oracle private storage so the free Neon PostgreSQL project is not exceeded.
-- Live parity evidence: on the latest smoke pass, Oracle `/api/careers` returned HTTP 200 with 0 open roles while the legacy Vercel/Neon dashboard showed 28 roles. The public portal therefore must not be considered data-parity complete until the guarded migration and cutover are executed.
+- Live parity evidence: Oracle now contains 7 clients, 28 roles and all 42 legacy applications. Oracle `/api/careers` should expose the 27 roles whose source status is `Open`; the one `On Hold` role remains internal. A temporary `Migration QA Candidate` application is retained as the verified live-write audit record. Resume binaries, staff identity parity and final hosted frontend/API cutover remain outstanding.
 
 ### B-002 — commercial Vercel eligibility
 
