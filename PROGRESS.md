@@ -16,6 +16,8 @@
 ## Current deployment session
 
 - Oracle recovery was rechecked through the logged-in console. The existing VM is the only instance. A memory-conscious native retry was attempted using a single PostgreSQL package with weak dependencies disabled; SSH stopped completing its banner during the transaction, so the deployment was stopped and a normal console reboot was initiated. No new resource, paid plan, data deletion or production cutover was performed.
+- Authenticated live QA rechecked the Admin dashboard and Settings page after the latest deployment. Dashboard metrics and chart labels/numbers rendered; Settings exposed admin-only user creation, full identity/role/password editing, protected last-admin deletion, role choices for Admin/HR Lead/HR Executive, and team availability controls for Available/Away/OOO. No production user data was changed.
+- Latest regression baseline after the resume-upload refresh fix: frontend 24 files / 109 tests passing, backend 205 tests passing with one existing Python deprecation warning, ESLint clean, production Vite build clean, and live internal/careers/health endpoints returning HTTP 200.
 
 - Confirmed Hostinger's `careers.theclosinggap.net` document root is `/domains/theclosinggap.net/public_html/careers`; the corporate root remains `/domains/theclosinggap.net/public_html` and was not modified.
 - Published the built careers shell and all seven compiled assets directly into the careers document root and `/assets` folder through Hostinger File Manager; the corporate `/public_html` root was not touched.
