@@ -2,18 +2,18 @@
 
 ## Active blockers
 
-### B-007 — Groq continuity deployment credentials
+### B-007 — Vercel production deployment quota / stale alias
 
 - Severity: Medium
-- Status: IN PROGRESS — code is pushed; live Vercel function/env verification pending
-- Affected areas: Briefcase AI assist in the current Neon/Vercel continuity deployment.
-- Evidence: the guarded Oracle Groq endpoint and Vercel continuity handler are implemented, but `https://truhyre.theclosinggap.net/api/ai` currently serves the SPA fallback instead of the new function. The available Vercel CLI token is invalid, so the production deployment/environment cannot be verified or updated through the CLI.
+- Status: BLOCKED TODAY — code is pushed; production deployment quota exhausted
+- Affected areas: hosted internal app alias and Briefcase AI assist.
+- Evidence: authenticated Vercel CLI access is working for the existing `recruitment-tracker` project. The current custom-domain alias points to a ready deployment built from older commit `d2c4543`; browser QA shows Briefcase calls `https://truhyre.theclosinggap.net/api/v1/ai/assist` and receives HTTP 405. A deployment from the current source built successfully, but Vercel rejected promotion/deployment with `api-deployments-free-per-day` after more than 100 deployments.
 - Security posture: neither API key is committed to Git or browser code. The Oracle private environment was configured; Vercel keys remain unset until a valid deployment credential is available.
-- Next action: use a valid Vercel deployment credential or the authenticated Vercel project UI to deploy `main` and set `GROQ_API_KEY_1`, `GROQ_API_KEY_2`, and `GROQ_MODEL` as server-side production variables, then verify the protected endpoint returns 401 without a token and AI output with an authenticated session.
+- Next action: after the free deployment quota resets, deploy/promote the current `main` build and re-run the browser Briefcase smoke. No billing upgrade is required or authorized.
 - Oracle update: the private environment contains both keys and the model `openai/gpt-oss-20b`; both providers were exercised through the authenticated Oracle route. Groq returned HTTP 403 with Cloudflare code `1010` from the Oracle VM for both keys, so the guarded fallback is functioning but the provider is rejecting the Oracle egress IP. The keys were not exposed in logs or committed to Git. This is an external provider/network restriction, not a frontend or authentication defect.
 - Next action: keep AI optional and fail closed in the UI; use a valid Vercel deployment or another approved server-side egress for Groq if AI assistance is required in production. Do not expose the keys in browser code.
-- Continuity update: deterministic local assistance was added and tested in commit `82615e5`, then deployed to Oracle at `858aebb`; the authenticated live endpoint now returns a clearly labeled `local-fallback` result instead of a 503 when Groq is unavailable. The authenticated Vercel account does not currently list the old `recruitment-tracker` project; creating a replacement from GitHub is paused at Vercel’s email verification step.
-- Browser evidence: the current Vercel production bundle still posts Briefcase AI to `https://truhyre.theclosinggap.net/api/v1/ai/assist`, which returns HTTP 405 because the new Oracle-backed frontend routing is not deployed there. The live Briefcase UI consequently shows `Request failed.` Oracle’s equivalent request is healthy and returns `local-fallback`; this defect is specifically the stale Vercel deployment.
+- Continuity update: deterministic local assistance is deployed to Oracle; authenticated Oracle AI returns `local-fallback` when Groq is rejected by Cloudflare. The Vercel CLI is authenticated as the existing team, but the free deployment quota is the current external limit.
+- Browser evidence: dashboard login, chart labels/numbers and Briefcase page render correctly on the current alias; the Briefcase AI action still shows `Request failed.` because the alias has not advanced to the Oracle-routing bundle.
 
 ### B-001 — controlled Oracle source-of-truth cutover incomplete
 
@@ -25,7 +25,7 @@
 - Risk: independent databases can show different roles, candidates and applications.
 - Next action: migrate staff identities, switch the hosted frontend/API contract, and verify parity before retiring the legacy Neon path. The duplicate-protection patch is pushed but needs the Oracle service restart when SSH access recovers.
 - Resume-import note: validation found 5,641 source files, 5,549 unique supported PDF/DOCX files, 92 exact duplicates and approximately 1.56 GB. Profile extraction/import tooling is ready; binary ingestion is held for Oracle private storage so the free Neon PostgreSQL project is not exceeded.
-- Live parity evidence: Oracle now contains 7 clients, 28 roles and all 42 legacy applications. Oracle `/api/careers` should expose the 27 roles whose source status is `Open`; the one `On Hold` role remains internal. A temporary `Migration QA Candidate` application is retained as the verified live-write audit record. Resume binaries, staff identity parity and final hosted frontend/API cutover remain outstanding.
+- Live parity evidence: Oracle now contains 7 clients, 28 roles and all 42 legacy applications. Oracle currently reports 44 applications because two clearly labelled QA records were created during live-write and duplicate-protection verification; one is marked rejected with a QA note. Oracle `/api/careers` exposes 27 roles whose source status is `Open`; the one `On Hold` role remains internal. Resume binaries, staff identity parity and final hosted frontend/API cutover remain outstanding.
 
 ### B-002 — commercial Vercel eligibility
 
@@ -39,7 +39,7 @@
 ### B-003 — external infrastructure access
 
 - Severity: High for live cutover
-- Status: IN PROGRESS — Oracle deployment is healthy; controlled cutover remains pending
+- Status: IN PROGRESS — Oracle deployment is healthy; hosted frontend cutover remains pending
 - Affected areas: Hostinger careers hosting, Oracle VM, DNS, TLS and Vercel custom domain.
 - Evidence update: the approved Oracle VM exists at `129.203.56.175` on the Always Free micro shape. The guest is a clean Oracle Linux host with no application checkout, Docker runtime or Caddy deployment. Bounded package attempts made the 1 GB guest stop responding to SSH. The logged-in Oracle console was used to initiate a normal reboot; the instance remains in `Stopping`, so a second or forced reboot was rejected as a conflicting modification. OCI NSG rules for 80/443 are present, but the API remains unreachable because no guest service is listening. The Vercel frontend and Hostinger careers shell remain HTTP 200. As a continuity measure, the existing Neon/Vercel API path remains active while Oracle is recovered; Oracle remains the planned source of truth.
 - Latest evidence: Oracle console shows `ERR_CONNECTION_CLOSED` and SSH to `129.203.56.175:22` times out. The hosted continuity path now persists client submissions, communications and placements in Neon and serves applications through the existing Vercel function; this does not remove the Oracle source-of-truth/cutover requirement.
@@ -51,8 +51,8 @@
 - Recovery follow-up: the normal reboot remained in `Stopping`; the Oracle console then returned `Too many requests for the tenant` when a force-reboot request was attempted. The instance remains the single existing `VM.Standard.E2.1.Micro` resource and SSH still fails during banner exchange. No further OCI mutation will be attempted until the tenant operation state clears.
 - Resumed recovery attempt: the console later showed the same VM as `Running` and SSH succeeded. A reduced prerequisite install (`git`, `python3-pip`, `python3-devel`, `libmagic`, weak dependencies disabled) was started, but the 1 GB guest stopped responding during the DNF transaction and SSH again timed out. The console still reports `Running`, but the guest is not responsive. No application, database, paid resource, or production cutover change was completed.
 - Latest recovery attempt: after the guest became unresponsive again, the logged-in OCI console accepted a normal reboot with force reboot unchecked. The instance has remained `Stopping`; OCI now disables both Stop and Reboot actions while the operation is in progress, and SSH still times out. No package installation, data migration, paid resource, or destructive action was performed.
-- Next action: complete the backup-backed Neon-to-Oracle data/identity parity migration, verify authenticated workflows on Oracle, and only then set `DISABLE_LEGACY_VERCEL_API=1`. No new VM, paid resource, or shape change is required for the current ready guest.
-- Latest recovery evidence: the existing VM is now responsive with API, worker and Caddy services running. Guest `firewalld` was corrected to allow only HTTP/HTTPS in addition to SSH; Caddy obtained a valid Let's Encrypt certificate for `api.theclosinggap.net`. Public `/ready` returns 200 with PostgreSQL, migrations, Redis and resume storage healthy. Oracle `/api/health` reports provider `oracle`.
+- Next action: finish staff identity parity, deploy the current frontend after Vercel quota reset, verify hosted workflows against Oracle, and only then set `DISABLE_LEGACY_VERCEL_API=1`. No new VM, paid resource, or shape change is required for the current ready guest.
+- Latest recovery evidence: the existing VM is responsive with API, worker and Caddy services running. Guest `firewalld` allows only HTTP/HTTPS in addition to SSH; Caddy has a valid Let's Encrypt certificate for `api.theclosinggap.net`. Public `/ready` returns 200 with PostgreSQL, migrations, Redis and resume storage healthy. Oracle `/api/health` reports provider `oracle`.
 - Admin bootstrap evidence: the new Oracle database had zero staff rows. The explicitly requested `admin` account was inserted with a bcrypt hash, and public login plus authenticated `/api/auth/me` and protected clients access now succeed. Full Neon-to-Oracle staff/data parity migration is still outstanding.
 
 ### B-004 — Oracle identity migration is incomplete
@@ -67,9 +67,9 @@
 
 - Severity: Medium for repository delivery
 - Status: RESOLVED for the current development branch
-- Evidence: `git push origin main` remains healthy through commit `4344703`, including the latest continuity matching fix. Vercel production is serving the resulting frontend deployment.
+- Evidence: `git push origin main` remains healthy through commit `b2f06b8`, including the latest Oracle migration and duplicate-protection fixes. Vercel production is currently serving an older ready deployment; the new frontend cutover is blocked by the free deployment quota in B-007.
 - Attempted: restored the repository push path and verified the resulting remote update.
-- Current note: GitHub transport is currently responsive and the remote branch contains the verified continuity fixes. Oracle deployment and cutover remain covered by B-003/B-004.
+- Current note: GitHub transport is currently responsive and the remote branch contains the verified Oracle fixes. Oracle is deployed at `b2f06b8`; hosted frontend cutover remains covered by B-003/B-007.
 - Next action: monitor CI and execute the guarded Oracle rollout after approved VM access is available.
 
 ### B-006 — Hostinger careers static bundle publication

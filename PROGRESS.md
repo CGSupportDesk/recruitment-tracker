@@ -2,17 +2,17 @@
 
 ## Current verified baseline — Oracle recovery and Vercel handoff
 
-- GitHub `main` is current through `d1aa99d`; the worktree is clean.
+- GitHub `main` is current through `b2f06b8`; the worktree is clean before this documentation update.
 - Oracle is the live API authority at `https://api.theclosinggap.net`. Public `/ready` returns HTTP 200 with PostgreSQL, migrations, Redis and resume storage healthy; API and worker services are active on the VM.
-- Oracle live checkout is `858aebb`, which includes the tested Briefcase AI resilience fix. Authenticated AI assistance returns Groq output when Groq permits the Oracle egress and a clearly labeled `local-fallback` result when Groq returns Cloudflare 403/1010.
+- Oracle live checkout is `b2f06b8`, which includes the tested Briefcase AI resilience and contactless duplicate-protection fixes. Authenticated AI assistance returns Groq output when Groq permits the Oracle egress and a clearly labeled `local-fallback` result when Groq returns Cloudflare 403/1010.
 - Live Oracle smoke passed for authentication, user management, clients, roles, candidate search, tasks, communications, notifications, chat, presence and both command-centre endpoints. Duplicate usernames are rejected with HTTP 409.
 - Current local QA baseline: 212 backend tests passed, 111 frontend tests passed, ESLint passed, production Vite build passed, and `npm audit --audit-level=high` found zero vulnerabilities.
 - Oracle data parity migration checkpoint: 7 clients and 28 roles are present in Oracle; all 42 legacy applications were imported successfully after correcting the candidate-event JSONB persistence contract. A clearly labelled `Migration QA Candidate` record remains from the live write verification; no source records were modified.
 - The application import path now normalizes blank legacy email/phone values to `null`, preserves status, shared date and interview comments, and records candidate history in PostgreSQL JSONB.
-- Manual application intake now also blocks same-role duplicates when legacy/manual candidates have no contact fields, using an exact normalized-name fallback and regression coverage. Commit `30fa53d` is pushed; Oracle service restart is pending because SSH to the VM is currently timing out while the public API remains healthy.
-- `truhyre.theclosinggap.net` still serves the older Vercel/Neon continuity deployment. The authenticated Vercel account does not list the old project; importing `CGSupportDesk/recruitment-tracker` into a replacement project is prepared but paused at Vercel email verification. No Vercel production cutover is claimed.
-- Browser smoke confirmed the impact: the current live Briefcase AI action receives HTTP 405 from the stale Vercel `/api/v1/ai/assist` path and displays `Request failed.` The Oracle API path succeeds; deployment of the current frontend remains required.
-- Additional live Playwright smoke passed for the Admin Dashboard (chart labels and numbers), My Day, Clients, Attendance (single `Save attendance` control), and Admin Settings (user edit/password/delete safeguards and availability panel). No records were changed during this browser audit.
+- Manual application intake now also blocks same-role duplicates when legacy/manual candidates have no contact fields, using an exact normalized-name fallback and regression coverage. Commit `30fa53d` is deployed on Oracle; live duplicate verification returns HTTP 409.
+- Oracle is deployed at `b2f06b8`; the Vercel custom-domain alias still points to an older ready deployment built from `d2c4543`. The authenticated Vercel CLI can see the existing project, but a current-source deployment is blocked today by the free-team `api-deployments-free-per-day` limit after 100+ deployments.
+- Browser smoke confirmed the impact: login, dashboard metrics and chart labels/numbers work, while Briefcase AI receives HTTP 405 from the stale Vercel `/api/v1/ai/assist` path and displays `Request failed.` The Oracle AI endpoint is healthy; the frontend alias needs one successful deployment after quota reset.
+- Additional live Playwright smoke passed for the Admin Dashboard (chart labels and numbers), My Day, Clients, Attendance (single `Save attendance` control), and Admin Settings (user edit/password/delete safeguards and availability panel). The current Briefcase AI smoke is the remaining Vercel cutover failure documented in B-007.
 - Groq API keys remain server-side only. Both-key failover is implemented; Groq’s rejection of the Oracle IP is documented as an external provider restriction.
 
 ## Current baseline
