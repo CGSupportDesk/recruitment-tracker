@@ -86,4 +86,18 @@ describe('CareersPage', () => {
     })));
     expect(mocks.submitCareerApplication.mock.calls[0][0]).not.toHaveProperty('candidate_id');
   });
+
+  it('filters the role list without changing the selected application role', async () => {
+    const secondRole = { ...role, id: 'role-2', job_title: 'Data Analyst', job_location: 'Kochi', required_skills: 'SQL' };
+    mocks.fetchCareerRoles.mockResolvedValue({ roles: [role, secondRole] });
+    render(<CareersPage />);
+
+    expect(await screen.findByText('Recruiter')).toBeInTheDocument();
+    expect(screen.getByText('Data Analyst')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Search roles'), { target: { value: 'SQL' } });
+
+    expect(screen.queryByText('Recruiter')).not.toBeInTheDocument();
+    expect(screen.getByText('Data Analyst')).toBeInTheDocument();
+    expect((screen.getByLabelText('Role') as HTMLSelectElement).value).toBe('role-1');
+  });
 });

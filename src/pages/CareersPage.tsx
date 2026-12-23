@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { BriefcaseBusiness, CheckCircle2, Upload } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { BriefcaseBusiness, CheckCircle2, Search, Upload } from 'lucide-react';
 import { fetchCareerRoles, submitCareerApplication, uploadResume } from '../lib/apiClient';
 
 type CareerRole = Awaited<ReturnType<typeof fetchCareerRoles>>['roles'][number];
@@ -11,7 +11,18 @@ export function CareersPage() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [query, setQuery] = useState('');
+  const [location, setLocation] = useState('All locations');
   const resumeInputRef = useRef<HTMLInputElement>(null);
+
+  const locations = useMemo(() => ['All locations', ...Array.from(new Set(roles.map((role) => role.job_location).filter(Boolean) as string[])).sort()], [roles]);
+  const visibleRoles = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    return roles.filter((role) => {
+      const searchable = [role.job_title, role.job_location, role.required_skills, role.qualifications, role.job_description].filter(Boolean).join(' ').toLowerCase();
+      return (!normalizedQuery || searchable.includes(normalizedQuery)) && (location === 'All locations' || role.job_location === location);
+    });
+  }, [location, query, roles]);
 
   useEffect(() => {
     void fetchCareerRoles().then((data) => {
@@ -40,14 +51,17 @@ export function CareersPage() {
     <div className="min-h-screen bg-canvas">
       <div className="bg-gradient-to-br from-brand-700 via-brand-600 to-brand-500 px-6 py-12 text-white"><div className="mx-auto max-w-6xl"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/65">Careers</p><h1 className="mt-3 text-4xl font-semibold lowercase">truhyre</h1><p className="mt-3 max-w-xl text-white/80">Find your next opportunity with our growing recruitment network.</p></div></div>
       <main className="mx-auto grid max-w-6xl gap-8 px-6 py-10 lg:grid-cols-[1fr_420px]">
-        <section><h2 className="text-2xl font-semibold">Open roles</h2><div className="mt-5 grid gap-4">{roles.length ? roles.map((role) => <article key={role.id} className="glass-panel p-5"><div className="flex items-start gap-3"><div className="rounded-md bg-brand-50 p-2 text-brand-600"><BriefcaseBusiness size={18} /></div><div><h3 className="font-semibold">{role.job_title}</h3><p className="mt-1 text-sm text-slate-500">{role.client_name} · {role.job_location || 'Location flexible'} · {role.openings} opening{role.openings === 1 ? '' : 's'}</p>{role.required_skills && <p className="mt-3 text-sm text-slate-600"><span className="font-semibold">Skills:</span> {role.required_skills}</p>}{role.qualifications && <p className="mt-1 text-sm text-slate-600"><span className="font-semibold">Qualifications:</span> {role.qualifications}</p>}<p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-slate-600">{role.job_description || role.experience_required || 'Apply to learn more about this opportunity.'}</p></div></div></article>) : <div className="glass-panel p-8 text-sm text-slate-500">There are no open roles at the moment. Please check back soon.</div>}</div></section>
-        <section className="glass-panel p-6"><h2 className="text-xl font-semibold">Apply now</h2><p className="mt-1 text-sm text-slate-500">Submit your details and resume for review.</p><form onSubmit={submit} className="mt-5 grid gap-4">
+        <section>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><h2 className="text-2xl font-semibold">Open roles</h2><p className="mt-1 text-sm text-slate-500">{visibleRoles.length} of {roles.length} role{roles.length === 1 ? '' : 's'} available</p></div><div className="flex gap-2 text-sm"><label className="relative flex-1 sm:w-64"><Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} /><span className="sr-only">Search roles</span><input aria-label="Search roles" className="field pl-9" placeholder="Search title or skill" value={query} onChange={(event) => setQuery(event.target.value)} /></label><label><span className="sr-only">Filter by location</span><select aria-label="Filter roles by location" className="field sm:w-44" value={location} onChange={(event) => setLocation(event.target.value)}>{locations.map((item) => <option key={item}>{item}</option>)}</select></label></div></div>
+          <div className="mt-5 grid gap-4">{visibleRoles.length ? visibleRoles.map((role) => <article key={role.id} className="glass-panel p-5 transition hover:-translate-y-0.5 hover:shadow-lift"><div className="flex items-start gap-3"><div className="rounded-xl bg-gradient-to-br from-brand-50 to-fuchsia-50 p-2 text-brand-600"><BriefcaseBusiness size={18} /></div><div className="min-w-0 flex-1"><h3 className="font-semibold text-ink">{role.job_title}</h3><p className="mt-1 text-sm text-slate-500">{role.client_name} · {role.job_location || 'Location flexible'} · {role.openings} opening{role.openings === 1 ? '' : 's'}</p>{role.required_skills && <p className="mt-3 text-sm text-slate-600"><span className="font-semibold text-brand-700">Skills:</span> {role.required_skills}</p>}{role.qualifications && <p className="mt-1 text-sm text-slate-600"><span className="font-semibold text-brand-700">Qualifications:</span> {role.qualifications}</p>}<details className="mt-3 group"><summary className="cursor-pointer text-sm font-semibold text-brand-600 marker:text-brand-500">View role details</summary><p className="mt-2 max-h-64 overflow-y-auto whitespace-pre-wrap text-sm leading-6 text-slate-600">{role.job_description || role.experience_required || 'Apply to learn more about this opportunity.'}</p></details></div></div></article>) : <div className="glass-panel p-8 text-sm text-slate-500">{roles.length ? 'No roles match your search. Try another title, skill, or location.' : 'There are no open roles at the moment. Please check back soon.'}</div>}</div>
+        </section>
+        <section className="glass-panel self-start p-6 lg:sticky lg:top-6"><h2 className="text-xl font-semibold">Apply now</h2><p className="mt-1 text-sm text-slate-500">Submit your details and resume for review.</p><form onSubmit={submit} className="mt-5 grid gap-4">
           <label><span className="label">Role</span><select className="field mt-1" value={form.role_id} onChange={(event) => setForm({ ...form, role_id: event.target.value })} required><option value="">Select a role</option>{roles.map((role) => <option key={role.id} value={role.id}>{role.job_title} — {role.client_name}</option>)}</select></label>
           <label><span className="label">Full name</span><input className="field mt-1" value={form.candidate_name} onChange={(event) => setForm({ ...form, candidate_name: event.target.value })} required /></label>
           <label><span className="label">Email</span><input className="field mt-1" type="email" value={form.candidate_email} onChange={(event) => setForm({ ...form, candidate_email: event.target.value })} required /></label>
           <label><span className="label">Phone</span><input className="field mt-1" value={form.candidate_phone} onChange={(event) => setForm({ ...form, candidate_phone: event.target.value })} required /></label>
           <label><span className="label">Resume</span><input ref={resumeInputRef} className="field mt-1" type="file" accept=".pdf,.docx" onChange={(event) => setResume(event.target.files?.[0] || null)} required /></label>
-          {error && <div className="rounded-md bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</div>}{message && <div className="flex gap-2 rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-700"><CheckCircle2 size={17} />{message}</div>}
+          {error && <div role="alert" className="rounded-md bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</div>}{message && <div role="status" className="flex gap-2 rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-700"><CheckCircle2 size={17} />{message}</div>}
           <button className="btn-primary" disabled={busy || !roles.length}><Upload size={16} />{busy ? 'Submitting...' : 'Submit application'}</button>
         </form></section>
       </main>
