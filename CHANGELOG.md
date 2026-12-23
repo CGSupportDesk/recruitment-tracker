@@ -295,3 +295,4 @@
 - Added migration `023_staff_presence.sql` for Oracle PostgreSQL and expanded frontend/backend regression coverage.
 - Improved presence accuracy: active minutes now require recent visible-page interaction, while inactive/background tabs stop advancing time and become Away after the five-minute threshold.
 - Added Admin Team availability component tests covering status display, platform minutes, laptop-tracking limitation and OOO override refresh behavior.
+- Hardened Oracle presence minute accounting with a bounded elapsed-time helper and regression tests for missing, future and long heartbeat gaps.

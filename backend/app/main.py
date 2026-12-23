@@ -32,6 +32,7 @@ from .services.matching import explain_match
 from .services.rate_limit import public_career_rate_limit, staff_login_rate_limit
 from .services.search import candidate_search_query
 from .services.storage import ALLOWED_EXTENSIONS, remove_saved_resume, save_resume, validate_filename, validate_resume_content
+from .services.presence import elapsed_active_seconds
 from .worker import process_resume
 
 app = FastAPI(title='truhyre Oracle API', version='1.0.0')
@@ -1635,8 +1636,7 @@ async def heartbeat_presence(payload: dict[str, object] | None = None, claims: d
             presence.active_seconds_today = 0
             presence.active_date = now.date()
         elif active and previous_seen is not None:
-            elapsed = max(0, min(60, int((now - previous_seen).total_seconds())))
-            presence.active_seconds_today += elapsed
+            presence.active_seconds_today += elapsed_active_seconds(previous_seen, now)
         if active and presence.status != 'ooo':
             presence.status = 'available'
         if active:
