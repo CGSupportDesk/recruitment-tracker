@@ -1,0 +1,158 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Lightweight Oracle rollout for the 1 GB Always Free VM. This is the fallback
+# when Docker is unavailable or too heavy; it keeps PostgreSQL, Redis and the
+# application on localhost and exposes only Caddy on 80/443.
+: "${DEPLOY_CONFIRM:?Set DEPLOY_CONFIRM=APPROVED_MAINTENANCE to deploy the Oracle API}"
+if [[ "$DEPLOY_CONFIRM" != "APPROVED_MAINTENANCE" ]]; then
+  echo 'Refusing deployment: DEPLOY_CONFIRM must equal APPROVED_MAINTENANCE.' >&2
+  exit 2
+fi
+: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD to a long random database password}"
+: "${JWT_SECRET:?Set JWT_SECRET to a long random signing secret}"
+
+REPO_DIR="${TRUHYRE_REPO_DIR:-/srv/truhyre/repository}"
+BRANCH="${TRUHYRE_BRANCH:-main}"
+STORAGE_DIR="${RESUME_STORAGE_HOST_PATH:-/var/lib/truhyre/resumes}"
+VENV_DIR="${TRUHYRE_VENV_DIR:-/srv/truhyre/venv}"
+APP_USER="${TRUHYRE_APP_USER:-truhyre}"
+
+sudo dnf -y --setopt=install_weak_deps=False --setopt=tsflags=nodocs install \
+  git postgresql-server redis python3 python3-pip python3-devel gcc libmagic
+
+if [[ ! -f /var/lib/pgsql/data/PG_VERSION ]]; then
+  sudo postgresql-setup --initdb
+fi
+sudo systemctl enable --now postgresql redis
+
+sudo useradd --system --home-dir /srv/truhyre --shell /sbin/nologin "$APP_USER" 2>/dev/null || true
+sudo install -d -o "$APP_USER" -g "$APP_USER" -m 0700 "$STORAGE_DIR"
+sudo install -d -o "$APP_USER" -g "$APP_USER" -m 0750 /srv/truhyre
+
+if [[ ! -d "$REPO_DIR/.git" ]]; then
+  sudo git clone --branch "$BRANCH" --single-branch https://github.com/CGSupportDesk/recruitment-tracker.git "$REPO_DIR"
+  sudo chown -R "$APP_USER":"$APP_USER" "$REPO_DIR"
+else
+  sudo git -C "$REPO_DIR" fetch origin "$BRANCH"
+  sudo git -C "$REPO_DIR" merge --ff-only "origin/$BRANCH"
+fi
+
+sudo install -d -o "$APP_USER" -g "$APP_USER" "$VENV_DIR"
+if [[ ! -x "$VENV_DIR/bin/python" ]]; then
+  sudo -u "$APP_USER" python3 -m venv "$VENV_DIR"
+fi
+sudo -u "$APP_USER" "$VENV_DIR/bin/python" -m pip install --no-cache-dir --upgrade pip
+sudo -u "$APP_USER" "$VENV_DIR/bin/pip" install --no-cache-dir -r "$REPO_DIR/backend/requirements.txt"
+
+sudo -u postgres psql -v ON_ERROR_STOP=1 \
+  --set=db_password="$POSTGRES_PASSWORD" <<'SQL'
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'truhyre') THEN
+    CREATE ROLE truhyre LOGIN PASSWORD :'db_password';
+  ELSE
+    ALTER ROLE truhyre WITH LOGIN PASSWORD :'db_password';
+  END IF;
+END
+$$;
+SELECT 'CREATE DATABASE truhyre OWNER truhyre'
+WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'truhyre')\gexec
+SQL
+
+sudo install -d -o "$APP_USER" -g "$APP_USER" -m 0750 "$REPO_DIR/backend"
+sudo tee "$REPO_DIR/backend/.env" >/dev/null <<EOF
+DATABASE_URL=postgresql+asyncpg://truhyre:${POSTGRES_PASSWORD}@127.0.0.1:5432/truhyre
+REDIS_URL=redis://127.0.0.1:6379/0
+JWT_SECRET=${JWT_SECRET}
+JWT_EXPIRY_MINUTES=${JWT_EXPIRY_MINUTES:-480}
+RESUME_STORAGE_ROOT=${STORAGE_DIR}
+MAX_RESUME_BYTES=${MAX_RESUME_BYTES:-15728640}
+MAX_BULK_RESUME_COUNT=${MAX_BULK_RESUME_COUNT:-25}
+FRONTEND_ORIGINS=${FRONTEND_ORIGINS:-https://truhyre.theclosinggap.net,https://careers.theclosinggap.net}
+API_PUBLIC_URL=${API_PUBLIC_URL:-https://api.theclosinggap.net}
+PUBLIC_CAREER_RATE_LIMIT=${PUBLIC_CAREER_RATE_LIMIT:-10}
+PUBLIC_CAREER_RATE_WINDOW_SECONDS=${PUBLIC_CAREER_RATE_WINDOW_SECONDS:-300}
+STAFF_LOGIN_RATE_LIMIT=${STAFF_LOGIN_RATE_LIMIT:-10}
+STAFF_LOGIN_RATE_WINDOW_SECONDS=${STAFF_LOGIN_RATE_WINDOW_SECONDS:-300}
+CANDIDATE_RETENTION_DAYS=${CANDIDATE_RETENTION_DAYS:-730}
+REQUIRE_RESUME_STORAGE_READY=${REQUIRE_RESUME_STORAGE_READY:-true}
+MIN_RESUME_FREE_BYTES=${MIN_RESUME_FREE_BYTES:-10737418240}
+EOF
+sudo chown "$APP_USER":"$APP_USER" "$REPO_DIR/backend/.env"
+sudo chmod 0600 "$REPO_DIR/backend/.env"
+
+sudo -u "$APP_USER" bash -lc "cd '$REPO_DIR/backend' && set -a && . ./.env && set +a && '$VENV_DIR/bin/python' scripts/apply_migrations.py"
+
+sudo tee /etc/systemd/system/truhyre-api.service >/dev/null <<EOF
+[Unit]
+Description=truhyre recruitment API
+After=network-online.target postgresql.service redis.service
+Wants=network-online.target
+
+[Service]
+User=${APP_USER}
+WorkingDirectory=${REPO_DIR}/backend
+EnvironmentFile=${REPO_DIR}/backend/.env
+ExecStart=${VENV_DIR}/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+sudo tee /etc/systemd/system/truhyre-worker.service >/dev/null <<EOF
+[Unit]
+Description=truhyre resume worker
+After=network-online.target postgresql.service redis.service
+Wants=network-online.target
+
+[Service]
+User=${APP_USER}
+WorkingDirectory=${REPO_DIR}/backend
+EnvironmentFile=${REPO_DIR}/backend/.env
+ExecStart=${VENV_DIR}/bin/celery -A app.worker.celery_app worker --loglevel=INFO --concurrency=1
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+if [[ ! -x /usr/local/bin/caddy ]]; then
+  curl --fail --silent --show-error --location \
+    'https://caddyserver.com/api/download?os=linux&arch=amd64' \
+    --output /tmp/caddy
+  sudo install -m 0755 /tmp/caddy /usr/local/bin/caddy
+  rm -f /tmp/caddy
+fi
+sudo install -d -m 0755 /etc/caddy
+sudo install -m 0644 "$REPO_DIR/infra/Caddyfile" /etc/caddy/Caddyfile
+sudo tee /etc/systemd/system/truhyre-caddy.service >/dev/null <<'EOF'
+[Unit]
+Description=truhyre HTTPS reverse proxy
+After=network-online.target truhyre-api.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+ExecReload=/usr/local/bin/caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
+Restart=always
+RestartSec=5
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+sudo systemctl daemon-reload
+sudo systemctl enable --now truhyre-api truhyre-worker truhyre-caddy
+curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8000/ready >/dev/null
+echo 'Oracle native deployment completed and local readiness is healthy.'
