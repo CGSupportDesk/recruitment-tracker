@@ -998,6 +998,44 @@ def test_manual_application_reuses_candidate_with_matching_email():
     assert response.json()['candidate_id'] == str(candidate_id)
 
 
+def test_manual_application_blocks_same_name_and_role_when_contacts_are_missing():
+    from datetime import date
+    from backend.app.models import Application, Candidate, Role
+
+    role_id = UUID('00000000-0000-0000-0000-000000000022')
+    candidate_id = UUID('00000000-0000-0000-0000-000000000023')
+    role = Role(id=role_id, title='Recruiter', received_date=date.today())
+    candidate = Candidate(id=candidate_id, full_name='No Contact Candidate', resume_fingerprint='c' * 64)
+    existing_application = Application(candidate_id=candidate_id, role_id=role_id)
+
+    class FakeSession:
+        def __init__(self):
+            self.scalar_calls = 0
+
+        async def get(self, model, _id):
+            return role if model is Role else None
+
+        async def scalar(self, _statement):
+            self.scalar_calls += 1
+            return candidate if self.scalar_calls == 1 else existing_application
+
+    async def manual_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = manual_database
+    try:
+        response = TestClient(app).post(
+            '/api/v1/applications/manual',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            json={'role_id': str(role_id), 'candidate_name': 'No Contact Candidate', 'status': 'Pending'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 409
+    assert response.json()['detail'] == 'This candidate has already been added for this role.'
+
+
 def test_client_submission_rejects_unknown_role_before_insert():
     from backend.app.models import Candidate, Role
 
