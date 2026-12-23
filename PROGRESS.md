@@ -121,6 +121,7 @@ Last verified in this session:
 - Re-enabled the continuity command centre on the hosted Neon fallback with live candidate-derived interview and assignment metrics, added the same safe team workload derivation for HR Lead views, and made Team Productivity render authenticated team rows while Oracle is unavailable.
 - Live Playwright smoke after commit `216b1a0`: direct `/command-centre` renders the Daily HR Command Centre with metrics and empty-state panels; `/reports` renders live client-wise rows and Team Productivity renders team rows. No invalid-response hang was observed.
 - Current frontend QA baseline: 22 test files and 89 tests passing; ESLint and production Vite build passing.
+- Added authenticated Neon continuity persistence for client submissions, communication history, applications and placements, consolidated into the existing `/api/data` function to stay within Vercel Hobby's 12-function limit. Live smoke returned HTTP 200 for all four resources and HTTP 400 for invalid write payloads; production deployment `dpl_43Uxfufph3XfYCQyKNFBZqJFeVBq` is ready.
 - Corrected local setup guidance to remove stale Neon branding; Playwright smoke at 375x812 confirms provider-neutral copy with no application console errors.
 - Added an Admin-only read-only retention audit panel showing stale candidate count, retention window and resume storage usage, with no deletion action.
 - Added backend success-path coverage for retention counts, resume storage bytes and disabled destructive actions.
