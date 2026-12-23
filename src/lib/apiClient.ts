@@ -394,6 +394,41 @@ export async function fetchOracleRoles() {
 }
 
 export async function searchOracleCandidates(params: { query?: string; role_id?: string; skill?: string; min_experience?: string; page?: number; page_size?: number }) {
+  if (!usesOracleApi) {
+    const result = await apiFetch<{ candidates: Array<Record<string, unknown>> }>('/api/data');
+    const query = `${params.query ?? ''} ${params.skill ?? ''}`.trim().toLowerCase();
+    const matches = (result.candidates ?? []).filter((candidate) => {
+      const haystack = [candidate.candidate_name, candidate.candidate_email, candidate.candidate_phone, candidate.interview_comments, candidate.remarks]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return !query || haystack.includes(query);
+    });
+    const page = params.page ?? 1;
+    const pageSize = params.page_size ?? 10;
+    const items: OracleCandidateProfile[] = matches.slice((page - 1) * pageSize, page * pageSize).map((candidate) => ({
+      id: String(candidate.id),
+      full_name: (candidate.candidate_name as string | null) ?? null,
+      email: (candidate.candidate_email as string | null) ?? null,
+      phone: (candidate.candidate_phone as string | null) ?? null,
+      location: null,
+      skills: null,
+      experience_years: null,
+      job_titles: null,
+      previous_companies: null,
+      education: null,
+      certifications: null,
+      keywords: null,
+      extraction_status: 'legacy profile',
+      extraction_review_required: true,
+      extraction_warnings: 'Resume extraction is available after the Oracle API is configured.',
+      resume_id: null,
+      resume_filename: null,
+      resume_mime_type: null,
+      created_at: String(candidate.created_at ?? new Date().toISOString()),
+    }));
+    return { items, total: matches.length, page, page_size: pageSize };
+  }
   const search = new URLSearchParams();
   if (params.query) search.set('query', params.query);
   if (params.role_id) search.set('role_id', params.role_id);
