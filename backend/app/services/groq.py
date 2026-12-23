@@ -14,8 +14,14 @@ def _call_groq(api_key: str, model: str, system_prompt: str, content: str) -> st
     ]}).encode('utf-8')
     req = request.Request('https://api.groq.com/openai/v1/chat/completions', data=body, headers={
         'Authorization': f'Bearer {api_key}', 'Content-Type': 'application/json'}, method='POST')
-    with request.urlopen(req, timeout=20) as response:
-        payload = json.loads(response.read().decode('utf-8'))
+    try:
+        with request.urlopen(req, timeout=20) as response:
+            payload = json.loads(response.read().decode('utf-8'))
+    except error.HTTPError as exc:
+        # Keep the provider response in the server log for diagnosis, but never
+        # include the authorization header or request body in the error.
+        provider_body = exc.read().decode('utf-8', errors='replace')[:500]
+        raise RuntimeError(f'Groq HTTP {exc.code}: {provider_body}') from exc
     result = payload.get('choices', [{}])[0].get('message', {}).get('content', '')
     if not isinstance(result, str) or not result.strip():
         raise RuntimeError('Groq returned an empty response.')
