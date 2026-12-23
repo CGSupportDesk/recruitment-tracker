@@ -47,6 +47,15 @@
 - Current note: GitHub transport is currently responsive and the remote branch contains the verified continuity fixes. Oracle deployment and cutover remain covered by B-003/B-004.
 - Next action: monitor CI and execute the guarded Oracle rollout after approved VM access is available.
 
+### B-006 — Hostinger careers static bundle publication
+
+- Severity: High for the public career portal
+- Status: BLOCKED pending correct Hostinger subdomain directory access
+- Evidence: `careers.theclosinggap.net` returns HTTP 200 but serves an older Vite bundle (`index-DuDJcyfN.js`) than the current repository. The authenticated Hostinger file-manager shortcut labeled for the careers subdomain resolves its browser to `/domains/theclosinggap.net` and displays the corporate `public_html` root (513.5 MB), not `/domains/careers.theclosinggap.net/public_html`.
+- Risk: publishing into the visible directory could overwrite the unchanged corporate website; the latest continuity career-application fix is therefore not yet live on the public careers hostname.
+- Attempted: prepared the current `dist` archive locally and inspected the authenticated Hostinger file manager. No upload, DNS edit, billing change or corporate-site mutation was made.
+- Next action: obtain a Hostinger file-manager/FTP target that explicitly resolves to the careers subdomain directory, then publish the archive and verify the live bundle and career submission flow.
+
 ## Resolved security issue
 
 The legacy Vercel career upload route was retired with `410 Gone`, and the unused Vercel Blob dependency was removed. The Oracle career path remains the intended private-storage path; signed preview verification is still part of the controlled cutover QA.
