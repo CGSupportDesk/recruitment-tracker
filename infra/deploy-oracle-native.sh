@@ -77,8 +77,8 @@ if ! sudo test -d "$REPO_DIR/.git"; then
   sudo git clone --branch "$BRANCH" --single-branch https://github.com/CGSupportDesk/recruitment-tracker.git "$REPO_DIR"
   sudo chown -R "$APP_USER":"$APP_USER" "$REPO_DIR"
 else
-  sudo git -C "$REPO_DIR" fetch origin "$BRANCH"
-  sudo git -C "$REPO_DIR" merge --ff-only "origin/$BRANCH"
+  sudo git -c safe.directory="$REPO_DIR" -C "$REPO_DIR" fetch origin "$BRANCH"
+  sudo git -c safe.directory="$REPO_DIR" -C "$REPO_DIR" merge --ff-only "origin/$BRANCH"
 fi
 
 sudo install -d -o "$APP_USER" -g "$APP_USER" "$VENV_DIR"
