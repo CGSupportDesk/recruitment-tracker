@@ -121,8 +121,11 @@ CANDIDATE_RETENTION_DAYS=${CANDIDATE_RETENTION_DAYS:-730}
 REQUIRE_RESUME_STORAGE_READY=${REQUIRE_RESUME_STORAGE_READY:-true}
 MIN_RESUME_FREE_BYTES=${MIN_RESUME_FREE_BYTES:-10737418240}
 EOF
-sudo chown "$APP_USER":"$APP_USER" "$REPO_DIR/backend/.env"
-sudo chmod 0600 "$REPO_DIR/backend/.env"
+# systemd reads EnvironmentFile before dropping to the service user. Keep the
+# file private while making it readable by the root-owned systemd manager and
+# the application group.
+sudo chown root:"$APP_USER" "$REPO_DIR/backend/.env"
+sudo chmod 0640 "$REPO_DIR/backend/.env"
 
 sudo -u "$APP_USER" bash -lc "cd '$REPO_DIR/backend' && set -a && . ./.env && set +a && '$VENV_DIR/bin/python' scripts/apply_migrations.py"
 
@@ -136,7 +139,8 @@ Wants=network-online.target
 User=${APP_USER}
 WorkingDirectory=${REPO_DIR}/backend
 EnvironmentFile=${REPO_DIR}/backend/.env
-ExecStart=${VENV_DIR}/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+Environment=PYTHONPATH=${VENV_DIR}/lib/python3.12/site-packages
+ExecStart=/usr/bin/python3.12 -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
 Restart=always
 RestartSec=5
 NoNewPrivileges=true
@@ -156,7 +160,8 @@ Wants=network-online.target
 User=${APP_USER}
 WorkingDirectory=${REPO_DIR}/backend
 EnvironmentFile=${REPO_DIR}/backend/.env
-ExecStart=${VENV_DIR}/bin/celery -A app.worker.celery_app worker --loglevel=INFO --concurrency=1
+Environment=PYTHONPATH=${VENV_DIR}/lib/python3.12/site-packages
+ExecStart=/usr/bin/python3.12 -m celery -A app.worker.celery_app worker --loglevel=INFO --concurrency=1
 Restart=always
 RestartSec=5
 NoNewPrivileges=true
@@ -193,6 +198,9 @@ After=network-online.target truhyre-api.service
 Wants=network-online.target
 
 [Service]
+User=caddy
+WorkingDirectory=/var/lib/caddy
+Environment=HOME=/var/lib/caddy
 ExecStart=/usr/local/bin/caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
 ExecReload=/usr/local/bin/caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
 Restart=always
@@ -200,6 +208,7 @@ RestartSec=5
 AmbientCapabilities=CAP_NET_BIND_SERVICE
 CapabilityBoundingSet=CAP_NET_BIND_SERVICE
 NoNewPrivileges=true
+StateDirectory=caddy
 
 [Install]
 WantedBy=multi-user.target
