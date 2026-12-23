@@ -15,7 +15,7 @@ fi
 REPO_DIR="${TRUHYRE_REPO_DIR:-/srv/truhyre/repository}"
 BRANCH="${TRUHYRE_BRANCH:-main}"
 STORAGE_DIR="${RESUME_STORAGE_HOST_PATH:-/var/lib/truhyre/resumes}"
-VENV_DIR="${TRUHYRE_VENV_DIR:-/srv/truhyre/venv}"
+VENV_DIR="${TRUHYRE_VENV_DIR:-/srv/truhyre/venv312}"
 APP_USER="${TRUHYRE_APP_USER:-truhyre}"
 DNF_TIMEOUT_SECONDS="${DNF_TIMEOUT_SECONDS:-180}"
 PYTHON_BIN="${TRUHYRE_PYTHON_BIN:-/usr/bin/python3.12}"
