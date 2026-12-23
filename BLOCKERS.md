@@ -2,6 +2,15 @@
 
 ## Active blockers
 
+### B-007 — Groq continuity deployment credentials
+
+- Severity: Medium
+- Status: IN PROGRESS — code is pushed; live Vercel function/env verification pending
+- Affected areas: Briefcase AI assist in the current Neon/Vercel continuity deployment.
+- Evidence: the guarded Oracle Groq endpoint and Vercel continuity handler are implemented, but `https://truhyre.theclosinggap.net/api/ai` currently serves the SPA fallback instead of the new function. The available Vercel CLI token is invalid, so the production deployment/environment cannot be verified or updated through the CLI.
+- Security posture: neither API key is committed to Git or browser code. The Oracle private environment was configured; Vercel keys remain unset until a valid deployment credential is available.
+- Next action: use a valid Vercel deployment credential or the authenticated Vercel project UI to deploy `main` and set `GROQ_API_KEY_1`, `GROQ_API_KEY_2`, and `GROQ_MODEL` as server-side production variables, then verify the protected endpoint returns 401 without a token and AI output with an authenticated session.
+
 ### B-001 — controlled Oracle source-of-truth cutover incomplete
 
 - Severity: High
