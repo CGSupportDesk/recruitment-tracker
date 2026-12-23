@@ -59,9 +59,9 @@
 
 - Severity: High for Oracle internal-app cutover
 - Status: IN PROGRESS pending controlled cutover
-- Evidence: Oracle now owns a `staff_users` table and auth/user-management API; hosted routing supports Oracle, but existing Vercel profiles have not been migrated and the controlled cutover has not been verified.
+- Evidence: the legacy Vercel user API reports four staff identities (`admin`, `exec`, `lead`, `sarath`), while Oracle currently contains only the explicitly bootstrapped `admin` account. The legacy API does not expose password hashes, and no password reset or credential change is authorized implicitly.
 - Attempted: added Oracle username/password login, `/api/auth/me`, admin CRUD and duplicate/last-admin safeguards.
-- Next action: migrate existing staff accounts through an approved process, then switch the internal app/API contract as one tested cutover.
+- Next action: migrate the existing password hashes through a protected database-level procedure if available, or have Admin recreate the three non-admin accounts with chosen passwords; then switch the internal app/API contract as one tested cutover.
 
 ### B-005 — GitHub repository publication
 
