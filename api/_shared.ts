@@ -1,5 +1,6 @@
 import { neon } from '@neondatabase/serverless';
 import jwt from 'jsonwebtoken';
+import { randomUUID } from 'node:crypto';
 
 export type ApiRequest = {
   method?: string;
@@ -29,6 +30,64 @@ export function db() {
     throw new Error('DATABASE_URL is not configured.');
   }
   return neon(process.env.DATABASE_URL);
+}
+
+export async function ensureContinuityTables() {
+  const sql = db();
+  await sql.query(`
+    create table if not exists public.client_submissions (
+      id uuid primary key,
+      candidate_id uuid not null,
+      role_id uuid not null,
+      client_id uuid,
+      submitted_by uuid,
+      submitted_at timestamptz not null default now(),
+      candidate_summary text not null,
+      client_response text,
+      response_status text not null default 'Awaiting response',
+      response_at timestamptz,
+      unique (candidate_id, role_id)
+    );
+    create table if not exists public.continuity_communications (
+      id uuid primary key,
+      candidate_id uuid,
+      client_id uuid,
+      channel text not null,
+      direction text not null,
+      summary text not null,
+      contact_at timestamptz,
+      external_reference text,
+      created_by uuid,
+      created_at timestamptz not null default now()
+    );
+    create table if not exists public.continuity_placements (
+      id uuid primary key,
+      candidate_id uuid not null,
+      role_id uuid not null,
+      client_id uuid,
+      status text not null default 'Offer extended',
+      offer_date date,
+      joining_date date,
+      placement_date date,
+      replacement_until date,
+      salary numeric,
+      fee_amount numeric,
+      invoice_number text,
+      invoice_status text not null default 'Not invoiced',
+      invoice_date date,
+      payment_due_date date,
+      payment_received_date date,
+      payment_amount numeric,
+      notes text,
+      created_by uuid,
+      created_at timestamptz not null default now()
+    );
+  `);
+  return sql;
+}
+
+export function continuityId() {
+  return randomUUID();
 }
 
 export function send(res: ApiResponse, status: number, payload: unknown) {
