@@ -54,7 +54,7 @@ echo 'Oracle guest resources before package installation:'
 free -h || true
 df -h / || true
 
-for package in git-core python3 python3-pip python3-devel gcc file-libs postgresql-server redis; do
+for package in git-core python3 python3-devel gcc file-libs postgresql-server redis; do
   run_dnf_install "${package}"
 done
 
@@ -78,6 +78,9 @@ fi
 sudo install -d -o "$APP_USER" -g "$APP_USER" "$VENV_DIR"
 if [[ ! -x "$VENV_DIR/bin/python" ]]; then
   sudo -u "$APP_USER" python3 -m venv "$VENV_DIR"
+fi
+if ! sudo -u "$APP_USER" "$VENV_DIR/bin/python" -m pip --version >/dev/null 2>&1; then
+  sudo -u "$APP_USER" "$VENV_DIR/bin/python" -m ensurepip --upgrade
 fi
 sudo -u "$APP_USER" "$VENV_DIR/bin/python" -m pip install --no-cache-dir --upgrade pip
 sudo -u "$APP_USER" "$VENV_DIR/bin/pip" install --no-cache-dir -r "$REPO_DIR/backend/requirements.txt"
