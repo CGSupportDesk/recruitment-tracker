@@ -59,7 +59,21 @@ create table if not exists candidate_events (
 );
 
 alter table candidates add column if not exists search_document tsvector generated always as (
-  to_tsvector('simple', concat_ws(' ', full_name, email, phone, location, skills, experience_years::text, job_titles, previous_companies, education, certifications, keywords, extracted_text))
+  to_tsvector(
+    'simple'::regconfig,
+    coalesce(full_name, '') || ' ' ||
+    coalesce(email, '') || ' ' ||
+    coalesce(phone, '') || ' ' ||
+    coalesce(location, '') || ' ' ||
+    coalesce(skills, '') || ' ' ||
+    coalesce(experience_years::text, '') || ' ' ||
+    coalesce(job_titles, '') || ' ' ||
+    coalesce(previous_companies, '') || ' ' ||
+    coalesce(education, '') || ' ' ||
+    coalesce(certifications, '') || ' ' ||
+    coalesce(keywords, '') || ' ' ||
+    coalesce(extracted_text, '')
+  )
 ) stored;
 
 create index if not exists candidates_search_document_gin on candidates using gin(search_document);
