@@ -23,6 +23,20 @@ class StaffUser(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
 
+class ChatMessage(Base):
+    __tablename__ = 'chat_messages'
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    sender_id: Mapped[UUID] = mapped_column(ForeignKey('staff_users.id', ondelete='RESTRICT'), nullable=False, index=True)
+    body: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), index=True)
+
+
+class ChatRead(Base):
+    __tablename__ = 'chat_reads'
+    user_id: Mapped[UUID] = mapped_column(ForeignKey('staff_users.id', ondelete='CASCADE'), primary_key=True)
+    last_read_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+
 class StaffAttendance(Base):
     __tablename__ = 'staff_attendance'
     __table_args__ = (UniqueConstraint('user_id', 'attendance_date', name='uq_staff_attendance_user_date'),)

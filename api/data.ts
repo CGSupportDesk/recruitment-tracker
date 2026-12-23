@@ -143,11 +143,33 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         const dayEnd = new Date(`${today}T23:59:59.999Z`).toISOString();
         const tasks = await continuitySql.query('select id,title,due_at from public.continuity_tasks where assignee_id = $1 and status <> \'Completed\' and due_at is not null and due_at <= $2::timestamptz order by due_at asc limit 500', [profile.id, dayEnd]);
         const interviews = await sql.query('select id,candidate_name from public.candidate_submissions where assigned_to = $1 and interview_date = $2 order by candidate_name asc limit 500', [profile.id, today]);
+        const chatUnreadRows = await continuitySql.query('select count(*)::int as count from public.continuity_chat_messages where sender_id <> $1 and created_at > coalesce((select last_read_at from public.continuity_chat_reads where user_id = $1), \'epoch\'::timestamptz)', [profile.id]);
+        const chatUnread = chatUnreadRows[0]?.count ?? 0;
         const notifications = [
           ...tasks.map((task) => ({ id: `task-${task.id}`, kind: 'task', title: task.title, detail: new Date(task.due_at).getTime() < now.getTime() ? 'Overdue task' : 'Due today', due_at: task.due_at, severity: new Date(task.due_at).getTime() < now.getTime() ? 'urgent' : 'normal', link: '/command-centre' })),
           ...interviews.map((interview) => ({ id: `interview-${interview.id}`, kind: 'interview', title: `Interview: ${interview.candidate_name || 'Candidate needs review'}`, detail: 'Scheduled today', due_at: now.toISOString(), severity: 'normal', link: '/command-centre' })),
         ];
+        if (chatUnread) notifications.unshift({ id: 'chat-unread', kind: 'chat', title: 'New team chat messages', detail: `${chatUnread} unread message${chatUnread === 1 ? '' : 's'}`, due_at: now.toISOString(), severity: 'normal', link: '/' });
         return send(res, 200, { notifications, count: notifications.length });
+      }
+      if (resource === 'chat') {
+        if (req.method === 'GET') {
+          const limit = Math.min(Math.max(Number(req.query.limit ?? 100) || 100, 1), 200);
+          const rows = await continuitySql.query('select m.id,m.sender_id,p.full_name as sender_name,m.body,m.created_at from public.continuity_chat_messages m left join public.profiles p on p.id = m.sender_id order by m.created_at desc limit $1', [limit]);
+          const unreadRows = await continuitySql.query('select count(*)::int as count from public.continuity_chat_messages where sender_id <> $1 and created_at > coalesce((select last_read_at from public.continuity_chat_reads where user_id = $1), \'epoch\'::timestamptz)', [profile.id]);
+          return send(res, 200, { messages: rows.reverse(), unread_count: unreadRows[0]?.count ?? 0 });
+        }
+        if (req.method === 'POST') {
+          const body = readBody<Record<string, unknown>>(req);
+          const message = typeof body.message === 'string' ? body.message.trim() : '';
+          if (!message || message.length > 2000) return send(res, 400, { error: 'Message must be between 1 and 2,000 characters.' });
+          const rows = await continuitySql.query('insert into public.continuity_chat_messages (id,sender_id,body) values ($1,$2,$3) returning id,sender_id,body,created_at', [continuityId(), profile.id, message]);
+          return send(res, 201, { message: { ...rows[0], sender_name: profile.full_name || profile.username } });
+        }
+      }
+      if (resource === 'chat-read' && req.method === 'POST') {
+        await continuitySql.query('insert into public.continuity_chat_reads (user_id,last_read_at) values ($1,now()) on conflict (user_id) do update set last_read_at = excluded.last_read_at', [profile.id]);
+        return send(res, 200, { read: true });
       }
       if (resource === 'team-command-centre' && req.method === 'GET') {
         const tasks = await continuitySql.query("select t.id,t.title,t.task_type,t.assignee_id,t.due_at,t.status,t.notes,p.full_name as assignee_name from public.continuity_tasks t left join public.profiles p on p.id = t.assignee_id where t.status <> 'Completed' order by t.due_at nulls last, t.created_at desc limit 100");

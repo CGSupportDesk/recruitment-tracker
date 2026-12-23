@@ -24,8 +24,8 @@ from sqlalchemy.orm import selectinload
 
 from .config import get_settings
 from .db import get_db, session_factory
-from .models import Application, AuditEvent, Candidate, CandidateEvent, Client, ClientSubmission, Communication, Placement, RecruiterTask, Resume, Role, StaffAttendance, StaffUser
-from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceBatch, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, ManualApplicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffUserCreate, StaffUserUpdate, TaskCreate, TaskUpdate
+from .models import Application, AuditEvent, Candidate, CandidateEvent, ChatMessage, ChatRead, Client, ClientSubmission, Communication, Placement, RecruiterTask, Resume, Role, StaffAttendance, StaffUser
+from .schemas import ApplicationAssignment, ApplicationUpdate, AttendanceBatch, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ChatMessageCreate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, ManualApplicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffUserCreate, StaffUserUpdate, TaskCreate, TaskUpdate
 from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_communication_scope, restrict_role_scope, restrict_task_scope
 from .services.csv_import import parse_candidate_csv
 from .services.matching import explain_match
@@ -1553,6 +1553,44 @@ async def notifications(limit: int = Query(default=500, ge=1, le=1000), claims: 
         'link': '/command-centre',
     } for application, candidate in interviews)
     return {'notifications': items, 'count': len(items)}
+
+
+@app.get('/api/v1/chat')
+async def list_chat(limit: int = Query(default=100, ge=1, le=200), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    user_id = UUID(claims['id'])
+    rows = (await db.execute(select(ChatMessage, StaffUser.full_name).join(StaffUser, StaffUser.id == ChatMessage.sender_id).order_by(ChatMessage.created_at.desc()).limit(limit))).all()
+    read = await db.get(ChatRead, user_id)
+    unread_statement = select(func.count()).select_from(ChatMessage).where(ChatMessage.sender_id != user_id)
+    if read:
+        unread_statement = unread_statement.where(ChatMessage.created_at > read.last_read_at)
+    unread = await db.scalar(unread_statement) or 0
+    messages = [{'id': message.id, 'sender_id': message.sender_id, 'sender_name': full_name, 'body': message.body, 'created_at': message.created_at} for message, full_name in reversed(rows)]
+    return {'messages': messages, 'unread_count': unread}
+
+
+@app.post('/api/v1/chat')
+async def create_chat_message(payload: ChatMessageCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    user_id = UUID(claims['id'])
+    message = ChatMessage(sender_id=user_id, body=payload.message.strip())
+    db.add(message)
+    await db.flush()
+    await write_audit(db, user_id, 'chat.message_created', 'chat_message', message.id, {})
+    await db.commit()
+    await db.refresh(message)
+    user = await db.get(StaffUser, user_id)
+    return {'message': {'id': message.id, 'sender_id': message.sender_id, 'sender_name': user.full_name if user else None, 'body': message.body, 'created_at': message.created_at}}
+
+
+@app.post('/api/v1/chat/read')
+async def mark_chat_read(claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, bool]:
+    user_id = UUID(claims['id'])
+    read = await db.get(ChatRead, user_id)
+    if read:
+        read.last_read_at = datetime.now(timezone.utc)
+    else:
+        db.add(ChatRead(user_id=user_id, last_read_at=datetime.now(timezone.utc)))
+    await db.commit()
+    return {'read': True}
 
 
 @app.get('/api/v1/command-centre')

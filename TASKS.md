@@ -65,6 +65,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Add responsive placement and revenue management UI.
 - [DONE] Add Oracle-backed team productivity report with date range, task, candidate and submission metrics.
 - [DONE] Add in-app notifications and reminders for overdue/due-today tasks and scheduled interviews; external messaging remains intentionally unconfigured.
+- [DONE] Add authenticated internal team chat with persistent messages, unread/read state and chat notifications for Admin, HR Lead and HR Executive users.
 
 ## P3 — quality and operations
 

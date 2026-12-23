@@ -108,6 +108,16 @@ export async function ensureContinuityTables() {
       uploaded_by uuid,
       created_at timestamptz not null default now()
     )`);
+  await sql.query(`create table if not exists public.continuity_chat_messages (
+      id uuid primary key,
+      sender_id uuid not null,
+      body text not null,
+      created_at timestamptz not null default now()
+    )`);
+  await sql.query(`create table if not exists public.continuity_chat_reads (
+      user_id uuid primary key,
+      last_read_at timestamptz not null default now()
+    )`);
   return sql;
 }
 

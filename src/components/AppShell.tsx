@@ -18,8 +18,9 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { fetchNotifications, type AuthProfile, type OracleNotification } from '../lib/apiClient';
+import { fetchChat, fetchNotifications, type AuthProfile, type OracleNotification } from '../lib/apiClient';
 import { navigationForRole } from './navigation';
+import { TeamChat } from './TeamChat';
 
 const navIcons: Record<string, LucideIcon> = {
   Dashboard: LayoutDashboard,
@@ -43,6 +44,8 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
   const [notifications, setNotifications] = useState<OracleNotification[]>([]);
   const [notificationError, setNotificationError] = useState<string | null>(null);
   const [showNotifications, setShowNotifications] = useState(false);
+  const [showChat, setShowChat] = useState(false);
+  const [chatUnread, setChatUnread] = useState(0);
 
   useEffect(() => {
     if (!profile) return undefined;
@@ -51,8 +54,11 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
       .then((result) => { if (active) { setNotifications(result.notifications); setNotificationError(null); } })
       .catch(() => { if (active) { setNotifications([]); setNotificationError('Unable to load notifications. Try again shortly.'); } });
     load();
+    const loadChat = () => void fetchChat().then((result) => { if (active) setChatUnread(result.unread_count); }).catch(() => undefined);
+    loadChat();
     const interval = window.setInterval(load, 60_000);
-    return () => { active = false; window.clearInterval(interval); };
+    const chatInterval = window.setInterval(loadChat, 15_000);
+    return () => { active = false; window.clearInterval(interval); window.clearInterval(chatInterval); };
   }, [profile]);
 
   return (
@@ -100,6 +106,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
                   onChange={(event) => setGlobalQuery(event.target.value)}
                 />
               </form>
+              <button className="relative rounded-md p-2.5 text-white/80 hover:bg-white/10" aria-label="Team chat" aria-expanded={showChat} onClick={() => setShowChat((current) => !current)}><MessageSquare size={18} />{chatUnread > 0 && <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-brand-700">{chatUnread > 9 ? '9+' : chatUnread}</span>}</button>
               <div className="relative">
                 <button className="relative rounded-md p-2.5 text-white/80 hover:bg-white/10" aria-label="Notifications" aria-expanded={showNotifications} onClick={() => setShowNotifications((current) => !current)}>
                 <Bell size={18} />
@@ -107,7 +114,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
                 </button>
                 {showNotifications && <div className="absolute right-0 z-20 mt-2 w-80 rounded-lg bg-white p-2 text-ink shadow-lift">
                   <div className="border-b border-slate-100 px-3 py-2 text-sm font-semibold">Notifications</div>
-                  {notificationError ? <div role="alert" className="px-3 py-4 text-sm text-amber-700">{notificationError}</div> : notifications.length ? notifications.map((notification) => <NavLink key={notification.id} to={notification.link} onClick={() => setShowNotifications(false)} className="block rounded-md px-3 py-2 hover:bg-slate-50"><div className={`text-sm font-semibold ${notification.severity === 'urgent' ? 'text-brand-700' : 'text-ink'}`}>{notification.title}</div><div className="mt-1 text-xs text-slate-500">{notification.detail}</div></NavLink>) : <div className="px-3 py-4 text-sm text-slate-500">No reminders right now.</div>}
+                  {notificationError ? <div role="alert" className="px-3 py-4 text-sm text-amber-700">{notificationError}</div> : notifications.length ? notifications.map((notification) => <button key={notification.id} className="block w-full rounded-md px-3 py-2 text-left hover:bg-slate-50" onClick={() => { setShowNotifications(false); if (notification.kind === 'chat') setShowChat(true); else navigate(notification.link); }}><div className={`text-sm font-semibold ${notification.severity === 'urgent' ? 'text-brand-700' : 'text-ink'}`}>{notification.title}</div><div className="mt-1 text-xs text-slate-500">{notification.detail}</div></button>) : <div className="px-3 py-4 text-sm text-slate-500">No reminders right now.</div>}
                 </div>}
               </div>
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-sm font-bold text-brand-700">
@@ -134,6 +141,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
           </nav>
 
           <Outlet />
+          {profile && <TeamChat profile={profile} open={showChat} onClose={() => setShowChat(false)} onRead={() => setChatUnread(0)} />}
         </div>
       </div>
     </div>

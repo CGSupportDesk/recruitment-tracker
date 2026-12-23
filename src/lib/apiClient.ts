@@ -513,12 +513,32 @@ export async function fetchCommandCentre() {
 
 export interface OracleNotification {
   id: string;
-  kind: 'task' | 'interview';
+  kind: 'task' | 'interview' | 'chat';
   title: string;
   detail: string;
   due_at: string;
   severity: 'urgent' | 'normal';
   link: string;
+}
+
+export interface ChatMessage {
+  id: string;
+  sender_id: string;
+  sender_name: string | null;
+  body: string;
+  created_at: string;
+}
+
+export async function fetchChat() {
+  return apiFetch<{ messages: ChatMessage[]; unread_count: number }>(usesOracleApi ? '/api/v1/chat' : '/api/data?resource=chat');
+}
+
+export async function sendChatMessage(message: string) {
+  return apiFetch<{ message: ChatMessage }>(usesOracleApi ? '/api/v1/chat' : '/api/data?resource=chat', { method: 'POST', body: JSON.stringify({ message }) });
+}
+
+export async function markChatRead() {
+  return apiFetch<{ read: boolean }>(usesOracleApi ? '/api/v1/chat/read' : '/api/data?resource=chat-read', { method: 'POST' });
 }
 
 export async function fetchNotifications() {

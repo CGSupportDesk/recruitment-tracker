@@ -26,6 +26,8 @@ TARGET_TABLES = (
     'recruiter_tasks',
     'communications',
     'placements',
+    'chat_messages',
+    'chat_reads',
     'audit_events',
     'schema_migrations',
 )

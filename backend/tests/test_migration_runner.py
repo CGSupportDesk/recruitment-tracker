@@ -19,7 +19,7 @@ def test_migration_files_are_numeric_and_include_latest_indexes():
     files = migration_files(Path(__file__).parents[1] / 'migrations')
 
     assert files[0].name.startswith('001_')
-    assert files[-1].name == '021_role_history_integrity.sql'
+    assert files[-1].name == '022_internal_chat.sql'
 
 
 def test_dry_run_documentation_keeps_schema_mutation_explicit():
