@@ -115,4 +115,20 @@ describe('ResumeDatabasePage HR review workflow', () => {
     expect(anchorClick).toHaveBeenCalled();
     expect(screen.getByText('asha-rao.docx is ready.')).toBeInTheDocument();
   });
+
+  it('refreshes the results after a successful upload without requiring a second search', async () => {
+    api.searchOracleCandidates
+      .mockResolvedValueOnce({ items: [], total: 0, page: 1, page_size: 10 })
+      .mockResolvedValueOnce({ items: [candidate({ extraction_status: 'queued', extraction_review_required: false })], total: 1, page: 1, page_size: 10 });
+    api.uploadOracleResumes.mockResolvedValue({ results: [{ filename: 'asha-rao.pdf' }] });
+
+    render(<ResumeDatabasePage />);
+    const file = new File(['%PDF-1.7'], 'asha-rao.pdf', { type: 'application/pdf' });
+    fireEvent.change(screen.getByLabelText('Upload PDF or DOCX resumes'), { target: { files: [file] } });
+
+    await waitFor(() => expect(api.uploadOracleResumes).toHaveBeenCalled());
+    expect(await screen.findByText('Asha Rao')).toBeInTheDocument();
+    expect(screen.getByText('1 resume(s) queued.')).toBeInTheDocument();
+    expect(api.searchOracleCandidates).toHaveBeenLastCalledWith({ query: '', skill: '', min_experience: '', page: 1, page_size: 10 });
+  });
 });
