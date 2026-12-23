@@ -30,6 +30,7 @@
 - Latest operational guard run verified all five Oracle shell scripts with `bash -n`; refusal paths for missing backup credentials, invalid restore confirmation, missing backup directory and missing deployment confirmation passed. No staging restore or benchmark was executed.
 - The native Oracle installer now uses one-package-at-a-time DNF transactions with a timeout and resource diagnostics; `bash -n infra/deploy-oracle-native.sh` passed. The installer was not executed while the Oracle guest remained unreachable.
 - Frontend dependency security audit: `npm audit --audit-level=high` returned 0 vulnerabilities.
+- Added `infra/verify-hosted-continuity.ps1` for repeatable hosted smoke checks: DNS, internal/careers shells, continuity health, public career data, unauthenticated protected-data rejection, and optional Oracle `/ready` validation.
 - The local Docker daemon was unavailable during this session, so `docker build -f backend/Dockerfile backend` could not execute; Dockerfile content and the image-script inclusion test passed, and no Oracle deployment was attempted.
 - Operational path safety: backup and restore canonicalize configured paths before any cleanup/extraction and reject broad or redirected roots.
 - Archive safety: backup verification rejects absolute, parent-directory, link and special filesystem resume archive members before a restore rehearsal can extract them.

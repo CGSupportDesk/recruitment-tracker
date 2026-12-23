@@ -1,6 +1,7 @@
 # Changelog
 
 - Hardened the native Oracle rollout for the 1 GB Always Free VM: package installation is now one bounded DNF transaction at a time with a configurable timeout and pre-install memory/disk diagnostics, reducing the risk of another guest-wide freeze during recovery.
+- Added a repeatable hosted continuity preflight covering DNS, both portal shells, health/provider configuration, public career records, protected API rejection and optional Oracle readiness; verified it live with 27 public roles returned.
 
 ## 2026-12-24 — Admin credential form QA
 
