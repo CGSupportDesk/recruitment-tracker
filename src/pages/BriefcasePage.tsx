@@ -70,7 +70,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
   async function polishWithAI() {
     if (!body.trim()) { setMessage('Write a note first.'); return; }
     setBusy(true);
-    try { const result = await requestAIAssist('polish_note', body.trim()); setBody(result.result); setMessage('Note polished with AI. Please review before saving.'); }
+    try { const result = await requestAIAssist('polish_note', body.trim()); setBody(result.result); setMessage(result.provider === 'groq' ? 'Note polished with AI. Please review before saving.' : 'AI provider unavailable — applied a safe local cleanup. Please review before saving.'); }
     catch (reason) { setMessage(reason instanceof Error ? reason.message : 'AI assistance is unavailable.'); }
     finally { setBusy(false); }
   }

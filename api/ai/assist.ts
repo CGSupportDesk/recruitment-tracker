@@ -8,6 +8,21 @@ const prompts: Record<AssistMode, string> = {
   next_actions: 'Suggest up to three practical next actions from this recruiter note. Do not invent facts. Return only a numbered list.',
 };
 
+function localAssist(mode: AssistMode, content: string) {
+  const text = content.trim().replace(/\s+/g, ' ');
+  if (mode === 'polish_note') return text;
+  if (mode === 'summarize_note') {
+    const parts = content.replace(/\n/g, '. ').split('.').map((part) => part.trim()).filter(Boolean).slice(0, 3);
+    while (parts.length < 3) parts.push('Unknown — confirm with the recruiter before acting.');
+    return parts.map((part) => `- ${part}`).join('\n');
+  }
+  return [
+    '1. Review the note and confirm any missing details.',
+    '2. Record the confirmed outcome in the candidate or client timeline.',
+    '3. Create a follow-up task if an action or date is required.',
+  ].join('\n');
+}
+
 async function callGroq(key: string, model: string, systemPrompt: string, content: string) {
   const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
@@ -44,7 +59,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     send(res, 400, { error: 'A valid AI assistance mode and content are required.' }); return;
   }
   const keys = [process.env.GROQ_API_KEY_1, process.env.GROQ_API_KEY_2].filter((key): key is string => Boolean(key?.trim()));
-  if (!keys.length) { send(res, 503, { error: 'AI assistance is not configured.' }); return; }
+  if (!keys.length) { send(res, 200, { result: localAssist(body.mode, body.content), provider: 'local-fallback' }); return; }
   let lastError: unknown;
   for (const key of keys) {
     try {
@@ -54,5 +69,5 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     } catch (error) { lastError = error; }
   }
   console.error('Groq providers unavailable', lastError instanceof Error ? lastError.message : 'unknown error');
-  send(res, 503, { error: 'AI assistance is temporarily unavailable.' });
+  send(res, 200, { result: localAssist(body.mode, body.content), provider: 'local-fallback' });
 }

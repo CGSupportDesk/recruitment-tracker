@@ -51,3 +51,9 @@ def test_groq_http_error_is_sanitized(monkeypatch):
         assert 'first' not in str(error)
     else:
         raise AssertionError('Expected provider failure to be converted to a safe generic error')
+
+
+def test_local_assist_is_deterministic_and_does_not_invent_facts():
+    assert groq.local_assist('polish_note', '  Interview   confirmed.  ') == 'Interview confirmed.'
+    assert 'Unknown' in groq.local_assist('summarize_note', 'Interview confirmed.')
+    assert groq.local_assist('next_actions', 'Interview confirmed.').startswith('1. Review the note')

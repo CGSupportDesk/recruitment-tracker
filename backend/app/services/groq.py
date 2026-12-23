@@ -8,6 +8,26 @@ from ..config import Settings
 logger = logging.getLogger(__name__)
 
 
+def local_assist(mode: str, content: str) -> str:
+    """Provide a deterministic, fact-preserving fallback when Groq is unavailable."""
+    text = ' '.join(content.split())
+    if mode == 'polish_note':
+        return text
+    if mode == 'summarize_note':
+        parts = [part.strip() for part in content.replace('\n', '. ').split('.') if part.strip()]
+        bullets = parts[:3] or ['No confirmed details were provided.']
+        while len(bullets) < 3:
+            bullets.append('Unknown — confirm with the recruiter before acting.')
+        return '\n'.join(f'- {bullet}' for bullet in bullets)
+    if mode == 'next_actions':
+        return '\n'.join([
+            '1. Review the note and confirm any missing details.',
+            '2. Record the confirmed outcome in the candidate or client timeline.',
+            '3. Create a follow-up task if an action or date is required.',
+        ])
+    raise ValueError('Unsupported AI assistance mode.')
+
+
 def _call_groq(api_key: str, model: str, system_prompt: str, content: str) -> str:
     body = json.dumps({'model': model, 'temperature': 0.2, 'max_tokens': 500, 'messages': [
         {'role': 'system', 'content': system_prompt}, {'role': 'user', 'content': content},

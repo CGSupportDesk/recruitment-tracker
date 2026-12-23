@@ -35,7 +35,7 @@ from .services.rate_limit import public_career_rate_limit, staff_login_rate_limi
 from .services.search import candidate_search_query
 from .services.storage import ALLOWED_EXTENSIONS, remove_saved_resume, save_resume, validate_filename, validate_resume_content
 from .services.presence import elapsed_active_seconds
-from .services.groq import assist_with_groq
+from .services.groq import assist_with_groq, local_assist
 from .worker import process_resume
 
 app = FastAPI(title='truhyre Oracle API', version='1.0.0')
@@ -1628,7 +1628,8 @@ async def ai_assist(payload: AIAssistRequest, _: dict = Depends(require_hr)) -> 
     try:
         result = await assist_with_groq(settings, payload.mode, payload.content.strip())
     except RuntimeError as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
+        logger.warning('Groq unavailable; using deterministic local assistance: %s', str(exc))
+        return {'result': local_assist(payload.mode, payload.content.strip()), 'provider': 'local-fallback'}
     return {'result': result, 'provider': 'groq'}
 
 
