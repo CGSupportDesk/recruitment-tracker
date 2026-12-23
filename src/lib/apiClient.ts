@@ -203,6 +203,23 @@ export async function createOracleClientSubmission(payload: { candidate_id: stri
 }
 
 export async function fetchTeamCommandCentre() {
+  if (!usesOracleApi) {
+    const [teamResult, dataResult] = await Promise.all([
+      fetchTeam(),
+      apiFetch<{ candidates: Array<Record<string, unknown>> }>('/api/data'),
+    ]);
+    const activeCandidates = (dataResult.candidates ?? []).filter((candidate) => !['Rejected', 'Selected'].includes(String(candidate.status ?? '')));
+    return {
+      tasks: [],
+      workload: teamResult.users.map((user) => ({
+        user_id: user.id,
+        full_name: user.full_name,
+        role: user.role,
+        open_tasks: activeCandidates.filter((candidate) => String(candidate.assigned_to ?? '') === user.id).length,
+      })),
+      scope: 'continuity',
+    };
+  }
   return apiFetch<{
     tasks: Array<{ id: string; title: string; task_type: string; assignee_id: string | null; assignee_name: string | null; due_at: string | null; status: string; notes: string | null }>;
     workload: Array<{ user_id: string; full_name: string; role: AuthProfile['role']; open_tasks: number }>;
@@ -211,6 +228,33 @@ export async function fetchTeamCommandCentre() {
 }
 
 export async function fetchOracleProductivity(fromDate?: string, toDate?: string) {
+  if (!usesOracleApi) {
+    const [teamResult, dataResult] = await Promise.all([
+      fetchTeam(),
+      apiFetch<{ candidates: Array<Record<string, unknown>> }>('/api/data'),
+    ]);
+    const candidates = dataResult.candidates ?? [];
+    const activeCandidates = candidates.filter((candidate) => !['Rejected', 'Selected'].includes(String(candidate.status ?? '')));
+    const rows = teamResult.users.map((user) => {
+      const owned = candidates.filter((candidate) => String(candidate.assigned_to ?? '') === user.id);
+      return {
+        user_id: user.id,
+        full_name: user.full_name,
+        role: user.role,
+        completed_tasks: 0,
+        open_tasks: 0,
+        overdue_tasks: 0,
+        active_candidates: owned.filter((candidate) => activeCandidates.includes(candidate)).length,
+        submissions: owned.filter((candidate) => Boolean(candidate.date_shared)).length,
+      };
+    });
+    return {
+      from_date: fromDate ?? new Date().toISOString().slice(0, 10),
+      to_date: toDate ?? new Date().toISOString().slice(0, 10),
+      rows,
+      scope: 'continuity',
+    };
+  }
   const query = new URLSearchParams();
   if (fromDate) query.set('from_date', fromDate);
   if (toDate) query.set('to_date', toDate);
@@ -396,6 +440,35 @@ export function getResumePreviewUrl(resumeId: string) {
 }
 
 export async function fetchCommandCentre() {
+  if (!usesOracleApi) {
+    const result = await apiFetch<{ candidates: Array<Record<string, unknown>> }>('/api/data');
+    const today = new Date().toISOString().slice(0, 10);
+    const candidates = result.candidates ?? [];
+    const scheduled_interviews = candidates
+      .filter((candidate) => candidate.interview_date === today)
+      .map((candidate) => ({
+        application_id: String(candidate.id),
+        candidate_id: String(candidate.id),
+        candidate_name: (candidate.candidate_name as string | null) ?? null,
+        status: String(candidate.status ?? 'Interview Scheduled'),
+        interview_date: today,
+      }));
+    return {
+      date: today,
+      tasks: [],
+      overdue_tasks: [],
+      scheduled_interviews,
+      pending_calls: [],
+      performance: {
+        open_tasks: 0,
+        overdue_tasks: 0,
+        assigned_candidates: candidates.filter((candidate) => Boolean(candidate.assigned_to)).length,
+        completed_tasks_today: 0,
+        submissions_today: candidates.filter((candidate) => candidate.date_shared === today).length,
+      },
+      scope: 'continuity',
+    };
+  }
   return apiFetch<{
     date: string;
     tasks: Array<{ id: string; title: string; task_type: string; due_at: string | null; status: string; notes: string | null }>;

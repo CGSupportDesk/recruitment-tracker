@@ -40,12 +40,17 @@ describe('ReportsPage controls', () => {
     expect(revokeObjectUrl).toHaveBeenCalledWith('blob:report');
   });
 
-  it('shows an explicit unavailable state for Oracle-only productivity reports', async () => {
+  it('loads continuity data for team productivity reports', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockImplementation((url: string) => Promise.resolve({
+      ok: true,
+      json: async () => url.includes('/api/users?team=1') ? { users: [{ id: 'exec-1', username: 'exec', full_name: 'Executive One', role: 'hr_executive' }] } : { candidates: [{ id: 'candidate-1', assigned_to: 'exec-1', status: 'New', date_shared: '2026-10-11' }] },
+    })));
     render(<ReportsPage clients={[]} roles={[]} candidates={[]} />);
 
     fireEvent.change(screen.getByLabelText('Report type'), { target: { value: 'Team Productivity' } });
 
-    expect(await screen.findByText('Team productivity is available when the Oracle API is configured.')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Export current report as CSV' })).toBeDisabled();
+    expect(await screen.findByText('Executive One')).toBeInTheDocument();
+    expect(screen.getAllByText('1').length).toBeGreaterThan(0);
+    expect(screen.getByRole('button', { name: 'Export current report as CSV' })).toBeEnabled();
   });
 });

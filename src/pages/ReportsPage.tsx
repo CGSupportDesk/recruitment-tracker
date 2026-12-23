@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Download } from 'lucide-react';
 import { AgingBadge, Badge } from '../components/Badge';
-import { fetchOracleProductivity, usesOracleApi } from '../lib/apiClient';
+import { fetchOracleProductivity } from '../lib/apiClient';
 import { clientName, countsForRole, downloadCsv, formatDate, formatMonth, roleAging, roleStatuses, toDateInputValue } from '../lib/domain';
 import type { CandidateSubmission, Client, Role } from '../types/recruitment';
 
@@ -47,10 +47,6 @@ export function ReportsPage({ clients, roles, candidates }: ReportsPageProps) {
       return;
     }
     setProductivityRows([]);
-    if (!usesOracleApi) {
-      setProductivityError('Team productivity is available when the Oracle API is configured.');
-      return;
-    }
     setProductivityError(null);
     void fetchOracleProductivity(from || undefined, to || undefined)
       .then((result) => setProductivityRows(result.rows))
