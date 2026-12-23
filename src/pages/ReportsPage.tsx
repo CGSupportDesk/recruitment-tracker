@@ -73,7 +73,7 @@ export function ReportsPage({ clients, roles, candidates }: ReportsPageProps) {
     if (reportType === 'Team Productivity') {
       return productivityRows.map((row) => ({
         'Full Name': row.full_name,
-        Role: row.role === 'hr_lead' ? 'HR Lead' : 'HR Executive',
+        Role: row.role === 'admin' ? 'Admin' : row.role === 'hr_lead' ? 'HR Lead' : 'HR Executive',
         'Completed Tasks': row.completed_tasks,
         'Open Tasks': row.open_tasks,
         Overdue: row.overdue_tasks,
