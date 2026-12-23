@@ -106,6 +106,66 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
           return send(res, 200, { placement: rows[0] });
         }
       }
+      if (resource === 'command-centre' && req.method === 'GET') {
+        const today = new Date().toISOString().slice(0, 10);
+        const tasks = await continuitySql.query("select id,title,task_type,due_at,status,notes from public.continuity_tasks where assignee_id = $1 and status <> 'Completed' and (due_at is null or due_at::date <= $2::date) order by due_at nulls last, created_at desc limit 100", [profile.id, today]);
+        const overdue = await continuitySql.query("select id,title,due_at from public.continuity_tasks where assignee_id = $1 and status <> 'Completed' and due_at < now() order by due_at asc limit 100", [profile.id]);
+        const interviews = await sql.query("select id as application_id,id as candidate_id,candidate_name,status,interview_date from public.candidate_submissions where assigned_to = $1 and interview_date = $2 order by candidate_name asc", [profile.id, today]);
+        const metrics = await continuitySql.query("select count(*) filter (where assignee_id = $1 and status <> 'Completed')::int as open_tasks, count(*) filter (where assignee_id = $1 and status <> 'Completed' and due_at < now())::int as overdue_tasks, count(*) filter (where status = 'Completed' and updated_at::date = $2::date and assignee_id = $1)::int as completed_tasks_today from public.continuity_tasks", [profile.id, today]);
+        const assigned = await sql.query('select count(*)::int as count from public.candidate_submissions where assigned_to = $1 and status not in (\'Rejected\',\'Selected\')', [profile.id]);
+        const submissions = await sql.query('select count(*)::int as count from public.candidate_submissions where assigned_to = $1 and date_shared = $2', [profile.id, today]);
+        return send(res, 200, { date: today, tasks, overdue_tasks: overdue, scheduled_interviews: interviews, pending_calls: [], performance: { open_tasks: metrics[0]?.open_tasks ?? 0, overdue_tasks: metrics[0]?.overdue_tasks ?? 0, assigned_candidates: assigned[0]?.count ?? 0, completed_tasks_today: metrics[0]?.completed_tasks_today ?? 0, submissions_today: submissions[0]?.count ?? 0 }, scope: 'continuity' });
+      }
+      if (resource === 'team-command-centre' && req.method === 'GET') {
+        const tasks = await continuitySql.query("select t.id,t.title,t.task_type,t.assignee_id,t.due_at,t.status,t.notes,p.full_name as assignee_name from public.continuity_tasks t left join public.profiles p on p.id = t.assignee_id where t.status <> 'Completed' order by t.due_at nulls last, t.created_at desc limit 100");
+        const workload = await sql.query("select p.id as user_id,p.full_name,p.role,count(t.id) filter (where t.status <> 'Completed')::int as open_tasks from public.profiles p left join public.continuity_tasks t on t.assignee_id = p.id where p.role in ('hr_lead','hr_executive') group by p.id,p.full_name,p.role order by p.full_name asc");
+        return send(res, 200, { tasks, workload, scope: 'continuity' });
+      }
+      if (resource === 'tasks') {
+        const id = typeof req.query.id === 'string' ? req.query.id : null;
+        if (req.method === 'PATCH') {
+          if (!id) return send(res, 400, { error: 'Task id is required.' });
+          const body = readBody<Record<string, unknown>>(req);
+          const allowed = ['assignee_id','status','due_at','notes','title','task_type'];
+          const entries = Object.entries(body).filter(([key, value]) => allowed.includes(key) && value !== undefined);
+          if (!entries.length) return send(res, 400, { error: 'No task changes supplied.' });
+          const assignments = entries.map(([key], index) => `${key} = $${index + 1}`).join(', ');
+          const rows = await continuitySql.query(`update public.continuity_tasks set ${assignments}, updated_at = now() where id = $${entries.length + 1} returning *`, [...entries.map(([, value]) => value), id]);
+          if (!rows.length) return send(res, 404, { error: 'Task not found.' });
+          return send(res, 200, rows[0]);
+        }
+        if (req.method === 'POST') {
+          if (!['admin','hr_lead'].includes(profile.role)) return send(res, 403, { error: 'HR Lead access required.' });
+          const body = readBody<Record<string, unknown>>(req);
+          if (!body.title || !body.assignee_id) return send(res, 400, { error: 'Task title and assignee are required.' });
+          const rows = await continuitySql.query('insert into public.continuity_tasks (id,title,task_type,assignee_id,due_at,notes,created_by) values ($1,$2,$3,$4,$5,$6,$7) returning *', [continuityId(), String(body.title).trim(), body.task_type ?? 'follow_up', body.assignee_id, body.due_at ?? null, body.notes ?? null, profile.id]);
+          return send(res, 201, rows[0]);
+        }
+      }
+      if (resource === 'matches' && req.method === 'GET') {
+        const roleId = typeof req.query.role_id === 'string' ? req.query.role_id : null;
+        if (!roleId) return send(res, 400, { error: 'Role id is required.' });
+        const roleRows = await sql.query('select job_title,required_skills,job_location,experience_required from public.roles where id = $1 limit 1', [roleId]);
+        if (!roleRows.length) return send(res, 404, { error: 'Role not found.' });
+        const roleRow = roleRows[0];
+        const candidates = profile.role === 'hr_executive'
+          ? await sql.query('select id,candidate_name,candidate_email,candidate_phone,interview_comments,remarks,assigned_to,status from public.candidate_submissions where assigned_to = $1', [profile.id])
+          : await sql.query('select id,candidate_name,candidate_email,candidate_phone,interview_comments,remarks,assigned_to,status from public.candidate_submissions');
+        const requiredSkills = String(roleRow.required_skills ?? '').split(/[,;|]/).map((item) => item.trim()).filter(Boolean);
+        const title = String(roleRow.job_title ?? '').toLowerCase();
+        const matches = candidates.map((candidate) => {
+          const text = [candidate.candidate_name,candidate.candidate_email,candidate.candidate_phone,candidate.interview_comments,candidate.remarks].filter(Boolean).join(' ').toLowerCase();
+          const matchedSkills = requiredSkills.filter((skill) => text.includes(skill.toLowerCase()));
+          const missingSkills = requiredSkills.filter((skill) => !matchedSkills.includes(skill));
+          const titleMatched = title && text.includes(title);
+          const score = requiredSkills.length ? Math.round((matchedSkills.length / requiredSkills.length) * 80 + (titleMatched ? 20 : 0)) : (titleMatched ? 20 : 0);
+          const reasons = matchedSkills.length ? [`Matched skills: ${matchedSkills.join(', ')}`] : ['No required skills found in the available candidate fields.'];
+          if (titleMatched) reasons.push('Candidate text includes the role title.');
+          reasons.push('Experience, location and qualifications were not available in continuity data.');
+          return { candidate_id: String(candidate.id), candidate_name: candidate.candidate_name ?? null, score, components: { skills: requiredSkills.length ? Math.round((matchedSkills.length / requiredSkills.length) * 80) : 0, title: titleMatched ? 20 : 0, experience: 0, location: 0, qualifications: 0 }, matched_skills: matchedSkills, missing_skills: missingSkills, reasons, availability: null };
+        }).sort((a,b) => b.score - a.score || String(a.candidate_name ?? '').localeCompare(String(b.candidate_name ?? '')));
+        return send(res, 200, matches);
+      }
       return methodNotAllowed(res);
     }
     if (req.method !== 'GET') return methodNotAllowed(res);

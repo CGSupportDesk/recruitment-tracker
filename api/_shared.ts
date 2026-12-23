@@ -81,6 +81,21 @@ export async function ensureContinuityTables() {
       created_by uuid,
       created_at timestamptz not null default now()
     )`);
+  await sql.query(`create table if not exists public.continuity_tasks (
+      id uuid primary key,
+      title text not null,
+      task_type text not null default 'follow_up',
+      assignee_id uuid,
+      due_at timestamptz,
+      status text not null default 'Open',
+      notes text,
+      candidate_id uuid,
+      role_id uuid,
+      client_id uuid,
+      created_by uuid,
+      created_at timestamptz not null default now(),
+      updated_at timestamptz not null default now()
+    )`);
   return sql;
 }
 

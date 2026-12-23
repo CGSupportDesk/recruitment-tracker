@@ -202,29 +202,17 @@ export async function createOracleClientSubmission(payload: { candidate_id: stri
   return apiFetch<{ id: string; status: string }>(usesOracleApi ? '/api/v1/client-submissions' : '/api/data?resource=client-submissions', { method: 'POST', body: JSON.stringify(payload) });
 }
 
+type TeamCommandCentreResponse = {
+  tasks: Array<{ id: string; title: string; task_type: string; assignee_id: string | null; assignee_name: string | null; due_at: string | null; status: string; notes: string | null }>;
+  workload: Array<{ user_id: string; full_name: string; role: AuthProfile['role']; open_tasks: number }>;
+  scope: string;
+};
+
 export async function fetchTeamCommandCentre() {
   if (!usesOracleApi) {
-    const [teamResult, dataResult] = await Promise.all([
-      fetchTeam(),
-      apiFetch<{ candidates: Array<Record<string, unknown>> }>('/api/data'),
-    ]);
-    const activeCandidates = (dataResult.candidates ?? []).filter((candidate) => !['Rejected', 'Selected'].includes(String(candidate.status ?? '')));
-    return {
-      tasks: [],
-      workload: teamResult.users.map((user) => ({
-        user_id: user.id,
-        full_name: user.full_name,
-        role: user.role,
-        open_tasks: activeCandidates.filter((candidate) => String(candidate.assigned_to ?? '') === user.id).length,
-      })),
-      scope: 'continuity',
-    };
+    return apiFetch<TeamCommandCentreResponse>('/api/data?resource=team-command-centre');
   }
-  return apiFetch<{
-    tasks: Array<{ id: string; title: string; task_type: string; assignee_id: string | null; assignee_name: string | null; due_at: string | null; status: string; notes: string | null }>;
-    workload: Array<{ user_id: string; full_name: string; role: AuthProfile['role']; open_tasks: number }>;
-    scope: string;
-  }>('/api/v1/team-command-centre');
+  return apiFetch<TeamCommandCentreResponse>('/api/v1/team-command-centre');
 }
 
 export async function fetchOracleProductivity(fromDate?: string, toDate?: string) {
@@ -267,7 +255,7 @@ export async function fetchOracleProductivity(fromDate?: string, toDate?: string
 }
 
 export async function updateOracleTask(taskId: string, payload: { assignee_id?: string | null; status?: string; due_at?: string | null; notes?: string | null }) {
-  return apiFetch(`/api/v1/tasks/${encodeURIComponent(taskId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
+  return apiFetch(usesOracleApi ? `/api/v1/tasks/${encodeURIComponent(taskId)}` : `/api/data?resource=tasks&id=${encodeURIComponent(taskId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
 }
 
 export interface OracleCommunication {
@@ -309,7 +297,7 @@ export interface OracleMatchExplanation {
 }
 
 export async function fetchOracleRoleMatches(roleId: string) {
-  return apiFetch<OracleMatchExplanation[]>(`/api/v1/roles/${encodeURIComponent(roleId)}/matches`);
+  return apiFetch<OracleMatchExplanation[]>(usesOracleApi ? `/api/v1/roles/${encodeURIComponent(roleId)}/matches` : `/api/data?resource=matches&role_id=${encodeURIComponent(roleId)}`);
 }
 
 export interface OraclePlacement {
@@ -474,45 +462,21 @@ export function getResumePreviewUrl(resumeId: string) {
   return `${apiBaseUrl}/api/v1/resumes/${encodeURIComponent(resumeId)}/content`;
 }
 
+type CommandCentreResponse = {
+  date: string;
+  tasks: Array<{ id: string; title: string; task_type: string; due_at: string | null; status: string; notes: string | null }>;
+  overdue_tasks: Array<{ id: string; title: string; due_at: string | null }>;
+  scheduled_interviews: Array<{ application_id: string; candidate_id: string; candidate_name: string | null; status: string; interview_date: string }>;
+  pending_calls: Array<{ id: string; title: string; task_type: string; due_at: string | null }>;
+  performance: { open_tasks: number; overdue_tasks: number; assigned_candidates: number; completed_tasks_today: number; submissions_today: number };
+  scope: string;
+};
+
 export async function fetchCommandCentre() {
   if (!usesOracleApi) {
-    const result = await apiFetch<{ candidates: Array<Record<string, unknown>> }>('/api/data');
-    const today = new Date().toISOString().slice(0, 10);
-    const candidates = result.candidates ?? [];
-    const scheduled_interviews = candidates
-      .filter((candidate) => candidate.interview_date === today)
-      .map((candidate) => ({
-        application_id: String(candidate.id),
-        candidate_id: String(candidate.id),
-        candidate_name: (candidate.candidate_name as string | null) ?? null,
-        status: String(candidate.status ?? 'Interview Scheduled'),
-        interview_date: today,
-      }));
-    return {
-      date: today,
-      tasks: [],
-      overdue_tasks: [],
-      scheduled_interviews,
-      pending_calls: [],
-      performance: {
-        open_tasks: 0,
-        overdue_tasks: 0,
-        assigned_candidates: candidates.filter((candidate) => Boolean(candidate.assigned_to)).length,
-        completed_tasks_today: 0,
-        submissions_today: candidates.filter((candidate) => candidate.date_shared === today).length,
-      },
-      scope: 'continuity',
-    };
+    return apiFetch<CommandCentreResponse>('/api/data?resource=command-centre');
   }
-  return apiFetch<{
-    date: string;
-    tasks: Array<{ id: string; title: string; task_type: string; due_at: string | null; status: string; notes: string | null }>;
-    overdue_tasks: Array<{ id: string; title: string; due_at: string | null }>;
-    scheduled_interviews: Array<{ application_id: string; candidate_id: string; candidate_name: string | null; status: string; interview_date: string }>;
-    pending_calls: Array<{ id: string; title: string; task_type: string; due_at: string | null }>;
-    performance: { open_tasks: number; overdue_tasks: number; assigned_candidates: number; completed_tasks_today: number; submissions_today: number };
-    scope: string;
-  }>('/api/v1/command-centre');
+  return apiFetch<CommandCentreResponse>('/api/v1/command-centre');
 }
 
 export interface OracleNotification {
