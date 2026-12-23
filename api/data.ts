@@ -1,4 +1,4 @@
-import { continuityId, db, ensureContinuityTables, handleApiError, legacyApiDisabled, methodNotAllowed, normalizeRows, readBody, requireAuth, send, type ApiRequest, type ApiResponse } from '../server/_shared.js';
+import { continuityId, db, ensureContinuityTables, handleApiError, isMissingColumnError, legacyApiDisabled, methodNotAllowed, normalizeRows, readBody, requireAuth, send, type ApiRequest, type ApiResponse } from '../server/_shared.js';
 import { extractResumeProfile } from '../server/resumeExtraction.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
@@ -232,7 +232,13 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       if (resource === 'matches' && req.method === 'GET') {
         const roleId = typeof req.query.role_id === 'string' ? req.query.role_id : null;
         if (!roleId) return send(res, 400, { error: 'Role id is required.' });
-        const roleRows = await sql.query('select job_title,job_location,experience_required,required_skills,qualifications from public.roles where id = $1 limit 1', [roleId]);
+        let roleRows;
+        try {
+          roleRows = await sql.query('select job_title,job_location,experience_required,required_skills,qualifications from public.roles where id = $1 limit 1', [roleId]);
+        } catch (reason) {
+          if (!isMissingColumnError(reason)) throw reason;
+          roleRows = await sql.query('select job_title,job_location,experience_required,null::text as required_skills,null::text as qualifications from public.roles where id = $1 limit 1', [roleId]);
+        }
         if (!roleRows.length) return send(res, 404, { error: 'Role not found.' });
         const roleRow = roleRows[0];
         const submissionRows = profile.role === 'hr_executive'

@@ -232,6 +232,11 @@ export function handleApiError(res: ApiResponse, reason: unknown) {
   send(res, status, { error: message });
 }
 
+/** PostgreSQL's stable undefined-column code, used for legacy Neon compatibility fallbacks. */
+export function isMissingColumnError(reason: unknown) {
+  return typeof reason === 'object' && reason !== null && (reason as { code?: unknown }).code === '42703';
+}
+
 export function cleanPayload<T extends Record<string, unknown>>(payload: T, allowed: readonly string[]) {
   return Object.fromEntries(Object.entries(payload).filter(([key, value]) => allowed.includes(key) && value !== undefined));
 }

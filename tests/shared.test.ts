@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { handleApiError, legacyApiDisabled, type ApiRequest, type ApiResponse } from '../server/_shared.js';
+import { handleApiError, isMissingColumnError, legacyApiDisabled, type ApiRequest, type ApiResponse } from '../server/_shared.js';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -28,6 +28,11 @@ describe('legacy API error handling', () => {
 
     expect(res.status).toHaveBeenCalledWith(403);
     expect(res.json).toHaveBeenCalledWith({ error: 'Admin access required.' });
+  });
+
+  it('recognizes PostgreSQL undefined-column errors for compatibility fallbacks', () => {
+    expect(isMissingColumnError(Object.assign(new Error('undefined column'), { code: '42703' }))).toBe(true);
+    expect(isMissingColumnError(Object.assign(new Error('other database error'), { code: '23505' }))).toBe(false);
   });
 });
 
