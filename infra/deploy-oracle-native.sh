@@ -19,6 +19,15 @@ VENV_DIR="${TRUHYRE_VENV_DIR:-/srv/truhyre/venv}"
 APP_USER="${TRUHYRE_APP_USER:-truhyre}"
 DNF_TIMEOUT_SECONDS="${DNF_TIMEOUT_SECONDS:-180}"
 
+if ! [[ "$DNF_TIMEOUT_SECONDS" =~ ^[1-9][0-9]*$ ]]; then
+  echo 'Refusing deployment: DNF_TIMEOUT_SECONDS must be a positive integer.' >&2
+  exit 2
+fi
+if ! command -v timeout >/dev/null 2>&1; then
+  echo 'Refusing deployment: the timeout utility is required for bounded package installation.' >&2
+  exit 2
+fi
+
 # The Always Free E2.1.Micro has only 1 GB RAM. A single large DNF
 # transaction can exhaust the guest and leave SSH unavailable. Install each
 # package in a bounded transaction so a problematic package fails cleanly and
