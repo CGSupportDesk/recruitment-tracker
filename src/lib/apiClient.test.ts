@@ -95,7 +95,7 @@ describe('apiClient', () => {
 
     await fetchOracleCommunications({ limit: 100, offset: 200, client_id: 'client-1' });
 
-    expect(fetchMock.mock.calls[0][0]).toBe('/api/communications?client_id=client-1&limit=100&offset=200');
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/data?resource=communications&client_id=client-1&limit=100&offset=200');
   });
 
   it('loads one Oracle application without downloading the entire queue', async () => {
@@ -111,7 +111,7 @@ describe('apiClient', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     await fetchOracleApplications('New', { page: 2, page_size: 7 });
-    expect(fetchMock.mock.calls[0][0]).toBe('/api/applications?status=New&page=2&page_size=7');
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/data?resource=applications&status=New&page=2&page_size=7');
   });
 
   it('passes client-submission pagination parameters', async () => {
@@ -119,7 +119,7 @@ describe('apiClient', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     await fetchOracleClientSubmissions({ page: 2, page_size: 7 });
-    expect(fetchMock.mock.calls[0][0]).toBe('/api/client-submissions?page=2&page_size=7');
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/data?resource=client-submissions&page=2&page_size=7');
   });
 
   it('passes placement pagination parameters', async () => {
@@ -127,7 +127,7 @@ describe('apiClient', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     await fetchOraclePlacements({ page: 2, page_size: 7 });
-    expect(fetchMock.mock.calls[0][0]).toBe('/api/placements?page=2&page_size=7');
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/data?resource=placements&page=2&page_size=7');
   });
 
   it('loads the protected admin retention audit endpoint', async () => {

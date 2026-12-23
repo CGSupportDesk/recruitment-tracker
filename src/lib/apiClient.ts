@@ -159,7 +159,7 @@ export async function fetchOracleApplications(status?: string, pagination?: { pa
   if (pagination?.page !== undefined) query.set('page', String(pagination.page));
   if (pagination?.page_size !== undefined) query.set('page_size', String(pagination.page_size));
   const suffix = query.toString() ? `?${query.toString()}` : '';
-  return apiFetch<{ applications: Array<Record<string, unknown>>; total?: number; page?: number; page_size?: number }>(`${usesOracleApi ? '/api/v1/applications' : '/api/applications'}${suffix}`);
+  return apiFetch<{ applications: Array<Record<string, unknown>>; total?: number; page?: number; page_size?: number }>(`${usesOracleApi ? '/api/v1/applications' : '/api/data?resource=applications'}${suffix ? `&${suffix.slice(1)}` : ''}`);
 }
 
 export async function fetchOracleApplication(applicationId: string) {
@@ -175,7 +175,7 @@ export async function assignOracleApplication(applicationId: string, payload: { 
 }
 
 export async function updateOracleClientSubmission(submissionId: string, payload: { client_response?: string | null; response_status?: string; response_at?: string | null }) {
-  return apiFetch<{ submission: Record<string, unknown> }>(usesOracleApi ? `/api/v1/client-submissions/${encodeURIComponent(submissionId)}` : `/api/client-submissions?id=${encodeURIComponent(submissionId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
+  return apiFetch<{ submission: Record<string, unknown> }>(usesOracleApi ? `/api/v1/client-submissions/${encodeURIComponent(submissionId)}` : `/api/data?resource=client-submissions&id=${encodeURIComponent(submissionId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
 }
 
 export interface OracleClientSubmission {
@@ -195,11 +195,11 @@ export async function fetchOracleClientSubmissions(pagination?: { page?: number;
   if (pagination?.page !== undefined) query.set('page', String(pagination.page));
   if (pagination?.page_size !== undefined) query.set('page_size', String(pagination.page_size));
   const suffix = query.toString() ? `?${query.toString()}` : '';
-  return apiFetch<OracleClientSubmission[] | { submissions: OracleClientSubmission[]; total: number; page: number; page_size: number }>(`${usesOracleApi ? '/api/v1/client-submissions' : '/api/client-submissions'}${suffix}`);
+  return apiFetch<OracleClientSubmission[] | { submissions: OracleClientSubmission[]; total: number; page: number; page_size: number }>(`${usesOracleApi ? '/api/v1/client-submissions' : '/api/data?resource=client-submissions'}${suffix ? `&${suffix.slice(1)}` : ''}`);
 }
 
 export async function createOracleClientSubmission(payload: { candidate_id: string; role_id: string; client_id?: string | null; candidate_summary: string; resume_id?: string | null }) {
-  return apiFetch<{ id: string; status: string }>(usesOracleApi ? '/api/v1/client-submissions' : '/api/client-submissions', { method: 'POST', body: JSON.stringify(payload) });
+  return apiFetch<{ id: string; status: string }>(usesOracleApi ? '/api/v1/client-submissions' : '/api/data?resource=client-submissions', { method: 'POST', body: JSON.stringify(payload) });
 }
 
 export async function fetchTeamCommandCentre() {
@@ -290,11 +290,11 @@ export async function fetchOracleCommunications(filters: { candidate_id?: string
   if (filters.limit !== undefined) query.set('limit', String(filters.limit));
   if (filters.offset !== undefined) query.set('offset', String(filters.offset));
   const suffix = query.toString() ? `?${query.toString()}` : '';
-  return apiFetch<OracleCommunication[]>(`${usesOracleApi ? '/api/v1/communications' : '/api/communications'}${suffix}`);
+  return apiFetch<OracleCommunication[]>(`${usesOracleApi ? '/api/v1/communications' : '/api/data?resource=communications'}${suffix ? `&${suffix.slice(1)}` : ''}`);
 }
 
 export async function createOracleCommunication(payload: { candidate_id?: string | null; client_id?: string | null; channel: OracleCommunication['channel']; direction: OracleCommunication['direction']; summary: string; contact_at?: string | null; external_reference?: string | null }) {
-  return apiFetch<OracleCommunication>(usesOracleApi ? '/api/v1/communications' : '/api/communications', { method: 'POST', body: JSON.stringify(payload) });
+  return apiFetch<OracleCommunication>(usesOracleApi ? '/api/v1/communications' : '/api/data?resource=communications', { method: 'POST', body: JSON.stringify(payload) });
 }
 
 export interface OracleMatchExplanation {
@@ -338,15 +338,15 @@ export async function fetchOraclePlacements(pagination?: { page?: number; page_s
   if (pagination?.page !== undefined) query.set('page', String(pagination.page));
   if (pagination?.page_size !== undefined) query.set('page_size', String(pagination.page_size));
   const suffix = query.toString() ? `?${query.toString()}` : '';
-  return apiFetch<{ placements: OraclePlacement[]; total?: number; page?: number; page_size?: number }>(`${usesOracleApi ? '/api/v1/placements' : '/api/placements'}${suffix}`);
+  return apiFetch<{ placements: OraclePlacement[]; total?: number; page?: number; page_size?: number }>(`${usesOracleApi ? '/api/v1/placements' : '/api/data?resource=placements'}${suffix ? `&${suffix.slice(1)}` : ''}`);
 }
 
 export async function createOraclePlacement(payload: { candidate_id: string; role_id: string; client_id?: string | null; status?: string; offer_date?: string | null; notes?: string | null }) {
-  return apiFetch<{ placement: OraclePlacement }>(usesOracleApi ? '/api/v1/placements' : '/api/placements', { method: 'POST', body: JSON.stringify(payload) });
+  return apiFetch<{ placement: OraclePlacement }>(usesOracleApi ? '/api/v1/placements' : '/api/data?resource=placements', { method: 'POST', body: JSON.stringify(payload) });
 }
 
 export async function updateOraclePlacement(placementId: string, payload: Partial<Omit<OraclePlacement, 'id' | 'candidate_id' | 'role_id'>>) {
-  return apiFetch<{ placement: OraclePlacement }>(usesOracleApi ? `/api/v1/placements/${encodeURIComponent(placementId)}` : `/api/placements?id=${encodeURIComponent(placementId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
+  return apiFetch<{ placement: OraclePlacement }>(usesOracleApi ? `/api/v1/placements/${encodeURIComponent(placementId)}` : `/api/data?resource=placements&id=${encodeURIComponent(placementId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
 }
 
 export async function fetchCareerRoles() {
