@@ -9,6 +9,7 @@
 - Current local QA baseline: 210 backend tests passed, 111 frontend tests passed, ESLint passed, production Vite build passed, and `npm audit --audit-level=high` found zero vulnerabilities.
 - `truhyre.theclosinggap.net` still serves the older Vercel/Neon continuity deployment. The authenticated Vercel account does not list the old project; importing `CGSupportDesk/recruitment-tracker` into a replacement project is prepared but paused at Vercel email verification. No Vercel production cutover is claimed.
 - Browser smoke confirmed the impact: the current live Briefcase AI action receives HTTP 405 from the stale Vercel `/api/v1/ai/assist` path and displays `Request failed.` The Oracle API path succeeds; deployment of the current frontend remains required.
+- Additional live Playwright smoke passed for the Admin Dashboard (chart labels and numbers), My Day, Clients, Attendance (single `Save attendance` control), and Admin Settings (user edit/password/delete safeguards and availability panel). No records were changed during this browser audit.
 - Groq API keys remain server-side only. Both-key failover is implemented; Groq’s rejection of the Oracle IP is documented as an external provider restriction.
 
 ## Current baseline
