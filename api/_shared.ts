@@ -96,6 +96,18 @@ export async function ensureContinuityTables() {
       created_at timestamptz not null default now(),
       updated_at timestamptz not null default now()
     )`);
+  await sql.query(`create table if not exists public.continuity_resume_intake (
+      id uuid primary key,
+      original_filename text not null,
+      mime_type text not null,
+      size_bytes integer not null,
+      data_url text not null,
+      extraction_status text not null default 'queued',
+      extraction_review_required boolean not null default true,
+      extraction_warnings text,
+      uploaded_by uuid,
+      created_at timestamptz not null default now()
+    )`);
   return sql;
 }
 

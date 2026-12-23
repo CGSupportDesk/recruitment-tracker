@@ -387,6 +387,12 @@ export async function fetchOracleRoles() {
 
 export async function searchOracleCandidates(params: { query?: string; role_id?: string; skill?: string; min_experience?: string; page?: number; page_size?: number }) {
   if (!usesOracleApi) {
+    if (params.query?.toLowerCase().endsWith('.pdf') || params.query?.toLowerCase().endsWith('.docx')) {
+      const search = new URLSearchParams({ resource: 'resume-search', query: params.query });
+      if (params.page) search.set('page', String(params.page));
+      if (params.page_size) search.set('page_size', String(params.page_size));
+      return apiFetch<{ items: OracleCandidateProfile[]; total: number; page: number; page_size: number }>(`/api/data?${search.toString()}`);
+    }
     const result = await apiFetch<{ candidates: Array<Record<string, unknown>> }>('/api/data');
     const query = `${params.query ?? ''} ${params.skill ?? ''}`.trim().toLowerCase();
     const matches = (result.candidates ?? []).filter((candidate) => {
@@ -440,6 +446,18 @@ export async function updateOracleCandidate(candidateId: string, payload: Partia
 }
 
 export async function uploadOracleResumes(files: FileList | File[]) {
+  if (!usesOracleApi) {
+    const results: Array<Record<string, string | boolean>> = [];
+    for (const file of Array.from(files).slice(0, 20)) {
+      if (file.size > 2 * 1024 * 1024) { results.push({ filename: file.name, error: 'File exceeds the 2 MB continuity limit.' }); continue; }
+      const data = await new Promise<string>((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(String(reader.result)); reader.onerror = () => reject(new Error(`Unable to read ${file.name}.`)); reader.readAsDataURL(file); });
+      try {
+        const result = await apiFetch<Record<string, string | boolean>>('/api/data?resource=resume-intake', { method: 'POST', body: JSON.stringify({ filename: file.name, mime_type: file.type, size_bytes: file.size, data_url: data }) });
+        results.push({ filename: file.name, ...result });
+      } catch (reason) { results.push({ filename: file.name, error: reason instanceof Error ? reason.message : 'Unable to queue resume.' }); }
+    }
+    return { results };
+  }
   const formData = new FormData();
   Array.from(files).forEach((file) => formData.append('uploads', file));
   return apiFetch<{ results: Array<Record<string, string | boolean>> }>('/api/v1/resumes/bulk', { method: 'POST', body: formData });

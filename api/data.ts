@@ -166,6 +166,25 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         }).sort((a,b) => b.score - a.score || String(a.candidate_name ?? '').localeCompare(String(b.candidate_name ?? '')));
         return send(res, 200, matches);
       }
+      if (resource === 'resume-intake' && req.method === 'POST') {
+        const body = readBody<Record<string, unknown>>(req);
+        const filename = typeof body.filename === 'string' ? body.filename.trim() : '';
+        const mimeType = typeof body.mime_type === 'string' ? body.mime_type : 'application/octet-stream';
+        const dataUrl = typeof body.data_url === 'string' ? body.data_url : '';
+        const sizeBytes = Number(body.size_bytes ?? 0);
+        if (!filename || !dataUrl.startsWith('data:') || !Number.isFinite(sizeBytes) || sizeBytes <= 0 || sizeBytes > 2 * 1024 * 1024) return send(res, 400, { error: 'Resume must be a valid file no larger than 2 MB.' });
+        if (!['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(mimeType)) return send(res, 400, { error: 'Only PDF and DOCX resumes are supported.' });
+        const rows = await continuitySql.query('insert into public.continuity_resume_intake (id,original_filename,mime_type,size_bytes,data_url,extraction_warnings,uploaded_by) values ($1,$2,$3,$4,$5,$6,$7) returning id,original_filename,mime_type,size_bytes,extraction_status,extraction_review_required,extraction_warnings,created_at', [continuityId(), filename, mimeType, sizeBytes, dataUrl, 'Automatic extraction is pending the Oracle resume worker; HR review is required.', profile.id]);
+        return send(res, 201, rows[0]);
+      }
+      if (resource === 'resume-search' && req.method === 'GET') {
+        const queryText = typeof req.query.query === 'string' ? req.query.query.trim().toLowerCase() : '';
+        const page = Math.max(Number(req.query.page ?? 1) || 1, 1);
+        const pageSize = Math.min(Math.max(Number(req.query.page_size ?? 10) || 10, 1), 100);
+        const rows = await continuitySql.query("select id,original_filename,mime_type,extraction_status,extraction_review_required,extraction_warnings,created_at from public.continuity_resume_intake where ($1 = '' or lower(original_filename) like '%' || $1 || '%') order by created_at desc", [queryText]);
+        const items = rows.map((row) => ({ id: String(row.id), full_name: null, email: null, phone: null, location: null, skills: null, experience_years: null, job_titles: null, previous_companies: null, education: null, certifications: null, keywords: null, extraction_status: row.extraction_status, extraction_review_required: true, extraction_warnings: row.extraction_warnings, resume_id: String(row.id), resume_filename: row.original_filename, resume_mime_type: row.mime_type, created_at: row.created_at }));
+        return send(res, 200, { items: items.slice((page - 1) * pageSize, page * pageSize), total: items.length, page, page_size: pageSize });
+      }
       return methodNotAllowed(res);
     }
     if (req.method !== 'GET') return methodNotAllowed(res);
