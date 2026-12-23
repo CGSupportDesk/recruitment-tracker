@@ -25,6 +25,7 @@
 - Risk: independent databases can show different roles, candidates and applications.
 - Next action: execute the approved backup-backed migration, migrate staff identities, switch the hosted frontend/API contract, and verify parity before retiring the legacy Neon path.
 - Resume-import note: validation found 5,641 source files, 5,549 unique supported PDF/DOCX files, 92 exact duplicates and approximately 1.56 GB. Profile extraction/import tooling is ready; binary ingestion is held for Oracle private storage so the free Neon PostgreSQL project is not exceeded.
+- Live parity evidence: on the latest smoke pass, Oracle `/api/careers` returned HTTP 200 with 0 open roles while the legacy Vercel/Neon dashboard showed 28 roles. The public portal therefore must not be considered data-parity complete until the guarded migration and cutover are executed.
 
 ### B-002 — commercial Vercel eligibility
 
