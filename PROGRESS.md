@@ -11,6 +11,12 @@
 - GitHub status reports the Vercel check for commits `aada857` and `241c780` as failed with `upgradeToPro=build-rate-limit`; no billing change was made.
 - Oracle remains deployed at `aada857` and healthy. The last independently verified Ready frontend remains the prior production alias; the new frontend test-only commit is pushed but not claimed as live until Vercel accepts a build.
 
+## 2026-12-25 — Reduced Oracle VM worker memory pressure
+
+- The 512 MiB Oracle guest had only ~9 MiB free and ~695 MiB swap used during profiling; Celery's prefork parent/child pair consumed roughly 100 MiB together.
+- Bounded the API pool to six connections plus two overflow slots and switched the single-worker systemd service to Celery `solo`. After the worker change, free memory rose to ~61 MiB and available memory to ~230 MiB.
+- Fresh live search QA after the mitigation completed 100/100 HTTP 200 at concurrency 10 with first-burst p95 2,268.8 ms and immediate-repeat p95 661.7 ms. This is an improvement, but the cold-start target remains open.
+
 ## 2026-12-25 — Removed exact-count hot path from Oracle candidate search
 
 - Candidate search now fetches one extra row and returns `has_more` instead of computing `COUNT(*) OVER()` on every page; Oracle responses retain the same ranked cards and filters while the UI keeps exact totals for continuity mode.
