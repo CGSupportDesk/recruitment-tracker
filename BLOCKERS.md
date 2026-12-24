@@ -53,7 +53,7 @@
 
 - Severity: High for live cutover
 - Status: IN PROGRESS — Oracle deployment and hosted frontend cutover are healthy; final legacy retirement remains
-- Current verified state (24 Dec 2026): the existing VM is responsive again; Oracle checkout is `43cbada`, `truhyre-api` and `truhyre-worker` are active, and local `/ready` returns database, migrations, Redis and resume-storage `ok`. The older timeout/freeze entries below are historical recovery attempts, not the current service state.
+- Current verified state (25 Dec 2026): the existing VM is responsive; Oracle checkout is `c9bd953`, `truhyre-api` and `truhyre-worker` are active, and local `/ready` returns database, migrations, Redis and resume-storage `ok`. The older timeout/freeze entries below are historical recovery attempts, not the current service state.
 - Affected areas: Hostinger careers hosting, Oracle VM, DNS, TLS and Vercel custom domain.
 - Evidence update: the approved Oracle VM exists at `129.203.56.175` on the Always Free micro shape and the API is healthy at `https://api.theclosinggap.net`. The Hostinger careers portal and Vercel internal alias both serve Oracle-routed bundles; live browser QA confirms the internal alias is on the current production build. The legacy Neon/Vercel API path remains only as a continuity path pending controlled retirement.
 - Historical recovery evidence: Oracle console previously showed `ERR_CONNECTION_CLOSED` and SSH to `129.203.56.175:22` timed out. The hosted continuity path persists client submissions, communications and placements in Neon and serves applications through the existing Vercel function; this does not remove the Oracle source-of-truth/cutover requirement.
@@ -68,6 +68,7 @@
 - Next action: finish staff identity parity, verify remaining data parity, and only then set `DISABLE_LEGACY_VERCEL_API=1`. No new VM, paid resource, or shape change is required for the current ready guest.
 - Latest recovery evidence: the existing VM is responsive with API, worker and Caddy services running. Guest `firewalld` allows only HTTP/HTTPS in addition to SSH; Caddy has a valid Let's Encrypt certificate for `api.theclosinggap.net`. Public `/ready` returns 200 with PostgreSQL, migrations, Redis and resume storage healthy. Oracle `/api/health` reports provider `oracle`.
 - Admin bootstrap evidence: the new Oracle database had zero staff rows. The explicitly requested `admin` account was inserted with a bcrypt hash, and public login plus authenticated `/api/auth/me` and protected clients access now succeed. Full Neon-to-Oracle staff/data parity migration is still outstanding.
+- Latest deployment evidence (25 Dec 2026): the guarded systemd rollout fast-forwarded Oracle to `c9bd953`; migrations were already current, both services restarted successfully, public `/api/health` returned `provider: oracle`, and the hosted continuity preflight passed with Oracle readiness enabled.
 
 ### B-004 — Oracle identity migration is incomplete
 
@@ -84,7 +85,7 @@
 - Status: RESOLVED for the current development branch
 - Evidence: `git push origin main` remains healthy through commit `da63d91`, including the latest palette consistency correction, continuity preflight hardening, Oracle migration, resume-processing fixes, integrated Work Hub and AI endpoint failure containment. Vercel production serves the current frontend build; Oracle is synchronized to the same branch.
 - Attempted: restored the repository push path and verified the resulting remote update.
-- Current note: GitHub transport is currently responsive and the remote branch contains the verified Oracle and frontend fixes. Oracle remains the API authority and Vercel serves the current internal frontend.
+- Current note: GitHub transport is currently responsive through commit `ce022ec` and the remote branch contains the verified Oracle and frontend fixes. Oracle remains the API authority and Vercel serves the current internal frontend.
 - Next action: monitor CI and execute the guarded Oracle rollout after approved VM access is available.
 
 ### B-006 — Hostinger careers static bundle publication
