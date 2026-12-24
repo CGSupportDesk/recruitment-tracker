@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-25 — Compacted the candidate search index
+
+- Added migration `025_compact_candidate_search_document.sql` to keep the PostgreSQL hot search index on structured profile fields and extracted keywords instead of indexing the full raw resume body.
+- This preserves the existing search API and stored resume text while reducing cold-search index work on the Always Free micro.
+- Full backend verification passes: 221 tests, Python compileall, and whitespace validation.
+
 ## 2026-12-25 — Added CI shell-safety gate
 
 - GitHub Actions now runs `bash -n infra/*.sh`, covering the backup, restore, deployment and OCI off-host upload scripts on every push and pull request.

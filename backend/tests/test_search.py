@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from sqlalchemy.dialects import postgresql
 
 from backend.app.services.search import candidate_search_query
@@ -44,3 +46,11 @@ def test_role_filter_joins_applications_for_role_specific_search():
 
     assert 'JOIN applications' in sql
     assert 'applications.role_id' in sql
+
+
+def test_compact_search_migration_keeps_profile_fields_and_excludes_raw_resume_body():
+    source = Path(__file__).parents[1].joinpath('migrations', '025_compact_candidate_search_document.sql').read_text(encoding='utf-8')
+
+    assert 'drop column if exists search_document' in source.lower()
+    assert 'coalesce(keywords' in source
+    assert 'coalesce(extracted_text' not in source
