@@ -163,7 +163,7 @@ export function ClientsPage({ clients, roles, candidates, actions }: ClientsPage
                 ['Active', clientRoles.filter((role) => ['Open', 'In Progress', 'On Hold'].includes(role.role_status)).length],
                 ['Shared', statsForClient(activeClient.id, roles, candidates).candidatesShared],
               ].map(([label, value]) => (
-                <div key={label} className="rounded-xl border border-slate-100 bg-gradient-to-br from-white to-sky-50/50 p-3">
+                <div key={label} className="rounded-xl border border-slate-100 bg-gradient-to-br from-white to-brand-50/60 p-3">
                   <div className="text-lg font-semibold">{value}</div>
                   <div className="text-[11px] uppercase tracking-[0.08em] text-slate-500">{label}</div>
                 </div>
