@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Final palette consistency pass
+
+- Replaced the remaining blue and fuchsia decorative accents in the clients, careers and global canvas surfaces with the shared truhyre red palette.
+- Verified lint, 121 frontend tests, production build and whitespace checks before promoting deployment `dpl_9hZjgimnMGWbV7KDUpEiVQW29wk1`.
+
 ## 2026-12-24 — Promoted Oracle-routed frontend
 
 - Promoted deployment `dpl_6PN8RYUm9oADaYgSjBZKQwQPCog3` to the internal Vercel alias after the prior free-quota rejection.

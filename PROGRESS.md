@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-24 — Completed palette consistency pass
+
+- Normalized the final decorative blue/fuchsia accents in the clients, careers and global canvas surfaces to the shared truhyre red palette.
+- QA passed: ESLint, 25 frontend test files / 121 tests, Vite production build and `git diff --check`.
+- Promoted to `truhyre.theclosinggap.net` as Vercel deployment `dpl_9hZjgimnMGWbV7KDUpEiVQW29wk1`.
+
 ## 2026-12-24 — Promoted Oracle-routed frontend
 
 - Vercel deployment `dpl_6PN8RYUm9oADaYgSjBZKQwQPCog3` reached READY and restored the latest frontend to `truhyre.theclosinggap.net` after the earlier free-quota rejection.
