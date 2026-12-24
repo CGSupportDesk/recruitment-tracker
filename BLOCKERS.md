@@ -38,7 +38,7 @@
 - Risk: independent databases can show different roles, candidates and applications.
 - Next action: finish staff identity parity, verify remaining data parity, and retire the legacy Neon path through a controlled change. Both hosted frontend contracts are already switched and live.
 - Resume-import note: validation found 5,641 source files, 5,549 unique supported PDF/DOCX files, 92 exact duplicates and approximately 1.56 GB. Profile extraction/import tooling is ready; binary ingestion is held for Oracle private storage so the free Neon PostgreSQL project is not exceeded.
-- Live parity evidence: Oracle now contains 7 clients, 28 roles and all 42 legacy applications. Oracle currently reports 44 applications because two clearly labelled QA records were created during live-write and duplicate-protection verification; one is marked rejected with a QA note. Oracle `/api/careers` exposes 27 roles whose source status is `Open`; the one `On Hold` role remains internal. Resume binaries, staff identity parity and final hosted frontend/API cutover remain outstanding.
+- Live parity evidence (read-only recheck, 25 Dec 2026): both APIs report 7 clients and 28 roles. The legacy continuity surface reports 4 staff identities (`admin`, `exec`, `lead`, `sarath`) and Oracle reports only the explicitly bootstrapped `admin`; Oracle reports 44 application rows versus 43 legacy application entries because two clearly labelled QA records remain in Oracle. Oracle `/api/careers` exposes 27 roles whose source status is `Open`; the one `On Hold` role remains internal. Resume binaries, staff identity parity and final hosted frontend/API cutover remain outstanding.
 
 ### B-002 — commercial Vercel eligibility
 
@@ -74,7 +74,7 @@
 
 - Severity: High for Oracle internal-app cutover
 - Status: IN PROGRESS pending controlled cutover
-- Evidence: the legacy Vercel user API reports four staff identities (`admin`, `exec`, `lead`, `sarath`), while Oracle currently contains only the explicitly bootstrapped `admin` account. The legacy API does not expose password hashes, and no password reset or credential change is authorized implicitly.
+- Evidence (read-only recheck, 25 Dec 2026): the legacy Vercel user API reports four staff identities (`admin`, `exec`, `lead`, `sarath`), while Oracle contains only the explicitly bootstrapped `admin` account. The legacy API does not expose password hashes, and no password reset or credential change was performed implicitly.
 - Attempted: added Oracle username/password login, `/api/auth/me`, admin CRUD and duplicate/last-admin safeguards.
 - Fresh operator check (25 Dec 2026): Vercel CLI production environment pull redacted the 19 secret values, so it cannot provide the legacy database URL for an unattended hash migration. The preflight remains safe and ready for an operator-supplied `SOURCE_DATABASE_URL` and `TARGET_DATABASE_URL`.
 - Next action: migrate the existing password hashes through a protected database-level procedure if available, or have Admin recreate the three non-admin accounts with chosen passwords; then switch the internal app/API contract as one tested cutover.
