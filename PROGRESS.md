@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-25 — Completed live visual and authenticated smoke sweep
+
+- Chromium production smoke authenticated as Admin and verified the dashboard, labeled chart values, Smart Resume Database live records, protected PDF preview dialog, Clients table/detail view and direct route navigation.
+- Mobile smoke at 390×844 verified the responsive header, horizontally scrollable primary navigation, resume search controls, candidate cards, review actions and pagination without a broken layout.
+- `npm run check:brand`, `npm run lint` and `npm run build` passed after the sweep; the existing `output/` artifact directory was preserved.
+
 ## 2026-12-25 — Investigated cold-start search behavior
 
 - Added a bounded read-only startup warm-up for the ranked candidate projection and resume relation, plus a guarded readiness retry loop for Oracle rollouts.
