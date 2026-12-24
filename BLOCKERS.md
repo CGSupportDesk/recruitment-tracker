@@ -41,7 +41,7 @@
 
 - Severity: High for live cutover
 - Status: IN PROGRESS — Oracle deployment and hosted frontend cutover are healthy; final legacy retirement remains
-- Current verified state (24 Dec 2026): the existing VM is responsive again; Oracle checkout is `3b65cf8`, `truhyre-api` and `truhyre-worker` are active, and local `/ready` returns database, migrations, Redis and resume-storage `ok`. The older timeout/freeze entries below are historical recovery attempts, not the current service state.
+- Current verified state (24 Dec 2026): the existing VM is responsive again; Oracle checkout is `43cbada`, `truhyre-api` and `truhyre-worker` are active, and local `/ready` returns database, migrations, Redis and resume-storage `ok`. The older timeout/freeze entries below are historical recovery attempts, not the current service state.
 - Affected areas: Hostinger careers hosting, Oracle VM, DNS, TLS and Vercel custom domain.
 - Evidence update: the approved Oracle VM exists at `129.203.56.175` on the Always Free micro shape and the API is healthy at `https://api.theclosinggap.net`. The Hostinger careers portal and Vercel internal alias both serve Oracle-routed bundles; live browser QA confirms the internal alias is on the current production build. The legacy Neon/Vercel API path remains only as a continuity path pending controlled retirement.
 - Historical recovery evidence: Oracle console previously showed `ERR_CONNECTION_CLOSED` and SSH to `129.203.56.175:22` timed out. The hosted continuity path persists client submissions, communications and placements in Neon and serves applications through the existing Vercel function; this does not remove the Oracle source-of-truth/cutover requirement.
@@ -69,7 +69,7 @@
 
 - Severity: Medium for repository delivery
 - Status: RESOLVED for the current development branch
-- Evidence: `git push origin main` remains healthy through commit `3b65cf8`, including the latest Oracle migration, resume-processing fixes, integrated Work Hub, AI endpoint failure containment and the Celery/Redis worker compatibility fix. Vercel production serves the current frontend build; Oracle is synchronized to the same backend commit.
+- Evidence: `git push origin main` remains healthy through commit `43cbada`, including the latest Oracle migration, resume-processing fixes, integrated Work Hub, AI endpoint failure containment, the Celery/Redis worker compatibility fix and its regression guard. Vercel production serves the current frontend build; Oracle is synchronized to the same branch.
 - Attempted: restored the repository push path and verified the resulting remote update.
 - Current note: GitHub transport is currently responsive and the remote branch contains the verified Oracle and frontend fixes. Oracle remains the API authority and Vercel serves the current internal frontend.
 - Next action: monitor CI and execute the guarded Oracle rollout after approved VM access is available.
