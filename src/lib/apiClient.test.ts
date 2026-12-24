@@ -19,7 +19,10 @@ describe('apiClient', () => {
     expect(resolveApiRouting('truhyre.theclosinggap.net', '').usesOracleApi).toBe(true);
     expect(resolveApiRouting('careers.theclosinggap.net', '').apiBaseUrl).toBe('https://api.theclosinggap.net');
     expect(resolveApiRouting('careers.theclosinggap.net', '').usesOracleApi).toBe(true);
-    expect(resolveApiRouting('truhyre.theclosinggap.net', 'https://wrong-api.example.test').apiBaseUrl).toBe('https://wrong-api.example.test');
+    expect(resolveApiRouting('truhyre.theclosinggap.net', 'https://wrong-api.example.test').apiBaseUrl).toBe('https://api.theclosinggap.net');
+    expect(resolveApiRouting('truhyre.theclosinggap.net', 'https://wrong-api.example.test').usesOracleApi).toBe(true);
+    expect(resolveApiRouting('careers.theclosinggap.net', 'https://wrong-api.example.test').apiBaseUrl).toBe('https://api.theclosinggap.net');
+    expect(resolveApiRouting('careers.theclosinggap.net', 'https://wrong-api.example.test').usesOracleApi).toBe(true);
     expect(resolveApiRouting('localhost', '').usesOracleApi).toBe(false);
     expect(resolveApiRouting('localhost', 'https://staging-api.example.test/').apiBaseUrl).toBe('https://staging-api.example.test');
   });

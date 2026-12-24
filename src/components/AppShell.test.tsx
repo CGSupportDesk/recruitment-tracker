@@ -22,7 +22,7 @@ describe('role-specific navigation', () => {
 
   it('gives Admin the complete operating menu', () => {
     expect(navigationForRole('admin').map((item) => item.label)).toEqual([
-      'Dashboard', 'My Day', 'Briefcase', 'Candidates', 'Communications', 'Resume DB', 'Submissions', 'Roles', 'Clients',
+      'Dashboard', 'My Day', 'Work Hub', 'Candidates', 'Communications', 'Resume DB', 'Submissions', 'Roles', 'Clients',
       'Placements', 'Attendance', 'Reports', 'Settings',
     ]);
   });
@@ -38,7 +38,7 @@ describe('role-specific navigation', () => {
   it('keeps HR Executives on assigned-work surfaces', () => {
     const labels = navigationForRole('hr_executive').map((item) => item.label);
 
-    expect(labels).toEqual(['Dashboard', 'My Day', 'Briefcase', 'Candidates', 'Communications', 'Resume DB', 'Submissions', 'Placements']);
+    expect(labels).toEqual(['Dashboard', 'My Day', 'Work Hub', 'Candidates', 'Communications', 'Resume DB', 'Submissions', 'Placements']);
     expect(labels).not.toContain('Clients');
     expect(labels).not.toContain('Roles');
     expect(labels).not.toContain('Attendance');

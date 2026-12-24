@@ -10,7 +10,7 @@ class ChatMessageCreate(BaseModel):
 
 
 class AIAssistRequest(BaseModel):
-    mode: Literal['polish_note', 'summarize_note', 'next_actions']
+    mode: Literal['polish_note', 'summarize_note', 'next_actions', 'guidebook', 'cv_match', 'linkedin_post', 'recruiter_quiz', 'guidebook_question']
     content: str = Field(min_length=1, max_length=6000)
 
 
@@ -18,7 +18,11 @@ class CandidateProfileResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: UUID
     full_name: str | None
-    email: EmailStr | None
+    # Resume extraction is intentionally lossless and may contain a malformed
+    # address from an existing document. Keep the read model tolerant so one
+    # bad extracted value cannot make an entire search page fail with 500.
+    # CandidateUpdate and application input remain strict EmailStr fields.
+    email: str | None
     phone: str | None
     location: str | None
     skills: str | None

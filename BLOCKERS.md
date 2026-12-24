@@ -85,3 +85,20 @@
 ## Resolved security issue
 
 The legacy Vercel career upload route was retired with `410 Gone`, and the unused Vercel Blob dependency was removed. The Oracle career path remains the intended private-storage path; signed preview verification is still part of the controlled cutover QA.
+
+## B-008 — 12 malformed source resumes rejected during archive import
+
+- Severity: Low for the valid archive; the affected files cannot be safely parsed without replacing the source binaries.
+- Status: BLOCKED pending clean copies from the source archive.
+- Evidence: 5,537 of 5,549 unique supported PDF/DOCX files were accepted by Oracle private resume storage. Twelve files were rejected by the backend's binary validation as invalid PDF/DOCX documents. Exact duplicates were excluded separately (92 files).
+- Affected source files: `180003000001980456_Arun Raj CV Resume.pdf`, `180003000002050948_Nityanand Resume1 (1) (1).docx`, `180003000002223027_Maaz Shaikh sap r1.docx`, `Ajay_Narendra_Kulkarni_new_cv_update[1].pdf`, `cs zaheer basha5.pdf`, `Divya Rajendran.pdf`, `Libin_Sam_CV.pdf`, `R.Vaitheeswari_Resume.docx`, `Ranjith KM QA Resume.pdf`, `REKHA.CV (5)-1.pdf`, `Resume - Akshay Chavan.pdf`, and `ResumeVinayS.pdf`.
+- Next action: obtain clean source copies only if these twelve candidates are required. The valid 5,537-resume import is complete and resumable checkpoint state is stored locally.
+
+## B-009 — Resume extraction worker failed while committing JSONB events (resolved)
+
+- Severity: High for smart search and automatic profile generation.
+- Cause: the deployed worker serialized `candidate_events.payload` to a string even though PostgreSQL stores that column as `jsonb`; after extraction, the transaction rolled back and candidates remained queued/processing. The worker also created a new asyncio loop for every Celery task while reusing an asyncpg pool, causing cross-loop failures on subsequent tasks.
+- Fix applied: worker events now pass a native dictionary to the JSONB column, the Celery process reuses one event loop, extracted text is sanitized for PostgreSQL NUL bytes, overlong locations are bounded, and out-of-range experience values are discarded rather than violating the database constraint. The corrected worker was installed on the Oracle VM and restarted successfully.
+- Additional fix: one imported DOCX set contained corrupt embedded-image CRCs even though `word/document.xml` was readable. The extractor now falls back to text-only XML extraction for that case, preserving searchable resume content while clearly leaving any uncertain fields for HR review.
+- Search API hardening: extracted email values are treated as untrusted text in the read/search response model, so one malformed legacy address cannot turn an entire paginated search page into HTTP 500. New candidate edits and application inputs remain strict email validation.
+- Final verification on 24 Dec 2026: all 5,581 Oracle candidate records were audited across 56 pages with no API page errors: 5,537 complete and 44 manual-review; no queued, processing or failed records remain. Oracle `/ready` is HTTP 200 and the worker service is active. The malformed source files listed in B-008 remain the only records excluded from import.

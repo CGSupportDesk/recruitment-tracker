@@ -26,7 +26,7 @@ import { TeamChat } from './TeamChat';
 const navIcons: Record<string, LucideIcon> = {
   Dashboard: LayoutDashboard,
   'My Day': Gauge,
-  Briefcase: NotebookPen,
+  'Work Hub': NotebookPen,
   Candidates: UserRound,
   'Resume DB': FileSearch,
   Submissions: Send,

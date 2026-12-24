@@ -120,10 +120,14 @@ async def import_archive(
     files: list[tuple[Path, str, int]],
     checkpoint_path: Path,
     batch_size: int,
+    shard_index: int = 0,
+    shard_count: int = 1,
 ) -> tuple[int, int]:
     checkpoint = read_checkpoint(checkpoint_path)
     completed = checkpoint['completed']
     pending = [item for item in files if item[1] not in completed]
+    if shard_count > 1:
+        pending = pending[shard_index::shard_count]
     skipped = len(files) - len(pending)
     failures = 0
     headers = {'Authorization': f'Bearer {token}'}
@@ -158,11 +162,15 @@ def main() -> int:
     parser.add_argument('directory', type=Path)
     parser.add_argument('--checkpoint', type=Path, default=Path('.truhyre-resume-import.json'))
     parser.add_argument('--batch-size', type=int, default=DEFAULT_BATCH_SIZE)
+    parser.add_argument('--shard-index', type=int, default=0, help='Zero-based shard number for safe parallel imports.')
+    parser.add_argument('--shard-count', type=int, default=1, help='Number of independent shards to process in parallel.')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--upload', action='store_true', help='Required to perform any upload; default is validation only.')
     args = parser.parse_args()
     if not 1 <= args.batch_size <= MAX_BATCH_SIZE:
         raise SystemExit(f'--batch-size must be between 1 and {MAX_BATCH_SIZE}.')
+    if args.shard_count < 1 or not 0 <= args.shard_index < args.shard_count:
+        raise SystemExit('--shard-index must be within the range 0..shard-count-1.')
     try:
         files, source_count, duplicates = scan_archive(args.directory.resolve())
     except ValueError as exc:
@@ -180,7 +188,15 @@ def main() -> int:
         base_url = validate_benchmark_target(base_url, os.environ.get('ALLOW_NONSTAGING_BENCHMARK') == '1')
     except ValueError as exc:
         raise SystemExit(str(exc)) from exc
-    imported, failures = asyncio.run(import_archive(base_url, token, files, args.checkpoint.resolve(), args.batch_size))
+    imported, failures = asyncio.run(import_archive(
+        base_url,
+        token,
+        files,
+        args.checkpoint.resolve(),
+        args.batch_size,
+        args.shard_index,
+        args.shard_count,
+    ))
     print(f'completed={imported} failures={failures}')
     return 1 if failures else 0
 

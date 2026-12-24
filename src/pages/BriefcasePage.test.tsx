@@ -25,7 +25,7 @@ describe('BriefcasePage', () => {
     render(<BriefcasePage profile={profile} clients={[]} candidates={[]} />);
 
     fireEvent.change(screen.getByRole('textbox', { name: 'Briefcase note' }), { target: { value: 'Candidate called.' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Polish current note' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Polish' }));
 
     expect(await screen.findByText(/AI provider unavailable/)).toBeInTheDocument();
     expect(screen.getByRole('textbox', { name: 'Briefcase note' })).toHaveValue('Candidate called and confirmed.');
@@ -36,7 +36,7 @@ describe('BriefcasePage', () => {
     render(<BriefcasePage profile={profile} clients={[]} candidates={[]} />);
 
     fireEvent.change(screen.getByRole('textbox', { name: 'Briefcase note' }), { target: { value: 'Draft note.' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Polish current note' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Polish' }));
 
     expect(await screen.findByText(/Note polished with AI/)).toBeInTheDocument();
     expect(screen.getByRole('textbox', { name: 'Briefcase note' })).toHaveValue('Polished note.');

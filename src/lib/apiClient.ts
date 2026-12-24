@@ -7,11 +7,14 @@ export function resolveApiRouting(currentHostname: string, configuredApiBaseUrl:
   // development can still opt into an explicit API base URL, while the legacy
   // Vercel/Neon path remains available for controlled migration work.
   const hostedOracleApiBaseUrl = isCareerPortal || isHostedInternalApp ? 'https://api.theclosinggap.net' : '';
-  const resolvedApiBaseUrl = configuredApiBaseUrl || hostedOracleApiBaseUrl;
+  // Never allow a stale build-time variable to override the production
+  // cutover. Hosted domains must stay on the verified Oracle API; only local
+  // and explicitly configured non-hosted environments may choose their base.
+  const resolvedApiBaseUrl = hostedOracleApiBaseUrl || configuredApiBaseUrl;
   return {
     apiBaseUrl: resolvedApiBaseUrl.replace(/\/$/, ''),
     isCareerPortal,
-    usesOracleApi: Boolean(configuredApiBaseUrl || hostedOracleApiBaseUrl),
+    usesOracleApi: Boolean(hostedOracleApiBaseUrl || configuredApiBaseUrl),
   };
 }
 
@@ -270,7 +273,7 @@ export async function createOracleTask(payload: { title: string; task_type?: str
   return apiFetch(usesOracleApi ? '/api/v1/tasks' : '/api/data?resource=tasks', { method: 'POST', body: JSON.stringify(payload) });
 }
 
-export async function requestAIAssist(mode: 'polish_note' | 'summarize_note' | 'next_actions', content: string) {
+export async function requestAIAssist(mode: 'polish_note' | 'summarize_note' | 'next_actions' | 'guidebook' | 'cv_match' | 'linkedin_post' | 'recruiter_quiz' | 'guidebook_question', content: string) {
   return apiFetch<{ result: string; provider: string }>(usesOracleApi ? '/api/v1/ai/assist' : '/api/ai/assist', { method: 'POST', body: JSON.stringify({ mode, content }) });
 }
 

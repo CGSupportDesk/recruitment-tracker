@@ -14,12 +14,34 @@ from .services.extractor import build_profile, extract_text
 
 logger = logging.getLogger(__name__)
 
+
+def _bounded(value: str | None, maximum: int) -> str | None:
+    if value is None:
+        return None
+    value = value.replace('\x00', '').strip()
+    return value[:maximum] if value else None
+
+
+def _clean_text(value: str | None) -> str | None:
+    if value is None:
+        return None
+    return value.replace('\x00', '')
+
 celery_app = Celery('truhyre', broker=get_settings().redis_url, backend=get_settings().redis_url)
+_worker_loop: asyncio.AbstractEventLoop | None = None
 
 
 @celery_app.task(name='truhyre.process_resume')
 def process_resume(candidate_id: str, storage_key: str) -> None:
-    asyncio.run(_process_resume(UUID(candidate_id), storage_key))
+    # Celery invokes synchronous task functions repeatedly in one process.
+    # Reusing one loop keeps SQLAlchemy's asyncpg pool bound to the same loop;
+    # asyncio.run() per task eventually raises "Future attached to a different
+    # loop" and leaves later resumes stuck in processing.
+    global _worker_loop
+    if _worker_loop is None or _worker_loop.is_closed():
+        _worker_loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(_worker_loop)
+    _worker_loop.run_until_complete(_process_resume(UUID(candidate_id), storage_key))
 
 
 async def _process_resume(candidate_id: UUID, storage_key: str) -> None:
@@ -46,15 +68,16 @@ async def _process_resume(candidate_id: UUID, storage_key: str) -> None:
             if candidate.phone_normalized:
                 duplicate_filters.append(Candidate.phone_normalized == candidate.phone_normalized)
             duplicate = await session.scalar(select(Candidate).where(Candidate.id != candidate.id, or_(*duplicate_filters)).limit(1)) if duplicate_filters else None
-            candidate.location = candidate.location or profile.location
-            candidate.skills = candidate.skills or profile.skills
-            candidate.experience_years = candidate.experience_years or profile.experience_years
-            candidate.job_titles = candidate.job_titles or profile.job_titles
-            candidate.previous_companies = candidate.previous_companies or profile.previous_companies
-            candidate.education = candidate.education or profile.education
-            candidate.certifications = candidate.certifications or profile.certifications
-            candidate.keywords = candidate.keywords or profile.keywords
-            candidate.extracted_text = profile.extracted_text
+            candidate.location = _bounded(candidate.location or profile.location, 255)
+            candidate.skills = candidate.skills or _clean_text(profile.skills)
+            extracted_experience = profile.experience_years if profile.experience_years is not None and 0 <= profile.experience_years <= 80 else None
+            candidate.experience_years = candidate.experience_years or extracted_experience
+            candidate.job_titles = candidate.job_titles or _clean_text(profile.job_titles)
+            candidate.previous_companies = candidate.previous_companies or _clean_text(profile.previous_companies)
+            candidate.education = candidate.education or _clean_text(profile.education)
+            candidate.certifications = candidate.certifications or _clean_text(profile.certifications)
+            candidate.keywords = candidate.keywords or _clean_text(profile.keywords)
+            candidate.extracted_text = _clean_text(profile.extracted_text) or ''
             warnings = list(profile.warnings)
             if duplicate:
                 warnings.append(f'Possible duplicate candidate: {duplicate.id}')
@@ -73,9 +96,9 @@ async def _process_resume(candidate_id: UUID, storage_key: str) -> None:
         session.add(CandidateEvent(
             candidate_id=candidate.id,
             event_type=f'resume.extraction_{candidate.extraction_status}',
-            payload=json.dumps({
+            payload={
                 'status': candidate.extraction_status,
                 'review_required': candidate.extraction_review_required,
-            }),
+            },
         ))
         await session.commit()

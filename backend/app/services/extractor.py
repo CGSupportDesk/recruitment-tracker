@@ -1,4 +1,6 @@
 import re
+import zipfile
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -28,8 +30,28 @@ def extract_text(path: Path) -> str:
     if path.suffix.lower() == '.docx':
         from docx import Document
 
-        document = Document(path)
-        return '\n'.join(paragraph.text for paragraph in document.paragraphs)
+        try:
+            document = Document(path)
+            return '\n'.join(paragraph.text for paragraph in document.paragraphs)
+        except (zipfile.BadZipFile, ValueError) as exc:
+            # Some DOCX files have a corrupt embedded image CRC while their
+            # document.xml text is still readable. python-docx loads every
+            # package part and rejects those files; recover the textual resume
+            # content so HR can search/review it instead of losing the record.
+            if not isinstance(exc, zipfile.BadZipFile):
+                raise
+            with zipfile.ZipFile(path) as archive:
+                document_xml = archive.read('word/document.xml')
+            root = ET.fromstring(document_xml)
+            namespace = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+            paragraphs: list[str] = []
+            for paragraph in root.iter(f'{namespace}p'):
+                text = ''.join(node.text or '' for node in paragraph.iter(f'{namespace}t')).strip()
+                if text:
+                    paragraphs.append(text)
+            if not paragraphs:
+                raise
+            return '\n'.join(paragraphs)
     raise ValueError('Unsupported resume format.')
 
 
