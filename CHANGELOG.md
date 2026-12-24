@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 — Added navigation palette regression test
+
+- Added an AppShell test covering inactive desktop and mobile navigation token classes so slate-blue icons cannot return unnoticed.
+- Frontend suite now passes 25 files / 122 tests, plus lint, brand guard and production build.
+
 ## 2026-12-25 — Refreshed QA baseline documentation
 
 - Updated active test-plan references from the earlier 215-test backend baseline to the current verified 219-test baseline.

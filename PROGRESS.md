@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-25 — Added navigation palette regression test
+
+- AppShell regression coverage now asserts inactive desktop/mobile navigation uses brand tokens.
+- Frontend verification passes: 25 files / 122 tests, brand guard, lint and production build.
+
 ## 2026-12-25 — Refreshed QA baseline documentation
 
 - Active QA documentation now reflects the current 219 backend / 121 frontend test baseline; older historical entries remain traceable.

@@ -71,6 +71,19 @@ describe('role-specific navigation', () => {
     expect(locations).toContain('/candidates?search=Jane%20Doe');
   });
 
+  it('keeps inactive desktop and mobile navigation on brand tokens', () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppShell profile={{ id: 'admin-1', username: 'admin', full_name: 'Admin', role: 'admin' }} />
+      </MemoryRouter>,
+    );
+
+    const candidatesLinks = screen.getAllByRole('link', { name: 'Candidates' });
+    expect(candidatesLinks[0]).toHaveClass('text-brand-500');
+    expect(candidatesLinks[1]).toHaveClass('text-brand-600');
+    expect(candidatesLinks.every((link) => !link.className.includes('text-slate'))).toBe(true);
+  });
+
   it('explains when the notification service is unavailable', async () => {
     vi.mocked(fetchNotifications).mockRejectedValueOnce(new Error('notification service unavailable'));
 
