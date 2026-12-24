@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24 — CI dependency compatibility fix
+
+- Aligned the pinned Redis client with Celery 5.4's supported range (`redis<6`) so the backend CI environment can install dependencies and run its test/audit gates.
+
 ## 2026-12-24 — Protected resume access from candidate queue
 
 - Included private resume identifiers and display metadata in Oracle application responses without exposing storage paths, and added an authenticated download action to the candidate pipeline for resumes stored on Oracle.

@@ -2,6 +2,7 @@
 
 ## Current verified baseline — Oracle recovery and Vercel handoff
 
+- Corrected the backend dependency pin that prevented CI installation: Celery 5.4 requires Redis below 6, so the application now pins Redis 5.2.1 consistently with the worker dependency contract.
 - Candidate pipeline resume access is now wired to the private Oracle resume store: paginated application responses include only resume metadata, and the internal candidate queue downloads through the authenticated resume-content endpoint. No storage key or public file URL is exposed.
 - Smart Resume Database import and extraction are now complete on Oracle: 5,581 candidate records audited across 56 paginated searches, with 5,537 profiles complete and 44 marked for manual review. No records remain queued, processing or failed. The worker is active, `/ready` is healthy, malformed extracted emails no longer break search pages, and corrupt-image DOCX files use a text-only recovery path.
 - Admin user-management input hardening is verified: the UI trims full names/usernames, rejects whitespace-only identities before API calls, preserves admin-selected passwords as entered, and covers create/edit edge cases in the frontend suite.
