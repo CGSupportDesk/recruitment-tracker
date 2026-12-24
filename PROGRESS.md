@@ -6,6 +6,12 @@
 - Mobile smoke at 390×844 verified the responsive header, horizontally scrollable primary navigation, resume search controls, candidate cards, review actions and pagination without a broken layout.
 - `npm run check:brand`, `npm run lint` and `npm run build` passed after the sweep; the existing `output/` artifact directory was preserved.
 
+## 2026-12-25 — Extended live smoke to Work Hub and careers portal
+
+- Work Hub loaded in the authenticated Admin session with all seven integrated tools, Quick recruiter notes, candidate/client linking and AI-assisted job-description controls visible.
+- Careers portal recovered after its transient edge browser check, rendered 27 open roles, filtered to 9 matching roles for `network`, and exposed the required application controls.
+- Clicking Submit application with empty required fields stopped at native validation and did not create a candidate or application record.
+
 ## 2026-12-25 — Investigated cold-start search behavior
 
 - Added a bounded read-only startup warm-up for the ranked candidate projection and resume relation, plus a guarded readiness retry loop for Oracle rollouts.
