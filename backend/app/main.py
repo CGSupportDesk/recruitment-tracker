@@ -726,12 +726,16 @@ async def upsert_attendance(payload: AttendanceUpsert, claims: dict = Depends(re
 async def upsert_attendance_batch(payload: AttendanceBatch, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
     if claims.get('role') == 'hr_executive':
         raise HTTPException(status_code=403, detail='HR Lead access required.')
-    members = {member.id: member for member in (await db.execute(select(StaffUser).where(StaffUser.id.in_([item.user_id for item in payload.records]), StaffUser.role.in_(['hr_lead', 'hr_executive'])))).scalars().all()}
-    if len(members) != len({item.user_id for item in payload.records}):
+    user_ids = [item.user_id for item in payload.records]
+    if len(user_ids) != len(set(user_ids)):
+        raise HTTPException(status_code=400, detail='Attendance records must contain each team member only once.')
+    members = {member.id: member for member in (await db.execute(select(StaffUser).where(StaffUser.id.in_(user_ids), StaffUser.role.in_(['hr_lead', 'hr_executive'])))).scalars().all()}
+    if len(members) != len(user_ids):
         raise HTTPException(status_code=400, detail='Attendance can only be recorded for HR team members.')
+    missing_leave_remark = next((item for item in payload.records if item.status == 'Leave' and not (item.remark or '').strip()), None)
+    if missing_leave_remark is not None:
+        raise HTTPException(status_code=400, detail='A leave remark is required for every employee marked on leave.')
     for item in payload.records:
-        if item.status == 'Leave' and not (item.remark or '').strip():
-            raise HTTPException(status_code=400, detail='A leave remark is required for every employee marked on leave.')
         attendance = await db.scalar(select(StaffAttendance).where(StaffAttendance.user_id == item.user_id, StaffAttendance.attendance_date == item.attendance_date))
         if attendance is None:
             attendance = StaffAttendance(user_id=item.user_id, attendance_date=item.attendance_date, marked_by=UUID(claims['id']))
@@ -739,6 +743,8 @@ async def upsert_attendance_batch(payload: AttendanceBatch, claims: dict = Depen
         attendance.status = item.status
         attendance.remark = item.remark.strip() if item.remark else None
         attendance.marked_by = UUID(claims['id'])
+        await db.flush()
+        await write_audit(db, claims, 'attendance.upserted', 'staff_attendance', attendance.id, {'user_id': str(item.user_id), 'date': item.attendance_date.isoformat(), 'status': item.status, 'batch': True})
     await db.commit()
     return {'saved': len(payload.records)}
 

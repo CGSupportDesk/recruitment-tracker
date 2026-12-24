@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-24 — Verified Command Centre and single-save attendance workflow
+
+- Oracle read-only smoke returned HTTP 200 for Admin attendance, personal My Day and team Command Centre endpoints; response scopes were `team`, `personal` and `team` respectively.
+- The frontend attendance workflow sends one `/api/v1/attendance/batch` request for the entire team, requires a remark for every Leave row and keeps HR Executive access blocked by the API.
+- Hardened the batch endpoint to reject duplicate team members, validate all leave remarks before mutation and write an audit event for every saved attendance record.
+- Full backend suite passes 222 tests; compileall and diff checks pass.
+
 ## 2026-12-25 — Completed live visual and authenticated smoke sweep
 
 - Chromium production smoke authenticated as Admin and verified the dashboard, labeled chart values, Smart Resume Database live records, protected PDF preview dialog, Clients table/detail view and direct route navigation.

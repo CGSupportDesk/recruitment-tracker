@@ -1,5 +1,11 @@
 # truhyre Test Plan
 
+## Daily Command Centre and attendance QA
+
+- Live Oracle read-only checks returned HTTP 200 for Admin attendance, personal Command Centre and team Command Centre, with the expected response scopes.
+- `AttendancePage` regression coverage confirms one batch save for the whole team and blocks Leave without a remark.
+- The batch API now rejects duplicate employee records before mutation and creates an audit event per saved attendance record; full backend regression passes 222 tests.
+
 ## AI endpoint failure containment QA
 
 - API regression forces an unexpected provider exception on `/api/v1/ai/assist` and verifies HTTP 200 with `provider: local-fallback` rather than an unhandled 500.
