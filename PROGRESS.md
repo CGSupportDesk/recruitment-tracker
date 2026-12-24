@@ -35,6 +35,11 @@
 - Admin live smoke created a uniquely named temporary client, created a linked role, updated the role title/status, deleted the role, updated the client status and deleted the client.
 - The cleanup verification found zero temporary QA clients remaining; no existing client, role, candidate or application record was changed.
 
+## 2026-12-25 — Completed Firefox and WebKit startup smoke
+
+- Internal truhyre login/startup rendered correctly in Firefox and WebKit.
+- The public careers portal rendered 27 open roles and the required application controls in WebKit; no browser-specific startup or accessibility failure was observed.
+
 ## 2026-12-25 — Investigated cold-start search behavior
 
 - Added a bounded read-only startup warm-up for the ranked candidate projection and resume relation, plus a guarded readiness retry loop for Oracle rollouts.

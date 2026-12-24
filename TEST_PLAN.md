@@ -27,6 +27,7 @@
 - Backup readiness recheck: Oracle API/worker/timer are active; the latest local database dump and 1.38 GB resume archive pass `verify-backup-oracle.sh` and the systemd journal records successful completion. Off-host replication remains an explicit outstanding item.
 - API auth-boundary regression: every FastAPI route is checked for an explicit public allowlist/rate limiter or HR/Admin dependency; authorization suite passes 20 tests and the full backend suite passes 222 tests.
 - Live Admin CRUD smoke: temporary client and linked role creation, role update/delete, client update/delete and cleanup verification passed without touching existing recruitment records.
+- Cross-browser startup smoke: internal login rendered in Firefox and WebKit; the careers portal rendered 27 roles and required application controls in WebKit.
 
 - Latest backend run: 221 tests passed, including bounded readiness probes for slow PostgreSQL, migration-ledger and Redis dependencies, role-history referential integrity, staff attendance/history integrity, invalid task/communication reference validation, duplicate-username edit protection, full Admin user-edit coverage, HR Executive task ownership protection, compact candidate search-index coverage and production-image asset checks.
 - Latest frontend run: 26 test files / 129 tests passed, including protected Oracle resume download from the candidate queue, navigation palette token coverage, the recoverable route error boundary, bounded API request timeout behavior and TeamChat load/read/send/error behavior.
