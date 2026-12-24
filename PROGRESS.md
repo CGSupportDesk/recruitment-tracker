@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-25 — Published authorization hardening to Oracle
+
+- Guarded Oracle rollout fast-forwarded the existing clean checkout to `c9bd953` without changing infrastructure or billing.
+- Migrations were already current; the API and worker restarted successfully, local `/ready` reported database, migrations, Redis and resume storage as healthy, and public `/api/health` returned `provider: oracle`.
+
 ## 2026-12-25 — Closed HR Executive task ownership edge case
 
 - HR Executives can no longer explicitly unassign or reassign their own tasks through the task update API; the server now rejects that mutation before persistence.

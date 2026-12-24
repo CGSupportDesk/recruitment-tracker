@@ -29,6 +29,7 @@
 - Public careers smoke passed after a transient browser-protection challenge: Hostinger returned the careers shell, 27 open roles rendered, search filtering and role-details expansion worked, and the application form exposed its required controls without submitting test data.
 - Protected PDF preview smoke passed in production after the CSP fix: the Oracle resume-content request returned 200, PDF.js rendered a three-page document, and the browser console had no errors.
 - Hosted continuity preflight passed with Oracle readiness enabled: DNS, internal/careers shells, continuity health, public career roles, protected-data rejection and Oracle `/ready` all passed.
+- Latest Oracle rollout evidence: guarded `systemd` deployment fast-forwarded the existing VM to commit `c9bd953`; API and worker are active, local `/ready` is healthy, and public `https://api.theclosinggap.net/api/health` returns HTTP 200 with `provider: oracle`.
 
 - `npm run lint`
 - `npm run check:brand`
