@@ -81,15 +81,15 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
 
   return (
     <div className="min-h-screen bg-canvas">
-      <div className="pointer-events-none fixed inset-x-0 top-0 h-[360px] overflow-hidden bg-gradient-to-br from-brand-800 via-brand-600 to-[#e34b37]">
-        <div className="absolute -right-24 -top-28 h-80 w-80 rounded-full bg-amber-300/20 blur-2xl" />
-        <div className="absolute left-[34%] top-20 h-52 w-52 rounded-full bg-fuchsia-400/15 blur-3xl" />
-        <div className="absolute bottom-[-5rem] left-[52%] h-64 w-64 rounded-full bg-sky-300/15 blur-3xl" />
+      <div className="pointer-events-none fixed inset-x-0 top-0 h-[360px] overflow-hidden bg-gradient-to-br from-brand-900 via-brand-700 to-brand-500">
+        <div className="absolute -right-24 -top-28 h-80 w-80 rounded-full bg-brand-200/20 blur-2xl" />
+        <div className="absolute left-[34%] top-20 h-52 w-52 rounded-full bg-brand-100/10 blur-3xl" />
+        <div className="absolute bottom-[-5rem] left-[52%] h-64 w-64 rounded-full bg-amber-200/10 blur-3xl" />
       </div>
       <div className="relative mx-auto flex min-h-screen w-full max-w-[1440px] gap-6 px-4 py-8 sm:px-6 lg:px-10">
         <aside className="hidden w-[132px] shrink-0 lg:block">
           <div className="sticky top-8 rounded-2xl border border-white/70 bg-white/95 px-3 py-5 shadow-soft backdrop-blur">
-            <div className="mx-auto mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-fuchsia-600 text-white shadow-lg shadow-brand-600/25">
+            <div className="mx-auto mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-600/25">
               <BarChart3 size={18} />
             </div>
             <nav className="space-y-2">
@@ -99,7 +99,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
                   to={item.to}
                   className={({ isActive }) =>
                     `flex flex-col items-center gap-2 rounded-md px-2 py-4 text-[10px] font-semibold uppercase tracking-[0.08em] transition ${
-                      isActive ? 'bg-gradient-to-br from-brand-600 to-brand-700 text-white shadow-lift' : 'text-slate-400 hover:bg-sky-50 hover:text-brand-700'
+                      isActive ? 'bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lift' : 'text-slate-400 hover:bg-brand-50 hover:text-brand-700'
                     }`
                   }
                 >
@@ -142,7 +142,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
                   {notificationError ? <div role="alert" className="px-3 py-4 text-sm text-amber-700">{notificationError}</div> : notifications.length ? notifications.map((notification) => <button key={notification.id} className="block w-full rounded-md px-3 py-2 text-left hover:bg-slate-50" onClick={() => { setShowNotifications(false); if (notification.kind === 'chat') setShowChat(true); else navigate(notification.link); }}><div className={`text-sm font-semibold ${notification.severity === 'urgent' ? 'text-brand-700' : 'text-ink'}`}>{notification.title}</div><div className="mt-1 text-xs text-slate-500">{notification.detail}</div></button>) : <div className="px-3 py-4 text-sm text-slate-500">No reminders right now.</div>}
                 </div>}
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white/60 bg-gradient-to-br from-white to-amber-100 text-sm font-bold text-brand-700 shadow-lg" title={profile?.full_name || 'truhyre'}>
+              <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white/60 bg-gradient-to-br from-white to-brand-50 text-sm font-bold text-brand-700 shadow-lg" title={profile?.full_name || 'truhyre'}>
                 {initials}
               </div>
             </div>
