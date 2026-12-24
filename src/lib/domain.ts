@@ -56,9 +56,9 @@ export function roleAging(role: Role) {
 }
 
 export function agingBand(days: number) {
-  if (days <= 7) return { label: 'Fresh', className: 'bg-emerald-50 text-emerald-700 ring-emerald-100' };
+  if (days <= 7) return { label: 'Fresh', className: 'bg-brand-50 text-brand-700 ring-brand-100' };
   if (days <= 14) return { label: 'Monitor', className: 'bg-brand-50 text-brand-700 ring-brand-100' };
-  if (days <= 30) return { label: 'Attention', className: 'bg-amber-50 text-amber-700 ring-amber-100' };
+  if (days <= 30) return { label: 'Attention', className: 'bg-brand-100 text-brand-800 ring-brand-200' };
   return { label: 'Critical', className: 'bg-brand-50 text-brand-700 ring-brand-100' };
 }
 

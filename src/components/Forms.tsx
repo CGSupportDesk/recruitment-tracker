@@ -69,7 +69,7 @@ export function ClientForm({ client, onSubmit, onDone }: ClientFormProps) {
 
   return (
     <form onSubmit={submit} className="grid gap-4">
-      {error && <p role="alert" className="rounded-md bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}
+      {error && <p role="alert" className="rounded-md bg-brand-50 px-3 py-2 text-sm text-brand-700">{error}</p>}
       <div className="grid gap-4 md:grid-cols-2">
         <label>
           <span className="label">Client name</span>
@@ -202,7 +202,7 @@ export function RoleForm({ clients, role, defaultClientId, onSubmit, onDone }: R
 
   return (
     <form onSubmit={submit} className="grid gap-4">
-      {error && <p role="alert" className="rounded-md bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}
+      {error && <p role="alert" className="rounded-md bg-brand-50 px-3 py-2 text-sm text-brand-700">{error}</p>}
       <div className="grid gap-4 md:grid-cols-2">
         <label>
           <span className="label">Client</span>
@@ -336,7 +336,7 @@ export function CandidateForm({ candidate, onSubmit, onDone, roleId }: Candidate
 
   return (
     <form onSubmit={submit} className="grid gap-4">
-      {error && <p role="alert" className="rounded-md bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}
+      {error && <p role="alert" className="rounded-md bg-brand-50 px-3 py-2 text-sm text-brand-700">{error}</p>}
       <label>
         <span className="label">Candidate name</span>
         <input required className="field mt-1" value={form.candidate_name} onChange={(e) => setForm({ ...form, candidate_name: e.target.value })} />

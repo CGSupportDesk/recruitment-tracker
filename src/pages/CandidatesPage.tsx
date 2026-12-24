@@ -263,7 +263,7 @@ export function CandidatesPage({
       {teamError && (
         <p
           role="alert"
-          className="mx-4 mt-4 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-800"
+          className="mx-4 mt-4 rounded-md bg-brand-100 px-3 py-2 text-sm text-brand-900"
         >
           {teamError}
         </p>
@@ -271,7 +271,7 @@ export function CandidatesPage({
       {pageError && (
         <p
           role="alert"
-          className="mx-4 mt-4 rounded-md bg-rose-50 px-3 py-2 text-sm text-rose-700"
+          className="mx-4 mt-4 rounded-md bg-brand-50 px-3 py-2 text-sm text-brand-700"
         >
           {pageError}
         </p>
@@ -484,7 +484,7 @@ export function CandidatesPage({
             <p className="text-sm text-slate-500">Loading history...</p>
           )}
           {historyError && (
-            <p className="rounded-md bg-rose-50 px-3 py-2 text-sm text-rose-700">
+            <p className="rounded-md bg-brand-50 px-3 py-2 text-sm text-brand-700">
               {historyError}
             </p>
           )}

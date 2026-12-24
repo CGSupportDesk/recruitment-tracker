@@ -143,7 +143,7 @@ function ExecutiveDashboard({ profile, roles, candidates }: Props) {
       {error && (
         <div
           role="alert"
-          className="rounded-md bg-rose-50 px-4 py-3 text-sm text-rose-700"
+          className="rounded-md bg-brand-50 px-4 py-3 text-sm text-brand-700"
         >
           {error}
         </div>
@@ -426,7 +426,7 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
       {error && (
         <div
           role="alert"
-          className="rounded-md bg-rose-50 px-4 py-3 text-sm text-rose-700"
+          className="rounded-md bg-brand-50 px-4 py-3 text-sm text-brand-700"
         >
           {error}
         </div>
@@ -516,7 +516,7 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
                     {clientName(role.client_id, clients)}
                   </div>
                 </div>
-                <span className="text-sm font-semibold text-amber-700">
+                <span className="text-sm font-semibold text-brand-800">
                   {roleAging(role)}d
                 </span>
               </div>
@@ -632,7 +632,7 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
                     ?.job_title || "Role needs review"}
                 </div>
               </div>
-              <span className="rounded-full bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-700">
+              <span className="rounded-full bg-brand-100 px-2 py-1 text-xs font-semibold text-brand-800">
                 Needs assignment
               </span>
             </div>

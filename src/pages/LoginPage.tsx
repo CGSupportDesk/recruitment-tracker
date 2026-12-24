@@ -42,7 +42,7 @@ export function LoginPage({ onLogin }: { onLogin: (profile: AuthProfile) => void
             <span className="label">Password</span>
             <input className="field mt-1" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required />
           </label>
-          {error && <div role="alert" className="rounded-md bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</div>}
+          {error && <div role="alert" className="rounded-md bg-brand-50 px-3 py-2 text-sm text-brand-700">{error}</div>}
           <button className="btn-primary mt-2" disabled={loading}>
             <LogIn size={16} />
             Sign in

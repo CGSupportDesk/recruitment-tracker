@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-25 — Unified icon and accent language across the application
+
+- Normalized legacy emerald, amber, rose and violet utility usage in all React modules to truhyre brand tokens while retaining neutral slate surfaces.
+- Confirmed Lucide is the only icon library and centralized stroke treatment through `.lucide` in `src/index.css`.
+- Extended `check:brand` to reject future non-brand accent utilities outside the shared stylesheet.
+- Verification: brand guard passed, lint passed, 27 frontend test files / 131 tests passed and production build passed.
+
 ## 2026-12-24 — Verified Command Centre and single-save attendance workflow
 
 - Oracle read-only smoke returned HTTP 200 for Admin attendance, personal My Day and team Command Centre endpoints; response scopes were `team`, `personal` and `team` respectively.

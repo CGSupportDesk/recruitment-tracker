@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25 — Enforced one truhyre icon and accent language
+
+- Normalized legacy status accents across all modules to the shared `brand-*` and `slate-*` tokens.
+- Kept every icon on Lucide with a consistent current-color stroke treatment; no page-specific icon library or decorative accent remains.
+- Extended the brand consistency guard to fail on legacy accent utilities outside the central stylesheet.
+- Verified brand guard, lint, 27 frontend test files / 131 tests and the production build.
+
 ## 2026-12-25 — Normalized dashboard chart palette
 
 - Replaced the remaining amber/green chart fills and labels with the truhyre red, ink and neutral palette.
