@@ -144,8 +144,3 @@ textarea {
 .text-orange-600,.text-orange-700,.text-teal-600,.text-teal-700 { color: var(--color-brand-700) !important; }
 .border-orange-100,.border-teal-100 { border-color: var(--color-brand-100) !important; }
 .briefcase-role-hero { background: linear-gradient(115deg, var(--color-brand-900), var(--color-brand-700) 62%, var(--color-brand-500)); }
-
-/* Icon surfaces use the same red brand family as the shell. Semantic status
-   badges remain distinct, but decorative icon treatments never introduce a
-   second visual identity. */
-.bg-amber-50.p-2.text-amber-600 { background-color: var(--color-brand-50) !important; color: var(--color-brand-600) !important; }
