@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-25 — Added team chat component regression coverage
+
+- Added direct tests for the integrated team chat: closed-state rendering, message loading and read acknowledgement, trimmed message sending with refresh, and readable load errors.
+- Focused TeamChat suite passes: 4 tests.
+- This raises the current frontend baseline to 26 test files / 129 tests before the full regression run.
+
 ## 2026-12-25 — Normalized dashboard chart palette
 
 - Dashboard pie, bar and line chart colors now use the truhyre brand palette; chart labels and numbers retain readable ink/white contrast.
