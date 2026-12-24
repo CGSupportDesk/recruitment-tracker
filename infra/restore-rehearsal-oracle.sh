@@ -28,7 +28,7 @@ case "${RESTORE_STORAGE_ROOT}" in
 esac
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-"${SCRIPT_DIR}/verify-backup-oracle.sh" "${BACKUP_DIR}"
+bash "${SCRIPT_DIR}/verify-backup-oracle.sh" "${BACKUP_DIR}"
 
 pg_restore --clean --if-exists --no-owner --no-acl --dbname="${RESTORE_DATABASE_URL}" "${BACKUP_DIR}/database.dump"
 mkdir -p "${RESTORE_STORAGE_ROOT}"
