@@ -99,7 +99,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
                   to={item.to}
                   className={({ isActive }) =>
                     `flex flex-col items-center gap-2 rounded-md px-2 py-4 text-[10px] font-semibold uppercase tracking-[0.08em] transition ${
-                      isActive ? 'bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lift' : 'text-slate-400 hover:bg-brand-50 hover:text-brand-700'
+                      isActive ? 'bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lift' : 'text-brand-500 hover:bg-brand-50 hover:text-brand-700'
                     }`
                   }
                 >
@@ -155,7 +155,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
                 to={item.to}
                 className={({ isActive }) =>
                   `flex min-w-[72px] shrink-0 flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold ${
-                    isActive ? 'bg-brand-600 text-white' : 'text-slate-500'
+                    isActive ? 'bg-brand-600 text-white' : 'text-brand-600'
                   }`
                 }
               >
