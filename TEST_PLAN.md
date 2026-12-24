@@ -3,7 +3,7 @@
 ## Current release verification — 2026-12-24
 
 - Full frontend regression: 27 test files / 130 tests passed. Expected ErrorBoundary console output is contained by its regression tests.
-- Full backend regression: 222 tests passed with the existing pytest-asyncio deprecation warning only.
+- Full backend regression: 223 tests passed with the existing pytest-asyncio deprecation warning only.
 - Oracle backend commit `6622a6c` is deployed; local and public `/ready` checks are healthy.
 - Hosted continuity preflight passed for the internal app, careers portal and Oracle API. The Vercel build check remains blocked by the free-plan build-rate limit, so the last verified frontend alias remains the prior Ready deployment.
 - Resume processing QA: Oracle API, Celery worker and backup timer are active; 5,537 private resume files are present. Live indexed searches returned complete profiles and five warm requests completed in 291–437 ms, while the first idle request measured about 1.9 seconds.
@@ -13,7 +13,7 @@
 
 - Live Oracle read-only checks returned HTTP 200 for Admin attendance, personal Command Centre and team Command Centre, with the expected response scopes.
 - `AttendancePage` regression coverage confirms one batch save for the whole team and blocks Leave without a remark.
-- The batch API now rejects duplicate employee records before mutation and creates an audit event per saved attendance record; full backend regression passes 222 tests.
+- The batch API now rejects duplicate employee records before mutation and creates an audit event per saved attendance record; full backend regression passes 223 tests.
 
 ## AI endpoint failure containment QA
 
@@ -40,7 +40,7 @@
 - Extended live smoke: Work Hub rendered all seven integrated tools in the authenticated Admin session; careers rendered 27 open roles, search filtered to 9 `network` matches, and empty required application submission was blocked by browser validation without creating data.
 - Live role-isolation smoke: temporary HR Lead and HR Executive accounts were created and deleted through the Admin API. HR Lead allowed routes returned 200; HR Executive allowed routes returned 200 and restricted attendance/team/team-directory routes returned 403. Cleanup verification found zero temporary accounts.
 - Backup readiness recheck: Oracle API/worker/timer are active; the latest local database dump and 1.38 GB resume archive pass `verify-backup-oracle.sh` and the systemd journal records successful completion. Off-host replication remains an explicit outstanding item.
-- API auth-boundary regression: every FastAPI route is checked for an explicit public allowlist/rate limiter or HR/Admin dependency; authorization suite passes 20 tests and the full backend suite passes 222 tests.
+- API auth-boundary regression: every FastAPI route is checked for an explicit public allowlist/rate limiter or HR/Admin dependency; authorization suite passes 20 tests and the full backend suite passes 223 tests.
 - Live Admin CRUD smoke: temporary client and linked role creation, role update/delete, client update/delete and cleanup verification passed without touching existing recruitment records.
 - Cross-browser startup smoke: internal login rendered in Firefox and WebKit; the careers portal rendered 27 roles and required application controls in WebKit.
 

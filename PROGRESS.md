@@ -5,7 +5,7 @@
 - Oracle read-only smoke returned HTTP 200 for Admin attendance, personal My Day and team Command Centre endpoints; response scopes were `team`, `personal` and `team` respectively.
 - The frontend attendance workflow sends one `/api/v1/attendance/batch` request for the entire team, requires a remark for every Leave row and keeps HR Executive access blocked by the API.
 - Hardened the batch endpoint to reject duplicate team members, validate all leave remarks before mutation and write an audit event for every saved attendance record.
-- Full backend suite passes 222 tests; compileall and diff checks pass.
+- Full backend suite passes 223 tests; compileall and diff checks pass.
 
 ## 2026-12-24 — Rechecked Oracle resume processing and indexed search
 
@@ -42,7 +42,7 @@
 ## 2026-12-25 — Added API auth-boundary regression guard
 
 - Added an inventory test covering every FastAPI route: health and career/login endpoints are explicitly allowlisted with their intended rate limiter, while every other API route must declare HR or Admin authentication.
-- Backend authorization-focused tests pass (20); the full backend suite now passes 222 tests.
+- Backend authorization-focused tests pass (20); the full backend suite now passes 223 tests.
 
 ## 2026-12-25 — Verified live client and role CRUD wiring
 
