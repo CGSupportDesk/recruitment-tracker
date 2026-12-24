@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Hosted Oracle careers preflight
+
+- Extended `infra/verify-hosted-continuity.ps1 -CheckOracle` to validate the direct Oracle public career-role API, not only readiness and the legacy continuity boundary.
+- The strengthened preflight passed with 27 roles returned from both the hosted continuity check and `api.theclosinggap.net`.
+
 ## 2026-12-24 — Background polling optimization
 
 - Paused notification and team-chat polling while the browser tab is hidden, while preserving presence heartbeats and refreshing immediately when the tab becomes visible.

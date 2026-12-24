@@ -85,6 +85,19 @@ if ($CheckOracle) {
       $failures.Add("Oracle readiness was not valid JSON: $($_.Exception.Message)")
     }
   }
+
+  $oracleCareerRoles = Get-Http 'Oracle public careers data' "https://$OracleHost/api/careers" @(200)
+  if ($oracleCareerRoles -and $oracleCareerRoles.Content) {
+    try {
+      $oracleRolesJson = $oracleCareerRoles.Content | ConvertFrom-Json
+      if ($null -eq $oracleRolesJson.roles -or @($oracleRolesJson.roles).Count -eq 0) {
+        $failures.Add('Oracle public careers response did not contain any roles')
+      }
+      Write-Host "Oracle public career roles returned: $(@($oracleRolesJson.roles).Count)"
+    } catch {
+      $failures.Add("Oracle public careers response was not valid JSON: $($_.Exception.Message)")
+    }
+  }
 }
 
 if ($failures.Count) {

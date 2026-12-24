@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-24 — Hosted Oracle careers preflight
+
+- The hosted verifier now checks Oracle `/api/careers` directly when `-CheckOracle` is enabled, ensuring the public career data path is live in addition to `/ready`.
+- Strengthened preflight passed: internal shell, careers shell, protected boundary, Oracle readiness and Oracle public careers all returned expected results; 27 Oracle roles were returned.
+
 ## 2026-12-24 — Background polling optimization
 
 - Hidden browser tabs no longer poll chat and notifications; presence heartbeats continue so Away status remains accurate, and foregrounding the tab refreshes both feeds immediately.
