@@ -7,6 +7,7 @@ import asyncio
 import logging
 import os
 import shutil
+from contextlib import asynccontextmanager
 from io import BytesIO
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -39,7 +40,26 @@ from .services.presence import elapsed_active_seconds
 from .services.groq import assist_with_groq, local_assist
 from .worker import process_resume
 
-app = FastAPI(title='truhyre Oracle API', version='1.0.0')
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    """Prime the database connection and search index before serving traffic.
+
+    The Oracle Always Free VM has a small page cache. A bounded, read-only
+    warm-up keeps the first real HR search from paying connection and index
+    page initialization costs. It is deliberately fail-open so a temporary
+    database/index issue is still reported by /ready rather than preventing
+    the process from starting and exposing the normal health diagnostics.
+    """
+    try:
+        async with session_factory()() as db:
+            await db.execute(text('SELECT 1'))
+            await db.execute(text("SELECT id FROM candidates WHERE search_document @@ plainto_tsquery('simple', 'engineer') LIMIT 1"))
+    except Exception:
+        logger.warning('Candidate search warm-up was skipped', exc_info=True)
+    yield
+
+app = FastAPI(title='truhyre Oracle API', version='1.0.0', lifespan=lifespan)
 logger = logging.getLogger(__name__)
 settings = get_settings()
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True, allow_methods=['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'], allow_headers=['Authorization', 'Content-Type'])
