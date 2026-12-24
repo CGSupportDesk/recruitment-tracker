@@ -54,7 +54,17 @@ if ($health -and $health.Content) {
     if ($healthJson.configured -ne $true) {
       $failures.Add('Continuity health did not report configured=true')
     }
+    if ($healthJson.legacy -ne $true) {
+      $failures.Add('Continuity health did not explicitly identify the compatibility API as legacy=true')
+    }
+    if ($healthJson.authoritative_provider -ne 'oracle') {
+      $failures.Add("Continuity health did not identify Oracle as authoritative (got '$($healthJson.authoritative_provider)')")
+    }
+    if ($healthJson.authoritative_api_origin -ne 'https://api.theclosinggap.net') {
+      $failures.Add("Continuity health reported an unexpected authoritative API origin ('$($healthJson.authoritative_api_origin)')")
+    }
     Write-Host "Continuity provider: $($healthJson.provider)"
+    Write-Host "Authoritative provider: $($healthJson.authoritative_provider)"
   } catch {
     $failures.Add("Continuity health was not valid JSON: $($_.Exception.Message)")
   }
