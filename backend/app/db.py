@@ -14,7 +14,7 @@ def session_factory() -> async_sessionmaker[AsyncSession]:
     engine = create_async_engine(
         get_settings().database_url,
         pool_pre_ping=True,
-        pool_size=6,
+        pool_size=4,
         max_overflow=2,
         pool_timeout=15,
     )
