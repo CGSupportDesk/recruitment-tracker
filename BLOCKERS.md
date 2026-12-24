@@ -2,6 +2,15 @@
 
 ## Active blockers
 
+### B-012 — Vercel project/repository and production alias are not aligned
+
+- Severity: High for publishing verified frontend changes
+- Status: IN PROGRESS — source is healthy; hosted-project mapping requires correction
+- Evidence: the logged-in Vercel project `cgadmin24s-projects/recruitment-tracker` shows its connected repository as `github.com/cgadmin24/recruitment-tracker`, while the authoritative working repository is `github.com/CGSupportDesk/recruitment-tracker`. The same Vercel project dashboard currently shows “No Production Deployment” and “Your Production Domain is not serving traffic.”
+- Runtime evidence: `https://truhyre.theclosinggap.net` still returns HTTP 200 from Vercel, but it serves the previous asset bundle rather than the current GitHub head. This is consistent with the custom domain pointing at a different/stale Vercel deployment than the dashboard project.
+- Risk: new commits can be correct in GitHub and still remain invisible to users; a deployment could also target the wrong repository if the mapping is changed without verification.
+- Next action: identify the Vercel project that owns `truhyre.theclosinggap.net`, then connect that project to `CGSupportDesk/recruitment-tracker` and verify the production alias before treating deployment as complete. No billing or plan change is required or authorized.
+
 ### B-007 — Vercel production deployment eligibility / quota history
 
 - Severity: Medium

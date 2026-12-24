@@ -1,5 +1,9 @@
 # truhyre Deployment Guide
 
+## Current publication note
+
+The GitHub source of truth is `CGSupportDesk/recruitment-tracker`. A live Vercel dashboard audit found that the currently logged-in project (`cgadmin24s-projects/recruitment-tracker`) is connected to `cgadmin24/recruitment-tracker` and currently reports no production deployment. The public internal URL still returns HTTP 200, but its asset hash is older than the current local build. Treat the Vercel project/domain mapping as unresolved until the owner project is identified and reconnected to the authoritative repository.
+
 ## Environments
 
 - Local: Vite frontend and Vercel-compatible API routes; Oracle backend may run through Docker Compose.
