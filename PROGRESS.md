@@ -12,7 +12,7 @@
 - The source-aligned flow is now JD-first: one role drives the guidebook, CV match, candidate profile screening, guidebook Q&A, LinkedIn draft and recruiter quiz tabs.
 - Quick Capture remains available on the JD start screen and continues to save device notes, shared candidate/client communications and My Day tasks.
 - QA: 25 frontend test files / 116 tests passed, ESLint passed and the Vite production build passed after the rework.
-- Published to Vercel production as deployment `dpl_CVCajitwCq6cc99RVcbd1qvMFDTL`, READY and aliased to `https://truhyre.theclosinggap.net`.
+- Published to Vercel production as deployment `dpl_Bse1xKvaggeLBfJPQs4BdeKxYddh`, READY and aliased to `https://truhyre.theclosinggap.net`.
 
 ## Current verified baseline — Oracle recovery and Vercel handoff
 
