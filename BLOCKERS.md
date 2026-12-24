@@ -7,14 +7,14 @@
 - Severity: Medium
 - Status: RESOLVED — current production deployment is live
 - Affected areas: hosted internal app alias and Briefcase AI assist.
-- Evidence: production deployment `dpl_B1dzLcwndX27EwdwUacvKrTxwpso` is READY and aliased to `https://truhyre.theclosinggap.net` from commit `c4c8d48`. Live browser QA confirms the updated Work Hub, Smart Resume Database, labeled dashboard charts and Clients module.
+- Evidence: production deployment `dpl_Cj5SuQBz2zLmvhTv2LvxhYXWG6ti` is READY and aliased to `https://truhyre.theclosinggap.net` from commit `342de14`. Live browser QA confirms the integrated Work Hub, Smart Resume Database, labeled dashboard charts, Clients module, and role-specific dashboards.
 - Security posture: neither API key is committed to Git or browser code. The Oracle private environment was configured; Vercel keys remain unset until a valid deployment credential is available.
 - Next action: keep the current production alias monitored; no billing upgrade is required or authorized.
 - Code-side quota mitigation: the Vercel function surface was reduced from 14 files to exactly 12, the Hobby-plan function limit. The subsequent production deployment completed successfully after the quota window became available.
 - Oracle update: the private environment contains both keys and the model `openai/gpt-oss-20b`; both providers were exercised through the authenticated Oracle route. Groq returned HTTP 403 with Cloudflare code `1010` from the Oracle VM for both keys, so the guarded fallback is functioning but the provider is rejecting the Oracle egress IP. The keys were not exposed in logs or committed to Git. This is an external provider/network restriction, not a frontend or authentication defect.
 - Next action: keep AI optional and fail closed in the UI; use a valid Vercel deployment or another approved server-side egress for Groq if AI assistance is required in production. Do not expose the keys in browser code.
 - Continuity update: deterministic local assistance is deployed to Oracle; authenticated Oracle AI returns `local-fallback` when Groq is rejected by Cloudflare. The current Vercel production deployment is live; the remaining AI risk is the external Groq egress restriction.
-- Browser evidence: production login, dashboard chart labels/numbers, integrated Work Hub, Smart Resume Database (5,581 records) and Clients page all render correctly on the current alias. The careers portal remains separately cut over and verified against the Oracle API.
+- Browser evidence: production login, dashboard chart labels/numbers, integrated Work Hub, Smart Resume Database (5,581 records), Clients page and Admin/HR Lead/HR Executive surfaces all render correctly on the current alias. Work Hub AI safely reports the Groq provider restriction and applies the local fallback; the careers portal remains separately cut over and verified against the Oracle API.
 
 ### B-001 — controlled Oracle source-of-truth cutover incomplete
 
