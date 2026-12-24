@@ -12,6 +12,7 @@
 - Oracle API, Celery resume worker and backup timer are active; the private resume volume contains 5,537 files using 1.5 GB.
 - Live Admin search returned five complete candidate profiles for both an unfiltered page and an `engineer` query, with pagination continuing through `has_more`.
 - Five warm repeated searches completed in 291–437 ms; the first request after idle took about 1.9 seconds, confirming the remaining performance item is cold-start contention rather than a broken resume database.
+- The aggregate queue audit found two failed DOCX extractions; both were requeued through the Admin API and completed on the first worker pass. One correctly carries a filename-inferred-name review warning; neither remains failed.
 
 ## 2026-12-25 — Completed live visual and authenticated smoke sweep
 

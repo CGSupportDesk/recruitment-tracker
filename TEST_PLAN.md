@@ -7,6 +7,7 @@
 - Oracle backend commit `6622a6c` is deployed; local and public `/ready` checks are healthy.
 - Hosted continuity preflight passed for the internal app, careers portal and Oracle API. The Vercel build check remains blocked by the free-plan build-rate limit, so the last verified frontend alias remains the prior Ready deployment.
 - Resume processing QA: Oracle API, Celery worker and backup timer are active; 5,537 private resume files are present. Live indexed searches returned complete profiles and five warm requests completed in 291–437 ms, while the first idle request measured about 1.9 seconds.
+- Resume queue recovery QA: the two failed DOCX records were requeued through the protected Admin endpoint and both reached `complete`; the one uncertain filename-derived name remains correctly flagged for HR review.
 
 ## Daily Command Centre and attendance QA
 
