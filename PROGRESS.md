@@ -6,6 +6,11 @@
 - A fresh post-restart benchmark still measured 100/100 HTTP 200 with p95 6,542.4 ms on the first concurrent burst and 335.1 ms on the immediate repeat. The warm-up did not remove the cold burst, so this remains a VM/process cold-contention issue rather than an exact-count query issue.
 - No paid capacity or infrastructure shape change was made; the cold-start target remains explicitly open.
 
+## 2026-12-25 — Recorded current Vercel free-plan build limit
+
+- GitHub status reports the Vercel check for commits `aada857` and `241c780` as failed with `upgradeToPro=build-rate-limit`; no billing change was made.
+- Oracle remains deployed at `aada857` and healthy. The last independently verified Ready frontend remains the prior production alias; the new frontend test-only commit is pushed but not claimed as live until Vercel accepts a build.
+
 ## 2026-12-25 — Removed exact-count hot path from Oracle candidate search
 
 - Candidate search now fetches one extra row and returns `has_more` instead of computing `COUNT(*) OVER()` on every page; Oracle responses retain the same ranked cards and filters while the UI keeps exact totals for continuity mode.

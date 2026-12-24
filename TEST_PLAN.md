@@ -31,6 +31,7 @@
 - Hosted continuity preflight passed with Oracle readiness enabled: DNS, internal/careers shells, continuity health, public career roles, protected-data rejection and Oracle `/ready` all passed.
 - Latest Oracle rollout evidence: guarded `systemd` deployment fast-forwarded the existing VM to commit `aada857`; API and worker are active, local `/ready` is healthy, and public `https://api.theclosinggap.net/api/health` returns HTTP 200 with `provider: oracle`.
 - Latest cold-start search benchmark after the startup warm-up: the first 100-request burst at concurrency 10 completed 100/100 HTTP 200 with p50 156.5 ms, p95 6,542.4 ms and max 6,571.9 ms; the immediate repeat was p50 113.7 ms, p95 335.1 ms and max 370.4 ms. Warm behavior meets the target; cold-start behavior does not.
+- Latest Vercel release gate: GitHub status for commits `aada857` and `241c780` reports the Vercel check as failed with `upgradeToPro=build-rate-limit`; the prior Ready production alias remains the last verified frontend release. No paid upgrade was attempted.
 
 - `npm run lint`
 - `npm run check:brand`
