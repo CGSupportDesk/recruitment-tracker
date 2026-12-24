@@ -164,7 +164,9 @@ User=${APP_USER}
 WorkingDirectory=${REPO_DIR}/backend
 EnvironmentFile=${REPO_DIR}/backend/.env
 Environment=PYTHONPATH=${VENV_DIR}/lib/python3.12/site-packages
-ExecStart=/usr/bin/python3.12 -m celery -A app.worker.celery_app worker --loglevel=INFO --concurrency=1
+# The Always Free VM has 512 MiB RAM; solo avoids a second prefork Python
+# process when only one resume task is permitted at a time.
+ExecStart=/usr/bin/python3.12 -m celery -A app.worker.celery_app worker --pool=solo --concurrency=1 --loglevel=INFO
 Restart=always
 RestartSec=5
 NoNewPrivileges=true
