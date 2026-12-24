@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-24 — Cross-surface production QA after worker repair
+
+- Hosted continuity preflight passed: internal shell, careers shell, public career data, protected 401 boundary and Oracle `/ready` all returned the expected results.
+- Fresh authenticated browser QA rendered the Smart Resume Database with 5,581 candidates across 559 pages and protected resume actions; the integrated Briefcase generated a source-aligned guidebook from a live job description.
+- Browser console reported zero errors or warnings after the Briefcase generation flow. Frontend QA passed 25 files / 118 tests, lint and production build; backend QA passed 214 tests with one existing pytest-asyncio deprecation warning.
+
 ## 2026-12-24 — Resume worker dependency repair
 
 - Final live QA found the Oracle Celery worker restarting because the deployed Kombu runtime required Redis 6.x while the repository still pinned the older Redis/Celery combination.
