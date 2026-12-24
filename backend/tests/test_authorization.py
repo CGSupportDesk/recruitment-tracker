@@ -4,10 +4,11 @@ os.environ.setdefault('DATABASE_URL', 'postgresql+asyncpg://test:test@localhost/
 os.environ.setdefault('JWT_SECRET', 'test-secret-with-at-least-32-characters')
 import pytest
 from fastapi import HTTPException
+from fastapi.routing import APIRoute
 from sqlalchemy import select
 
 from backend.app.services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_communication_scope, restrict_role_scope, restrict_task_scope
-from backend.app.main import serialize_client, serialize_role
+from backend.app.main import app, serialize_client, serialize_role
 from backend.app.models import Candidate, Client, ClientSubmission, Communication, Placement, RecruiterTask, Role
 
 
@@ -37,6 +38,37 @@ def test_hr_guard_rejects_unknown_role():
         ensure_hr({'role': 'anonymous'})
 
     assert error.value.status_code == 403
+
+
+def test_every_api_route_is_explicitly_public_or_protected():
+    """Prevent a new endpoint from silently bypassing the auth boundary."""
+    public_routes = {
+        ('GET', '/health'),
+        ('GET', '/ready'),
+        ('GET', '/api/health'),
+        ('POST', '/api/auth/login'),
+        ('GET', '/api/careers'),
+        ('POST', '/api/careers'),
+        ('POST', '/api/careers/upload'),
+    }
+    protected_dependency_names = {'require_hr', 'require_admin'}
+    public_rate_limit_names = {'public_career_rate_limit', 'staff_login_rate_limit'}
+
+    violations = []
+    for route in app.routes:
+        if not isinstance(route, APIRoute):
+            continue
+        dependency_names = {getattr(dependency.call, '__name__', '') for dependency in route.dependant.dependencies}
+        for method in route.methods or set():
+            if (method, route.path) in public_routes:
+                expected = public_rate_limit_names if route.path.startswith('/api/careers') or route.path == '/api/auth/login' else set()
+                if expected and not dependency_names.intersection(expected):
+                    violations.append(f'{method} {route.path}: missing public rate limiter')
+                continue
+            if not dependency_names.intersection(protected_dependency_names):
+                violations.append(f'{method} {route.path}: missing HR/Admin dependency')
+
+    assert violations == []
 
 
 def test_executive_candidate_scope_contains_owner_and_assignment_paths():

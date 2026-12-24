@@ -25,6 +25,11 @@
 - `verify-backup-oracle.sh` passed the database dump, resume archive checksum and archive-safety checks; the systemd journal records the backup service completing successfully.
 - Off-host OCI replication remains intentionally unconfigured because the saved Oracle browser session now requires a fresh password sign-in. No bucket, upload or paid resource was created.
 
+## 2026-12-25 — Added API auth-boundary regression guard
+
+- Added an inventory test covering every FastAPI route: health and career/login endpoints are explicitly allowlisted with their intended rate limiter, while every other API route must declare HR or Admin authentication.
+- Backend authorization-focused tests pass (20); the full backend suite now passes 222 tests.
+
 ## 2026-12-25 — Investigated cold-start search behavior
 
 - Added a bounded read-only startup warm-up for the ranked candidate projection and resume relation, plus a guarded readiness retry loop for Oracle rollouts.
