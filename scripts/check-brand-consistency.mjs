@@ -21,9 +21,9 @@ const forbiddenBriefcaseColors = /#(?:0f6e56|1d9e75|378add)/i;
 
 for (const path of sourceFiles) {
   const source = await readFile(path, 'utf8');
-  const relativePath = relative(process.cwd(), path);
+  const relativePath = relative(process.cwd(), path).replaceAll('\\', '/');
   if (forbiddenEmoji.test(source)) violations.push(`${relativePath}: emoji icon/source text found`);
-  if (relativePath !== 'src\\index.css' && forbiddenLegacyGradient.test(source)) {
+  if (relativePath !== 'src/index.css' && forbiddenLegacyGradient.test(source)) {
     violations.push(`${relativePath}: non-brand decorative gradient token found`);
   }
   if (forbiddenBriefcaseColors.test(source)) violations.push(`${relativePath}: retired Briefcase teal/blue color found`);
