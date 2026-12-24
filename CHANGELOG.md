@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — Unified Briefcase hero palette
+
+- Replaced the remaining teal/blue Briefcase role gradient with shared truhyre brand tokens so icons, accents and gradients stay within the red/ink/white visual system.
+- Promoted the verified build to `truhyre.theclosinggap.net` as Vercel deployment `dpl_E69XpuasFruM5TKqdbVWSRyCSjaq`.
+- Tightened the hosted continuity preflight to require explicit legacy compatibility metadata and Oracle authoritative-provider metadata.
+
 ## 2026-12-24 — Completed icon consistency sweep
 
 - Replaced the final Briefcase emoji headings with Lucide icons and aligned section headings through the shared Briefcase styling.

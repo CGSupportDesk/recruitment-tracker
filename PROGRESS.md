@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-24 — Promoted unified brand palette
+
+- Updated the remaining Briefcase role hero gradient to use shared truhyre brand tokens; no teal/blue decorative gradient remains in that module.
+- Hosted continuity preflight now verifies `legacy: true`, `authoritative_provider: oracle` and the expected Oracle API origin.
+- Verified lint, 121 frontend tests, TypeScript/Vite production build and `git diff --check` before production deployment `dpl_E69XpuasFruM5TKqdbVWSRyCSjaq`.
+
 ## 2026-12-24 — Completed authenticated browser matrix smoke
 
 - Live Admin login and dashboard smoke passed in Chromium, Firefox and WebKit.
