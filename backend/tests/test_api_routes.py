@@ -745,6 +745,35 @@ def test_admin_cannot_delete_user_with_attendance_history():
     assert 'attendance history' in response.json()['detail']
 
 
+def test_attendance_batch_rejects_duplicate_team_member_records_before_database_work():
+    from datetime import date
+
+    duplicate_id = UUID('00000000-0000-0000-0000-000000000005')
+
+    class NoDatabaseWork:
+        async def execute(self, _statement):
+            raise AssertionError('duplicate batch must be rejected before querying')
+
+    async def duplicate_database():
+        yield NoDatabaseWork()
+
+    app.dependency_overrides[get_db] = duplicate_database
+    try:
+        response = TestClient(app).post(
+            '/api/v1/attendance/batch',
+            headers={'Authorization': f'Bearer {token("hr_lead")}'},
+            json={'records': [
+                {'user_id': str(duplicate_id), 'attendance_date': date.today().isoformat(), 'status': 'Present'},
+                {'user_id': str(duplicate_id), 'attendance_date': date.today().isoformat(), 'status': 'Absent'},
+            ]},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 400
+    assert 'only once' in response.json()['detail']
+
+
 def test_task_creation_rejects_unknown_candidate_before_database_insert():
     from backend.app.models import Candidate
 
