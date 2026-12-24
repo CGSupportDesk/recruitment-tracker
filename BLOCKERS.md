@@ -26,6 +26,7 @@
 - Current quota evidence (24 Dec 2026): the production deploy for commit `1933abe` was rejected by Vercel with `api-deployments-free-per-day` and a 24-hour retry window. The existing production alias remains healthy; the hidden-tab polling optimization is committed to GitHub and ready to deploy after quota reset. No billing change or upgrade was attempted.
 - Latest quota recheck (25 Dec 2026): production promotion of the verified navigation-palette commit `a059561` was rejected again with `api-deployments-free-per-day` and a 24-hour retry window. The source change is pushed to GitHub; the existing production alias remains unchanged until Vercel permits the next deployment. No billing change or upgrade was attempted.
 - Fresh deployment evidence (24 Dec 2026): deployment `dpl_E69XpuasFruM5TKqdbVWSRyCSjaq` reached READY and is aliased to `truhyre.theclosinggap.net`. The live JavaScript bundle contains `https://api.theclosinggap.net`, and the direct Oracle `/ready` and `/api/careers` checks return 200. No billing change or upgrade was made.
+- Latest deployment attempt (24 Dec 2026): commit `cde11dd` was pushed to `CGSupportDesk/recruitment-tracker` and passed local tests/build, but `vercel deploy --prod` was rejected with `api-deployments-free-per-day` because the free team exceeded 100 deployments. The current production bundle remains healthy; the new client-side API timeout is ready in GitHub and will publish after the quota window resets. No paid upgrade was attempted.
 
 ### B-001 — controlled Oracle source-of-truth cutover incomplete
 
