@@ -110,3 +110,10 @@ The legacy Vercel career upload route was retired with `410 Gone`, and the unuse
 - Root cause: the single-OCPU Oracle Always Free micro experiences cold-cache and concurrent PostgreSQL/API CPU contention during broad searches over 5,581 profiles. The API remains correct and search fallback behavior is covered: exact `engineer` returned 2,763 matches and partial `eng` returned 29 matches.
 - Mitigation applied: full-text GIN and structured trigram indexes are live in migration `024_candidate_search_trigram_indexes.sql`; repeated role-scoped searches are cached for three seconds and concurrent identical requests are coalesced; full resume text is not selected into search cards.
 - Next action: run the same benchmark against an approved staging shape or after an authorized Oracle capacity change; no paid resource or shape change was made. Do not mark the 500 ms p95 target passed on this micro.
+
+## B-011 — Backup is verified locally; off-host and restore rehearsal remain outstanding
+
+- Severity: High for disaster recovery readiness; live operation is unaffected.
+- Evidence: Oracle backup `/srv/truhyre/backups/20261224T071935Z` was created and verified. It contains a 12MB PostgreSQL custom-format dump, a 1.3GB resume archive and a valid SHA-256 manifest. The verifier passed checksum validation, PostgreSQL dump readability and safe resume-archive member checks.
+- Risk: the verified artifact currently resides on the same Oracle boot volume as production, so it does not protect against VM or volume loss. No off-host destination or disposable staging database has been authorized/configured.
+- Next action: place future backups on an approved separate/off-host destination and run `restore-rehearsal-oracle.sh` only against a disposable staging PostgreSQL target with `RESTORE_CONFIRM=STAGING_ONLY`. No production restore was attempted.
