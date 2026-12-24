@@ -64,15 +64,19 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
     load();
     const loadChat = () => void fetchChat().then((result) => { if (active) setChatUnread(result.unread_count); }).catch(() => undefined);
     loadChat();
-    const interval = window.setInterval(load, 60_000);
-    const chatInterval = window.setInterval(loadChat, 15_000);
+    const loadVisibleNotifications = () => { if (document.visibilityState === 'visible') load(); };
+    const loadVisibleChat = () => { if (document.visibilityState === 'visible') loadChat(); };
+    const refreshOnVisibility = () => { if (document.visibilityState === 'visible') { load(); loadChat(); } };
+    document.addEventListener('visibilitychange', refreshOnVisibility);
+    const interval = window.setInterval(loadVisibleNotifications, 60_000);
+    const chatInterval = window.setInterval(loadVisibleChat, 15_000);
     const heartbeat = () => {
       const isActive = document.visibilityState === 'visible' && Date.now() - lastUserActivityAt < 90_000;
       void sendPresenceHeartbeat(isActive).catch(() => undefined);
     };
     heartbeat();
     const heartbeatInterval = window.setInterval(heartbeat, 30_000);
-    return () => { active = false; activityEvents.forEach((eventName) => window.removeEventListener(eventName, markUserActivity)); window.clearInterval(interval); window.clearInterval(chatInterval); window.clearInterval(heartbeatInterval); };
+    return () => { active = false; activityEvents.forEach((eventName) => window.removeEventListener(eventName, markUserActivity)); document.removeEventListener('visibilitychange', refreshOnVisibility); window.clearInterval(interval); window.clearInterval(chatInterval); window.clearInterval(heartbeatInterval); };
   }, [profile]);
 
   return (
