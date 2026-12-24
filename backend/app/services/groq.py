@@ -56,7 +56,8 @@ def local_assist(mode: str, content: str) -> str:
 
 
 def _call_groq(api_key: str, model: str, system_prompt: str, content: str) -> str:
-    body = json.dumps({'model': model, 'temperature': 0.2, 'max_tokens': 500, 'messages': [
+    max_tokens = 1800 if 'valid JSON' in system_prompt else 500
+    body = json.dumps({'model': model, 'temperature': 0.2, 'max_tokens': max_tokens, 'messages': [
         {'role': 'system', 'content': system_prompt}, {'role': 'user', 'content': content},
     ]}).encode('utf-8')
     req = request.Request('https://api.groq.com/openai/v1/chat/completions', data=body, headers={
@@ -80,7 +81,7 @@ async def assist_with_groq(settings: Settings, mode: str, content: str) -> str:
         'polish_note': 'Rewrite the recruiter note clearly and professionally. Preserve every fact, do not invent details, and return only the rewritten note.',
         'summarize_note': 'Summarize this recruiter note into three concise bullet points. Preserve facts and mark missing information as unknown. Return only the bullets.',
         'next_actions': 'Suggest up to three practical next actions from this recruiter note. Do not invent facts. Return only a numbered list.',
-        'guidebook': 'Create a practical recruiter guidebook from this job description. Include role summary, must-have requirements, screening questions, red flags and missing information. Never invent facts; mark absent details as unknown.',
+        'guidebook': 'Create a practical recruiter guidebook from this job description. Return one valid JSON object only, with no markdown or code fences, using this shape: {"roleTitle":"...","roleLevel":"...","domain":"...","industry":"...","summary":"...","primarySkills":["..."],"secondarySkills":["..."],"optionalSkills":["..."],"titleVariants":["..."],"techGlossary":[{"term":"...","definition":"..."}],"roleLearning":{"dayToDay":"...","teamFit":"..."},"interviewQuestions":[{"type":"technical|behavioural|situational","question":"...","expectedAnswer":"..."}],"objectionHandling":[{"candidateSays":"...","hrResponse":"..."}],"redFlags":["..."],"screeningChecklist":["..."],"scorecardCriteria":["..."],"quiz":[{"question":"...","options":["...","...","...","..."],"correct":0,"explanation":"..."}]}. Keep arrays concise and specific to the supplied JD. Never invent facts; mark absent details as unknown.',
         'cv_match': 'Compare the candidate information with the job description. Return matched evidence, missing skills, unclear items and suggested verification questions. Never make a hiring decision or invent facts.',
         'linkedin_post': 'Write a professional LinkedIn hiring post from the supplied role details. Do not invent salary, location, company facts or requirements. Use placeholders or omit missing details.',
         'recruiter_quiz': 'Create five practical recruiter quiz questions from the supplied job description, with concise answer guidance based only on stated facts.',

@@ -1,5 +1,13 @@
 # truhyre Progress
 
+## 2026-12-24 — Reworked Briefcase to match supplied source workflow
+
+- Reworked the integrated `/briefcase` page against the supplied `C:\Users\krist\Downloads\index.html` reference instead of the earlier generic approximation.
+- Added structured guidebook support for role level/domain/industry, boolean search strings, role learning, glossary entries, interview questions, objection handling, screening checklist, scorecard criteria and quiz data.
+- Updated the secured Groq guidebook prompt to request fact-preserving structured JSON; local fallback remains available and explicitly avoids inventing missing facts.
+- Kept the supplied seven-tool workflow inside truhyre: JD, Guidebook, CV Match, Candidate Profile, Ask the Guidebook, LinkedIn Post and Recruiter Quiz.
+- Verification: frontend 121 tests passed, backend 215 tests passed, lint passed and production build passed.
+
 ## 2026-12-24 — Scoped data recovery
 
 - Dashboard, Clients, Roles, Candidates and Reports data errors now expose a scoped retry action backed by the existing refresh function.

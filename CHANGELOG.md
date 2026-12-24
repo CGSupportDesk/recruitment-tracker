@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — Briefcase workflow alignment
+
+- Reworked the integrated HR Briefcase to mirror the supplied standalone reference workflow.
+- Added structured AI guidebook parsing and rendering for role learning, glossary, objections, interviews, screening, scorecard and quiz content.
+- Kept AI credentials server-side and fact-preserving fallback behavior intact.
+
 ## 2026-12-24 — Scoped data recovery
 
 - Added a `Retry loading data` action to route-level aggregate-data error states so temporary API failures can recover without a full page reload or logout.

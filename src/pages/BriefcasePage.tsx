@@ -35,16 +35,45 @@ type Props = {
 type Guide = {
   role: string;
   summary: string;
+  roleLevel?: string;
+  domain?: string;
+  industry?: string;
   primary: string[];
   secondary: string[];
   optional: string[];
   titles: string[];
+  booleanStrings?: string[];
   glossary: string[];
   questions: string[];
+  questionTypes?: string[];
+  objections?: string[];
   redFlags: string[];
   checklist: string[];
+  learning?: string[];
+  scorecard?: string[];
+  quiz?: Array<{ question: string; options: string[]; correct: number; explanation: string }>;
 };
 type ProfileData = Record<string, string | boolean>;
+type ParsedGuide = {
+  roleTitle?: string;
+  roleLevel?: string;
+  domain?: string;
+  industry?: string;
+  summary?: string;
+  primarySkills?: unknown;
+  secondarySkills?: unknown;
+  optionalSkills?: unknown;
+  titleVariants?: unknown;
+  booleanStrings?: unknown;
+  techGlossary?: unknown;
+  interviewQuestions?: unknown;
+  objectionHandling?: unknown;
+  redFlags?: unknown;
+  screeningChecklist?: unknown;
+  scorecardCriteria?: unknown;
+  roleLearning?: { dayToDay?: string; teamFit?: string };
+  quiz?: unknown;
+};
 
 const storageKey = (id: string) => `truhyre-briefcase:${id}`;
 const tabs: Array<{ id: Tool; label: string; icon: string }> = [
@@ -116,6 +145,7 @@ function uniqueTerms(text: string) {
   });
 }
 function makeGuide(jd: string, ai: string): Guide {
+  const parsed = parseGuideJson(ai);
   const lines = jd
     .split(/\n|[.!?]/)
     .map((x) => x.trim())
@@ -128,26 +158,42 @@ function makeGuide(jd: string, ai: string): Guide {
       ),
     ) || "Role from supplied job description";
   return {
-    role: role.slice(0, 90),
+    role: String(parsed?.roleTitle || role).slice(0, 90),
+    roleLevel: String(parsed?.roleLevel || ""),
+    domain: String(parsed?.domain || ""),
+    industry: String(parsed?.industry || ""),
     summary:
-      lines.slice(0, 3).join(". ") ||
+      String(parsed?.summary || lines.slice(0, 3).join(". ")) ||
       "Confirm the role scope with the hiring manager.",
-    primary: terms.slice(0, 5).length
+    primary: arrayOfStrings(parsed?.primarySkills).length
+      ? arrayOfStrings(parsed?.primarySkills)
+      : terms.slice(0, 5).length
       ? terms.slice(0, 5)
       : [
           "Role-specific experience",
           "Relevant domain knowledge",
           "Clear evidence of ownership",
         ],
-    secondary: terms.slice(5).length
+    secondary: arrayOfStrings(parsed?.secondarySkills).length
+      ? arrayOfStrings(parsed?.secondarySkills)
+      : terms.slice(5).length
       ? terms.slice(5)
       : ["Communication", "Stakeholder management", "Problem solving"],
-    optional: [
-      "Certifications mentioned in the JD",
-      "Relevant industry exposure",
-    ],
-    titles: [role, `${role} - Senior`, `${role} Specialist`],
-    glossary: terms.length
+    optional: arrayOfStrings(parsed?.optionalSkills).length
+      ? arrayOfStrings(parsed?.optionalSkills)
+      : ["Certifications mentioned in the JD", "Relevant industry exposure"],
+    titles: arrayOfStrings(parsed?.titleVariants).length
+      ? arrayOfStrings(parsed?.titleVariants)
+      : [role, `${role} - Senior`, `${role} Specialist`],
+    booleanStrings: arrayOfBooleanStrings(parsed?.booleanStrings).length
+      ? arrayOfBooleanStrings(parsed?.booleanStrings)
+      : [
+          `(${terms.slice(0, 3).join(" OR ") || "relevant skills"}) AND ("${role}")`,
+          `("${role}" OR "${role} Specialist") AND (${terms.slice(0, 2).join(" OR ") || "experience"})`,
+        ],
+    glossary: arrayOfGlossary(parsed?.techGlossary).length
+      ? arrayOfGlossary(parsed?.techGlossary).map((item) => `${item.term}: ${item.definition}`)
+      : terms.length
       ? terms.map(
           (term) =>
             `${term}: Confirm the candidate can explain their hands-on use and measurable outcome.`,
@@ -155,17 +201,21 @@ function makeGuide(jd: string, ai: string): Guide {
       : [
           "No technical terms were confidently detected — confirm the stack with the hiring manager.",
         ],
-    questions: [
+    questions: arrayOfQuestions(parsed?.interviewQuestions).length
+      ? arrayOfQuestions(parsed?.interviewQuestions).map((item) => item.question)
+      : [
       "Walk me through a project most similar to this role.",
       "Which requirement in this JD have you used most recently?",
       "What was your personal contribution and measurable outcome?",
     ],
-    redFlags: [
+    questionTypes: arrayOfQuestions(parsed?.interviewQuestions).map((item) => item.type),
+    objections: arrayOfObjections(parsed?.objectionHandling).map((item) => `${item.candidateSays} → ${item.hrResponse}`),
+    redFlags: arrayOfStrings(parsed?.redFlags).length ? arrayOfStrings(parsed?.redFlags) : [
       "Cannot explain personal contribution",
       "Responsibilities are stated without evidence",
       "Required skill or availability remains unconfirmed",
     ],
-    checklist: [
+    checklist: arrayOfStrings(parsed?.screeningChecklist).length ? arrayOfStrings(parsed?.screeningChecklist) : [
       "Confirm current location and work preference",
       "Confirm notice period and compensation expectations",
       "Ask for a specific example for each must-have skill",
@@ -173,7 +223,58 @@ function makeGuide(jd: string, ai: string): Guide {
         ? "AI brief generated — review the source response below."
         : "AI response pending — use confirmed JD facts only.",
     ],
+    learning: [parsed?.roleLearning?.dayToDay, parsed?.roleLearning?.teamFit]
+      .filter((item): item is string => typeof item === "string" && item.trim().length > 0),
+    scorecard: arrayOfStrings(parsed?.scorecardCriteria),
+    quiz: arrayOfQuiz(parsed?.quiz),
   };
+}
+
+function arrayOfStrings(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string" && item.trim().length > 0) : [];
+}
+function arrayOfBooleanStrings(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((item) => {
+    if (typeof item === "string" && item.trim()) return [item];
+    if (item && typeof item === "object" && "string" in item && typeof item.string === "string") return [item.string];
+    return [];
+  });
+}
+function arrayOfQuiz(value: unknown): Array<{ question: string; options: string[]; correct: number; explanation: string }> {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is { question: string; options: unknown; correct: unknown; explanation: unknown } => Boolean(item && typeof item === "object" && "question" in item && typeof item.question === "string"))
+    .map((item) => ({
+      question: item.question,
+      options: arrayOfStrings(item.options),
+      correct: typeof item.correct === "number" ? item.correct : 0,
+      explanation: typeof item.explanation === "string" ? item.explanation : "Review the JD evidence before deciding.",
+    }));
+}
+function arrayOfQuestions(value: unknown): Array<{ question: string; type: string }> {
+  return Array.isArray(value) ? value.filter((item): item is { question: string; type: string } => Boolean(item && typeof item.question === "string")).map((item) => ({ question: item.question, type: typeof item.type === "string" ? item.type : "question" })) : [];
+}
+function arrayOfObjections(value: unknown): Array<{ candidateSays: string; hrResponse: string }> {
+  return Array.isArray(value) ? value.filter((item): item is { candidateSays: string; hrResponse: string } => Boolean(item && typeof item.candidateSays === "string" && typeof item.hrResponse === "string")) : [];
+}
+function arrayOfGlossary(value: unknown): Array<{ term: string; definition: string }> {
+  return Array.isArray(value) ? value.filter((item): item is { term: string; definition: string } => Boolean(item && typeof item.term === "string" && typeof item.definition === "string")) : [];
+}
+function parseGuideJson(text: string): ParsedGuide | null {
+  const cleaned = text.replace(/```json\s*/gi, "").replace(/```/g, "").trim();
+  try {
+    const parsed = JSON.parse(cleaned);
+    return parsed && typeof parsed === "object" ? parsed : null;
+  } catch {
+    const match = cleaned.match(/\{[\s\S]*\}/);
+    if (!match) return null;
+    try {
+      const parsed = JSON.parse(match[0]);
+      return parsed && typeof parsed === "object" ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
 }
 function parseScore(text: string, jd: string) {
   const terms = uniqueTerms(jd);
@@ -263,16 +364,19 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
     const result = await ai("guidebook", jd);
     if (!result) return;
     setAiResult(result);
-    setGuide(makeGuide(jd, result));
+    const nextGuide = makeGuide(jd, result);
+    setGuide(nextGuide);
     const post = await ai("linkedin_post", jd);
     if (post) setLinkedin(post);
     const q = await ai("recruiter_quiz", jd);
     if (q)
       setQuiz(
-        q
-          .split(/\n+/)
-          .filter((line) => /^\d+[.)]/.test(line))
-          .slice(0, 5),
+        nextGuide.quiz?.length
+          ? nextGuide.quiz.map((item) => item.question)
+          : q
+              .split(/\n+/)
+              .filter((line) => /^\d+[.)]/.test(line))
+              .slice(0, 5),
       );
     setTool("guide");
   }
@@ -485,11 +589,12 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
                 <div>
                   <div className="briefcase-role">{guide.role}</div>
                   <div className="briefcase-role-sub">
-                    Closing Gap · Recruiter guidebook
+                    {[guide.domain, guide.industry].filter(Boolean).join(" · ") || "Closing Gap · Recruiter guidebook"}
                   </div>
-                  <span className="briefcase-chip">
-                    AI-assisted · review before use
-                  </span>
+                  <div className="briefcase-chip-row">
+                    {guide.roleLevel && <span className="briefcase-chip">{guide.roleLevel}</span>}
+                    <span className="briefcase-chip">AI-assisted · review before use</span>
+                  </div>
                 </div>
                 <button
                   className="briefcase-ghost"
@@ -514,11 +619,12 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
               />
               <GuideList
                 title="🔗 LinkedIn boolean search strings"
-                items={[
-                  `(${guide.primary.join(" OR ")}) AND ("${guide.role}")`,
-                  `("${guide.role}" OR "${guide.titles[1]}")`,
-                ]}
+                items={guide.booleanStrings || []}
                 copyItems
+              />
+              <GuideList
+                title="🧭 Role learning — understand this role deeply"
+                items={guide.learning?.length ? guide.learning : [guide.summary, "Listen for specific examples, measurable outcomes and the candidate’s own contribution."]}
               />
               <GuideList
                 title="📚 Tech glossary — every term from the JD explained"
@@ -541,6 +647,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
                 items={guide.questions}
                 numbered
               />
+              {guide.objections?.length ? <GuideList title="💬 Objection handling" items={guide.objections} /> : null}
               <div className="briefcase-grid-2">
                 <GuideList
                   title="🚩 Red flags to watch for"
@@ -554,12 +661,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
               </div>
               <GuideList
                 title="📊 Candidate scorecard"
-                items={[
-                  "Relevant experience",
-                  "Primary skills coverage",
-                  "Communication and ownership",
-                  "Availability and compensation fit",
-                ]}
+                items={guide.scorecard?.length ? guide.scorecard : ["Relevant experience", "Primary skills coverage", "Communication and ownership", "Availability and compensation fit"]}
                 scorecard
               />
               {aiResult && (
