@@ -1023,20 +1023,19 @@ async def search_candidates(query: str | None = Query(default=None, max_length=2
                 Candidate.availability_status, Candidate.created_at,
             ),
         )
-        statement = restrict_candidate_scope(candidate_search_query(query, role_filter, skill, min_experience, limit=page_size, offset=offset, text_only=text_only).options(*search_options), claims)
-        # Return the total from the same filtered relation as the page. This avoids
-        # a second full count scan for every search while keeping pagination exact.
-        statement = statement.add_columns(func.count().over().label('search_total'))
+        # Fetch one extra row so pagination can be decided without forcing
+        # PostgreSQL to count the entire filtered relation for every page.
+        fetch_limit = page_size + 1
+        statement = restrict_candidate_scope(candidate_search_query(query, role_filter, skill, min_experience, limit=fetch_limit, offset=offset, text_only=text_only).options(*search_options), claims)
         rows = (await db.execute(statement)).all()
         if not rows and text_only:
             # Preserve partial-name/structured-field search when full-text
             # tokenization finds no match, without penalizing normal searches.
-            fallback = restrict_candidate_scope(candidate_search_query(query, role_filter, skill, min_experience, limit=page_size, offset=offset, text_only=False).options(*search_options), claims)
-            fallback = fallback.add_columns(func.count().over().label('search_total'))
+            fallback = restrict_candidate_scope(candidate_search_query(query, role_filter, skill, min_experience, limit=fetch_limit, offset=offset, text_only=False).options(*search_options), claims)
             rows = (await db.execute(fallback)).all()
-        items = [row[0] for row in rows]
-        total = int(rows[0][1] or 0) if rows else 0
-        response = SearchResponse(items=[profile_response(item) for item in items], total=total, page=page, page_size=page_size)
+        has_more = len(rows) > page_size
+        items = [row[0] for row in rows[:page_size]]
+        response = SearchResponse(items=[profile_response(item) for item in items], page=page, page_size=page_size, has_more=has_more)
         _candidate_search_cache[cache_key] = (monotonic(), response)
         if len(_candidate_search_cache) > 256:
             oldest_key = min(_candidate_search_cache, key=lambda key: _candidate_search_cache[key][0])

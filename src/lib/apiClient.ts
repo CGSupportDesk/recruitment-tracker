@@ -442,7 +442,7 @@ export async function searchOracleCandidates(params: { query?: string; role_id?:
     if (params.min_experience) search.set('min_experience', params.min_experience);
     if (params.page) search.set('page', String(params.page));
     if (params.page_size) search.set('page_size', String(params.page_size));
-    return apiFetch<{ items: OracleCandidateProfile[]; total: number; page: number; page_size: number }>(`/api/data?${search.toString()}`);
+    return apiFetch<{ items: OracleCandidateProfile[]; total: number | null; page: number; page_size: number; has_more?: boolean }>(`/api/data?${search.toString()}`);
   }
   const search = new URLSearchParams();
   if (params.query) search.set('query', params.query);
@@ -451,7 +451,7 @@ export async function searchOracleCandidates(params: { query?: string; role_id?:
   if (params.min_experience) search.set('min_experience', params.min_experience);
   if (params.page) search.set('page', String(params.page));
   if (params.page_size) search.set('page_size', String(params.page_size));
-  return apiFetch<{ items: OracleCandidateProfile[]; total: number; page: number; page_size: number }>(`/api/v1/candidates/search?${search.toString()}`);
+  return apiFetch<{ items: OracleCandidateProfile[]; total: number | null; page: number; page_size: number; has_more?: boolean }>(`/api/v1/candidates/search?${search.toString()}`);
 }
 
 export async function fetchOracleCandidateHistory(candidateId: string) {

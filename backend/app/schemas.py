@@ -84,9 +84,13 @@ class ManualApplicationCreate(BaseModel):
 
 class SearchResponse(BaseModel):
     items: list[CandidateProfileResponse]
-    total: int
+    # Oracle search is optimized for fast page retrieval and reports whether a
+    # following page exists instead of forcing an exact full-result count on
+    # every request. Continuity mode may still provide an exact total.
+    total: int | None = None
     page: int = 1
     page_size: int = 25
+    has_more: bool = False
 
 
 class RoleCreate(BaseModel):
