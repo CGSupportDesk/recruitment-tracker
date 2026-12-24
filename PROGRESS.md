@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 2026-12-25 — Refreshed QA baseline documentation
+
+- Active QA documentation now reflects the current 219 backend / 121 frontend test baseline; older historical entries remain traceable.
+
 ## 2026-12-25 — CI verified after brand-guard fix
 
 - The first CI run correctly caught a Windows/Linux path-handling defect in the new visual guard; it was fixed and locally rechecked.
@@ -101,7 +105,7 @@
 
 ## 2026-12-24 — Reconciled release evidence
 
-- Updated `TEST_PLAN.md`, `TASKS.md` and `PROJECT_MASTER_PLAN.md` to reflect the current 121 frontend / 215 backend test baseline, completed restore rehearsal and self-verifying local backup timer.
+- Updated `TEST_PLAN.md`, `TASKS.md` and `PROJECT_MASTER_PLAN.md` to reflect the current 121 frontend / 219 backend test baseline, completed restore rehearsal and self-verifying local backup timer.
 - Kept unresolved release gates explicit: off-host backup storage, controlled legacy cutover/staff parity, search performance target on the one-OCPU VM, authenticated cross-browser QA and commercial Vercel eligibility.
 - Security checks passed: `npm audit --audit-level=high` found 0 vulnerabilities and `pip-audit -r backend/requirements-dev.txt` found no known vulnerabilities.
 

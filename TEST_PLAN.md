@@ -3,7 +3,7 @@
 ## AI endpoint failure containment QA
 
 - API regression forces an unexpected provider exception on `/api/v1/ai/assist` and verifies HTTP 200 with `provider: local-fallback` rather than an unhandled 500.
-- Complete backend suite: 215 tests passed; `python -m compileall -q backend/app backend/scripts` passed; `git diff --check` passed.
+- Complete backend suite: 219 tests passed; `python -m compileall -q backend/app backend/scripts` passed; `git diff --check` passed.
 
 ## Briefcase live QA repair
 
@@ -21,9 +21,9 @@
 
 ## Current checks
 
-- Latest backend run: 215 tests passed, including bounded readiness probes for slow PostgreSQL, migration-ledger and Redis dependencies, role-history referential integrity, staff attendance/history integrity, invalid task/communication reference validation, duplicate-username edit protection, full Admin user-edit coverage and production-image asset checks.
+- Latest backend run: 219 tests passed, including bounded readiness probes for slow PostgreSQL, migration-ledger and Redis dependencies, role-history referential integrity, staff attendance/history integrity, invalid task/communication reference validation, duplicate-username edit protection, full Admin user-edit coverage and production-image asset checks.
 - Latest frontend run: 25 test files / 121 tests passed, including protected Oracle resume download from the candidate queue.
-- Latest full regression run: 215 backend tests and 121 frontend tests passed; application queue default and paginated paths, bounded candidate search filters, enrolled-name user validation, Admin full user edit/password/delete workflow, Oracle user mutation path contract, staff ownership/attendance deletion protection, role/client/core ownership/client-reference/staff-history/role-history foreign-key migrations, client and role history deletion protection, candidate/client/role reference validation for tasks and communications, Candidates screen, Client Submissions, Placements pagination, Clients, Roles/matching, App route authorization, accessible auth/admin feedback, session-scoped token storage, resume reprocessing integrity, duplicate resume upload races, completed-extraction career application timing, application assignment transitions, task context authorization, serialized migration execution, production-image asset checks and Daily HR Command Centre workflow contracts are covered.
+- Latest full regression run: 219 backend tests and 121 frontend tests passed; application queue default and paginated paths, bounded candidate search filters, enrolled-name user validation, Admin full user edit/password/delete workflow, Oracle user mutation path contract, staff ownership/attendance deletion protection, role/client/core ownership/client-reference/staff-history/role-history foreign-key migrations, client and role history deletion protection, candidate/client/role reference validation for tasks and communications, Candidates screen, Client Submissions, Placements pagination, Clients, Roles/matching, App route authorization, accessible auth/admin feedback, session-scoped token storage, resume reprocessing integrity, duplicate resume upload races, completed-extraction career application timing, application assignment transitions, task context authorization, serialized migration execution, production-image asset checks and Daily HR Command Centre workflow contracts are covered.
 - Authenticated production browser QA now covers Admin login/dashboard/Resume DB/Settings, HR Lead dashboard plus admin-route redirection, and HR Executive My Day plus client-route redirection. Full career-to-candidate and mutation-heavy workflow traversal remains a separate staging-safe exercise.
 - Integrated Work Hub smoke passed in production: all seven tools render, Quick Capture accepts a note, and AI Polish fails closed to the labeled local fallback when the external Groq provider rejects Oracle egress.
 - Public careers smoke passed after a transient browser-protection challenge: Hostinger returned the careers shell, 27 open roles rendered, search filtering and role-details expansion worked, and the application form exposed its required controls without submitting test data.
@@ -38,7 +38,7 @@
 - `npm audit --omit=dev --audit-level=moderate`: zero frontend production dependency vulnerabilities reported. `python -m pip_audit -r backend/requirements.txt`: no known Python vulnerabilities reported.
 - `python -m compileall -q backend/app backend/scripts`
 - `python backend/scripts/apply_migrations.py --help`
-- `pytest backend/tests` (215 passing; includes all listed API, authorization, extraction, storage, migration and operational guard coverage, plus migrations 019–021 client-reference, staff-history and role-history orphan preflights, deletion-integrity protection, task/communication reference validation, Admin username-edit uniqueness and production-image script inclusion)
+- `pytest backend/tests` (219 passing; includes all listed API, authorization, extraction, storage, migration and operational guard coverage, plus migrations 019–021 client-reference, staff-history and role-history orphan preflights, deletion-integrity protection, task/communication reference validation, Admin username-edit uniqueness and production-image script inclusion)
 - `git diff --check`
 - `powershell -ExecutionPolicy Bypass -File infra/verify-hosted-endpoints.ps1` (read-only DNS/TLS/API preflight; currently expected to fail until the two missing DNS records exist)
 - GitHub Actions run `50607845622` passed both backend and frontend jobs on commit `39a670a`; frontend CI now runs on Node 22.
@@ -108,6 +108,6 @@ These checks are also defined in `.github/workflows/ci.yml` and run on pushes an
 - Responsive smoke at mobile, tablet and desktop widths.
 - Keyboard navigation and accessible labels for all critical forms.
 - Attendance and client-submission controls have explicit accessible names; authenticated keyboard traversal remains part of staging E2E QA.
-- Presence, resume, careers and matching QA: frontend lint, production build, and 121 frontend tests pass; backend suite passes 215 tests. PDF/DOCX profile extraction, missing-field warnings, continuity search/edit/retry, career-application linking and explainable resume matching have regression coverage; hosted endpoint and protected preview smoke checks are recorded above.
+- Presence, resume, careers and matching QA: frontend lint, production build, and 121 frontend tests pass; backend suite passes 219 tests. PDF/DOCX profile extraction, missing-field warnings, continuity search/edit/retry, career-application linking and explainable resume matching have regression coverage; hosted endpoint and protected preview smoke checks are recorded above.
 - Presence live smoke: Vercel bundle contains the interaction-aware heartbeat; inactive and active heartbeat semantics were verified against the authenticated hosted API.
 - Mobile smoke: authenticated dashboard rendered at 390×844 with role navigation, charts, numeric summaries and recruitment metrics visible; the live Work Hub also rendered all seven tools and quick-note controls at that viewport. Full mutation-heavy workflow coverage remains pending.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 — Refreshed QA baseline documentation
+
+- Updated active test-plan references from the earlier 215-test backend baseline to the current verified 219-test baseline.
+- Historical entries remain unchanged for traceability.
+
 ## 2026-12-25 — Fixed Linux CI brand-guard portability
 
 - Normalized source paths in `check-brand-consistency.mjs` so the intentional CSS compatibility aliases are handled consistently on Windows and Linux.
