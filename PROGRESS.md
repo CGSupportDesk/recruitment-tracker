@@ -14,6 +14,12 @@
 - Five warm repeated searches completed in 291–437 ms; the first request after idle took about 1.9 seconds, confirming the remaining performance item is cold-start contention rather than a broken resume database.
 - The aggregate queue audit found two failed DOCX extractions; both were requeued through the Admin API and completed on the first worker pass. One correctly carries a filename-inferred-name review warning; neither remains failed.
 
+## 2026-12-24 — Restored live paginated recruiter lists during Vercel quota window
+
+- Production browser QA found the older live bundle was sending malformed Oracle list URLs, leaving the Candidates page empty despite 44 visible candidates.
+- The frontend query builder fix is committed as `861bc9e`; until Vercel can deploy it, Oracle now provides authenticated compatibility routes for the four known malformed list paths.
+- Deployed Oracle commit `10e5694`; live malformed application, submission, placement and communication URLs all return HTTP 200, and the Candidates page now renders real rows with no empty-state error.
+
 ## 2026-12-25 — Completed live visual and authenticated smoke sweep
 
 - Chromium production smoke authenticated as Admin and verified the dashboard, labeled chart values, Smart Resume Database live records, protected PDF preview dialog, Clients table/detail view and direct route navigation.
