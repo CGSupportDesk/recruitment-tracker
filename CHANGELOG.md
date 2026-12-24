@@ -5,6 +5,7 @@
 - Standardized shared shell, navigation, buttons, table headers, icon tiles and Briefcase structural gradients around the truhyre brand palette.
 - Normalized legacy blue/violet/fuchsia/sky/orange/teal utility accents to brand red; retained green and amber only for semantic success and warning states.
 - Standardized dashboard chart series colors and replaced Briefcase emoji icons with Lucide icons.
+- Removed remaining blue/violet role-dashboard and status-badge source accents; normalized ring and dark-text variants.
 
 ## 2026-12-24 — Briefcase workflow alignment
 

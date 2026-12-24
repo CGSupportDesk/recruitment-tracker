@@ -45,12 +45,12 @@ function Metric({
   tone?: MetricTone;
 }) {
   const tones: Record<MetricTone, string> = {
-    sky: "from-sky-50 via-white to-cyan-50 border-sky-100 text-sky-700",
+    sky: "from-brand-50 via-white to-brand-50 border-brand-100 text-brand-700",
     violet:
-      "from-violet-50 via-white to-fuchsia-50 border-violet-100 text-violet-700",
+      "from-brand-50 via-white to-brand-50 border-brand-100 text-brand-700",
     amber:
-      "from-amber-50 via-white to-orange-50 border-amber-100 text-amber-700",
-    teal: "from-emerald-50 via-white to-teal-50 border-emerald-100 text-emerald-700",
+      "from-amber-50 via-white to-amber-50 border-amber-100 text-amber-700",
+    teal: "from-emerald-50 via-white to-emerald-50 border-emerald-100 text-emerald-700",
   };
   return (
     <div
@@ -132,7 +132,7 @@ function ExecutiveDashboard({ profile, roles, candidates }: Props) {
   return (
     <div className="grid gap-6">
       <section>
-        <p className="label text-sky-700">My Day</p>
+        <p className="label text-brand-700">My Day</p>
         <h2 className="mt-2 text-2xl font-semibold">
           Good morning, {profile.full_name || profile.username}
         </h2>
@@ -180,7 +180,7 @@ function ExecutiveDashboard({ profile, roles, candidates }: Props) {
       </section>
       <section className="grid gap-6 xl:grid-cols-2">
         <div className="glass-panel overflow-hidden">
-          <div className="border-b border-sky-100 bg-gradient-to-r from-sky-50 to-white p-5 font-semibold text-sky-950">
+          <div className="border-b border-brand-100 bg-gradient-to-r from-brand-50 to-white p-5 font-semibold text-brand-900">
             Today’s priorities
           </div>
           {centre.tasks.length ? (
@@ -215,7 +215,7 @@ function ExecutiveDashboard({ profile, roles, candidates }: Props) {
           )}
         </div>
         <div className="glass-panel overflow-hidden">
-          <div className="border-b border-violet-100 bg-gradient-to-r from-violet-50 to-white p-5 font-semibold text-violet-950">
+          <div className="border-b border-brand-100 bg-gradient-to-r from-brand-50 to-white p-5 font-semibold text-brand-900">
             Interviews today
           </div>
           {centre.scheduled_interviews.length ? (
@@ -232,7 +232,7 @@ function ExecutiveDashboard({ profile, roles, candidates }: Props) {
                     {interview.status}
                   </div>
                 </div>
-                <span className="rounded-full bg-violet-50 px-2 py-1 text-xs font-semibold text-violet-700">
+                <span className="rounded-full bg-brand-50 px-2 py-1 text-xs font-semibold text-brand-700">
                   {interview.interview_date}
                 </span>
               </div>
@@ -432,7 +432,7 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
         </div>
       )}
       <section>
-        <p className="label text-violet-700">Team Command Centre</p>
+        <p className="label text-brand-700">Team Command Centre</p>
         <h2 className="mt-2 text-2xl font-semibold">
           Lead today’s recruitment operation
         </h2>
@@ -472,7 +472,7 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
       </section>
       <section className="grid gap-6 xl:grid-cols-2">
         <div className="glass-panel overflow-hidden">
-          <div className="border-b border-violet-100 bg-gradient-to-r from-violet-50 to-white p-5 font-semibold text-violet-950">
+          <div className="border-b border-brand-100 bg-gradient-to-r from-brand-50 to-white p-5 font-semibold text-brand-900">
             Team workload
           </div>
           {workload.length ? (
@@ -487,7 +487,7 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
                     {member.role === "hr_lead" ? "HR Lead" : "HR Executive"}
                   </div>
                 </div>
-                <span className="rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700">
+                <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
                   {member.count} active
                 </span>
               </div>
@@ -524,7 +524,7 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
         </div>
       </section>
       <section className="glass-panel overflow-hidden">
-        <div className="border-b border-sky-100 bg-gradient-to-r from-sky-50 to-white p-5 font-semibold text-sky-950">
+        <div className="border-b border-brand-100 bg-gradient-to-r from-brand-50 to-white p-5 font-semibold text-brand-900">
           Create team task
         </div>
         <div className="p-5">
@@ -571,7 +571,7 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
         </div>
       </section>
       <section className="glass-panel overflow-hidden">
-        <div className="border-b border-sky-100 bg-gradient-to-r from-sky-50 to-white p-5 font-semibold text-sky-950">
+        <div className="border-b border-brand-100 bg-gradient-to-r from-brand-50 to-white p-5 font-semibold text-brand-900">
           Team task queue
         </div>
         {teamTasks.length ? (

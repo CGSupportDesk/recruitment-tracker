@@ -7,6 +7,7 @@
 - Replaced Briefcase emoji navigation/section icons with the shared Lucide icon set.
 - Added compatibility aliases so older page-level accent utilities resolve to brand red while semantic green success and amber warning states remain meaningful.
 - Verification: lint, production build and 121 frontend tests passed.
+- Replaced remaining blue/violet status-badge and role-dashboard source classes with brand tokens and normalized ring/dark-text variants.
 
 ## 2026-12-24 — Reworked Briefcase to match supplied source workflow
 

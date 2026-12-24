@@ -136,7 +136,9 @@ textarea {
 .bg-fuchsia-50,.bg-violet-50,.bg-indigo-50,.bg-sky-50,.bg-cyan-50,.bg-pink-50 { background-color: var(--color-brand-50) !important; }
 .text-fuchsia-700,.text-violet-700,.text-indigo-700,.text-sky-700,.text-cyan-700,.text-pink-700 { color: var(--color-brand-700) !important; }
 .text-fuchsia-600,.text-violet-600,.text-indigo-600,.text-sky-600,.text-cyan-600,.text-pink-600 { color: var(--color-brand-600) !important; }
+.text-fuchsia-950,.text-violet-950,.text-indigo-950,.text-sky-950,.text-cyan-950,.text-pink-950 { color: var(--color-brand-900) !important; }
 .border-fuchsia-100,.border-violet-100,.border-indigo-100,.border-sky-100,.border-cyan-100,.border-pink-100 { border-color: var(--color-brand-100) !important; }
+.ring-fuchsia-100,.ring-violet-100,.ring-indigo-100,.ring-sky-100,.ring-cyan-100,.ring-pink-100 { --tw-ring-color: var(--color-brand-100) !important; }
 .from-orange-50,.to-orange-50,.from-teal-50,.to-teal-50 { --tw-gradient-from: var(--color-brand-50) var(--tw-gradient-from-position); --tw-gradient-to: rgb(255 241 241 / 0) var(--tw-gradient-to-position); }
 .bg-orange-50,.bg-teal-50 { background-color: var(--color-brand-50) !important; }
 .text-orange-600,.text-orange-700,.text-teal-600,.text-teal-700 { color: var(--color-brand-700) !important; }
