@@ -8,13 +8,13 @@ from .config import get_settings
 @lru_cache
 def session_factory() -> async_sessionmaker[AsyncSession]:
     # Oracle Always Free's 512 MiB guest cannot safely sustain the default
-    # 10+10 asyncpg connection burst. Keep a small bounded pool so concurrent
+    # 10+10 asyncpg connection burst. Keep a bounded pool so concurrent
     # HR requests queue briefly instead of creating swap pressure and starving
     # PostgreSQL during cold starts.
     engine = create_async_engine(
         get_settings().database_url,
         pool_pre_ping=True,
-        pool_size=4,
+        pool_size=6,
         max_overflow=2,
         pool_timeout=15,
     )
