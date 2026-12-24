@@ -7,6 +7,12 @@
 - Hardened the batch endpoint to reject duplicate team members, validate all leave remarks before mutation and write an audit event for every saved attendance record.
 - Full backend suite passes 222 tests; compileall and diff checks pass.
 
+## 2026-12-24 — Rechecked Oracle resume processing and indexed search
+
+- Oracle API, Celery resume worker and backup timer are active; the private resume volume contains 5,537 files using 1.5 GB.
+- Live Admin search returned five complete candidate profiles for both an unfiltered page and an `engineer` query, with pagination continuing through `has_more`.
+- Five warm repeated searches completed in 291–437 ms; the first request after idle took about 1.9 seconds, confirming the remaining performance item is cold-start contention rather than a broken resume database.
+
 ## 2026-12-25 — Completed live visual and authenticated smoke sweep
 
 - Chromium production smoke authenticated as Admin and verified the dashboard, labeled chart values, Smart Resume Database live records, protected PDF preview dialog, Clients table/detail view and direct route navigation.
