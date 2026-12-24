@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-25 — CI verified after brand-guard fix
+
+- The first CI run correctly caught a Windows/Linux path-handling defect in the new visual guard; it was fixed and locally rechecked.
+- GitHub Actions run `51652988520` failed only at that guard; replacement run `51653144366` completed successfully for both frontend and backend on commit `88d6ebe`.
+
 ## 2026-12-25 — Dependency security recheck
 
 - Frontend dependency audit: 0 high-severity vulnerabilities.

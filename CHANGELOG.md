@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 — Fixed Linux CI brand-guard portability
+
+- Normalized source paths in `check-brand-consistency.mjs` so the intentional CSS compatibility aliases are handled consistently on Windows and Linux.
+- GitHub Actions run `51653144366` passed both frontend and backend jobs on commit `88d6ebe`.
+
 ## 2026-12-25 — Dependency security recheck
 
 - `npm audit --audit-level=high` reports zero vulnerabilities.
