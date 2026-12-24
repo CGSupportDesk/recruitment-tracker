@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-25 — Added CI shell-safety gate
+
+- GitHub Actions now runs `bash -n infra/*.sh`, covering the backup, restore, deployment and OCI off-host upload scripts on every push and pull request.
+- The local shell-syntax gate passes for all infrastructure scripts; no infrastructure resources were changed.
+
 ## 2026-12-25 — Verified current Vercel production bundle
 
 - The authoritative Vercel project is Ready and Production (Current) at deployment `recruitment-tracker-hwgknt548-cgs-upport-desk-s-projects.vercel.app`.
