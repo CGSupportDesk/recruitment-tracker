@@ -41,9 +41,10 @@
 
 - Severity: High for live cutover
 - Status: IN PROGRESS — Oracle deployment and hosted frontend cutover are healthy; final legacy retirement remains
+- Current verified state (24 Dec 2026): the existing VM is responsive again; Oracle checkout is `6239a07`, `truhyre-api` and `truhyre-worker` are active, and local `/ready` returns database, migrations, Redis and resume-storage `ok`. The older timeout/freeze entries below are historical recovery attempts, not the current service state.
 - Affected areas: Hostinger careers hosting, Oracle VM, DNS, TLS and Vercel custom domain.
 - Evidence update: the approved Oracle VM exists at `129.203.56.175` on the Always Free micro shape and the API is healthy at `https://api.theclosinggap.net`. The Hostinger careers portal and Vercel internal alias both serve Oracle-routed bundles; live browser QA confirms the internal alias is on the current production build. The legacy Neon/Vercel API path remains only as a continuity path pending controlled retirement.
-- Latest evidence: Oracle console shows `ERR_CONNECTION_CLOSED` and SSH to `129.203.56.175:22` times out. The hosted continuity path now persists client submissions, communications and placements in Neon and serves applications through the existing Vercel function; this does not remove the Oracle source-of-truth/cutover requirement.
+- Historical recovery evidence: Oracle console previously showed `ERR_CONNECTION_CLOSED` and SSH to `129.203.56.175:22` timed out. The hosted continuity path persists client submissions, communications and placements in Neon and serves applications through the existing Vercel function; this does not remove the Oracle source-of-truth/cutover requirement.
 - Fresh recheck: on 23 Dec 2026, SSH to `129.203.56.175:22` again timed out during banner exchange. The Oracle console still reported `Stopping` after the authorized normal reboot; no deployment or package installation was attempted against the unresponsive guest.
 - Latest Oracle capacity check: the console offered `VM.Standard.A1.Flex` at 1 OCPU/6 GB and marked it Always Free-eligible, but its cost estimator displayed `$2.76/month` with the default 50 GB boot volume. Reducing the boot-volume field to 20 GB produced a validation error because the selected image requires at least 50 GB, while the estimator still displayed `$1.17/month`. The creation form was cancelled; the instances list confirms that only the original `truhyre-api` VM remains. Because the project is constrained to zero-cost resources, no paid plan, upgrade, new VM, termination, reboot, or data deletion was selected.
 - Fresh network recheck: TCP probing reached port 22, but SSH did not complete its protocol banner within 10 seconds. Ports 80, 443 and 5432 were not reachable, and `https://api.theclosinggap.net/ready` timed out. This is not sufficient evidence that the guest is healthy or safe to deploy to; the guarded native deployment path is prepared but has not been executed.
@@ -68,7 +69,7 @@
 
 - Severity: Medium for repository delivery
 - Status: RESOLVED for the current development branch
-- Evidence: `git push origin main` remains healthy through commit `c4c8d48`, including the latest Oracle migration, resume-processing fixes and integrated Work Hub. Vercel production now serves the same current source commit.
+- Evidence: `git push origin main` remains healthy through commit `6239a07`, including the latest Oracle migration, resume-processing fixes, integrated Work Hub and AI endpoint failure containment. Vercel production serves the current frontend build; Oracle is synchronized to the same backend commit.
 - Attempted: restored the repository push path and verified the resulting remote update.
 - Current note: GitHub transport is currently responsive and the remote branch contains the verified Oracle and frontend fixes. Oracle remains the API authority and Vercel serves the current internal frontend.
 - Next action: monitor CI and execute the guarded Oracle rollout after approved VM access is available.
