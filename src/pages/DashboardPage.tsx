@@ -29,9 +29,9 @@ type KpiTone = 'red' | 'violet' | 'amber';
 
 function KpiCard({ label, value, detail, icon: Icon, tone }: { label: string; value: string | number; detail: string; icon: typeof Users; tone: KpiTone }) {
   const tones: Record<KpiTone, string> = {
-    red: 'from-brand-800/95 via-brand-700/90 to-rose-700/90',
+    red: 'from-brand-800/95 via-brand-700/90 to-brand-600/90',
     violet: 'from-brand-900/95 via-brand-700/90 to-brand-500/90',
-    amber: 'from-brand-900/95 via-brand-800/90 to-amber-700/90',
+    amber: 'from-brand-900/95 via-brand-800/90 to-brand-600/90',
   };
   return (
     <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${tones[tone]} p-6 text-white shadow-lift backdrop-blur`}>
@@ -110,7 +110,7 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
     { label: 'Total Clients', value: clients.length, icon: Users, color: 'text-brand-600 bg-brand-50' },
     { label: 'Active Clients', value: clients.filter((client) => client.client_status === 'Active').length, icon: CheckCircle2, color: 'text-emerald-600 bg-emerald-50' },
     { label: 'Total Roles', value: roles.length, icon: BriefcaseBusiness, color: 'text-brand-600 bg-brand-50' },
-    { label: 'Selected Candidates', value: candidateCounts.selected, icon: Activity, color: 'text-amber-600 bg-amber-50' },
+    { label: 'Selected Candidates', value: candidateCounts.selected, icon: Activity, color: 'text-brand-600 bg-brand-50' },
   ];
 
   return (

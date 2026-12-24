@@ -49,8 +49,8 @@ function Metric({
     violet:
       "from-brand-50 via-white to-brand-50 border-brand-100 text-brand-700",
     amber:
-      "from-amber-50 via-white to-amber-50 border-amber-100 text-amber-700",
-    teal: "from-emerald-50 via-white to-emerald-50 border-emerald-100 text-emerald-700",
+      "from-brand-50 via-white to-brand-100 border-brand-100 text-brand-700",
+    teal: "from-brand-50 via-white to-brand-100 border-brand-100 text-brand-700",
   };
   return (
     <div
@@ -245,7 +245,7 @@ function ExecutiveDashboard({ profile, roles, candidates }: Props) {
         </div>
       </section>
       <section className="glass-panel overflow-hidden">
-        <div className="border-b border-emerald-100 bg-gradient-to-r from-emerald-50 to-white p-5 font-semibold text-emerald-950">
+        <div className="border-b border-brand-100 bg-gradient-to-r from-brand-50 to-white p-5 font-semibold text-brand-900">
           My candidate pipeline
         </div>
         {active.length ? (
@@ -499,7 +499,7 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
           )}
         </div>
         <div className="glass-panel overflow-hidden">
-          <div className="border-b border-amber-100 bg-gradient-to-r from-amber-50 to-white p-5 font-semibold text-amber-950">
+          <div className="border-b border-brand-100 bg-gradient-to-r from-brand-50 to-white p-5 font-semibold text-brand-900">
             Roles needing attention
           </div>
           {[...activeRoles]
@@ -616,7 +616,7 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
         )}
       </section>
       <section className="glass-panel overflow-hidden">
-        <div className="border-b border-amber-100 bg-gradient-to-r from-amber-50 to-white p-5 font-semibold text-amber-950">
+          <div className="border-b border-brand-100 bg-gradient-to-r from-brand-50 to-white p-5 font-semibold text-brand-900">
           Unassigned candidate queue
         </div>
         {unassigned.length ? (

@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-25 — Unified dashboard gradient palette
+
+- Dashboard KPI, secondary metric and role-dashboard panel gradients now use red/white brand tokens; semantic status badges remain amber/green/rose where meaning requires them.
+- Verified lint, 121 frontend tests, TypeScript/Vite build and whitespace checks. Production promotion remains pending the Vercel free quota reset.
+
 ## 2026-12-25 — Made Command Centre palette explicit
 
 - Command Centre decorative cards, interview accents and date gradient now use brand tokens directly rather than CSS-remapped sky/violet names.
