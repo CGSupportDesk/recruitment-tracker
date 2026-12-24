@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-24 — Briefcase live QA repair
+
+- Production browser QA initially exposed Oracle HTTP 500 responses for the new Briefcase AI modes. Root cause was confirmed in `journalctl`: the Oracle VM was still on an older `groq.py` supporting only note modes. The VM checkout is now fast-forwarded to `origin/main` (`7d1a835`) and `truhyre-api`/`truhyre-worker` were restarted; `/ready` reports database, migrations, Redis and resume storage healthy.
+- Live browser verification now shows Guidebook generation with the labeled local fallback, CV Match with an explainable 86% signal and missing communication gap, and zero browser console errors after the repair.
+- Local QA after profile/matcher corrections: Briefcase tests 4/4 passed, ESLint passed and production build passed.
+
 ## 2026-12-24 — Briefcase source rework
 
 - Rebuilt the integrated Work Hub from the supplied `C:\Users\krist\Downloads\index.html` Briefcase source rather than the prior simplified tool panel.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 — Briefcase live QA repair
+
+- Live QA found Oracle still running a pre-Briefcase backend checkout; synchronized the Oracle service to `main` while preserving its pre-existing operational changes in a recoverable git stash. Guidebook, CV match, LinkedIn, quiz and Guidebook Q&A modes now return the supported fallback/AI responses instead of HTTP 500.
+- Fixed Briefcase profile clearing so all fields, toggles and screening answers reset together.
+- Fixed whole-word skill detection so `java` is not falsely counted inside `javascript`.
+- Verified the deployed guidebook and CV-match flow in a real browser with a clean console after the Oracle service restart.
+
 ## 2026-12-24 — Briefcase rebuilt from supplied source
 
 - Reworked the integrated `/briefcase` module to follow the supplied `HR Briefcase — Closing Gap` source: seven source-aligned tabs for Job Description, Guidebook, CV Match, Candidate Profile, Ask the Guidebook, LinkedIn Post and Recruiter Quiz.

@@ -1,5 +1,11 @@
 # truhyre Test Plan
 
+## Briefcase live QA repair
+
+- Browser production smoke authenticated as Admin, opened Work Hub, generated a JD guidebook, opened CV Match, matched a sample CV and verified the explainable score/gap output.
+- Oracle endpoint trace and service journal were checked for the failed AI request; after backend synchronization and service restart the same browser flow completed with no console errors.
+- Regression coverage now includes complete candidate-profile clearing and whole-word skill matching (`java` does not match `javascript`).
+
 ## Briefcase source rework QA
 
 - `src/pages/BriefcasePage.test.tsx`: both AI note-polishing paths pass, including the provider-aware success/fallback messages.

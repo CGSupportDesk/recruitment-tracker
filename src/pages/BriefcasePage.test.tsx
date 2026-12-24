@@ -1,7 +1,13 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import '@testing-library/jest-dom/vitest';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { BriefcasePage } from './BriefcasePage';
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
+import "@testing-library/jest-dom/vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { BriefcasePage } from "./BriefcasePage";
 
 const api = vi.hoisted(() => ({
   createOracleCommunication: vi.fn(),
@@ -9,36 +15,103 @@ const api = vi.hoisted(() => ({
   requestAIAssist: vi.fn(),
 }));
 
-vi.mock('../lib/apiClient', () => api);
+vi.mock("../lib/apiClient", () => api);
 
-const profile = { id: 'user-1', username: 'executive', full_name: 'HR Executive', role: 'hr_executive' as const };
+const profile = {
+  id: "user-1",
+  username: "executive",
+  full_name: "HR Executive",
+  role: "hr_executive" as const,
+};
 
-describe('BriefcasePage', () => {
+describe("BriefcasePage", () => {
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();
     window.localStorage.clear();
   });
 
-  it('keeps note polishing usable and labels the deterministic fallback', async () => {
-    api.requestAIAssist.mockResolvedValue({ result: 'Candidate called and confirmed.', provider: 'local-fallback' });
+  it("keeps note polishing usable and labels the deterministic fallback", async () => {
+    api.requestAIAssist.mockResolvedValue({
+      result: "Candidate called and confirmed.",
+      provider: "local-fallback",
+    });
     render(<BriefcasePage profile={profile} clients={[]} candidates={[]} />);
 
-    fireEvent.change(screen.getByRole('textbox', { name: 'Briefcase note' }), { target: { value: 'Candidate called.' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Polish' }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Briefcase note" }), {
+      target: { value: "Candidate called." },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Polish" }));
 
-    expect(await screen.findByText(/AI provider unavailable/)).toBeInTheDocument();
-    expect(screen.getByRole('textbox', { name: 'Briefcase note' })).toHaveValue('Candidate called and confirmed.');
+    expect(
+      await screen.findByText(/AI provider unavailable/),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Briefcase note" })).toHaveValue(
+      "Candidate called and confirmed.",
+    );
   });
 
-  it('uses the Groq success message when the provider responds', async () => {
-    api.requestAIAssist.mockResolvedValue({ result: 'Polished note.', provider: 'groq' });
+  it("uses the Groq success message when the provider responds", async () => {
+    api.requestAIAssist.mockResolvedValue({
+      result: "Polished note.",
+      provider: "groq",
+    });
     render(<BriefcasePage profile={profile} clients={[]} candidates={[]} />);
 
-    fireEvent.change(screen.getByRole('textbox', { name: 'Briefcase note' }), { target: { value: 'Draft note.' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Polish' }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Briefcase note" }), {
+      target: { value: "Draft note." },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Polish" }));
 
-    expect(await screen.findByText(/Note polished with AI/)).toBeInTheDocument();
-    expect(screen.getByRole('textbox', { name: 'Briefcase note' })).toHaveValue('Polished note.');
+    expect(
+      await screen.findByText(/Note polished with AI/),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Briefcase note" })).toHaveValue(
+      "Polished note.",
+    );
+  });
+
+  it("clears the complete candidate profile instead of only the name", () => {
+    render(<BriefcasePage profile={profile} clients={[]} candidates={[]} />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "👤 Candidate Profile" }),
+    );
+    fireEvent.change(screen.getByRole("textbox", { name: "Full Name" }), {
+      target: { value: "A Candidate" },
+    });
+    fireEvent.change(screen.getByRole("textbox", { name: "Candidate Email" }), {
+      target: { value: "candidate@example.com" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Clear" }));
+    expect(screen.getByRole("textbox", { name: "Full Name" })).toHaveValue("");
+    expect(
+      screen.getByRole("textbox", { name: "Candidate Email" }),
+    ).toHaveValue("");
+  });
+
+  it("does not count java as a match for javascript", async () => {
+    api.requestAIAssist.mockResolvedValue({
+      result: "Safe fallback response.",
+      provider: "local-fallback",
+    });
+    render(<BriefcasePage profile={profile} clients={[]} candidates={[]} />);
+    fireEvent.change(screen.getByRole("textbox", { name: "Job description" }), {
+      target: { value: "JavaScript engineer" },
+    });
+    fireEvent.click(
+      screen.getByRole("button", { name: "Generate HR Briefcase" }),
+    );
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: /Guidebook ✓/ }),
+      ).toBeInTheDocument(),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "🔍 CV Match" }));
+    fireEvent.change(
+      screen.getByRole("textbox", { name: "Candidate CV / Resume" }),
+      { target: { value: "Java developer" } },
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Match CV to JD" }));
+    expect(await screen.findByText("0%")).toBeInTheDocument();
   });
 });

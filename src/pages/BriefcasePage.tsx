@@ -109,7 +109,11 @@ function uniqueTerms(text: string) {
     "selenium",
     "figma",
   ];
-  return known.filter((term) => text.toLowerCase().includes(term));
+  const normalized = text.toLowerCase();
+  return known.filter((term) => {
+    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`\\b${escaped}\\b`, "i").test(normalized);
+  });
 }
 function makeGuide(jd: string, ai: string): Guide {
   const lines = jd
@@ -665,6 +669,10 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
               setScreening,
               profilePreview,
               copy,
+              clearProfile: () => {
+                setP({ onsite: false, relocate: false, ust: false });
+                setScreening({});
+              },
             }}
           />
         )}
@@ -1026,6 +1034,7 @@ type ProfileTabProps = {
   setScreening: (value: Record<string, string>) => void;
   profilePreview: string;
   copy: (value: string) => Promise<void>;
+  clearProfile: () => void;
 };
 function ProfileTab({
   guide,
@@ -1035,6 +1044,7 @@ function ProfileTab({
   setScreening,
   profilePreview,
   copy,
+  clearProfile,
 }: ProfileTabProps) {
   return (
     <section className="briefcase-profile-grid">
@@ -1142,10 +1152,7 @@ function ProfileTab({
             >
               <Copy size={15} /> Copy Full Profile
             </button>
-            <button
-              className="briefcase-secondary"
-              onClick={() => setProfile("name", "")}
-            >
+            <button className="briefcase-secondary" onClick={clearProfile}>
               Clear
             </button>
           </div>
