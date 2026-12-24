@@ -1,5 +1,12 @@
 # truhyre Test Plan
 
+## Current release verification — 2026-12-24
+
+- Full frontend regression: 27 test files / 130 tests passed. Expected ErrorBoundary console output is contained by its regression tests.
+- Full backend regression: 222 tests passed with the existing pytest-asyncio deprecation warning only.
+- Oracle backend commit `6622a6c` is deployed; local and public `/ready` checks are healthy.
+- Hosted continuity preflight passed for the internal app, careers portal and Oracle API. The Vercel build check remains blocked by the free-plan build-rate limit, so the last verified frontend alias remains the prior Ready deployment.
+
 ## Daily Command Centre and attendance QA
 
 - Live Oracle read-only checks returned HTTP 200 for Admin attendance, personal Command Centre and team Command Centre, with the expected response scopes.
