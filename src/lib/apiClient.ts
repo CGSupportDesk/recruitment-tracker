@@ -22,6 +22,10 @@ const routing = resolveApiRouting(hostname, import.meta.env.VITE_API_BASE_URL ??
 const apiBaseUrl = routing.apiBaseUrl;
 export const usesOracleApi = routing.usesOracleApi;
 
+const READ_REQUEST_TIMEOUT_MS = 20_000;
+const MUTATION_REQUEST_TIMEOUT_MS = 60_000;
+const UPLOAD_REQUEST_TIMEOUT_MS = 120_000;
+
 export interface AuthProfile {
   id: string;
   username: string;
@@ -57,7 +61,33 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
     headers.set('Authorization', `Bearer ${token}`);
   }
 
-  const response = await fetch(`${apiBaseUrl}${path}`, { ...options, headers });
+  const method = (options.method ?? 'GET').toUpperCase();
+  const isUpload = options.body instanceof FormData || path.includes('/upload') || path.includes('/resumes/bulk');
+  const timeoutMs = isUpload ? UPLOAD_REQUEST_TIMEOUT_MS : method === 'GET' ? READ_REQUEST_TIMEOUT_MS : MUTATION_REQUEST_TIMEOUT_MS;
+  const controller = new AbortController();
+  let externallyAborted = false;
+  const abortFromCaller = () => {
+    externallyAborted = true;
+    controller.abort();
+  };
+  if (options.signal) {
+    if (options.signal.aborted) abortFromCaller();
+    else options.signal.addEventListener('abort', abortFromCaller, { once: true });
+  }
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
+  let response: Response;
+  try {
+    response = await fetch(`${apiBaseUrl}${path}`, { ...options, headers, signal: controller.signal });
+  } catch (reason) {
+    if (controller.signal.aborted && !externallyAborted) {
+      throw new Error('The recruitment API timed out. Please retry in a moment.');
+    }
+    throw reason;
+  } finally {
+    clearTimeout(timeoutId);
+    options.signal?.removeEventListener('abort', abortFromCaller);
+  }
   const payload = await response.json().catch(() => null);
 
   if (response.ok && payload === null) {

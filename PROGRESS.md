@@ -632,5 +632,5 @@ Last verified in this session:
 
 - Vercel project inspection confirms `cgs-upport-desk-s-projects/recruitment-tracker` is connected to `CGSupportDesk/recruitment-tracker` on `main`; the current production deployment is Ready.
 - Hosted continuity preflight passed with Oracle enabled: DNS, internal shell, careers shell, public careers data, protected-data rejection, Oracle readiness and Oracle public careers all passed.
-- Regression gates passed: 26 frontend test files / 124 tests, 219 backend tests, lint, production build, brand consistency and tracked-secret scan.
+- Regression gates passed: 26 frontend test files / 125 tests, 219 backend tests, lint, production build, brand consistency and tracked-secret scan.
 
