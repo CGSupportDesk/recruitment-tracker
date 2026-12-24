@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 — Normalized dashboard chart palette
+
+- Replaced the remaining amber/green chart fills and labels with the truhyre red, ink and neutral palette.
+- Renamed dashboard KPI tone variants to brand-oriented names and extended the brand guard to reject unbranded chart colors.
+
 ## 2026-12-25 — Unified visual palette across modules
 
 - Normalized dashboard, command-centre, shell and Briefcase decorative accents to the truhyre red brand family.

@@ -18,6 +18,7 @@ const violations = [];
 const forbiddenEmoji = /[\u{1F300}-\u{1FAFF}]/u;
 const forbiddenLegacyGradient = /(?:from|to)-(?:amber|emerald|sky|violet|teal|rose|fuchsia|pink|cyan|indigo)-\d/;
 const forbiddenBriefcaseColors = /#(?:0f6e56|1d9e75|378add)/i;
+const forbiddenUnbrandedChartColors = /#(?:f59e0b|059669|3b82f6|8b5cf6|ec4899|06b6d4)/i;
 
 for (const path of sourceFiles) {
   const source = await readFile(path, 'utf8');
@@ -27,6 +28,7 @@ for (const path of sourceFiles) {
     violations.push(`${relativePath}: non-brand decorative gradient token found`);
   }
   if (forbiddenBriefcaseColors.test(source)) violations.push(`${relativePath}: retired Briefcase teal/blue color found`);
+  if (forbiddenUnbrandedChartColors.test(source)) violations.push(`${relativePath}: unbranded chart/accent color found`);
 }
 
 if (violations.length) {

@@ -25,13 +25,13 @@ interface DashboardProps {
   candidates: CandidateSubmission[];
 }
 
-type KpiTone = 'red' | 'violet' | 'amber';
+type KpiTone = 'red' | 'deep' | 'dark';
 
 function KpiCard({ label, value, detail, icon: Icon, tone }: { label: string; value: string | number; detail: string; icon: typeof Users; tone: KpiTone }) {
   const tones: Record<KpiTone, string> = {
     red: 'from-brand-800/95 via-brand-700/90 to-brand-600/90',
-    violet: 'from-brand-900/95 via-brand-700/90 to-brand-500/90',
-    amber: 'from-brand-900/95 via-brand-800/90 to-brand-600/90',
+    deep: 'from-brand-900/95 via-brand-700/90 to-brand-500/90',
+    dark: 'from-brand-900/95 via-brand-800/90 to-brand-600/90',
   };
   return (
     <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${tones[tone]} p-6 text-white shadow-lift backdrop-blur`}>
@@ -76,16 +76,16 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
     value: roles.filter((role) => role.role_status === status).length,
   }));
   const candidatesByStatus = [
-    { name: 'Pending', value: candidateCounts.pending, color: '#f59e0b' },
-    { name: 'Selected', value: candidateCounts.selected, color: '#059669' },
+    { name: 'Pending', value: candidateCounts.pending, color: '#d01d24' },
+    { name: 'Selected', value: candidateCounts.selected, color: '#b90f17' },
     { name: 'Rejected', value: candidateCounts.rejected, color: '#970d15' },
   ];
   const agingDistribution = ['Fresh', 'Monitor', 'Attention', 'Critical'].map((label, index) => ({
     name: label,
     value: activeRoles.filter((role) => agingBand(roleAging(role)).label === label).length,
-    color: ['#b90f17', '#151922', '#f59e0b', '#970d15'][index],
+    color: ['#b90f17', '#151922', '#d01d24', '#970d15'][index],
   }));
-  const roleStatusColors = ['#b90f17', '#151922', '#f59e0b', '#059669', '#64748b', '#970d15'];
+  const roleStatusColors = ['#b90f17', '#151922', '#d01d24', '#970d15', '#8d929b', '#4a0b10'];
   const rolesByStatusWithColor = rolesByStatus.map((item, index) => ({ ...item, color: roleStatusColors[index] }));
 
   const monthly = Array.from(
@@ -117,8 +117,8 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
     <div className="space-y-6">
       <section className="grid gap-5 md:grid-cols-3">
         <KpiCard label="Active Roles" value={activeRoles.length} detail={`${filledRoles.length} filled roles`} icon={BriefcaseBusiness} tone="red" />
-        <KpiCard label="Total Candidates Shared" value={candidateCounts.total} detail={`${candidateCounts.pending} pending feedback`} icon={Users} tone="violet" />
-        <KpiCard label="Average Active Aging" value={`${averageAging}d`} detail={`${activeRoleStatuses.join(', ')} roles`} icon={Clock} tone="amber" />
+        <KpiCard label="Total Candidates Shared" value={candidateCounts.total} detail={`${candidateCounts.pending} pending feedback`} icon={Users} tone="deep" />
+        <KpiCard label="Average Active Aging" value={`${averageAging}d`} detail={`${activeRoleStatuses.join(', ')} roles`} icon={Clock} tone="dark" />
       </section>
 
       <section className="glass-panel flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
@@ -165,8 +165,8 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
                 <Line name="Candidates" type="monotone" dataKey="candidates" stroke="#151922" strokeWidth={2} dot={{ r: 3 }}>
                   <LabelList dataKey="candidates" position="bottom" fill="#151922" fontSize={10} />
                 </Line>
-                <Line name="Filled" type="monotone" dataKey="filled" stroke="#059669" strokeWidth={2} dot={{ r: 3 }}>
-                  <LabelList dataKey="filled" position="top" fill="#059669" fontSize={10} />
+                <Line name="Filled" type="monotone" dataKey="filled" stroke="#b90f17" strokeWidth={2} dot={{ r: 3 }}>
+                  <LabelList dataKey="filled" position="top" fill="#b90f17" fontSize={10} />
                 </Line>
               </LineChart>
             </ResponsiveContainer> : <ChartEmptyState message="No monthly activity yet" />}

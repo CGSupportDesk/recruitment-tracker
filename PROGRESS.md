@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-25 — Normalized dashboard chart palette
+
+- Dashboard pie, bar and line chart colors now use the truhyre brand palette; chart labels and numbers retain readable ink/white contrast.
+- The brand consistency check now catches common unbranded chart accent hex values.
+
 ## 2026-12-25 — Unified visual palette across modules
 
 - Shared navigation, dashboard metrics, Command Centre cards, Briefcase variables and decorative surfaces now use the truhyre red brand palette.
