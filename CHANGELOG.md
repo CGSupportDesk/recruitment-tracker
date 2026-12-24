@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25 — Removed obsolete accent aliases
+
+- Removed unused legacy color aliases from the shared stylesheet instead of relying on compatibility remapping.
+- Extended the brand guard to scan CSS as well as React/TypeScript source for non-brand gradients and accent utilities.
+- Verified 27 frontend test files / 131 tests, lint, brand guard, production build and diff checks.
+
 ## 2026-12-25 — Enforced one truhyre icon and accent language
 
 - Normalized legacy status accents across all modules to the shared `brand-*` and `slate-*` tokens.

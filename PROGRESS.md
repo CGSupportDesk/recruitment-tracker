@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-25 — Removed legacy visual compatibility aliases
+
+- Deleted unused fuchsia, violet, teal, orange, emerald, amber and rose utility aliases from `src/index.css`.
+- `check:brand` now scans the stylesheet itself, so future random gradients/accent utilities fail before release.
+- Frontend regression remains green at 27 test files / 131 tests; lint and production build pass.
+
 ## 2026-12-25 — Unified icon and accent language across the application
 
 - Normalized legacy emerald, amber, rose and violet utility usage in all React modules to truhyre brand tokens while retaining neutral slate surfaces.

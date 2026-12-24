@@ -16,7 +16,7 @@ await collect(root);
 
 const violations = [];
 const forbiddenEmoji = /[\u{1F300}-\u{1FAFF}]/u;
-const forbiddenLegacyGradient = /(?:from|to)-(?:amber|emerald|sky|violet|teal|rose|fuchsia|pink|cyan|indigo)-\d/;
+const forbiddenLegacyGradient = /(?:from|via|to)-(?:amber|emerald|sky|violet|teal|rose|fuchsia|pink|cyan|indigo|orange)-\d/;
 const forbiddenGradientToken = /(?:from|via|to)-(?!brand-|white(?:\/|\b)|slate-|transparent(?:\/|\b))[a-z]+-\d/;
 const forbiddenLegacyAccent = /(?:bg|text|border|ring)-(?:amber|emerald|sky|violet|teal|rose|fuchsia|pink|cyan|indigo|orange)-\d/;
 const forbiddenIconLibrary = /from ['"](?:react-icons|@fortawesome|@heroicons|@radix-ui\/react-icons|phosphor-react|react-feather)['"]/;
@@ -27,13 +27,13 @@ for (const path of sourceFiles) {
   const source = await readFile(path, 'utf8');
   const relativePath = relative(process.cwd(), path).replaceAll('\\', '/');
   if (forbiddenEmoji.test(source)) violations.push(`${relativePath}: emoji icon/source text found`);
-  if (relativePath !== 'src/index.css' && forbiddenLegacyGradient.test(source)) {
+  if (forbiddenLegacyGradient.test(source)) {
     violations.push(`${relativePath}: non-brand decorative gradient token found`);
   }
-  if (relativePath !== 'src/index.css' && forbiddenGradientToken.test(source)) {
+  if (forbiddenGradientToken.test(source)) {
     violations.push(`${relativePath}: gradient must use brand, white, slate, or transparent tokens`);
   }
-  if (relativePath !== 'src/index.css' && forbiddenLegacyAccent.test(source)) {
+  if (forbiddenLegacyAccent.test(source)) {
     violations.push(`${relativePath}: accent utility must use truhyre brand or neutral tokens`);
   }
   if (forbiddenIconLibrary.test(source)) {
