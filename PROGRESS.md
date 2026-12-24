@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-24 — Disposable backup restore rehearsal
+
+- Fixed the restore runbook to invoke its verifier through Bash, avoiding a file-mode dependency on the Oracle checkout.
+- Ran the guarded rehearsal against a temporary PostgreSQL database and `/restore` directory on Oracle: backup verification passed, 5,581 candidates and 5,537 resume files restored, and both temporary targets were removed after validation.
+- The remaining disaster-recovery gap is off-host backup storage; no production database or resume files were modified.
+
 ## 2026-12-24 — Cross-surface production QA after worker repair
 
 - Hosted continuity preflight passed: internal shell, careers shell, public career data, protected 401 boundary and Oracle `/ready` all returned the expected results.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — Backup restore rehearsal
+
+- Made the Oracle restore rehearsal independent of executable-bit preservation by invoking the backup verifier with Bash.
+- Completed a guarded disposable restore: 5,581 candidate rows and 5,537 resume files restored successfully, then the temporary database and storage directory were removed.
+- Updated the operational records; off-host backup storage remains the only open backup-readiness item.
+
 ## 2026-12-24 — Resume worker dependency repair
 
 - Replaced the incompatible Celery 5.4/Redis 5.2 combination with the tested Celery 5.7/Redis 6.4 contract required by the current Kombu Redis transport.
