@@ -1,4 +1,4 @@
-import { cleanup, waitFor, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, waitFor, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
@@ -66,5 +66,19 @@ describe('App route authorization', () => {
 
     resolveProfile({ profile: profile('admin') });
     expect(await screen.findByText('Settings route')).toBeInTheDocument();
+  });
+
+  it('retries API bootstrap in place after a temporary outage', async () => {
+    api.getStoredToken.mockReturnValue(undefined);
+    api.checkApiHealth
+      .mockRejectedValueOnce(new Error('API unavailable'))
+      .mockResolvedValueOnce({ configured: true, provider: 'oracle' });
+    recruitment.useRecruitmentData.mockReturnValue({ clients: [], roles: [], candidates: [], loading: false, error: null, actions: {} });
+
+    render(<MemoryRouter initialEntries={['/']}><App /></MemoryRouter>);
+    expect(await screen.findByText('truhyre is temporarily unavailable')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Retry connection' }));
+    expect(await screen.findByRole('button', { name: 'Sign in' })).toBeInTheDocument();
+    expect(api.checkApiHealth).toHaveBeenCalledTimes(2);
   });
 });

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — In-place API recovery
+
+- Replaced the temporary-unavailable page's full reload retry with an in-place API health/profile bootstrap retry and visible `Retrying...` state.
+- Added regression coverage for recovering from a transient Oracle/API outage; frontend tests now pass 120 tests.
+
 ## 2026-12-24 — Security and regression gates
 
 - Re-ran frontend and backend dependency audits with no reported vulnerabilities.

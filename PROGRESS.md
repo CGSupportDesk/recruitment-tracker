@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-24 — In-place API recovery
+
+- Temporary Oracle/API startup failures can now be retried without a full page reload, reducing recovery time after a transient VM/network wake-up.
+- Added App bootstrap regression coverage; frontend QA passed 25 files / 120 tests, ESLint and production build.
+
 ## 2026-12-24 — Security and regression gates
 
 - `npm audit --audit-level=high` found zero vulnerabilities.

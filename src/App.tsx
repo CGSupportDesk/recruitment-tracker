@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
 import { checkApiHealth, getCurrentProfile, getStoredToken, usesOracleApi, type AuthProfile } from './lib/apiClient';
@@ -28,13 +28,13 @@ function LoadingScreen() {
   );
 }
 
-export function ApiUnavailableScreen() {
+export function ApiUnavailableScreen({ onRetry, retrying }: { onRetry: () => void; retrying: boolean }) {
   return (
     <div className="grid min-h-screen place-items-center bg-canvas px-4">
       <div className="max-w-md rounded-lg bg-white p-8 text-center shadow-soft">
         <h1 className="text-xl font-semibold text-ink">truhyre is temporarily unavailable</h1>
         <p className="mt-3 text-sm leading-6 text-slate-500">The recruitment API could not be reached. Please try again shortly or contact your administrator if the issue continues.</p>
-        <button className="btn-primary mt-5" onClick={() => window.location.reload()}>Retry connection</button>
+        <button className="btn-primary mt-5" disabled={retrying} onClick={onRetry}>{retrying ? 'Retrying...' : 'Retry connection'}</button>
       </div>
     </div>
   );
@@ -58,28 +58,33 @@ export default function App() {
   const [profile, setProfile] = useState<AuthProfile | null>(null);
   const [booting, setBooting] = useState(true);
   const [startupError, setStartupError] = useState(false);
+  const [retrying, setRetrying] = useState(false);
   const data = useRecruitmentData(isAuthenticated);
 
-  useEffect(() => {
-    checkApiHealth()
-      .then((health) => {
+  const bootstrap = useCallback(async () => {
+    setRetrying(true);
+    setStartupError(false);
+    setBooting(true);
+    try {
+      const health = await checkApiHealth();
         setIsConfigured(health.configured);
         setProvider(health.provider);
         if (health.configured && getStoredToken()) {
-          return getCurrentProfile().then(({ profile: currentProfile }) => {
-            setProfile(currentProfile);
-            setIsAuthenticated(true);
-          });
+          const { profile: currentProfile } = await getCurrentProfile();
+          setProfile(currentProfile);
+          setIsAuthenticated(true);
         }
-        return undefined;
-      })
-      .catch(() => {
-        setStartupError(true);
-        setIsAuthenticated(false);
-        setProfile(null);
-      })
-      .finally(() => setBooting(false));
+    } catch {
+      setStartupError(true);
+      setIsAuthenticated(false);
+      setProfile(null);
+    } finally {
+      setBooting(false);
+      setRetrying(false);
+    }
   }, []);
+
+  useEffect(() => { void bootstrap(); }, [bootstrap]);
 
   useEffect(() => {
     const handleSessionExpired = () => {
@@ -91,7 +96,7 @@ export default function App() {
   }, []);
 
   if (isCareerPortal) return <CareersPage />;
-  if (!booting && startupError) return <ApiUnavailableScreen />;
+  if (!booting && startupError) return <ApiUnavailableScreen onRetry={() => void bootstrap()} retrying={retrying} />;
   if (!booting && window.location.pathname === '/careers') return <Navigate to="/" replace />;
   if (!booting && !isConfigured) return <SetupRequired provider={provider} />;
   // Keep the requested deep link in place until the session profile is known.
