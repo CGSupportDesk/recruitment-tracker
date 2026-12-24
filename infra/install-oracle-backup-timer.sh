@@ -43,10 +43,7 @@ Wants=postgresql.service
 Type=oneshot
 User=${APP_USER}
 WorkingDirectory=${REPO_DIR}/backend
-EnvironmentFile=${REPO_DIR}/backend/.env
-Environment=BACKUP_ROOT=${BACKUP_ROOT}
-Environment=RETENTION_DAYS=${RETENTION_DAYS}
-ExecStart=/usr/bin/env bash ${REPO_DIR}/infra/backup-oracle.sh
+ExecStart=/usr/bin/bash -c 'set -a; . ${REPO_DIR}/backend/.env; set +a; export BACKUP_ROOT=${BACKUP_ROOT}; export RETENTION_DAYS=${RETENTION_DAYS}; exec /usr/bin/env bash ${REPO_DIR}/infra/backup-oracle.sh'
 NoNewPrivileges=true
 PrivateTmp=true
 EOF
