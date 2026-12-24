@@ -1,8 +1,14 @@
 # truhyre Progress
 
+## 2026-12-25 — Removed exact-count hot path from Oracle candidate search
+
+- Candidate search now fetches one extra row and returns `has_more` instead of computing `COUNT(*) OVER()` on every page; Oracle responses retain the same ranked cards and filters while the UI keeps exact totals for continuity mode.
+- After deployment `2c05e84`, two bounded live runs completed 100/100 HTTP 200 requests at concurrency 10. Warm runs measured p95 445.8 ms and 193.1 ms (p50 109.5 ms and 117.0 ms); the first post-restart run included cold-cache startup and measured p95 5,052.2 ms.
+- The warm concurrent target is now met; cold-start behavior on the one-OCPU VM remains tracked for staging/capacity validation.
+
 ## 2026-12-25 — Verified compact search-index performance improvement
 
-- After Oracle migration 025, a bounded production-safe run completed 100/100 HTTP 200 requests at concurrency 10 with p50 172.4 ms, p95 819.7 ms and max 1,465.2 ms; the prior comparable p95 was 3,767 ms.
+- After Oracle migration 025, a bounded production-safe run completed 100/100 HTTP 200 requests at concurrency 10 with p50 172.4 ms, p95 819.7 ms and max 1,465.2 ms; the prior comparable p95 was 3,767 ms. The later pagination change removed the exact-count hot path.
 - A warm serial sample completed with p50 109.1 ms and p95 290.1 ms. The 500 ms concurrent target remains unmet on the one-OCPU Always Free VM, so staging/capacity validation is still required.
 
 ## 2026-12-25 — Compacted the candidate search index

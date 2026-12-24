@@ -119,13 +119,13 @@ The legacy Vercel career upload route was retired with `410 Gone`, and the unuse
 - Search API hardening: extracted email values are treated as untrusted text in the read/search response model, so one malformed legacy address cannot turn an entire paginated search page into HTTP 500. New candidate edits and application inputs remain strict email validation.
 - Final verification on 24 Dec 2026: all 5,581 Oracle candidate records were audited across 56 pages with no API page errors: 5,537 complete and 44 manual-review; no queued, processing or failed records remain. Oracle `/ready` is HTTP 200 and the worker service is active on the corrected Celery/Redis dependency set. The malformed source files listed in B-008 remain the only records excluded from import.
 
-## B-010 — Search p95 latency on the Always Free micro
+## B-010 — Search cold-start latency on the Always Free micro
 
-- Severity: Medium — correctness is healthy; high-concurrency responsiveness remains below the 500 ms benchmark target.
-- Evidence: a bounded authenticated benchmark against `api.theclosinggap.net` completed 100/100 requests with HTTP 200. After full-text-first search, trigram indexes, transaction-local planner hints, a single window-count query, role-scoped short-lived caching and projection of large extracted-text fields, warm median latency measured 259 ms and p95 measured 3,767 ms at concurrency 10. A serial production sample was approximately 0.8–1.1 seconds after warm-up.
+- Severity: Medium — correctness is healthy and warm concurrency is now within target; cold-start responsiveness remains above target on the single-OCPU VM.
+- Evidence: after deployment `2c05e84`, two warm authenticated benchmarks against `api.theclosinggap.net` completed 100/100 requests with HTTP 200 at concurrency 10 and measured p95 445.8 ms and 193.1 ms. The first post-restart run measured p95 5,052.2 ms while the VM and PostgreSQL caches warmed.
 - Root cause: the single-OCPU Oracle Always Free micro experiences cold-cache and concurrent PostgreSQL/API CPU contention during broad searches over 5,581 profiles. The API remains correct and search fallback behavior is covered: exact `engineer` returned 2,763 matches and partial `eng` returned 29 matches.
-- Mitigation applied: full-text GIN and structured trigram indexes are live in migration `024_candidate_search_trigram_indexes.sql`; repeated role-scoped searches are cached for three seconds and concurrent identical requests are coalesced; full resume text is not selected into search cards.
-- Next action: run the same benchmark against an approved staging shape or after an authorized Oracle capacity change; no paid resource or shape change was made. Do not mark the 500 ms p95 target passed on this micro.
+- Mitigation applied: full-text GIN and structured trigram indexes are live in migration `024_candidate_search_trigram_indexes.sql`; the compact structured search document is live in migration `025_compact_candidate_search_document.sql`; repeated role-scoped searches are cached for three seconds and concurrent identical requests are coalesced; full resume text is not selected into search cards; exact `COUNT(*) OVER()` was replaced with `page_size + 1` pagination and `has_more`.
+- Next action: validate cold-start behavior against an approved staging shape or after an authorized Oracle capacity change; no paid resource or shape change was made. Warm target evidence is recorded, but cold-start p95 is not marked passed.
 
 ## B-011 — Backup is verified locally; off-host storage remains outstanding
 

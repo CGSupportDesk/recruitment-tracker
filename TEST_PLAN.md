@@ -29,8 +29,8 @@
 - Public careers smoke passed after a transient browser-protection challenge: Hostinger returned the careers shell, 27 open roles rendered, search filtering and role-details expansion worked, and the application form exposed its required controls without submitting test data.
 - Protected PDF preview smoke passed in production after the CSP fix: the Oracle resume-content request returned 200, PDF.js rendered a three-page document, and the browser console had no errors.
 - Hosted continuity preflight passed with Oracle readiness enabled: DNS, internal/careers shells, continuity health, public career roles, protected-data rejection and Oracle `/ready` all passed.
-- Latest Oracle rollout evidence: guarded `systemd` deployment fast-forwarded the existing VM to commit `dfc775b`; API and worker are active, local `/ready` is healthy, and public `https://api.theclosinggap.net/api/health` returns HTTP 200 with `provider: oracle`.
-- Latest search benchmark after Oracle migration 025: 100/100 HTTP 200 at concurrency 10, p50 172.4 ms, p95 819.7 ms and max 1,465.2 ms; warm serial p95 290.1 ms. This improves the prior 3,767 ms p95 but does not yet satisfy the 500 ms concurrent target.
+- Latest Oracle rollout evidence: guarded `systemd` deployment fast-forwarded the existing VM to commit `2c05e84`; API and worker are active, local `/ready` is healthy, and public `https://api.theclosinggap.net/api/health` returns HTTP 200 with `provider: oracle`.
+- Latest search benchmark after the `has_more` pagination change: two warm 100-request runs at concurrency 10 completed 100/100 HTTP 200 with p95 445.8 ms and 193.1 ms (p50 109.5 ms and 117.0 ms). The first post-restart cold-cache run measured p95 5,052.2 ms; cold-start behavior remains a capacity/staging concern.
 
 - `npm run lint`
 - `npm run check:brand`
