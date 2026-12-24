@@ -81,6 +81,19 @@ The timer runs daily at 02:30 UTC with a randomized 30-minute delay and retains 
 
 The backup script canonicalizes and rejects broad system paths for `BACKUP_ROOT`, requires an existing resume directory, and requires a positive integer retention value before running its cleanup step. The restore rehearsal canonicalizes `RESTORE_STORAGE_ROOT` before allowing extraction, so symlinks or `..` segments cannot redirect the cleanup outside the approved restore roots.
 
+### Optional OCI Object Storage off-host copy
+
+`infra/upload-backup-oci.sh` copies one already-verified backup directory to an existing private OCI Object Storage bucket. It refuses non-private buckets, never creates or deletes buckets/objects, and requires `OFFSITE_BACKUP_CONFIRM=APPROVED_OFFSITE_BACKUP` for a real upload. Use `--dry-run` first:
+
+```bash
+OCI_NAMESPACE='...' OCI_BUCKET='truhyre-backups' \
+OCI_AUTH=instance_principal \
+/srv/truhyre/repository/infra/upload-backup-oci.sh \
+  /srv/truhyre/backups/20261224T111144Z --dry-run
+```
+
+For an actual upload, add the explicit confirmation variable. The script uploads the database dump, resume archive and checksum manifest beneath a timestamped prefix and does not configure lifecycle deletion; apply a reviewed Object Storage lifecycle policy separately before enabling scheduled uploads.
+
 Example scheduled command:
 
 ```bash
