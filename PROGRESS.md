@@ -19,6 +19,12 @@
 - HR Executive routes returned 200 for My Day, assigned-candidate search, clients and roles, while Attendance, Team Command Centre and team-directory access correctly returned 403.
 - Cleanup was verified with zero remaining `qa_hr_lead_*` or `qa_hr_executive_*` accounts; no recruitment records were created.
 
+## 2026-12-25 — Rechecked Oracle backup readiness
+
+- Oracle API, worker and `truhyre-backup.timer` are active; the latest local backup `20261224T111144Z` contains a verified PostgreSQL dump and private-resume archive.
+- `verify-backup-oracle.sh` passed the database dump, resume archive checksum and archive-safety checks; the systemd journal records the backup service completing successfully.
+- Off-host OCI replication remains intentionally unconfigured because the saved Oracle browser session now requires a fresh password sign-in. No bucket, upload or paid resource was created.
+
 ## 2026-12-25 — Investigated cold-start search behavior
 
 - Added a bounded read-only startup warm-up for the ranked candidate projection and resume relation, plus a guarded readiness retry loop for Oracle rollouts.
