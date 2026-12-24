@@ -7,7 +7,7 @@
 - Severity: Medium
 - Status: IN PROGRESS — latest frontend is now deployed; commercial eligibility and future quota behavior remain tracked
 - Affected areas: hosted internal app alias and Briefcase AI assist.
-- Evidence: production deployment `dpl_A2o5dBwhogy6DejqjT1SaCfWNNyj` is READY and aliased to `https://truhyre.theclosinggap.net` from commit `0fd749a`. Live browser QA confirms the integrated Work Hub, Smart Resume Database, protected PDF preview, labeled dashboard charts, Clients module, and role-specific dashboards.
+- Evidence: production deployment `dpl_E69XpuasFruM5TKqdbVWSRyCSjaq` is READY and aliased to `https://truhyre.theclosinggap.net` from the verified `main` branch. Live browser QA confirms the integrated Work Hub, Smart Resume Database, protected PDF preview, labeled dashboard charts, Clients module, and role-specific dashboards.
 - Security posture: neither API key is committed to Git or browser code. The Oracle private environment was configured; Vercel keys remain unset until a valid deployment credential is available.
 - Next action: keep the current production alias monitored; no billing upgrade is required or authorized.
 - Code-side quota mitigation: the Vercel function surface was reduced from 14 files to exactly 12, the Hobby-plan function limit. The subsequent production deployment completed successfully after the quota window became available.
@@ -16,7 +16,7 @@
 - Continuity update: deterministic local assistance is deployed to Oracle; authenticated Oracle AI returns `local-fallback` when Groq is rejected by Cloudflare. The current Vercel production deployment is live; the remaining AI risk is the external Groq egress restriction.
 - Browser evidence: production login, dashboard chart labels/numbers, integrated Work Hub, Smart Resume Database (5,581 records), Clients page and Admin/HR Lead/HR Executive surfaces all render correctly on the current alias. Work Hub AI safely reports the Groq provider restriction and applies the local fallback; the careers portal remains separately cut over and verified against the Oracle API.
 - Current quota evidence (24 Dec 2026): the production deploy for commit `1933abe` was rejected by Vercel with `api-deployments-free-per-day` and a 24-hour retry window. The existing production alias remains healthy; the hidden-tab polling optimization is committed to GitHub and ready to deploy after quota reset. No billing change or upgrade was attempted.
-- Fresh deployment evidence (24 Dec 2026): deployment `dpl_6PN8RYUm9oADaYgSjBZKQwQPCog3` reached READY and is aliased to `truhyre.theclosinggap.net`. The live JavaScript bundle contains `https://api.theclosinggap.net`, and the direct Oracle `/ready` and `/api/careers` checks return 200. No billing change or upgrade was made.
+- Fresh deployment evidence (24 Dec 2026): deployment `dpl_E69XpuasFruM5TKqdbVWSRyCSjaq` reached READY and is aliased to `truhyre.theclosinggap.net`. The live JavaScript bundle contains `https://api.theclosinggap.net`, and the direct Oracle `/ready` and `/api/careers` checks return 200. No billing change or upgrade was made.
 
 ### B-001 — controlled Oracle source-of-truth cutover incomplete
 
@@ -71,7 +71,7 @@
 
 - Severity: Medium for repository delivery
 - Status: RESOLVED for the current development branch
-- Evidence: `git push origin main` remains healthy through commit `43cbada`, including the latest Oracle migration, resume-processing fixes, integrated Work Hub, AI endpoint failure containment, the Celery/Redis worker compatibility fix and its regression guard. Vercel production serves the current frontend build; Oracle is synchronized to the same branch.
+- Evidence: `git push origin main` remains healthy through commit `da63d91`, including the latest palette consistency correction, continuity preflight hardening, Oracle migration, resume-processing fixes, integrated Work Hub and AI endpoint failure containment. Vercel production serves the current frontend build; Oracle is synchronized to the same branch.
 - Attempted: restored the repository push path and verified the resulting remote update.
 - Current note: GitHub transport is currently responsive and the remote branch contains the verified Oracle and frontend fixes. Oracle remains the API authority and Vercel serves the current internal frontend.
 - Next action: monitor CI and execute the guarded Oracle rollout after approved VM access is available.
