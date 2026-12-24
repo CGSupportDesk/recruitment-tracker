@@ -5,6 +5,7 @@
 - Added a guarded systemd timer installer for daily local PostgreSQL and private-resume backups.
 - Documented explicit confirmation, retention controls and the fact that local backups remain separate from unresolved off-host disaster recovery.
 - Verified a complete scheduled backup run after normalizing the asyncpg database URL for `pg_dump`; database and resume archive checksums passed.
+- Scheduled backups now self-verify their manifest, PostgreSQL dump and resume archive before returning success; the second end-to-end run passed.
 
 ## 2026-12-24 — Unified palette guardrails
 

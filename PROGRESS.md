@@ -7,6 +7,7 @@
 - The runbook now documents the timer and makes clear that local backups do not replace off-host disaster recovery.
 - Verification: shell syntax and refusal-path checks are required before installation; no cloud resource or off-host destination was changed.
 - End-to-end run passed after normalizing the API's `postgresql+asyncpg://` URL for `pg_dump`: systemd completed successfully in 1m21s, producing a 12.1 MB database dump and 1.38 GB resume archive; both SHA-256 checks verified.
+- The scheduled backup script now invokes the archive/dump verifier before reporting success. A second run completed with systemd status 0 in 1m35s and logged `Backup verification passed` for `/srv/truhyre/backups/20261224T111144Z`.
 
 ## 2026-12-24 — Unified palette guardrails
 

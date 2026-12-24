@@ -116,6 +116,6 @@ The legacy Vercel career upload route was retired with `410 Gone`, and the unuse
 ## B-011 — Backup is verified locally; off-host storage remains outstanding
 
 - Severity: High for disaster recovery readiness; live operation is unaffected.
-- Evidence: Oracle backup `/srv/truhyre/backups/20261224T110552Z` was created by the enabled daily timer and verified. It contains a 12.1MB PostgreSQL custom-format dump, a 1.38GB resume archive and a valid SHA-256 manifest; the verifier passed checksum validation, PostgreSQL dump readability and safe resume-archive member checks. The disposable restore rehearsal also restored 5,581 candidates and 5,537 resume files into temporary targets and removed those targets successfully.
+- Evidence: Oracle backup `/srv/truhyre/backups/20261224T111144Z` was created by the enabled daily timer and self-verified before systemd reported success. It contains a 12.1MB PostgreSQL custom-format dump, a 1.38GB resume archive and a valid SHA-256 manifest; checksum validation, PostgreSQL dump readability and safe resume-archive member checks passed. The disposable restore rehearsal also restored 5,581 candidates and 5,537 resume files into temporary targets and removed those targets successfully.
 - Risk: the verified artifact currently resides on the same Oracle boot volume as production, so it does not protect against VM or volume loss. No off-host destination has been authorized/configured.
 - Next action: place future backups on an approved separate/off-host destination. No production restore was attempted.
