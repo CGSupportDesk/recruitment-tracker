@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25 — Dependency security recheck
+
+- `npm audit --audit-level=high` reports zero vulnerabilities.
+- `pip-audit -r backend/requirements.txt` reports no known vulnerabilities for the pinned backend requirements.
+- A separate global Python-environment audit was excluded because its findings were outside this repository's dependency manifest.
+
 ## 2026-12-25 — Added brand-consistency guard
 
 - Added `npm run check:brand` to catch emoji icons, retired Briefcase colors and non-brand decorative gradient tokens before release.

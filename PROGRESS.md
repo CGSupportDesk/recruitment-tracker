@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-25 — Dependency security recheck
+
+- Frontend dependency audit: 0 high-severity vulnerabilities.
+- Pinned backend requirements audit: no known vulnerabilities.
+- Global interpreter packages were not treated as project findings because they are not in `backend/requirements.txt`.
+
 ## 2026-12-25 — Added brand-consistency guard
 
 - Added a source-level visual QA guard covering icons and decorative gradients; `npm run check:brand` passes across 56 source files.
