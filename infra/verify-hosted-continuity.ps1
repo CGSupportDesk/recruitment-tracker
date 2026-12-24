@@ -77,8 +77,9 @@ if ($CheckOracle) {
   if ($oracle -and $oracle.Content) {
     try {
       $oracleJson = $oracle.Content | ConvertFrom-Json
-      if ($oracleJson.ready -ne $true) {
-        $failures.Add('Oracle readiness endpoint did not report ready=true')
+      $oracleReady = ($oracleJson.ready -eq $true) -or ($oracleJson.status -eq 'ready')
+      if (-not $oracleReady) {
+        $failures.Add('Oracle readiness endpoint did not report status=ready or ready=true')
       }
     } catch {
       $failures.Add("Oracle readiness was not valid JSON: $($_.Exception.Message)")

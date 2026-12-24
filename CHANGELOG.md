@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24 — Hosted readiness preflight contract fix
+
+- Corrected `infra/verify-hosted-continuity.ps1 -CheckOracle` to accept the live Oracle readiness contract (`status: "ready"`) as well as the older `ready: true` shape. The full hosted continuity preflight now passes with Oracle readiness enabled.
+
 ## 2026-12-24 — Protected resume preview production fix
 
 - Fixed the Vercel Content-Security-Policy `connect-src` directive to allow PDF.js `blob:` previews created from authenticated Oracle resume responses. Production QA now renders the protected three-page PDF with zero console errors; security-header and Resume Database tests pass.
