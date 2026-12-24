@@ -2,7 +2,7 @@
 
 ## Current publication note
 
-The GitHub source of truth is `CGSupportDesk/recruitment-tracker`. A live Vercel dashboard audit found that the currently logged-in project (`cgadmin24s-projects/recruitment-tracker`) is connected to `cgadmin24/recruitment-tracker` and currently reports no production deployment. The public internal URL still returns HTTP 200, but its asset hash is older than the current local build. Treat the Vercel project/domain mapping as unresolved until the owner project is identified and reconnected to the authoritative repository.
+The GitHub source of truth is `CGSupportDesk/recruitment-tracker`. The authoritative Vercel project is `cgs-upport-desk-s-projects/recruitment-tracker`, connected to `CGSupportDesk/recruitment-tracker` on `main`. Its current production URL is `https://truhyre.theclosinggap.net`; the latest deployment is Ready and the live JavaScript bundle SHA-256 matches the local production build. A separate `cgadmin24s-projects` browser session showed an unrelated project and was not modified.
 
 ## Environments
 
