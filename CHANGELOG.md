@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 — Made Command Centre brand tokens explicit
+
+- Replaced remaining decorative `sky`/`violet` utility names in the Command Centre with explicit truhyre brand tokens; status colors remain semantic.
+- Frontend lint, 121 tests, production build and diff checks pass. The change is pushed as `fd9f737` and awaits the existing Vercel quota reset.
+
 ## 2026-12-24 — Hardened staff cutover preflight
 
 - Normalized `postgresql+asyncpg://` URLs inside the read-only Neon-to-Oracle preflight so it matches the deployment runtime configuration.

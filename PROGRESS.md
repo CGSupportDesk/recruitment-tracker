@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-25 — Made Command Centre palette explicit
+
+- Command Centre decorative cards, interview accents and date gradient now use brand tokens directly rather than CSS-remapped sky/violet names.
+- Verified lint, 121 frontend tests, TypeScript/Vite build and whitespace checks. Commit `fd9f737` is pushed to GitHub; production promotion remains pending Vercel quota reset.
+
 ## 2026-12-25 — Corrected live-found navigation icon mismatch
 
 - Browser screenshot QA found inactive desktop/mobile navigation icons rendering slate-blue instead of the truhyre brand palette.
