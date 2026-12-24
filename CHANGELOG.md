@@ -4,6 +4,7 @@
 
 - Added a conservative filename fallback for resumes whose extracted text does not expose a clear name.
 - Filename-derived names are explicitly marked for HR review; ambiguous filenames remain blank rather than being invented.
+- Added a bounded, confirmation-gated operator utility for reprocessing existing complete profiles that have an attached resume but no name.
 - Worker tests and the full backend suite pass (`217 passed`).
 
 ## 2026-12-24 — Final palette consistency pass
