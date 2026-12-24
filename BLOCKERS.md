@@ -122,10 +122,10 @@ The legacy Vercel career upload route was retired with `410 Gone`, and the unuse
 ## B-010 — Search cold-start latency on the Always Free micro
 
 - Severity: Medium — correctness is healthy and warm concurrency is now within target; cold-start responsiveness remains above target on the single-OCPU VM.
-- Evidence: after deployment `2c05e84`, two warm authenticated benchmarks against `api.theclosinggap.net` completed 100/100 requests with HTTP 200 at concurrency 10 and measured p95 445.8 ms and 193.1 ms. The first post-restart run measured p95 5,052.2 ms while the VM and PostgreSQL caches warmed.
+- Evidence: after deployment `aada857`, the first fresh authenticated benchmark against `api.theclosinggap.net` completed 100/100 requests with HTTP 200 at concurrency 10 but measured p95 6,542.4 ms; the immediate repeat measured p95 335.1 ms. The startup warm-up primes the ranked projection but does not remove the first-burst VM/process contention.
 - Root cause: the single-OCPU Oracle Always Free micro experiences cold-cache and concurrent PostgreSQL/API CPU contention during broad searches over 5,581 profiles. The API remains correct and search fallback behavior is covered: exact `engineer` returned 2,763 matches and partial `eng` returned 29 matches.
 - Mitigation applied: full-text GIN and structured trigram indexes are live in migration `024_candidate_search_trigram_indexes.sql`; the compact structured search document is live in migration `025_compact_candidate_search_document.sql`; repeated role-scoped searches are cached for three seconds and concurrent identical requests are coalesced; full resume text is not selected into search cards; exact `COUNT(*) OVER()` was replaced with `page_size + 1` pagination and `has_more`.
-- Next action: validate cold-start behavior against an approved staging shape or after an authorized Oracle capacity change; no paid resource or shape change was made. Warm target evidence is recorded, but cold-start p95 is not marked passed.
+- Next action: isolate the first-burst contention with process/DB startup profiling on an approved staging shape or after an authorized Oracle capacity change; no paid resource or shape change was made. Warm target evidence is recorded, but cold-start p95 is not marked passed.
 
 ## B-011 — Backup is verified locally; off-host storage remains outstanding
 

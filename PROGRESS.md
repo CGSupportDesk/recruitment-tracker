@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-25 — Investigated cold-start search behavior
+
+- Added a bounded read-only startup warm-up for the ranked candidate projection and resume relation, plus a guarded readiness retry loop for Oracle rollouts.
+- A fresh post-restart benchmark still measured 100/100 HTTP 200 with p95 6,542.4 ms on the first concurrent burst and 335.1 ms on the immediate repeat. The warm-up did not remove the cold burst, so this remains a VM/process cold-contention issue rather than an exact-count query issue.
+- No paid capacity or infrastructure shape change was made; the cold-start target remains explicitly open.
+
 ## 2026-12-25 — Removed exact-count hot path from Oracle candidate search
 
 - Candidate search now fetches one extra row and returns `has_more` instead of computing `COUNT(*) OVER()` on every page; Oracle responses retain the same ranked cards and filters while the UI keeps exact totals for continuity mode.
