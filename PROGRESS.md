@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-25 — Corrected live-found navigation icon mismatch
+
+- Browser screenshot QA found inactive desktop/mobile navigation icons rendering slate-blue instead of the truhyre brand palette.
+- Updated both navigation states to use shared brand red tokens; lint, 121 frontend tests, TypeScript/Vite build and diff checks pass.
+- Commit `a059561` is pushed to GitHub. Vercel production promotion is pending the existing free daily deployment quota reset; no billing change was made.
+
 ## 2026-12-24 — Hardened staff cutover preflight
 
 - The cutover utility now normalizes both SQLAlchemy asyncpg URLs and plain PostgreSQL URLs before direct `asyncpg` connections.
