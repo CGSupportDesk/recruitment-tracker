@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-24 — AI endpoint failure containment
+
+- The Oracle AI endpoint now fails closed to the fact-preserving local fallback for unexpected provider exceptions, with a regression test. This protects the browser flow if a provider contract changes or a new mode is accidentally misconfigured.
+- Full backend QA after the change: 214 tests passed with one existing pytest-asyncio deprecation warning; Python compilation and diff checks passed.
+
 ## 2026-12-24 — Briefcase live QA repair
 
 - Production browser QA initially exposed Oracle HTTP 500 responses for the new Briefcase AI modes. Root cause was confirmed in `journalctl`: the Oracle VM was still on an older `groq.py` supporting only note modes. The VM checkout is now fast-forwarded to `origin/main` (`7d1a835`) and `truhyre-api`/`truhyre-worker` were restarted; `/ready` reports database, migrations, Redis and resume storage healthy.

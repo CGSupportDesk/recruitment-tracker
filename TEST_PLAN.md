@@ -1,5 +1,10 @@
 # truhyre Test Plan
 
+## AI endpoint failure containment QA
+
+- API regression forces an unexpected provider exception on `/api/v1/ai/assist` and verifies HTTP 200 with `provider: local-fallback` rather than an unhandled 500.
+- Complete backend suite: 214 tests passed; `python -m compileall -q backend/app backend/scripts` passed; `git diff --check` passed.
+
 ## Briefcase live QA repair
 
 - Browser production smoke authenticated as Admin, opened Work Hub, generated a JD guidebook, opened CV Match, matched a sample CV and verified the explainable score/gap output.

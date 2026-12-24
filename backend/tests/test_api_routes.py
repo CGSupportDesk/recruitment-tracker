@@ -50,6 +50,23 @@ def test_health_is_public_and_identifies_oracle_service():
     assert response.json() == {'status': 'ok', 'service': 'truhyre-oracle-api'}
 
 
+def test_ai_assist_converts_unexpected_provider_failure_to_safe_fallback(monkeypatch):
+    from backend.app import main
+
+    async def broken_provider(*_args, **_kwargs):
+        raise ValueError('unexpected provider contract failure')
+
+    monkeypatch.setattr(main, 'assist_with_groq', broken_provider)
+    response = TestClient(app).post(
+        '/api/v1/ai/assist',
+        headers={'Authorization': f'Bearer {token("hr_lead")}', 'Origin': 'https://truhyre.theclosinggap.net'},
+        json={'mode': 'guidebook', 'content': 'React engineer role'},
+    )
+
+    assert response.status_code == 200
+    assert response.json()['provider'] == 'local-fallback'
+
+
 def test_readiness_returns_200_when_database_and_redis_are_available(monkeypatch):
     from backend.app import main
 

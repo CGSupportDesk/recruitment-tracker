@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — AI endpoint failure containment
+
+- Hardened the authenticated AI assist endpoint so unexpected provider or prompt-contract exceptions return the deterministic local fallback instead of an unhandled HTTP 500/CORS-looking browser failure.
+- Added API regression coverage for the unexpected-exception path; the complete backend suite passes with 214 tests.
+
 ## 2026-12-24 — Briefcase live QA repair
 
 - Live QA found Oracle still running a pre-Briefcase backend checkout; synchronized the Oracle service to `main` while preserving its pre-existing operational changes in a recoverable git stash. Guidebook, CV match, LinkedIn, quiz and Guidebook Q&A modes now return the supported fallback/AI responses instead of HTTP 500.

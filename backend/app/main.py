@@ -1702,6 +1702,12 @@ async def ai_assist(payload: AIAssistRequest, _: dict = Depends(require_hr)) -> 
     except RuntimeError as exc:
         logger.warning('Groq unavailable; using deterministic local assistance: %s', str(exc))
         return {'result': local_assist(payload.mode, payload.content.strip()), 'provider': 'local-fallback'}
+    except Exception:
+        # Keep a provider or prompt-contract regression from becoming an
+        # unhandled 500 response. The local response is deterministic and
+        # fact-preserving, and the API remains CORS-capable for the browser.
+        logger.exception('Unexpected AI assistance failure; using local assistance.')
+        return {'result': local_assist(payload.mode, payload.content.strip()), 'provider': 'local-fallback'}
     return {'result': result, 'provider': 'groq'}
 
 
