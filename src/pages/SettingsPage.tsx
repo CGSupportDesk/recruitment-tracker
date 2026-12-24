@@ -39,8 +39,15 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
     setSaving(true);
     setError(null);
     setMessage(null);
+    const fullName = form.full_name.trim();
+    const username = form.username.trim();
+    if (!fullName || !username || !form.password) {
+      setError('Full name, username, and password are required.');
+      setSaving(false);
+      return;
+    }
     try {
-      const result = await createUser(form);
+      const result = await createUser({ ...form, full_name: fullName, username });
       setUsers((current) => [...current, result.user]);
       setForm({ full_name: '', username: '', password: '', role: 'hr_executive' });
       setMessage(`User ${result.user.username} created.`);
@@ -81,9 +88,15 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
   async function saveEdit(user: ManagedUser) {
     const edit = edits[user.id];
     if (!edit) return;
+    const fullName = edit.full_name.trim();
+    const username = edit.username.trim();
+    if (!fullName || !username) {
+      setError('Full name and username cannot be blank.');
+      return;
+    }
     setBusyUserId(user.id); setError(null); setMessage(null);
     try {
-      const result = await updateUser(user.id, { full_name: edit.full_name, username: edit.username, role: edit.role, ...(edit.password ? { password: edit.password } : {}) });
+      const result = await updateUser(user.id, { full_name: fullName, username, role: edit.role, ...(edit.password ? { password: edit.password } : {}) });
       setUsers((current) => current.map((item) => item.id === user.id ? result.user : item));
       setEditingUserId(null);
       setMessage(`User ${result.user.username} updated.`);

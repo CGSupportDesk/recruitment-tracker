@@ -5,6 +5,7 @@ import { SettingsPage } from './SettingsPage';
 import type { AuthProfile, ManagedUser } from '../lib/apiClient';
 
 const mocks = vi.hoisted(() => ({
+  createUser: vi.fn(),
   fetchUsers: vi.fn(),
   fetchRetentionAudit: vi.fn(),
   fetchPresence: vi.fn(),
@@ -13,7 +14,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('../lib/apiClient', () => ({
-  createUser: vi.fn(),
+  createUser: mocks.createUser,
   deleteUser: vi.fn(),
   fetchUsers: mocks.fetchUsers,
   fetchRetentionAudit: mocks.fetchRetentionAudit,
@@ -84,6 +85,42 @@ describe('SettingsPage admin controls', () => {
 
     expect(mocks.updateUser).toHaveBeenCalledWith('exec-1', { full_name: 'Updated Recruiter', username: 'updated.recruiter', role: 'hr_lead', password: 'admin-set' });
     expect(await screen.findByText('User updated.recruiter updated.')).toBeInTheDocument();
+  });
+
+  it('trims new user identity fields and rejects blank identity before calling the API', async () => {
+    mocks.fetchUsers.mockResolvedValue({ users });
+    mocks.fetchRetentionAudit.mockResolvedValue({ retention_days: 730, cutoff_at: '2024-10-01T00:00:00Z', candidate_count: 12, stale_candidate_count: 3, resume_bytes: 5242880, action: 'review_only', deletion_enabled: false });
+    mocks.createUser.mockResolvedValue({ user: { id: 'lead-1', username: 'new.lead', full_name: 'New Lead', role: 'hr_lead' } });
+    render(<SettingsPage profile={admin} onLogout={vi.fn()} />);
+
+    fireEvent.change(screen.getByLabelText('Full name'), { target: { value: '  New Lead  ' } });
+    fireEvent.change(screen.getByLabelText('Username'), { target: { value: '  new.lead  ' } });
+    fireEvent.change(screen.getByLabelText('Password'), { target: { value: '  admin-chosen  ' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Create user' }));
+
+    expect(mocks.createUser).toHaveBeenCalledWith({ full_name: 'New Lead', username: 'new.lead', password: '  admin-chosen  ', role: 'hr_executive' });
+    expect(await screen.findByText('User new.lead created.')).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('Full name'), { target: { value: '   ' } });
+    fireEvent.change(screen.getByLabelText('Username'), { target: { value: '   ' } });
+    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'x' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Create user' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Full name, username, and password are required.');
+    expect(mocks.createUser).toHaveBeenCalledTimes(1);
+  });
+
+  it('rejects blank edited identity before calling the API', async () => {
+    mocks.fetchUsers.mockResolvedValue({ users });
+    mocks.fetchRetentionAudit.mockResolvedValue({ retention_days: 730, cutoff_at: '2024-10-01T00:00:00Z', candidate_count: 12, stale_candidate_count: 3, resume_bytes: 5242880, action: 'review_only', deletion_enabled: false });
+    render(<SettingsPage profile={admin} onLogout={vi.fn()} />);
+
+    expect(await screen.findByText('Recruiter User')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Edit Recruiter User' }));
+    fireEvent.change(screen.getByLabelText('Edit username for Recruiter User'), { target: { value: '   ' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes for Recruiter User' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Full name and username cannot be blank.');
+    expect(mocks.updateUser).not.toHaveBeenCalled();
   });
 
   it('keeps user management available when the optional retention audit fails', async () => {
