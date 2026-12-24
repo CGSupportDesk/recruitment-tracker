@@ -30,6 +30,14 @@ def test_keyword_search_prioritizes_exact_profile_fields_in_rank_ordering():
     assert 'candidates.location' in sql
 
 
+def test_text_only_search_uses_full_text_without_unindexed_substring_fallbacks():
+    statement = candidate_search_query('python engineer', None, None, None, limit=25, text_only=True)
+    sql = str(statement.compile(dialect=postgresql.dialect()))
+
+    assert 'search_document @@ plainto_tsquery' in sql
+    assert 'ILIKE' not in sql
+
+
 def test_role_filter_joins_applications_for_role_specific_search():
     statement = candidate_search_query(None, 'role-123', None, None, limit=None)
     sql = str(statement.compile(dialect=postgresql.dialect()))

@@ -10,6 +10,7 @@ import shutil
 from io import BytesIO
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from time import monotonic
 from uuid import UUID, uuid4
 
 import jwt
@@ -22,7 +23,7 @@ from redis.asyncio import Redis
 from sqlalchemy import and_, func, or_, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import selectinload
+from sqlalchemy.orm import load_only, selectinload
 
 from .config import get_settings
 from .db import get_db, session_factory
@@ -43,6 +44,9 @@ logger = logging.getLogger(__name__)
 settings = get_settings()
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True, allow_methods=['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'], allow_headers=['Authorization', 'Content-Type'])
 bearer = HTTPBearer(auto_error=False)
+_candidate_search_cache: dict[tuple[object, ...], tuple[float, SearchResponse]] = {}
+_candidate_search_locks: dict[tuple[object, ...], asyncio.Lock] = {}
+_candidate_search_cache_ttl_seconds = 3.0
 
 
 def current_claims(credentials: HTTPAuthorizationCredentials | None = Depends(bearer)) -> dict:
@@ -971,14 +975,57 @@ async def public_career_upload(payload: PublicResumeUpload, _: None = Depends(pu
 
 @app.get('/api/v1/candidates/search', response_model=SearchResponse)
 async def search_candidates(query: str | None = Query(default=None, max_length=200), role_id: UUID | None = None, skill: str | None = Query(default=None, max_length=120), min_experience: int | None = Query(default=None, ge=0, le=80), page: int = Query(default=1, ge=1, le=10000), page_size: int = Query(default=25, ge=1, le=100), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> SearchResponse:
-    offset = (page - 1) * page_size
-    role_filter = role_id
-    statement = restrict_candidate_scope(candidate_search_query(query, role_filter, skill, min_experience, limit=page_size, offset=offset).options(selectinload(Candidate.resumes)), claims)
-    count_statement = restrict_candidate_scope(candidate_search_query(query, role_filter, skill, min_experience, limit=None).with_only_columns(func.count(Candidate.id)).order_by(None), claims)
-    result = await db.execute(statement)
-    items = list(result.scalars().all())
-    total = int(await db.scalar(count_statement) or 0)
-    return SearchResponse(items=[profile_response(item) for item in items], total=total, page=page, page_size=page_size)
+    cache_key = (claims.get('role'), claims.get('id'), query or '', str(role_id or ''), skill or '', min_experience, page, page_size)
+    now = monotonic()
+    cached = _candidate_search_cache.get(cache_key)
+    if cached and now - cached[0] < _candidate_search_cache_ttl_seconds:
+        return cached[1]
+    lock = _candidate_search_locks.setdefault(cache_key, asyncio.Lock())
+    async with lock:
+        now = monotonic()
+        cached = _candidate_search_cache.get(cache_key)
+        if cached and now - cached[0] < _candidate_search_cache_ttl_seconds:
+            return cached[1]
+        offset = (page - 1) * page_size
+        role_filter = role_id
+        # The Always Free VM has limited CPU. PostgreSQL's cost model prefers a
+        # sequential scan for broad text matches even though the GIN/trigram
+        # indexes are materially faster on this workload. Keep the planner hint
+        # transaction-local so unrelated API queries retain their normal plan.
+        if (query and query.strip()) or (skill and skill.strip()):
+            await db.execute(text('SET LOCAL enable_seqscan = off'))
+        text_only = bool(query and query.strip())
+        search_options = (
+            selectinload(Candidate.resumes),
+            load_only(
+                Candidate.id, Candidate.full_name, Candidate.email, Candidate.phone,
+                Candidate.location, Candidate.skills, Candidate.experience_years,
+                Candidate.job_titles, Candidate.previous_companies, Candidate.education,
+                Candidate.certifications, Candidate.keywords, Candidate.extraction_status,
+                Candidate.extraction_review_required, Candidate.extraction_warnings,
+                Candidate.availability_status, Candidate.created_at,
+            ),
+        )
+        statement = restrict_candidate_scope(candidate_search_query(query, role_filter, skill, min_experience, limit=page_size, offset=offset, text_only=text_only).options(*search_options), claims)
+        # Return the total from the same filtered relation as the page. This avoids
+        # a second full count scan for every search while keeping pagination exact.
+        statement = statement.add_columns(func.count().over().label('search_total'))
+        rows = (await db.execute(statement)).all()
+        if not rows and text_only:
+            # Preserve partial-name/structured-field search when full-text
+            # tokenization finds no match, without penalizing normal searches.
+            fallback = restrict_candidate_scope(candidate_search_query(query, role_filter, skill, min_experience, limit=page_size, offset=offset, text_only=False).options(*search_options), claims)
+            fallback = fallback.add_columns(func.count().over().label('search_total'))
+            rows = (await db.execute(fallback)).all()
+        items = [row[0] for row in rows]
+        total = int(rows[0][1] or 0) if rows else 0
+        response = SearchResponse(items=[profile_response(item) for item in items], total=total, page=page, page_size=page_size)
+        _candidate_search_cache[cache_key] = (monotonic(), response)
+        if len(_candidate_search_cache) > 256:
+            oldest_key = min(_candidate_search_cache, key=lambda key: _candidate_search_cache[key][0])
+            _candidate_search_cache.pop(oldest_key, None)
+            _candidate_search_locks.pop(oldest_key, None)
+        return response
 
 
 @app.get('/api/v1/candidates/{candidate_id}', response_model=CandidateProfileResponse)

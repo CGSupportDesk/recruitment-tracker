@@ -5,25 +5,27 @@ from sqlalchemy import Select, String, case, func, or_, select, text
 from ..models import Application, Candidate
 
 
-def candidate_search_query(query: str | None, role_id: UUID | str | None, skill: str | None, min_experience: int | None, limit: int | None = 100, offset: int = 0) -> Select:
+def candidate_search_query(query: str | None, role_id: UUID | str | None, skill: str | None, min_experience: int | None, limit: int | None = 100, offset: int = 0, text_only: bool = False) -> Select:
     statement = select(Candidate)
     ranked = False
     normalized_query = query.strip() if query and query.strip() else None
     normalized_skill = skill.strip() if skill and skill.strip() else None
     if normalized_query:
         pattern = f'%{normalized_query}%'
-        statement = statement.where(or_(
-            text("search_document @@ plainto_tsquery('simple', :search_query)"),
-            Candidate.full_name.ilike(pattern),
-            Candidate.email.ilike(pattern),
-            Candidate.skills.ilike(pattern),
-            Candidate.job_titles.ilike(pattern),
-            Candidate.previous_companies.ilike(pattern),
-            Candidate.education.ilike(pattern),
-            Candidate.certifications.ilike(pattern),
-            Candidate.keywords.ilike(pattern),
-            Candidate.extracted_text.ilike(pattern),
-        )).params(search_query=normalized_query)
+        conditions = [text("search_document @@ plainto_tsquery('simple', :search_query)")]
+        if not text_only:
+            conditions.extend((
+                Candidate.full_name.ilike(pattern),
+                Candidate.email.ilike(pattern),
+                Candidate.location.ilike(pattern),
+                Candidate.skills.ilike(pattern),
+                Candidate.job_titles.ilike(pattern),
+                Candidate.previous_companies.ilike(pattern),
+                Candidate.education.ilike(pattern),
+                Candidate.certifications.ilike(pattern),
+                Candidate.keywords.ilike(pattern),
+            ))
+        statement = statement.where(or_(*conditions)).params(search_query=normalized_query)
         ranked = True
     if normalized_skill:
         statement = statement.where(Candidate.skills.ilike(f'%{normalized_skill}%'))
@@ -32,18 +34,20 @@ def candidate_search_query(query: str | None, role_id: UUID | str | None, skill:
     if role_id:
         statement = statement.join(Application, Application.candidate_id == Candidate.id).where(Application.role_id == role_id)
     if ranked:
-        weighted_rank = (
-            text("ts_rank(search_document, plainto_tsquery('simple', :search_query))")
-            + case((Candidate.full_name.ilike(pattern), 0.50), else_=0.0)
-            + case((Candidate.job_titles.ilike(pattern), 0.40), else_=0.0)
-            + case((Candidate.skills.ilike(pattern), 0.35), else_=0.0)
-            + case((Candidate.experience_years.cast(String).ilike(pattern), 0.25), else_=0.0)
-            + case((Candidate.location.ilike(pattern), 0.20), else_=0.0)
-            + case((Candidate.education.ilike(pattern), 0.15), else_=0.0)
-            + case((Candidate.certifications.ilike(pattern), 0.10), else_=0.0)
-            + case((Candidate.keywords.ilike(pattern), 0.15), else_=0.0)
-            + case((Candidate.previous_companies.ilike(pattern), 0.10), else_=0.0)
-        )
+        weighted_rank = func.ts_rank(text('search_document'), func.plainto_tsquery('simple', normalized_query))
+        if not text_only:
+            weighted_rank = (
+                weighted_rank
+                + case((Candidate.full_name.ilike(pattern), 0.50), else_=0.0)
+                + case((Candidate.job_titles.ilike(pattern), 0.40), else_=0.0)
+                + case((Candidate.skills.ilike(pattern), 0.35), else_=0.0)
+                + case((Candidate.experience_years.cast(String).ilike(pattern), 0.25), else_=0.0)
+                + case((Candidate.location.ilike(pattern), 0.20), else_=0.0)
+                + case((Candidate.education.ilike(pattern), 0.15), else_=0.0)
+                + case((Candidate.certifications.ilike(pattern), 0.10), else_=0.0)
+                + case((Candidate.keywords.ilike(pattern), 0.15), else_=0.0)
+                + case((Candidate.previous_companies.ilike(pattern), 0.10), else_=0.0)
+            )
         statement = statement.order_by(
             weighted_rank.desc(),
             func.coalesce(Candidate.full_name, '').asc(),

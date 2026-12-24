@@ -78,7 +78,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Wire placement pagination into the Oracle Placements screen with total counts and navigation controls.
 - [IN PROGRESS] Expand frontend component and API integration tests; API-client contracts and LoginPage success/error states are covered, broader workflow coverage remains outstanding.
 - [IN PROGRESS] Add Playwright smoke and role-isolation suites; local unauthenticated startup smoke passes at desktop and mobile widths, while authenticated staging journeys remain pending.
-- [IN PROGRESS] Add load tests for search and bulk resume intake; bounded search and bulk-intake harnesses are implemented, approved staging execution remains outstanding.
+- [IN PROGRESS] Add load tests for search and bulk resume intake; bounded production-safe search QA completed 100/100 HTTP 200 with warm median 259 ms and p95 3,767 ms on the one-OCPU Oracle micro. The 500 ms p95 target remains unverified/unmet on this shape; approved staging/capacity validation remains outstanding.
 - [IN PROGRESS] Add backup/restore verification and health monitoring; backup artifact verification, Compose API readiness healthcheck and a guarded staging restore command are implemented, but an actual staging rehearsal remains outstanding.
 - [DONE] Add Oracle PostgreSQL/private-resume backup script and restore runbook; restore rehearsal remains outstanding.
 - [IN PROGRESS] Verify mobile, accessibility and cross-browser behavior; local desktop/mobile overflow and critical accessible-name checks pass, authenticated cross-browser verification remains outstanding.
