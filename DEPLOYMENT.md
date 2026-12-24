@@ -73,7 +73,7 @@ BACKUP_ROOT=/srv/truhyre/backups RETENTION_DAYS=30 \
 /srv/truhyre/repository/infra/install-oracle-backup-timer.sh
 ```
 
-The timer runs daily at 02:30 UTC with a randomized 30-minute delay and retains the configured number of days. The service loads the private application environment inside the `truhyre` process rather than making the environment file world-readable. It writes only to the dedicated local backup directory; it does not create cloud resources or upload data. Local backups still do not replace an approved off-host destination.
+The timer runs daily at 02:30 UTC with a randomized 30-minute delay and retains the configured number of days. The service loads the private application environment inside the `truhyre` process rather than making the environment file world-readable. Each run verifies the SHA-256 manifest, PostgreSQL dump readability and resume-archive safety before reporting success. It writes only to the dedicated local backup directory; it does not create cloud resources or upload data. Local backups still do not replace an approved off-host destination.
 
 The backup script canonicalizes and rejects broad system paths for `BACKUP_ROOT`, requires an existing resume directory, and requires a positive integer retention value before running its cleanup step. The restore rehearsal canonicalizes `RESTORE_STORAGE_ROOT` before allowing extraction, so symlinks or `..` segments cannot redirect the cleanup outside the approved restore roots.
 

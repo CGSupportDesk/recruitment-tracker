@@ -42,5 +42,9 @@ tar --create --gzip --file="${DESTINATION}/resumes.tar.gz" --directory="${RESUME
 
 (cd "${DESTINATION}" && sha256sum database.dump resumes.tar.gz > SHA256SUMS)
 
+# Do not report a successful backup until the artifacts can be read and the
+# resume archive passes the same path/link safety checks used before restore.
+bash "$(dirname "${BASH_SOURCE[0]}")/verify-backup-oracle.sh" "${DESTINATION}"
+
 find "${BACKUP_ROOT}" -mindepth 1 -maxdepth 1 -type d -mtime "+${RETENTION_DAYS}" -exec rm -rf -- {} +
 printf 'Created backup %s\n' "${DESTINATION}"
