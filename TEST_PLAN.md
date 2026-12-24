@@ -16,6 +16,12 @@
 - The brand guard rejects legacy accent utilities outside `src/index.css`; `npm run check:brand`, `npm run lint`, `npm run build` and the 27-file / 131-test frontend suite pass.
 - Oracle readiness, the careers shell and the internal shell return HTTP 200. The latest frontend commit is pushed to GitHub but Vercel still reports the free deployment build-rate limit; no paid upgrade was attempted.
 
+## Current dependency-security verification — 2026-12-25
+
+- Tracked-secret scan passed across 202 files.
+- `npm audit --omit=dev --audit-level=moderate` reported 0 vulnerabilities.
+- `pip_audit` was started against `backend/requirements.txt` but produced no output and was stopped after hanging; this is recorded as an environment/network check limitation, not a clean Python-audit result.
+
 ## Daily Command Centre and attendance QA
 
 - Live Oracle read-only checks returned HTTP 200 for Admin attendance, personal Command Centre and team Command Centre, with the expected response scopes.
