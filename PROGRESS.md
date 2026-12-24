@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-25 — Closed HR Executive task ownership edge case
+
+- HR Executives can no longer explicitly unassign or reassign their own tasks through the task update API; the server now rejects that mutation before persistence.
+- Added a regression test for the explicit `assignee_id: null` bypass. The focused API route suite passes with 120 tests.
+
 ## 2026-12-25 — Added team chat component regression coverage
 
 - Added direct tests for the integrated team chat: closed-state rendering, message loading and read acknowledgement, trimmed message sending with refresh, and readable load errors.

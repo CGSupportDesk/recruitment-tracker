@@ -1565,13 +1565,15 @@ async def update_task(task_id: UUID, payload: TaskUpdate, claims: dict = Depends
         visible_task = await db.scalar(restrict_task_scope(select(RecruiterTask).where(RecruiterTask.id == task_id), RecruiterTask.candidate_id, RecruiterTask.role_id, RecruiterTask.client_id, claims))
         if visible_task is None:
             raise HTTPException(status_code=403, detail='You do not have access to this task context.')
-    if claims.get('role') == 'hr_executive' and payload.assignee_id not in (None, UUID(claims['id'])): raise HTTPException(status_code=403, detail='You cannot reassign your own task.')
-    if payload.assignee_id:
-        assignee = await db.get(StaffUser, payload.assignee_id)
+    fields = payload.model_dump(exclude_unset=True)
+    if claims.get('role') == 'hr_executive' and 'assignee_id' in fields and fields['assignee_id'] != UUID(claims['id']):
+        raise HTTPException(status_code=403, detail='You cannot reassign or unassign your own task.')
+    if fields.get('assignee_id'):
+        assignee = await db.get(StaffUser, fields['assignee_id'])
         if assignee is None or assignee.role not in {'hr_lead', 'hr_executive'}:
             raise HTTPException(status_code=400, detail='Tasks can only be assigned to an active HR Lead or HR Executive.')
-    for key, value in payload.model_dump(exclude_unset=True).items(): setattr(task, key, value)
-    await write_audit(db, claims, 'task.updated', 'task', task.id, {'fields': sorted(payload.model_dump(exclude_unset=True).keys())})
+    for key, value in fields.items(): setattr(task, key, value)
+    await write_audit(db, claims, 'task.updated', 'task', task.id, {'fields': sorted(fields.keys())})
     await db.commit()
     await db.refresh(task)
     return serialize_task_record(task)
