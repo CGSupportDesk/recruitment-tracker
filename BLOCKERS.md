@@ -65,6 +65,7 @@
 - Status: IN PROGRESS pending controlled cutover
 - Evidence: the legacy Vercel user API reports four staff identities (`admin`, `exec`, `lead`, `sarath`), while Oracle currently contains only the explicitly bootstrapped `admin` account. The legacy API does not expose password hashes, and no password reset or credential change is authorized implicitly.
 - Attempted: added Oracle username/password login, `/api/auth/me`, admin CRUD and duplicate/last-admin safeguards.
+- Fresh operator check (25 Dec 2026): Vercel CLI production environment pull redacted the 19 secret values, so it cannot provide the legacy database URL for an unattended hash migration. The preflight remains safe and ready for an operator-supplied `SOURCE_DATABASE_URL` and `TARGET_DATABASE_URL`.
 - Next action: migrate the existing password hashes through a protected database-level procedure if available, or have Admin recreate the three non-admin accounts with chosen passwords; then switch the internal app/API contract as one tested cutover.
 
 ### B-005 — GitHub repository publication
