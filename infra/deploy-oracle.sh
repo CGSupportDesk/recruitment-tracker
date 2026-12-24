@@ -59,5 +59,12 @@ else
   exit 2
 fi
 
-curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8000/ready >/dev/null
-echo 'Oracle API deployment completed and local readiness is healthy.'
+for attempt in $(seq 1 30); do
+  if curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8000/ready >/dev/null; then
+    echo "Oracle API deployment completed and local readiness is healthy (attempt ${attempt})."
+    exit 0
+  fi
+  sleep 1
+done
+echo 'Oracle API deployment failed: local readiness did not become healthy within 30 seconds.' >&2
+exit 1

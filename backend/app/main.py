@@ -54,7 +54,21 @@ async def lifespan(_: FastAPI):
     try:
         async with session_factory()() as db:
             await db.execute(text('SELECT 1'))
-            await db.execute(text("SELECT id FROM candidates WHERE search_document @@ plainto_tsquery('simple', 'engineer') LIMIT 1"))
+            await db.execute(text('SET LOCAL enable_seqscan = off'))
+            warm_statement = candidate_search_query('engineer', None, None, None, limit=10, offset=0, text_only=True).options(
+                selectinload(Candidate.resumes),
+                load_only(
+                    Candidate.id, Candidate.full_name, Candidate.email, Candidate.phone,
+                    Candidate.location, Candidate.skills, Candidate.experience_years,
+                    Candidate.job_titles, Candidate.previous_companies, Candidate.education,
+                    Candidate.certifications, Candidate.keywords, Candidate.extraction_status,
+                    Candidate.extraction_review_required, Candidate.extraction_warnings,
+                    Candidate.availability_status, Candidate.created_at,
+                ),
+            )
+            # Materialize both the ranked page and its select-in-loaded resume
+            # relation, matching the first real Resume Database request.
+            (await db.execute(warm_statement)).scalars().all()
     except Exception:
         logger.warning('Candidate search warm-up was skipped', exc_info=True)
     yield
