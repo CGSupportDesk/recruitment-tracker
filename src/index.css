@@ -143,4 +143,9 @@ textarea {
 .bg-orange-50,.bg-teal-50 { background-color: var(--color-brand-50) !important; }
 .text-orange-600,.text-orange-700,.text-teal-600,.text-teal-700 { color: var(--color-brand-700) !important; }
 .border-orange-100,.border-teal-100 { border-color: var(--color-brand-100) !important; }
+
+/* Semantic states stay within the truhyre red/ink palette. */
+.bg-emerald-50,.bg-amber-50,.bg-rose-50 { background-color: var(--color-brand-50) !important; }
+.text-emerald-700,.text-amber-700,.text-amber-800,.text-rose-700 { color: var(--color-brand-700) !important; }
+.ring-emerald-100,.ring-amber-100,.ring-rose-100 { --tw-ring-color: var(--color-brand-100) !important; }
 .briefcase-role-hero { background: linear-gradient(115deg, var(--color-brand-900), var(--color-brand-700) 62%, var(--color-brand-500)); }

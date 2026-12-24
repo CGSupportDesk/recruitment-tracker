@@ -546,3 +546,9 @@
 
 - Added explicit CORS headers and `OPTIONS` handling to the continuity careers API for `careers.theclosinggap.net`.
 - Rebuilt and replaced only the Hostinger careers directory; live browser QA now renders open roles and enables the application form.
+## 2026-12-24 — Palette consistency pass
+
+- Normalized semantic success, attention, error and out-of-office states to the truhyre red/ink palette across every module.
+- Preserved slate neutrals for structure and readability; all gradients, dashboard chart colors and Briefcase accents remain brand-derived.
+- Verified the full source palette with `npm run check:brand` and rebuilt the production bundle.
+

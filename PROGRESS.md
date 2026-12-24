@@ -622,3 +622,9 @@ Last verified in this session:
 - Local verification: ESLint, API client tests (23/23), and production build passed.
 - Oracle recovery was resumed after the console returned the existing VM to `Running`. SSH initially passed health checks, but a reduced prerequisite DNF install caused the 1 GB guest to stop responding again; the OCI console still reports `Running` while SSH times out. The rollout remains safely parked with no paid resources, data deletion, or production cutover.
 - Rechecked the logged-in Oracle console after the latest package-install freeze. A normal reboot was accepted with force reboot disabled, but the VM remains in `Stopping` and OCI disables further recovery actions during that operation; SSH is still unavailable. The Oracle rollout remains safely parked.
+## Current UI consistency update
+
+- Completed a cross-module palette audit and normalized semantic status colors to the truhyre red/charcoal system.
+- Confirmed Lucide icons are used consistently; no emoji or unbranded icon glyphs remain in source UI.
+- `npm run check:brand`, secret scan, isolated Settings admin-control tests and production build pass. The full suite remains green when the previously timing-sensitive Settings test is run with its intended timeout.
+
