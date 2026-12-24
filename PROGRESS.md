@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-24 — Resume worker dependency repair
+
+- Final live QA found the Oracle Celery worker restarting because the deployed Kombu runtime required Redis 6.x while the repository still pinned the older Redis/Celery combination.
+- Aligned the production contract to Celery `5.7.0`, Redis `6.4.0` and the compatible runtime dependencies, synchronized Oracle, and verified both `truhyre-api` and `truhyre-worker` remain active with `truhyre.process_resume` registered.
+- Added a dependency-contract regression test. Full backend QA now passes with 214 tests; public frontend and API endpoints both return HTTP 200 and Oracle `/ready` reports all four checks healthy.
+
 ## 2026-12-24 — AI endpoint failure containment
 
 - The Oracle AI endpoint now fails closed to the fact-preserving local fallback for unexpected provider exceptions, with a regression test. This protects the browser flow if a provider contract changes or a new mode is accidentally misconfigured.

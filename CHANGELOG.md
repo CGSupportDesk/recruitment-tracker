@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 — Resume worker dependency repair
+
+- Replaced the incompatible Celery 5.4/Redis 5.2 combination with the tested Celery 5.7/Redis 6.4 contract required by the current Kombu Redis transport.
+- Removed the redundant `celery[redis]` extra so the pinned packaging dependency remains resolvable in CI and on the constrained Oracle VM.
+- Synchronized Oracle and verified the resume worker registers `truhyre.process_resume` and stays active after restart.
+- Added a regression test covering the pinned/runtime dependency contract.
+
 ## 2026-12-24 — AI endpoint failure containment
 
 - Hardened the authenticated AI assist endpoint so unexpected provider or prompt-contract exceptions return the deterministic local fallback instead of an unhandled HTTP 500/CORS-looking browser failure.
