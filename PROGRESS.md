@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-24 — Reconciled release evidence
+
+- Updated `TEST_PLAN.md`, `TASKS.md` and `PROJECT_MASTER_PLAN.md` to reflect the current 121 frontend / 215 backend test baseline, completed restore rehearsal and self-verifying local backup timer.
+- Kept unresolved release gates explicit: off-host backup storage, controlled legacy cutover/staff parity, search performance target on the one-OCPU VM, authenticated cross-browser QA and commercial Vercel eligibility.
+- Security checks passed: `npm audit --audit-level=high` found 0 vulnerabilities and `pip-audit -r backend/requirements-dev.txt` found no known vulnerabilities.
+
 ## 2026-12-24 — Added guarded Oracle backup scheduling
 
 - Added `infra/install-oracle-backup-timer.sh`, which installs a daily local-only systemd timer for the existing PostgreSQL/private-resume backup script.
