@@ -12,6 +12,13 @@
 - Careers portal recovered after its transient edge browser check, rendered 27 open roles, filtered to 9 matching roles for `network`, and exposed the required application controls.
 - Clicking Submit application with empty required fields stopped at native validation and did not create a candidate or application record.
 
+## 2026-12-25 — Verified live role isolation with reversible accounts
+
+- Created temporary HR Lead and HR Executive accounts through the live Admin API, verified authentication and role-appropriate command-centre/reporting behavior, then removed both accounts.
+- HR Lead routes returned 200 for My Day, Team Command Centre, Attendance, Productivity Reports and team directory access.
+- HR Executive routes returned 200 for My Day, assigned-candidate search, clients and roles, while Attendance, Team Command Centre and team-directory access correctly returned 403.
+- Cleanup was verified with zero remaining `qa_hr_lead_*` or `qa_hr_executive_*` accounts; no recruitment records were created.
+
 ## 2026-12-25 — Investigated cold-start search behavior
 
 - Added a bounded read-only startup warm-up for the ranked candidate projection and resume relation, plus a guarded readiness retry loop for Oracle rollouts.
