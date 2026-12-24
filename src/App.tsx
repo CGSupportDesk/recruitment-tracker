@@ -19,6 +19,7 @@ import { SubmissionsPage } from './pages/SubmissionsPage';
 import { CommunicationsPage } from './pages/CommunicationsPage';
 import { SetupRequired } from './pages/SetupRequired';
 import { BriefcasePage } from './pages/BriefcasePage';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
 function LoadingScreen() {
   return (
@@ -115,7 +116,8 @@ export default function App() {
   }
 
   return (
-    <Routes>
+    <ErrorBoundary>
+      <Routes>
       <Route element={<AppShell profile={profile} />}>
         <Route
           index
@@ -165,6 +167,7 @@ export default function App() {
         />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+      </Routes>
+    </ErrorBoundary>
   );
 }
