@@ -90,16 +90,18 @@ def _infer_name_from_filename(filename: str | None) -> str | None:
     if not filename:
         return None
     stem = Path(filename).stem
-    stem = re.sub(r'^\d{6,}[_ -]*', '', stem)
+    stem = re.sub(r'^(?:\d{6,}[_ -]*)+', '', stem)
     stem = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', stem)
+    stem = re.split(r'\s*[-|]\s*(?=(?:exp|experience|yrs?|years?)(?:\d|\b))', stem, maxsplit=1, flags=re.IGNORECASE)[0]
     stem = re.sub(r'[_().\-]+', ' ', stem)
-    ignored = {'resume', 'resumes', 'cv', 'curriculum', 'vitae', 'profile', 'updated', 'latest', 'final', 'copy', 'new', 'document'}
+    ignored = {'resume', 'resumes', 'cv', 'curriculum', 'vitae', 'profile', 'updated', 'latest', 'final', 'copy', 'new', 'document', 'exp', 'experience', 'yrs', 'yr', 'years', 'year'}
     words = [word for word in re.split(r'\s+', stem) if word and word.lower() not in ignored and not word.isdigit()]
     if not words or len(words) > 5:
         return None
-    if len(words) == 1 and 'resume' not in stem.lower() and 'cv' not in stem.lower():
+    explicit_resume_marker = bool(re.search(r'\b(?:resume|resumes|cv|curriculum|vitae)\b', Path(filename).stem, re.IGNORECASE))
+    if len(words) == 1 and not explicit_resume_marker:
         return None
-    if any(len(word) < 2 for word in words):
+    if any(len(word) < 2 for word in words) and not all(len(word) >= 2 or len(word) == 1 for word in words):
         return None
     return ' '.join(word[:1].upper() + word[1:].lower() for word in words)[:255]
 

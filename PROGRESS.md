@@ -4,7 +4,7 @@
 
 - Added a conservative source-filename fallback to the Oracle resume worker for layout-heavy resumes whose first extracted line is not a name.
 - Every inferred name remains flagged as requiring HR review; ambiguous filenames continue to produce no guessed identity.
-- Full backend QA passed: 217 tests, with only the existing Python 3.16 pytest-asyncio deprecation warning.
+- Full backend QA passed: 218 tests, with only the existing Python 3.16 pytest-asyncio deprecation warning.
 
 ## 2026-12-24 — Completed palette consistency pass
 

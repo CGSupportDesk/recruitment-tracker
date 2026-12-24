@@ -59,3 +59,11 @@ def test_build_profile_does_not_guess_from_ambiguous_filename():
 
     assert profile.full_name is None
     assert any('could not be confidently identified' in warning for warning in profile.warnings)
+
+
+def test_build_profile_handles_initials_and_filename_suffixes():
+    initials = build_profile('Resume\nPython developer', '180003000000391568_kanchan P CV.pdf')
+    suffix = build_profile('Resume\nPython developer', '180003000000368997_Resume_MehulGupta-Exp10Yrs-Infosys.pdf')
+
+    assert initials.full_name == 'Kanchan P'
+    assert suffix.full_name == 'Mehul Gupta'
