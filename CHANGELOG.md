@@ -1,8 +1,12 @@
 # Changelog
 
+## 2026-12-24 — Oracle admin user mutation QA fix
+
+- Fixed the hosted Oracle admin user edit/password/delete client contract to call `/api/users/{id}` instead of the legacy query-string route. Live production QA verified role editing, HR Lead and HR Executive login surfaces, admin-only route guards, and cleanup of temporary QA accounts. Frontend baseline is now 115 passing tests.
+
 ## 2026-12-24 — Admin identity input hardening
 
-- Trim admin-created and edited full names/usernames before API submission, reject whitespace-only identities in the UI, preserve admin-entered passwords exactly, and add regression coverage for the create/edit edge cases. Frontend baseline is now 114 passing tests.
+- Trim admin-created and edited full names/usernames before API submission, reject whitespace-only identities in the UI, preserve admin-entered passwords exactly, and add regression coverage for the create/edit edge cases. Frontend baseline is now 115 passing tests.
 
 - Oracle recovery completed: opened guest HTTP/HTTPS firewall services, obtained the public API certificate, verified `/ready` and `/api/health`, seeded the requested Admin account on the empty Oracle identity table, and switched hosted production routing defaults to the verified Oracle API origin.
 

@@ -3,8 +3,8 @@
 ## Current checks
 
 - Latest backend run: 198 tests passed, including bounded readiness probes for slow PostgreSQL, migration-ledger and Redis dependencies, role-history referential integrity, staff attendance/history integrity, invalid task/communication reference validation, duplicate-username edit protection, full Admin user-edit coverage and production-image asset checks.
-- Latest full regression run: 198 backend tests and 88 frontend tests passed; application queue default and paginated paths, bounded candidate search filters, enrolled-name user validation, Admin full user edit/password/delete workflow, staff ownership/attendance deletion protection, role/client/core ownership/client-reference/staff-history/role-history foreign-key migrations, client and role history deletion protection, candidate/client/role reference validation for tasks and communications, Candidates screen, Client Submissions, Placements pagination, Clients, Roles/matching, App route authorization, accessible auth/admin feedback, session-scoped token storage, resume reprocessing integrity, duplicate resume upload races, completed-extraction career application timing, application assignment transitions, task context authorization, serialized migration execution, production-image asset checks and Daily HR Command Centre workflow contracts are covered.
-- Candidates screen, Client Submissions and Placements pagination, Clients, Roles/matching, role/candidate creation, App route authorization and Daily HR Command Centre workflows, status filtering and navigation build/lint verification pass; authenticated browser execution remains pending.
+- Latest full regression run: 213 backend tests and 115 frontend tests passed; application queue default and paginated paths, bounded candidate search filters, enrolled-name user validation, Admin full user edit/password/delete workflow, Oracle user mutation path contract, staff ownership/attendance deletion protection, role/client/core ownership/client-reference/staff-history/role-history foreign-key migrations, client and role history deletion protection, candidate/client/role reference validation for tasks and communications, Candidates screen, Client Submissions, Placements pagination, Clients, Roles/matching, App route authorization, accessible auth/admin feedback, session-scoped token storage, resume reprocessing integrity, duplicate resume upload races, completed-extraction career application timing, application assignment transitions, task context authorization, serialized migration execution, production-image asset checks and Daily HR Command Centre workflow contracts are covered.
+- Authenticated production browser QA now covers Admin login/dashboard/Resume DB/Settings, HR Lead dashboard plus admin-route redirection, and HR Executive My Day plus client-route redirection. Full career-to-candidate and mutation-heavy workflow traversal remains a separate staging-safe exercise.
 
 - `npm run lint`
 - `npm run build`
@@ -67,7 +67,7 @@ These checks are also defined in `.github/workflows/ci.yml` and run on pushes an
 ### End-to-end
 
 - Completed: unauthenticated local startup smoke and setup-screen render.
-- Pending: authenticated Admin, HR Lead and HR Executive journeys against a running Oracle API.
+- Completed: authenticated Admin, HR Lead and HR Executive role surfaces and admin-route isolation against the running Oracle API; pending: full mutation-heavy workflow traversal against disposable/staging data.
 - Admin, HR Lead and HR Executive login journeys.
 - Career application to candidate profile to assigned recruiter.
 - Role creation to matching recommendations to client submission.
@@ -85,4 +85,4 @@ These checks are also defined in `.github/workflows/ci.yml` and run on pushes an
 - Attendance and client-submission controls have explicit accessible names; authenticated keyboard traversal remains part of staging E2E QA.
 - Presence, resume, careers and matching QA: frontend lint, production build, and 99 frontend tests pass; backend suite passes 200 tests. PDF/DOCX profile extraction, missing-field warnings, continuity search/edit/retry, career-application linking and explainable resume matching have regression coverage; the live smoke check will confirm the hosted endpoints after Vercel rollout.
 - Presence live smoke: Vercel bundle contains the interaction-aware heartbeat; inactive and active heartbeat semantics were verified against the authenticated hosted API.
-- Mobile smoke: authenticated dashboard rendered at 390×844 with role navigation, charts, numeric summaries and recruitment metrics visible. Full cross-browser/authenticated workflow coverage remains pending.
+- Mobile smoke: authenticated dashboard rendered at 390×844 with role navigation, charts, numeric summaries and recruitment metrics visible. Full cross-browser and mutation-heavy workflow coverage remains pending.
