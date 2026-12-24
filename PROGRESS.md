@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-24 — Extended authenticated mobile smoke
+
+- Live Admin session at 390×844 rendered the dashboard navigation, labeled chart values, KPI numbers and recruitment metrics without an error state.
+- The same session opened Work Hub and rendered all seven tools plus Quick Capture controls at the mobile viewport.
+- Cross-browser and mutation-heavy workflow coverage remain explicitly pending.
+
 ## 2026-12-24 — Completed icon source consistency sweep
 
 - Replaced the last emoji-based Briefcase headings with palette-consistent Lucide icons and shared heading alignment.
