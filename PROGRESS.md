@@ -30,6 +30,11 @@
 - Added an inventory test covering every FastAPI route: health and career/login endpoints are explicitly allowlisted with their intended rate limiter, while every other API route must declare HR or Admin authentication.
 - Backend authorization-focused tests pass (20); the full backend suite now passes 222 tests.
 
+## 2026-12-25 — Verified live client and role CRUD wiring
+
+- Admin live smoke created a uniquely named temporary client, created a linked role, updated the role title/status, deleted the role, updated the client status and deleted the client.
+- The cleanup verification found zero temporary QA clients remaining; no existing client, role, candidate or application record was changed.
+
 ## 2026-12-25 — Investigated cold-start search behavior
 
 - Added a bounded read-only startup warm-up for the ranked candidate projection and resume relation, plus a guarded readiness retry loop for Oracle rollouts.
