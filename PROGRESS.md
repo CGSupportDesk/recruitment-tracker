@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-24 — Clarified legacy health compatibility
+
+- The Vercel compatibility `/api/health` response now carries `legacy: true`, `authoritative_provider: oracle` and the Oracle API origin, eliminating ambiguity for operators while the legacy route remains temporarily available.
+- Frontend QA passed: 25 test files / 121 tests, ESLint and production build.
+- Promoted to `truhyre.theclosinggap.net` as Vercel deployment `dpl_Ftjp6mRPBfM7gG25ewcabC4UQjLC`.
+
 ## 2026-12-24 — Fixed repeatable Oracle deployment path
 
 - Corrected `infra/deploy-oracle.sh` to match the live systemd Oracle installation, including the actual private resume volume path and guarded migration/restart/readiness sequence.
