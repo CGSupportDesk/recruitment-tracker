@@ -40,12 +40,12 @@ export function ApiUnavailableScreen({ onRetry, retrying }: { onRetry: () => voi
   );
 }
 
-function DataBoundary({ children, loading, error }: { children: ReactNode; loading: boolean; error: string | null }) {
+function DataBoundary({ children, loading, error, onRetry }: { children: ReactNode; loading: boolean; error: string | null; onRetry?: () => void }) {
   if (loading) {
     return <div className="glass-panel p-8 text-center text-sm font-semibold text-slate-500">Loading live recruitment data...</div>;
   }
   if (error) {
-    return <div className="glass-panel p-8 text-center text-sm font-semibold text-brand-700">{error}</div>;
+    return <div className="glass-panel p-8 text-center"><p className="text-sm font-semibold text-brand-700">{error}</p>{onRetry && <button className="btn-secondary mt-4" onClick={onRetry}>Retry loading data</button>}</div>;
   }
   return children;
 }
@@ -120,7 +120,7 @@ export default function App() {
         <Route
           index
           element={
-            <DataBoundary loading={data.loading} error={data.error}>
+            <DataBoundary loading={data.loading} error={data.error} onRetry={data.actions.refresh}>
               <RoleDashboardPage profile={profile!} clients={data.clients} roles={data.roles} candidates={data.candidates} />
             </DataBoundary>
           }
@@ -129,7 +129,7 @@ export default function App() {
           path="/clients"
           element={
             profile?.role === 'admin' || profile?.role === 'hr_lead' ? (
-              <DataBoundary loading={data.loading} error={data.error}>
+              <DataBoundary loading={data.loading} error={data.error} onRetry={data.actions.refresh}>
                 <ClientsPage clients={data.clients} roles={data.roles} candidates={data.candidates} actions={data.actions} />
               </DataBoundary>
             ) : <Navigate to="/" replace />
@@ -137,9 +137,9 @@ export default function App() {
         />
         <Route
           path="/roles"
-          element={profile?.role === 'admin' || profile?.role === 'hr_lead' ? <DataBoundary loading={data.loading} error={data.error}><RolesPage clients={data.clients} roles={data.roles} candidates={data.candidates} actions={data.actions} /></DataBoundary> : <Navigate to="/" replace />}
+          element={profile?.role === 'admin' || profile?.role === 'hr_lead' ? <DataBoundary loading={data.loading} error={data.error} onRetry={data.actions.refresh}><RolesPage clients={data.clients} roles={data.roles} candidates={data.candidates} actions={data.actions} /></DataBoundary> : <Navigate to="/" replace />}
         />
-        <Route path="/candidates" element={<DataBoundary loading={data.loading} error={data.error}><CandidatesPage candidates={data.candidates} roles={data.roles} role={profile?.role ?? 'hr_executive'} updateCandidate={data.actions.updateCandidate} /></DataBoundary>} />
+        <Route path="/candidates" element={<DataBoundary loading={data.loading} error={data.error} onRetry={data.actions.refresh}><CandidatesPage candidates={data.candidates} roles={data.roles} role={profile?.role ?? 'hr_executive'} updateCandidate={data.actions.updateCandidate} /></DataBoundary>} />
         <Route path="/communications" element={<CommunicationsPage clients={data.clients} candidates={data.candidates} />} />
         <Route path="/briefcase" element={<BriefcasePage profile={profile!} clients={data.clients} candidates={data.candidates} />} />
         <Route path="/resume-database" element={<ResumeDatabasePage />} />
@@ -149,7 +149,7 @@ export default function App() {
         <Route path="/submissions" element={<SubmissionsPage profile={profile!} clients={data.clients} roles={data.roles} candidates={data.candidates} />} />
         <Route
           path="/reports"
-          element={profile?.role === 'admin' || profile?.role === 'hr_lead' ? <DataBoundary loading={data.loading} error={data.error}><ReportsPage clients={data.clients} roles={data.roles} candidates={data.candidates} /></DataBoundary> : <Navigate to="/" replace />}
+          element={profile?.role === 'admin' || profile?.role === 'hr_lead' ? <DataBoundary loading={data.loading} error={data.error} onRetry={data.actions.refresh}><ReportsPage clients={data.clients} roles={data.roles} candidates={data.candidates} /></DataBoundary> : <Navigate to="/" replace />}
         />
         <Route
           path="/settings"

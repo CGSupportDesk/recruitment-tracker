@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Scoped data recovery
+
+- Added a `Retry loading data` action to route-level aggregate-data error states so temporary API failures can recover without a full page reload or logout.
+- Added regression coverage; frontend tests now pass 121 tests across 25 files.
+
 ## 2026-12-24 — In-place API recovery
 
 - Replaced the temporary-unavailable page's full reload retry with an in-place API health/profile bootstrap retry and visible `Retrying...` state.

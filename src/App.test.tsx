@@ -81,4 +81,17 @@ describe('App route authorization', () => {
     expect(await screen.findByRole('button', { name: 'Sign in' })).toBeInTheDocument();
     expect(api.checkApiHealth).toHaveBeenCalledTimes(2);
   });
+
+  it('keeps a data error recoverable with a scoped retry action', async () => {
+    api.getStoredToken.mockReturnValue('session-token');
+    api.checkApiHealth.mockResolvedValue({ configured: true, provider: 'oracle' });
+    api.getCurrentProfile.mockResolvedValue({ profile: profile('admin') });
+    const refresh = vi.fn();
+    recruitment.useRecruitmentData.mockReturnValue({ clients: [], roles: [], candidates: [], loading: false, error: 'Recruitment data unavailable', actions: { refresh } });
+
+    render(<MemoryRouter initialEntries={['/']}><App /></MemoryRouter>);
+    expect(await screen.findByText('Recruitment data unavailable')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Retry loading data' }));
+    expect(refresh).toHaveBeenCalledTimes(1);
+  });
 });
