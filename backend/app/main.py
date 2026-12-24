@@ -12,6 +12,7 @@ from io import BytesIO
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from time import monotonic
+from urllib.parse import parse_qs
 from uuid import UUID, uuid4
 
 import jwt
@@ -542,6 +543,31 @@ async def list_applications(
     if pagination_requested:
         response.update({'total': total, 'page': resolved_page, 'page_size': resolved_page_size})
     return response
+
+
+def _legacy_query_value(raw_query: str, key: str) -> str | None:
+    return (parse_qs(raw_query, keep_blank_values=True).get(key) or [None])[0]
+
+
+def _legacy_query_int(raw_query: str, key: str) -> int | None:
+    value = _legacy_query_value(raw_query, key)
+    try:
+        return int(value) if value is not None and value != '' else None
+    except ValueError:
+        return None
+
+
+@app.get('/api/v1/applications&{legacy_query:path}')
+async def legacy_application_pagination_path(legacy_query: str, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    """Compatibility for one older frontend bundle that emitted '&' as the first query separator."""
+    return await list_applications(
+        status=_legacy_query_value(legacy_query, 'status'),
+        query=_legacy_query_value(legacy_query, 'query'),
+        page=_legacy_query_int(legacy_query, 'page'),
+        page_size=_legacy_query_int(legacy_query, 'page_size'),
+        claims=claims,
+        db=db,
+    )
 
 
 @app.get('/api/v1/applications/{application_id}')
@@ -1419,6 +1445,11 @@ async def list_client_submissions(candidate_id: UUID | None = None, role_id: UUI
     return items
 
 
+@app.get('/api/v1/client-submissions&{legacy_query:path}')
+async def legacy_submission_pagination_path(legacy_query: str, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> list[dict] | dict[str, object]:
+    return await list_client_submissions(page=_legacy_query_int(legacy_query, 'page'), page_size=_legacy_query_int(legacy_query, 'page_size'), claims=claims, db=db)
+
+
 @app.patch('/api/v1/client-submissions/{submission_id}')
 async def update_client_submission(submission_id: UUID, payload: ClientSubmissionUpdate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
     if claims.get('role') == 'hr_executive':
@@ -1490,6 +1521,11 @@ async def list_placements(limit: int = Query(default=500, ge=1, le=1000), page: 
     if pagination_requested:
         response.update({'total': total, 'page': resolved_page, 'page_size': resolved_page_size})
     return response
+
+
+@app.get('/api/v1/placements&{legacy_query:path}')
+async def legacy_placement_pagination_path(legacy_query: str, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    return await list_placements(page=_legacy_query_int(legacy_query, 'page'), page_size=_legacy_query_int(legacy_query, 'page_size'), claims=claims, db=db)
 
 
 @app.post('/api/v1/placements')
@@ -1626,6 +1662,11 @@ async def list_communications(candidate_id: UUID | None = None, client_id: UUID 
     statement = restrict_communication_scope(statement, Communication.client_id, claims)
     statement = statement.offset(offset).limit(limit)
     return [serialize_communication(item) for item in (await db.execute(statement)).scalars().all()]
+
+
+@app.get('/api/v1/communications&{legacy_query:path}')
+async def legacy_communication_pagination_path(legacy_query: str, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> list[dict[str, object]]:
+    return await list_communications(limit=_legacy_query_int(legacy_query, 'limit') or 100, offset=_legacy_query_int(legacy_query, 'offset') or 0, claims=claims, db=db)
 
 
 def serialize_communication(item: Communication) -> dict[str, object]:
