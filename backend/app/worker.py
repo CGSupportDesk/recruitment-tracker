@@ -56,7 +56,13 @@ async def _process_resume(candidate_id: UUID, storage_key: str) -> None:
             path = (root / storage_key).resolve()
             if root not in path.parents or not path.is_file():
                 raise OSError('Resume file not found.')
-            profile = build_profile(extract_text(path))
+            resume = await session.scalar(
+                select(Resume)
+                .where(Resume.candidate_id == candidate.id, Resume.storage_key == storage_key)
+                .limit(1)
+            )
+            source_filename = getattr(resume, 'original_filename', None) or path.name
+            profile = build_profile(extract_text(path), source_filename)
             candidate.full_name = candidate.full_name or profile.full_name
             candidate.email = candidate.email or profile.email
             candidate.email_normalized = (candidate.email or '').strip().lower() or None

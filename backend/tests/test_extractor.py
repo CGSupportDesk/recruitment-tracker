@@ -45,3 +45,17 @@ def test_build_profile_extracts_common_section_heading_values():
 
     assert profile.skills == 'Python FastAPI'
     assert profile.education == 'B.Tech Computer Science'
+
+
+def test_build_profile_uses_only_cautious_filename_fallback_for_missing_name():
+    profile = build_profile('Resume\nPython developer', '180003000001209365_ResumeKetanSawant.pdf')
+
+    assert profile.full_name == 'Ketan Sawant'
+    assert any('inferred from resume filename' in warning for warning in profile.warnings)
+
+
+def test_build_profile_does_not_guess_from_ambiguous_filename():
+    profile = build_profile('Resume\nPython developer', 'resume-final-2026.pdf')
+
+    assert profile.full_name is None
+    assert any('could not be confidently identified' in warning for warning in profile.warnings)

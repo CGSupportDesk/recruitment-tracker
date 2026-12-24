@@ -80,11 +80,39 @@ def _section_match(labels: str, lines: list[str]) -> str | None:
     return None
 
 
-def build_profile(text: str) -> ExtractedProfile:
+def _infer_name_from_filename(filename: str | None) -> str | None:
+    """Return a cautious filename-derived name, or None when ambiguous.
+
+    Resume filenames are untrusted metadata. This helper deliberately accepts
+    only a short, name-like token sequence and callers must keep the resulting
+    profile in HR review. It is a recovery hint, not a verified identity.
+    """
+    if not filename:
+        return None
+    stem = Path(filename).stem
+    stem = re.sub(r'^\d{6,}[_ -]*', '', stem)
+    stem = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', stem)
+    stem = re.sub(r'[_().\-]+', ' ', stem)
+    ignored = {'resume', 'resumes', 'cv', 'curriculum', 'vitae', 'profile', 'updated', 'latest', 'final', 'copy', 'new', 'document'}
+    words = [word for word in re.split(r'\s+', stem) if word and word.lower() not in ignored and not word.isdigit()]
+    if not words or len(words) > 5:
+        return None
+    if len(words) == 1 and 'resume' not in stem.lower() and 'cv' not in stem.lower():
+        return None
+    if any(len(word) < 2 for word in words):
+        return None
+    return ' '.join(word[:1].upper() + word[1:].lower() for word in words)[:255]
+
+
+def build_profile(text: str, source_filename: str | None = None) -> ExtractedProfile:
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     email = _first_match(r'([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})', text)
     phone = _first_match(r'(\+?\d[\d\t ().-]{7,}\d)', text)
     name = lines[0][:255] if lines and not re.search(r'@|resume|curriculum vitae|cv', lines[0], re.I) else None
+    inferred_name = False
+    if not name:
+        name = _infer_name_from_filename(source_filename)
+        inferred_name = bool(name)
     experience = _first_match(r'(\d{1,2})\s*\+?\s*(?:years?|yrs?)\s*(?:of)?\s*(?:experience)?', text)
     location = _label_match(r'location|city|current location|address', text) or _section_match(r'location|city|current location|address', lines)
     skills = _label_match(r'skills|technical skills|core competencies|technologies', text) or _section_match(r'skills|technical skills|core competencies|technologies', lines)
@@ -93,7 +121,10 @@ def build_profile(text: str) -> ExtractedProfile:
     education = _label_match(r'education|academic background|degree', text) or _section_match(r'education|academic background|degree', lines)
     certifications = _label_match(r'certifications?|certificates|professional certifications', text) or _section_match(r'certifications?|certificates|professional certifications', lines)
     warnings: list[str] = []
-    if not name: warnings.append('Full name could not be confidently identified.')
+    if inferred_name:
+        warnings.append('Full name inferred from resume filename; HR review is required.')
+    elif not name:
+        warnings.append('Full name could not be confidently identified.')
     if not email: warnings.append('Email could not be confidently identified.')
     if not phone: warnings.append('Phone number could not be confidently identified.')
     return ExtractedProfile(

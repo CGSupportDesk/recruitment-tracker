@@ -62,7 +62,7 @@ def test_unexpected_resume_extraction_failure_marks_candidate_for_review(monkeyp
     monkeypatch.setattr(worker, 'get_settings', lambda: SimpleNamespace(resume_storage_root=str(tmp_path)))
     monkeypatch.setattr(worker, 'extract_text', lambda _path: 'resume text')
 
-    def fail_build_profile(_text):
+    def fail_build_profile(_text, _filename=None):
         raise RuntimeError('parser regression')
 
     monkeypatch.setattr(worker, 'build_profile', fail_build_profile)
@@ -91,7 +91,7 @@ def test_single_extracted_identifier_does_not_compare_missing_identity_fields(mo
     monkeypatch.setattr(worker, 'session_factory', FakeSessionFactory(session))
     monkeypatch.setattr(worker, 'get_settings', lambda: SimpleNamespace(resume_storage_root=str(tmp_path)))
     monkeypatch.setattr(worker, 'extract_text', lambda _path: 'resume text')
-    monkeypatch.setattr(worker, 'build_profile', lambda _text: profile)
+    monkeypatch.setattr(worker, 'build_profile', lambda _text, _filename=None: profile)
 
     asyncio.run(worker._process_resume(candidate.id, 'candidate/original.pdf'))
 
@@ -122,7 +122,7 @@ def test_resume_reprocessing_preserves_existing_reviewed_fields_when_extraction_
     monkeypatch.setattr(worker, 'session_factory', FakeSessionFactory(session))
     monkeypatch.setattr(worker, 'get_settings', lambda: SimpleNamespace(resume_storage_root=str(tmp_path)))
     monkeypatch.setattr(worker, 'extract_text', lambda _path: 'resume text')
-    monkeypatch.setattr(worker, 'build_profile', lambda _text: profile)
+    monkeypatch.setattr(worker, 'build_profile', lambda _text, _filename=None: profile)
 
     asyncio.run(worker._process_resume(candidate.id, 'candidate/original.pdf'))
 

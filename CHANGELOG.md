@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — Safer resume-name recovery
+
+- Added a conservative filename fallback for resumes whose extracted text does not expose a clear name.
+- Filename-derived names are explicitly marked for HR review; ambiguous filenames remain blank rather than being invented.
+- Worker tests and the full backend suite pass (`217 passed`).
+
 ## 2026-12-24 — Final palette consistency pass
 
 - Replaced the remaining blue and fuchsia decorative accents in the clients, careers and global canvas surfaces with the shared truhyre red palette.
