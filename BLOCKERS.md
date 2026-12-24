@@ -23,7 +23,7 @@
 - Severity: High
 - Status: IN PROGRESS — hosted cutover verified; legacy retirement remains
 - Affected areas: internal API, Oracle API, career applications, candidate search, reporting
-- Evidence: Oracle PostgreSQL is the approved production authority, and the current hosted internal bundle plus Hostinger careers portal route to the Oracle API origin. The legacy Vercel/Neon data plane still exists as a continuity path and has not yet been retired; the internal `/api/health` compatibility endpoint therefore still reports `provider: neon` and is not evidence of the active frontend data plane.
+- Evidence: Oracle PostgreSQL is the approved production authority, and the current hosted internal bundle plus Hostinger careers portal route to the Oracle API origin. The legacy Vercel/Neon data plane still exists as a continuity path and has not yet been retired; the internal `/api/health` compatibility endpoint still reports `provider: neon` but now explicitly marks itself `legacy: true` and identifies Oracle as authoritative, so it is not evidence of the active frontend data plane.
 - Attempted: documented the Oracle-authoritative architecture, added hosted Oracle routing, cutover preflight and staff migration utilities, and completed local contract/role-isolation QA.
 - Risk: independent databases can show different roles, candidates and applications.
 - Next action: finish staff identity parity, verify remaining data parity, and retire the legacy Neon path through a controlled change. Both hosted frontend contracts are already switched and live.

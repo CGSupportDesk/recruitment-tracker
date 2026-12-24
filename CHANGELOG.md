@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24 — Marked legacy health surface explicitly
+
+- Added legacy and authoritative-provider metadata to the compatibility `/api/health` response so Neon continuity cannot be mistaken for the Oracle production data plane.
+
 ## 2026-12-24 — Corrected Oracle rollout automation
 
 - Updated the guarded Oracle deploy script to support the active systemd runtime and `/var/lib/truhyre/resumes`, while retaining explicit Docker mode support.

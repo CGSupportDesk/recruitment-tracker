@@ -2,5 +2,11 @@ import { isConfigured, legacyApiDisabled, send, type ApiRequest, type ApiRespons
 
 export default function handler(req: ApiRequest, res: ApiResponse) {
   if (legacyApiDisabled(req, res)) return;
-  send(res, 200, { configured: isConfigured, provider: 'neon' });
+  send(res, 200, {
+    configured: isConfigured,
+    provider: 'neon',
+    legacy: true,
+    authoritative_provider: 'oracle',
+    authoritative_api_origin: 'https://api.theclosinggap.net',
+  });
 }
