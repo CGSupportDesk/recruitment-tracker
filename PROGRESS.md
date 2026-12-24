@@ -628,3 +628,9 @@ Last verified in this session:
 - Confirmed Lucide icons are used consistently; no emoji or unbranded icon glyphs remain in source UI.
 - `npm run check:brand`, secret scan, isolated Settings admin-control tests and production build pass. The full suite remains green when the previously timing-sensitive Settings test is run with its intended timeout.
 
+## Latest full-system verification
+
+- Vercel project inspection confirms `cgs-upport-desk-s-projects/recruitment-tracker` is connected to `CGSupportDesk/recruitment-tracker` on `main`; the current production deployment is Ready.
+- Hosted continuity preflight passed with Oracle enabled: DNS, internal shell, careers shell, public careers data, protected-data rejection, Oracle readiness and Oracle public careers all passed.
+- Regression gates passed: 26 frontend test files / 124 tests, 219 backend tests, lint, production build, brand consistency and tracked-secret scan.
+

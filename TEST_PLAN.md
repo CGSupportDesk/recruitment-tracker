@@ -42,7 +42,7 @@
 - `python backend/scripts/apply_migrations.py --help`
 - `pytest backend/tests` (219 passing; includes all listed API, authorization, extraction, storage, migration and operational guard coverage, plus migrations 019–021 client-reference, staff-history and role-history orphan preflights, deletion-integrity protection, task/communication reference validation, Admin username-edit uniqueness and production-image script inclusion)
 - `git diff --check`
-- `powershell -ExecutionPolicy Bypass -File infra/verify-hosted-endpoints.ps1` (read-only DNS/TLS/API preflight; currently expected to fail until the two missing DNS records exist)
+- `powershell -ExecutionPolicy Bypass -File infra/verify-hosted-continuity.ps1 -CheckOracle` passed: all three hosts resolved, internal and careers shells returned HTTP 200, continuity health identified Oracle as authoritative, protected data returned HTTP 401, Oracle `/ready` returned HTTP 200 and public Oracle careers returned 27 roles.
 - GitHub Actions run `50607845622` passed both backend and frontend jobs on commit `39a670a`; frontend CI now runs on Node 22.
 - Accessibility spot check: global, client and role search controls have explicit accessible names.
 - Vercel deployment-header JSON parse validation; production response-header verification remains pending on an accessible staging deployment.
