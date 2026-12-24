@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Corrected Oracle rollout automation
+
+- Updated the guarded Oracle deploy script to support the active systemd runtime and `/var/lib/truhyre/resumes`, while retaining explicit Docker mode support.
+- Added safe-directory handling and a local migration/readiness check so future deployments use the same verified path as the live VM.
+
 ## 2026-12-24 — Safer resume-name recovery
 
 - Added a conservative filename fallback for resumes whose extracted text does not expose a clear name.

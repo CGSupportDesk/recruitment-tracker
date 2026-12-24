@@ -1,5 +1,16 @@
 # truhyre Progress
 
+## 2026-12-24 — Fixed repeatable Oracle deployment path
+
+- Corrected `infra/deploy-oracle.sh` to match the live systemd Oracle installation, including the actual private resume volume path and guarded migration/restart/readiness sequence.
+- Shell syntax and full backend QA passed (`218 tests`).
+
+## 2026-12-24 — Reprocessed existing unnamed resume profiles
+
+- Deployed the cautious filename recovery worker and reprocessed 513 complete profiles with attached resumes in bounded batches.
+- Oracle verification: `queued_or_processing=0`, `392` profiles now have filename-derived names explicitly flagged for HR review, and `108` remain blank because their filenames are ambiguous.
+- No reviewed fields were overwritten; the remaining blanks are intentional uncertainty rather than invented identity data.
+
 ## 2026-12-24 — Improved uncertain resume-name handling
 
 - Added a conservative source-filename fallback to the Oracle resume worker for layout-heavy resumes whose first extracted line is not a name.
