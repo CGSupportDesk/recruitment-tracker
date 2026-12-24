@@ -59,6 +59,21 @@ describe('ResumeDatabasePage HR review workflow', () => {
     expect(api.searchOracleCandidates).toHaveBeenCalledWith({ query: '', skill: '', min_experience: '', page: 1, page_size: 10 });
   });
 
+  it('uses has_more for fast Oracle pagination when the exact total is deferred', async () => {
+    const firstPage = Array.from({ length: 10 }, (_, index) => candidate({ id: `candidate-${index}`, full_name: `Candidate ${index}` }));
+    api.searchOracleCandidates
+      .mockResolvedValueOnce({ items: firstPage, total: null, has_more: true, page: 1, page_size: 10 })
+      .mockResolvedValueOnce({ items: [candidate({ id: 'candidate-10', full_name: 'Candidate 10' })], total: null, has_more: false, page: 2, page_size: 10 });
+
+    render(<ResumeDatabasePage />);
+
+    expect(await screen.findByText('10+ matching candidates loaded')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Next candidate page' }));
+
+    expect(await screen.findByText('Candidate 10')).toBeInTheDocument();
+    expect(api.searchOracleCandidates).toHaveBeenLastCalledWith({ query: '', skill: '', min_experience: '', page: 2, page_size: 10 });
+  });
+
   it('searches and exposes review, retry, and PDF preview actions for a profile', async () => {
     api.searchOracleCandidates.mockResolvedValue({ items: [candidate()], total: 1, page: 1, page_size: 10 });
     api.retryOracleResume.mockResolvedValue({ status: 'queued' });
