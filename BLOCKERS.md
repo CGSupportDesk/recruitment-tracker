@@ -30,6 +30,7 @@
 - Current deployment evidence (25 Dec 2026): Vercel deployment `recruitment-tracker-hwgknt548-cgs-upport-desk-s-projects.vercel.app` is Ready and Production (Current). `truhyre.theclosinggap.net` serves `/assets/index-D2La-xXR.js`; its SHA-256 exactly matches the local production build, and the live bundle contains the bounded API-timeout message. The quota window has recovered without billing changes.
 - Latest GitHub status evidence (25 Dec 2026): the Vercel check for commits `aada857` and `241c780` is `failure` with target `upgradeToPro=build-rate-limit`. Oracle/backend deployment is healthy, but these latest frontend/docs pushes have not been promoted by the Vercel integration. No paid upgrade was attempted; the previously Ready production alias remains the last verified frontend release.
 - Fresh CLI recheck (24 Dec 2026): `npx vercel deploy . --prod -y` was rejected before build with `api-deployments-free-per-day` because the free team exceeded 100 deployments for the day. Vercel reports retrying after one day; no paid upgrade or repeated retry was attempted.
+- Pagination fix release attempt (24 Dec 2026): commit `861bc9e` fixes the Oracle `?`/`&` query separator bug that emptied the live Candidates table, with targeted tests and build passing. Vercel rejected both the integration check and a direct production deploy with the same `api-deployments-free-per-day` limit; the fix is in GitHub but is not claimed live until the quota resets.
 
 ### B-001 — controlled Oracle source-of-truth cutover incomplete
 
