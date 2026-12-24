@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-25 — Verified compact search-index performance improvement
+
+- After Oracle migration 025, a bounded production-safe run completed 100/100 HTTP 200 requests at concurrency 10 with p50 172.4 ms, p95 819.7 ms and max 1,465.2 ms; the prior comparable p95 was 3,767 ms.
+- A warm serial sample completed with p50 109.1 ms and p95 290.1 ms. The 500 ms concurrent target remains unmet on the one-OCPU Always Free VM, so staging/capacity validation is still required.
+
 ## 2026-12-25 — Compacted the candidate search index
 
 - Added migration `025_compact_candidate_search_document.sql` to keep the PostgreSQL hot search index on structured profile fields and extracted keywords instead of indexing the full raw resume body.
