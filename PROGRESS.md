@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 2026-12-25 — Completed tracked-secret scan
+
+- Verified that supplied API/password/key markers are absent from tracked source, and no production `.env`, `.pem` or `.key` files are committed.
+
 ## 2026-12-25 — Added navigation palette regression test
 
 - AppShell regression coverage now asserts inactive desktop/mobile navigation uses brand tokens.

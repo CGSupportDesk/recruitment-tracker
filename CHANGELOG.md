@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 — Completed tracked-secret scan
+
+- Scanned tracked Git content for the supplied credential markers, production `.env` files and private-key files; no matches were found.
+- `.env.example` remains the only tracked environment template.
+
 ## 2026-12-25 — Added navigation palette regression test
 
 - Added an AppShell test covering inactive desktop and mobile navigation token classes so slate-blue icons cannot return unnoticed.
