@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "check:brand": "node scripts/check-brand-consistency.mjs",
+    "check:secrets": "node scripts/check-tracked-secrets.mjs",
     "test": "vitest run --environment jsdom"
   },
   "dependencies": {

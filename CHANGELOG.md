@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 — Added tracked-secret CI guard
+
+- Added `npm run check:secrets` to reject tracked production `.env` files, private-key files and common API-key formats.
+- The guard passes across 195 tracked files and now runs in GitHub Actions.
+
 ## 2026-12-25 — Completed tracked-secret scan
 
 - Scanned tracked Git content for the supplied credential markers, production `.env` files and private-key files; no matches were found.

@@ -18,6 +18,7 @@ jobs:
       - run: npm ci
       - run: npm audit --audit-level=high
       - run: npm run check:brand
+      - run: npm run check:secrets
       - run: npm test
       - run: npm run lint
       - run: npm run build

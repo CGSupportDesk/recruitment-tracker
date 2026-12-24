@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 2026-12-25 — Added tracked-secret CI guard
+
+- Formalized the tracked-secret audit as `npm run check:secrets`; it passes across 195 tracked files and is wired into CI.
+
 ## 2026-12-25 — Completed tracked-secret scan
 
 - Verified that supplied API/password/key markers are absent from tracked source, and no production `.env`, `.pem` or `.key` files are committed.

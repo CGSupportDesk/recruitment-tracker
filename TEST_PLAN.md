@@ -32,6 +32,7 @@
 
 - `npm run lint`
 - `npm run check:brand`
+- `npm run check:secrets`
 - Tracked-secret scan: supplied credential markers, production `.env` files and private-key files must not be present in Git.
 - `npm run build`
 - Dependency audit: the exact CI commands (`npm audit --audit-level=high` and `python -m pip_audit -r backend/requirements-dev.txt`) currently report no known vulnerabilities.
