@@ -3,7 +3,7 @@
 ## 2026-12-24 — Background polling optimization
 
 - Hidden browser tabs no longer poll chat and notifications; presence heartbeats continue so Away status remains accurate, and foregrounding the tab refreshes both feeds immediately.
-- Frontend QA passed 25 files / 118 tests, ESLint and production build. Commit `1933abe` is pushed; the Vercel production rollout is waiting for the free daily deployment quota to reset.
+- Frontend QA passed 25 files / 119 tests, ESLint and production build, including a regression test for hidden-tab polling. Commit `1933abe` is pushed; the Vercel production rollout is waiting for the free daily deployment quota to reset.
 
 ## 2026-12-24 — Disposable backup restore rehearsal
 

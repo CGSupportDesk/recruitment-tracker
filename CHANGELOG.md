@@ -3,7 +3,7 @@
 ## 2026-12-24 — Background polling optimization
 
 - Paused notification and team-chat polling while the browser tab is hidden, while preserving presence heartbeats and refreshing immediately when the tab becomes visible.
-- Frontend tests, lint and production build pass. The change is committed as `1933abe`; Vercel production deployment is queued because the free daily deployment quota was exhausted.
+- Added regression coverage for hidden-tab polling. Frontend tests, lint and production build pass; the change is committed as `1933abe` and the Vercel production deployment is queued because the free daily deployment quota was exhausted.
 
 ## 2026-12-24 — Backup restore rehearsal
 

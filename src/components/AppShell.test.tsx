@@ -1,14 +1,19 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppShell } from './AppShell';
 import { navigationForRole } from './navigation';
-import { fetchNotifications } from '../lib/apiClient';
+import { fetchChat, fetchNotifications, sendPresenceHeartbeat } from '../lib/apiClient';
 
 vi.mock('../lib/apiClient', async () => {
   const actual = await vi.importActual<typeof import('../lib/apiClient')>('../lib/apiClient');
-  return { ...actual, fetchNotifications: vi.fn().mockResolvedValue({ notifications: [] }) };
+  return {
+    ...actual,
+    fetchChat: vi.fn().mockResolvedValue({ messages: [], unread_count: 0 }),
+    fetchNotifications: vi.fn().mockResolvedValue({ notifications: [] }),
+    sendPresenceHeartbeat: vi.fn().mockResolvedValue({ ok: true }),
+  };
 });
 
 function LocationProbe({ onChange }: { onChange: (value: string) => void }) {
@@ -18,7 +23,7 @@ function LocationProbe({ onChange }: { onChange: (value: string) => void }) {
 }
 
 describe('role-specific navigation', () => {
-  afterEach(() => cleanup());
+  afterEach(() => { cleanup(); vi.useRealTimers(); });
 
   it('gives Admin the complete operating menu', () => {
     expect(navigationForRole('admin').map((item) => item.label)).toEqual([
@@ -77,5 +82,29 @@ describe('role-specific navigation', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Notifications' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Unable to load notifications. Try again shortly.');
+  });
+
+  it('pauses chat and notification polling in hidden tabs and refreshes on return', async () => {
+    vi.useFakeTimers();
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppShell profile={{ id: 'admin-1', username: 'admin', full_name: 'Admin', role: 'admin' }} />
+      </MemoryRouter>,
+    );
+    await act(async () => { await Promise.resolve(); });
+    const initialNotifications = vi.mocked(fetchNotifications).mock.calls.length;
+    const initialChat = vi.mocked(fetchChat).mock.calls.length;
+
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
+    act(() => { vi.advanceTimersByTime(60_000); });
+    expect(fetchNotifications).toHaveBeenCalledTimes(initialNotifications);
+    expect(fetchChat).toHaveBeenCalledTimes(initialChat);
+
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+    act(() => { document.dispatchEvent(new Event('visibilitychange')); });
+    expect(fetchNotifications).toHaveBeenCalledTimes(initialNotifications + 1);
+    expect(fetchChat).toHaveBeenCalledTimes(initialChat + 1);
+    expect(sendPresenceHeartbeat).toHaveBeenCalled();
   });
 });
