@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Background polling optimization
+
+- Paused notification and team-chat polling while the browser tab is hidden, while preserving presence heartbeats and refreshing immediately when the tab becomes visible.
+- Frontend tests, lint and production build pass. The change is committed as `1933abe`; Vercel production deployment is queued because the free daily deployment quota was exhausted.
+
 ## 2026-12-24 — Backup restore rehearsal
 
 - Made the Oracle restore rehearsal independent of executable-bit preservation by invoking the backup verifier with Bash.

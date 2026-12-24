@@ -2,10 +2,10 @@
 
 ## Active blockers
 
-### B-007 — Vercel production deployment quota / stale alias (resolved)
+### B-007 — Vercel production deployment quota / stale alias
 
 - Severity: Medium
-- Status: RESOLVED — current production deployment is live
+- Status: IN PROGRESS — current production deployment remains live; latest frontend change is queued behind the free daily quota
 - Affected areas: hosted internal app alias and Briefcase AI assist.
 - Evidence: production deployment `dpl_A2o5dBwhogy6DejqjT1SaCfWNNyj` is READY and aliased to `https://truhyre.theclosinggap.net` from commit `0fd749a`. Live browser QA confirms the integrated Work Hub, Smart Resume Database, protected PDF preview, labeled dashboard charts, Clients module, and role-specific dashboards.
 - Security posture: neither API key is committed to Git or browser code. The Oracle private environment was configured; Vercel keys remain unset until a valid deployment credential is available.
@@ -15,6 +15,7 @@
 - Next action: keep AI optional and fail closed in the UI; use a valid Vercel deployment or another approved server-side egress for Groq if AI assistance is required in production. Do not expose the keys in browser code.
 - Continuity update: deterministic local assistance is deployed to Oracle; authenticated Oracle AI returns `local-fallback` when Groq is rejected by Cloudflare. The current Vercel production deployment is live; the remaining AI risk is the external Groq egress restriction.
 - Browser evidence: production login, dashboard chart labels/numbers, integrated Work Hub, Smart Resume Database (5,581 records), Clients page and Admin/HR Lead/HR Executive surfaces all render correctly on the current alias. Work Hub AI safely reports the Groq provider restriction and applies the local fallback; the careers portal remains separately cut over and verified against the Oracle API.
+- Current quota evidence (24 Dec 2026): the production deploy for commit `1933abe` was rejected by Vercel with `api-deployments-free-per-day` and a 24-hour retry window. The existing production alias remains healthy; the hidden-tab polling optimization is committed to GitHub and ready to deploy after quota reset. No billing change or upgrade was attempted.
 
 ### B-001 — controlled Oracle source-of-truth cutover incomplete
 
