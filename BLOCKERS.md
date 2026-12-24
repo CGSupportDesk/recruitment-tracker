@@ -7,7 +7,7 @@
 - Severity: Medium
 - Status: RESOLVED — current production deployment is live
 - Affected areas: hosted internal app alias and Briefcase AI assist.
-- Evidence: production deployment `dpl_Cj5SuQBz2zLmvhTv2LvxhYXWG6ti` is READY and aliased to `https://truhyre.theclosinggap.net` from commit `342de14`. Live browser QA confirms the integrated Work Hub, Smart Resume Database, labeled dashboard charts, Clients module, and role-specific dashboards.
+- Evidence: production deployment `dpl_A2o5dBwhogy6DejqjT1SaCfWNNyj` is READY and aliased to `https://truhyre.theclosinggap.net` from commit `0fd749a`. Live browser QA confirms the integrated Work Hub, Smart Resume Database, protected PDF preview, labeled dashboard charts, Clients module, and role-specific dashboards.
 - Security posture: neither API key is committed to Git or browser code. The Oracle private environment was configured; Vercel keys remain unset until a valid deployment credential is available.
 - Next action: keep the current production alias monitored; no billing upgrade is required or authorized.
 - Code-side quota mitigation: the Vercel function surface was reduced from 14 files to exactly 12, the Hobby-plan function limit. The subsequent production deployment completed successfully after the quota window became available.

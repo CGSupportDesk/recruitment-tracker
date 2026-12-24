@@ -2,7 +2,7 @@
 
 | ID | Severity | Status | Area | Description | Next action |
 |---|---|---|---|---|---|
-| BUG-001 | High | Mitigated | Privacy | Legacy Vercel career upload could store resumes as publicly readable Blob objects. | POST/upload route now returns 410; verify Oracle private preview before production. |
+| BUG-001 | High | Resolved | Privacy | Legacy Vercel career upload could store resumes as publicly readable Blob objects. | POST/upload route returns 410; careers intake uses Oracle private storage, and authenticated Oracle PDF preview is verified in production. |
 | BUG-002 | High | Open | Architecture | Vercel/Neon and Oracle/PostgreSQL are not yet a single authoritative data plane. | Select and implement one source of truth. |
 | BUG-003 | Medium | Resolved | UX/RBAC | Sidebar and dashboard were mostly shared rather than role-specific. | Role-specific navigation and dashboard surfaces are now implemented. |
 | BUG-004 | Medium | In progress | QA | Full browser E2E and role-isolation suite is not yet committed. | API authorization contracts and local Playwright smoke are covered; add authenticated Playwright journeys against Oracle staging. |
