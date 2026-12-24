@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Security and regression gates
+
+- Re-ran frontend and backend dependency audits with no reported vulnerabilities.
+- Full backend regression suite passed 215 tests.
+
 ## 2026-12-24 — Hosted Oracle careers preflight
 
 - Extended `infra/verify-hosted-continuity.ps1 -CheckOracle` to validate the direct Oracle public career-role API, not only readiness and the legacy continuity boundary.

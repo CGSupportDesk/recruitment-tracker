@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-24 — Security and regression gates
+
+- `npm audit --audit-level=high` found zero vulnerabilities.
+- `pip-audit -r backend/requirements-dev.txt` found no known vulnerabilities.
+- Full backend regression suite passed 215 tests with one existing pytest-asyncio deprecation warning.
+
 ## 2026-12-24 — Hosted Oracle careers preflight
 
 - The hosted verifier now checks Oracle `/api/careers` directly when `-CheckOracle` is enabled, ensuring the public career data path is live in addition to `/ready`.
