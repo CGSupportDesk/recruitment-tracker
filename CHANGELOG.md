@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24 — Empty optional environment handling
+
+- Configured Pydantic settings to ignore empty environment values so optional Groq keys cannot overwrite explicit test/deployment values with blank strings, while unconfigured AI assistance still fails closed.
+
 ## 2026-12-24 — CI dependency compatibility fix
 
 - Aligned the pinned Redis client with Celery 5.4's supported range (`redis<6`) so the backend CI environment can install dependencies and run its test/audit gates.
