@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Promoted Oracle-routed frontend
+
+- Promoted deployment `dpl_6PN8RYUm9oADaYgSjBZKQwQPCog3` to the internal Vercel alias after the prior free-quota rejection.
+- Verified the live bundle embeds the Oracle API origin and hosted continuity checks pass.
+
 ## 2026-12-24 — Guarded Oracle backup scheduling
 
 - Added a guarded systemd timer installer for daily local PostgreSQL and private-resume backups.

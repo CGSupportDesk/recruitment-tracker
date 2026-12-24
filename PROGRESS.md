@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-24 — Promoted Oracle-routed frontend
+
+- Vercel deployment `dpl_6PN8RYUm9oADaYgSjBZKQwQPCog3` reached READY and restored the latest frontend to `truhyre.theclosinggap.net` after the earlier free-quota rejection.
+- Live continuity preflight passed: internal and careers shells 200, protected legacy boundary 401, Oracle `/ready` 200 and Oracle public careers 27 roles.
+- Verified the live internal JavaScript bundle embeds `https://api.theclosinggap.net`; the legacy same-origin `/api/health` endpoint still reports Neon by design for continuity and is tracked separately from active Oracle routing.
+
 ## 2026-12-24 — Reconciled release evidence
 
 - Updated `TEST_PLAN.md`, `TASKS.md` and `PROJECT_MASTER_PLAN.md` to reflect the current 121 frontend / 215 backend test baseline, completed restore rehearsal and self-verifying local backup timer.

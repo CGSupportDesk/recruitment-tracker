@@ -2,10 +2,10 @@
 
 ## Active blockers
 
-### B-007 — Vercel production deployment quota / stale alias
+### B-007 — Vercel production deployment eligibility / quota history
 
 - Severity: Medium
-- Status: IN PROGRESS — current production deployment remains live; latest frontend change is queued behind the free daily quota
+- Status: IN PROGRESS — latest frontend is now deployed; commercial eligibility and future quota behavior remain tracked
 - Affected areas: hosted internal app alias and Briefcase AI assist.
 - Evidence: production deployment `dpl_A2o5dBwhogy6DejqjT1SaCfWNNyj` is READY and aliased to `https://truhyre.theclosinggap.net` from commit `0fd749a`. Live browser QA confirms the integrated Work Hub, Smart Resume Database, protected PDF preview, labeled dashboard charts, Clients module, and role-specific dashboards.
 - Security posture: neither API key is committed to Git or browser code. The Oracle private environment was configured; Vercel keys remain unset until a valid deployment credential is available.
@@ -16,13 +16,14 @@
 - Continuity update: deterministic local assistance is deployed to Oracle; authenticated Oracle AI returns `local-fallback` when Groq is rejected by Cloudflare. The current Vercel production deployment is live; the remaining AI risk is the external Groq egress restriction.
 - Browser evidence: production login, dashboard chart labels/numbers, integrated Work Hub, Smart Resume Database (5,581 records), Clients page and Admin/HR Lead/HR Executive surfaces all render correctly on the current alias. Work Hub AI safely reports the Groq provider restriction and applies the local fallback; the careers portal remains separately cut over and verified against the Oracle API.
 - Current quota evidence (24 Dec 2026): the production deploy for commit `1933abe` was rejected by Vercel with `api-deployments-free-per-day` and a 24-hour retry window. The existing production alias remains healthy; the hidden-tab polling optimization is committed to GitHub and ready to deploy after quota reset. No billing change or upgrade was attempted.
+- Fresh deployment evidence (24 Dec 2026): deployment `dpl_6PN8RYUm9oADaYgSjBZKQwQPCog3` reached READY and is aliased to `truhyre.theclosinggap.net`. The live JavaScript bundle contains `https://api.theclosinggap.net`, and the direct Oracle `/ready` and `/api/careers` checks return 200. No billing change or upgrade was made.
 
 ### B-001 — controlled Oracle source-of-truth cutover incomplete
 
 - Severity: High
 - Status: IN PROGRESS — hosted cutover verified; legacy retirement remains
 - Affected areas: internal API, Oracle API, career applications, candidate search, reporting
-- Evidence: Oracle PostgreSQL is the approved production authority, and the hosted internal frontend plus Hostinger careers portal now use the Oracle API. The legacy Vercel/Neon data plane still exists as a continuity path and has not yet been retired.
+- Evidence: Oracle PostgreSQL is the approved production authority, and the current hosted internal bundle plus Hostinger careers portal route to the Oracle API origin. The legacy Vercel/Neon data plane still exists as a continuity path and has not yet been retired; the internal `/api/health` compatibility endpoint therefore still reports `provider: neon` and is not evidence of the active frontend data plane.
 - Attempted: documented the Oracle-authoritative architecture, added hosted Oracle routing, cutover preflight and staff migration utilities, and completed local contract/role-isolation QA.
 - Risk: independent databases can show different roles, candidates and applications.
 - Next action: finish staff identity parity, verify remaining data parity, and retire the legacy Neon path through a controlled change. Both hosted frontend contracts are already switched and live.
