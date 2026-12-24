@@ -19,7 +19,7 @@ if [[ ! -d "$REPO_DIR/.git" || ! -f "$COMPOSE_FILE" || ! -f "$REPO_DIR/backend/.
   echo 'Refusing deployment: repository, backend compose file or backend/.env is missing.' >&2
   exit 2
 fi
-if [[ -n "$(git -C "$REPO_DIR" status --porcelain)" ]]; then
+if [[ -n "$(git -c "safe.directory=$REPO_DIR" -C "$REPO_DIR" status --porcelain)" ]]; then
   echo 'Refusing deployment: the Oracle checkout has uncommitted changes.' >&2
   exit 2
 fi
