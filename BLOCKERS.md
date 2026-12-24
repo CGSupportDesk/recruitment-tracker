@@ -2,14 +2,13 @@
 
 ## Active blockers
 
-### B-012 — Vercel project/repository and production alias are not aligned
+### B-012 — Vercel project/repository and production alias are aligned
 
-- Severity: High for publishing verified frontend changes
-- Status: IN PROGRESS — source is healthy; hosted-project mapping requires correction
-- Evidence: the logged-in Vercel project `cgadmin24s-projects/recruitment-tracker` shows its connected repository as `github.com/cgadmin24/recruitment-tracker`, while the authoritative working repository is `github.com/CGSupportDesk/recruitment-tracker`. The same Vercel project dashboard currently shows “No Production Deployment” and “Your Production Domain is not serving traffic.”
-- Runtime evidence: `https://truhyre.theclosinggap.net` still returns HTTP 200 from Vercel, but it serves the previous asset bundle rather than the current GitHub head. This is consistent with the custom domain pointing at a different/stale Vercel deployment than the dashboard project.
-- Risk: new commits can be correct in GitHub and still remain invisible to users; a deployment could also target the wrong repository if the mapping is changed without verification.
-- Next action: identify the Vercel project that owns `truhyre.theclosinggap.net`, then connect that project to `CGSupportDesk/recruitment-tracker` and verify the production alias before treating deployment as complete. No billing or plan change is required or authorized.
+- Severity: Resolved for the current production project
+- Status: RESOLVED — verified by Vercel CLI and live bundle hash
+- Evidence: Vercel project `cgs-upport-desk-s-projects/recruitment-tracker` reports Git repository `CGSupportDesk/recruitment-tracker`, production branch `main`, Vite build settings, and production URL `https://truhyre.theclosinggap.net`. The live JavaScript bundle SHA-256 exactly matches the local production build generated from the current `main` checkout.
+- Note: a separate browser session was logged into an unrelated Hobby project under `cgadmin24s-projects`; it was not modified. The authoritative project is the CGSupportDesk team project above.
+- Verification date: 24 December 2026.
 
 ### B-007 — Vercel production deployment eligibility / quota history
 
