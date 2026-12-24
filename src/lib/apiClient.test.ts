@@ -1,7 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { apiFetch, deleteUser, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, getCurrentProfile, getResumePreviewUrl, login, requestAIAssist, resolveApiRouting, resolveStaffUserPath, retryOracleResume, searchOracleCandidates, sendPresenceHeartbeat, submitCareerApplication, updateUser, updateUserPassword, uploadResume } from './apiClient';
+import { apiFetch, appendQuery, deleteUser, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, getCurrentProfile, getResumePreviewUrl, login, requestAIAssist, resolveApiRouting, resolveStaffUserPath, retryOracleResume, searchOracleCandidates, sendPresenceHeartbeat, submitCareerApplication, updateUser, updateUserPassword, uploadResume } from './apiClient';
 
 describe('apiClient', () => {
+  it('uses the correct separator for Oracle and legacy query paths', () => {
+    const query = new URLSearchParams({ page: '2', page_size: '50' });
+
+    expect(appendQuery('/api/v1/applications', query)).toBe('/api/v1/applications?page=2&page_size=50');
+    expect(appendQuery('/api/data?resource=applications', query)).toBe('/api/data?resource=applications&page=2&page_size=50');
+  });
+
   it('rejects an HTML SPA fallback returned for an API request', async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => null });
     vi.stubGlobal('fetch', fetchMock);

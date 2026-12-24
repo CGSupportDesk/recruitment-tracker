@@ -26,6 +26,12 @@ const READ_REQUEST_TIMEOUT_MS = 20_000;
 const MUTATION_REQUEST_TIMEOUT_MS = 60_000;
 const UPLOAD_REQUEST_TIMEOUT_MS = 120_000;
 
+export function appendQuery(path: string, query: URLSearchParams) {
+  const encoded = query.toString();
+  if (!encoded) return path;
+  return `${path}${path.includes('?') ? '&' : '?'}${encoded}`;
+}
+
 export interface AuthProfile {
   id: string;
   username: string;
@@ -204,8 +210,8 @@ export async function fetchOracleApplications(status?: string, pagination?: { pa
   if (searchQuery?.trim()) query.set('query', searchQuery.trim());
   if (pagination?.page !== undefined) query.set('page', String(pagination.page));
   if (pagination?.page_size !== undefined) query.set('page_size', String(pagination.page_size));
-  const suffix = query.toString() ? `?${query.toString()}` : '';
-  return apiFetch<{ applications: Array<Record<string, unknown>>; total?: number; page?: number; page_size?: number }>(`${usesOracleApi ? '/api/v1/applications' : '/api/data?resource=applications'}${suffix ? `&${suffix.slice(1)}` : ''}`);
+  const path = usesOracleApi ? '/api/v1/applications' : '/api/data?resource=applications';
+  return apiFetch<{ applications: Array<Record<string, unknown>>; total?: number; page?: number; page_size?: number }>(appendQuery(path, query));
 }
 
 export async function fetchOracleApplication(applicationId: string) {
@@ -240,8 +246,8 @@ export async function fetchOracleClientSubmissions(pagination?: { page?: number;
   const query = new URLSearchParams();
   if (pagination?.page !== undefined) query.set('page', String(pagination.page));
   if (pagination?.page_size !== undefined) query.set('page_size', String(pagination.page_size));
-  const suffix = query.toString() ? `?${query.toString()}` : '';
-  return apiFetch<OracleClientSubmission[] | { submissions: OracleClientSubmission[]; total: number; page: number; page_size: number }>(`${usesOracleApi ? '/api/v1/client-submissions' : '/api/data?resource=client-submissions'}${suffix ? `&${suffix.slice(1)}` : ''}`);
+  const path = usesOracleApi ? '/api/v1/client-submissions' : '/api/data?resource=client-submissions';
+  return apiFetch<OracleClientSubmission[] | { submissions: OracleClientSubmission[]; total: number; page: number; page_size: number }>(appendQuery(path, query));
 }
 
 export async function createOracleClientSubmission(payload: { candidate_id: string; role_id: string; client_id?: string | null; candidate_summary: string; resume_id?: string | null }) {
@@ -331,8 +337,8 @@ export async function fetchOracleCommunications(filters: { candidate_id?: string
   if (filters.client_id) query.set('client_id', filters.client_id);
   if (filters.limit !== undefined) query.set('limit', String(filters.limit));
   if (filters.offset !== undefined) query.set('offset', String(filters.offset));
-  const suffix = query.toString() ? `?${query.toString()}` : '';
-  return apiFetch<OracleCommunication[]>(`${usesOracleApi ? '/api/v1/communications' : '/api/data?resource=communications'}${suffix ? `&${suffix.slice(1)}` : ''}`);
+  const path = usesOracleApi ? '/api/v1/communications' : '/api/data?resource=communications';
+  return apiFetch<OracleCommunication[]>(appendQuery(path, query));
 }
 
 export async function createOracleCommunication(payload: { candidate_id?: string | null; client_id?: string | null; channel: OracleCommunication['channel']; direction: OracleCommunication['direction']; summary: string; contact_at?: string | null; external_reference?: string | null }) {
@@ -379,8 +385,8 @@ export async function fetchOraclePlacements(pagination?: { page?: number; page_s
   const query = new URLSearchParams();
   if (pagination?.page !== undefined) query.set('page', String(pagination.page));
   if (pagination?.page_size !== undefined) query.set('page_size', String(pagination.page_size));
-  const suffix = query.toString() ? `?${query.toString()}` : '';
-  return apiFetch<{ placements: OraclePlacement[]; total?: number; page?: number; page_size?: number }>(`${usesOracleApi ? '/api/v1/placements' : '/api/data?resource=placements'}${suffix ? `&${suffix.slice(1)}` : ''}`);
+  const path = usesOracleApi ? '/api/v1/placements' : '/api/data?resource=placements';
+  return apiFetch<{ placements: OraclePlacement[]; total?: number; page?: number; page_size?: number }>(appendQuery(path, query));
 }
 
 export async function createOraclePlacement(payload: { candidate_id: string; role_id: string; client_id?: string | null; status?: string; offer_date?: string | null; notes?: string | null }) {
