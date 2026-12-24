@@ -12,6 +12,7 @@ def test_vercel_headers_keep_transport_and_browser_hardening():
     assert headers['Strict-Transport-Security'] == 'max-age=31536000; includeSubDomains'
     assert headers['X-Frame-Options'] == 'DENY'
     assert "object-src 'none'" in headers['Content-Security-Policy']
+    assert "connect-src 'self' blob: https://api.theclosinggap.net https://truhyre.theclosinggap.net" in headers['Content-Security-Policy']
 
 
 def test_caddy_proxy_keeps_hsts_and_clickjacking_protection():
