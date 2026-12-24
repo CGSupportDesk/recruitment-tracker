@@ -8,6 +8,7 @@ const api = vi.hoisted(() => ({
   fetchTeam: vi.fn().mockResolvedValue({ users: [] }),
   fetchOracleApplications: vi.fn(),
   fetchOracleCandidateHistory: vi.fn(),
+  fetchResumePreview: vi.fn().mockResolvedValue(new Blob(['pdf'])),
   usesOracleApi: false,
 }));
 
@@ -125,5 +126,25 @@ describe('CandidatesPage search query', () => {
 
     expect(await screen.findByText('Senior Recruiter')).toBeInTheDocument();
     await waitFor(() => expect(api.fetchOracleApplications).toHaveBeenCalledWith(undefined, { page: 1, page_size: 50 }, 'Senior Recruiter'));
+  });
+
+  it('downloads a protected Oracle resume from the candidate queue', async () => {
+    Object.defineProperty(URL, 'createObjectURL', { configurable: true, value: vi.fn(() => 'blob:resume') });
+    Object.defineProperty(URL, 'revokeObjectURL', { configurable: true, value: vi.fn() });
+    const anchorClick = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+    api.usesOracleApi = true;
+    api.fetchOracleApplications.mockResolvedValue({
+      applications: [{
+        id: 'application-1', candidate_id: 'candidate-1', candidate_name: 'Resume Candidate',
+        role_id: 'role-1', status: 'New', date_shared: '2026-10-01', created_at: '2026-10-01', updated_at: '2026-10-01',
+        resume_id: 'resume-1', resume_filename: 'resume-candidate.pdf', resume_mime_type: 'application/pdf',
+      }], total: 1, page: 1, page_size: 50,
+    });
+
+    render(<MemoryRouter><CandidatesPage candidates={[]} roles={[]} role="admin" updateCandidate={vi.fn()} /></MemoryRouter>);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Download resume for Resume Candidate' }));
+    await waitFor(() => expect(api.fetchResumePreview).toHaveBeenCalledWith('resume-1'));
+    expect(anchorClick).toHaveBeenCalled();
   });
 });

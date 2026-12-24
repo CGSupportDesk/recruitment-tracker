@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Protected resume access from candidate queue
+
+- Included private resume identifiers and display metadata in Oracle application responses without exposing storage paths, and added an authenticated download action to the candidate pipeline for resumes stored on Oracle.
+- Added a regression test for downloading a protected Oracle resume from the candidate queue; full frontend and backend suites remain green.
+
 ## 2026-12-24 — Hosted readiness preflight contract fix
 
 - Corrected `infra/verify-hosted-continuity.ps1 -CheckOracle` to accept the live Oracle readiness contract (`status: "ready"`) as well as the older `ready: true` shape. The full hosted continuity preflight now passes with Oracle readiness enabled.

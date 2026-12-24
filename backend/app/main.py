@@ -214,6 +214,7 @@ async def collect_match_recommendations(db: AsyncSession, role: Role, maximum: i
 
 
 def serialize_application(application: Application, candidate: Candidate, role: Role | None = None, assignee: StaffUser | None = None) -> dict[str, object]:
+    resume = candidate.resumes[0] if candidate.resumes else None
     return {
         'id': application.id,
         'candidate_id': candidate.id,
@@ -231,7 +232,23 @@ def serialize_application(application: Application, candidate: Candidate, role: 
         'interview_comments': application.interview_comments,
         'created_at': application.created_at,
         'updated_at': application.updated_at,
+        # Resume binaries remain private; the client receives only metadata and
+        # uses the authenticated resume content endpoint for access.
+        'resume_id': resume.id if resume else None,
+        'resume_filename': resume.original_filename if resume else None,
+        'resume_mime_type': resume.mime_type if resume else None,
     }
+
+
+async def application_candidate(db: AsyncSession, candidate_id: UUID) -> Candidate | None:
+    """Load an application candidate with private resume metadata ready.
+
+    The small fallback keeps dependency-isolated route tests compatible with
+    lightweight fake sessions while production always uses AsyncSession.
+    """
+    if isinstance(db, AsyncSession):
+        return await db.scalar(select(Candidate).options(selectinload(Candidate.resumes)).where(Candidate.id == candidate_id))
+    return await db.get(Candidate, candidate_id)
 
 
 @app.get('/health')
@@ -447,7 +464,7 @@ async def list_applications(
     claims: dict = Depends(require_hr),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, object]:
-    statement = select(Application, Candidate, Role, StaffUser).join(Candidate, Candidate.id == Application.candidate_id).outerjoin(Role, Role.id == Application.role_id).outerjoin(StaffUser, StaffUser.id == Application.assigned_to).order_by(Application.created_at.desc())
+    statement = select(Application, Candidate, Role, StaffUser).options(selectinload(Candidate.resumes)).join(Candidate, Candidate.id == Application.candidate_id).outerjoin(Role, Role.id == Application.role_id).outerjoin(StaffUser, StaffUser.id == Application.assigned_to).order_by(Application.created_at.desc())
     if claims.get('role') == 'hr_executive':
         statement = statement.where(Application.assigned_to == UUID(claims['id']))
     if status:
@@ -500,7 +517,7 @@ async def get_application(application_id: UUID, claims: dict = Depends(require_h
         raise HTTPException(status_code=404, detail='Application not found.')
     if claims.get('role') == 'hr_executive' and application.assigned_to != UUID(claims['id']):
         raise HTTPException(status_code=403, detail='You can only view applications assigned to you.')
-    candidate = await db.get(Candidate, application.candidate_id)
+    candidate = await application_candidate(db, application.candidate_id)
     if candidate is None:
         raise HTTPException(status_code=404, detail='Candidate not found.')
     role = await db.get(Role, application.role_id) if application.role_id else None
@@ -583,7 +600,7 @@ async def update_application(application_id: UUID, payload: ApplicationUpdate, c
     await write_audit(db, claims, 'application.updated', 'application', application.id, {'fields': sorted(fields)})
     await db.commit()
     await db.refresh(application)
-    candidate = await db.get(Candidate, application.candidate_id)
+    candidate = await application_candidate(db, application.candidate_id)
     role = await db.get(Role, application.role_id) if application.role_id else None
     assignee = await db.get(StaffUser, application.assigned_to) if application.assigned_to else None
     return {'application': serialize_application(application, candidate, role, assignee)}
@@ -617,7 +634,7 @@ async def assign_application(application_id: UUID, payload: ApplicationAssignmen
     await write_audit(db, claims, 'application.assigned', 'application', application.id, {'assigned_to': str(application.assigned_to) if application.assigned_to else None, 'automatic': payload.auto_assign})
     await db.commit()
     await db.refresh(application)
-    candidate = await db.get(Candidate, application.candidate_id)
+    candidate = await application_candidate(db, application.candidate_id)
     role = await db.get(Role, application.role_id) if application.role_id else None
     return {'application': serialize_application(application, candidate, role, assignee)}
 

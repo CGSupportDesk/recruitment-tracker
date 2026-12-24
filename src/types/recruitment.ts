@@ -48,6 +48,9 @@ export interface CandidateSubmission {
   candidate_email?: string | null;
   candidate_phone?: string | null;
   resume_url?: string | null;
+  resume_id?: string | null;
+  resume_filename?: string | null;
+  resume_mime_type?: string | null;
   source?: 'career_portal' | 'hr_lead' | 'role_submission';
   assigned_to?: string | null;
   assigned_name?: string | null;

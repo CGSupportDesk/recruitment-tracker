@@ -2,6 +2,7 @@
 
 ## Current verified baseline — Oracle recovery and Vercel handoff
 
+- Candidate pipeline resume access is now wired to the private Oracle resume store: paginated application responses include only resume metadata, and the internal candidate queue downloads through the authenticated resume-content endpoint. No storage key or public file URL is exposed.
 - Smart Resume Database import and extraction are now complete on Oracle: 5,581 candidate records audited across 56 paginated searches, with 5,537 profiles complete and 44 marked for manual review. No records remain queued, processing or failed. The worker is active, `/ready` is healthy, malformed extracted emails no longer break search pages, and corrupt-image DOCX files use a text-only recovery path.
 - Admin user-management input hardening is verified: the UI trims full names/usernames, rejects whitespace-only identities before API calls, preserves admin-selected passwords as entered, and covers create/edit edge cases in the frontend suite.
 - Live authenticated role QA is now verified against the production Oracle API: temporary HR Lead and HR Executive accounts were created through Admin Settings, role editing succeeded through the corrected Oracle path contract, each role opened its distinct dashboard, forbidden direct routes redirected to that role's dashboard, and both temporary accounts were deleted and removed from the refreshed availability panel.
@@ -15,7 +16,7 @@
 - Oracle is the live API authority at `https://api.theclosinggap.net`. Public `/ready` returns HTTP 200 with PostgreSQL, migrations, Redis and resume storage healthy; API and worker services are active on the VM.
 - Oracle live checkout is `b2f06b8`, which includes the tested Briefcase AI resilience and contactless duplicate-protection fixes. Authenticated AI assistance returns Groq output when Groq permits the Oracle egress and a clearly labeled `local-fallback` result when Groq returns Cloudflare 403/1010.
 - Live Oracle smoke passed for authentication, user management, clients, roles, candidate search, tasks, communications, notifications, chat, presence and both command-centre endpoints. Duplicate usernames are rejected with HTTP 409.
-- Current local QA baseline: 213 backend tests passed, 115 frontend tests passed, ESLint passed, production Vite build passed, and `npm audit --audit-level=high` found zero vulnerabilities.
+- Current local QA baseline: 213 backend tests passed, 116 frontend tests passed, ESLint passed, production Vite build passed, and `npm audit --audit-level=high` found zero vulnerabilities.
 - Latest Vercel production deployment is `dpl_A2o5dBwhogy6DejqjT1SaCfWNNyj`, READY and aliased to `https://truhyre.theclosinggap.net` from commit `0fd749a`.
 - Oracle data parity migration checkpoint: 7 clients and 28 roles are present in Oracle; all 42 legacy applications were imported successfully after correcting the candidate-event JSONB persistence contract. A clearly labelled `Migration QA Candidate` record remains from the live write verification; no source records were modified.
 - The application import path now normalizes blank legacy email/phone values to `null`, preserves status, shared date and interview comments, and records candidate history in PostgreSQL JSONB.
