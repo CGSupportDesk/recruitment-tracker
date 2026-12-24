@@ -2,13 +2,19 @@
 
 ## Current release verification — 2026-12-24
 
-- Full frontend regression: 27 test files / 130 tests passed. Expected ErrorBoundary console output is contained by its regression tests.
+- Full frontend regression: 27 test files / 131 tests passed. Expected ErrorBoundary console output is contained by its regression tests.
 - Full backend regression: 223 tests passed with the existing pytest-asyncio deprecation warning only.
 - Oracle backend commit `6622a6c` is deployed; local and public `/ready` checks are healthy.
 - Hosted continuity preflight passed for the internal app, careers portal and Oracle API. The Vercel build check remains blocked by the free-plan build-rate limit, so the last verified frontend alias remains the prior Ready deployment.
 - Resume processing QA: Oracle API, Celery worker and backup timer are active; 5,537 private resume files are present. Live indexed searches returned complete profiles and five warm requests completed in 291–437 ms, while the first idle request measured about 1.9 seconds.
 - Resume queue recovery QA: the two failed DOCX records were requeued through the protected Admin endpoint and both reached `complete`; the one uncertain filename-derived name remains correctly flagged for HR review.
 - Live pagination recovery QA: the current production bundle initially produced malformed Oracle list paths; authenticated Oracle compatibility routes now return HTTP 200 for all four affected resources, and the browser Candidates page renders 44 visible candidates with real rows.
+
+## Current visual-system verification — 2026-12-25
+
+- All React modules use Lucide icons and shared truhyre brand/slate tokens for icon color, status accents and gradients.
+- The brand guard rejects legacy accent utilities outside `src/index.css`; `npm run check:brand`, `npm run lint`, `npm run build` and the 27-file / 131-test frontend suite pass.
+- Oracle readiness, the careers shell and the internal shell return HTTP 200. The latest frontend commit is pushed to GitHub but Vercel still reports the free deployment build-rate limit; no paid upgrade was attempted.
 
 ## Daily Command Centre and attendance QA
 
