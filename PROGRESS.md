@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-25 — Verified current Vercel production bundle
+
+- The authoritative Vercel project is Ready and Production (Current) at deployment `recruitment-tracker-hwgknt548-cgs-upport-desk-s-projects.vercel.app`.
+- `truhyre.theclosinggap.net` serves the current local production JavaScript bundle with an exact SHA-256 match; the live bundle includes the bounded API-timeout handling. The free deployment quota has recovered without a billing change.
+
 ## 2026-12-25 — Published authorization hardening to Oracle
 
 - Guarded Oracle rollout fast-forwarded the existing clean checkout to `c9bd953` without changing infrastructure or billing.

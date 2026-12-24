@@ -13,7 +13,7 @@
 ### B-007 — Vercel production deployment eligibility / quota history
 
 - Severity: Medium
-- Status: IN PROGRESS — latest frontend is now deployed; commercial eligibility and future quota behavior remain tracked
+- Status: IN PROGRESS — latest frontend is deployed; commercial eligibility remains tracked
 - Affected areas: hosted internal app alias and Briefcase AI assist.
 - Evidence: production deployment `dpl_E69XpuasFruM5TKqdbVWSRyCSjaq` is READY and aliased to `https://truhyre.theclosinggap.net` from the verified `main` branch. Live browser QA confirms the integrated Work Hub, Smart Resume Database, protected PDF preview, labeled dashboard charts, Clients module, and role-specific dashboards.
 - Security posture: neither API key is committed to Git or browser code. The Oracle private environment was configured; Vercel keys remain unset until a valid deployment credential is available.
@@ -27,6 +27,7 @@
 - Latest quota recheck (25 Dec 2026): production promotion of the verified navigation-palette commit `a059561` was rejected again with `api-deployments-free-per-day` and a 24-hour retry window. The source change is pushed to GitHub; the existing production alias remains unchanged until Vercel permits the next deployment. No billing change or upgrade was attempted.
 - Fresh deployment evidence (24 Dec 2026): deployment `dpl_E69XpuasFruM5TKqdbVWSRyCSjaq` reached READY and is aliased to `truhyre.theclosinggap.net`. The live JavaScript bundle contains `https://api.theclosinggap.net`, and the direct Oracle `/ready` and `/api/careers` checks return 200. No billing change or upgrade was made.
 - Latest deployment attempt (24 Dec 2026): commit `cde11dd` was pushed to `CGSupportDesk/recruitment-tracker` and passed local tests/build, but `vercel deploy --prod` was rejected with `api-deployments-free-per-day` because the free team exceeded 100 deployments. The current production bundle remains healthy; the new client-side API timeout is ready in GitHub and will publish after the quota window resets. No paid upgrade was attempted.
+- Current deployment evidence (25 Dec 2026): Vercel deployment `recruitment-tracker-hwgknt548-cgs-upport-desk-s-projects.vercel.app` is Ready and Production (Current). `truhyre.theclosinggap.net` serves `/assets/index-D2La-xXR.js`; its SHA-256 exactly matches the local production build, and the live bundle contains the bounded API-timeout message. The quota window has recovered without billing changes.
 
 ### B-001 — controlled Oracle source-of-truth cutover incomplete
 
