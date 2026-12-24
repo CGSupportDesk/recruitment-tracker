@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-24 — Briefcase source rework
+
+- Rebuilt the integrated Work Hub from the supplied `C:\Users\krist\Downloads\index.html` Briefcase source rather than the prior simplified tool panel.
+- The source-aligned flow is now JD-first: one role drives the guidebook, CV match, candidate profile screening, guidebook Q&A, LinkedIn draft and recruiter quiz tabs.
+- Quick Capture remains available on the JD start screen and continues to save device notes, shared candidate/client communications and My Day tasks.
+- QA: 25 frontend test files / 116 tests passed, ESLint passed and the Vite production build passed after the rework.
+
 ## Current verified baseline — Oracle recovery and Vercel handoff
 
 - CI's clean-runner settings behavior is corrected: empty optional environment variables no longer override explicitly provided values, restoring deterministic Groq failover tests without changing production secret handling.

@@ -1,5 +1,13 @@
 # truhyre Test Plan
 
+## Briefcase source rework QA
+
+- `src/pages/BriefcasePage.test.tsx`: both AI note-polishing paths pass, including the provider-aware success/fallback messages.
+- Full frontend regression: 25 test files / 116 tests passed.
+- `npm run lint`: passed.
+- `npm run build`: passed.
+- Manual acceptance points covered in the implementation: all seven source tabs render, JD-first generation drives downstream tools, profile fields update a live preview, scorecard picks are interactive, CV results show an explainable signal and gaps, chat and LinkedIn controls are editable, and Quick Capture retains timeline/task actions.
+
 ## Current checks
 
 - Latest backend run: 213 tests passed, including bounded readiness probes for slow PostgreSQL, migration-ledger and Redis dependencies, role-history referential integrity, staff attendance/history integrity, invalid task/communication reference validation, duplicate-username edit protection, full Admin user-edit coverage and production-image asset checks.

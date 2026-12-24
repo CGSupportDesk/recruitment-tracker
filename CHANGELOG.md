@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 — Briefcase rebuilt from supplied source
+
+- Reworked the integrated `/briefcase` module to follow the supplied `HR Briefcase — Closing Gap` source: seven source-aligned tabs for Job Description, Guidebook, CV Match, Candidate Profile, Ask the Guidebook, LinkedIn Post and Recruiter Quiz.
+- Added the source-inspired palette, typography hierarchy, role hero, skills/glossary/title cards, explainable match view, editable profile preview, scorecard controls, recruiter chat, quiz actions and LinkedIn draft editing.
+- Preserved truhyre integrations for private quick notes, candidate/client timeline notes, follow-up tasks and server-side AI assistance with a clearly labelled fallback.
+- Added responsive layouts and regression coverage for the existing note-polishing workflow; full frontend tests, lint and production build pass.
+
 ## 2026-12-24 — Empty optional environment handling
 
 - Configured Pydantic settings to ignore empty environment values and honor field-name initialization alongside deployment aliases, so optional Groq keys cannot overwrite explicit test/deployment values with blank strings, while unconfigured AI assistance still fails closed.
