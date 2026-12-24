@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-24 — Completed authenticated browser matrix smoke
+
+- Live Admin login and dashboard smoke passed in Chromium, Firefox and WebKit.
+- Each browser rendered the role navigation, KPI values and chart labels/numbers; authenticated mobile smoke additionally passed at 390×844.
+- No production mutations were made during this browser matrix check. Mutation-heavy workflow coverage remains the next QA gap.
+
 ## 2026-12-24 — Extended authenticated mobile smoke
 
 - Live Admin session at 390×844 rendered the dashboard navigation, labeled chart values, KPI numbers and recruitment metrics without an error state.
