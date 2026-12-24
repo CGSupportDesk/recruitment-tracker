@@ -3,6 +3,7 @@
 ## 2026-12-24 — Fixed repeatable Oracle deployment path
 
 - Corrected `infra/deploy-oracle.sh` to match the live systemd Oracle installation, including the actual private resume volume path and guarded migration/restart/readiness sequence.
+- Verified the guarded script on Oracle after the ownership fix: migrations were already applied, both services restarted successfully, and local `/ready` returned healthy.
 - Shell syntax and full backend QA passed (`218 tests`).
 
 ## 2026-12-24 — Reprocessed existing unnamed resume profiles
