@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24 — Protected resume preview production fix
+
+- Fixed the Vercel Content-Security-Policy `connect-src` directive to allow PDF.js `blob:` previews created from authenticated Oracle resume responses. Production QA now renders the protected three-page PDF with zero console errors; security-header and Resume Database tests pass.
+
 ## 2026-12-24 — Oracle admin user mutation QA fix
 
 - Fixed the hosted Oracle admin user edit/password/delete client contract to call `/api/users/{id}` instead of the legacy query-string route. Live production QA verified role editing, HR Lead and HR Executive login surfaces, admin-only route guards, and cleanup of temporary QA accounts. Frontend baseline is now 115 passing tests.
