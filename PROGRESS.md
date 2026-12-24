@@ -3,7 +3,7 @@
 ## 2026-12-25 — Added CI shell-safety gate
 
 - GitHub Actions now runs `bash -n infra/*.sh`, covering the backup, restore, deployment and OCI off-host upload scripts on every push and pull request.
-- The local shell-syntax gate passes for all infrastructure scripts; no infrastructure resources were changed.
+- The local shell-syntax gate passes for all infrastructure scripts, and GitHub Actions run `51662621621` completed successfully; no infrastructure resources were changed.
 
 ## 2026-12-25 — Verified current Vercel production bundle
 
