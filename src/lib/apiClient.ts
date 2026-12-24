@@ -107,6 +107,11 @@ export async function fetchUsers() {
   return apiFetch<{ users: ManagedUser[] }>('/api/users');
 }
 
+export function resolveStaffUserPath(userId: string, oracleApi = usesOracleApi) {
+  const encodedUserId = encodeURIComponent(userId);
+  return oracleApi ? `/api/users/${encodedUserId}` : `/api/users?id=${encodedUserId}`;
+}
+
 export async function createUser(payload: { username: string; full_name: string; password: string; role: Exclude<AuthProfile['role'], 'admin'> | 'admin' }) {
   return apiFetch<{ user: ManagedUser }>('/api/users', {
     method: 'POST',
@@ -115,21 +120,21 @@ export async function createUser(payload: { username: string; full_name: string;
 }
 
 export async function updateUserPassword(userId: string, password: string) {
-  return apiFetch<{ user: ManagedUser }>(`/api/users?id=${encodeURIComponent(userId)}`, {
+  return apiFetch<{ user: ManagedUser }>(resolveStaffUserPath(userId), {
     method: 'PATCH',
     body: JSON.stringify({ password }),
   });
 }
 
 export async function updateUser(userId: string, payload: { username?: string; full_name?: string; role?: AuthProfile['role']; password?: string }) {
-  return apiFetch<{ user: ManagedUser }>(`/api/users?id=${encodeURIComponent(userId)}`, {
+  return apiFetch<{ user: ManagedUser }>(resolveStaffUserPath(userId), {
     method: 'PATCH',
     body: JSON.stringify(payload),
   });
 }
 
 export async function deleteUser(userId: string) {
-  return apiFetch<{ deleted: string }>(`/api/users?id=${encodeURIComponent(userId)}`, { method: 'DELETE' });
+  return apiFetch<{ deleted: string }>(resolveStaffUserPath(userId), { method: 'DELETE' });
 }
 
 export interface RetentionAudit {

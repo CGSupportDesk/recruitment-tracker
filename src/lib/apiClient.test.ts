@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { apiFetch, deleteUser, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, getCurrentProfile, getResumePreviewUrl, login, requestAIAssist, resolveApiRouting, retryOracleResume, searchOracleCandidates, sendPresenceHeartbeat, submitCareerApplication, updateUser, updateUserPassword, uploadResume } from './apiClient';
+import { apiFetch, deleteUser, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, getCurrentProfile, getResumePreviewUrl, login, requestAIAssist, resolveApiRouting, resolveStaffUserPath, retryOracleResume, searchOracleCandidates, sendPresenceHeartbeat, submitCareerApplication, updateUser, updateUserPassword, uploadResume } from './apiClient';
 
 describe('apiClient', () => {
   it('rejects an HTML SPA fallback returned for an API request', async () => {
@@ -208,6 +208,12 @@ describe('apiClient', () => {
 
     expect(fetchMock.mock.calls[0][0]).toBe('/api/users?id=user-1');
     expect(fetchMock.mock.calls[1][0]).toBe('/api/users?id=user-1');
+  });
+
+  it('uses the Oracle path-parameter contract for admin user mutations', () => {
+    expect(resolveStaffUserPath('user-1', true)).toBe('/api/users/user-1');
+    expect(resolveStaffUserPath('user/1', true)).toBe('/api/users/user%2F1');
+    expect(resolveStaffUserPath('user-1', false)).toBe('/api/users?id=user-1');
   });
 
   it('sends the complete admin user edit payload to the protected user endpoint', async () => {
