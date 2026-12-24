@@ -8,7 +8,7 @@ class Settings(BaseSettings):
     # Empty optional environment variables should not override explicit values
     # in tests or deployment-specific settings. Required values still fail
     # validation, and optional AI keys remain fail-closed when truly absent.
-    model_config = SettingsConfigDict(env_file='.env', env_ignore_empty=True, extra='ignore')
+    model_config = SettingsConfigDict(env_file='.env', env_ignore_empty=True, populate_by_name=True, extra='ignore')
 
     database_url: str = Field(alias='DATABASE_URL')
     redis_url: str = Field(default='redis://localhost:6379/0', alias='REDIS_URL')

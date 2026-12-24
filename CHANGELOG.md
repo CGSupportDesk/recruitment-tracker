@@ -2,7 +2,7 @@
 
 ## 2026-12-24 — Empty optional environment handling
 
-- Configured Pydantic settings to ignore empty environment values so optional Groq keys cannot overwrite explicit test/deployment values with blank strings, while unconfigured AI assistance still fails closed.
+- Configured Pydantic settings to ignore empty environment values and honor field-name initialization alongside deployment aliases, so optional Groq keys cannot overwrite explicit test/deployment values with blank strings, while unconfigured AI assistance still fails closed.
 
 ## 2026-12-24 — CI dependency compatibility fix
 
