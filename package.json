@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
+    "check:brand": "node scripts/check-brand-consistency.mjs",
     "test": "vitest run --environment jsdom"
   },
   "dependencies": {

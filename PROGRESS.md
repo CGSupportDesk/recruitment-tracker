@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-25 — Added brand-consistency guard
+
+- Added a source-level visual QA guard covering icons and decorative gradients; `npm run check:brand` passes across 56 source files.
+- This prevents future modules from reintroducing random icon glyphs or non-brand gradient colors.
+
 ## 2026-12-25 — Unified dashboard gradient palette
 
 - Dashboard KPI, secondary metric and role-dashboard panel gradients now use red/white brand tokens; semantic status badges remain amber/green/rose where meaning requires them.

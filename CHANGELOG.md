@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 — Added brand-consistency guard
+
+- Added `npm run check:brand` to catch emoji icons, retired Briefcase colors and non-brand decorative gradient tokens before release.
+- The guard passes across all 56 frontend source files.
+
 ## 2026-12-25 — Unified dashboard gradient palette
 
 - Replaced remaining amber/rose/emerald decorative gradients in dashboard metric surfaces with shared truhyre brand gradients.
