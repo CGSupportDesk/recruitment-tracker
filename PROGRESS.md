@@ -3,7 +3,8 @@
 ## 2026-12-24 — Unified palette guardrails
 
 - Replaced structural blue, violet, fuchsia and sky gradients in the shared shell with the truhyre red/ink palette.
-- Updated primary and secondary buttons, table headers, navigation states, avatar/logo treatments and Briefcase accents to use shared brand tokens.
+- Updated primary and secondary buttons, table headers, navigation states, avatar/logo treatments, dashboard chart series and Briefcase accents to use shared brand tokens.
+- Replaced Briefcase emoji navigation/section icons with the shared Lucide icon set.
 - Added compatibility aliases so older page-level accent utilities resolve to brand red while semantic green success and amber warning states remain meaningful.
 - Verification: lint, production build and 121 frontend tests passed.
 

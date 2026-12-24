@@ -1,8 +1,13 @@
 import { useMemo, useState } from "react";
 import {
+  Bot,
   BookOpen,
+  Brain,
   Check,
+  ClipboardList,
   Copy,
+  FileText,
+  Linkedin,
   ListTodo,
   NotebookPen,
   Printer,
@@ -11,6 +16,8 @@ import {
   Send,
   Sparkles,
   WandSparkles,
+  UserRound,
+  type LucideIcon,
 } from "lucide-react";
 import {
   createOracleCommunication,
@@ -76,14 +83,14 @@ type ParsedGuide = {
 };
 
 const storageKey = (id: string) => `truhyre-briefcase:${id}`;
-const tabs: Array<{ id: Tool; label: string; icon: string }> = [
-  { id: "jd", label: "Job Description", icon: "📋" },
-  { id: "guide", label: "Guidebook", icon: "📖" },
-  { id: "cv", label: "CV Match", icon: "🔍" },
-  { id: "profile", label: "Candidate Profile", icon: "👤" },
-  { id: "tools", label: "Ask the Guidebook", icon: "🤖" },
-  { id: "li", label: "LinkedIn Post", icon: "💼" },
-  { id: "quiz", label: "Recruiter Quiz", icon: "🧠" },
+const tabs: Array<{ id: Tool; label: string; icon: LucideIcon }> = [
+  { id: "jd", label: "Job Description", icon: ClipboardList },
+  { id: "guide", label: "Guidebook", icon: BookOpen },
+  { id: "cv", label: "CV Match", icon: Search },
+  { id: "profile", label: "Candidate Profile", icon: UserRound },
+  { id: "tools", label: "Ask the Guidebook", icon: Bot },
+  { id: "li", label: "LinkedIn Post", icon: Linkedin },
+  { id: "quiz", label: "Recruiter Quiz", icon: Brain },
 ];
 const templates = [
   [
@@ -508,7 +515,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
             }
             onClick={() => setTool(tab.id)}
           >
-            {tab.icon} {tab.label}
+            <><tab.icon size={14} /> {tab.label}</>
             {tab.id === "guide" && guide ? " ✓" : ""}
           </button>
         ))}
@@ -522,7 +529,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
         {tool === "jd" && (
           <>
             <section className="briefcase-card">
-              <h2>📋 Paste Job Description</h2>
+              <h2><ClipboardList size={17} /> Paste Job Description</h2>
               <p className="briefcase-help">
                 Start here. The guidebook, matcher, profile screening criteria,
                 LinkedIn post and quiz are all generated from this role.
@@ -582,7 +589,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
         )}
         {tool === "guide" &&
           (!guide ? (
-            <Empty text="Paste your JD and hit Generate first." icon="📖" />
+            <Empty text="Paste your JD and hit Generate first." icon={BookOpen} />
           ) : (
             <>
               <div className="briefcase-role-hero">
@@ -605,20 +612,20 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
               </div>
               <div className="briefcase-grid-2">
                 <GuideList
-                  title="🎯 Primary skills — must have"
+                  title="Primary skills — must have"
                   items={guide.primary}
                 />
                 <GuideList
-                  title="⭐ Secondary skills — good to have"
+                  title="Secondary skills — good to have"
                   items={guide.secondary}
                 />
               </div>
               <GuideList
-                title="💡 Optional / bonus skills"
+                title="Optional / bonus skills"
                 items={guide.optional}
               />
               <GuideList
-                title="🔗 LinkedIn boolean search strings"
+                title="LinkedIn boolean search strings"
                 items={guide.booleanStrings || []}
                 copyItems
               />
@@ -627,46 +634,46 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
                 items={guide.learning?.length ? guide.learning : [guide.summary, "Listen for specific examples, measurable outcomes and the candidate’s own contribution."]}
               />
               <GuideList
-                title="📚 Tech glossary — every term from the JD explained"
+                title="Tech glossary — every term from the JD explained"
                 items={guide.glossary}
               />
               <GuideList
-                title="🏷️ Job board title variants"
+                title="Job board title variants"
                 items={guide.titles}
                 copyItems
               />
               <GuideList
-                title="🎓 Role learning — understand this role deeply"
+                title="Role learning — understand this role deeply"
                 items={[
                   guide.summary,
                   "Listen for specific examples, measurable outcomes and the candidate’s own contribution.",
                 ]}
               />
               <GuideList
-                title="❓ Interview questions + what good answers look like"
+                title="Interview questions + what good answers look like"
                 items={guide.questions}
                 numbered
               />
               {guide.objections?.length ? <GuideList title="💬 Objection handling" items={guide.objections} /> : null}
               <div className="briefcase-grid-2">
                 <GuideList
-                  title="🚩 Red flags to watch for"
+                  title="Red flags to watch for"
                   items={guide.redFlags}
                 />
                 <GuideList
-                  title="✅ Phone screen checklist"
+                  title="Phone screen checklist"
                   items={guide.checklist}
                   checks
                 />
               </div>
               <GuideList
-                title="📊 Candidate scorecard"
+                title="Candidate scorecard"
                 items={guide.scorecard?.length ? guide.scorecard : ["Relevant experience", "Primary skills coverage", "Communication and ownership", "Availability and compensation fit"]}
                 scorecard
               />
               {aiResult && (
                 <GuideList
-                  title="🧠 AI screening brief"
+                  title="AI screening brief"
                   items={aiResult.split(/\n+/).filter(Boolean).slice(0, 12)}
                 />
               )}
@@ -675,7 +682,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
         {tool === "cv" && (
           <>
             <section className="briefcase-card">
-              <h2>🔍 CV / Resume matcher</h2>
+              <h2><Search size={17} /> CV / Resume matcher</h2>
               <p className="briefcase-help">
                 Paste a candidate CV below. Generate a guidebook first so the JD
                 is loaded.
@@ -780,7 +787,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
         )}
         {tool === "tools" && (
           <section className="briefcase-card">
-            <h2>🤖 Ask the guidebook</h2>
+            <h2><Bot size={17} /> Ask the guidebook</h2>
             <p className="briefcase-help">
               Ask anything about this role. Answers are based on the JD and
               should be reviewed.
@@ -827,7 +834,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
         )}
         {tool === "li" && (
           <section className="briefcase-card">
-            <h2>💼 LinkedIn hiring post</h2>
+            <h2><Linkedin size={17} /> LinkedIn hiring post</h2>
             <p className="briefcase-help">
               Generated in Closing Gap’s format. Edit before copying.
             </p>
@@ -861,7 +868,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
         )}
         {tool === "quiz" && (
           <section className="briefcase-card">
-            <h2>🧠 Recruiter knowledge quiz</h2>
+            <h2><Brain size={17} /> Recruiter knowledge quiz</h2>
             <p className="briefcase-help">
               Five questions based on this JD. Take this before you start
               sourcing.
@@ -891,7 +898,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
                 </div>
               ))
             ) : (
-              <Empty text="Generate a guidebook first." icon="🧠" />
+              <Empty text="Generate a guidebook first." icon={Brain} />
             )}
           </section>
         )}
@@ -900,10 +907,10 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
   );
 }
 
-function Empty({ text, icon }: { text: string; icon: string }) {
+function Empty({ text, icon: Icon }: { text: string; icon: LucideIcon }) {
   return (
     <div className="briefcase-empty">
-      <span>{icon}</span>
+      <Icon size={30} aria-hidden="true" />
       <p>{text}</p>
     </div>
   );
@@ -1013,7 +1020,7 @@ function NotesPanel({
 }: NotesPanelProps) {
   return (
     <section className="briefcase-card notes-panel">
-      <h2>🗒 Quick recruiter notes</h2>
+      <h2><NotebookPen size={17} /> Quick recruiter notes</h2>
       <div className="notes-grid">
         <div>
           <input
@@ -1152,7 +1159,7 @@ function ProfileTab({
     <section className="briefcase-profile-grid">
       <div>
         <div className="briefcase-card">
-          <h2>👤 Candidate details</h2>
+          <h2><UserRound size={17} /> Candidate details</h2>
           <button
             className={`briefcase-toggle ${p.ust ? "on" : ""}`}
             onClick={() => setProfile("ust", !p.ust)}
@@ -1245,7 +1252,7 @@ function ProfileTab({
       </div>
       <div className="briefcase-preview">
         <div className="briefcase-card">
-          <h2>👁️ Profile preview</h2>
+          <h2><FileText size={17} /> Profile preview</h2>
           <pre className="profile-preview">{profilePreview}</pre>
           <div className="briefcase-actions">
             <button

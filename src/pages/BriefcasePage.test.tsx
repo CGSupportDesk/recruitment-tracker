@@ -74,7 +74,7 @@ describe("BriefcasePage", () => {
   it("clears the complete candidate profile instead of only the name", () => {
     render(<BriefcasePage profile={profile} clients={[]} candidates={[]} />);
     fireEvent.click(
-      screen.getByRole("button", { name: "👤 Candidate Profile" }),
+      screen.getByRole("button", { name: "Candidate Profile" }),
     );
     fireEvent.change(screen.getByRole("textbox", { name: "Full Name" }), {
       target: { value: "A Candidate" },
@@ -106,7 +106,7 @@ describe("BriefcasePage", () => {
         screen.getByRole("button", { name: /Guidebook ✓/ }),
       ).toBeInTheDocument(),
     );
-    fireEvent.click(screen.getByRole("button", { name: "🔍 CV Match" }));
+    fireEvent.click(screen.getByRole("button", { name: "CV Match" }));
     fireEvent.change(
       screen.getByRole("textbox", { name: "Candidate CV / Resume" }),
       { target: { value: "Java developer" } },

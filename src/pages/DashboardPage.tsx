@@ -30,8 +30,8 @@ type KpiTone = 'red' | 'violet' | 'amber';
 function KpiCard({ label, value, detail, icon: Icon, tone }: { label: string; value: string | number; detail: string; icon: typeof Users; tone: KpiTone }) {
   const tones: Record<KpiTone, string> = {
     red: 'from-brand-800/95 via-brand-700/90 to-rose-700/90',
-    violet: 'from-violet-950/95 via-violet-800/90 to-fuchsia-700/90',
-    amber: 'from-slate-950/95 via-slate-800/90 to-amber-800/90',
+    violet: 'from-brand-900/95 via-brand-700/90 to-brand-500/90',
+    amber: 'from-brand-900/95 via-brand-800/90 to-amber-700/90',
   };
   return (
     <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${tones[tone]} p-6 text-white shadow-lift backdrop-blur`}>
@@ -77,15 +77,15 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
   }));
   const candidatesByStatus = [
     { name: 'Pending', value: candidateCounts.pending, color: '#f59e0b' },
-    { name: 'Selected', value: candidateCounts.selected, color: '#0f9f8f' },
-    { name: 'Rejected', value: candidateCounts.rejected, color: '#e11d48' },
+    { name: 'Selected', value: candidateCounts.selected, color: '#059669' },
+    { name: 'Rejected', value: candidateCounts.rejected, color: '#970d15' },
   ];
   const agingDistribution = ['Fresh', 'Monitor', 'Attention', 'Critical'].map((label, index) => ({
     name: label,
     value: activeRoles.filter((role) => agingBand(roleAging(role)).label === label).length,
-    color: ['#0ea5e9', '#7c3aed', '#f59e0b', '#e11d48'][index],
+    color: ['#b90f17', '#151922', '#f59e0b', '#970d15'][index],
   }));
-  const roleStatusColors = ['#0ea5e9', '#7c3aed', '#f59e0b', '#0f9f8f', '#64748b', '#e11d48'];
+  const roleStatusColors = ['#b90f17', '#151922', '#f59e0b', '#059669', '#64748b', '#970d15'];
   const rolesByStatusWithColor = rolesByStatus.map((item, index) => ({ ...item, color: roleStatusColors[index] }));
 
   const monthly = Array.from(
@@ -107,9 +107,9 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
   const recentCandidates = candidates.slice(0, 5);
   const recentRoles = roles.slice(0, 5);
   const secondaryMetrics: Array<{ label: string; value: number; icon: LucideIcon; color: string }> = [
-    { label: 'Total Clients', value: clients.length, icon: Users, color: 'text-sky-600 bg-sky-50' },
+    { label: 'Total Clients', value: clients.length, icon: Users, color: 'text-brand-600 bg-brand-50' },
     { label: 'Active Clients', value: clients.filter((client) => client.client_status === 'Active').length, icon: CheckCircle2, color: 'text-emerald-600 bg-emerald-50' },
-    { label: 'Total Roles', value: roles.length, icon: BriefcaseBusiness, color: 'text-violet-600 bg-violet-50' },
+    { label: 'Total Roles', value: roles.length, icon: BriefcaseBusiness, color: 'text-brand-600 bg-brand-50' },
     { label: 'Selected Candidates', value: candidateCounts.selected, icon: Activity, color: 'text-amber-600 bg-amber-50' },
   ];
 
@@ -128,8 +128,8 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
         </div>
         <div className="flex flex-wrap gap-2">
           <a className="quick-action" href="/roles"><Plus size={14} className="text-brand-600" />Create role<ArrowUpRight size={13} className="text-slate-400" /></a>
-          <a className="quick-action" href="/candidates"><Users size={14} className="text-violet-600" />Review candidates<ArrowUpRight size={13} className="text-slate-400" /></a>
-          <a className="quick-action" href="/resume-database"><Search size={14} className="text-sky-600" />Search resumes<ArrowUpRight size={13} className="text-slate-400" /></a>
+          <a className="quick-action" href="/candidates"><Users size={14} className="text-brand-600" />Review candidates<ArrowUpRight size={13} className="text-slate-400" /></a>
+          <a className="quick-action" href="/resume-database"><Search size={14} className="text-brand-600" />Search resumes<ArrowUpRight size={13} className="text-slate-400" /></a>
           <a className="quick-action" href="/command-centre"><Clock size={14} className="text-amber-600" />Open My Day<ArrowUpRight size={13} className="text-slate-400" /></a>
         </div>
       </section>
