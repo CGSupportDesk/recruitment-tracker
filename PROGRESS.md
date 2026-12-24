@@ -3,6 +3,7 @@
 ## Current verified baseline — Oracle recovery and Vercel handoff
 
 - Smart Resume Database import and extraction are now complete on Oracle: 5,581 candidate records audited across 56 paginated searches, with 5,537 profiles complete and 44 marked for manual review. No records remain queued, processing or failed. The worker is active, `/ready` is healthy, malformed extracted emails no longer break search pages, and corrupt-image DOCX files use a text-only recovery path.
+- Full backend regression suite re-run after the production deployment: 212 tests passed with one existing pytest-asyncio deprecation warning. Live Oracle user audit confirms only the explicitly bootstrapped `admin` account is present; remaining staff credentials require safe admin onboarding or an approved password-hash migration.
 - GitHub `main` is current through `e86c0b1`; the worktree is clean before this documentation update.
 - Oracle is the live API authority at `https://api.theclosinggap.net`. Public `/ready` returns HTTP 200 with PostgreSQL, migrations, Redis and resume storage healthy; API and worker services are active on the VM.
 - Oracle live checkout is `b2f06b8`, which includes the tested Briefcase AI resilience and contactless duplicate-protection fixes. Authenticated AI assistance returns Groq output when Groq permits the Oracle egress and a clearly labeled `local-fallback` result when Groq returns Cloudflare 403/1010.

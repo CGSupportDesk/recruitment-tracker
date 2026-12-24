@@ -38,7 +38,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 
 - [IN PROGRESS] Choose and execute one PostgreSQL source of truth for Vercel and Oracle; Oracle is documented as the approved production authority, while controlled data migration/cutover remains outstanding.
 - [DONE] Complete Oracle equivalents for clients, roles, candidates, authentication and attendance or implement a secure API gateway.
-- [DONE] Add Oracle staff-account/role registry and username/password auth surface; migrate existing accounts during cutover.
+- [IN PROGRESS] Add Oracle staff-account/role registry and username/password auth surface is complete; migrate the remaining existing staff accounts during cutover without inventing credentials.
 - [DONE] Add Oracle daily HR attendance API with leave validation and audit events.
 - [DONE] Add Oracle client master API with role-linked deletion protection.
 - [DONE] Protect client-linked submissions, placements, recruiter tasks and communications with database foreign keys and deletion guards.
