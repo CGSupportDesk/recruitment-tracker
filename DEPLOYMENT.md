@@ -66,7 +66,7 @@ Never put `DATABASE_URL`, JWT secrets, storage credentials or private resume URL
 
 ## Oracle backup and recovery
 
-The Oracle VM must back up the database and the private resume volume independently. The repository includes `infra/backup-oracle.sh`; run it from a restricted service account after setting `DATABASE_URL`, `RESUME_STORAGE_ROOT`, `BACKUP_ROOT`, and an appropriate `RETENTION_DAYS` value. It creates a PostgreSQL custom-format dump, a compressed resume archive, and a SHA-256 manifest. Store the backup directory on a separate attached volume or approved off-host destination.
+The Oracle VM must back up the database and the private resume volume independently. The repository includes `infra/backup-oracle.sh`; run it from a restricted service account after setting `DATABASE_URL`, `RESUME_STORAGE_ROOT`, `BACKUP_ROOT`, and an appropriate `RETENTION_DAYS` value. It creates a PostgreSQL custom-format dump, a compressed resume archive, and a SHA-256 manifest. Store the backup directory on a separate attached volume or approved off-host destination. OCI Always Free Object Storage has a documented 20 GB combined allowance across Object Storage tiers; if selected as the no-billing off-host destination, configure lifecycle/retention controls first and monitor usage. The current project has not created a bucket or uploaded candidate data automatically.
 
 For repeatable local protection, install the guarded systemd timer after confirming the repository and resume volume paths:
 
