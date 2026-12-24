@@ -4,6 +4,7 @@
 
 - Replaced the last emoji-based Briefcase headings with palette-consistent Lucide icons and shared heading alignment.
 - Source scan found no remaining emoji icon sources in `src`; frontend QA passed with 121 tests and a successful production build.
+- Promoted the visual cleanup to `truhyre.theclosinggap.net` as Vercel deployment `dpl_G7gEaat3ezNKQ7wyKAAKBNL6dcxM`.
 
 ## 2026-12-24 — Clarified legacy health compatibility
 
