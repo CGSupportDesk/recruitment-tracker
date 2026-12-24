@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-25 — Unified visual palette across modules
+
+- Shared navigation, dashboard metrics, Command Centre cards, Briefcase variables and decorative surfaces now use the truhyre red brand palette.
+- Success, warning and error badges remain semantic; decorative icons and gradients no longer introduce unrelated accent colours.
+- Verified with `npm run check:brand`, `npm run check:secrets`, 122 frontend tests and a production build.
+- Hostinger `.htaccess` security hardening is present in the static build; live publication remains a separate hosting step.
+
 ## 2026-12-25 — Added tracked-secret CI guard
 
 - Formalized the tracked-secret audit as `npm run check:secrets`; it passes across 195 tracked files and is wired into CI.

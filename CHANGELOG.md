@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25 — Unified visual palette across modules
+
+- Normalized dashboard, command-centre, shell and Briefcase decorative accents to the truhyre red brand family.
+- Removed remaining amber/green decorative icon treatments; semantic status badges remain distinct for clarity.
+- Added a regression guard for brand gradients and tracked secrets; frontend verification passes 25 files / 122 tests.
+- Added `public/.htaccess` for Hostinger careers security headers and SPA fallback; publication remains dependent on the next authorized Hostinger upload.
+
 ## 2026-12-25 — Added tracked-secret CI guard
 
 - Added `npm run check:secrets` to reject tracked production `.env` files, private-key files and common API-key formats.

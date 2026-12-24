@@ -108,7 +108,7 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
   const recentRoles = roles.slice(0, 5);
   const secondaryMetrics: Array<{ label: string; value: number; icon: LucideIcon; color: string }> = [
     { label: 'Total Clients', value: clients.length, icon: Users, color: 'text-brand-600 bg-brand-50' },
-    { label: 'Active Clients', value: clients.filter((client) => client.client_status === 'Active').length, icon: CheckCircle2, color: 'text-emerald-600 bg-emerald-50' },
+    { label: 'Active Clients', value: clients.filter((client) => client.client_status === 'Active').length, icon: CheckCircle2, color: 'text-brand-600 bg-brand-50' },
     { label: 'Total Roles', value: roles.length, icon: BriefcaseBusiness, color: 'text-brand-600 bg-brand-50' },
     { label: 'Selected Candidates', value: candidateCounts.selected, icon: Activity, color: 'text-brand-600 bg-brand-50' },
   ];
@@ -130,7 +130,7 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
           <a className="quick-action" href="/roles"><Plus size={14} className="text-brand-600" />Create role<ArrowUpRight size={13} className="text-slate-400" /></a>
           <a className="quick-action" href="/candidates"><Users size={14} className="text-brand-600" />Review candidates<ArrowUpRight size={13} className="text-slate-400" /></a>
           <a className="quick-action" href="/resume-database"><Search size={14} className="text-brand-600" />Search resumes<ArrowUpRight size={13} className="text-slate-400" /></a>
-          <a className="quick-action" href="/command-centre"><Clock size={14} className="text-amber-600" />Open My Day<ArrowUpRight size={13} className="text-slate-400" /></a>
+          <a className="quick-action" href="/command-centre"><Clock size={14} className="text-brand-600" />Open My Day<ArrowUpRight size={13} className="text-slate-400" /></a>
         </div>
       </section>
 

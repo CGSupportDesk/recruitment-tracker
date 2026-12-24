@@ -84,7 +84,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
       <div className="pointer-events-none fixed inset-x-0 top-0 h-[360px] overflow-hidden bg-gradient-to-br from-brand-900 via-brand-700 to-brand-500">
         <div className="absolute -right-24 -top-28 h-80 w-80 rounded-full bg-brand-200/20 blur-2xl" />
         <div className="absolute left-[34%] top-20 h-52 w-52 rounded-full bg-brand-100/10 blur-3xl" />
-        <div className="absolute bottom-[-5rem] left-[52%] h-64 w-64 rounded-full bg-amber-200/10 blur-3xl" />
+        <div className="absolute bottom-[-5rem] left-[52%] h-64 w-64 rounded-full bg-brand-200/10 blur-3xl" />
       </div>
       <div className="relative mx-auto flex min-h-screen w-full max-w-[1440px] gap-6 px-4 py-8 sm:px-6 lg:px-10">
         <aside className="hidden w-[132px] shrink-0 lg:block">
