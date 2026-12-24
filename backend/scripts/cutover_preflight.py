@@ -35,6 +35,11 @@ TARGET_TABLES = (
 APPLY_CONFIRMATION = 'APPROVED_MAINTENANCE'
 
 
+def asyncpg_database_url(value: str) -> str:
+    """Normalize SQLAlchemy's asyncpg URL form for direct asyncpg.connect()."""
+    return value.replace('postgresql+asyncpg://', 'postgresql://', 1)
+
+
 def validate_apply_confirmation(apply_staff: bool, confirmation: str | None) -> None:
     if apply_staff and confirmation != APPLY_CONFIRMATION:
         raise SystemExit(f'--apply-staff requires CUTOVER_CONFIRM={APPLY_CONFIRMATION}.')
@@ -73,8 +78,8 @@ async def main(apply_staff: bool) -> None:
     validate_apply_confirmation(apply_staff, os.environ.get('CUTOVER_CONFIRM'))
     validate_cutover_targets(apply_staff, source_url, target_url)
 
-    source = await asyncpg.connect(source_url)
-    target = await asyncpg.connect(target_url)
+    source = await asyncpg.connect(asyncpg_database_url(source_url))
+    target = await asyncpg.connect(asyncpg_database_url(target_url))
     try:
         source_tables = await existing_tables(source, SOURCE_TABLES)
         target_tables = await existing_tables(target, TARGET_TABLES)

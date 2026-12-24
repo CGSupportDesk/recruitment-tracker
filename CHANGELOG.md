@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — Hardened staff cutover preflight
+
+- Normalized `postgresql+asyncpg://` URLs inside the read-only Neon-to-Oracle preflight so it matches the deployment runtime configuration.
+- Added regression coverage while preserving the explicit maintenance confirmation required for staff writes.
+- Full backend QA passes (`219 passed`).
+
 ## 2026-12-24 — Unified Briefcase hero palette
 
 - Replaced the remaining teal/blue Briefcase role gradient with shared truhyre brand tokens so icons, accents and gradients stay within the red/ink/white visual system.

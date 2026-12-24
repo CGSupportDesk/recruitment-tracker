@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-24 — Hardened staff cutover preflight
+
+- The cutover utility now normalizes both SQLAlchemy asyncpg URLs and plain PostgreSQL URLs before direct `asyncpg` connections.
+- The production staff migration remains confirmation-gated and was not executed because Vercel production secret pulls expose placeholders rather than database credentials.
+- Backend regression suite passes: 219 tests, with only the existing pytest-asyncio deprecation warning.
+
 ## 2026-12-24 — Promoted unified brand palette
 
 - Updated the remaining Briefcase role hero gradient to use shared truhyre brand tokens; no teal/blue decorative gradient remains in that module.
