@@ -6,6 +6,10 @@ set -euo pipefail
 
 BACKUP_ROOT="${BACKUP_ROOT:-/srv/truhyre/backups}"
 RETENTION_DAYS="${RETENTION_DAYS:-30}"
+# The API uses SQLAlchemy's asyncpg scheme; pg_dump uses libpq's standard
+# PostgreSQL scheme. Normalize only the driver prefix and preserve credentials,
+# host, port and query parameters exactly as configured.
+PG_DUMP_DATABASE_URL="$(printf '%s' "${DATABASE_URL}" | sed 's#^postgresql+asyncpg://#postgresql://#')"
 
 if [[ ! -d "${RESUME_STORAGE_ROOT}" ]]; then
   printf 'RESUME_STORAGE_ROOT must point to an existing resume directory.\n' >&2
@@ -33,7 +37,7 @@ DESTINATION="${BACKUP_ROOT}/${STAMP}"
 mkdir -p "${DESTINATION}"
 chmod 700 "${DESTINATION}"
 
-pg_dump "${DATABASE_URL}" --format=custom --no-owner --no-acl --file="${DESTINATION}/database.dump"
+pg_dump "${PG_DUMP_DATABASE_URL}" --format=custom --no-owner --no-acl --file="${DESTINATION}/database.dump"
 tar --create --gzip --file="${DESTINATION}/resumes.tar.gz" --directory="${RESUME_STORAGE_ROOT}" .
 
 (cd "${DESTINATION}" && sha256sum database.dump resumes.tar.gz > SHA256SUMS)
