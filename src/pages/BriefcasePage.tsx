@@ -5,10 +5,12 @@ import {
   Brain,
   Check,
   ClipboardList,
+  Compass,
   Copy,
   FileText,
   Linkedin,
   ListTodo,
+  MessageCircle,
   NotebookPen,
   Printer,
   Save,
@@ -630,8 +632,9 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
                 copyItems
               />
               <GuideList
-                title="🧭 Role learning — understand this role deeply"
+                title="Role learning — understand this role deeply"
                 items={guide.learning?.length ? guide.learning : [guide.summary, "Listen for specific examples, measurable outcomes and the candidate’s own contribution."]}
+                icon={Compass}
               />
               <GuideList
                 title="Tech glossary — every term from the JD explained"
@@ -654,7 +657,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
                 items={guide.questions}
                 numbered
               />
-              {guide.objections?.length ? <GuideList title="💬 Objection handling" items={guide.objections} /> : null}
+              {guide.objections?.length ? <GuideList title="Objection handling" items={guide.objections} icon={MessageCircle} /> : null}
               <div className="briefcase-grid-2">
                 <GuideList
                   title="Red flags to watch for"
@@ -922,6 +925,7 @@ function GuideList({
   numbered,
   checks,
   scorecard,
+  icon: Icon,
 }: {
   title: string;
   items: string[];
@@ -929,10 +933,11 @@ function GuideList({
   numbered?: boolean;
   checks?: boolean;
   scorecard?: boolean;
+  icon?: LucideIcon;
 }) {
   return (
     <div className={`briefcase-card ${scorecard ? "scorecard" : ""}`}>
-      <h2>{title}</h2>
+      <h2>{Icon ? <Icon size={17} aria-hidden="true" /> : null}{title}</h2>
       <div className="guide-list">
         {items.length ? (
           items.map((item, i) => (

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Completed icon consistency sweep
+
+- Replaced the final Briefcase emoji headings with Lucide icons and aligned section headings through the shared Briefcase styling.
+- Confirmed no emoji icon sources remain in the frontend modules; lint, 121 frontend tests and the production build pass.
+
 ## 2026-12-24 — Marked legacy health surface explicitly
 
 - Added legacy and authoritative-provider metadata to the compatibility `/api/health` response so Neon continuity cannot be mistaken for the Oracle production data plane.

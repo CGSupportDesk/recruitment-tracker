@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-24 — Completed icon source consistency sweep
+
+- Replaced the last emoji-based Briefcase headings with palette-consistent Lucide icons and shared heading alignment.
+- Source scan found no remaining emoji icon sources in `src`; frontend QA passed with 121 tests and a successful production build.
+
 ## 2026-12-24 — Clarified legacy health compatibility
 
 - The Vercel compatibility `/api/health` response now carries `legacy: true`, `authoritative_provider: oracle` and the Oracle API origin, eliminating ambiguity for operators while the legacy route remains temporarily available.
