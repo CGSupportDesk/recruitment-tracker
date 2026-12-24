@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Guarded Oracle backup scheduling
+
+- Added a guarded systemd timer installer for daily local PostgreSQL and private-resume backups.
+- Documented explicit confirmation, retention controls and the fact that local backups remain separate from unresolved off-host disaster recovery.
+
 ## 2026-12-24 — Unified palette guardrails
 
 - Standardized shared shell, navigation, buttons, table headers, icon tiles and Briefcase structural gradients around the truhyre brand palette.

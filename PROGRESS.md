@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-24 — Added guarded Oracle backup scheduling
+
+- Added `infra/install-oracle-backup-timer.sh`, which installs a daily local-only systemd timer for the existing PostgreSQL/private-resume backup script.
+- The installer requires an explicit confirmation token, validates the repository/user/backup root/retention inputs, creates a private backup directory and never provisions or uploads to paid/off-host services.
+- The runbook now documents the timer and makes clear that local backups do not replace off-host disaster recovery.
+- Verification: shell syntax and refusal-path checks are required before installation; no cloud resource or off-host destination was changed.
+
 ## 2026-12-24 — Unified palette guardrails
 
 - Replaced structural blue, violet, fuchsia and sky gradients in the shared shell with the truhyre red/ink palette.

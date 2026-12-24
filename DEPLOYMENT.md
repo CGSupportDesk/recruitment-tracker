@@ -64,6 +64,17 @@ Never put `DATABASE_URL`, JWT secrets, storage credentials or private resume URL
 
 The Oracle VM must back up the database and the private resume volume independently. The repository includes `infra/backup-oracle.sh`; run it from a restricted service account after setting `DATABASE_URL`, `RESUME_STORAGE_ROOT`, `BACKUP_ROOT`, and an appropriate `RETENTION_DAYS` value. It creates a PostgreSQL custom-format dump, a compressed resume archive, and a SHA-256 manifest. Store the backup directory on a separate attached volume or approved off-host destination.
 
+For repeatable local protection, install the guarded systemd timer after confirming the repository and resume volume paths:
+
+```bash
+BACKUP_TIMER_CONFIRM=APPROVED_BACKUP_TIMER \
+TRUHYRE_REPO_DIR=/srv/truhyre/repository \
+BACKUP_ROOT=/srv/truhyre/backups RETENTION_DAYS=30 \
+/srv/truhyre/repository/infra/install-oracle-backup-timer.sh
+```
+
+The timer runs daily at 02:30 UTC with a randomized 30-minute delay and retains the configured number of days. It writes only to the dedicated local backup directory; it does not create cloud resources or upload data. Local backups still do not replace an approved off-host destination.
+
 The backup script canonicalizes and rejects broad system paths for `BACKUP_ROOT`, requires an existing resume directory, and requires a positive integer retention value before running its cleanup step. The restore rehearsal canonicalizes `RESTORE_STORAGE_ROOT` before allowing extraction, so symlinks or `..` segments cannot redirect the cleanup outside the approved restore roots.
 
 Example scheduled command:
