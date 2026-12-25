@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25 — Removed stale provider wording
+
+- Updated the Settings deployment panel so non-production continuity mode no longer presents obsolete Neon branding; hosted Oracle routing remains unchanged.
+
 ## 2026-12-25 — Improved resume-name recovery and login latency
 
 - Recover cautious single-token names from numeric duplicate-copy filenames and add regression coverage.

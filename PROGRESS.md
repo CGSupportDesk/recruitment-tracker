@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 2026-12-25 — Removed stale provider wording
+
+- Corrected the Settings deployment panel's non-production continuity copy so it no longer claims the hosted app is using Neon. The hosted Oracle routing path was not changed.
+
 ## 2026-12-25 — Improved resume-name recovery and login latency
 
 - Resume extraction now recovers a single name token from the narrow duplicate-copy filename pattern such as `Harshinder 2.pdf`, while still rejecting ambiguous filenames. Added regression coverage; backend suite passes 227 tests.
