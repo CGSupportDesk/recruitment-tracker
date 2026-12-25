@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-25 — Revalidated full application QA
+
+- Re-ran the frontend suite: 27 test files and 133 tests passed. The expected ErrorBoundary console output is test-generated and does not represent a failed test.
+- Re-ran backend coverage: 224 tests passed with one existing `pytest-asyncio` deprecation warning only. ESLint, production build, `check:brand` and `check:secrets` also passed.
+- Live smoke checks returned HTTP 200 for Oracle `/ready`, Oracle public careers, the internal truhyre shell, the Hostinger careers shell and the unchanged corporate root.
+- No source or production data was changed during this QA checkpoint; the remaining active blockers are Oracle staff/data parity, controlled legacy retirement, and the commercial eligibility decision.
+
 ## 2026-12-25 — Published careers security-header baseline
 
 - Published `public/.htaccess` through the already-authenticated Hostinger File Manager into the confirmed careers directory `/domains/theclosinggap.net/public_html/careers` only.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25 — Revalidated full application QA
+
+- Frontend regression: 27 files / 133 tests passed; backend regression: 224 tests passed.
+- ESLint, production build, brand-consistency guard and tracked-secret scan passed.
+- Live smoke checks passed for Oracle readiness, public careers, internal truhyre, Hostinger careers and the corporate root.
+
 ## 2026-12-25 — Published careers security-header baseline
 
 - Published the careers-only `public/.htaccess` through Hostinger into `/domains/theclosinggap.net/public_html/careers`.
