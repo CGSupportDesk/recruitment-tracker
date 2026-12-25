@@ -69,7 +69,7 @@
 - Latest Oracle rollout evidence: guarded `systemd` deployment fast-forwarded the existing VM to commit `aada857`; API and worker are active, local `/ready` is healthy, and public `https://api.theclosinggap.net/api/health` returns HTTP 200 with `provider: oracle`.
 - Latest cold-start search benchmark after the startup warm-up: the first 100-request burst at concurrency 10 completed 100/100 HTTP 200 with p50 156.5 ms, p95 6,542.4 ms and max 6,571.9 ms; the immediate repeat was p50 113.7 ms, p95 335.1 ms and max 370.4 ms. Warm behavior meets the target; cold-start behavior does not.
 - Historical Vercel release gate: earlier GitHub statuses for commits `aada857` and `241c780` reported `upgradeToPro=build-rate-limit`; that quota condition has since cleared without a paid upgrade.
-- Fresh Vercel verification: deployment `dpl_DyQ3HXGsCMzqgK8dYBeZAk4cS6XS` is `READY`, target `production`, and marked `Production (Current)` with aliases including `truhyre.theclosinggap.net`. Internal and deployment HTML both returned HTTP 200 and the same SHA-256 hash.
+- Fresh Vercel verification: deployment `dpl_5SztVJM7ngprpDSYCjb5rNEeWzs7` is `READY`, target `production`, and marked `Production (Current)` with aliases including `truhyre.theclosinggap.net`. Internal and deployment HTML both returned HTTP 200 and the same SHA-256 hash `c15036ce1e05e27bb95c479a03f33533da1d928b4e3d26e4413e0873c8554b40`.
 - Latest Oracle resource profile: the 512 MiB guest had ~9 MiB free and ~695 MiB swap used before tuning; after the bounded four-connection API pool and Celery `solo` worker change, free memory was ~61 MiB and available memory ~230 MiB. Search benchmark after the final setting was 100/100 HTTP 200, first-burst p95 2,879.7 ms and repeat p95 667.0 ms.
 
 - `npm run lint`
