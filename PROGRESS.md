@@ -4,7 +4,7 @@
 
 - Resume extraction now recovers a single name token from the narrow duplicate-copy filename pattern such as `Harshinder 2.pdf`, while still rejecting ambiguous filenames. Added regression coverage; backend suite passes 227 tests.
 - Added adaptive bcrypt hashing for the small Oracle VM: new or reset passwords use cost 10, and stronger legacy hashes are rehashed only after a successful login. No credentials were changed by the local test run.
-- Commit `16e48ec` contains the resume-name fix; the password-latency follow-up is prepared for the next guarded backend rollout.
+- The native Oracle rollout template now carries `BCRYPT_ROUNDS=10`; the password-latency change is prepared for the next guarded backend rollout.
 
 ## 2026-12-25 — Revalidated full application QA
 
