@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25 — Exposed resume reprocessing in the HR interface
+
+- Added a visible `Reprocess extraction` action for review-required profiles in the Smart Resume Database.
+
 ## 2026-12-25 — Added explicit resume reprocessing for HR review records
 
 - HR can explicitly requeue completed, review-required resumes after extractor improvements; normal retry behavior remains limited to failed resumes.

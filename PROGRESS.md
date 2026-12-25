@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-25 — Exposed resume reprocessing in the HR interface
+
+- Resume Database now shows `Reprocess extraction` for completed profiles that require HR review, while failed resumes retain the existing `Retry processing` action.
+- Frontend regression, lint and production build pass; the UI change is ready for the next Vercel/Hostinger publication window.
+
 ## 2026-12-25 — Added explicit resume reprocessing for HR review records
 
 - Added a guarded `reprocess_review=true` resume retry path for completed profiles that still require HR review, so improved extraction logic can be rerun without overwriting HR-entered fields.
