@@ -16,6 +16,7 @@
 - The brand guard rejects legacy accent utilities outside `src/index.css`; `npm run check:brand`, `npm run lint`, `npm run build` and the 27-file / 131-test frontend suite pass.
 - Oracle readiness, the careers shell and the internal shell return HTTP 200. The latest GitHub-backed Vercel production deployment is Ready and aliased to `truhyre.theclosinggap.net`; its HTML hash matches the deployment URL exactly.
 - Recheck: `python -m pytest backend/tests -q` passed 223 tests, and the CI workflow includes `npm run check:brand` before frontend tests and build.
+- Playwright smoke: the internal portal renders the truhyre sign-in form with no console errors; the careers host returned a Cloudflare browser-check page with HTTP 403 in automated Chromium. Direct PowerShell checks still return the careers shell at HTTP 200 and the public careers API at HTTP 200 with 27 roles, so this is recorded as an edge-protection behavior rather than an application-rendering failure.
 
 ## Current dependency-security verification — 2026-12-25
 
