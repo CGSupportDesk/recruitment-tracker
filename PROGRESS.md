@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-25 — Published careers security-header baseline
+
+- Published `public/.htaccess` through the already-authenticated Hostinger File Manager into the confirmed careers directory `/domains/theclosinggap.net/public_html/careers` only.
+- Live verification returned HTTP 200 for `https://careers.theclosinggap.net/` and `/roles`, with HSTS, CSP, `nosniff`, frame protection, strict referrer policy and a restrictive permissions policy present.
+- Confirmed `https://theclosinggap.net/` remains HTTP 200 and unchanged; B-013 is resolved.
+
 ## 2026-12-25 — Published unified palette release
 
 - Pushed commit `62eec97` to `CGSupportDesk/recruitment-tracker` and confirmed Vercel deployment `recruitment-tracker-9sz8ea35x-cgs-upport-desk-s-projects.vercel.app` is `Ready / Production (Current)`.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25 — Published careers security-header baseline
+
+- Published the careers-only `public/.htaccess` through Hostinger into `/domains/theclosinggap.net/public_html/careers`.
+- Verified the live careers root and `/roles` route return HTTP 200 with HSTS, CSP, `nosniff`, frame, referrer and permissions headers.
+- Confirmed the corporate root remains unchanged.
+
 ## 2026-12-25 — Published unified palette release
 
 - Centralized chart and label colors in `src/lib/theme.ts` so dashboard visualizations cannot drift from the truhyre brand palette.
