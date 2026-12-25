@@ -106,11 +106,31 @@ def _infer_name_from_filename(filename: str | None) -> str | None:
     return ' '.join(word[:1].upper() + word[1:].lower() for word in words)[:255]
 
 
+def _is_name_candidate(value: str | None) -> bool:
+    """Accept only a plausible first-line name; never turn headings/contact data into identity."""
+    if not value:
+        return False
+    candidate = value.strip()
+    if not candidate or len(candidate) > 80 or ':' in candidate or '@' in candidate:
+        return False
+    if re.search(r'\d', candidate) or re.fullmatch(r'[+().\s-]*\d[+().\s\d-]*', candidate):
+        return False
+    if re.fullmatch(
+        r'(?:summary|professional summary|experience summary|objective|profile|resume|cv|curriculum vitae|'
+        r'work experience|employment|education|certifications?|skills|technical skills|projects|references|'
+        r'languages|achievements)',
+        candidate,
+        re.IGNORECASE,
+    ):
+        return False
+    return bool(re.fullmatch(r"[A-Za-z][A-Za-z.'-]*(?:\s+[A-Za-z][A-Za-z.'-]*){0,4}", candidate))
+
+
 def build_profile(text: str, source_filename: str | None = None) -> ExtractedProfile:
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     email = _first_match(r'([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})', text)
     phone = _first_match(r'(\+?\d[\d\t ().-]{7,}\d)', text)
-    name = lines[0][:255] if lines and not re.search(r'@|resume|curriculum vitae|cv', lines[0], re.I) else None
+    name = lines[0][:255] if lines and _is_name_candidate(lines[0]) else None
     inferred_name = False
     if not name:
         name = _infer_name_from_filename(source_filename)

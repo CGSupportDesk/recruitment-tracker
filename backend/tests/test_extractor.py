@@ -21,6 +21,16 @@ def test_build_profile_marks_missing_confident_fields_for_review():
     assert any('Email' in warning for warning in profile.warnings)
 
 
+def test_build_profile_does_not_use_contact_data_or_section_headings_as_names():
+    phone_first = build_profile('+91-9567996744\nkevinmanoj5@gmail.com\nSenior Engineer')
+    heading_first = build_profile('EXPERIENCE SUMMARY\nSenior Engineer\n5 years experience')
+
+    assert phone_first.full_name is None
+    assert heading_first.full_name is None
+    assert any('Full name' in warning for warning in phone_first.warnings)
+    assert any('Full name' in warning for warning in heading_first.warnings)
+
+
 def test_build_profile_extracts_explicitly_labeled_structured_fields():
     profile = build_profile(
         'Jane Doe\n'
