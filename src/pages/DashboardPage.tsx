@@ -17,6 +17,7 @@ import {
 } from 'recharts';
 import { AgingBadge, Badge } from '../components/Badge';
 import { activeRoleStatuses, agingBand, clientName, countsForRoles, formatDate, formatMonth, isActiveRole, roleAging, roleStatuses } from '../lib/domain';
+import { chartPalette, truhyrePalette } from '../lib/theme';
 import type { CandidateSubmission, Client, Role } from '../types/recruitment';
 
 interface DashboardProps {
@@ -76,16 +77,16 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
     value: roles.filter((role) => role.role_status === status).length,
   }));
   const candidatesByStatus = [
-    { name: 'Pending', value: candidateCounts.pending, color: '#d01d24' },
-    { name: 'Selected', value: candidateCounts.selected, color: '#b90f17' },
-    { name: 'Rejected', value: candidateCounts.rejected, color: '#970d15' },
+    { name: 'Pending', value: candidateCounts.pending, color: chartPalette[2] },
+    { name: 'Selected', value: candidateCounts.selected, color: chartPalette[0] },
+    { name: 'Rejected', value: candidateCounts.rejected, color: chartPalette[3] },
   ];
   const agingDistribution = ['Fresh', 'Monitor', 'Attention', 'Critical'].map((label, index) => ({
     name: label,
     value: activeRoles.filter((role) => agingBand(roleAging(role)).label === label).length,
-    color: ['#b90f17', '#151922', '#d01d24', '#970d15'][index],
+    color: chartPalette[index % chartPalette.length],
   }));
-  const roleStatusColors = ['#b90f17', '#151922', '#d01d24', '#970d15', '#8d929b', '#4a0b10'];
+  const roleStatusColors = chartPalette;
   const rolesByStatusWithColor = rolesByStatus.map((item, index) => ({ ...item, color: roleStatusColors[index] }));
 
   const monthly = Array.from(
@@ -154,19 +155,19 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
           <div className="h-72">
             {monthly.length ? <ResponsiveContainer width="100%" height="100%">
               <LineChart data={monthly} margin={{ top: 18, right: 16, left: 4, bottom: 4 }}>
-                <CartesianGrid stroke="#eef0f3" vertical={false} />
+                <CartesianGrid stroke={truhyrePalette.grid} vertical={false} />
                 <XAxis dataKey="month" tickLine={false} axisLine={false} />
                 <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
                 <Tooltip />
                 <Legend />
-                <Line name="Roles" type="monotone" dataKey="roles" stroke="#d01d24" strokeWidth={2} dot={{ r: 3 }}>
-                  <LabelList dataKey="roles" position="top" fill="#d01d24" fontSize={10} />
+                <Line name="Roles" type="monotone" dataKey="roles" stroke={truhyrePalette.brand500} strokeWidth={2} dot={{ r: 3 }}>
+                  <LabelList dataKey="roles" position="top" fill={truhyrePalette.brand500} fontSize={10} />
                 </Line>
-                <Line name="Candidates" type="monotone" dataKey="candidates" stroke="#151922" strokeWidth={2} dot={{ r: 3 }}>
-                  <LabelList dataKey="candidates" position="bottom" fill="#151922" fontSize={10} />
+                <Line name="Candidates" type="monotone" dataKey="candidates" stroke={truhyrePalette.ink} strokeWidth={2} dot={{ r: 3 }}>
+                  <LabelList dataKey="candidates" position="bottom" fill={truhyrePalette.ink} fontSize={10} />
                 </Line>
-                <Line name="Filled" type="monotone" dataKey="filled" stroke="#b90f17" strokeWidth={2} dot={{ r: 3 }}>
-                  <LabelList dataKey="filled" position="top" fill="#b90f17" fontSize={10} />
+                <Line name="Filled" type="monotone" dataKey="filled" stroke={truhyrePalette.brand600} strokeWidth={2} dot={{ r: 3 }}>
+                  <LabelList dataKey="filled" position="top" fill={truhyrePalette.brand600} fontSize={10} />
                 </Line>
               </LineChart>
             </ResponsiveContainer> : <ChartEmptyState message="No monthly activity yet" />}
@@ -198,13 +199,13 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
           <div className="h-64">
             {rolesByStatus.some((entry) => entry.value > 0) ? <ResponsiveContainer width="100%" height="100%">
               <BarChart data={rolesByStatus}>
-                <CartesianGrid stroke="#eef0f3" vertical={false} />
+                <CartesianGrid stroke={truhyrePalette.grid} vertical={false} />
                 <XAxis dataKey="name" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} />
                 <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
                 <Tooltip />
               <Bar dataKey="value" radius={[6, 6, 0, 0]}>
                 {rolesByStatusWithColor.map((entry) => <Cell key={entry.name} fill={entry.color} />)}
-                  <LabelList dataKey="value" position="top" fill="#151922" fontSize={11} />
+                  <LabelList dataKey="value" position="top" fill={truhyrePalette.ink} fontSize={11} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer> : <ChartEmptyState message="No role status data yet" />}
@@ -216,13 +217,13 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
           <div className="h-64">
             {agingDistribution.some((entry) => entry.value > 0) ? <ResponsiveContainer width="100%" height="100%">
               <BarChart data={agingDistribution}>
-                <CartesianGrid stroke="#eef0f3" vertical={false} />
+                <CartesianGrid stroke={truhyrePalette.grid} vertical={false} />
                 <XAxis dataKey="name" tickLine={false} axisLine={false} />
                 <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
                 <Tooltip />
               <Bar dataKey="value" radius={[6, 6, 0, 0]}>
                 {agingDistribution.map((entry) => <Cell key={entry.name} fill={entry.color} />)}
-                  <LabelList dataKey="value" position="top" fill="#151922" fontSize={11} />
+                  <LabelList dataKey="value" position="top" fill={truhyrePalette.ink} fontSize={11} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer> : <ChartEmptyState message="No active role aging data yet" />}
