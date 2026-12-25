@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-25 — Published resume reprocessing UI release
+
+- Vercel production now serves bundle `index-V6NcQvcu.js` from GitHub `main` commit `ec4a897`; live bundle inspection confirms the `Reprocess extraction` action is present.
+- Oracle `/ready` remains healthy and the reviewed-profile reprocess endpoint was live-tested successfully.
+
 ## 2026-12-25 — Exposed resume reprocessing in the HR interface
 
 - Resume Database now shows `Reprocess extraction` for completed profiles that require HR review, while failed resumes retain the existing `Retry processing` action.

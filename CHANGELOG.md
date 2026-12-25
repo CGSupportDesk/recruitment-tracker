@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25 — Published resume reprocessing UI release
+
+- Verified the Vercel production bundle includes the HR reprocessing action and Oracle readiness remains healthy.
+
 ## 2026-12-25 — Exposed resume reprocessing in the HR interface
 
 - Added a visible `Reprocess extraction` action for review-required profiles in the Smart Resume Database.
