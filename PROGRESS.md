@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-25 — Hardened resume name extraction and rolled out to Oracle
+
+- Candidate extraction now rejects phone numbers, email/contact strings and generic section headings as full names.
+- Ambiguous values remain blank and HR-review-required; only cautious filename inference can supply a recovery hint.
+- Added regression coverage; the full backend suite passes 224 tests, frontend brand/lint/build gates pass, and Oracle commit `d705e68` is live.
+- Guarded Oracle rollout completed successfully; API and worker are active and public `/ready` plus `/api/health` return HTTP 200 with `provider: oracle`.
+
 ## 2026-12-25 — Removed legacy visual compatibility aliases
 
 - Deleted unused fuchsia, violet, teal, orange, emerald, amber and rose utility aliases from `src/index.css`.

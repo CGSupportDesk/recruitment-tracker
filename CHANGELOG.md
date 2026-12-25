@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 — Prevented unreliable resume names
+
+- Resume extraction no longer promotes phone-like values or section headings such as `EXPERIENCE SUMMARY` to candidate names.
+- Added focused regression tests and deployed the fix to the Oracle API/worker through the guarded rollout script.
+
 ## 2026-12-25 — Removed obsolete accent aliases
 
 - Removed unused legacy color aliases from the shared stylesheet instead of relying on compatibility remapping.
