@@ -15,6 +15,7 @@
 - All React modules use Lucide icons and shared truhyre brand/slate tokens for icon color, status accents and gradients.
 - The brand guard rejects legacy accent utilities outside `src/index.css`; `npm run check:brand`, `npm run lint`, `npm run build` and the 27-file / 131-test frontend suite pass.
 - Oracle readiness, the careers shell and the internal shell return HTTP 200. The latest frontend commit is pushed to GitHub but Vercel still reports the free deployment build-rate limit; no paid upgrade was attempted.
+- Recheck: `python -m pytest backend/tests -q` passed 223 tests, and the CI workflow includes `npm run check:brand` before frontend tests and build.
 
 ## Current dependency-security verification — 2026-12-25
 
