@@ -37,7 +37,7 @@ describe('legacy API error handling', () => {
 });
 
 describe('legacy production guard', () => {
-  it('fails closed only when compatibility mode is explicitly disabled', () => {
+  it('fails closed when compatibility mode is explicitly disabled', () => {
     const res = response();
     const req = { headers: {}, query: {} } as ApiRequest;
     vi.stubEnv('DISABLE_LEGACY_VERCEL_API', '1');
@@ -48,7 +48,27 @@ describe('legacy production guard', () => {
     vi.unstubAllEnvs();
   });
 
-  it('keeps compatibility mode available by default', () => {
+  it('fails closed by default in Vercel production', () => {
+    const req = { headers: {}, query: {} } as ApiRequest;
+    const res = response();
+    vi.stubEnv('VERCEL_ENV', 'production');
+
+    expect(legacyApiDisabled(req, res)).toBe(true);
+    expect(res.status).toHaveBeenCalledWith(410);
+    vi.unstubAllEnvs();
+  });
+
+  it('allows a controlled production compatibility exception', () => {
+    const req = { headers: {}, query: {} } as ApiRequest;
+    const res = response();
+    vi.stubEnv('VERCEL_ENV', 'production');
+    vi.stubEnv('ALLOW_LEGACY_VERCEL_API', '1');
+
+    expect(legacyApiDisabled(req, res)).toBe(false);
+    vi.unstubAllEnvs();
+  });
+
+  it('keeps compatibility mode available during local development', () => {
     const req = { headers: {}, query: {} } as ApiRequest;
     const res = response();
     vi.unstubAllEnvs();
