@@ -43,6 +43,7 @@
 - Pagination fix release attempt (24 Dec 2026): commit `861bc9e` fixes the Oracle `?`/`&` query separator bug that emptied the live Candidates table, with targeted tests and build passing. Vercel rejected both the integration check and a direct production deploy with the same `api-deployments-free-per-day` limit; the fix is in GitHub but is not claimed live until the quota resets.
 - Latest visual-system release check (25 Dec 2026): commit `1e2aa08` is pushed with the unified icon/accent palette and passes frontend QA, but the Vercel check still reports `upgradeToPro=build-rate-limit`. No billing change or upgrade was attempted; the current production alias and Oracle compatibility bridge remain the safe live state.
 - Direct release recheck after the latest QA turn: `npx vercel deploy . --prod -y` was rejected before promotion with `api-deployments-free-per-day` (more than 100 deployments; retry in 24 hours). No paid upgrade or repeated retry loop was used.
+- Current release verification (25 Dec 2026): GitHub commit `62eec97` was accepted by the Vercel integration; deployment `recruitment-tracker-9sz8ea35x-cgs-upport-desk-s-projects.vercel.app` is `Ready / Production (Current)`. The custom internal domain returns HTTP 200. No billing change or upgrade was made. Commercial-eligibility policy review remains the only open item for this blocker.
 
 ### B-001 — controlled Oracle source-of-truth cutover incomplete
 

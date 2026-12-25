@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25 — Published unified palette release
+
+- Centralized chart and label colors in `src/lib/theme.ts` so dashboard visualizations cannot drift from the truhyre brand palette.
+- Normalized integrated Briefcase accents and gradients to the same brand tokens while retaining neutral readability colors.
+- Pushed to GitHub and verified the Vercel production deployment is Ready and current; live internal shell, Oracle readiness and careers shell all return HTTP 200.
+
 ## 2026-12-25 — Prevented unreliable resume names
 
 - Resume extraction no longer promotes phone-like values or section headings such as `EXPERIENCE SUMMARY` to candidate names.

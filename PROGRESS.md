@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-25 — Published unified palette release
+
+- Pushed commit `62eec97` to `CGSupportDesk/recruitment-tracker` and confirmed Vercel deployment `recruitment-tracker-9sz8ea35x-cgs-upport-desk-s-projects.vercel.app` is `Ready / Production (Current)`.
+- Verified `truhyre.theclosinggap.net` returns HTTP 200, the legacy Vercel `/api/health` route fails closed with HTTP 410, Oracle `/ready` returns HTTP 200, and the careers portal returns HTTP 200.
+- Centralized dashboard chart and label colors in `src/lib/theme.ts`; the shared icon, gradient and chart palette now uses the truhyre red/ink system across modules.
+- `npm run check:brand`, `npm run check:secrets`, lint, 133 frontend tests and the production build pass.
+
 ## 2026-12-25 — Hardened resume name extraction and rolled out to Oracle
 
 - Candidate extraction now rejects phone numbers, email/contact strings and generic section headings as full names.
