@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 — Fixed adaptive-login response regression
+
+- Refresh the staff ORM record after an adaptive password rehash commit, preventing an async `MissingGreenlet` response failure on first login after rehash.
+- Backend regression, lint and production build pass.
+
 ## 2026-12-25 — Removed stale provider wording
 
 - Updated the Settings deployment panel so non-production continuity mode no longer presents obsolete Neon branding; hosted Oracle routing remains unchanged.

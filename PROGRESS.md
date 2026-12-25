@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-25 — Fixed adaptive-login response regression
+
+- Live Oracle QA caught a `MissingGreenlet` error after a successful adaptive password rehash because the committed ORM user state was expired before response serialization.
+- Refreshed the user after the rehash commit; backend regression passes 227 tests, lint and production build pass. The corrected fix is ready for guarded Oracle rollout.
+
 ## 2026-12-25 — Removed stale provider wording
 
 - Corrected the Settings deployment panel's non-production continuity copy so it no longer claims the hosted app is using Neon. The hosted Oracle routing path was not changed.

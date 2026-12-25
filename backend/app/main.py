@@ -343,6 +343,10 @@ async def staff_login(payload: StaffLogin, _: None = Depends(staff_login_rate_li
     if needs_rehash(user.password_hash):
         user.password_hash = hash_password(payload.password)
         await db.commit()
+        # Commit can expire ORM state in alternate session configurations;
+        # refresh before serializing so async attribute loading never escapes
+        # the greenlet context.
+        await db.refresh(user)
     return {'token': issue_staff_token(user), 'profile': staff_payload(user)}
 
 
