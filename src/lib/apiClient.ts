@@ -487,9 +487,10 @@ export async function uploadOracleResumes(files: FileList | File[]) {
   return apiFetch<{ results: Array<Record<string, string | boolean>> }>('/api/v1/resumes/bulk', { method: 'POST', body: formData });
 }
 
-export async function retryOracleResume(resumeId: string) {
+export async function retryOracleResume(resumeId: string, reprocessReview = false) {
   if (!usesOracleApi) return apiFetch<Record<string, unknown>>(`/api/data?resource=resume-retry&id=${encodeURIComponent(resumeId)}`, { method: 'POST' });
-  return apiFetch<{ resume_id: string; candidate_id: string; status: string }>(`/api/v1/resumes/${encodeURIComponent(resumeId)}/retry`, { method: 'POST' });
+  const suffix = reprocessReview ? '?reprocess_review=true' : '';
+  return apiFetch<{ resume_id: string; candidate_id: string; status: string }>(`/api/v1/resumes/${encodeURIComponent(resumeId)}/retry${suffix}`, { method: 'POST' });
 }
 
 export async function fetchResumePreview(resumeId: string) {

@@ -1231,7 +1231,7 @@ async def upload_resumes_bulk(uploads: list[UploadFile] = File(...), claims: dic
 
 
 @app.post('/api/v1/resumes/{resume_id}/retry')
-async def retry_resume_processing(resume_id: UUID, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+async def retry_resume_processing(resume_id: UUID, reprocess_review: bool = Query(default=False), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
     # Serialize retries for the same resume so concurrent requests cannot both
     # observe `failed` and enqueue duplicate extraction jobs.
     statement = select(Resume).options(selectinload(Resume.candidate)).where(Resume.id == resume_id).with_for_update()
@@ -1241,7 +1241,8 @@ async def retry_resume_processing(resume_id: UUID, claims: dict = Depends(requir
     if resume is None or resume.candidate is None:
         raise HTTPException(status_code=404, detail='Resume not found.')
     candidate = resume.candidate
-    if candidate.extraction_status != 'failed':
+    can_reprocess_review = reprocess_review and candidate.extraction_status == 'complete' and candidate.extraction_review_required
+    if candidate.extraction_status != 'failed' and not can_reprocess_review:
         raise HTTPException(status_code=409, detail='Only failed resumes can be retried.')
     root = Path(settings.resume_storage_root).resolve()
     path = (root / resume.storage_key).resolve()

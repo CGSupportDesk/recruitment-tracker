@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-25 — Added explicit resume reprocessing for HR review records
+
+- Added a guarded `reprocess_review=true` resume retry path for completed profiles that still require HR review, so improved extraction logic can be rerun without overwriting HR-entered fields.
+- Added backend coverage; 228 backend tests and 133 frontend tests pass, with lint, build, brand and secret gates green.
+- This change is committed locally and ready for the next Oracle rollout; no bulk reprocessing was started automatically.
+
 ## 2026-12-25 — Fixed adaptive-login response regression
 
 - Live Oracle QA caught a `MissingGreenlet` error after a successful adaptive password rehash because the committed ORM user state was expired before response serialization.
