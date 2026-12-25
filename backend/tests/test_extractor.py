@@ -77,3 +77,10 @@ def test_build_profile_handles_initials_and_filename_suffixes():
 
     assert initials.full_name == 'Kanchan P'
     assert suffix.full_name == 'Mehul Gupta'
+
+
+def test_build_profile_accepts_single_name_with_numeric_copy_suffix():
+    profile = build_profile('Resume\nPython developer', 'Harshinder 2.pdf')
+
+    assert profile.full_name == 'Harshinder'
+    assert any('inferred from resume filename' in warning for warning in profile.warnings)

@@ -93,13 +93,18 @@ def _infer_name_from_filename(filename: str | None) -> str | None:
     stem = re.sub(r'^(?:\d{6,}[_ -]*)+', '', stem)
     stem = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', stem)
     stem = re.split(r'\s*[-|]\s*(?=(?:exp|experience|yrs?|years?)(?:\d|\b))', stem, maxsplit=1, flags=re.IGNORECASE)[0]
+    numeric_copy_suffix = bool(re.search(r'(?:[_ -])\d{1,3}$', stem))
     stem = re.sub(r'[_().\-]+', ' ', stem)
     ignored = {'resume', 'resumes', 'cv', 'curriculum', 'vitae', 'profile', 'updated', 'latest', 'final', 'copy', 'new', 'document', 'exp', 'experience', 'yrs', 'yr', 'years', 'year'}
     words = [word for word in re.split(r'\s+', stem) if word and word.lower() not in ignored and not word.isdigit()]
     if not words or len(words) > 5:
         return None
     explicit_resume_marker = bool(re.search(r'\b(?:resume|resumes|cv|curriculum|vitae)\b', Path(filename).stem, re.IGNORECASE))
-    if len(words) == 1 and not explicit_resume_marker:
+    # A filename such as ``Harshinder 2.pdf`` is a common duplicate-copy
+    # convention and leaves one clear name token after the numeric suffix.
+    # Accept only that narrow shape; generic names such as
+    # ``resume-final-2026.pdf`` still have no identity signal and remain blank.
+    if len(words) == 1 and not explicit_resume_marker and not numeric_copy_suffix:
         return None
     if any(len(word) < 2 for word in words) and not all(len(word) >= 2 or len(word) == 1 for word in words):
         return None
