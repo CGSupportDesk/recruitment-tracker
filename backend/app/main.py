@@ -16,7 +16,6 @@ from urllib.parse import parse_qs
 from uuid import UUID, uuid4
 
 import jwt
-import bcrypt
 from fastapi import Depends, FastAPI, File, HTTPException, Query, Request, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
@@ -38,6 +37,7 @@ from .services.rate_limit import public_career_rate_limit, staff_login_rate_limi
 from .services.search import candidate_search_query
 from .services.storage import ALLOWED_EXTENSIONS, remove_saved_resume, save_resume, validate_filename, validate_resume_content
 from .services.presence import elapsed_active_seconds
+from .services.passwords import hash_password, needs_rehash, verify_password
 from .services.groq import assist_with_groq, local_assist
 from .worker import process_resume
 
@@ -338,8 +338,11 @@ async def api_health() -> dict[str, str | bool]:
 @app.post('/api/auth/login')
 async def staff_login(payload: StaffLogin, _: None = Depends(staff_login_rate_limit), db: AsyncSession = Depends(get_db)) -> dict:
     user = await db.scalar(select(StaffUser).where(func.lower(StaffUser.username) == payload.username.strip().lower()))
-    if user is None or not bcrypt.checkpw(payload.password.encode(), user.password_hash.encode()):
+    if user is None or not verify_password(payload.password, user.password_hash):
         raise HTTPException(status_code=401, detail='Invalid username or password.')
+    if needs_rehash(user.password_hash):
+        user.password_hash = hash_password(payload.password)
+        await db.commit()
     return {'token': issue_staff_token(user), 'profile': staff_payload(user)}
 
 
@@ -370,7 +373,7 @@ async def create_staff_user(payload: StaffUserCreate, claims: dict = Depends(req
     if not username or not all(char.isalnum() or char in '._-' for char in username): raise HTTPException(status_code=400, detail='Invalid username.')
     if not full_name: raise HTTPException(status_code=400, detail='Full name is required.')
     if await db.scalar(select(StaffUser).where(func.lower(StaffUser.username) == username)) is not None: raise HTTPException(status_code=409, detail='That username is already in use.')
-    user = StaffUser(username=username, full_name=full_name, password_hash=bcrypt.hashpw(payload.password.encode(), bcrypt.gensalt()).decode(), role=payload.role)
+    user = StaffUser(username=username, full_name=full_name, password_hash=hash_password(payload.password), role=payload.role)
     db.add(user)
     try:
         # The database unique index is the final authority, protecting against
@@ -418,7 +421,7 @@ async def update_staff_user(user_id: UUID, payload: StaffUserUpdate, claims: dic
     if 'role' in fields:
         user.role = fields['role']; changed_fields.append('role')
     if 'password' in fields:
-        user.password_hash = bcrypt.hashpw(fields['password'].encode(), bcrypt.gensalt()).decode()
+        user.password_hash = hash_password(fields['password'])
         changed_fields.append('password')
     user.session_version = (user.session_version or 1) + 1
     try:

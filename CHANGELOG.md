@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25 — Improved resume-name recovery and login latency
+
+- Recover cautious single-token names from numeric duplicate-copy filenames and add regression coverage.
+- Centralize bcrypt hashing with adaptive rehashing for the resource-constrained Oracle VM; existing hashes are upgraded only after successful authentication.
+- Backend regression now passes 227 tests.
+
 ## 2026-12-25 — Revalidated full application QA
 
 - Frontend regression: 27 files / 133 tests passed; backend regression: 224 tests passed.
