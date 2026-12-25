@@ -7,7 +7,7 @@
 - Severity: Medium
 - Status: IN PROGRESS — repository configuration is correct; live Hostinger file update is unverified
 - Evidence: `public/.htaccess` contains HSTS, CSP, `nosniff`, frame, referrer and permissions headers, but `https://careers.theclosinggap.net/` currently returns only `Content-Security-Policy: upgrade-insecure-requests`; HSTS, `X-Content-Type-Options`, `X-Frame-Options` and `Referrer-Policy` are absent.
-- Attempted: used the already-open Hostinger File Manager session scoped to `/domains/theclosinggap.net/public_html/careers`; the remote `.htaccess` remained the old 120-byte file and the terminal/editor session became unresponsive before a commit could be verified.
+- Attempted: used the already-open Hostinger File Manager session scoped to `/domains/theclosinggap.net/public_html/careers`; short terminal input works, but the longer base64 write timed out before the file manager showed any update. A live recheck still reports only `Content-Security-Policy: upgrade-insecure-requests`, so the remote `.htaccess` remains unverified and is not claimed as changed.
 - Risk: the public careers shell is functional, but its edge response does not yet expose the intended security-header baseline.
 - Next action: publish the repository `.htaccess` only into the confirmed careers directory through a responsive Hostinger upload/editor session, then recheck the live response headers. The corporate root must remain unchanged.
 
