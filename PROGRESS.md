@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — fresh authenticated console and CORS recheck
+
+- Reopened the existing Admin session against the live internal portal after an old long-lived browser log contained historical CORS failures.
+- Current browser-style preflight from `https://truhyre.theclosinggap.net` returns HTTP 200 with the expected origin, credentials, methods and Authorization/Content-Type headers.
+- Fresh authenticated Settings load completed with `0` console errors and `0` warnings; live presence, notifications, chat, user list, retention audit and readiness requests all returned HTTP 200.
+
 ## 28 December 2026 — shared brand visual system
 
 - Unified shared icon treatment around Lucide and the truhyre red/ink palette; slate-colored Lucide instances now resolve to the brand accent while explicit white/ink treatments remain available for contrast surfaces.
