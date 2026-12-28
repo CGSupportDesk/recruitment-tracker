@@ -19,7 +19,7 @@ async def _rate_limit(request: Request, key_prefix: str, limit: int, window_seco
     finally:
         await redis.aclose()
     if count > limit:
-        raise HTTPException(status_code=429, detail=quota_detail)
+        raise HTTPException(status_code=429, detail=quota_detail, headers={'Retry-After': str(window_seconds)})
 
 
 async def public_career_rate_limit(request: Request) -> None:

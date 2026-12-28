@@ -115,4 +115,5 @@ def test_staff_login_rate_limit_rejects_after_quota(monkeypatch):
         asyncio.run(rate_limit.staff_login_rate_limit(FakeRequest()))
 
     assert error.value.status_code == 429
+    assert error.value.headers == {'Retry-After': '120'}
     assert redis.closed is True
