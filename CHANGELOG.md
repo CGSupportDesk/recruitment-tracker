@@ -820,5 +820,6 @@
 - Replaced the dense HR Lead/Admin attendance grid with a responsive member-focused monthly review workspace.
 - Added member progress cards, clearer pending counts, a focused calendar and a persistent approval queue.
 - Kept the existing role permissions, approval actions, holiday calendar and mandatory leave remarks intact.
-- Frontend regression suite: 27 files / 145 tests passed; lint, build, brand and secret scans passed.
+- Added regression coverage for the focused member workspace and visible approval queue.
+- Frontend regression suite baseline: 27 files / 146 tests; lint, build, brand and secret scans passed.
 

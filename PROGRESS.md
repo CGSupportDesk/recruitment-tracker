@@ -1467,7 +1467,8 @@ Last verified in this session:
 - Added team-member cards with marked-day progress, pending counts and clear active-state navigation.
 - Added a focused month calendar and persistent approval queue so leads can review a submission without losing context.
 - Preserved one-month navigation, holiday/weekend visibility, leave-remark requirements and the existing approval API workflow.
-- Verification: attendance tests 4/4, full frontend suite 27 files/145 tests, ESLint, production build, brand consistency and tracked-secret scan passed.
+- Added regression coverage for the focused member workspace and visible approval queue.
+- Verification: attendance tests 5/5, full frontend suite baseline now 27 files/146 tests, ESLint, production build, brand consistency and tracked-secret scan passed.
 - GitHub Actions run 124 for the latest main commit completed successfully; the frontend and backend CI jobs both passed their dependency audit, test, lint/build and compile checks.
 - Oracle recovery advanced to a responsive guest and a persistent 2 GB swap file was added to the existing 30 GB boot volume (24 GB was free); this is a no-cost, reversible memory safeguard. DNF repository metadata still overwhelmed the 498 MiB VM during the PostgreSQL/Redis transaction, so package installation stopped with no database, API service or resume data installed. The native installer now skips already-installed RPMs, uses the actual `git-core`/`file-libs` package names and disables unrelated repositories with bounded network retries.
 
