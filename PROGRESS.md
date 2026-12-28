@@ -18,6 +18,8 @@
 
 - Oracle operations recheck: `/srv/truhyre/backups/20261228T024933Z` passed database-dump, resume-archive and freshness verification within the 36-hour limit; the Oracle root volume has 9.1 GB free (70% used). Backup remains same-volume only, so off-host disaster recovery is still the outstanding operational gap.
 
+- Full regression/security gate recheck: `npm audit --audit-level=high` found 0 vulnerabilities; frontend Vitest passed 27 files/144 tests; backend pytest passed 272 tests with one existing pytest-asyncio deprecation warning; ESLint/build, `git diff --check`, tracked-secret scan and brand consistency scan passed. The pre-existing untracked `output/` directory was preserved.
+
 ## 28 December 2026 — login rate-limit false lockout fixed
 
 - Successful staff logins no longer consume a shared source-IP quota.
