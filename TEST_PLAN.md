@@ -240,3 +240,9 @@ These checks are also defined in `.github/workflows/ci.yml` and run on pushes an
 - Focused Work Hub coverage passes 5/5; the full frontend suite passes 179 tests.
 - The live alias was checked in Chromium, Firefox and WebKit; all three report zero console errors and no mobile overflow. The promoted custom-domain bundle matches the local build and Work Hub reports exactly one `main` landmark with the labeled workspace section.
 
+## Current verification snapshot — promoted release continuity
+
+- Live role isolation: 57/57 expected status checks passed across Admin, HR Lead and HR Executive.
+- Live mutation boundary verifier: 27/27 safe invalid-ID/body checks passed without changing production data.
+- Internal, careers and Oracle readiness endpoints returned expected HTTP 200 responses; legacy Vercel API compatibility paths returned the expected HTTP 410; both CORS preflights passed.
+

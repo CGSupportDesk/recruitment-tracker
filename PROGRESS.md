@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — promoted release continuity and authorization recheck
+
+- After the Work Hub release promotion, role isolation passed 57/57 checks and safe mutation-boundary verification passed 27/27 checks for Admin, HR Lead and HR Executive.
+- Hosted continuity returned HTTP 200 for the internal shell, careers shell, Oracle health/readiness and public careers data; retired Vercel API routes remain fail-closed at HTTP 410.
+- Both approved CORS preflights returned HTTP 200 with the matching origin.
+
 ## 28 December 2026 — simplified record notes
 
 - Removed the standalone Communications navigation item and preserved the old route as a safe redirect to Candidates.
