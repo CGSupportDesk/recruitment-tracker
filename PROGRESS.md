@@ -1642,3 +1642,8 @@ Last verified in this session:
 - Added a regression assertion for the dialog and live-log roles; focused tests, lint and production build pass.
 - Added focus-on-open and Escape-to-close behavior for keyboard users, with regression coverage.
 
+### Resume workflow modal accessibility
+
+- Added focus-on-open and Escape-to-close behavior to the protected PDF preview and HR candidate profile editor.
+- Added explicit modal button types and regression coverage for focus and dismissal behavior.
+

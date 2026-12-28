@@ -101,7 +101,9 @@ describe('ResumeDatabasePage HR review workflow', () => {
     expect(screen.getByText('HR review required')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Review Asha Rao profile' }));
     expect(await screen.findByRole('dialog', { name: 'Edit candidate profile' })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Close editor' }));
+    expect(screen.getByRole('button', { name: 'Close editor' })).toHaveFocus();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog', { name: 'Edit candidate profile' })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Retry processing for Asha Rao' }));
     await waitFor(() => expect(api.retryOracleResume).toHaveBeenCalledWith('resume-1'));
@@ -109,10 +111,13 @@ describe('ResumeDatabasePage HR review workflow', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Preview PDF for Asha Rao' }));
     expect(await screen.findByRole('dialog', { name: 'Resume preview' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Close preview' })).toHaveFocus();
     expect(screen.getByText('asha-rao.pdf')).toBeInTheDocument();
     const anchorClick = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
     fireEvent.click(screen.getByRole('button', { name: 'Download resume' }));
     expect(anchorClick).toHaveBeenCalled();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog', { name: 'Resume preview' })).not.toBeInTheDocument();
   });
 
   it('saves edited extracted fields and updates the visible profile', async () => {
