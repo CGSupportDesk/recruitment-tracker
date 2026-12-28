@@ -13,7 +13,8 @@
 
 - Inspected the live PostgreSQL plan for the `engineer` resume search. With the default planner it selected a sequential scan taking 2,841.9 ms; the application’s transaction-local `enable_seqscan = off` guard selected the live GIN index and reduced the database portion to 81.3 ms.
 - Ran 20 authenticated read-only API searches against the live Oracle API after warm-up: all requests succeeded, p50 262.0 ms, p95 338.9 ms and maximum 389.5 ms.
-- No global planner setting was changed because the application-local index guard is already effective and the remaining cold-start latency is attributable to the constrained single-OCPU VM/page cache rather than an incorrect search index.
+- Tuned the live PostgreSQL planner for the constrained VM with reloadable `effective_cache_size = 256MB` and `random_page_cost = 1.1`; readiness stayed healthy and no restart, schema, data, shape or billing change was made.
+- The default `engineer` plan now uses `candidates_search_document_gin` instead of a sequential scan. Three live 10-request samples returned 100% HTTP 200 with p95 values of 495.6 ms, 226.6 ms and 166.0 ms. The first post-idle/cold-start behavior remains tracked separately in B-010.
 
 ## 28 December 2026 — scheduled backup verification
 
