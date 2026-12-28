@@ -6,6 +6,10 @@
 - Hosted continuity returned HTTP 200 for the internal shell, careers shell, Oracle health/readiness and public careers data; retired Vercel API routes remain fail-closed at HTTP 410.
 - Both approved CORS preflights returned HTTP 200 with the matching origin.
 
+## 2026-12-29 — live heading hierarchy audit
+
+- Audited all eleven internal routes in the authenticated production browser: each has exactly one non-empty `h1`, no empty heading elements and no additional hierarchy defect.
+
 ## 28 December 2026 — simplified record notes
 
 - Removed the standalone Communications navigation item and preserved the old route as a safe redirect to Candidates.

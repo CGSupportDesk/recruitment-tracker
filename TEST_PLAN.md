@@ -246,3 +246,7 @@ These checks are also defined in `.github/workflows/ci.yml` and run on pushes an
 - Live mutation boundary verifier: 27/27 safe invalid-ID/body checks passed without changing production data.
 - Internal, careers and Oracle readiness endpoints returned expected HTTP 200 responses; legacy Vercel API compatibility paths returned the expected HTTP 410; both CORS preflights passed.
 
+## Current verification snapshot — heading hierarchy
+
+- The authenticated production heading audit passed on all eleven internal routes: exactly one non-empty `h1` per route and zero empty headings.
+
