@@ -143,6 +143,7 @@
 
 - A fresh 10-request burst against the live Oracle API returned 10/10 HTTP 200 with p50 1,782.8 ms and p95 1,825.1 ms after idle; a single subsequent request completed in 215.0 ms.
 - The result confirms the remaining B-010 gap is concurrent cold-cache/connection contention on the one-OCPU VM. No correctness or index regression was found, and no paid capacity change was made.
+- A live `EXPLAIN ANALYZE` of the same indexed query completed in 21.1 ms with 6,182 shared-buffer hits, separating database execution from the 1.8s end-to-end burst and narrowing the next tuning target to API connection/TLS/pool startup behavior.
 
 ## 2026-12-28 — Recovered compact filename/contact names
 
