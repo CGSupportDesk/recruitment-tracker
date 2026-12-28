@@ -244,6 +244,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
           </div>
         </div>
         <button
+          type="button"
           className="btn-danger mt-6"
           onClick={() => {
             logout();
@@ -332,7 +333,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
               </select>
             </label>
             <div className="md:col-span-2 xl:col-span-4">
-              <button className="btn-primary" disabled={saving}>
+              <button type="submit" className="btn-primary" disabled={saving}>
                 <UserPlus size={16} />
                 {saving ? "Creating user..." : "Create user"}
               </button>
@@ -443,6 +444,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                           <td className="px-3 py-3">
                             <div className="flex gap-2">
                               <button
+                                type="button"
                                 aria-label={`Save changes for ${user.full_name}`}
                                 className="btn-primary px-3 py-2"
                                 disabled={busyUserId === user.id}
@@ -452,6 +454,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                                 Save
                               </button>
                               <button
+                                type="button"
                                 aria-label={`Cancel editing ${user.full_name}`}
                                 className="btn-secondary px-3 py-2"
                                 disabled={busyUserId === user.id}
@@ -482,6 +485,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                                 aria-label={`Username for password change for ${user.full_name}`}
                                 type="text"
                                 className="sr-only"
+                                tabIndex={-1}
                                 name="username"
                                 autoComplete="username"
                                 defaultValue={user.username}
@@ -506,6 +510,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                           <td className="px-3 py-3">
                             <div className="flex flex-wrap gap-2">
                               <button
+                                type="button"
                                 aria-label={`Edit ${user.full_name}`}
                                 className="btn-secondary px-3 py-2"
                                 onClick={() => beginEdit(user)}
@@ -524,6 +529,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                                 Password
                               </button>
                               <button
+                                type="button"
                                 aria-label={`Delete ${user.full_name}`}
                                 className="btn-danger px-3 py-2"
                                 disabled={
