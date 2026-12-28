@@ -1601,3 +1601,10 @@ Last verified in this session:
 - Hosted continuity preflight passed with Oracle enabled: DNS, internal shell, careers shell, public careers data, protected-data rejection, Oracle readiness and Oracle public careers all passed.
 - Regression gates passed: 26 frontend test files / 125 tests, 219 backend tests, lint, production build, brand consistency and tracked-secret scan.
 
+## 2026-12-28 — Authenticated attendance browser QA
+
+- Verified the live Admin session at `/attendance` renders the role-specific approval workspace with three team members, one pending submission, the December calendar, status legend, current-day marker and review queue.
+- Verified the live Admin `/settings` route exposes user creation, role selection, username/password editing and delete controls, while protecting the Admin account from deletion.
+- Verified the attendance page at a 390×844 viewport preserves the viewing-period controls, summary cards, member selector, calendar labels and approval queue without a load error.
+- No approval, user mutation or production data change was performed during this browser pass.
+
