@@ -11,6 +11,7 @@
 
 - GitHub contains the attendance visual rework (`3e76939`) and subsequent documentation/backend fixes, but the current Vercel custom-domain bundle remains the prior production build.
 - An explicit authoritative-scope production promotion was rejected before build with Vercel's free-plan `api-deployments-free-per-day` limit. No paid upgrade or billing change was made; the source remains ready for the next permitted promotion.
+- The release gate also caught non-brand semantic color utilities in the attendance rework; those were replaced with approved truhyre brand/slate tokens and the brand guard now passes across all 60 source files.
 
 ## 28 December 2026 — frontend/live bundle verification after release recheck
 

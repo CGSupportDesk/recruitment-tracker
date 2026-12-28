@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Aligned the attendance status treatments with the shared truhyre brand/slate token system after the release gate caught non-brand semantic utilities; attendance tests, lint, build and brand guard now pass.
 - Fixed a Smart Resume Database data-quality gap: missing, punctuation-only or otherwise unusable extracted names are now always surfaced as requiring HR review, while the original stored data and resume linkage remain unchanged; deployed to Oracle as `0867575`.
 
 - Added a role-gated “Reprocess review batch” action to Smart Resume Database for Admin/HR Lead users, bounded to 25 resumes per request and covered by UI/API tests; frontend now passes 140 tests.
