@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 28 December 2026 — login rate-limit false lockout fixed
+
+- Successful staff logins no longer consume a shared source-IP quota.
+- Failed credentials are throttled per normalized username and source address, preserving brute-force protection without locking out other staff on the same network.
+- Rate-limited responses include `Retry-After`; the Oracle rollout of commit `a525b4d` passed readiness.
+- Live login verification returned HTTP 200 for `kris` (HR Executive), `sach` (HR Lead) and `sarath` (HR Lead).
+
 ## 28 December 2026 — Oracle login routing fix promoted and verified
 
 - Vercel promoted the latest `main` build successfully after the earlier free-plan queue delay.
