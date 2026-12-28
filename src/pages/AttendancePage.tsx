@@ -58,10 +58,10 @@ function statusShort(status?: string) {
 }
 
 function statusTone(status?: string) {
-  if (status === 'Present') return 'bg-emerald-500';
+  if (status === 'Present') return 'bg-brand-500';
   if (status === 'Absent') return 'bg-slate-500';
-  if (status === 'Leave') return 'bg-amber-500';
-  if (status?.startsWith('Half day')) return 'bg-violet-500';
+  if (status === 'Leave') return 'bg-brand-400';
+  if (status?.startsWith('Half day')) return 'bg-brand-300';
   return 'bg-slate-300';
 }
 
@@ -106,11 +106,11 @@ function MonthToolbar({ year, month, countLabel }: { year: number; month: number
 
 function StatusChoices({ value, onChange }: { value: AttendanceStatus; onChange: (value: AttendanceStatus) => void }) {
   const choices: Array<{ value: AttendanceStatus; label: string; tone: string }> = [
-    { value: 'Present', label: 'Present', tone: 'border-emerald-200 bg-emerald-50 text-emerald-800' },
+    { value: 'Present', label: 'Present', tone: 'border-brand-200 bg-brand-50 text-brand-800' },
     { value: 'Absent', label: 'Absent', tone: 'border-slate-200 bg-slate-100 text-slate-700' },
-    { value: 'Half day - first half', label: '1st half', tone: 'border-violet-200 bg-violet-50 text-violet-800' },
-    { value: 'Half day - second half', label: '2nd half', tone: 'border-indigo-200 bg-indigo-50 text-indigo-800' },
-    { value: 'Leave', label: 'Leave', tone: 'border-amber-200 bg-amber-50 text-amber-800' },
+    { value: 'Half day - first half', label: '1st half', tone: 'border-brand-300 bg-brand-100 text-brand-900' },
+    { value: 'Half day - second half', label: '2nd half', tone: 'border-brand-200 bg-brand-50 text-brand-700' },
+    { value: 'Leave', label: 'Leave', tone: 'border-brand-300 bg-brand-100 text-brand-800' },
   ];
   return <div className="grid grid-cols-2 gap-2 sm:grid-cols-5" role="group" aria-label="Attendance status choices">{choices.map((choice) => <button key={choice.value} type="button" aria-pressed={value === choice.value} onClick={() => onChange(choice.value)} className={`rounded-xl border px-2 py-2.5 text-xs font-semibold transition hover:-translate-y-0.5 hover:shadow-sm ${choice.tone} ${value === choice.value ? 'ring-2 ring-brand-500 ring-offset-2' : 'opacity-70 hover:opacity-100'}`}>{choice.label}</button>)}</div>;
 }
