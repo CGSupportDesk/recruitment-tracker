@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — post-name-safety hosted release check
+
+- Hosted continuity preflight passed after the Oracle candidate-name serialization deployment: DNS resolved, internal/careers shells returned 200, retired routes returned 410, protected Oracle search returned 401, Oracle provider was `oracle`, readiness was 200 and 27 public roles were returned.
+- GitHub reports the Vercel check for commit `490a77b` as successful; no quota or billing change was required.
+
 ## 28 December 2026 — protected Smart Resume Database identity display
 
 - Fixed a live data-quality defect where legacy extracted values such as phone numbers, section headings and private-use icon text could appear as candidate names.
