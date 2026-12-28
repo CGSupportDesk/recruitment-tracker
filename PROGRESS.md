@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — live role and keyboard QA recheck
+
+- `infra/verify-role-isolation.ps1` passed all 21 Admin, HR Lead and HR Executive assertions against Oracle: authentication, admin-only surfaces, attendance review, candidate search and presence permissions all returned expected status codes.
+- Live Playwright keyboard smoke reached the authenticated skip link first and Team chat second on `/attendance`; no browser errors or warnings were reported.
+
 ## 28 December 2026 — attendance UX and cutover guard release
 
 - Commit `eb36103` pushed to `main`; Vercel automatically promoted deployment `dpl_95zah4SnCD3EySHAoRxQQrB1JWmU` to `truhyre.theclosinggap.net`.
