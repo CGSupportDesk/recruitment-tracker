@@ -1722,3 +1722,9 @@ Last verified in this session:
 - Local development remains available without the migration exception.
 - Verification: `server/_shared.test.ts` 3/3, ESLint and production build passed.
 
+### Current production verification
+
+- Vercel automatically promoted the current Git-connected release to Production after the free deployment quota recovered.
+- `infra/verify-live-bundle.ps1` passed with an exact local/live JavaScript bundle hash match.
+- Hosted continuity passed with internal and careers shells at 200, legacy Vercel API routes at 410, Oracle provider/readiness at 200, 27 public roles and both approved CORS origins.
+

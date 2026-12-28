@@ -922,3 +922,9 @@
 - Added regression coverage for local, preview-blocked and explicit-exception behavior.
 - Verification: focused guard tests 3/3, lint and production build passed.
 
+### 2026-12-28 — Production release verification
+
+- Vercel automatically promoted the current Git-connected build to Production after the quota window recovered.
+- The live `truhyre.theclosinggap.net` bundle exactly matches the current local build (`assets/index-DTYEG_dw.js`).
+- Hosted continuity passed: internal shell 200, retired Vercel API paths 410, Oracle health/readiness 200, 27 public career roles and approved CORS origins verified.
+
