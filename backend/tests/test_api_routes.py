@@ -57,6 +57,7 @@ def test_profile_response_hides_legacy_identity_artifact():
     response = profile_response(candidate)
 
     assert response.full_name is None
+    assert response.extraction_review_required is True
 
 
 def test_health_is_public_and_identifies_oracle_service():

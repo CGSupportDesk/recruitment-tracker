@@ -171,6 +171,10 @@ def profile_response(candidate: Candidate) -> CandidateProfileResponse:
     response = CandidateProfileResponse.model_validate(candidate)
     if not is_displayable_candidate_name(response.full_name):
         response.full_name = None
+        # A legacy or incomplete extraction can be hidden from identity fields
+        # without being flagged in the stored row. Never present that profile
+        # as clean: HR must review it before relying on the extracted data.
+        response.extraction_review_required = True
     resume = candidate.resumes[0] if candidate.resumes else None
     response.resume_id = resume.id if resume else None
     response.resume_filename = resume.original_filename if resume else None
