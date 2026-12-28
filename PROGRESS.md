@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 28 December 2026 — attendance accessibility and hosted continuity recheck
+
+- Fixed the executive attendance calendar's `aria-labelledby` target so assistive technology announces the visible `Your attendance` heading; added regression coverage in commit `f1afaec`.
+- Focused attendance tests: 10 passed; lint and production build passed.
+- `infra/verify-hosted-continuity.ps1 -CheckOracle` passed: internal and careers shells 200, retired legacy routes 410, protected candidate search 401, Oracle health/readiness/careers 200, 27 public roles and both approved CORS origins.
+- Read-only Oracle snapshot: 5,591 candidates, 5,547 resumes, 28 roles, 7 clients, 44 applications and 7,394 audit events. Local Neon parity remains unverified because the checkout contains a redacted production URL; no database writes were made.
+
 ## 28 December 2026 — live HR Lead attendance smoke
 
 - Logged into the live internal app as `sach` without changing data; the HR Lead view showed `Attendance approvals`, team-member review, calendar and `Approval queue` controls.

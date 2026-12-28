@@ -1,5 +1,10 @@
 # Changelog
 
+## 28 December 2026 — attendance accessibility and continuity QA
+
+- Corrected the executive attendance calendar's accessible heading relationship and added a regression assertion.
+- Revalidated hosted continuity across Vercel, Hostinger careers and Oracle: all required shell, readiness, legacy-retirement, auth-boundary and CORS checks passed.
+
 ## 28 December 2026 — attendance UX and cutover guard release
 
 - Refined the attendance page with a branded hero, clearer period controls, stronger calendar hierarchy and a prioritized daily action/review panel.
