@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — careers form regression coverage expanded
+
+- Added public careers tests for missing-resume rejection and location filtering while preserving the selected application role.
+- Full frontend suite now passes 137 tests across 27 files; focused careers tests pass 6/6, with lint, production build and brand guard passing.
+
 ## 28 December 2026 — public careers contract recheck
 
 - Direct HTTPS recheck returned the careers host with HTTP 200 and all expected security headers: HSTS, CSP restricted to the approved Oracle API, `nosniff`, `DENY`, strict referrer policy and a restrictive permissions policy.

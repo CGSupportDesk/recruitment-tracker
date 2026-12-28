@@ -100,4 +100,32 @@ describe('CareersPage', () => {
     expect(screen.getByText('Data Analyst')).toBeInTheDocument();
     expect((screen.getByLabelText('Role') as HTMLSelectElement).value).toBe('role-1');
   });
+
+  it('requires a resume before starting an upload', async () => {
+    mocks.fetchCareerRoles.mockResolvedValue({ roles: [role] });
+    render(<CareersPage />);
+
+    await screen.findByText('Recruiter');
+    fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Candidate One' } });
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'candidate@example.test' } });
+    fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '+1 555 0100' } });
+    fireEvent.submit(screen.getByRole('button', { name: 'Submit application' }).closest('form')!);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Please attach your resume.');
+    expect(mocks.uploadResume).not.toHaveBeenCalled();
+    expect(mocks.submitCareerApplication).not.toHaveBeenCalled();
+  });
+
+  it('filters roles by location while retaining the application role selection', async () => {
+    const secondRole = { ...role, id: 'role-2', job_title: 'Data Analyst', job_location: 'Kochi' };
+    mocks.fetchCareerRoles.mockResolvedValue({ roles: [role, secondRole] });
+    render(<CareersPage />);
+
+    expect(await screen.findByText('Recruiter')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Filter roles by location'), { target: { value: 'Kochi' } });
+
+    expect(screen.queryByText('Recruiter')).not.toBeInTheDocument();
+    expect(screen.getByText('Data Analyst')).toBeInTheDocument();
+    expect((screen.getByLabelText('Role') as HTMLSelectElement).value).toBe('role-1');
+  });
 });
