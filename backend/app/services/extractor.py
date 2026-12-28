@@ -153,6 +153,7 @@ def _infer_name_from_text(text: str) -> str | None:
         r'(?im)^\s*(?:resume|curriculum[ \t]+vitae)[ \t]*$\r?\n\s*(?:(?:mr|mrs|ms)\.?[ \t]+)?([^\n|]+)',
         r'(?im)^\s*([A-Za-z][A-Za-z.\'-]*(?:[ \t]+[A-Za-z][A-Za-z.\'-]*){1,4})(?=\([A-Za-z])',
         r'(?im)^\s*([A-Za-z][A-Za-z.\'-]*(?:[ \t]+[A-Za-z][A-Za-z.\'-]*){1,4})[ \t]+(?=(?:mobile|phone|email|e-mail|contact\b|\+?\d|\(|[A-Za-z0-9._%+-]+@))',
+        r'(?i)(?:^|[\s,])([A-Z][A-Z.\'-]*(?:\s+[A-Z][A-Z.\'-]*){1,3})\s+(?=[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})',
         r'(?im)^\s*(?:resume|curriculum[ \t]+vitae)[ \t]+(?:(?:mr|mrs|ms)\.?[ \t]+)?([A-Za-z][A-Za-z.\'-]*(?:[ \t]+[A-Za-z][A-Za-z.\'-]*){0,4})(?=[ \t]*(?:[,|.]|\d|contact\b|phone\b|email\b|mobile\b|summary\b|objective\b|$))',
     )
     for pattern in explicit_patterns:

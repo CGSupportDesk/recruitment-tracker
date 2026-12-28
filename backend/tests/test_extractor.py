@@ -110,6 +110,12 @@ def test_build_profile_handles_name_and_contact_or_email_lines():
     assert title_delimited.full_name == 'Balakrishna Gajula'
 
 
+def test_build_profile_recovers_uppercase_name_before_email():
+    profile = build_profile('@ O , ASWATHY HARIKUMAR aswathybamblam2000@gmail.com 9037109052')
+
+    assert profile.full_name == 'ASWATHY HARIKUMAR'
+
+
 def test_build_profile_extracts_common_section_heading_values():
     profile = build_profile('Jane Doe\nSKILLS\nPython\nFastAPI\nEDUCATION\nB.Tech Computer Science\nEXPERIENCE\n8 years experience')
 
