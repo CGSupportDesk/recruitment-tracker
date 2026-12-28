@@ -13,6 +13,12 @@
 - An explicit authoritative-scope production promotion was rejected before build with Vercel's free-plan `api-deployments-free-per-day` limit. No paid upgrade or billing change was made; the source remains ready for the next permitted promotion.
 - The release gate also caught non-brand semantic color utilities in the attendance rework; those were replaced with approved truhyre brand/slate tokens and the brand guard now passes across all 60 source files.
 
+## 28 December 2026 — Oracle staff parity recheck
+
+- Live Oracle `/api/users` now returns the four active identities: `admin`, `kris`, `sach` and `sarath`, with the requested Admin, HR Executive and HR Lead roles.
+- Read-only login verification returned HTTP 200 for all four accounts. Credentials were not printed, changed or persisted in logs.
+- Staff identity parity is resolved; the remaining source-of-truth cutover work is limited to broader legacy data retirement under B-001.
+
 ## 28 December 2026 — frontend/live bundle verification after release recheck
 
 - The authoritative Vercel project is now accessible through the authenticated CLI (`cgs-upport-desk-s-projects/recruitment-tracker`); the earlier repository-scope blocker is resolved.

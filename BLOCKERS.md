@@ -110,14 +110,14 @@
 - Admin bootstrap evidence: the new Oracle database had zero staff rows. The explicitly requested `admin` account was inserted with a bcrypt hash, and public login plus authenticated `/api/auth/me` and protected clients access now succeed. Full Neon-to-Oracle staff/data parity migration is still outstanding.
 - Latest deployment evidence (25 Dec 2026): the guarded systemd rollout fast-forwarded Oracle to `c9bd953`; migrations were already current, both services restarted successfully, public `/api/health` returned `provider: oracle`, and the hosted continuity preflight passed with Oracle readiness enabled.
 
-### B-004 — Oracle identity migration is incomplete
+### B-004 — Oracle identity migration is complete
 
 - Severity: High for Oracle internal-app cutover
-- Status: IN PROGRESS pending controlled cutover
-- Evidence (read-only recheck, 25 Dec 2026): the legacy Vercel user API reports four staff identities (`admin`, `exec`, `lead`, `sarath`), while Oracle contains only the explicitly bootstrapped `admin` account. The legacy API does not expose password hashes, and no password reset or credential change was performed implicitly.
-- Attempted: added Oracle username/password login, `/api/auth/me`, admin CRUD and duplicate/last-admin safeguards.
-- Fresh operator check (25 Dec 2026): Vercel CLI production environment pull redacted the 19 secret values, so it cannot provide the legacy database URL for an unattended hash migration. The preflight remains safe and ready for an operator-supplied `SOURCE_DATABASE_URL` and `TARGET_DATABASE_URL`.
-- Next action: migrate the existing password hashes through a protected database-level procedure if available, or have Admin recreate the three non-admin accounts with chosen passwords; then switch the internal app/API contract as one tested cutover.
+- Status: RESOLVED — current Oracle staff registry verified
+- Evidence (live Oracle recheck, 28 Dec 2026): `/api/users` returns the four intended identities (`admin`, `kris`, `sach`, `sarath`) with roles Admin, HR Executive and HR Lead; protected login returned HTTP 200 for all four accounts. No password values were logged or changed during verification.
+- Attempted: added Oracle username/password login, `/api/auth/me`, Admin CRUD, duplicate/last-admin safeguards and recreated the three non-admin accounts through the approved Admin workflow.
+- Impact: the Oracle staff registry now has the required identity and role parity for the active user set. Historical legacy identities remain a separate cutover/data-retirement concern under B-001, not an unresolved Oracle account-creation blocker.
+- Next action: retain live role-isolation checks and complete the broader controlled Neon retirement under B-001.
 
 ### B-005 — GitHub repository publication
 
