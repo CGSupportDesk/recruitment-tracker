@@ -628,13 +628,14 @@ def test_admin_password_reset_revokes_existing_staff_tokens():
         response = TestClient(app).patch(
             f'/api/users/{user_id}',
             headers={'Authorization': f'Bearer {token("admin")}'},
-            json={'password': 'new-password'},
+            json={'password': '1234'},
         )
     finally:
         app.dependency_overrides[get_db] = no_database
 
     assert response.status_code == 200
     assert user.session_version == 2
+    assert user.password_hash != 'old-hash'
 
 
 def test_admin_can_edit_user_identity_role_and_password():

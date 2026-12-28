@@ -35,6 +35,11 @@
 - Added an App-level regression test proving the retired standalone `/communications` route redirects into the Candidates workflow, where communication notes are embedded with candidate/client details.
 - Focused App tests passed 8/8 and the full frontend suite passed 185/185.
 
+## 2026-12-29 — Admin four-character password regression
+
+- The password-reset regression now explicitly exercises a four-character password, verifies the update succeeds and confirms the stored value is hashed rather than retained as the old hash.
+- Focused backend test passed and the full backend suite remains green at 286 passed.
+
 ## 2026-12-29 — live Admin user-management UI smoke
 
 - Production Settings opened as Admin and visibly exposed user creation, identity edit, per-user password controls and delete controls for the three non-admin accounts.
