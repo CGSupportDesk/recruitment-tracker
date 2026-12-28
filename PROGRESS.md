@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — executive submission-scope coverage
+
+- Added a backend regression for the HR Executive client-submission list with an assigned submission; both candidate visibility and assigned-role predicates are asserted before results are returned.
+- Full backend verification passed: 299 tests, with only the existing `pytest-asyncio` deprecation warning.
+
 ## 2026-12-29 — executive candidate-update denial coverage
 
 - Added the negative regression for HR Executive candidate updates: an unassigned profile returns 404 before mutation or audit work, while assigned updates remain covered.

@@ -3,7 +3,7 @@
 ## Current release verification — 29 December 2026
 
 - Frontend regression: 32 test files / 203 tests passed, including Roles workflow coverage, role-specific navigation and shared status/aging badge behavior.
-- Backend regression: 298 tests passed with one existing `pytest-asyncio` deprecation warning.
+- Backend regression: 299 tests passed with one existing `pytest-asyncio` deprecation warning.
 - ESLint, TypeScript/Vite production build, brand consistency and tracked-secret scans passed.
 - Live runtime checks passed: internal portal, careers portal, Oracle `/health` and Oracle `/ready` returned HTTP 200; readiness reported database, migrations, Redis and resume storage `ok`.
 - GitHub `truhyre-ci` run 871 and the hosted smoke run for commit `98d07b3` completed successfully.
@@ -15,6 +15,7 @@
 - Candidate history coverage is verified for an assigned HR Executive profile, including visibility gating and bounded event retrieval.
 - Candidate profile update coverage is verified for an assigned HR Executive profile, including the same visibility predicate before mutation and audit/event persistence hooks.
 - The negative candidate-update case is verified: an unassigned profile is hidden with 404 before any mutation path is reached.
+- Client-submission list coverage is verified for an assigned HR Executive submission, including candidate and assigned-role scope predicates.
 
 The entries below are historical verification snapshots retained for traceability.
 

@@ -719,6 +719,52 @@ def test_executive_candidate_update_hides_an_unassigned_profile():
     assert error.value.detail == 'Candidate not found.'
 
 
+def test_executive_submission_list_returns_assigned_submission_with_scope_predicates():
+    from backend.app.main import list_client_submissions
+    from backend.app.models import ClientSubmission
+
+    candidate_id = UUID('00000000-0000-0000-0000-000000000085')
+    role_id = UUID('00000000-0000-0000-0000-000000000086')
+    submission = ClientSubmission(
+        id=UUID('00000000-0000-0000-0000-000000000087'),
+        candidate_id=candidate_id,
+        role_id=role_id,
+        client_id=UUID('00000000-0000-0000-0000-000000000088'),
+        candidate_summary='Assigned submission',
+        response_status='Awaiting response',
+        submitted_at=datetime.now(timezone.utc),
+    )
+    statements = []
+
+    class ScalarResult:
+        def scalars(self):
+            return self
+
+        def all(self):
+            return [submission]
+
+    class ScopedSession:
+        async def scalar(self, statement):
+            statements.append(str(statement))
+            return 1
+
+        async def execute(self, statement):
+            statements.append(str(statement))
+            return ScalarResult()
+
+    result = asyncio.run(list_client_submissions(
+        page=1,
+        page_size=10,
+        claims={'id': '00000000-0000-0000-0000-000000000089', 'role': 'hr_executive'},
+        db=ScopedSession(),
+    ))
+
+    assert result['total'] == 1
+    assert result['submissions'][0]['candidate_summary'] == 'Assigned submission'
+    assert any('owner_id' in statement and 'applications.assigned_to' in statement for statement in statements)
+    assert any('roles.id IN' in statement for statement in statements)
+
+
 def test_application_queue_default_path_uses_bounded_limit():
     from backend.app.main import list_applications
 
