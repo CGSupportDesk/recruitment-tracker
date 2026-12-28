@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Fixed the bounded bulk-resume loader to scan nested folders and added regression coverage; backend tests now pass 263 tests. Revalidated the local archive in validation-only mode with 5,549 unique supported files and no upload.
 - Centralized Briefcase neutral surfaces, muted text and toggle colors into the shared truhyre visual-token system so the integrated module no longer carries local palette values.
 - Hardened the brand-consistency guard so new raw hex colors in Briefcase styles fail validation instead of silently diverging from the shared palette.
 - Pushed the visual-token refactor as `0badc81`; Vercel's free-plan daily deployment quota currently prevents promotion, with no billing or production-data change.

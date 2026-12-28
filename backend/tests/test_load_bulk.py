@@ -14,6 +14,14 @@ def test_collect_files_limits_input_to_supported_resume_types(tmp_path):
     assert [path.name for path in collect_files(tmp_path)] == ['candidate.docx', 'candidate.pdf']
 
 
+def test_collect_files_scans_nested_resume_folders(tmp_path):
+    nested = tmp_path / 'resume archive'
+    nested.mkdir()
+    (nested / 'candidate.pdf').write_bytes(b'pdf')
+
+    assert [path.name for path in collect_files(tmp_path)] == ['candidate.pdf']
+
+
 def test_collect_files_rejects_more_than_the_bounded_batch(tmp_path):
     for index in range(3):
         (tmp_path / f'candidate-{index}.pdf').write_bytes(b'pdf')

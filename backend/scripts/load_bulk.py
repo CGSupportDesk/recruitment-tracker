@@ -21,7 +21,7 @@ MAX_TOTAL_BYTES = 250 * 1024 * 1024
 def collect_files(directory: Path, max_files: int = MAX_FILES, max_total_bytes: int = MAX_TOTAL_BYTES) -> list[Path]:
     if not directory.is_dir():
         raise ValueError(f'Bulk resume directory does not exist: {directory}')
-    files = sorted(path for path in directory.iterdir() if path.is_file() and path.suffix.lower() in ALLOWED_EXTENSIONS)
+    files = sorted(path for path in directory.rglob('*') if path.is_file() and path.suffix.lower() in ALLOWED_EXTENSIONS)
     if not files:
         raise ValueError('Bulk resume directory contains no PDF or DOCX files.')
     if len(files) > max_files:

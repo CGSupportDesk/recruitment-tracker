@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — nested bulk-resume validation fixed
+
+- Updated the bounded staging bulk loader to scan nested resume folders, matching the production archive importer and preventing a nested archive root from being reported as empty.
+- Added a regression test for nested folders; the full backend suite now passes 263 tests, with only the existing `pytest-asyncio` deprecation warning.
+- Revalidated the supplied archive in dry-run mode: 5,641 source files, 5,549 unique supported PDF/DOCX files, 92 exact duplicates, approximately 1.53 GB, and zero uploads.
+
 ## 28 December 2026 — centralized Briefcase visual tokens
 
 - Replaced Briefcase-local neutral surface and text colors with shared truhyre CSS tokens, including panel, muted, note-surface and toggle colors; its existing red brand gradients and Lucide icon treatment remain unchanged.
