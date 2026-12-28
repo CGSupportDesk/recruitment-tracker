@@ -193,6 +193,14 @@ def build_profile(text: str, source_filename: str | None = None) -> ExtractedPro
         warnings.append('Full name could not be confidently identified.')
     if not email: warnings.append('Email could not be confidently identified.')
     if not phone: warnings.append('Phone number could not be confidently identified.')
+    filename_hint = source_filename or ''
+    text_hint = text[:4000]
+    is_job_description = bool(
+        re.search(r'(?i)(?:^|[\s_\-])(?:job\s+description|job\s+spec|jd)(?:$|[\s_\-.])', filename_hint)
+        or re.search(r'(?im)^\s*(?:job\s+description|job\s+specification)\s*[:\-]?\s*$', text_hint)
+    )
+    if is_job_description:
+        warnings.append('Document may be a job description rather than a candidate resume; HR review is required.')
     return ExtractedProfile(
         full_name=name,
         email=email.lower() if email else None,

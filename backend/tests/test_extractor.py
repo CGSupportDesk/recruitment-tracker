@@ -175,6 +175,12 @@ def test_build_profile_accepts_numeric_prefixed_single_name_after_resume_marker(
     assert any('inferred from resume filename' in warning for warning in profile.warnings)
 
 
+def test_build_profile_flags_explicit_job_description_documents_for_review():
+    profile = build_profile('Job Description\nSenior Network Engineer\nRequired skills: Python', 'network-role-JD.pdf')
+
+    assert any('job description' in warning.lower() for warning in profile.warnings)
+
+
 def test_build_profile_extracts_name_before_resume_filename_title_suffix():
     profile = build_profile('Resume\nPython developer', 'Resume - Mohankumar - Automation and Manual Test Engineer.pdf')
 
