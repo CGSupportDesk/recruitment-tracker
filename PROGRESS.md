@@ -6,6 +6,12 @@
 - Added compact contact-note capture to selected client details and the candidate history view, keeping communication context alongside the relevant record.
 - Verification: focused notes/client/candidate tests passed (17 tests); full frontend suite passed (30 files / 180 tests).
 
+## 28 December 2026 — resume database live recheck
+
+- Oracle candidate search returned live records for role/name, skill and minimum-experience filters; authenticated PDF content preview returned HTTP 200 for a stored resume.
+- Removed the unused standalone Communications page and retained the smaller record-details notes workflow as the single user-facing implementation.
+- Verification: focused frontend regression passed (4 files / 26 tests); production build and lint passed.
+
 ## 28 December 2026 — shared UI/UX design system pass
 
 - Refined the shared shell, sidebar, mobile navigation, fields, buttons, cards, focus states and semantic accent palette so every module inherits the same premium interaction language.
