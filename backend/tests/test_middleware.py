@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi import Response
 from fastapi.testclient import TestClient
 
-from backend.app.middleware import JsonCompressionMiddleware
+from backend.app.middleware import JsonCompressionMiddleware, accepts_gzip
 
 
 def _app() -> FastAPI:
@@ -46,3 +46,16 @@ def test_compression_merges_accept_encoding_into_existing_vary_header():
     response = TestClient(_app()).get('/varied-json', headers={'Accept-Encoding': 'gzip'})
 
     assert response.headers['vary'] == 'Origin, Accept-Encoding'
+
+
+def test_gzip_quality_zero_is_respected():
+    response = TestClient(_app()).get('/json', headers={'Accept-Encoding': 'gzip;q=0'})
+
+    assert response.status_code == 200
+    assert 'content-encoding' not in response.headers
+
+
+def test_accepts_gzip_parses_quality_and_wildcard_values():
+    assert accepts_gzip('br, gzip;q=0.5') is True
+    assert accepts_gzip('gzip;q=0') is False
+    assert accepts_gzip('*;q=0.8') is True

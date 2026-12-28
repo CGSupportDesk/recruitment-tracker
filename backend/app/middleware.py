@@ -6,6 +6,27 @@ from collections.abc import Awaitable, Callable
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 
+def accepts_gzip(header: str) -> bool:
+    """Return whether the client explicitly permits gzip content encoding."""
+    wildcard_quality: float | None = None
+    for item in header.split(','):
+        parts = [part.strip() for part in item.split(';')]
+        coding = parts[0].lower()
+        quality = 1.0
+        for parameter in parts[1:]:
+            name, separator, value = parameter.partition('=')
+            if separator and name.strip().lower() == 'q':
+                try:
+                    quality = float(value.strip())
+                except ValueError:
+                    quality = 0.0
+        if coding == 'gzip':
+            return quality > 0
+        if coding == '*':
+            wildcard_quality = quality
+    return bool(wildcard_quality and wildcard_quality > 0)
+
+
 class JsonCompressionMiddleware:
     """Compress sufficiently large JSON responses without touching resume files.
 
@@ -29,7 +50,7 @@ class JsonCompressionMiddleware:
             (value.decode('latin-1') for key, value in scope.get('headers', []) if key.lower() == b'accept-encoding'),
             '',
         ).lower()
-        if 'gzip' not in accept_encoding:
+        if not accepts_gzip(accept_encoding):
             await self.app(scope, receive, send)
             return
 
