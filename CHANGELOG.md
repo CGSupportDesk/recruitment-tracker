@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Improved the HR Lead attendance queue with direct approve/return actions, reducing the common review flow to one click while retaining the detailed calendar review.
+- Reordered the HR Lead attendance workspace so pending approvals are surfaced beside the team selector before the monthly calendar.
 
 ## 28 December 2026 — login cooldown UX
 

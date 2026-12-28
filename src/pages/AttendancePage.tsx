@@ -250,6 +250,7 @@ function Lead({ year, month, setYear, setMonth }: { year: number; month: number;
       <StatCard icon={CalendarCheck} label="Present" value={present} detail="team days recorded" tone="ink" />
     </div>
 
+    <div className="attendance-lead-overview">
     <section className="attendance-member-switcher attendance-team-roster glass-panel p-4 sm:p-5" aria-labelledby="team-selector-heading">
       <div className="attendance-team-roster-header flex flex-col gap-1">
         <p className="eyebrow">Monthly review workspace</p>
@@ -277,6 +278,7 @@ function Lead({ year, month, setYear, setMonth }: { year: number; month: number;
         </div>
         <div className="border-t border-slate-100 px-5 py-4"><p className="flex items-start gap-2 text-xs leading-5 text-slate-500"><Info className="mt-0.5 shrink-0 text-brand-600" size={14} />Leave remarks are mandatory. Weekends and {year} holidays remain visible for planning.</p></div>
       </aside>
+    </div>
     </div>
   </PageFrame>;
 }

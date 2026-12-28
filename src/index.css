@@ -340,6 +340,14 @@ textarea {
 .attendance-queue { overflow: hidden; }
 .attendance-queue > div:first-child { padding: 1.25rem 1.25rem 1.15rem; }
 .attendance-queue .max-h-\[420px\] { max-height: 480px; }
+.attendance-lead-overview { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 1.25rem; }
+.attendance-lead-overview > .attendance-team-roster { grid-column: 1; grid-row: 1; }
+.attendance-lead-overview > .attendance-lead-layout { display: contents !important; }
+.attendance-lead-overview .attendance-calendar-panel { order: 3; flex: 1 1 100%; }
+.attendance-lead-overview .attendance-queue { order: 2; flex: 0 0 340px; }
+@media (min-width: 1024px) {
+  .attendance-lead-overview > .attendance-team-roster { flex: 1 1 calc(100% - 360px); min-width: 0; }
+}
 
 @media (max-width: 1023px) {
   .attendance-hero > div:first-child { min-height: 0; }
@@ -358,6 +366,9 @@ textarea {
   .attendance-checkin-card,
   .attendance-member-switcher,
   .attendance-queue { border-radius: 1rem; }
+  .attendance-lead-overview .attendance-queue { order: 1; flex-basis: 100%; }
+  .attendance-lead-overview > .attendance-team-roster { order: 2; flex-basis: 100%; }
+  .attendance-lead-overview .attendance-calendar-panel { order: 3; }
   .attendance-day { min-height: 5rem !important; }
   .attendance-day .text-\[9px\] { font-size: 8px; }
 }

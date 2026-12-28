@@ -4,6 +4,7 @@
 
 - HR Leads can now approve or return a pending executive attendance submission directly from the queue, without opening the calendar first.
 - The detailed selected-submission review remains available for remarks and context; focused attendance coverage is now 14 tests.
+- Reordered the lead workspace so the approval queue shares the first review row with the team selector; the monthly calendar is now the deeper review surface below it.
 
 ## 28 December 2026 — Oracle backup freshness recheck
 
