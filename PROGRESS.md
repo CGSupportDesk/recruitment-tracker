@@ -2067,4 +2067,5 @@ Last verified in this session:
 - Production dependency audit passed: `npm audit --omit=dev` reports zero advisories, and `pip-audit` reports no known vulnerabilities for `backend/requirements.txt`. No dependency or lockfile changes were needed.
 - Expanded the read-safe live mutation verifier with duplicate-username creation, missing-user deletion and self-delete safeguards. Live result: 87/87 assertions passed (29 checks each for Admin, HR Lead and HR Executive); no production records were created or changed.
 - Improved dashboard chart readability by adding visible monthly totals for Roles, Candidates and Filled alongside the existing line-point, pie and bar labels. Dashboard chart coverage passed, and the full frontend suite remains 29 files/182 tests.
+- Git-connected Vercel deployment `recruitment-tracker-kafy2ayz1-cgs-upport-desk-s-projects.vercel.app` reached Ready/Current; the custom domain serves the exact chart bundle `assets/index-By8TguV0.js` with matching SHA-256 `96ceec4a2fe18d834b380c75c1e7c6633861cdb704939e24179822d788e98ac3`.
 
