@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — simplified record notes
+
+- Removed the standalone Communications navigation item and preserved the old route as a safe redirect to Candidates.
+- Added compact contact-note capture to selected client details and the candidate history view, keeping communication context alongside the relevant record.
+- Verification: focused notes/client/candidate tests passed (17 tests); full frontend suite passed (30 files / 180 tests).
+
 ## 28 December 2026 — shared UI/UX design system pass
 
 - Refined the shared shell, sidebar, mobile navigation, fields, buttons, cards, focus states and semantic accent palette so every module inherits the same premium interaction language.

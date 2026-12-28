@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Removed the standalone Communications module from navigation and redirected its legacy route to Candidates.
+- Merged lightweight contact notes into candidate history and selected client details so recruiters can record a call, WhatsApp, email, meeting or general note without leaving the record.
 - Introduced a shared UI/UX design pass across the application shell and core controls with accessible complementary accents, consistent sizing, stronger focus states and responsive navigation.
 - Improved the HR Lead attendance queue with direct approve/return actions, reducing the common review flow to one click while retaining the detailed calendar review.
 - Reordered the HR Lead attendance workspace so pending approvals are surfaced beside the team selector before the monthly calendar.

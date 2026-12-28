@@ -9,6 +9,7 @@ import {
   Search,
 } from "lucide-react";
 import { Modal } from "../components/Modal";
+import { CommunicationNotes } from "../components/CommunicationNotes";
 import {
   fetchOracleApplications,
   fetchOracleCandidateHistory,
@@ -537,6 +538,7 @@ export function CandidatesPage({
               </article>
             ))}
           </div>
+          {historyCandidate && <div className="mt-5 border-t border-slate-100 pt-5"><CommunicationNotes candidateId={historyCandidate.candidate_entity_id || historyCandidate.id} title="Candidate notes" compact /></div>}
         </div>
       </Modal>
     </div>

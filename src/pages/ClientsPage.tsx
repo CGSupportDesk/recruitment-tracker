@@ -3,6 +3,7 @@ import { BriefcaseBusiness, Edit3, Plus, Search, Trash2 } from 'lucide-react';
 import { Badge } from '../components/Badge';
 import { ClientForm, RoleForm } from '../components/Forms';
 import { Modal } from '../components/Modal';
+import { CommunicationNotes } from '../components/CommunicationNotes';
 import { formatDate, statsForClient } from '../lib/domain';
 import type { CandidateSubmission, Client, Role } from '../types/recruitment';
 
@@ -189,6 +190,9 @@ export function ClientsPage({ clients, roles, candidates, actions }: ClientsPage
               <BriefcaseBusiness size={16} />
               Add Role
             </button>
+            <div className="mt-5 border-t border-slate-100 pt-5">
+              <CommunicationNotes clientId={activeClient.id} title="Client notes" />
+            </div>
             <div className="mt-5 space-y-3">
               {clientRoles.map((role) => (
                 <div key={role.id} className="rounded-lg border border-slate-100 p-3">
