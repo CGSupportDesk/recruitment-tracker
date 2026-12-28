@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — attendance UX promoted and verified
+
+- Vercel automatically promoted deployment `dpl_C64netcDRWv5cg4obR8kQWCZgS3k` after the free-plan quota window recovered.
+- `https://truhyre.theclosinggap.net` now serves `assets/index-lz0pMMUb.js`, matching the local production build and containing the today-first executive check-in, compact HR Lead member selector and approval queue.
+- Live shell and bundle checks returned HTTP 200; local focused attendance tests (6), full frontend tests (147), lint and production build passed.
+
 ## 28 December 2026 — attendance page UX rework
 
 - Replaced the lead view's large member-card wall with a single accessible team-member selector and compact completion summary.
