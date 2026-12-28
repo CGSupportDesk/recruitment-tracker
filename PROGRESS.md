@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — Oracle authority and hosted bundle recheck
+
+- Oracle `/api/health` returned HTTP 200 with `provider=oracle`; `/ready` returned `status=ready` with database and private resume storage healthy.
+- The internal and careers production bundles both contain `api.theclosinggap.net` and contain no `neon.tech` literal, confirming the hosted clients are pointed at Oracle rather than the legacy Neon path.
+- Internal and careers shells remained HTTP 200; no production data or infrastructure was mutated.
+
 ## 28 December 2026 — live production smoke recheck
 
 - Oracle `/ready`, the internal Vercel root, and the careers portal each returned HTTP 200.
