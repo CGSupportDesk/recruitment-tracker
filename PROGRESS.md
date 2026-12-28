@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — Oracle startup resilience
+
+- Hosted Oracle readiness timeouts no longer trap the entire app behind the outage screen; the app now fails open to the login page and lets the real authentication request report any remaining API issue.
+- Non-Oracle environments retain the explicit retry screen.
+- App tests (7), lint and production build pass for the change.
+
 ## 28 December 2026 — attendance calendar accessibility semantics
 
 - Calendar dates now expose proper `gridcell` semantics with selected-state metadata, while keeping the existing date buttons and visual layout.

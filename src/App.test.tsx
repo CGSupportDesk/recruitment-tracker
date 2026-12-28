@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, waitFor, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
 
@@ -38,6 +38,10 @@ function renderAt(role: 'admin' | 'hr_lead' | 'hr_executive') {
 }
 
 describe('App route authorization', () => {
+  beforeEach(() => {
+    api.usesOracleApi = true;
+  });
+
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();
@@ -69,6 +73,7 @@ describe('App route authorization', () => {
   });
 
   it('retries API bootstrap in place after a temporary outage', async () => {
+    api.usesOracleApi = false;
     api.getStoredToken.mockReturnValue(undefined);
     api.checkApiHealth
       .mockRejectedValueOnce(new Error('API unavailable'))
@@ -80,6 +85,17 @@ describe('App route authorization', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Retry connection' }));
     expect(await screen.findByRole('button', { name: 'Sign in' })).toBeInTheDocument();
     expect(api.checkApiHealth).toHaveBeenCalledTimes(2);
+  });
+
+  it('fails open to login for a temporary Oracle readiness timeout', async () => {
+    api.getStoredToken.mockReturnValue(undefined);
+    api.checkApiHealth.mockRejectedValue(new Error('Readiness timeout'));
+    recruitment.useRecruitmentData.mockReturnValue({ clients: [], roles: [], candidates: [], loading: false, error: null, actions: {} });
+
+    render(<MemoryRouter initialEntries={['/']}><App /></MemoryRouter>);
+
+    expect(await screen.findByRole('button', { name: 'Sign in' })).toBeInTheDocument();
+    expect(screen.queryByText('truhyre is temporarily unavailable')).not.toBeInTheDocument();
   });
 
   it('keeps a data error recoverable with a scoped retry action', async () => {

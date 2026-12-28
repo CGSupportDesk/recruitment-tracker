@@ -1,5 +1,10 @@
 # Changelog
 
+## 28 December 2026 — Oracle startup resilience
+
+- Prevented a transient Oracle `/ready` timeout from blanking the entire internal app.
+- Hosted users now see the login screen and can retry authentication normally; the fallback does not bypass authentication or authorization.
+
 ## 28 December 2026 — attendance calendar accessibility semantics
 
 - Added proper grid-cell semantics and selected-state metadata to attendance calendar dates.

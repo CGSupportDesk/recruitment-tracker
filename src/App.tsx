@@ -76,7 +76,18 @@ export default function App() {
           setIsAuthenticated(true);
         }
     } catch {
-      setStartupError(true);
+      // The hosted Oracle origin is already fixed by hostname and does not
+      // need the health response to discover its provider. If readiness is
+      // briefly slow, let the user reach the login screen and let the actual
+      // authentication request report the precise API error instead of
+      // trapping the whole application behind a generic outage screen.
+      if (usesOracleApi) {
+        setIsConfigured(true);
+        setProvider('oracle');
+        setStartupError(false);
+      } else {
+        setStartupError(true);
+      }
       setIsAuthenticated(false);
       setProfile(null);
     } finally {
