@@ -34,8 +34,25 @@ fi
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 DESTINATION="${BACKUP_ROOT}/${STAMP}"
 
+if [[ -e "${DESTINATION}" ]]; then
+  printf 'Backup destination already exists; refusing to overwrite: %s\n' "${DESTINATION}" >&2
+  exit 1
+fi
 mkdir -p "${DESTINATION}"
 chmod 700 "${DESTINATION}"
+
+# A failed pg_dump, archive or verification must not leave a directory that
+# looks like the newest backup to operators or recovery automation. The target
+# is derived from the already-validated dedicated backup root and this run's
+# UTC stamp; remove only this newly-created partial directory on failure.
+cleanup_partial_backup() {
+  status=$?
+  if [[ "${status}" -ne 0 && -n "${DESTINATION:-}" && "${DESTINATION}" == "${BACKUP_ROOT}/"* && -d "${DESTINATION}" ]]; then
+    rm -rf -- "${DESTINATION}"
+  fi
+  exit "${status}"
+}
+trap cleanup_partial_backup EXIT
 
 pg_dump "${PG_DUMP_DATABASE_URL}" --format=custom --no-owner --no-acl --file="${DESTINATION}/database.dump"
 tar --create --gzip --file="${DESTINATION}/resumes.tar.gz" --directory="${RESUME_STORAGE_ROOT}" .
@@ -45,6 +62,7 @@ tar --create --gzip --file="${DESTINATION}/resumes.tar.gz" --directory="${RESUME
 # Do not report a successful backup until the artifacts can be read and the
 # resume archive passes the same path/link safety checks used before restore.
 bash "$(dirname "${BASH_SOURCE[0]}")/verify-backup-oracle.sh" "${DESTINATION}"
+trap - EXIT
 
 find "${BACKUP_ROOT}" -mindepth 1 -maxdepth 1 -type d -mtime "+${RETENTION_DAYS}" -exec rm -rf -- {} +
 printf 'Created backup %s\n' "${DESTINATION}"
