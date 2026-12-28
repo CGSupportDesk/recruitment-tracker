@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — holiday release promotion status
+
+- Commit `8a7fae0` is pushed to `main` and its focused tests, lint and build pass.
+- The current Vercel alias remains on the prior Ready bundle; that bundle already contains all 2027 holiday labels, so the calendar behavior is live, while the dedicated data-module refactor is waiting for Git-connected promotion.
+
 ## 2026-12-29 — 2027 holiday calendar invariant
 
 - Moved the 2027 holiday and restricted-holiday data into a dedicated module and added a regression invariant covering all 16 supplied dates and labels.
