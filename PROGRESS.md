@@ -2280,3 +2280,10 @@ Last verified in this session:
 - Optimized the monthly dashboard aggregation to build each month in one pass, avoiding repeated full-array scans and including completion-only months. Focused dashboard tests, lint and build pass; the full frontend suite remains 182/182. This source improvement is queued behind the same Vercel quota blocker.
 - Git-connected Vercel deployment `recruitment-tracker-8n5v9hkmw-cgs-upport-desk-s-projects.vercel.app` later reached Ready/Current; the custom domain bundle matches local `assets/index-P420JksC.js` (SHA-256 `717075f4dd837af2eca2ac3aeed4f156a432cc345d9431b5acbbc31ecec41859`). Live Playwright verification shows `Jul 26, Aug 26, Sept 26, Oct 26, Nov 26, Dec 26` left-to-right and numeric totals `Roles 28`, `Candidates 44`, `Filled 0`.
 
+## 2026-12-29 — live Smart Resume Database PDF preview smoke
+
+- Logged in as Admin on the custom Vercel domain and opened the live Smart Resume Database.
+- Verified that real candidate cards load (`10+ matching candidates loaded`) with extracted names, contact details, resume filenames, extraction status, profile-review actions and PDF preview actions.
+- Opened the first candidate's PDF preview and verified the accessible `Resume preview` dialog renders `Page 1 of 5` with previous/next page controls and download action.
+- Playwright console check returned 0 errors and 0 warnings during the preview flow. No production data was modified.
+
