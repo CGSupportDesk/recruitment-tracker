@@ -1973,7 +1973,7 @@ Last verified in this session:
 
 - Fixed Work Hub's nested `<main>` landmark by making its workspace a labeled section owned by the application shell.
 - Added a regression test; the full frontend suite now passes 179 tests, with lint, build, brand and tracked-secret checks passing.
-- Live Chromium, Firefox and WebKit smoke found no console errors or mobile overflow; the old production bundle still exposes the pre-fix nested landmark until Vercel promotes commit `2ac21fa`.
+- Live Chromium, Firefox and WebKit smoke found no console errors or mobile overflow. Vercel later promoted the Git-connected release; the custom domain now serves the exact local bundle and Work Hub reports one `main` landmark plus the labeled workspace section.
 
 ## 2026-12-29 — bounded resume review reprocessing verified
 
