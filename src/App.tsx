@@ -22,8 +22,13 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 
 function LoadingScreen() {
   return (
-    <div className="grid min-h-screen place-items-center bg-canvas">
-      <div className="rounded-lg bg-white px-5 py-4 text-sm font-semibold text-slate-600 shadow-soft">Loading truhyre...</div>
+    <div className="grid min-h-screen place-items-center bg-canvas px-4">
+      <div role="status" aria-live="polite" className="w-full max-w-sm rounded-2xl border border-white/80 bg-white/95 p-8 text-center shadow-soft">
+        <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-brand-600 text-lg font-bold text-white shadow-lg shadow-brand-600/20 animate-pulse">t</div>
+        <p className="mt-4 text-base font-semibold text-ink">Loading truhyre</p>
+        <p className="mt-1 text-sm text-slate-500">Connecting securely to your recruitment workspace...</p>
+        <div className="mx-auto mt-5 h-1.5 w-40 overflow-hidden rounded-full bg-brand-50" aria-hidden="true"><div className="h-full w-1/2 animate-pulse rounded-full bg-brand-500" /></div>
+      </div>
     </div>
   );
 }
@@ -42,7 +47,7 @@ export function ApiUnavailableScreen({ onRetry, retrying }: { onRetry: () => voi
 
 function DataBoundary({ children, loading, error, onRetry }: { children: ReactNode; loading: boolean; error: string | null; onRetry?: () => void }) {
   if (loading) {
-    return <div className="glass-panel p-8 text-center text-sm font-semibold text-slate-500">Loading live recruitment data...</div>;
+    return <div role="status" aria-live="polite" className="glass-panel p-8 text-center"><div className="mx-auto h-8 w-8 animate-pulse rounded-xl bg-brand-100" aria-hidden="true" /><p className="mt-3 text-sm font-semibold text-slate-500">Loading live recruitment data...</p></div>;
   }
   if (error) {
     return <div className="glass-panel p-8 text-center"><p className="text-sm font-semibold text-brand-700">{error}</p>{onRetry && <button className="btn-secondary mt-4" onClick={onRetry}>Retry loading data</button>}</div>;

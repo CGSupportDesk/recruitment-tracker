@@ -79,7 +79,8 @@ describe('App route authorization', () => {
     recruitment.useRecruitmentData.mockReturnValue({ clients: [], roles: [], candidates: [], loading: false, error: null, actions: {} });
 
     render(<MemoryRouter initialEntries={['/settings']}><App /></MemoryRouter>);
-    expect(screen.getByText('Loading truhyre...')).toBeInTheDocument();
+    expect(screen.getByText('Loading truhyre')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Connecting securely to your recruitment workspace');
 
     resolveProfile({ profile: profile('admin') });
     expect(await screen.findByText('Settings route')).toBeInTheDocument();

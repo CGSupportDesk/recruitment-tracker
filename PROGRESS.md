@@ -28,6 +28,11 @@
 - Brand consistency passed across 63 source files and tracked-secret scanning passed across 219 files.
 - The complete backend suite passed 286 tests; only the existing `pytest-asyncio` deprecation warning remains.
 
+## 2026-12-29 — loading-state UX improvement
+
+- Reworked the app bootstrap and live-data loading states from sparse text-only panels into branded, accessible status cards with visible progress treatment, so a slow Oracle readiness response no longer looks like a blank page.
+- Focused App tests passed 8/8; the full frontend suite remains 187/187, ESLint passed and the production build passed.
+
 ## 2026-12-29 — dependency and secret security recheck
 
 - `npm audit --omit=dev` reported 0 vulnerabilities.
