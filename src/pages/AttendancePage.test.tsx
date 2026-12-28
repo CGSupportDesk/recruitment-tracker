@@ -24,6 +24,12 @@ describe('Attendance calendar workflow', () => {
     expect(screen.getByRole('status', { name: 'Loading attendance calendar' })).toBeInTheDocument();
     expect(screen.getByRole('grid', { name: 'Your attendance' })).toBeInTheDocument();
   });
+  it('announces the HR Lead calendar loading state', () => {
+    api.fetchAttendanceReview.mockReturnValue(new Promise(() => undefined));
+    render(<AttendancePage role="hr_lead" />);
+    expect(screen.getByRole('status', { name: 'Loading attendance calendar' })).toBeInTheDocument();
+    expect(screen.getByRole('grid', { name: 'Select a team member' })).toBeInTheDocument();
+  });
   it('submits executive attendance for lead approval', async () => {
     api.fetchSelfAttendance.mockResolvedValue({ attendance: [] }); api.saveSelfAttendance.mockResolvedValue({});
     render(<AttendancePage role="hr_executive" />);

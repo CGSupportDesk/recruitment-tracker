@@ -19,6 +19,7 @@
 
 - Added a branded loading overlay for executive and HR Lead month fetches so the calendar no longer appears empty while data is loading.
 - Added regression coverage for the loading announcement while preserving the calendar structure.
+- Coverage now explicitly exercises both role-specific loading paths.
 
 ## 28 December 2026 — role-isolation recheck
 

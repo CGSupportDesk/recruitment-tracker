@@ -18,6 +18,7 @@
 ## 28 December 2026 — attendance loading feedback
 
 - Added a visible, accessible loading state for both attendance calendar fetch paths; 11 focused attendance tests, lint, brand checks and build pass.
+- The focused attendance suite now covers both executive and HR Lead loading announcements with 12 passing tests.
 
 ## 28 December 2026 — live role-isolation recheck
 
