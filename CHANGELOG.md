@@ -903,4 +903,5 @@
 - Calendar day controls use `aria-pressed` for selected state and `aria-current="date"` for today.
 - Added an explicit month/year accessible name to each attendance calendar grid.
 - Hosted continuity preflight passed with Oracle enabled: internal shell 200, careers shell 200, Oracle readiness 200, 27 public career roles and both approved CORS origins verified.
+- Vercel production deployment is now aligned with the verified source; live-bundle hash verification passed on `truhyre.theclosinggap.net`.
 
