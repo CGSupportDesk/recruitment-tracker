@@ -2,7 +2,7 @@ from datetime import date, datetime
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
 
 
 class ChatMessageCreate(BaseModel):
@@ -267,6 +267,12 @@ class AttendanceSelfUpsert(BaseModel):
     attendance_date: date
     status: Literal['Present', 'Absent', 'Half day - first half', 'Half day - second half', 'Leave']
     remark: str | None = Field(default=None, max_length=2000)
+
+    @model_validator(mode='after')
+    def require_leave_remark(self):
+        if self.status == 'Leave' and not (self.remark or '').strip():
+            raise ValueError('Leave remark is required.')
+        return self
 
 
 class AttendanceApproval(BaseModel):

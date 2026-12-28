@@ -1,7 +1,24 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { apiFetch, appendQuery, deleteUser, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, getCurrentProfile, getResumePreviewUrl, login, reprocessOracleReviewBatch, requestAIAssist, resolveApiRouting, resolveStaffUserPath, retryOracleResume, searchOracleCandidates, sendPresenceHeartbeat, submitCareerApplication, updateUser, updateUserPassword, uploadResume, validateBulkResumeCount, MAX_BULK_RESUME_COUNT } from './apiClient';
+import { apiFetch, appendQuery, approveAttendanceBatch, deleteUser, fetchAttendanceReview, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, fetchSelfAttendance, getCurrentProfile, getResumePreviewUrl, login, reprocessOracleReviewBatch, requestAIAssist, resolveApiRouting, resolveStaffUserPath, retryOracleResume, saveSelfAttendance, searchOracleCandidates, sendPresenceHeartbeat, submitCareerApplication, updateUser, updateUserPassword, uploadResume, validateBulkResumeCount, MAX_BULK_RESUME_COUNT } from './apiClient';
 
 describe('apiClient', () => {
+  it('uses the self-service attendance and approval contracts', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ attendance: [], members: [], saved: 1 }) });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await fetchSelfAttendance(2027, 1);
+    await saveSelfAttendance({ attendance_date: '2027-01-02', status: 'Leave', remark: 'Medical leave' });
+    await fetchAttendanceReview(2027, 1);
+    await approveAttendanceBatch([{ user_id: 'user-1', attendance_date: '2027-01-02', approval_status: 'approved', approval_remark: null }]);
+
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+      '/api/v1/attendance/self?year=2027&month=1',
+      '/api/v1/attendance/self',
+      '/api/v1/attendance/review?year=2027&month=1',
+      '/api/v1/attendance/approve-batch',
+    ]);
+    expect(JSON.parse(String((fetchMock.mock.calls[1][1] as RequestInit).body))).toEqual({ attendance_date: '2027-01-02', status: 'Leave', remark: 'Medical leave' });
+  });
   it('keeps the Oracle bulk-resume limit aligned with the backend contract', () => {
     expect(MAX_BULK_RESUME_COUNT).toBe(25);
     expect(validateBulkResumeCount(25)).toBeNull();
