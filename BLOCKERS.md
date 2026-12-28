@@ -110,6 +110,7 @@
 - Candidate inline-edit error handling is in commit `8de6041`; it is pushed and locally verified, and remains pending the same quota-gated frontend promotion.
 - Public careers skip-link accessibility fix is in commit `3fa9549`; focused test, full frontend suite, lint and build pass. Direct production promotion was rejected on 28 Dec 2026 by the same free deployment quota, so it is not claimed live until the Git-connected deployment succeeds.
 - The follow-up authenticated-shell skip link is in commit `af52425`; focused tests, lint and build pass. A fresh promotion check still returned `api-deployments-free-per-day` / more than 100, so both accessibility changes remain queued in GitHub only.
+- Latest controlled promotion (29 December 2026): deployment `dpl_A8mrsZLutq3kcN48pqsVkDnzuuNW` reached `READY`, target `production`, and is aliased to `https://truhyre.theclosinggap.net` for commit `2cb45fd`. The capability-aware Admin presence UI is deployed; no billing or plan change was made. Commercial eligibility remains a separate policy blocker.
 
 ### B-001 — controlled Oracle source-of-truth cutover incomplete
 
