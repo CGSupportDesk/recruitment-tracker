@@ -4,6 +4,7 @@
 
 - Adjusted the native deployment default from a 10 GiB to a 1 GiB free-space floor so the Always Free API does not go offline while private storage remains usable.
 - Restored readiness to HTTP 200 after the guarded rollout and verified all required services/checks healthy.
+- Re-ran the guarded rollout successfully; Oracle is synchronized to `ce19183`.
 
 ## 2026-12-28 — Recovered explicit text-header names
 

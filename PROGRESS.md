@@ -5,6 +5,7 @@
 - The `4a4b140` rollout initially returned 503 because the VM had 9.77 GB free while `/etc/truhyre/backend.env` required 10 GB; database, migrations and Redis remained healthy.
 - Lowered only the resume-storage readiness floor to 1 GiB, restarted the API, and verified public `/ready` returned 200 with all checks `ok`. No resource, billing or data operation was changed.
 - Reprocessed 34 remaining blank-name profiles after recovery; the queue drained with 0 queued/processing, 5,537 complete, 1,001 review-required and 24 profiles still without a reliable name signal.
+- Re-ran the guarded Oracle rollout after the fix; Oracle checkout is now synchronized to `ce19183`, readiness passed on attempt 1, and all three services are active.
 
 ## 2026-12-28 — Recovered explicit text-header names
 
