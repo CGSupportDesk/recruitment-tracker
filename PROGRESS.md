@@ -1629,3 +1629,8 @@ Last verified in this session:
 - Kept the daily check-in and HR Lead review panels visible on large screens through sticky positioning.
 - Verified with the full frontend suite (163 tests), lint, and production build.
 
+### Public careers keyboard navigation
+
+- Added a visible-on-focus skip link so keyboard users can jump directly from the role catalogue to the application form.
+- Added a regression test for the skip target and keyboard landmark.
+

@@ -128,4 +128,13 @@ describe('CareersPage', () => {
     expect(screen.getByText('Data Analyst')).toBeInTheDocument();
     expect((screen.getByLabelText('Role') as HTMLSelectElement).value).toBe('role-1');
   });
+
+  it('provides a keyboard skip link to the application form', async () => {
+    mocks.fetchCareerRoles.mockResolvedValue({ roles: [role] });
+    render(<CareersPage />);
+
+    expect(await screen.findByText('Recruiter')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Skip to application' })).toHaveAttribute('href', '#career-application');
+    expect(document.getElementById('career-application')).toHaveAttribute('tabindex', '-1');
+  });
 });
