@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — gzip negotiation edge case fixed
+
+- Corrected JSON compression to honor `Accept-Encoding` quality values, including `gzip;q=0`; added wildcard and explicit-quality regression tests.
+- Full backend suite passes 262 tests, lint and brand guard pass, and guarded Oracle deployment of commit `1396b19` passed readiness on the first attempt.
+- Live search returns gzip for `Accept-Encoding: gzip`, omits `Content-Encoding` for `gzip;q=0`, and remains HTTP 200 with the correct CORS variance headers.
+
 ## 28 December 2026 — backup freshness and capacity recheck
 
 - Oracle `truhyre-backup.timer` remains enabled and waiting; the last backup service run exited with status 0 and the read-only freshness verifier passed against `/srv/truhyre/backups/20261228T024933Z` within the 36-hour threshold.
