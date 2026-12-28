@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — Oracle backup freshness recheck
+
+- Database and resume backup archives both verified successfully at `/srv/truhyre/backups/20261228T024933Z` and remain within the 36-hour freshness limit.
+- `truhyre-api` and Redis are active; Oracle VM storage remains 30 GB root with approximately 9.1 GB available.
+
 ## 28 December 2026 — login cooldown UX
 
 - Login now parses the server-provided `Retry-After` window, disables repeated submissions during throttling and shows a live countdown on the button.
