@@ -488,6 +488,53 @@ def test_application_queue_searches_candidate_role_and_owner_fields():
     assert session.statements[0].count('lower(') >= 5
 
 
+def test_executive_application_queue_keeps_populated_assignments_scoped():
+    from backend.app.main import list_applications
+    from backend.app.models import Application, Candidate, Role, StaffUser
+
+    executive_id = UUID('00000000-0000-0000-0000-000000000071')
+    candidate_id = UUID('00000000-0000-0000-0000-000000000072')
+    role_id = UUID('00000000-0000-0000-0000-000000000073')
+    application = Application(
+        id=UUID('00000000-0000-0000-0000-000000000074'),
+        candidate_id=candidate_id,
+        role_id=role_id,
+        assigned_to=executive_id,
+        status='Assigned',
+    )
+    candidate = Candidate(id=candidate_id, full_name='Assigned Candidate', resume_fingerprint='7' * 64)
+    role = Role(id=role_id, title='Recruiter')
+    assignee = StaffUser(id=executive_id, full_name='Assigned Executive', username='assigned.exec', role='hr_executive')
+
+    class RowResult:
+        def all(self):
+            return [(application, candidate, role, assignee)]
+
+    class ScopedSession:
+        def __init__(self):
+            self.statements = []
+
+        async def execute(self, statement):
+            self.statements.append(str(statement))
+            return RowResult()
+
+        async def scalar(self, _statement):
+            return 1
+
+    session = ScopedSession()
+    result = asyncio.run(list_applications(
+        page=1,
+        page_size=10,
+        claims={'id': str(executive_id), 'role': 'hr_executive'},
+        db=session,
+    ))
+
+    assert result['total'] == 1
+    assert result['applications'][0]['candidate_name'] == 'Assigned Candidate'
+    assert result['applications'][0]['assigned_name'] == 'Assigned Executive'
+    assert 'applications.assigned_to' in session.statements[0]
+
+
 def test_application_queue_default_path_uses_bounded_limit():
     from backend.app.main import list_applications
 

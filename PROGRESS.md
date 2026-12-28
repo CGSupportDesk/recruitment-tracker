@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — populated executive assignment coverage
+
+- Added a backend regression for the HR Executive application queue with a populated assigned candidate, role and assignee; the query remains assignment-scoped and returns the assigned record with its recruiter context.
+- Full backend verification passed: 292 tests, with only the existing `pytest-asyncio` deprecation warning.
+
 ## 2026-12-29 — shared component coverage
 
 - Added regression tests for role-specific navigation filtering and status/aging badge rendering, covering the shared UI primitives used across the internal app.
