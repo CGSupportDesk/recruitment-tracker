@@ -114,6 +114,10 @@
 - Added negative API coverage proving HR Executives cannot access role-match recommendations or trigger the HR Lead/Admin bulk resume-review reprocessing workflow.
 - Full backend suite now passes 250 tests with one existing pytest-asyncio deprecation warning.
 
+## 28 December 2026 — post-tuning release gate
+
+- Re-ran the complete gate after the Oracle planner tuning: 250 backend tests, 133 frontend tests across 27 files, brand consistency across 60 source files, tracked-secret scan across 205 files, ESLint and the production TypeScript/Vite build all passed.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.

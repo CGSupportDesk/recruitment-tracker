@@ -20,6 +20,7 @@
 - Re-ran the consolidated backend/frontend, brand, secret, lint and production-build regression gate successfully.
 - Expanded role-isolation regression coverage for role matching and bulk resume review reprocessing.
 - Tuned the Oracle PostgreSQL planner for the Always Free VM and verified the live candidate search now uses its GIN index by default.
+- Re-ran the complete backend/frontend, brand, secret, lint and production-build release gate successfully after the tuning.
 
 ## 2026-12-28 — Recovered compact filename/contact names
 
