@@ -5,6 +5,11 @@
 - Admin password was reset through the protected Oracle user-management endpoint; the credential value is intentionally not recorded in project files or logs.
 - A fresh live login immediately after the update returned the Admin profile successfully, confirming the new credential is active.
 
+## 2026-12-29 — post-credential hosted QA
+
+- Hosted continuity passed: internal and careers shells returned HTTP 200, Oracle readiness and public careers returned HTTP 200, legacy Vercel API paths remained retired, protected search remained 401 without credentials, and both approved CORS origins passed.
+- The live role-isolation matrix passed 57/57 assertions for Admin, HR Lead and HR Executive, including the expected restricted 403 responses; no production records were mutated.
+
 ## 2026-12-29 — live Admin user-management UI smoke
 
 - Production Settings opened as Admin and visibly exposed user creation, identity edit, per-user password controls and delete controls for the three non-admin accounts.
