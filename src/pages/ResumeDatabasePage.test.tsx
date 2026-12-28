@@ -141,6 +141,30 @@ describe('ResumeDatabasePage HR review workflow', () => {
     expect(screen.queryByRole('dialog', { name: 'Resume preview' })).not.toBeInTheDocument();
   });
 
+  it('keeps a newer search result when an earlier request resolves later', async () => {
+    let resolveOlder!: (value: unknown) => void;
+    let resolveNewer!: (value: unknown) => void;
+    api.searchOracleCandidates
+      .mockResolvedValueOnce({ items: [], total: 0, page: 1, page_size: 10 })
+      .mockImplementationOnce(() => new Promise((resolve) => { resolveOlder = resolve; }))
+      .mockImplementationOnce(() => new Promise((resolve) => { resolveNewer = resolve; }));
+
+    render(<ResumeDatabasePage />);
+    await waitFor(() => expect(api.searchOracleCandidates).toHaveBeenCalledTimes(1));
+    const input = screen.getByRole('textbox', { name: 'Search name, role, skill, company or keyword' });
+    const form = screen.getByRole('form', { name: 'Search resume database' });
+    fireEvent.change(input, { target: { value: 'older query' } });
+    fireEvent.submit(form);
+    fireEvent.change(input, { target: { value: 'newer query' } });
+    fireEvent.submit(form);
+
+    resolveNewer({ items: [candidate({ id: 'newer', full_name: 'Newer Result' })], total: 1, page: 1, page_size: 10 });
+    expect(await screen.findByText('Newer Result')).toBeInTheDocument();
+    resolveOlder({ items: [candidate({ id: 'older', full_name: 'Older Result' })], total: 1, page: 1, page_size: 10 });
+    await waitFor(() => expect(screen.queryByText('Older Result')).not.toBeInTheDocument());
+    expect(screen.getByText('Newer Result')).toBeInTheDocument();
+  });
+
   it('saves edited extracted fields and updates the visible profile', async () => {
     const original = candidate({ extraction_status: 'processed', extraction_review_required: false });
     const updated = candidate({ full_name: 'Asha Sharma', extraction_status: 'processed', extraction_review_required: false });

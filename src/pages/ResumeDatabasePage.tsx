@@ -119,8 +119,21 @@ function ProfileEditor({ candidate, onClose, onSaved }: { candidate: OracleCandi
 export function ResumeDatabasePage({ role }: { role?: AuthProfile['role'] }) {
   const [filters, setFilters] = useState({ query: '', skill: '', min_experience: '' }); const [items, setItems] = useState<OracleCandidateProfile[]>([]); const [total, setTotal] = useState<number | null>(0); const [hasMore, setHasMore] = useState(false); const [page, setPage] = useState(1); const pageSize = 10; const [busy, setBusy] = useState(false); const [preview, setPreview] = useState<{ resumeId: string; filename: string } | null>(null); const [previewBusy, setPreviewBusy] = useState<string | null>(null); const [editing, setEditing] = useState<OracleCandidateProfile | null>(null); const [message, setMessage] = useState<string | null>(null); const [error, setError] = useState<string | null>(null); const [reprocessBusy, setReprocessBusy] = useState(false);
   const filtersRef = useRef(filters);
+  const searchRequestRef = useRef(0);
   useEffect(() => { filtersRef.current = filters; }, [filters]);
-  const loadPage = useCallback(async (nextPage: number, nextFilters = filtersRef.current) => { setBusy(true); setError(null); try { const result = await searchOracleCandidates({ ...nextFilters, page: nextPage, page_size: pageSize }); setItems(result.items); setTotal(result.total); setHasMore(result.has_more ?? (result.total !== null && result.total > nextPage * pageSize)); setPage(nextPage); } catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to search the resume database.'); } finally { setBusy(false); } }, []);
+  const loadPage = useCallback(async (nextPage: number, nextFilters = filtersRef.current) => {
+    const requestId = ++searchRequestRef.current;
+    setBusy(true); setError(null);
+    try {
+      const result = await searchOracleCandidates({ ...nextFilters, page: nextPage, page_size: pageSize });
+      if (requestId !== searchRequestRef.current) return;
+      setItems(result.items); setTotal(result.total); setHasMore(result.has_more ?? (result.total !== null && result.total > nextPage * pageSize)); setPage(nextPage);
+    } catch (reason) {
+      if (requestId === searchRequestRef.current) setError(reason instanceof Error ? reason.message : 'Unable to search the resume database.');
+    } finally {
+      if (requestId === searchRequestRef.current) setBusy(false);
+    }
+  }, []);
   useEffect(() => { void loadPage(1, { query: '', skill: '', min_experience: '' }); }, [loadPage]);
   async function search(event?: FormEvent) { event?.preventDefault(); await loadPage(1, filters); }
   async function upload(files: FileList | null) { if (!files?.length) return; setBusy(true); setError(null); setMessage(null); try { const result = await uploadOracleResumes(files); const failures = result.results.filter((item) => item.error); setMessage(`${result.results.length - failures.length} resume(s) queued${failures.length ? `, ${failures.length} failed` : ''}.`); await loadPage(1, filtersRef.current); } catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to upload resumes.'); } finally { setBusy(false); } }

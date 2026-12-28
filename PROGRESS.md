@@ -2339,4 +2339,5 @@ Last verified in this session:
 - Full current regression recheck passed: 29 frontend test files / 189 tests and 286 backend tests. The only output is deliberate ErrorBoundary failure-path logging and the existing pytest-asyncio deprecation warning.
 - GitHub Actions for commit `d6d3d09b22a3d1d83a076a723adc9514c88273ee` completed successfully for both `truhyre-ci` and `truhyre-hosted-smoke` (runs 846 and 200).
 - Fresh live authorization recheck passed with no production mutations: role isolation 57/57 and mutation boundaries 36/36 for Admin, HR Lead and HR Executive. Duplicate-username, self-delete, restricted-route and invalid-record safeguards all returned their expected responses.
+- Smart Resume Database concurrency hardening: guarded result/error/loading state so an older search response cannot overwrite a newer filter submission. Added a regression test for out-of-order responses; focused suite passed 14/14, full frontend regression passed 29 files/190 tests, backend regression remained 286 passed, lint/build/diff checks passed.
 
