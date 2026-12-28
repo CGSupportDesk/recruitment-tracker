@@ -92,3 +92,4 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Ensure dashboard charts expose numeric context: monthly activity now has a visible totals summary in addition to chart labels; chart regression and full frontend suite pass.
 - [DONE] Verify the dashboard chart release on the custom Vercel domain: current deployment is Ready and the local/live bundle hashes match.
 - [DONE] Re-run hosted continuity after the dashboard release: all DNS, shell, Oracle readiness, CORS, protected-route and legacy-retirement checks passed.
+- [DONE] Perform a rendered live dashboard smoke after the chart release: Admin login, chart labels, numeric totals, navigation shell and branded layout all verified.
