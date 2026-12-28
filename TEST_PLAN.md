@@ -227,3 +227,10 @@ These checks are also defined in `.github/workflows/ci.yml` and run on pushes an
 - `infra/verify-live-bundle.ps1` passed with an exact local/live bundle hash match on the current Vercel production alias.
 - The legacy Vercel/Neon API guard is fail-closed by default in Vercel deployments; the latest diagnostic label refinement is pushed in `4123af9` and awaits the next automatic promotion.
 
+## Current verification snapshot — 29 December 2026
+
+- Live Chromium admin login with the reset credential passed against Oracle; the dashboard rendered populated KPI cards and numeric chart labels.
+- Authenticated route sweep passed for Dashboard, My Day, Work Hub, Candidates, Resume DB, Submissions, Roles, Clients, Placements, Attendance, Reports and Settings; every route reported zero browser console errors.
+- Live Settings responsive check at 390×844 reported document width equal to viewport width (390px), with no horizontal overflow; the page had one main landmark and no unnamed buttons, links, inputs or images.
+- The password value is not recorded in repository documentation or test artifacts.
+
