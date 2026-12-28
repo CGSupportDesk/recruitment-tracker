@@ -1887,4 +1887,5 @@ Last verified in this session:
 - Added the capacity values to Admin Settings so the storage shortfall is visible before uploads fail; the endpoint returns `Unavailable` when the storage path cannot be inspected.
 - Verification: retention API tests 4 passed, Settings tests 7 passed, full frontend suite 29 files/178 tests, backend suite 275 passed, lint, build, brand and tracked-secret checks passed.
 - Oracle Always Free research confirms 200 GB of combined free block-volume capacity per tenancy, including boot and attached volumes, when created in the tenancy home region. No volume was created; the current 30 GB root-volume limitation remains open.
+- Release verification: commit `f84df95` is live on Vercel and Oracle. The live Admin retention endpoint reports 1,525,692,353 bytes of resumes, 31,608,274,944 total filesystem bytes and 9,754,804,224 free bytes; the live bundle hash matches local output and hosted continuity passed.
 

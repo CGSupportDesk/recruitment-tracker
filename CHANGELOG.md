@@ -1053,4 +1053,5 @@
 - Added live private-resume filesystem total/free capacity to the Admin retention audit and Settings panel.
 - Kept the endpoint admin-only and fail-safe when the storage path cannot be inspected; no upload, deletion or infrastructure behavior changed.
 - Verification: full frontend suite 178 tests, backend suite 275 tests, lint, build, brand and secret scans passed.
+- Release verification: commit `f84df95` is deployed to Vercel and Oracle; the live Admin endpoint returns total/free capacity metrics, and the hosted continuity preflight passes.
 
