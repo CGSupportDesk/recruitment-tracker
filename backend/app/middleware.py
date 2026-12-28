@@ -73,8 +73,14 @@ class JsonCompressionMiddleware:
                 if key.lower() not in {b'content-length', b'content-encoding'}
             ]
             headers.extend([(b'content-encoding', b'gzip'), (b'content-length', str(len(compressed)).encode('ascii'))])
-            if not any(key.lower() == b'vary' for key, _ in headers):
+            vary_index = next((index for index, (key, _) in enumerate(headers) if key.lower() == b'vary'), None)
+            if vary_index is None:
                 headers.append((b'vary', b'Accept-Encoding'))
+            else:
+                vary_value = headers[vary_index][1].decode('latin-1')
+                vary_tokens = {token.strip().lower() for token in vary_value.split(',')}
+                if 'accept-encoding' not in vary_tokens and '*' not in vary_tokens:
+                    headers[vary_index] = (headers[vary_index][0], f'{vary_value}, Accept-Encoding'.encode('latin-1'))
             await send({**response_start, 'headers': headers})  # type: ignore[arg-type]
             await send({'type': 'http.response.body', 'body': compressed, 'more_body': False})
 

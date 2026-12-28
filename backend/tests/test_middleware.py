@@ -17,6 +17,10 @@ def _app() -> FastAPI:
     async def binary_payload() -> Response:
         return Response(content=b'x' * 100, media_type='application/pdf')
 
+    @app.get('/varied-json')
+    async def varied_json_payload() -> Response:
+        return Response(content=b'{"payload":"' + b'x' * 100 + b'"}', media_type='application/json', headers={'Vary': 'Origin'})
+
     return app
 
 
@@ -36,3 +40,9 @@ def test_non_json_response_is_not_compressed():
 
     assert response.status_code == 200
     assert 'content-encoding' not in response.headers
+
+
+def test_compression_merges_accept_encoding_into_existing_vary_header():
+    response = TestClient(_app()).get('/varied-json', headers={'Accept-Encoding': 'gzip'})
+
+    assert response.headers['vary'] == 'Origin, Accept-Encoding'
