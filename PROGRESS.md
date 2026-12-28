@@ -2287,3 +2287,10 @@ Last verified in this session:
 - Opened the first candidate's PDF preview and verified the accessible `Resume preview` dialog renders `Page 1 of 5` with previous/next page controls and download action.
 - Playwright console check returned 0 errors and 0 warnings during the preview flow. No production data was modified.
 
+## 2026-12-29 — regression and role-isolation refresh
+
+- Frontend regression passed: 29 test files and 187 tests.
+- Backend regression passed: 286 tests; the only output was the existing `pytest-asyncio` deprecation warning.
+- ESLint and the production Vite build passed; the current build emits `assets/index-kemr035o.js`.
+- Live role-isolation verification passed 57/57 assertions for Admin, HR Lead and HR Executive, including expected 403 boundaries for Admin-only, team-wide and attendance-review surfaces. No production mutations were performed.
+
