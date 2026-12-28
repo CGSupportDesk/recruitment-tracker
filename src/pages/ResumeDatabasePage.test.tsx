@@ -10,7 +10,10 @@ const api = vi.hoisted(() => ({
   retryOracleResume: vi.fn(),
   reprocessOracleReviewBatch: vi.fn(),
   uploadOracleResumes: vi.fn(),
-  fetchResumePreview: vi.fn().mockResolvedValue(new Blob(['pdf']))
+  fetchResumePreview: vi.fn().mockResolvedValue(new Blob(['pdf'])),
+  getResumePreviewUrl: vi.fn((resumeId: string) => `/api/v1/resumes/${resumeId}/content`),
+  getStoredToken: vi.fn(() => 'test-token'),
+  usesOracleApi: false,
 }));
 
 vi.mock('../lib/apiClient', () => api);
@@ -49,6 +52,7 @@ describe('ResumeDatabasePage HR review workflow', () => {
     cleanup();
     vi.restoreAllMocks();
     vi.clearAllMocks();
+    api.usesOracleApi = false;
   });
 
   it('loads existing profiles when the database page opens', async () => {
@@ -166,6 +170,26 @@ describe('ResumeDatabasePage HR review workflow', () => {
     await waitFor(() => expect(api.fetchResumePreview).toHaveBeenCalledWith('resume-1'));
     expect(anchorClick).toHaveBeenCalled();
     expect(screen.getByText('asha-rao.docx is ready.')).toBeInTheDocument();
+  });
+
+  it('uses authenticated PDF.js range loading for Oracle PDF previews', async () => {
+    api.usesOracleApi = true;
+    api.searchOracleCandidates.mockResolvedValue({ items: [candidate()], total: 1, page: 1, page_size: 10 });
+    const pdfjs = await import('pdfjs-dist');
+
+    render(<ResumeDatabasePage />);
+    await screen.findByText('Asha Rao');
+    fireEvent.click(screen.getByRole('button', { name: 'Preview PDF for Asha Rao' }));
+    await screen.findByRole('dialog', { name: 'Resume preview' });
+
+    expect(pdfjs.getDocument).toHaveBeenCalledWith(expect.objectContaining({
+      url: '/api/v1/resumes/resume-1/content',
+      httpHeaders: { Authorization: 'Bearer test-token' },
+      rangeChunkSize: 65536,
+      disableAutoFetch: true,
+      disableStream: true,
+    }));
+    expect(api.fetchResumePreview).not.toHaveBeenCalled();
   });
 
   it('refreshes the results after a successful upload without requiring a second search', async () => {

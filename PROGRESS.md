@@ -40,6 +40,12 @@
 - The password-reset regression now explicitly exercises a four-character password, verifies the update succeeds and confirms the stored value is hashed rather than retained as the old hash.
 - Focused backend test passed and the full backend suite remains green at 286 passed.
 
+## 2026-12-29 — ranged Smart Resume PDF preview
+
+- Fixed the Oracle resume preview path so PDF.js receives the protected content URL and bearer token directly, with streaming disabled and byte-range loading enabled; opening a preview no longer downloads the entire PDF up front.
+- Explicit Download remains available and performs a full authenticated download only when requested.
+- Focused resume tests passed 12/12; full frontend tests passed 186/186, lint passed and the production build passed.
+
 ## 2026-12-29 — live Admin user-management UI smoke
 
 - Production Settings opened as Admin and visibly exposed user creation, identity edit, per-user password controls and delete controls for the three non-admin accounts.

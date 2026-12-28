@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { ChevronLeft, ChevronRight, Download, Edit3, FileSearch, RefreshCw, Save, Search, Upload, X } from 'lucide-react';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-import { fetchResumePreview, reprocessOracleReviewBatch, retryOracleResume, searchOracleCandidates, updateOracleCandidate, uploadOracleResumes, type AuthProfile, type OracleCandidateProfile } from '../lib/apiClient';
+import { fetchResumePreview, getResumePreviewUrl, getStoredToken, reprocessOracleReviewBatch, retryOracleResume, searchOracleCandidates, updateOracleCandidate, uploadOracleResumes, usesOracleApi, type AuthProfile, type OracleCandidateProfile } from '../lib/apiClient';
 import { useDialogKeyboard } from '../lib/useDialogKeyboard';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
@@ -15,6 +15,7 @@ function PdfPreview({ resumeId, filename, onClose }: { resumeId: string; filenam
   const [page, setPage] = useState(1);
   const [error, setError] = useState<string | null>(null);
   const [resumeBlob, setResumeBlob] = useState<Blob | null>(null);
+  const [downloadBusy, setDownloadBusy] = useState(false);
 
   useDialogKeyboard(true, onClose, dialogRef, closeButtonRef);
 
@@ -23,13 +24,29 @@ function PdfPreview({ resumeId, filename, onClose }: { resumeId: string; filenam
     let loadingTask: ReturnType<typeof pdfjsLib.getDocument> | null = null;
     setPdf(null); setPage(1); setError(null); setResumeBlob(null);
     let objectUrl: string | null = null;
-    void fetchResumePreview(resumeId).then((blob) => {
+    async function loadDocument() {
+      if (usesOracleApi) {
+        const token = getStoredToken();
+        loadingTask = pdfjsLib.getDocument({
+          url: getResumePreviewUrl(resumeId),
+          httpHeaders: token ? { Authorization: `Bearer ${token}` } : undefined,
+          rangeChunkSize: 65536,
+          disableAutoFetch: true,
+          disableStream: true,
+        });
+        const document = await loadingTask.promise;
+        if (!cancelled) setPdf(document);
+        return;
+      }
+      const blob = await fetchResumePreview(resumeId);
       if (cancelled) return;
       setResumeBlob(blob);
       objectUrl = URL.createObjectURL(blob);
       loadingTask = pdfjsLib.getDocument({ url: objectUrl, rangeChunkSize: 65536, disableAutoFetch: true });
-      return loadingTask.promise;
-    }).then((document) => { if (document && !cancelled) setPdf(document); }).catch(() => setError('Unable to render this PDF preview.'));
+      const document = await loadingTask.promise;
+      if (!cancelled) setPdf(document);
+    }
+    void loadDocument().catch(() => setError('Unable to render this PDF preview.'));
     return () => { cancelled = true; void loadingTask?.destroy(); if (objectUrl) URL.revokeObjectURL(objectUrl); };
   }, [resumeId]);
 
@@ -48,16 +65,23 @@ function PdfPreview({ resumeId, filename, onClose }: { resumeId: string; filenam
     return () => { cancelled = true; };
   }, [pdf, page]);
 
-  function download() {
-    if (!resumeBlob) return;
-    const objectUrl = URL.createObjectURL(resumeBlob);
-    const anchor = document.createElement('a');
-    anchor.href = objectUrl; anchor.download = filename; anchor.rel = 'noopener';
-    document.body.appendChild(anchor); anchor.click(); anchor.remove();
-    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+  async function download() {
+    setDownloadBusy(true);
+    try {
+      const blob = resumeBlob || await fetchResumePreview(resumeId);
+      const objectUrl = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = objectUrl; anchor.download = filename; anchor.rel = 'noopener';
+      document.body.appendChild(anchor); anchor.click(); anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    } catch {
+      setError('Unable to download this resume.');
+    } finally {
+      setDownloadBusy(false);
+    }
   }
 
-  return <div ref={dialogRef} className="fixed inset-0 z-50 grid place-items-center bg-ink/70 p-4" role="dialog" aria-modal="true" aria-label="Resume preview"><div className="flex max-h-[95vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl"><div className="flex items-center justify-between border-b border-slate-100 px-5 py-4"><div><h2 className="font-semibold">Resume preview</h2><p className="mt-1 text-xs text-slate-500">{filename}</p></div><button ref={closeButtonRef} type="button" className="rounded-md p-2 text-slate-500 hover:bg-slate-100" onClick={onClose} aria-label="Close preview"><X size={18} /></button></div><div className="min-h-0 flex-1 overflow-auto bg-slate-100 p-4"><div className="mx-auto w-fit bg-white shadow-soft">{error ? <div className="p-12 text-sm text-brand-700">{error}</div> : <canvas ref={canvasRef} aria-label={`Page ${page} of ${pdf?.numPages || 1}`} />}</div></div><div className="flex flex-wrap items-center justify-center gap-4 border-t border-slate-100 px-5 py-3"><button type="button" className="btn-secondary px-3 py-2" aria-label="Previous resume page" disabled={!pdf || page <= 1} onClick={() => setPage((current) => current - 1)}><ChevronLeft size={15} />Previous</button><span className="text-sm text-slate-500">Page {page}{pdf ? ` of ${pdf.numPages}` : ''}</span><button type="button" className="btn-secondary px-3 py-2" aria-label="Next resume page" disabled={!pdf || page >= (pdf?.numPages || 1)} onClick={() => setPage((current) => current + 1)}>Next<ChevronRight size={15} /></button><button type="button" className="btn-secondary px-3 py-2" aria-label="Download resume" disabled={!resumeBlob} onClick={download}><Download size={15} />Download</button></div></div></div>;
+  return <div ref={dialogRef} className="fixed inset-0 z-50 grid place-items-center bg-ink/70 p-4" role="dialog" aria-modal="true" aria-label="Resume preview"><div className="flex max-h-[95vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl"><div className="flex items-center justify-between border-b border-slate-100 px-5 py-4"><div><h2 className="font-semibold">Resume preview</h2><p className="mt-1 text-xs text-slate-500">{filename}</p></div><button ref={closeButtonRef} type="button" className="rounded-md p-2 text-slate-500 hover:bg-slate-100" onClick={onClose} aria-label="Close preview"><X size={18} /></button></div><div className="min-h-0 flex-1 overflow-auto bg-slate-100 p-4"><div className="mx-auto w-fit bg-white shadow-soft">{error ? <div className="p-12 text-sm text-brand-700">{error}</div> : <canvas ref={canvasRef} aria-label={`Page ${page} of ${pdf?.numPages || 1}`} />}</div></div><div className="flex flex-wrap items-center justify-center gap-4 border-t border-slate-100 px-5 py-3"><button type="button" className="btn-secondary px-3 py-2" aria-label="Previous resume page" disabled={!pdf || page <= 1} onClick={() => setPage((current) => current - 1)}><ChevronLeft size={15} />Previous</button><span className="text-sm text-slate-500">Page {page}{pdf ? ` of ${pdf.numPages}` : ''}</span><button type="button" className="btn-secondary px-3 py-2" aria-label="Next resume page" disabled={!pdf || page >= (pdf?.numPages || 1)} onClick={() => setPage((current) => current + 1)}>Next<ChevronRight size={15} /></button><button type="button" className="btn-secondary px-3 py-2" aria-label="Download resume" disabled={downloadBusy} onClick={() => void download()}><Download size={15} />{downloadBusy ? 'Preparing...' : 'Download'}</button></div></div></div>;
 }
 
 type EditForm = { full_name: string; email: string; phone: string; location: string; skills: string; experience_years: string; job_titles: string; previous_companies: string; education: string; certifications: string; keywords: string };
