@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 28 December 2026 — Oracle login routing fix promoted and verified
+
+- Vercel promoted the latest `main` build successfully after the earlier free-plan queue delay.
+- The live internal alias now serves `assets/index-j0FMOIrw.js` with the Vercel-alias-to-Oracle routing fix.
+- Playwright browser smoke logged in with the Admin account and opened the Admin dashboard; Oracle KPIs, chart labels/numbers and role navigation rendered successfully.
+- The login blocker B-014 is resolved; Oracle login remains HTTP 200 and the retired Vercel API routes remain correctly fail-closed at HTTP 410.
+
 ## 28 December 2026 — hosted continuity recheck after login investigation
 
 - Oracle admin login returned HTTP 200; `/ready` reported database, migrations, Redis and resume storage healthy.

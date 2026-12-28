@@ -5,11 +5,11 @@
 ### B-014 — Vercel alias has not promoted the Oracle-routing fix
 
 - Severity: High for internal login usability
-- Status: IN PROGRESS — source fix pushed, production promotion pending
-- Evidence: `main` commit `b121a2f` routes all `*.vercel.app` aliases to `https://api.theclosinggap.net`; local tests/build pass. The live custom alias still serves `assets/index-Ba9kdzL9.js`, which predates that change. Direct Oracle admin login returns HTTP 200, while the retired Vercel API correctly returns HTTP 410.
-- Attempted: automatic Git push and direct Vercel CLI promotion. Git push succeeded; the supplied Vercel token was rejected as unauthorized, so no billing or plan change was attempted.
-- Impact: a browser retaining an older frontend bundle can show `Legacy Vercel API is disabled in production` at sign-in.
-- Next action: re-authorize the existing Vercel project or allow its Git integration to promote `main`; then verify the live bundle contains the alias-routing fix and complete a browser login smoke test.
+- Status: RESOLVED — promoted and browser-verified
+- Evidence: Vercel check for the latest `main` build succeeded; the live custom alias now serves `assets/index-j0FMOIrw.js` containing the alias-routing fix. Direct Playwright smoke logged in as Admin and opened the dashboard; direct Oracle admin login returns HTTP 200, while the retired Vercel API correctly returns HTTP 410.
+- Attempted: automatic Git push and direct Vercel CLI promotion. The initial token was rejected, but the existing Git integration later promoted the `main` build without a billing or plan change.
+- Impact: resolved; the live login flow now uses Oracle.
+- Next action: retain the hosted login smoke as part of the release gate.
 
 ### B-013 — Hostinger careers security headers
 
