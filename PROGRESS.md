@@ -4,6 +4,7 @@
 
 - Replaced Briefcase-local neutral surface and text colors with shared truhyre CSS tokens, including panel, muted, note-surface and toggle colors; its existing red brand gradients and Lucide icon treatment remain unchanged.
 - Lint, production build, brand guard and the full 134-test frontend suite pass after the refactor.
+- Commit `0badc81` is pushed to `main`; explicit Vercel promotion was rejected before build by the free-plan daily deployment limit, so this visual-only change is queued for the next permitted promotion and is not claimed live yet.
 
 ## 28 December 2026 — authenticated mobile accessibility sweep
 
