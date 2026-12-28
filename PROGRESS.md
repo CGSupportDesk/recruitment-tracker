@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — backup freshness and capacity recheck
+
+- Oracle `truhyre-backup.timer` remains enabled and waiting; the last backup service run exited with status 0 and the read-only freshness verifier passed against `/srv/truhyre/backups/20261228T024933Z` within the 36-hour threshold.
+- The verified backup is approximately 1.3 GB, private resume storage is approximately 1.5 GB, and the VM root volume has 9.1 GB free. No backup data was changed or uploaded.
+
 ## 28 December 2026 — consolidated release gate passed
 
 - `npm audit --audit-level=high` found 0 vulnerabilities; the tracked-secret scan passed across 209 tracked files.
