@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — Settings accessibility fix verified live
+
+- Vercel's free-plan deployment window recovered; the current Ready production alias now serves a bundle containing the `Username for password change for …` accessibility fix from commit `1a6c654`.
+- Fresh authenticated Admin Settings browser QA found the new accessible-name control and reported 0 console errors and 0 warnings. The session was closed without mutating data.
+
 ## 28 December 2026 — gzip negotiation edge case fixed
 
 - Corrected JSON compression to honor `Accept-Encoding` quality values, including `gzip;q=0`; added wildcard and explicit-quality regression tests.

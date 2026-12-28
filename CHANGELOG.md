@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Verified the Settings accessibility fix live after Vercel's quota window recovered; the current production bundle contains the new label and fresh authenticated Admin Settings QA reported zero console errors or warnings.
 - Fixed gzip negotiation to respect `q=0` and wildcard preferences; deployed and verified both compressed and explicitly uncompressed live search responses, with backend coverage now at 262 tests.
 - Rechecked Oracle backup health and capacity: the daily timer is enabled, the latest run succeeded, freshness verification passed, the verified artifact is ~1.3 GB, resume storage is ~1.5 GB and 9.1 GB remains free on the VM.
 - Ran the consolidated release gate: zero high-severity npm vulnerabilities, secret scan passed across 209 files, brand guard/lint/build passed, 134 frontend tests and 260 backend tests passed, and hosted Oracle continuity passed.
