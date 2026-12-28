@@ -31,6 +31,7 @@ describe('Attendance calendar workflow', () => {
     await vi.runAllTimersAsync();
     expect(screen.getByText('December 28')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Submit for approval' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /28 December 2026/ })).toHaveAttribute('aria-current', 'date');
   });
   it('Today restores the current-date record after browsing another month', async () => {
     vi.useFakeTimers(); vi.setSystemTime(new Date(2026, 11, 28));
