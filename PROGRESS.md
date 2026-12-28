@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — hosted continuity revalidated after visual release
+
+- Re-ran `infra/verify-hosted-continuity.ps1 -CheckOracle` against the live architecture: internal and careers shells returned HTTP 200, retired compatibility routes returned HTTP 410, protected Oracle candidate search returned HTTP 401, Oracle reported `provider=oracle`, readiness returned HTTP 200, and 27 public roles were returned.
+- Browser CORS preflights from both approved frontend origins returned HTTP 200 with the exact matching `Access-Control-Allow-Origin`; DNS still resolves the API to the Oracle VM and no production data was changed.
+
 ## 28 December 2026 — public careers smoke and visual-system QA reverified
 
 - Re-ran the public careers smoke against `https://careers.theclosinggap.net` without submitting candidate data: 27 roles rendered, the `Senior` search filter narrowed the list to 11 of 27, and the required application controls were present.
