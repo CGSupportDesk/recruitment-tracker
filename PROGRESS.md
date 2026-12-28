@@ -4,6 +4,7 @@
 
 - Calendar dates now expose proper `gridcell` semantics with selected-state metadata, while keeping the existing date buttons and visual layout.
 - Focused attendance tests (13), lint and the production build pass.
+- Commit `5be1130` is pushed to `main`; Vercel remains on the earlier production commit until its free deployment quota resets.
 
 ## 28 December 2026 — attendance UX follow-up queued for promotion
 
