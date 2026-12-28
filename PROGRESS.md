@@ -2320,4 +2320,6 @@ Last verified in this session:
 - Re-ran the production frontend build successfully; Vite emitted `assets/index-kemr035o.js`.
 - ESLint passed and `git diff --check` reported no whitespace errors.
 - The only untracked path remains the pre-existing `output/` directory; it was not modified or staged.
+- Full backend regression recheck passed: 286 tests, with only the existing `pytest-asyncio` deprecation warning.
+- Full frontend regression recheck passed: 29 test files and 187 tests; the only console output is from deliberate ErrorBoundary failure-path tests.
 
