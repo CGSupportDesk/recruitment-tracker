@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 28 December 2026 — resume identity review safety recheck
+
+- Live Smart Resume Database QA found one completed extraction with an unusable identity value hidden from the API while `extraction_review_required` was incorrectly false.
+- `profile_response()` now forces `extraction_review_required: true` whenever a name is absent or fails the displayability filter, without inventing or mutating candidate data.
+- Focused API regression passed 130 tests; the fix was deployed to Oracle commit `0867575`. The affected live candidate now returns `full_name: null`, `extraction_review_required: true`, and remains linked to its original resume.
+- Oracle `/ready` remains healthy with database, migrations and Redis checks `ok`.
+
 ## 28 December 2026 — frontend/live bundle verification after release recheck
 
 - The authoritative Vercel project is now accessible through the authenticated CLI (`cgs-upport-desk-s-projects/recruitment-tracker`); the earlier repository-scope blocker is resolved.

@@ -1,5 +1,11 @@
 # truhyre Test Plan
 
+## Smart Resume Database identity-safety verification — 2026-12-28
+
+- Live read-only search found a completed extraction whose hidden/unusable name was not flagged for review; the serializer fix was deployed and verified directly through `GET /api/v1/candidates/{id}`.
+- The affected record now returns `full_name: null`, `extraction_review_required: true`, `extraction_status: complete`, and its original resume filename. No candidate or resume data was changed.
+- Focused API regression: 130 passed. Oracle `/ready`: database, migrations and Redis all `ok`.
+
 ## Current release verification — 2026-12-28
 
 - Frontend regression: 27 test files / 144 tests passed; backend regression: 272 tests passed with one existing pytest-asyncio deprecation warning.

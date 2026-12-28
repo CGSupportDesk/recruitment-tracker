@@ -2,6 +2,8 @@
 
 ## 28 December 2026
 
+- Fixed a Smart Resume Database data-quality gap: missing, punctuation-only or otherwise unusable extracted names are now always surfaced as requiring HR review, while the original stored data and resume linkage remain unchanged; deployed to Oracle as `0867575`.
+
 - Added a role-gated “Reprocess review batch” action to Smart Resume Database for Admin/HR Lead users, bounded to 25 resumes per request and covered by UI/API tests; frontend now passes 140 tests.
 - Preserved displayable filename-derived resume names with an explicit HR-review flag instead of discarding them when role words appear in the filename; backend suite now passes 265 tests.
 - Fixed Smart Resume Database default ordering so named profiles appear before unnamed review-required rows instead of making the first page appear blank; backend suite now passes 264 tests.
