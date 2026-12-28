@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — Oracle backup and service health recheck
+
+- Read-only Oracle verification passed for the latest backup `/srv/truhyre/backups/20261228T024933Z`: database dump and resume archive checksums passed, the archive passed safety validation, and backup age was 30,905 seconds against a 36-hour limit.
+- `truhyre-api`, `truhyre-worker` and `truhyre-backup.timer` are active; public `/ready` reports database, migrations, Redis and resume storage all `ok`.
+
 ## 28 December 2026 — attendance refinement promoted live
 
 - Vercel deployment `dpl_4zeSErc3SsF89AbteHEX3GvJwMMd` reached `Ready` and is aliased to `https://truhyre.theclosinggap.net` and the other configured internal aliases.

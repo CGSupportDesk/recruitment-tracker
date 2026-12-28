@@ -1,5 +1,10 @@
 # Changelog
 
+## 28 December 2026 — Oracle operations recheck
+
+- Verified the latest private backup, resume archive safety, backup freshness and systemd service state on Oracle without modifying production data.
+- API readiness remains healthy across database, migrations, Redis and resume storage.
+
 ## 28 December 2026 — attendance workspace visual refinement
 
 - Reworked the attendance surface into a calmer, brand-aligned workspace with a compact white header, clearer month controls and stronger separation between the calendar, status legend and action panel.
