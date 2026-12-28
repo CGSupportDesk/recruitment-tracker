@@ -29,14 +29,14 @@ type Props = {
   candidates: CandidateSubmission[];
 };
 
-type MetricTone = "sky" | "violet" | "amber" | "teal";
+type MetricTone = "brand" | "soft" | "deep" | "ink";
 
 function Metric({
   label,
   value,
   detail,
   Icon,
-  tone = "sky",
+  tone = "brand",
 }: {
   label: string;
   value: string | number;
@@ -45,12 +45,12 @@ function Metric({
   tone?: MetricTone;
 }) {
   const tones: Record<MetricTone, string> = {
-    sky: "from-brand-50 via-white to-brand-50 border-brand-100 text-brand-700",
-    violet:
+    brand: "from-brand-50 via-white to-brand-50 border-brand-100 text-brand-700",
+    soft:
       "from-brand-50 via-white to-brand-50 border-brand-100 text-brand-700",
-    amber:
+    deep:
       "from-brand-50 via-white to-brand-100 border-brand-100 text-brand-700",
-    teal: "from-brand-50 via-white to-brand-100 border-brand-100 text-brand-700",
+    ink: "from-brand-50 via-white to-brand-100 border-brand-100 text-brand-700",
   };
   return (
     <div
@@ -154,28 +154,28 @@ function ExecutiveDashboard({ profile, roles, candidates }: Props) {
           value={centre.performance.open_tasks}
           detail="Calls, feedback and follow-ups"
           Icon={ClipboardList}
-          tone="sky"
+          tone="brand"
         />
         <Metric
           label="Overdue"
           value={centre.performance.overdue_tasks}
           detail="Needs attention first"
           Icon={Clock3}
-          tone="amber"
+          tone="deep"
         />
         <Metric
           label="My candidates"
           value={active.length}
           detail="Active assigned candidates"
           Icon={UserRound}
-          tone="violet"
+          tone="soft"
         />
         <Metric
           label="Completed today"
           value={centre.performance.completed_tasks_today}
           detail="Tasks closed today"
           Icon={CheckCircle2}
-          tone="teal"
+          tone="ink"
         />
       </section>
       <section className="grid gap-6 xl:grid-cols-2">
@@ -446,28 +446,28 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
           value={`${present}/${team.length}`}
           detail="Attendance recorded today"
           Icon={CalendarCheck}
-          tone="teal"
+          tone="ink"
         />
         <Metric
           label="Unassigned"
           value={unassigned.length}
           detail="Candidates needing an owner"
           Icon={UserRound}
-          tone="amber"
+          tone="deep"
         />
         <Metric
           label="Active roles"
           value={activeRoles.length}
           detail="Open, in progress or on hold"
           Icon={ClipboardList}
-          tone="violet"
+          tone="soft"
         />
         <Metric
           label="Team members"
           value={team.length}
           detail="HR Lead and Executives"
           Icon={Users}
-          tone="sky"
+          tone="brand"
         />
       </section>
       <section className="grid gap-6 xl:grid-cols-2">

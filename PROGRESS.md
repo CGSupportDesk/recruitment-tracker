@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — role dashboard palette semantics cleaned up
+
+- Replaced legacy `sky/violet/amber/teal` metric-tone names in the role dashboard with explicit truhyre brand semantics (`brand/soft/deep/ink`); all rendered values remain shared red-palette tokens.
+- Role dashboard tests pass 5/5; global brand guard, lint, TypeScript and production build pass.
+
 ## 28 December 2026 — global palette drift guard and hosted recheck
 
 - Extended the brand-consistency guard so raw hex colors in any module outside the shared CSS/theme token files fail CI; all 60 source files pass.

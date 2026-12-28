@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Renamed role-dashboard metric tone semantics from legacy non-brand names to explicit truhyre brand names without changing the approved visual palette; focused tests, brand guard, lint and build pass.
 - Extended the palette guard globally so raw hex colors outside the shared token files fail validation; all 60 source files pass. Re-ran frontend tests (137/137), lint, build and hosted Oracle continuity successfully.
 - Audited shared icon, gradient and chart styling across all modules; confirmed the truhyre palette/Lucide system is applied consistently and added Dashboard coverage for all visible numeric chart labels, including zero-value categories.
 - Expanded careers portal regression coverage for missing-resume validation and location filtering; frontend tests now pass 137 cases.
