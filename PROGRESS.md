@@ -1608,3 +1608,9 @@ Last verified in this session:
 - Verified the attendance page at a 390×844 viewport preserves the viewing-period controls, summary cards, member selector, calendar labels and approval queue without a load error.
 - No approval, user mutation or production data change was performed during this browser pass.
 
+## 2026-12-28 — Operational error announcements
+
+- Corrected Communications, Submissions and Placements so failed actions/load results use an accessible alert while success messages remain status updates.
+- Corrected Resume Database profile-editor failures to use an accessible alert.
+- Verification: frontend 27 files / 159 tests passed, backend 273 tests passed, ESLint and production build passed.
+
