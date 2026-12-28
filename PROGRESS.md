@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — hosted preflight now covers CORS
+
+- Extended `infra/verify-hosted-continuity.ps1 -CheckOracle` to test browser-style CORS preflights for both approved frontend origins and verify the exact `Access-Control-Allow-Origin` response.
+- The updated hosted preflight passed: internal and careers shells 200, retired compatibility routes 410, protected search 401, Oracle provider/readiness/careers 200, and both CORS contracts 200.
+
 ## 28 December 2026 — complete authenticated mobile route audit
 
 - Logged into the live Admin portal at 390×844 and checked all 13 internal routes: Dashboard, My Day, Work Hub, Candidates, Communications, Resume DB, Submissions, Roles, Clients, Placements, Attendance, Reports and Settings.

@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Extended the hosted continuity verifier with approved-origin CORS preflight checks; the full Oracle-enabled preflight now validates both frontend origins as part of the release gate.
 - Completed an authenticated 390×844 mobile audit across all 13 internal routes with no horizontal overflow and zero browser console errors or warnings.
 - Hardened hosted CORS defaults, added approved/disallowed preflight tests, and deployed the API to Oracle; both hosted origins return 200, unapproved origins return 400, and Oracle readiness remains healthy.
 - Rechecked authenticated dashboard, Resume DB, Clients and 390×844 responsive rendering in Firefox and WebKit; zero console errors in both, with WebKit's three benign shared-chunk preload warnings recorded explicitly.

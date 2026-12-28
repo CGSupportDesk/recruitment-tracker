@@ -38,6 +38,32 @@ function Require-Dns([string]$Name) {
   }
 }
 
+function Test-CorsPreflight([string]$Name, [string]$Uri, [string]$Origin) {
+  $client = New-Object System.Net.Http.HttpClient
+  $client.Timeout = [TimeSpan]::FromSeconds(20)
+  $request = New-Object System.Net.Http.HttpRequestMessage([System.Net.Http.HttpMethod]::Options, $Uri)
+  try {
+    $request.Headers.Add('Origin', $Origin)
+    $request.Headers.Add('Access-Control-Request-Method', 'GET')
+    $request.Headers.Add('Access-Control-Request-Headers', 'Authorization,Content-Type')
+    $response = $client.SendAsync($request).GetAwaiter().GetResult()
+    $statusCode = [int]$response.StatusCode
+    $allowOrigin = $response.Headers.GetValues('Access-Control-Allow-Origin') -join ','
+    Write-Host "CORS $statusCode $Origin -> $Uri (allow-origin: $allowOrigin)"
+    if ($statusCode -ne 200) {
+      $failures.Add("$Name returned HTTP $statusCode; expected 200")
+    }
+    if ($allowOrigin -ne $Origin) {
+      $failures.Add("$Name returned Access-Control-Allow-Origin '$allowOrigin'; expected '$Origin'")
+    }
+  } catch {
+    $failures.Add("$Name failed: $($_.Exception.Message)")
+  } finally {
+    $request.Dispose()
+    $client.Dispose()
+  }
+}
+
 Require-Dns $InternalHost
 Require-Dns $CareersHost
 Require-Dns $OracleHost
@@ -92,6 +118,9 @@ if ($CheckOracle) {
       $failures.Add("Oracle public careers response was not valid JSON: $($_.Exception.Message)")
     }
   }
+
+  Test-CorsPreflight 'internal CORS preflight' "https://$OracleHost/api/v1/presence" "https://$InternalHost"
+  Test-CorsPreflight 'careers CORS preflight' "https://$OracleHost/api/v1/presence" "https://$CareersHost"
 }
 
 if ($failures.Count) {
