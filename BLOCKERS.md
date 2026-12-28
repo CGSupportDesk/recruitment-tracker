@@ -6,7 +6,7 @@
 
 - Severity: High for live frontend promotion; resolved for the authoritative project.
 - Status: RESOLVED — authoritative project and repository are accessible.
-- Evidence: the authenticated Vercel CLI reports the authoritative `cgs-upport-desk-s-projects/recruitment-tracker` project and `https://truhyre.theclosinggap.net`; the separate `cgadmin24s-projects` browser project remains unrelated and was not modified. The current custom-domain bundle is `/assets/index-B-EloxxW.js`, matching the current local build and containing the attendance visual rework.
+- Evidence: the authenticated Vercel CLI reports the authoritative `cgs-upport-desk-s-projects/recruitment-tracker` project and `https://truhyre.theclosinggap.net`; the separate `cgadmin24s-projects` browser project remains unrelated and was not modified. The current custom-domain bundle is `/assets/index-CYISKtqZ.js`, matching the current local build and containing the attendance visual rework.
 - Attempted: direct production promotion was retried against the authoritative scope and reached the Vercel free-plan deployment quota before build. That quota is tracked under B-007; it is no longer a repository-scope blocker.
 - Impact: resolved; the latest attendance UX is live on the authoritative custom domain and the maintained GitHub source is connected to the project.
 - Required next action: retain hosted bundle verification in the release gate; no paid upgrade is authorized.
@@ -79,7 +79,7 @@
 - Risk: independent databases can show different roles, candidates and applications.
 - Next action: finish staff identity parity, verify remaining data parity, and retire the legacy Neon path through a controlled change. Both hosted frontend contracts are already switched and live.
 - Resume-import note: validation found 5,641 source files, 5,549 unique supported PDF/DOCX files, 92 exact duplicates and approximately 1.56 GB. Profile extraction/import tooling is ready; binary ingestion is held for Oracle private storage so the free Neon PostgreSQL project is not exceeded.
-- Live parity evidence (read-only recheck, 25 Dec 2026): both APIs report 7 clients and 28 roles. The legacy continuity surface reports 4 staff identities (`admin`, `exec`, `lead`, `sarath`) and Oracle reports only the explicitly bootstrapped `admin`; Oracle reports 44 application rows versus 43 legacy application entries because two clearly labelled QA records remain in Oracle. Oracle `/api/careers` exposes 27 roles whose source status is `Open`; the one `On Hold` role remains internal. Resume binaries, staff identity parity and final hosted frontend/API cutover remain outstanding.
+- Historical parity evidence (25 Dec 2026) is retained above for audit context. Current live evidence (28 Dec 2026) supersedes its staff-account finding: Oracle now returns the four intended active identities (`admin`, `kris`, `sach`, `sarath`) with the requested roles, and all four logins have been verified. Remaining B-001 work is controlled legacy-data retirement, not staff identity creation.
 
 ### B-002 — commercial Vercel eligibility
 
