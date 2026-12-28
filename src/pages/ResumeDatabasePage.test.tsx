@@ -60,6 +60,21 @@ describe('ResumeDatabasePage HR review workflow', () => {
     expect(api.searchOracleCandidates).toHaveBeenCalledWith({ query: '', skill: '', min_experience: '', page: 1, page_size: 10 });
   });
 
+  it('clearly labels a profile whose extracted identity needs HR review', async () => {
+    api.searchOracleCandidates.mockResolvedValue({
+      items: [candidate({ full_name: null, extraction_status: 'complete', extraction_review_required: true })],
+      total: 1,
+      page: 1,
+      page_size: 10,
+    });
+
+    render(<ResumeDatabasePage />);
+
+    expect(await screen.findByRole('heading', { name: 'Name needs review' })).toBeInTheDocument();
+    expect(screen.getByText('HR review required')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Review candidate profile' })).toBeInTheDocument();
+  });
+
   it('uses has_more for fast Oracle pagination when the exact total is deferred', async () => {
     const firstPage = Array.from({ length: 10 }, (_, index) => candidate({ id: `candidate-${index}`, full_name: `Candidate ${index}` }));
     api.searchOracleCandidates
