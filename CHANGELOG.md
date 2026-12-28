@@ -1046,4 +1046,5 @@
 - Refined the calendar tiles, status color coding, selected/today states, focus treatment, member cards and responsive spacing using the shared truhyre theme.
 - No attendance API contracts or role permissions changed.
 - Verification: 29 frontend test files / 178 tests, 275 backend tests, lint, build, brand and secret checks passed.
+- Release verification: Vercel Production is Ready for commit `16fb59c`; the live bundle content hash matches local output and the hosted continuity preflight passed.
 

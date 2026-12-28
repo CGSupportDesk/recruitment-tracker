@@ -1873,4 +1873,5 @@ Last verified in this session:
 - Added calendar data attributes for stable visual QA and preserved existing role permissions, month/year controls, leave validation and approval behavior.
 - Visual QA passed with mocked executive and HR Lead sessions at the local app; screenshots are stored under the ignored `output/playwright/` folder.
 - Verification: attendance tests 13/13, full frontend suite 29 files/178 tests, backend suite 275 passed, lint, production build, brand consistency and tracked-secret scan passed.
+- Release verification: commit `16fb59c` is deployed to Vercel Production; live-bundle SHA-256 matches the local build, and hosted continuity preflight passed with Oracle readiness 200, 27 public roles and both approved CORS origins.
 
