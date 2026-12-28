@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 — Recovered explicit text-header names
+
+- Added conservative parsing for explicit `Name:` and resume-heading name lines.
+- Reprocessed the remaining 42 blank-name records successfully; the queue drained with 34 records still requiring manual review.
+
 ## 2026-12-28 — Resume search load verification
 
 - Bounded 100-request authenticated search check passed at concurrency 10: 100/100 successful, P95 526.8 ms.

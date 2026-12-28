@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-28 — Recovered explicit text-header names
+
+- Added safe extraction for explicit `Name:` fields and names on the line immediately below `Resume`/`Curriculum Vitae` headings, while rejecting role phrases such as `Python developer`.
+- Oracle deployed at commit `089b8f8`; 42 remaining blank-name profiles were reprocessed successfully with no enqueue failures.
+- Live verification: 0 queued/processing, 5,537 complete, 1,001 review-required and 34 profiles still without a reliable name signal. Verified examples include Gangadhar R V, Vishnu Jadhav and Dipak Lallan Chauhan.
+
 ## 2026-12-28 — Bounded concurrent resume-search load check
 
 - Sent 100 authenticated read-only candidate searches at throttle 10 across name, skill, location, designation and empty-query paths.
