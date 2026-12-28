@@ -1,5 +1,9 @@
 # Changelog
 
+## 28 December 2026 — role-isolation verification
+
+- Re-ran the live role matrix against Oracle; all 21 expected Admin, HR Lead and HR Executive responses passed.
+
 ## 28 December 2026 — brand-system release repair
 
 - Replaced non-brand attendance status utilities with approved truhyre brand and neutral tokens.

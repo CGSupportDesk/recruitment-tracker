@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — live role-isolation recheck
+
+- `infra/verify-role-isolation.ps1` passed all 21 Admin, HR Lead and HR Executive assertions against the Oracle API.
+- Verified authentication, Admin-only users/audit/retention/presence access, HR Lead attendance review access, Executive attendance-review denial and candidate-search access for all three roles.
+
 ## 28 December 2026 — release gate repair and promotion status
 
 - Commit `c68fc3b` aligned attendance status styling with the shared truhyre brand/neutral palette and added the missing `brand-300` token.
