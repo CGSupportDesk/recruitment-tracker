@@ -199,6 +199,7 @@ These checks are also defined in `.github/workflows/ci.yml` and run on pushes an
 
 - Completed: unauthenticated local startup smoke and setup-screen render.
 - Completed: authenticated Admin, HR Lead and HR Executive role surfaces, read-only role isolation, 27 read-safe mutation-boundary assertions and assigned-record scope verification against the running Oracle API; pending: full mutation-heavy workflow traversal against disposable/staging data.
+- Resume data-quality audit: `infra/audit-resume-field-completeness.ps1` paginates the live database and reports field completeness without inferring missing personal data; current live evidence is recorded in `PROGRESS.md`.
 - Admin, HR Lead and HR Executive login journeys.
 - Career application to candidate profile to assigned recruiter.
 - Role creation to matching recommendations to client submission.

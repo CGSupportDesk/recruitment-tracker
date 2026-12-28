@@ -1982,3 +1982,9 @@ Last verified in this session:
 - Live result for `kris`: candidates=0, applications=0, tasks=0, roles=0, clients=0, submissions=0, placements=0; no out-of-scope records detected.
 - This strengthens the existing role-isolation matrix without creating or changing production data; broader mutation and populated-assignment testing remains tracked separately.
 
+## 2026-12-28 — Resume field completeness audit
+
+- Added a repeatable, read-only completeness audit for the Smart Resume Database.
+- Live result across 5,591 profiles: 5,547 complete, 1,792 review-required; 813 locations and 670 latest designations are currently populated.
+- The audit deliberately reports missing facts rather than guessing them. Controlled reprocessing and HR review remain the correct next path for incomplete profiles.
+

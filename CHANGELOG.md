@@ -1095,3 +1095,9 @@
 - Added `infra/verify-assigned-scope.ps1`, a read-only live check that compares HR Executive applications, tasks, roles, clients, submissions and placements against the authenticated assignment context.
 - Live verification for `kris` passed with zero out-of-scope records across all seven surfaces.
 
+## 2026-12-28 — Resume field completeness audit
+
+- Added `infra/audit-resume-field-completeness.ps1` for a paginated, read-only audit of extracted profile fields.
+- Live audit covered 5,591 profiles: 5,547 extraction-complete and 1,792 flagged for review. It records missing fields without inventing resume details.
+- Current completeness evidence: 813 locations and 670 latest-designation values are present; missing values remain explicitly reviewable in the HR profile editor.
+
