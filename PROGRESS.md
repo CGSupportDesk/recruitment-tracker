@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — login throttle recovery guidance
+
+- Added a safe client-side retry hint for server-throttled login responses using the existing `Retry-After` header; no rate-limit weakening or credential change was made.
+- Added LoginPage coverage and verified 148 frontend tests, lint and production build.
+
 ## 28 December 2026 — authentication throttle audit
 
 - Confirmed the staff login dependency only checks Redis availability; successful logins are not counted against the failed-login quota.

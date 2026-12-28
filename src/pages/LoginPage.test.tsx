@@ -38,4 +38,20 @@ describe('LoginPage', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Invalid username or password.');
     expect(onLogin).not.toHaveBeenCalled();
   });
+
+  it('explains the retry window when login is throttled', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: false,
+      status: 429,
+      headers: new Headers({ 'Retry-After': '120' }),
+      json: async () => ({ detail: 'Too many failed login attempts for this account. Please try again later.' }),
+    }));
+    render(<LoginPage onLogin={vi.fn()} />);
+
+    fireEvent.change(screen.getByLabelText('Username'), { target: { value: 'admin' } });
+    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'wrong' } });
+    fireEvent.click(screen.getByRole('button', { name: /sign in/i }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Please retry in 120 seconds.');
+  });
 });
