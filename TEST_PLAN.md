@@ -1,5 +1,15 @@
 # truhyre Test Plan
 
+## Current release verification — 2026-12-28
+
+- Frontend regression: 27 test files / 144 tests passed; backend regression: 272 tests passed with one existing pytest-asyncio deprecation warning.
+- `npm audit --audit-level=high` reports 0 vulnerabilities; ESLint, TypeScript/Vite build, `git diff --check`, tracked-secret scan and brand consistency scan pass.
+- Hosted continuity passed: internal and careers shells return HTTP 200, retired Vercel compatibility routes return HTTP 410, protected Oracle search returns HTTP 401, and Oracle `/ready` reports database, migrations, Redis and resume storage `ok`.
+- Live role QA passed for Admin, HR Lead and HR Executive. The live Oracle authorization matrix matches the role policy, and authenticated production route sweeps found no browser console errors or route failures.
+- Attendance QA passed in production at desktop and 390×844: Admin team review, HR Executive self-check-in, Today selection, January 2027 view, status choices and mandatory Leave remark behavior were verified without mutating records.
+- Public careers direct HTTPS/API checks return HTTP 200 with 27 roles and privacy-safe `Confidential client` labels. Hostinger HCDN may present an automated browser-check 403; direct shell/API health remains good.
+- Oracle backup `/srv/truhyre/backups/20261228T024933Z` passed dump, archive and freshness verification. Off-host backup and mutation-heavy staging workflows remain intentionally pending.
+
 ## Current release verification — 2026-12-24
 
 - Full frontend regression: 27 test files / 131 tests passed. Expected ErrorBoundary console output is contained by its regression tests.
