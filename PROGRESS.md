@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — live data-surface smoke
+
+- Resume DB live smoke showed searchable extracted records, upload/reprocess controls and paginated results (`10+ matching candidates loaded` on the first page).
+- Candidates live smoke showed 44 visible candidates with status, assignment, interview-date and comment controls; no loading, empty-state or browser-console failure occurred.
+- A clearly labelled historical `Migration QA Candidate` remains in the database from controlled migration verification; it was not deleted during read-only QA.
+
 ## 28 December 2026 — authenticated internal route smoke
 
 - Live Admin smoke passed for `/`, `/candidates`, `/resume-database`, `/clients`, `/roles`, `/submissions`, `/placements`, `/reports`, `/settings` and `/briefcase`.
