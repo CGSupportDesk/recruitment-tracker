@@ -53,5 +53,8 @@ describe('LoginPage', () => {
     fireEvent.click(screen.getByRole('button', { name: /sign in/i }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Please retry in 120 seconds.');
+    expect(screen.getByRole('button', { name: 'Try again in 120s' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Try again in 120s' }));
+    expect(fetch).not.toHaveBeenCalledTimes(2);
   });
 });

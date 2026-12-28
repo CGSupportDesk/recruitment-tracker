@@ -1,5 +1,9 @@
 # Changelog
 
+## 28 December 2026 — login cooldown UX
+
+- Added a visible login retry countdown after a throttled attempt and prevented repeated submissions until the cooldown expires.
+
 ## 28 December 2026 — bounded startup health latency
 
 - Bounded the Oracle startup readiness probe to 8 seconds so transient upstream slowness reaches the login fallback sooner.

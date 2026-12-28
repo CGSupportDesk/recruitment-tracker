@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — login cooldown UX
+
+- Login now parses the server-provided `Retry-After` window, disables repeated submissions during throttling and shows a live countdown on the button.
+- The server-side rate limit remains unchanged; focused LoginPage tests (3), lint and production build pass.
+
 ## 28 December 2026 — bounded startup health latency
 
 - Startup health/readiness checks now time out after 8 seconds instead of the general 20-second read timeout, while normal reads, mutations and uploads retain their existing limits.
