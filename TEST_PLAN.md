@@ -207,14 +207,15 @@ These checks are also defined in `.github/workflows/ci.yml` and run on pushes an
 - Responsive smoke at mobile, tablet and desktop widths.
 - Keyboard navigation and accessible labels for all critical forms.
 - Attendance and client-submission controls have explicit accessible names; authenticated keyboard traversal remains part of staging E2E QA.
-- Presence, resume, careers and matching QA: frontend lint, production build, and 122 frontend tests pass; backend suite passes 219 tests. PDF/DOCX profile extraction, missing-field warnings, continuity search/edit/retry, career-application linking and explainable resume matching have regression coverage; hosted endpoint and protected preview smoke checks are recorded above.
+- Presence, resume, careers and matching QA: frontend lint, production build, and the current 172-test frontend suite pass; backend suite passes 275 tests. PDF/DOCX profile extraction, missing-field warnings, continuity search/edit/retry, career-application linking and explainable resume matching have regression coverage; hosted endpoint and protected preview smoke checks are recorded above.
 - Presence live smoke: Vercel bundle contains the interaction-aware heartbeat; inactive and active heartbeat semantics were verified against the authenticated hosted API.
 - Mobile smoke: authenticated dashboard rendered at 390×844 with role navigation, charts, numeric summaries and recruitment metrics visible; the live Work Hub also rendered all seven tools and quick-note controls at that viewport. Full mutation-heavy workflow coverage remains pending.
 ## Current verification snapshot — 28 December 2026
 
-- Frontend regression: 28 test files / 169 tests passed with Vitest.
-- Backend regression: 273 tests passed with one existing `pytest-asyncio` deprecation warning.
+- Frontend regression: 29 test files / 172 tests passed with Vitest.
+- Backend regression: 275 tests passed with one existing `pytest-asyncio` deprecation warning.
 - `npm run lint`, `npm run build`, tracked-secret scan, brand-consistency scan, `git diff --check`, and `npm audit --audit-level=high` passed.
-- Hosted continuity passed: internal shell 200, careers shell 200, Oracle `/ready` 200, Oracle public careers 200 with 27 roles, protected search 401, retired Vercel API paths 410, and both approved CORS origins.
-- The source accessibility releases are pushed to GitHub (`3fa9549`, `af52425`); Vercel promotion is currently held by the Hobby free daily deployment quota and is not claimed live.
+- Hosted continuity passed: internal shell 200, careers shell 200, Oracle `/health` and `/ready` 200, Oracle public careers 200 with 27 roles, protected search 401, retired Vercel API paths 410, and both approved CORS origins.
+- `infra/verify-live-bundle.ps1` passed with an exact local/live bundle hash match on the current Vercel production alias.
+- The legacy Vercel/Neon API guard is fail-closed by default in Vercel deployments; the latest diagnostic label refinement is pushed in `4123af9` and awaits the next automatic promotion.
 
