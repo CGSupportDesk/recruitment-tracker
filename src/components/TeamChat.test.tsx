@@ -55,6 +55,8 @@ describe('TeamChat', () => {
     render(<TeamChat profile={profile} open onClose={vi.fn()} onRead={onRead} />);
 
     expect(await screen.findByText('Please review the interview feedback.')).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Team chat' })).toBeInTheDocument();
+    expect(screen.getByRole('log', { name: 'Team chat messages' })).toHaveAttribute('aria-live', 'polite');
     expect(screen.getByText('HR Lead')).toBeInTheDocument();
     expect(screen.getByText('You')).toBeInTheDocument();
     await waitFor(() => expect(mocks.markChatRead).toHaveBeenCalledTimes(1));

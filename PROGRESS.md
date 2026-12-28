@@ -1636,3 +1636,8 @@ Last verified in this session:
 - Added the same skip-to-content landmark to the authenticated application shell so every internal route has a keyboard shortcut past navigation.
 - Refreshed the audit matrix to distinguish the completed skip-link work from the still-pending broader keyboard/cross-browser matrix and current Vercel quota gate.
 
+### Team chat accessibility
+
+- Added explicit dialog semantics and a labelled live message log to the internal team chat.
+- Added a regression assertion for the dialog and live-log roles; focused tests, lint and production build pass.
+
