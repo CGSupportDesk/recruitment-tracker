@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — Settings mobile overflow smoke
+
+- Live Admin Settings at 390×844 reported `document.scrollWidth=380` against a 390px viewport, so no horizontal overflow was introduced.
+- The page reported zero browser console errors or warnings.
+
 ## 28 December 2026 — live Admin user-management smoke
 
 - Settings live smoke showed all four intended users (`admin`, `kris`, `sach`, `sarath`) with the expected Admin/HR Executive/HR Lead roles.
