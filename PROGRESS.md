@@ -5,6 +5,7 @@
 - Added explicit accessible names to the Admin Settings new-user Full name, Username and Password controls after the route-wide audit found three unnamed inputs.
 - Full frontend suite passes 134 tests across 27 files; lint, production build and brand guard pass.
 - The route-wide desktop audit now has no unnamed enabled controls on any internal route except the pre-fix Settings finding, which is covered by the new regression assertions and queued for live promotion.
+- Commit `92f2509` is pushed to `main`; the explicit Vercel production deployment is Ready and the live bundle contains all three new-user labels.
 
 ## 28 December 2026 — Settings accessibility fix verified live
 
