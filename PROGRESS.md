@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — bounded resume reprocessing follow-up
+
+- Queued another bounded 100-record review batch through the protected Admin workflow; Oracle returned `requested=100`, `queued=100`, `skipped=0` and `enqueue_failures=0`.
+- Worker completion was followed by healthy Oracle readiness. The read-only completeness audit now reports 4,714 names and 680 latest-designation values populated, up from 4,711 and 670 respectively.
+- The 1,792 review-required flags remain explicit so HR can verify uncertain extraction; no missing personal facts were fabricated.
+
 ## 2026-12-29 — promoted release continuity and authorization recheck
 
 - After the Work Hub release promotion, role isolation passed 57/57 checks and safe mutation-boundary verification passed 27/27 checks for Admin, HR Lead and HR Executive.
