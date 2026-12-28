@@ -159,6 +159,31 @@ def test_worker_repairs_legacy_non_name_artifact_when_extraction_finds_name(monk
     assert candidate.full_name == 'Neethus'
 
 
+def test_worker_stores_extracted_name_when_new_candidate_has_no_name(monkeypatch, tmp_path):
+    candidate = Candidate()
+    candidate.id = UUID('00000000-0000-0000-0000-000000000031')
+    candidate.full_name = None
+    session = SuccessfulSession(candidate)
+    (tmp_path / 'candidate').mkdir()
+    (tmp_path / 'candidate' / 'original.pdf').write_bytes(b'placeholder')
+    profile = ExtractedProfile(
+        full_name='Arun Raj', email='arun@example.com', phone=None, location=None, skills=None,
+        experience_years=None, job_titles=None, previous_companies=None, education=None,
+        certifications=None, keywords=None, extracted_text='resume text', warnings=[],
+    )
+
+    monkeypatch.setattr(worker, 'session_factory', FakeSessionFactory(session))
+    monkeypatch.setattr(worker, 'get_settings', lambda: SimpleNamespace(resume_storage_root=str(tmp_path)))
+    monkeypatch.setattr(worker, 'extract_text', lambda _path: 'resume text')
+    monkeypatch.setattr(worker, 'build_profile', lambda _text, _filename=None: profile)
+
+    asyncio.run(worker._process_resume(candidate.id, 'candidate/original.pdf'))
+
+    assert candidate.full_name == 'Arun Raj'
+    assert candidate.email == 'arun@example.com'
+    assert candidate.extraction_status == 'complete'
+
+
 def test_worker_clears_legacy_icon_name_when_extraction_has_no_reliable_name(monkeypatch, tmp_path):
     candidate = Candidate()
     candidate.id = UUID('00000000-0000-0000-0000-000000000006')

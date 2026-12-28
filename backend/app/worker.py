@@ -71,8 +71,14 @@ async def _process_resume(candidate_id: UUID, storage_key: str) -> None:
             # intentionally stricter than a truthiness check and never replaces
             # a human-readable name with an inferred value.
             invalid_stored_name = bool(candidate.full_name and not _is_name_candidate(candidate.full_name))
-            if invalid_stored_name:
-                candidate.full_name = profile.full_name if _is_name_candidate(profile.full_name) else None
+            extracted_name = profile.full_name if _is_name_candidate(profile.full_name) else None
+            # New uploads start with no name. The previous conditional only
+            # repaired an invalid legacy value, leaving every valid extraction
+            # with a missing stored name. Populate empty profiles from the
+            # cautious extractor result as well; filename-inferred names remain
+            # explicitly marked for HR review by the profile warnings.
+            if not candidate.full_name or invalid_stored_name:
+                candidate.full_name = extracted_name
             candidate.email = candidate.email or profile.email
             candidate.email_normalized = (candidate.email or '').strip().lower() or None
             candidate.phone = candidate.phone or profile.phone
