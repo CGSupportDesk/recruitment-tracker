@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — post-release QA recheck
+
+- Backend regression suite passed 272 tests with one existing pytest-asyncio deprecation warning; npm high-severity audit reported 0 vulnerabilities, tracked-secret scan passed across 212 files, and `git diff --check` passed.
+- Hosted continuity remains healthy, while `infra/verify-live-bundle.ps1` continues to identify the expected local/live JavaScript hash mismatch because Vercel has not promoted commit `5df0989`.
+
 ## 28 December 2026 — attendance workspace visual refinement
 
 - Simplified the attendance header and month navigation, enlarged calendar cells for better status scanning, and added explicit approval state text to marked dates.
