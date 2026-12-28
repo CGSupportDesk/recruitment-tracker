@@ -202,6 +202,11 @@ def _infer_name_from_text(text: str) -> str | None:
 
 
 def build_profile(text: str, source_filename: str | None = None) -> ExtractedProfile:
+    # PDF/DOCX extraction frequently leaves zero-width format characters at
+    # the start of a contact line. They are invisible to HR but prevent the
+    # explicit name/header patterns below from matching. Remove only Unicode
+    # format characters; preserve line breaks and all visible resume content.
+    text = ''.join(character for character in text if unicodedata.category(character) != 'Cf')
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     email = _first_match(r'([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})', text)
     phone = _first_match(r'(\+?\d[\d\t ().-]{7,}\d)', text)

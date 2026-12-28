@@ -148,6 +148,14 @@ def test_build_profile_does_not_guess_from_ambiguous_filename():
     assert any('could not be confidently identified' in warning for warning in profile.warnings)
 
 
+def test_build_profile_ignores_zero_width_formatting_before_explicit_contact_name():
+    profile = build_profile('\u200b \u200b HARSHIL MISHRA +918320801677 harshilmishra796@gmail.com\nSkills\nSQL, Python')
+
+    assert profile.full_name == 'HARSHIL MISHRA'
+    assert profile.email == 'harshilmishra796@gmail.com'
+    assert profile.phone == '+918320801677'
+
+
 def test_build_profile_handles_initials_and_filename_suffixes():
     initials = build_profile('Resume\nPython developer', '180003000000391568_kanchan P CV.pdf')
     suffix = build_profile('Resume\nPython developer', '180003000000368997_Resume_MehulGupta-Exp10Yrs-Infosys.pdf')
