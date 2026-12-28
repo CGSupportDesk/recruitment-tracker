@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Centralized Briefcase neutral surfaces, muted text and toggle colors into the shared truhyre visual-token system so the integrated module no longer carries local palette values.
 - Re-ran authenticated mobile QA at 390×844 across all 13 internal routes: zero unnamed enabled controls, zero horizontal overflow, and zero browser errors or warnings.
 - Added explicit accessible names to the three Admin Settings new-user form controls found by the route-wide UI audit; full frontend tests, lint, build and brand guard pass.
 - Promoted commit `92f2509` to the Vercel production alias and verified the live bundle contains the three new-user accessible names.

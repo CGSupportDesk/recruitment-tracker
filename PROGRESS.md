@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — centralized Briefcase visual tokens
+
+- Replaced Briefcase-local neutral surface and text colors with shared truhyre CSS tokens, including panel, muted, note-surface and toggle colors; its existing red brand gradients and Lucide icon treatment remain unchanged.
+- Lint, production build, brand guard and the full 134-test frontend suite pass after the refactor.
+
 ## 28 December 2026 — authenticated mobile accessibility sweep
 
 - Re-ran the complete authenticated internal route set at 390×844 after the Settings label release: all 13 routes reported zero unnamed enabled controls and no horizontal overflow.
