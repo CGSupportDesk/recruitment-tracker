@@ -64,6 +64,11 @@ def _label_match(labels: str, text: str) -> str | None:
     return _first_match(rf'^\s*(?:{labels})\s*[:\-]\s*(.+?)\s*$', text)
 
 
+def _inline_label_match(labels: str, text: str) -> str | None:
+    """Read a labelled value embedded in a contact line without broad guessing."""
+    return _first_match(rf'(?:^|[|;,])\s*(?:{labels})\s*[:\-]\s*([^|;,\n]+?)\s*(?:\||$)', text)
+
+
 def _section_match(labels: str, lines: list[str]) -> str | None:
     heading_pattern = re.compile(rf'^\s*(?:{labels})\s*:?\s*$', re.IGNORECASE)
     known_heading = re.compile(r'^\s*(?:summary|objective|experience|work experience|employment|education|certifications?|skills|technical skills|projects|references|languages|achievements)\s*:?\s*$', re.IGNORECASE)
@@ -146,9 +151,9 @@ def build_profile(text: str, source_filename: str | None = None) -> ExtractedPro
         name = _infer_name_from_filename(source_filename)
         inferred_name = bool(name)
     experience = _first_match(r'(\d{1,2})\s*\+?\s*(?:years?|yrs?)\s*(?:of)?\s*(?:experience)?', text)
-    location = _label_match(r'location|city|current location|address', text) or _section_match(r'location|city|current location|address', lines)
+    location = _label_match(r'location|city|current location|address', text) or _inline_label_match(r'location|city|current location|address', text) or _section_match(r'location|city|current location|address', lines)
     skills = _label_match(r'skills|technical skills|core competencies|technologies', text) or _section_match(r'skills|technical skills|core competencies|technologies', lines)
-    job_titles = _label_match(r'job titles?|current title|designation|role', text) or _section_match(r'job titles?|current title|designation|role', lines)
+    job_titles = _label_match(r'job titles?|current title|latest designation|designation|role|position', text) or _inline_label_match(r'job titles?|current title|latest designation|designation|role|position', text) or _section_match(r'job titles?|current title|latest designation|designation|role|position', lines)
     previous_companies = _label_match(r'companies|previous companies|employers|previous employers', text) or _section_match(r'companies|previous companies|employers|previous employers', lines)
     education = _label_match(r'education|academic background|degree', text) or _section_match(r'education|academic background|degree', lines)
     certifications = _label_match(r'certifications?|certificates|professional certifications', text) or _section_match(r'certifications?|certificates|professional certifications', lines)

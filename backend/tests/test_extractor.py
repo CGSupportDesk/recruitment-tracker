@@ -50,6 +50,17 @@ def test_build_profile_extracts_explicitly_labeled_structured_fields():
     assert profile.certifications == 'AWS Certified Developer'
 
 
+def test_build_profile_extracts_inline_contact_location_and_position():
+    profile = build_profile(
+        'Jane Doe\n'
+        'Contact: +91 9999999999 | Email: jane@example.com | Location: Chennai | LinkedIn\n'
+        'Position: Senior Test Engineer\n'
+    )
+
+    assert profile.location == 'Chennai'
+    assert profile.job_titles == 'Senior Test Engineer'
+
+
 def test_build_profile_extracts_common_section_heading_values():
     profile = build_profile('Jane Doe\nSKILLS\nPython\nFastAPI\nEDUCATION\nB.Tech Computer Science\nEXPERIENCE\n8 years experience')
 
