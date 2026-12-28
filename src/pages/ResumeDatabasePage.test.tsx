@@ -67,6 +67,17 @@ describe('ResumeDatabasePage HR review workflow', () => {
     expect(api.searchOracleCandidates).toHaveBeenCalledWith({ query: '', skill: '', min_experience: '', page: 1, page_size: 10 });
   });
 
+  it('filters the database to profiles that need HR review', async () => {
+    api.searchOracleCandidates.mockResolvedValue({ items: [], total: 0, page: 1, page_size: 10 });
+
+    render(<ResumeDatabasePage />);
+    await waitFor(() => expect(api.searchOracleCandidates).toHaveBeenCalledTimes(1));
+    fireEvent.change(screen.getByRole('combobox', { name: 'Filter by profile status' }), { target: { value: 'needs_review' } });
+    fireEvent.submit(screen.getByRole('form', { name: 'Search resume database' }));
+
+    await waitFor(() => expect(api.searchOracleCandidates).toHaveBeenLastCalledWith({ query: '', skill: '', min_experience: '', review_required: true, page: 1, page_size: 10 }));
+  });
+
   it('clearly labels a profile whose extracted identity needs HR review', async () => {
     api.searchOracleCandidates.mockResolvedValue({
       items: [candidate({ full_name: null, extraction_status: 'complete', extraction_review_required: true })],

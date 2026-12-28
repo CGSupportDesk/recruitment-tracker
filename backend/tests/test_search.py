@@ -58,6 +58,13 @@ def test_role_filter_joins_applications_for_role_specific_search():
     assert 'applications.role_id' in sql
 
 
+def test_review_status_filter_is_applied_when_requested():
+    statement = candidate_search_query(None, None, None, None, limit=None, review_required=True)
+    sql = str(statement.compile(dialect=postgresql.dialect())).lower()
+
+    assert 'candidates.extraction_review_required' in sql
+
+
 def test_compact_search_migration_keeps_profile_fields_and_excludes_raw_resume_body():
     source = Path(__file__).parents[1].joinpath('migrations', '025_compact_candidate_search_document.sql').read_text(encoding='utf-8')
 

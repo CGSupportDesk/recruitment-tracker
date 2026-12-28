@@ -5,7 +5,7 @@ from sqlalchemy import Select, String, and_, case, func, or_, select, text
 from ..models import Application, Candidate
 
 
-def candidate_search_query(query: str | None, role_id: UUID | str | None, skill: str | None, min_experience: int | None, limit: int | None = 100, offset: int = 0, text_only: bool = False) -> Select:
+def candidate_search_query(query: str | None, role_id: UUID | str | None, skill: str | None, min_experience: int | None, limit: int | None = 100, offset: int = 0, text_only: bool = False, review_required: bool | None = None) -> Select:
     statement = select(Candidate)
     ranked = False
     normalized_query = query.strip() if query and query.strip() else None
@@ -31,6 +31,8 @@ def candidate_search_query(query: str | None, role_id: UUID | str | None, skill:
         statement = statement.where(Candidate.skills.ilike(f'%{normalized_skill}%'))
     if min_experience is not None:
         statement = statement.where(Candidate.experience_years >= min_experience)
+    if review_required is not None:
+        statement = statement.where(Candidate.extraction_review_required.is_(review_required))
     if role_id:
         statement = statement.join(Application, Application.candidate_id == Candidate.id).where(Application.role_id == role_id)
     # Keep legacy extraction artifacts out of the first page. The API serializer

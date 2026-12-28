@@ -477,11 +477,12 @@ export async function fetchOracleRoles() {
   return apiFetch<{ roles: Array<{ id: string; title: string; client_name: string | null }> }>('/api/v1/roles');
 }
 
-export async function searchOracleCandidates(params: { query?: string; role_id?: string; skill?: string; min_experience?: string; page?: number; page_size?: number }) {
+export async function searchOracleCandidates(params: { query?: string; role_id?: string; skill?: string; min_experience?: string; review_required?: boolean; page?: number; page_size?: number }) {
   if (!usesOracleApi) {
     const search = new URLSearchParams({ resource: 'resume-search', query: params.query ?? '' });
     if (params.skill) search.set('skill', params.skill);
     if (params.min_experience) search.set('min_experience', params.min_experience);
+    if (params.review_required !== undefined) search.set('review_required', String(params.review_required));
     if (params.page) search.set('page', String(params.page));
     if (params.page_size) search.set('page_size', String(params.page_size));
     return apiFetch<{ items: OracleCandidateProfile[]; total: number | null; page: number; page_size: number; has_more?: boolean }>(`/api/data?${search.toString()}`);
@@ -491,6 +492,7 @@ export async function searchOracleCandidates(params: { query?: string; role_id?:
   if (params.role_id) search.set('role_id', params.role_id);
   if (params.skill) search.set('skill', params.skill);
   if (params.min_experience) search.set('min_experience', params.min_experience);
+  if (params.review_required !== undefined) search.set('review_required', String(params.review_required));
   if (params.page) search.set('page', String(params.page));
   if (params.page_size) search.set('page_size', String(params.page_size));
   return apiFetch<{ items: OracleCandidateProfile[]; total: number | null; page: number; page_size: number; has_more?: boolean }>(`/api/v1/candidates/search?${search.toString()}`);
