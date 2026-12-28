@@ -7,6 +7,7 @@
 - Severity: High for live frontend promotion; resolved for the authoritative project.
 - Status: RESOLVED — authoritative project and repository are accessible.
 - Evidence: the authenticated Vercel CLI reports the authoritative `cgs-upport-desk-s-projects/recruitment-tracker` project and `https://truhyre.theclosinggap.net`; the separate `cgadmin24s-projects` browser project remains unrelated and was not modified. The current custom-domain bundle is `/assets/index-CYISKtqZ.js`, matching the current local build and containing the attendance visual rework.
+- Authoritative CLI recheck: project inspection confirms GitHub repository `CGSupportDesk/recruitment-tracker`, production branch `main`, Vite framework settings and owner `CGSupportDesk's projects`; the unrelated browser project was not the deployment source.
 - Attempted: direct production promotion was retried against the authoritative scope and reached the Vercel free-plan deployment quota before build. That quota is tracked under B-007; it is no longer a repository-scope blocker.
 - Impact: resolved; the latest attendance UX is live on the authoritative custom domain and the maintained GitHub source is connected to the project.
 - Required next action: retain hosted bundle verification in the release gate; no paid upgrade is authorized.
