@@ -203,3 +203,7 @@ The Oracle Always Free runtime does not currently include Tesseract or Python OC
 - 28 Dec 2026: role inline-edit failure handling is implemented and verified after 27 frontend files / 158 tests, lint and build passed.
 - It remains pending on the current production alias until Vercel permits the next free-plan deployment; no paid upgrade or repeated retry was attempted.
 
+### Latest backend QA — team chat
+
+- 28 Dec 2026: corrected the team-chat audit call and verified the complete backend suite at 273 passing tests.
+

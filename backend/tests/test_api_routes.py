@@ -110,6 +110,45 @@ def test_ai_assist_converts_unexpected_provider_failure_to_safe_fallback(monkeyp
     assert response.json()['provider'] == 'local-fallback'
 
 
+def test_team_chat_send_records_audit_with_staff_claims(monkeypatch):
+    from backend.app import main
+    from backend.app.main import create_chat_message
+    from backend.app.models import StaffUser
+    from backend.app.schemas import ChatMessageCreate
+
+    user_id = UUID('00000000-0000-0000-0000-000000000001')
+    audit_calls = []
+
+    async def capture_audit(db, claims, action, entity_type, entity_id=None, metadata=None):
+        audit_calls.append((claims, action, entity_type, entity_id, metadata))
+
+    class ChatSession:
+        def add(self, item):
+            if isinstance(item, main.ChatMessage):
+                item.id = UUID('00000000-0000-0000-0000-000000000002')
+
+        async def flush(self):
+            return None
+
+        async def commit(self):
+            return None
+
+        async def refresh(self, _item):
+            return None
+
+        async def get(self, model, _id):
+            if model is StaffUser:
+                return StaffUser(id=user_id, username='exec', full_name='Executive User', role='hr_executive', password_hash='hash')
+            return None
+
+    monkeypatch.setattr(main, 'write_audit', capture_audit)
+    claims = {'id': str(user_id), 'role': 'hr_executive'}
+    result = asyncio.run(create_chat_message(ChatMessageCreate(message='Hello team'), claims=claims, db=ChatSession()))
+
+    assert result['message']['body'] == 'Hello team'
+    assert audit_calls == [(claims, 'chat.message_created', 'chat_message', UUID('00000000-0000-0000-0000-000000000002'), {})]
+
+
 def test_readiness_returns_200_when_database_and_redis_are_available(monkeypatch):
     from backend.app import main
 

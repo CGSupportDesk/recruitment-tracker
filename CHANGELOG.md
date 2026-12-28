@@ -883,3 +883,9 @@
 - Added regression coverage for rejected role status updates.
 - Verification: frontend suite 27 files/158 tests, ESLint and production build passed.
 
+## 2026-12-28 — Fixed team-chat audit failure
+
+- Corrected team-chat message creation to pass authenticated staff claims into audit logging.
+- Added a regression test covering message persistence, sender serialization and audit attribution.
+- Verification: backend suite 273 tests passed.
+

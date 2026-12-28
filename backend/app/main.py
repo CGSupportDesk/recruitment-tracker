@@ -1922,7 +1922,7 @@ async def create_chat_message(payload: ChatMessageCreate, claims: dict = Depends
     message = ChatMessage(sender_id=user_id, body=payload.message.strip())
     db.add(message)
     await db.flush()
-    await write_audit(db, user_id, 'chat.message_created', 'chat_message', message.id, {})
+    await write_audit(db, claims, 'chat.message_created', 'chat_message', message.id, {})
     await db.commit()
     await db.refresh(message)
     user = await db.get(StaffUser, user_id)
