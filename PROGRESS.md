@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — scheduled hosted smoke monitoring
+
+- Changed the hosted continuity workflow from manual-only to a daily scheduled run at 03:30 UTC.
+- Scheduled runs automatically require Oracle readiness; manual runs retain the optional `check_oracle` input.
+- No infrastructure, billing, DNS or production data changes were made.
+
 ## 28 December 2026 — Vercel release check
 
 - GitHub reports the Vercel check for commit `85adf1b` as `success`; the hosted continuity verifier correction was accepted without a quota or billing change.
