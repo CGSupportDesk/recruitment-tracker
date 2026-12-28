@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-28 — Bounded concurrent resume-search load check
+
+- Sent 100 authenticated read-only candidate searches at throttle 10 across name, skill, location, designation and empty-query paths.
+- All 100 returned successfully; measured P50 was 220.6 ms, P95 was 526.8 ms and maximum was 784.9 ms. No data or infrastructure settings were changed.
+
 ## 2026-12-28 — Oracle service and search smoke verified
 
 - Correct service units are healthy: `truhyre-api`, `truhyre-worker` and `truhyre-caddy` are all active; public readiness reports database, migrations, Redis and resume storage `ok`.

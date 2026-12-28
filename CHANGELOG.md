@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 — Resume search load verification
+
+- Bounded 100-request authenticated search check passed at concurrency 10: 100/100 successful, P95 526.8 ms.
+
 ## 2026-12-28 — Oracle service and search smoke verification
 
 - Verified all three Oracle service units and readiness checks.
