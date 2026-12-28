@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Audited shared icon, gradient and chart styling across all modules; confirmed the truhyre palette/Lucide system is applied consistently and added Dashboard coverage for all visible numeric chart labels, including zero-value categories.
 - Expanded careers portal regression coverage for missing-resume validation and location filtering; frontend tests now pass 137 cases.
 - Rechecked the public careers contract directly: careers host HTTP 200, required security headers present, Oracle API returned 27 public roles, and no candidate data was mutated.
 - Increased the hosted continuity smoke workflow to run every six hours for faster detection of API, CORS, DNS and portal regressions; checks remain read-only.

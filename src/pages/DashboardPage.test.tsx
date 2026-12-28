@@ -35,14 +35,14 @@ describe('DashboardPage charts', () => {
         created_at: '2026-10-01', updated_at: '2026-10-01',
       }]}
       roles={[{
-        id: 'role-1', client_id: 'client-1', job_title: 'Recruiter', role_received_date: '2026-10-01',
+        id: 'role-1', client_id: 'client-1', job_title: 'Recruiter', role_received_date: '2999-10-01',
         budget: null, openings: 1, experience_required: '2 years', required_skills: 'Sourcing',
         job_location: 'Remote', qualifications: null, priority: 'High', role_status: 'Open',
         job_description: null, internal_notes: null, completion_date: null,
         created_at: '2026-10-01', updated_at: '2026-10-01',
       }]}
       candidates={[{
-        id: 'candidate-1', role_id: 'role-1', candidate_name: 'Candidate One', date_shared: '2026-10-01',
+        id: 'candidate-1', role_id: 'role-1', candidate_name: 'Candidate One', date_shared: '2999-10-01',
         status: 'Pending', remarks: null, created_at: '2026-10-01', updated_at: '2026-10-01',
       }]}
     />);
@@ -53,7 +53,17 @@ describe('DashboardPage charts', () => {
     expect(screen.getByText('Role Aging Distribution')).toBeInTheDocument();
     expect(screen.getAllByText(/value$/)).toHaveLength(6);
     expect(screen.getByLabelText('Pending: 1')).toBeInTheDocument();
+    expect(screen.getByLabelText('Selected: 0')).toBeInTheDocument();
+    expect(screen.getByLabelText('Rejected: 0')).toBeInTheDocument();
     expect(screen.getByLabelText('Open: 1')).toBeInTheDocument();
-    expect(screen.getByLabelText('Critical: 1')).toBeInTheDocument();
+    expect(screen.getByLabelText('In Progress: 0')).toBeInTheDocument();
+    expect(screen.getByLabelText('On Hold: 0')).toBeInTheDocument();
+    expect(screen.getByLabelText('Filled: 0')).toBeInTheDocument();
+    expect(screen.getByLabelText('Closed: 0')).toBeInTheDocument();
+    expect(screen.getByLabelText('Cancelled: 0')).toBeInTheDocument();
+    expect(screen.getByLabelText('Fresh: 1')).toBeInTheDocument();
+    expect(screen.getByLabelText('Monitor: 0')).toBeInTheDocument();
+    expect(screen.getByLabelText('Attention: 0')).toBeInTheDocument();
+    expect(screen.getByLabelText('Critical: 0')).toBeInTheDocument();
   });
 });

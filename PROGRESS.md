@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — chart label and visual consistency QA
+
+- Audited all source modules for palette drift: gradients use shared `brand-*` tokens, charts use `truhyrePalette`/`chartPalette`, icons use Lucide, and no rogue accent utility colors were found.
+- Strengthened Dashboard chart regression coverage for every visible status and aging summary, including zero-value categories and deterministic label rendering.
+- Focused dashboard test, brand guard, lint and production build pass.
+
 ## 28 December 2026 — careers form regression coverage expanded
 
 - Added public careers tests for missing-resume rejection and location filtering while preserving the selected application role.
