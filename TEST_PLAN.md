@@ -210,3 +210,11 @@ These checks are also defined in `.github/workflows/ci.yml` and run on pushes an
 - Presence, resume, careers and matching QA: frontend lint, production build, and 122 frontend tests pass; backend suite passes 219 tests. PDF/DOCX profile extraction, missing-field warnings, continuity search/edit/retry, career-application linking and explainable resume matching have regression coverage; hosted endpoint and protected preview smoke checks are recorded above.
 - Presence live smoke: Vercel bundle contains the interaction-aware heartbeat; inactive and active heartbeat semantics were verified against the authenticated hosted API.
 - Mobile smoke: authenticated dashboard rendered at 390×844 with role navigation, charts, numeric summaries and recruitment metrics visible; the live Work Hub also rendered all seven tools and quick-note controls at that viewport. Full mutation-heavy workflow coverage remains pending.
+## Current verification snapshot — 28 December 2026
+
+- Frontend regression: 27 test files / 164 tests passed with Vitest.
+- Backend regression: 273 tests passed with one existing `pytest-asyncio` deprecation warning.
+- `npm run lint`, `npm run build`, tracked-secret scan, brand-consistency scan, `git diff --check`, and `npm audit --audit-level=high` passed.
+- Hosted continuity passed: internal shell 200, careers shell 200, Oracle `/ready` 200, Oracle public careers 200 with 27 roles, protected search 401, retired Vercel API paths 410, and both approved CORS origins.
+- The source accessibility releases are pushed to GitHub (`3fa9549`, `af52425`); Vercel promotion is currently held by the Hobby free daily deployment quota and is not claimed live.
+
