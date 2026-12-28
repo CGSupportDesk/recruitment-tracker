@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — authentication throttle audit
+
+- Confirmed the staff login dependency only checks Redis availability; successful logins are not counted against the failed-login quota.
+- Failed attempts remain scoped by normalized username and source address, and successful authentication clears that account/source window. npm high-severity audit returned zero vulnerabilities.
+
 ## 28 December 2026 — hosted continuity recheck
 
 - `infra/verify-hosted-continuity.ps1 -CheckOracle` passed: all three DNS records, internal/careers shells, retired legacy 410 boundaries, protected Oracle 401, Oracle provider/readiness, 27 public roles and both CORS preflights are healthy.
