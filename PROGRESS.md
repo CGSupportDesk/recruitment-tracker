@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — public careers smoke recheck
+
+- `careers.theclosinggap.net/` and `/roles` returned HTTP 200.
+- Oracle public careers data returned HTTP 200 with 27 published roles.
+- No application was submitted and no production data was changed.
+
 ## 2026-12-29 — Smart Resume Database completeness recheck
 
 - Read-only Admin audit found 5,591 candidate records across 56 pages; 5,547 are marked extraction-complete and 1,792 remain explicitly flagged for HR review.
