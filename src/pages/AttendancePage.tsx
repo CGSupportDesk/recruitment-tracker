@@ -42,19 +42,19 @@ const count = (year: number, month: number) => new Date(year, month, 0).getDate(
 const monthName = (month: number, year?: number) => new Date(year ?? 2020, month - 1, 1).toLocaleString(undefined, { month: 'long' });
 
 const statusClasses: Record<string, string> = {
-  Present: 'border-brand-200 bg-brand-50 text-brand-800',
-  Absent: 'border-slate-300 bg-slate-200 text-slate-800',
-  Leave: 'border-brand-300 bg-brand-200 text-brand-900',
-  'Half day - first half': 'border-brand-200 bg-brand-100 text-brand-900',
-  'Half day - second half': 'border-slate-200 bg-slate-100 text-slate-700',
+  Present: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+  Absent: 'border-rose-200 bg-rose-50 text-rose-800',
+  Leave: 'border-amber-200 bg-amber-50 text-amber-800',
+  'Half day - first half': 'border-sky-200 bg-sky-50 text-sky-800',
+  'Half day - second half': 'border-violet-200 bg-violet-50 text-violet-800',
 };
 
 function statusTone(status?: string) {
-  if (status === 'Present') return 'bg-brand-500';
-  if (status === 'Absent') return 'bg-slate-500';
-  if (status === 'Leave') return 'bg-brand-400';
-  if (status === 'Half day - first half') return 'bg-brand-300';
-  if (status === 'Half day - second half') return 'bg-slate-400';
+  if (status === 'Present') return 'bg-emerald-500';
+  if (status === 'Absent') return 'bg-rose-500';
+  if (status === 'Leave') return 'bg-amber-500';
+  if (status === 'Half day - first half') return 'bg-sky-500';
+  if (status === 'Half day - second half') return 'bg-violet-500';
   return 'bg-slate-300';
 }
 
@@ -76,7 +76,7 @@ function MonthPicker({ year, month, setYear, setMonth }: { year: number; month: 
 }
 
 function Legend() {
-  const items: Array<[string, string, string]> = [['Unmarked', 'border-slate-200 bg-slate-50 text-slate-500', 'bg-slate-300'], ['Present', statusClasses.Present, 'bg-brand-500'], ['Absent', statusClasses.Absent, 'bg-slate-500'], ['Leave', statusClasses.Leave, 'bg-brand-400'], ['Half day', 'border-brand-200 bg-brand-100 text-brand-900', 'bg-brand-300'], ['Holiday', 'border-brand-100 bg-brand-50/60 text-brand-700', 'bg-brand-500']];
+  const items: Array<[string, string, string]> = [['Unmarked', 'border-slate-200 bg-slate-50 text-slate-500', 'bg-slate-300'], ['Present', statusClasses.Present, statusTone('Present')], ['Absent', statusClasses.Absent, statusTone('Absent')], ['Leave', statusClasses.Leave, statusTone('Leave')], ['Half day', 'border-sky-200 bg-sky-50 text-sky-800', statusTone('Half day - first half')], ['Holiday', 'border-brand-100 bg-brand-50/60 text-brand-700', 'bg-brand-500']];
   return <div className="attendance-legend flex flex-wrap gap-2" aria-label="Attendance legend">{items.map(([label, classes, dot]) => <span key={label} className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold ${classes}`}><span className={`h-1.5 w-1.5 rounded-full ${dot}`} />{label}</span>)}</div>;
 }
 
@@ -125,12 +125,12 @@ function CalendarGrid({ year, month, records, onSelect, selected, labelledBy, me
 }
 
 function StatCard({ icon: Icon, label, value, detail, tone = 'brand' }: { icon: typeof CalendarCheck; label: string; value: string | number; detail: string; tone?: 'brand' | 'ink' }) {
-  return <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"><span className={`absolute inset-x-0 top-0 h-1 ${tone === 'ink' ? 'bg-slate-400' : 'bg-brand-500'}`} /><div className="flex items-start justify-between gap-3 pt-1"><div><p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">{label}</p><p className="mt-2 text-2xl font-semibold tracking-tight text-ink">{value}</p><p className="mt-1 text-xs text-slate-500">{detail}</p></div><span className={`brand-icon-tile h-10 w-10 ${tone === 'ink' ? 'border-slate-200 bg-slate-100 text-ink' : ''}`}><Icon size={17} /></span></div></div>;
+  return <div className="attendance-stat relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"><span className={`absolute inset-y-0 left-0 w-1 ${tone === 'ink' ? 'bg-slate-400' : 'bg-brand-500'}`} /><div className="flex items-start justify-between gap-3 pl-1"><div><p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">{label}</p><p className="mt-2 text-2xl font-semibold tracking-tight text-ink">{value}</p><p className="mt-1 text-xs text-slate-500">{detail}</p></div><span className={`brand-icon-tile h-10 w-10 ${tone === 'ink' ? 'border-slate-200 bg-slate-100 text-ink' : ''}`}><Icon size={17} /></span></div></div>;
 }
 
 function PageFrame({ title, eyebrow, subtitle, year, month, setYear, setMonth, error, message, onToday, children }: { title: string; eyebrow: string; subtitle: string; year: number; month: number; setYear: (value: number) => void; setMonth: (value: number) => void; error?: string | null; message?: string | null; onToday?: () => void; children: ReactNode }) {
   const shift = (offset: number) => { const next = new Date(year, month - 1 + offset, 1); setYear(next.getFullYear()); setMonth(next.getMonth() + 1); };
-  return <div className="attendance-page space-y-5 pb-10"><section className="attendance-hero overflow-hidden rounded-3xl shadow-soft"><div className="flex flex-col gap-4 px-5 py-5 sm:px-7 sm:py-6 md:flex-row md:items-center md:justify-between"><div className="flex min-w-0 items-start gap-3"><span className="attendance-hero-icon mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"><CalendarCheck size={21} /></span><div className="min-w-0"><p className="attendance-hero-eyebrow">{eyebrow}</p><h2 className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-[1.75rem]">{title}</h2><p className="mt-1.5 max-w-2xl text-sm leading-5 text-white/75">{subtitle}</p></div></div><div className="attendance-period flex shrink-0 items-center justify-between gap-2 rounded-2xl p-2 md:ml-4 md:justify-end"><button type="button" className="attendance-period-button h-9 px-3 text-xs" aria-label="Go to current month" onClick={onToday ?? (() => { const today = new Date(); setYear(today.getFullYear()); setMonth(today.getMonth() + 1); })}><Sun size={14} />Today</button><button type="button" className="attendance-period-button h-9 w-9 p-0" aria-label="Previous month" onClick={() => shift(-1)}><ChevronLeft size={17} /></button><div><p className="mb-1 px-1 text-[9px] font-bold uppercase tracking-[0.16em] text-white/60">Viewing period</p><MonthPicker {...{ year, month, setYear, setMonth }} /></div><button type="button" className="attendance-period-button h-9 w-9 p-0" aria-label="Next month" onClick={() => shift(1)}><ChevronRight size={17} /></button></div></div></section>{(error || message) && <div role="alert" className={`attendance-alert flex items-center gap-2 rounded-2xl border px-4 py-3 text-sm ${error ? 'border-brand-200 bg-brand-50 text-brand-800' : 'border-brand-100 bg-brand-50 text-brand-700'}`}><CircleAlert size={16} />{error || message}</div>}{children}</div>;
+  return <div className="attendance-page space-y-5 pb-10"><section className="attendance-hero overflow-hidden rounded-3xl shadow-soft"><div className="flex flex-col gap-5 px-5 py-5 sm:px-7 sm:py-6 md:flex-row md:items-center md:justify-between"><div className="flex min-w-0 items-start gap-3"><span className="attendance-hero-icon mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"><CalendarCheck size={21} /></span><div className="min-w-0"><p className="attendance-hero-eyebrow">{eyebrow}</p><h2 className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-[1.75rem]">{title}</h2><p className="mt-1.5 max-w-2xl text-sm leading-5 text-white/75">{subtitle}</p></div></div><div className="attendance-period flex shrink-0 items-center justify-between gap-2 rounded-2xl p-2 md:ml-4 md:justify-end"><button type="button" className="attendance-period-button h-9 px-3 text-xs" aria-label="Go to current month" onClick={onToday ?? (() => { const today = new Date(); setYear(today.getFullYear()); setMonth(today.getMonth() + 1); })}><Sun size={14} />Today</button><button type="button" className="attendance-period-button h-9 w-9 p-0" aria-label="Previous month" onClick={() => shift(-1)}><ChevronLeft size={17} /></button><div><p className="mb-1 px-1 text-[9px] font-bold uppercase tracking-[0.16em] text-white/60">Viewing period</p><MonthPicker {...{ year, month, setYear, setMonth }} /></div><button type="button" className="attendance-period-button h-9 w-9 p-0" aria-label="Next month" onClick={() => shift(1)}><ChevronRight size={17} /></button></div></div></section>{(error || message) && <div role="alert" className={`attendance-alert flex items-center gap-2 rounded-2xl border px-4 py-3 text-sm ${error ? 'border-brand-200 bg-brand-50 text-brand-800' : 'border-emerald-200 bg-emerald-50 text-emerald-800'}`}><CircleAlert size={16} />{error || message}</div>}{children}</div>;
 }
 
 function MonthToolbar({ year, month, countLabel }: { year: number; month: number; countLabel: string }) {
@@ -139,11 +139,11 @@ function MonthToolbar({ year, month, countLabel }: { year: number; month: number
 
 function StatusChoices({ value, onChange }: { value: AttendanceStatus; onChange: (value: AttendanceStatus) => void }) {
   const choices: Array<{ value: AttendanceStatus; label: string; tone: string }> = [
-    { value: 'Present', label: 'Present', tone: 'border-brand-200 bg-brand-50 text-brand-800' },
-    { value: 'Absent', label: 'Absent', tone: 'border-slate-300 bg-slate-200 text-slate-800' },
-    { value: 'Half day - first half', label: '1st half', tone: 'border-brand-200 bg-brand-100 text-brand-900' },
-    { value: 'Half day - second half', label: '2nd half', tone: 'border-slate-200 bg-slate-100 text-slate-700' },
-    { value: 'Leave', label: 'Leave', tone: 'border-brand-300 bg-brand-200 text-brand-900' },
+    { value: 'Present', label: 'Present', tone: statusClasses.Present },
+    { value: 'Absent', label: 'Absent', tone: statusClasses.Absent },
+    { value: 'Half day - first half', label: '1st half', tone: statusClasses['Half day - first half'] },
+    { value: 'Half day - second half', label: '2nd half', tone: statusClasses['Half day - second half'] },
+    { value: 'Leave', label: 'Leave', tone: statusClasses.Leave },
   ];
   return <div className="grid grid-cols-2 gap-2 sm:grid-cols-5" role="group" aria-label="Attendance status choices">{choices.map((choice) => <button key={choice.value} type="button" aria-pressed={value === choice.value} onClick={() => onChange(choice.value)} className={`min-h-[50px] rounded-2xl border px-2 py-2 text-xs font-semibold transition hover:-translate-y-0.5 hover:shadow-sm ${choice.tone} ${value === choice.value ? 'scale-[1.02] ring-2 ring-brand-500 ring-offset-2 shadow-sm' : 'opacity-70 hover:opacity-100'}`}><span className={`mx-auto mb-1 block h-2 w-2 rounded-full ${statusTone(choice.value)}`} aria-hidden="true" />{choice.label}</button>)}</div>;
 }
