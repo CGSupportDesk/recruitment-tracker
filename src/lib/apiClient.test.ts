@@ -32,6 +32,11 @@ describe('apiClient', () => {
     expect(appendQuery('/api/data?resource=applications', query)).toBe('/api/data?resource=applications&page=2&page_size=50');
   });
 
+  it('keeps Vercel-hosted production aliases on the Oracle API', () => {
+    expect(resolveApiRouting('recruitment-tracker-cg.vercel.app', '').apiBaseUrl).toBe('https://api.theclosinggap.net');
+    expect(resolveApiRouting('recruitment-tracker-cg.vercel.app', '').usesOracleApi).toBe(true);
+  });
+
   it('bounds the review reprocessing batch and uses the legacy-compatible route', async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ requested: 100, queued: 100, skipped: 0, enqueue_failures: 0 }) });
     vi.stubGlobal('fetch', fetchMock);

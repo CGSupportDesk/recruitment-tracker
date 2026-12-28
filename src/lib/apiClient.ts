@@ -3,10 +3,11 @@ const hostname = typeof window !== 'undefined' ? window.location.hostname : '';
 export function resolveApiRouting(currentHostname: string, configuredApiBaseUrl: string) {
   const isCareerPortal = currentHostname === 'careers.theclosinggap.net';
   const isHostedInternalApp = currentHostname === 'truhyre.theclosinggap.net';
+  const isVercelHostedInternalApp = currentHostname.endsWith('.vercel.app');
   // Hosted production now uses the verified Oracle origin by default. Local
   // development can still opt into an explicit API base URL, while the legacy
   // Vercel/Neon path remains available for controlled migration work.
-  const hostedOracleApiBaseUrl = isCareerPortal || isHostedInternalApp ? 'https://api.theclosinggap.net' : '';
+  const hostedOracleApiBaseUrl = isCareerPortal || isHostedInternalApp || isVercelHostedInternalApp ? 'https://api.theclosinggap.net' : '';
   // Never allow a stale build-time variable to override the production
   // cutover. Hosted domains must stay on the verified Oracle API; only local
   // and explicitly configured non-hosted environments may choose their base.
