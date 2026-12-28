@@ -10,7 +10,8 @@ describe('Attendance calendar workflow', () => {
     api.fetchSelfAttendance.mockResolvedValue({ attendance: [] });
     render(<AttendancePage role="hr_executive" />);
     expect(screen.getByText('My attendance')).toBeInTheDocument();
-    expect(screen.getByRole('grid', { name: /attendance calendar/ })).toBeInTheDocument();
+    expect(screen.getByRole('grid', { name: 'Your attendance' })).toHaveAttribute('aria-labelledby', 'my-calendar-heading');
+    expect(screen.getByRole('heading', { name: 'Your attendance' })).toHaveAttribute('id', 'my-calendar-heading');
     fireEvent.click(screen.getAllByRole('button', { name: /Not marked/i })[0]);
     fireEvent.change(screen.getByLabelText('My attendance status'), { target: { value: 'Leave' } });
     fireEvent.click(screen.getByRole('button', { name: 'Submit for approval' }));
