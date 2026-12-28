@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { apiFetch, appendQuery, approveAttendanceBatch, deleteUser, fetchAttendanceReview, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, fetchSelfAttendance, getCurrentProfile, getResumePreviewUrl, login, reprocessOracleReviewBatch, requestAIAssist, resolveApiRouting, resolveStaffUserPath, retryOracleResume, saveSelfAttendance, searchOracleCandidates, sendPresenceHeartbeat, submitCareerApplication, updateUser, updateUserPassword, uploadResume, validateBulkResumeCount, MAX_BULK_RESUME_COUNT } from './apiClient';
+import { apiFetch, appendQuery, approveAttendanceBatch, deleteUser, fetchAttendanceReview, fetchChat, fetchCommandCentre, fetchNotifications, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, fetchSelfAttendance, getCurrentProfile, getResumePreviewUrl, login, markChatRead, reprocessOracleReviewBatch, requestAIAssist, resolveApiRouting, resolveStaffUserPath, retryOracleResume, saveSelfAttendance, searchOracleCandidates, sendChatMessage, sendPresenceHeartbeat, submitCareerApplication, updateUser, updateUserPassword, uploadResume, validateBulkResumeCount, MAX_BULK_RESUME_COUNT } from './apiClient';
 
 describe('apiClient', () => {
   it('uses the self-service attendance and approval contracts', async () => {
@@ -336,5 +336,31 @@ describe('apiClient', () => {
 
     expect(fetchMock.mock.calls[0][0]).toBe('/api/data?resource=presence');
     expect(JSON.parse(String((fetchMock.mock.calls[0][1] as RequestInit).body))).toEqual({ active: false });
+  });
+
+  it('keeps command-centre, notifications and team-chat contracts wired together', async () => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ assignments: [], performance: {} }) })
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ notifications: [], count: 0 }) })
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ messages: [], unread_count: 0 }) })
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ message: { id: 'message-1' } }) })
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ read: true }) });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await fetchCommandCentre();
+    await fetchNotifications();
+    await fetchChat();
+    await sendChatMessage('Hello team');
+    await markChatRead();
+
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+      '/api/data?resource=command-centre',
+      '/api/data?resource=notifications',
+      '/api/data?resource=chat',
+      '/api/data?resource=chat',
+      '/api/data?resource=chat-read',
+    ]);
+    expect(JSON.parse(String((fetchMock.mock.calls[3][1] as RequestInit).body))).toEqual({ message: 'Hello team' });
+    expect((fetchMock.mock.calls[4][1] as RequestInit).method).toBe('POST');
   });
 });

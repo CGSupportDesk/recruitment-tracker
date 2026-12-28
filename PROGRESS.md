@@ -2325,4 +2325,5 @@ Last verified in this session:
 - Hosted bundle parity and continuity recheck passed: the live custom-domain bundle exactly matches local output, and internal/careers/API shells, Oracle readiness, CORS, protected-route authentication and retired legacy routes all returned expected results.
 - Static release gates passed: brand consistency across 63 source files, tracked-secret scanning across 220 tracked files, and `npm audit --omit=dev` with zero advisories.
 - Re-ran live authorization QA after the Admin credential reset: role isolation passed 57/57 assertions and mutation boundaries passed 36/36 safe assertions for Admin, HR Lead and HR Executive. The probes created no records and changed no production data.
+- Added frontend API-client contract coverage for command centre, notifications and team chat (including message payload and read acknowledgement). Focused coverage passed 33/33; full frontend regression now passes 29 files/188 tests, lint and production build.
 
