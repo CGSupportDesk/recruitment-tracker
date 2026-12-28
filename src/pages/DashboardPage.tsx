@@ -94,21 +94,23 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
   const roleStatusColors = chartPalette;
   const rolesByStatusWithColor = rolesByStatus.map((item, index) => ({ ...item, color: roleStatusColors[index] }));
 
-  const monthly = Array.from(
-    [...roles.map((role) => role.role_received_date), ...candidates.map((candidate) => candidate.date_shared)]
-      .reduce((map, date) => {
-        const key = monthKey(date);
-        map.set(key, {
-          month: key,
-          sortKey: monthSortKey(date),
-          roles: roles.filter((role) => monthKey(role.role_received_date) === key).length,
-          candidates: candidates.filter((candidate) => monthKey(candidate.date_shared) === key).length,
-          filled: roles.filter((role) => role.completion_date && monthKey(role.completion_date) === key && role.role_status === 'Filled').length,
-        });
-        return map;
-      }, new Map<string, { month: string; sortKey: number; roles: number; candidates: number; filled: number }>())
-      .values(),
-  ).sort((a, b) => a.sortKey - b.sortKey).slice(-6);
+  const monthlyMap = new Map<string, { month: string; sortKey: number; roles: number; candidates: number; filled: number }>();
+  const monthlyBucket = (date: string) => {
+    const key = monthKey(date);
+    const existing = monthlyMap.get(key);
+    if (existing) return existing;
+    const bucket = { month: key, sortKey: monthSortKey(date), roles: 0, candidates: 0, filled: 0 };
+    monthlyMap.set(key, bucket);
+    return bucket;
+  };
+  roles.forEach((role) => {
+    monthlyBucket(role.role_received_date).roles += 1;
+    if (role.completion_date && role.role_status === 'Filled') monthlyBucket(role.completion_date).filled += 1;
+  });
+  candidates.forEach((candidate) => {
+    monthlyBucket(candidate.date_shared).candidates += 1;
+  });
+  const monthly = Array.from(monthlyMap.values()).sort((a, b) => a.sortKey - b.sortKey).slice(-6);
   const monthlyTotals = [
     { name: 'Roles', value: monthly.reduce((total, item) => total + item.roles, 0) },
     { name: 'Candidates', value: monthly.reduce((total, item) => total + item.candidates, 0) },
