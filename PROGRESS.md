@@ -79,6 +79,11 @@
 - Authenticated Admin user-management read returned only `id`, `username`, `full_name`, `role`, `created_at` and `updated_at` fields.
 - Confirmed neither `password` nor `password_hash` is exposed by the live `/api/users` response; Oracle readiness remained `ready` during the check.
 
+## 28 December 2026 — Admin user-management workflow QA
+
+- Ran a disposable live Admin workflow without touching existing accounts: create a temporary HR Executive, verify duplicate username rejection (`409`), update full name/role/password, authenticate with the new password, delete the account, and confirm post-deletion login rejection (`401`).
+- The temporary account was removed successfully; no production user credentials were changed.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.
