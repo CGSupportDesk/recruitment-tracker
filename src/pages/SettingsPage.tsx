@@ -35,6 +35,13 @@ const roleLabels: Record<AuthProfile["role"], string> = {
   hr_executive: "HR Executive",
 };
 
+function formatStorageBytes(value?: number | null) {
+  if (value === undefined || value === null) return "Unavailable";
+  if (value < 1024 * 1024) return `${Math.round(value / 1024)} KB`;
+  if (value < 1024 * 1024 * 1024) return `${(value / (1024 * 1024)).toFixed(1)} MB`;
+  return `${(value / (1024 * 1024 * 1024)).toFixed(1)} GB`;
+}
+
 export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
   const [users, setUsers] = useState<ManagedUser[]>([]);
   const [form, setForm] = useState({
@@ -586,6 +593,9 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
               <div className="mt-1 text-2xl font-semibold">
                 {(retentionAudit.resume_bytes / (1024 * 1024)).toFixed(1)} MB
               </div>
+              <p className="mt-2 text-xs text-slate-500">
+                {formatStorageBytes(retentionAudit.storage_free_bytes)} free of {formatStorageBytes(retentionAudit.storage_total_bytes)}
+              </p>
             </div>
           </div>
           {retentionAudit.stale_candidates?.length ? (

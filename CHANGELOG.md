@@ -1048,3 +1048,9 @@
 - Verification: 29 frontend test files / 178 tests, 275 backend tests, lint, build, brand and secret checks passed.
 - Release verification: Vercel Production is Ready for commit `16fb59c`; the live bundle content hash matches local output and the hosted continuity preflight passed.
 
+### 2026-12-28 — Admin storage-capacity visibility
+
+- Added live private-resume filesystem total/free capacity to the Admin retention audit and Settings panel.
+- Kept the endpoint admin-only and fail-safe when the storage path cannot be inspected; no upload, deletion or infrastructure behavior changed.
+- Verification: full frontend suite 178 tests, backend suite 275 tests, lint, build, brand and secret scans passed.
+

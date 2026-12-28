@@ -194,6 +194,8 @@ export interface RetentionAudit {
   stale_candidate_count: number;
   stale_candidates?: Array<{ id: string; full_name: string | null; extraction_status: string; last_activity_at: string }>;
   resume_bytes: number;
+  storage_total_bytes?: number | null;
+  storage_free_bytes?: number | null;
   action: 'review_only';
   deletion_enabled: false;
 }

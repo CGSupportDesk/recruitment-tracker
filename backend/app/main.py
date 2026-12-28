@@ -506,6 +506,13 @@ async def retention_audit(_: dict = Depends(require_admin), db: AsyncSession = D
         .limit(100)
     )).all()
     resume_bytes = int(await db.scalar(select(func.coalesce(func.sum(Resume.size_bytes), 0))) or 0)
+    try:
+        storage_usage = shutil.disk_usage(Path(settings.resume_storage_root).resolve())
+        storage_total_bytes: int | None = int(storage_usage.total)
+        storage_free_bytes: int | None = int(storage_usage.free)
+    except (OSError, ValueError):
+        storage_total_bytes = None
+        storage_free_bytes = None
     return {
         'retention_days': settings.candidate_retention_days,
         'cutoff_at': cutoff,
@@ -521,6 +528,8 @@ async def retention_audit(_: dict = Depends(require_admin), db: AsyncSession = D
             for candidate_id, full_name, extraction_status, last_activity_at in stale_rows
         ],
         'resume_bytes': resume_bytes,
+        'storage_total_bytes': storage_total_bytes,
+        'storage_free_bytes': storage_free_bytes,
         'action': 'review_only',
         'deletion_enabled': False,
     }

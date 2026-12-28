@@ -1881,3 +1881,10 @@ Last verified in this session:
 - A transient public API timeout was isolated to the Oracle Caddy edge process, while FastAPI, PostgreSQL and Redis remained healthy. The existing enabled `truhyre-caddy.service` was safely restarted with its unchanged configuration.
 - Verified after recovery: public `/ready` 200, database/migrations/Redis/resume-storage checks `ok`, and the production API is reachable again. The generic `caddy.service` unit remains unrelated; the deployed unit is `truhyre-caddy.service`.
 
+## 2026-12-28 — Admin resume-storage capacity visibility
+
+- Extended the Admin-only retention audit to report the private resume filesystem's total and free bytes in addition to stored resume bytes.
+- Added the capacity values to Admin Settings so the storage shortfall is visible before uploads fail; the endpoint returns `Unavailable` when the storage path cannot be inspected.
+- Verification: retention API tests 4 passed, Settings tests 7 passed, full frontend suite 29 files/178 tests, backend suite 275 passed, lint, build, brand and tracked-secret checks passed.
+- Oracle Always Free research confirms 200 GB of combined free block-volume capacity per tenancy, including boot and attached volumes, when created in the tenancy home region. No volume was created; the current 30 GB root-volume limitation remains open.
+

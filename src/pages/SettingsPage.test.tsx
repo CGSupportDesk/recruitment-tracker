@@ -43,13 +43,14 @@ describe('SettingsPage admin controls', () => {
 
   it('prevents self-delete while allowing admin password updates for managed users', async () => {
     mocks.fetchUsers.mockResolvedValue({ users });
-    mocks.fetchRetentionAudit.mockResolvedValue({ retention_days: 730, cutoff_at: '2024-10-01T00:00:00Z', candidate_count: 12, stale_candidate_count: 3, resume_bytes: 5242880, action: 'review_only', deletion_enabled: false });
+    mocks.fetchRetentionAudit.mockResolvedValue({ retention_days: 730, cutoff_at: '2024-10-01T00:00:00Z', candidate_count: 12, stale_candidate_count: 3, resume_bytes: 5242880, storage_free_bytes: 60 * 1024 * 1024 * 1024, storage_total_bytes: 100 * 1024 * 1024 * 1024, action: 'review_only', deletion_enabled: false });
     mocks.updateUserPassword.mockResolvedValue({ user: users[1] });
     render(<SettingsPage profile={admin} onLogout={vi.fn()} />);
 
     expect(await screen.findByText('Recruiter User')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Data retention audit' })).toBeInTheDocument();
     expect(screen.getByText('Potentially stale')).toBeInTheDocument();
+    expect(screen.getByText('60.0 GB free of 100.0 GB')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Delete Admin User' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Delete Recruiter User' })).toBeEnabled();
     expect(screen.getByLabelText('Username for password change for Recruiter User')).toHaveValue('recruiter');
