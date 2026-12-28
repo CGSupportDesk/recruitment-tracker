@@ -2297,4 +2297,5 @@ Last verified in this session:
 - Local/live bundle verification passed with an exact SHA-256 match for `assets/index-kemr035o.js` (`fc793821def727a023d9872a9e956aae1e78d9f38c6983f482876540d05b59b6`).
 - Performed a backend route-surface audit: the explicit public/protected invariant passed, confirming every FastAPI route is either intentionally public with its rate limiter or behind an HR/Admin dependency. Focused test passed 1/1; only the existing pytest-asyncio deprecation warning was emitted.
 - Re-ran the full authorization service suite covering Admin/HR guards and Executive candidate, role, client, communication, task, placement and submission scopes: 20/20 passed. Production data was not touched.
+- Improved staff-login and public-intake throttling feedback to use Redis's remaining TTL in the `Retry-After` header and user message, instead of always reporting the full configured window. The security limit and fail-closed behavior are unchanged; rate-limit tests pass 8/8 and the full backend suite remains 286/286.
 

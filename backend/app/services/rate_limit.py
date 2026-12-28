@@ -21,8 +21,20 @@ async def _rate_limit(request: Request, key_prefix: str, limit: int, window_seco
     finally:
         await redis.aclose()
     if count > limit:
-        detail = quota_detail if re.search(r'retry again in \d+ seconds', quota_detail, re.IGNORECASE) else f'{quota_detail} Retry again in {window_seconds} seconds.'
-        raise HTTPException(status_code=429, detail=detail, headers={'Retry-After': str(window_seconds)})
+        # Redis keeps the authoritative expiry. Returning the remaining TTL
+        # avoids making a legitimate user wait the full window after the
+        # counter has already been partially consumed.
+        retry_after = window_seconds
+        try:
+            ttl = await redis.ttl(key)
+            if ttl > 0:
+                retry_after = ttl
+        except Exception:
+            # The quota has already been enforced; retain the safe configured
+            # window if a best-effort TTL lookup is unavailable.
+            pass
+        detail = quota_detail if re.search(r'retry again in \d+ seconds', quota_detail, re.IGNORECASE) else f'{quota_detail} Retry again in {retry_after} seconds.'
+        raise HTTPException(status_code=429, detail=detail, headers={'Retry-After': str(retry_after)})
 
 
 async def public_career_rate_limit(request: Request) -> None:

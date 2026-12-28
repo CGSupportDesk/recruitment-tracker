@@ -8,9 +8,10 @@ from backend.app.services import rate_limit
 
 
 class FakeRedis:
-    def __init__(self, count: int = 0, error: Exception | None = None):
+    def __init__(self, count: int = 0, error: Exception | None = None, ttl: int = -1):
         self.count = count
         self.error = error
+        self.ttl_value = ttl
         self.expiry: int | None = None
         self.closed = False
         self.deleted_key: str | None = None
@@ -29,6 +30,11 @@ class FakeRedis:
     async def expire(self, _key: str, seconds: int) -> bool:
         self.expiry = seconds
         return True
+
+    async def ttl(self, _key: str) -> int:
+        if self.error:
+            raise self.error
+        return self.ttl_value
 
     async def delete(self, key: str) -> int:
         if self.error:
@@ -61,7 +67,7 @@ def test_public_career_rate_limit_allows_request_and_sets_window(monkeypatch):
 
 
 def test_public_career_rate_limit_rejects_after_quota(monkeypatch):
-    redis = FakeRedis(count=2)
+    redis = FakeRedis(count=2, ttl=87)
     monkeypatch.setattr(rate_limit.Redis, 'from_url', lambda *_args, **_kwargs: redis)
     monkeypatch.setattr(
         rate_limit,
@@ -73,6 +79,8 @@ def test_public_career_rate_limit_rejects_after_quota(monkeypatch):
         asyncio.run(rate_limit.public_career_rate_limit(FakeRequest()))
     except HTTPException as error:
         assert error.status_code == 429
+        assert error.headers == {'Retry-After': '87'}
+        assert error.detail.endswith('Retry again in 87 seconds.')
     else:
         raise AssertionError('Expected the public career quota to be enforced')
 
@@ -115,7 +123,7 @@ def test_staff_login_rate_limit_only_checks_redis_availability(monkeypatch):
 
 
 def test_failed_staff_login_rate_limit_is_scoped_to_username(monkeypatch):
-    redis = FakeRedis(count=3)
+    redis = FakeRedis(count=3, ttl=41)
     monkeypatch.setattr(rate_limit.Redis, 'from_url', lambda *_args, **_kwargs: redis)
     monkeypatch.setattr(
         rate_limit,
@@ -127,8 +135,8 @@ def test_failed_staff_login_rate_limit_is_scoped_to_username(monkeypatch):
         asyncio.run(rate_limit.record_staff_login_failure(FakeRequest(), 'Admin'))
 
     assert error.value.status_code == 429
-    assert error.value.detail.endswith('Retry again in 120 seconds.')
-    assert error.value.headers == {'Retry-After': '120'}
+    assert error.value.detail.endswith('Retry again in 41 seconds.')
+    assert error.value.headers == {'Retry-After': '41'}
     assert redis.closed is True
 
 
