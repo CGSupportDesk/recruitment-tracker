@@ -30,7 +30,7 @@ from .config import get_settings
 from .db import get_db, session_factory
 from .middleware import JsonCompressionMiddleware
 from .models import Application, AuditEvent, Candidate, CandidateEvent, ChatMessage, ChatRead, Client, ClientSubmission, Communication, Placement, RecruiterTask, Resume, Role, StaffAttendance, StaffPresence, StaffUser
-from .schemas import AIAssistRequest, ApplicationAssignment, ApplicationUpdate, AttendanceBatch, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ChatMessageCreate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, ManualApplicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffUserCreate, StaffUserUpdate, TaskCreate, TaskUpdate
+from .schemas import AIAssistRequest, ApplicationAssignment, ApplicationUpdate, AttendanceApprovalBatch, AttendanceBatch, AttendanceSelfUpsert, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ChatMessageCreate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, ManualApplicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffUserCreate, StaffUserUpdate, TaskCreate, TaskUpdate
 from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_communication_scope, restrict_role_scope, restrict_task_scope
 from .services.csv_import import parse_candidate_csv
 from .services.matching import explain_match
@@ -752,6 +752,8 @@ async def list_attendance(attendance_date: date | None = Query(default=None, ali
             'attendance_date': target_date,
             'status': attendance.status if attendance else 'Absent',
             'remark': attendance.remark if attendance else None,
+            'approval_status': attendance.approval_status if attendance else 'approved',
+            'approval_remark': attendance.approval_remark if attendance else None,
         })
     return {'attendance': rows}
 
@@ -772,11 +774,15 @@ async def upsert_attendance(payload: AttendanceUpsert, claims: dict = Depends(re
     attendance.status = payload.status
     attendance.remark = payload.remark.strip() if payload.remark else None
     attendance.marked_by = UUID(claims['id'])
+    attendance.approval_status = 'approved'
+    attendance.approved_by = UUID(claims['id'])
+    attendance.approved_at = datetime.now(timezone.utc)
+    attendance.approval_remark = 'Recorded by HR.'
     await db.flush()
     await write_audit(db, claims, 'attendance.upserted', 'staff_attendance', attendance.id, {'user_id': str(payload.user_id), 'date': payload.attendance_date.isoformat(), 'status': payload.status})
     await db.commit()
     await db.refresh(attendance)
-    return {'attendance': {'id': attendance.id, 'user_id': attendance.user_id, 'attendance_date': attendance.attendance_date, 'status': attendance.status, 'remark': attendance.remark}}
+    return {'attendance': {'id': attendance.id, 'user_id': attendance.user_id, 'attendance_date': attendance.attendance_date, 'status': attendance.status, 'remark': attendance.remark, 'approval_status': attendance.approval_status, 'approval_remark': attendance.approval_remark}}
 
 
 @app.post('/api/v1/attendance/batch')
@@ -800,8 +806,84 @@ async def upsert_attendance_batch(payload: AttendanceBatch, claims: dict = Depen
         attendance.status = item.status
         attendance.remark = item.remark.strip() if item.remark else None
         attendance.marked_by = UUID(claims['id'])
+        attendance.approval_status = 'approved'
+        attendance.approved_by = UUID(claims['id'])
+        attendance.approved_at = datetime.now(timezone.utc)
+        attendance.approval_remark = 'Recorded by HR.'
         await db.flush()
         await write_audit(db, claims, 'attendance.upserted', 'staff_attendance', attendance.id, {'user_id': str(item.user_id), 'date': item.attendance_date.isoformat(), 'status': item.status, 'batch': True})
+    await db.commit()
+    return {'saved': len(payload.records)}
+
+
+def _month_bounds(year: int, month: int) -> tuple[date, date]:
+    first = date(year, month, 1)
+    next_month = date(year + (month == 12), 1 if month == 12 else month + 1, 1)
+    return first, next_month
+
+
+@app.get('/api/v1/attendance/self')
+async def list_self_attendance(year: int = Query(..., ge=2020, le=2100), month: int = Query(..., ge=1, le=12), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    if claims.get('role') != 'hr_executive':
+        raise HTTPException(status_code=403, detail='This calendar is for HR Executive self-marking.')
+    start, end = _month_bounds(year, month)
+    rows = list((await db.execute(select(StaffAttendance).where(StaffAttendance.user_id == UUID(claims['id']), StaffAttendance.attendance_date >= start, StaffAttendance.attendance_date < end).order_by(StaffAttendance.attendance_date.asc()))).scalars().all())
+    return {'attendance': [{'id': row.id, 'user_id': row.user_id, 'attendance_date': row.attendance_date, 'status': row.status, 'remark': row.remark, 'approval_status': row.approval_status, 'approval_remark': row.approval_remark} for row in rows]}
+
+
+@app.post('/api/v1/attendance/self')
+async def upsert_self_attendance(payload: AttendanceSelfUpsert, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    if claims.get('role') != 'hr_executive':
+        raise HTTPException(status_code=403, detail='Only HR Executives can self-mark attendance.')
+    if payload.status == 'Leave' and not (payload.remark or '').strip():
+        raise HTTPException(status_code=400, detail='A leave remark is required.')
+    user_id = UUID(claims['id'])
+    attendance = await db.scalar(select(StaffAttendance).where(StaffAttendance.user_id == user_id, StaffAttendance.attendance_date == payload.attendance_date).with_for_update())
+    if attendance is None:
+        attendance = StaffAttendance(user_id=user_id, attendance_date=payload.attendance_date, marked_by=user_id)
+        db.add(attendance)
+    attendance.status = payload.status
+    attendance.remark = payload.remark.strip() if payload.remark else None
+    attendance.marked_by = user_id
+    attendance.approval_status = 'pending'
+    attendance.approved_by = None
+    attendance.approved_at = None
+    attendance.approval_remark = None
+    await db.flush()
+    await write_audit(db, claims, 'attendance.self_submitted', 'staff_attendance', attendance.id, {'date': payload.attendance_date.isoformat(), 'status': payload.status})
+    await db.commit()
+    await db.refresh(attendance)
+    return {'attendance': {'id': attendance.id, 'user_id': attendance.user_id, 'attendance_date': attendance.attendance_date, 'status': attendance.status, 'remark': attendance.remark, 'approval_status': attendance.approval_status, 'approval_remark': attendance.approval_remark}}
+
+
+@app.get('/api/v1/attendance/review')
+async def list_attendance_review(year: int = Query(..., ge=2020, le=2100), month: int = Query(..., ge=1, le=12), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    if claims.get('role') not in {'admin', 'hr_lead'}:
+        raise HTTPException(status_code=403, detail='HR Lead access required.')
+    start, end = _month_bounds(year, month)
+    members = list((await db.execute(select(StaffUser).where(StaffUser.role.in_(['hr_lead', 'hr_executive'])).order_by(StaffUser.full_name.asc()))).scalars().all())
+    rows = list((await db.execute(select(StaffAttendance).where(StaffAttendance.attendance_date >= start, StaffAttendance.attendance_date < end).order_by(StaffAttendance.attendance_date.asc()))).scalars().all())
+    return {'members': [{'user_id': member.id, 'full_name': member.full_name, 'username': member.username, 'role': member.role} for member in members], 'attendance': [{'id': row.id, 'user_id': row.user_id, 'attendance_date': row.attendance_date, 'status': row.status, 'remark': row.remark, 'approval_status': row.approval_status, 'approval_remark': row.approval_remark} for row in rows]}
+
+
+@app.post('/api/v1/attendance/approve-batch')
+async def approve_attendance_batch(payload: AttendanceApprovalBatch, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    if claims.get('role') not in {'admin', 'hr_lead'}:
+        raise HTTPException(status_code=403, detail='HR Lead access required.')
+    seen: set[tuple[UUID, date]] = set()
+    for item in payload.records:
+        key = (item.user_id, item.attendance_date)
+        if key in seen:
+            raise HTTPException(status_code=400, detail='Attendance approval records must be unique.')
+        seen.add(key)
+        attendance = await db.scalar(select(StaffAttendance).where(StaffAttendance.user_id == item.user_id, StaffAttendance.attendance_date == item.attendance_date).with_for_update())
+        if attendance is None:
+            raise HTTPException(status_code=404, detail='Attendance record not found for approval.')
+        attendance.approval_status = item.approval_status
+        attendance.approved_by = UUID(claims['id'])
+        attendance.approved_at = datetime.now(timezone.utc)
+        attendance.approval_remark = item.approval_remark.strip() if item.approval_remark else None
+        await write_audit(db, claims, 'attendance.approved', 'staff_attendance', attendance.id, {'date': item.attendance_date.isoformat(), 'approval_status': item.approval_status})
     await db.commit()
     return {'saved': len(payload.records)}
 

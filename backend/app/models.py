@@ -56,6 +56,10 @@ class StaffAttendance(Base):
     status: Mapped[str] = mapped_column(String(32), nullable=False)
     remark: Mapped[str | None] = mapped_column(Text)
     marked_by: Mapped[UUID | None] = mapped_column(ForeignKey('staff_users.id', ondelete='SET NULL'))
+    approval_status: Mapped[str] = mapped_column(String(16), nullable=False, default='approved')
+    approved_by: Mapped[UUID | None] = mapped_column(ForeignKey('staff_users.id', ondelete='SET NULL'))
+    approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    approval_remark: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 

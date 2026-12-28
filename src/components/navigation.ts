@@ -13,7 +13,7 @@ export const navItems: readonly NavigationItem[] = [
   { label: 'Roles', to: '/roles', roles: ['admin', 'hr_lead'] },
   { label: 'Clients', to: '/clients', roles: ['admin', 'hr_lead'] },
   { label: 'Placements', to: '/placements', roles: ['admin', 'hr_lead', 'hr_executive'] },
-  { label: 'Attendance', to: '/attendance', roles: ['admin', 'hr_lead'] },
+  { label: 'Attendance', to: '/attendance', roles: ['admin', 'hr_lead', 'hr_executive'] },
   { label: 'Reports', to: '/reports', roles: ['admin', 'hr_lead'] },
   { label: 'Settings', to: '/settings', roles: ['admin'] },
 ];

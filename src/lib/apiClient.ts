@@ -201,7 +201,26 @@ export async function fetchTeam() {
 
 export async function fetchAttendance(date: string) {
   const path = usesOracleApi ? '/api/v1/attendance' : '/api/attendance';
-  return apiFetch<{ attendance: Array<{ id?: string; user_id: string; full_name: string; username: string; role: AuthProfile['role']; attendance_date: string; status: string; remark: string | null }> }>(`${path}?date=${encodeURIComponent(date)}`);
+  return apiFetch<{ attendance: Array<{ id?: string; user_id: string; full_name: string; username: string; role: AuthProfile['role']; attendance_date: string; status: string; remark: string | null; approval_status?: string; approval_remark?: string | null }> }>(`${path}?date=${encodeURIComponent(date)}`);
+}
+
+export type AttendanceCalendarEntry = { id?: string; user_id: string; attendance_date: string; status: string; remark: string | null; approval_status: 'pending' | 'approved' | 'rejected'; approval_remark: string | null };
+export type AttendanceReviewMember = { user_id: string; full_name: string; username: string; role: AuthProfile['role'] };
+
+export async function fetchSelfAttendance(year: number, month: number) {
+  return apiFetch<{ attendance: AttendanceCalendarEntry[] }>(`/api/v1/attendance/self?year=${year}&month=${month}`);
+}
+
+export async function saveSelfAttendance(payload: { attendance_date: string; status: string; remark?: string | null }) {
+  return apiFetch<{ attendance: AttendanceCalendarEntry }>('/api/v1/attendance/self', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export async function fetchAttendanceReview(year: number, month: number) {
+  return apiFetch<{ members: AttendanceReviewMember[]; attendance: AttendanceCalendarEntry[] }>(`/api/v1/attendance/review?year=${year}&month=${month}`);
+}
+
+export async function approveAttendanceBatch(records: Array<{ user_id: string; attendance_date: string; approval_status: 'approved' | 'rejected'; approval_remark?: string | null }>) {
+  return apiFetch<{ saved: number }>('/api/v1/attendance/approve-batch', { method: 'POST', body: JSON.stringify({ records }) });
 }
 
 export async function saveAttendance(payload: { user_id: string; attendance_date: string; status: string; remark?: string | null }) {

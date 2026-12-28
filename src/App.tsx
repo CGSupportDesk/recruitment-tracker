@@ -146,7 +146,7 @@ export default function App() {
         <Route path="/briefcase" element={<BriefcasePage profile={profile!} clients={data.clients} candidates={data.candidates} />} />
         <Route path="/resume-database" element={<ResumeDatabasePage role={profile?.role} />} />
         <Route path="/command-centre" element={<CommandCentrePage />} />
-        {(profile?.role === 'admin' || profile?.role === 'hr_lead') && <Route path="/attendance" element={<AttendancePage />} />}
+        <Route path="/attendance" element={<AttendancePage role={profile?.role ?? 'hr_executive'} />} />
         <Route path="/placements" element={<PlacementsPage />} />
         <Route path="/submissions" element={<SubmissionsPage profile={profile!} clients={data.clients} roles={data.roles} candidates={data.candidates} />} />
         <Route

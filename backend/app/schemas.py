@@ -263,6 +263,23 @@ class AttendanceBatch(BaseModel):
     records: list[AttendanceUpsert] = Field(min_length=1, max_length=500)
 
 
+class AttendanceSelfUpsert(BaseModel):
+    attendance_date: date
+    status: Literal['Present', 'Absent', 'Half day - first half', 'Half day - second half', 'Leave']
+    remark: str | None = Field(default=None, max_length=2000)
+
+
+class AttendanceApproval(BaseModel):
+    user_id: UUID
+    attendance_date: date
+    approval_status: Literal['approved', 'rejected']
+    approval_remark: str | None = Field(default=None, max_length=2000)
+
+
+class AttendanceApprovalBatch(BaseModel):
+    records: list[AttendanceApproval] = Field(min_length=1, max_length=500)
+
+
 class ClientCreate(BaseModel):
     client_name: str = Field(min_length=1, max_length=255)
     onboarding_date: date

@@ -43,10 +43,9 @@ describe('role-specific navigation', () => {
   it('keeps HR Executives on assigned-work surfaces', () => {
     const labels = navigationForRole('hr_executive').map((item) => item.label);
 
-    expect(labels).toEqual(['Dashboard', 'My Day', 'Work Hub', 'Candidates', 'Communications', 'Resume DB', 'Submissions', 'Placements']);
+    expect(labels).toEqual(['Dashboard', 'My Day', 'Work Hub', 'Candidates', 'Communications', 'Resume DB', 'Submissions', 'Placements', 'Attendance']);
     expect(labels).not.toContain('Clients');
     expect(labels).not.toContain('Roles');
-    expect(labels).not.toContain('Attendance');
     expect(labels).not.toContain('Reports');
     expect(labels).not.toContain('Settings');
   });
