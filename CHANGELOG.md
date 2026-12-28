@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Confirmed the Vercel check for the hosted continuity release passed successfully without a plan or billing change.
 - Corrected the hosted continuity verifier to assert the retired 410 compatibility routes and validate protected data, provider health and readiness directly against Oracle; the live preflight now passes.
 - Verified the live Oracle provider/readiness state and confirmed both hosted bundles target the Oracle API without a legacy Neon origin literal.
 - Rechecked the live Oracle, internal Vercel and careers surfaces plus authenticated Admin read contracts; all smoke checks returned HTTP 200 without mutating production data.

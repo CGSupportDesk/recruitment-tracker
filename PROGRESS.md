@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 28 December 2026 — Vercel release check
+
+- GitHub reports the Vercel check for commit `85adf1b` as `success`; the hosted continuity verifier correction was accepted without a quota or billing change.
+
 ## 28 December 2026 — fixed and passed hosted continuity verifier
 
 - Updated `infra/verify-hosted-continuity.ps1` to test the approved architecture: the retired Vercel compatibility routes must return 410, protected candidate search is checked against Oracle and must return 401, and Oracle provider health/readiness are checked directly.
