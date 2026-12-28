@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25 — Standardized palette and icon treatment
+
+- Added shared truhyre brand gradient, soft surface gradient and icon tile styles.
+- Applied the shared treatment to the app shell, dashboard metric cards and Daily HR Command Centre.
+- Completed the bounded Oracle resume reprocessing run: the queue drained with 5,537 complete profiles; 1,002 remain explicitly flagged for HR review and 101 have no reliable name source.
+
 ## 2026-12-25 — Added bounded bulk resume reprocessing
 
 - Added a protected, capped endpoint to queue review-required resume extraction in batches while preserving HR edits and recording audit events.

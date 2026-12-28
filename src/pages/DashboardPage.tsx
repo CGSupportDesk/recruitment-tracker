@@ -107,11 +107,11 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
   const oldestActive = [...activeRoles].sort((a, b) => roleAging(b) - roleAging(a)).slice(0, 5);
   const recentCandidates = candidates.slice(0, 5);
   const recentRoles = roles.slice(0, 5);
-  const secondaryMetrics: Array<{ label: string; value: number; icon: LucideIcon; color: string }> = [
-    { label: 'Total Clients', value: clients.length, icon: Users, color: 'text-brand-600 bg-brand-50' },
-    { label: 'Active Clients', value: clients.filter((client) => client.client_status === 'Active').length, icon: CheckCircle2, color: 'text-brand-600 bg-brand-50' },
-    { label: 'Total Roles', value: roles.length, icon: BriefcaseBusiness, color: 'text-brand-600 bg-brand-50' },
-    { label: 'Selected Candidates', value: candidateCounts.selected, icon: Activity, color: 'text-brand-600 bg-brand-50' },
+  const secondaryMetrics: Array<{ label: string; value: number; icon: LucideIcon }> = [
+    { label: 'Total Clients', value: clients.length, icon: Users },
+    { label: 'Active Clients', value: clients.filter((client) => client.client_status === 'Active').length, icon: CheckCircle2 },
+    { label: 'Total Roles', value: roles.length, icon: BriefcaseBusiness },
+    { label: 'Selected Candidates', value: candidateCounts.selected, icon: Activity },
   ];
 
   return (
@@ -136,11 +136,11 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
       </section>
 
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        {secondaryMetrics.map(({ label, value, icon: Icon, color }) => (
-          <div key={label} className="glass-panel border-l-4 border-l-slate-200 p-5">
+        {secondaryMetrics.map(({ label, value, icon: Icon }) => (
+          <div key={label} className="glass-panel border-l-4 border-l-brand-500 p-5">
             <div className="flex items-center justify-between">
               <p className="text-sm font-medium text-slate-500">{label}</p>
-              <div className={`rounded-xl p-2 ${color}`}><Icon size={18} /></div>
+              <div className="brand-icon-tile p-2"><Icon size={18} /></div>
             </div>
             <div className="mt-3 text-2xl font-semibold">{value}</div>
           </div>

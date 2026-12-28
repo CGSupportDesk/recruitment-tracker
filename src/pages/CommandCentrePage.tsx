@@ -19,7 +19,7 @@ export function CommandCentrePage() {
   }
   if (error) return <div className="glass-panel p-8 text-center text-sm text-brand-700">{error}</div>;
   if (!centre) return <div className="glass-panel p-8 text-center text-sm text-slate-500">Loading today’s command centre...</div>;
-  const cards = [['Open tasks', centre.performance.open_tasks, ClipboardList, 'text-brand-700 bg-brand-50'], ['Overdue', centre.performance.overdue_tasks, CalendarClock, 'text-brand-700 bg-brand-50'], ['Assigned candidates', centre.performance.assigned_candidates, Users, 'text-brand-600 bg-brand-50'], ['Completed today', centre.performance.completed_tasks_today, CheckCircle2, 'text-brand-700 bg-brand-50']] as const;
+  const cards = [['Open tasks', centre.performance.open_tasks, ClipboardList], ['Overdue', centre.performance.overdue_tasks, CalendarClock], ['Assigned candidates', centre.performance.assigned_candidates, Users], ['Completed today', centre.performance.completed_tasks_today, CheckCircle2]] as const;
   return <div className="grid gap-6">
     <section className="glass-panel p-6">
       <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
@@ -28,7 +28,7 @@ export function CommandCentrePage() {
       </div>
       {error && <div role="alert" className="mt-4 rounded-md bg-brand-50 px-3 py-2 text-sm text-brand-700">{error}</div>}
       <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {cards.map(([title, value, Icon, color]) => <div key={title} className="rounded-2xl border border-slate-100 bg-gradient-to-br from-white to-brand-50/60 p-4 shadow-sm"><div className={`inline-flex rounded-xl p-2 ${color}`}><Icon size={18} /></div><div className="mt-3 text-2xl font-semibold">{value}</div><div className="mt-1 text-xs uppercase tracking-wide text-slate-500">{title}</div></div>)}
+        {cards.map(([title, value, Icon]) => <div key={title} className="brand-surface-gradient rounded-2xl border border-brand-100 p-4 shadow-sm"><div className="brand-icon-tile p-2"><Icon size={18} /></div><div className="mt-3 text-2xl font-semibold">{value}</div><div className="mt-1 text-xs uppercase tracking-wide text-slate-500">{title}</div></div>)}
       </div>
     </section>
     <div className="grid gap-6 xl:grid-cols-2">

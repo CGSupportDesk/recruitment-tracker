@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-25 — Unified truhyre visual language and drained resume queue
+
+- Added shared brand gradient, brand surface gradient and brand icon tile tokens, then applied them to the shell, primary dashboard metrics and Daily HR Command Centre so icons and gradients stay inside the truhyre red/ink palette.
+- Oracle bulk resume reprocessing drained successfully: 0 queued/processing, 5,537 complete, 1,002 still flagged for HR review and 101 profiles without a reliable extracted name. No missing details were invented.
+- Frontend QA passes: 27 test files / 133 tests, ESLint and production build. The expected ErrorBoundary console output remains test-generated.
+
 ## 2026-12-25 — Added bounded bulk resume reprocessing
 
 - Oracle now exposes an Admin/HR Lead-only `POST /api/v1/resumes/reprocess-review?limit=1..100` endpoint for completed profiles that still require review. It checks private-file existence, preserves HR-edited fields, writes audit events and queues only a bounded batch.

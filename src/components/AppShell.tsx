@@ -89,7 +89,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
       <div className="relative mx-auto flex min-h-screen w-full max-w-[1440px] gap-6 px-4 py-8 sm:px-6 lg:px-10">
         <aside className="hidden w-[132px] shrink-0 lg:block">
           <div className="sticky top-8 rounded-2xl border border-white/70 bg-white/95 px-3 py-5 shadow-soft backdrop-blur">
-            <div className="mx-auto mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-600/25">
+            <div className="brand-gradient mx-auto mb-5 flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-lg shadow-brand-600/25">
               <BarChart3 size={18} />
             </div>
             <nav className="space-y-2">
@@ -99,7 +99,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
                   to={item.to}
                   className={({ isActive }) =>
                     `flex flex-col items-center gap-2 rounded-md px-2 py-4 text-[10px] font-semibold uppercase tracking-[0.08em] transition ${
-                      isActive ? 'bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lift' : 'text-brand-500 hover:bg-brand-50 hover:text-brand-700'
+                      isActive ? 'brand-gradient text-white shadow-lift' : 'text-brand-500 hover:bg-brand-50 hover:text-brand-700'
                     }`
                   }
                 >
