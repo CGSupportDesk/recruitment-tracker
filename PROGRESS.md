@@ -28,6 +28,10 @@
 
 - `infra/verify-role-isolation.ps1` passed all 21 Admin, HR Lead and HR Executive assertions against Oracle using the recorded account credentials; no data was changed.
 
+## 28 December 2026 — Oracle backup freshness recheck
+
+- The live Oracle verifier passed database and resume archive checks, PostgreSQL restore-list validation and freshness for `/srv/truhyre/backups/20261228T024933Z` (45,079 seconds old, within the 36-hour limit).
+
 ## 28 December 2026 — attendance review UX refinement
 
 - Reworked the HR Lead attendance page's visual hierarchy: team selection, member status and completion now read as one compact workspace, while the approval queue stays beside the month calendar from 1024px upward.

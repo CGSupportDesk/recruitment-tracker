@@ -30,6 +30,10 @@
 
 - Revalidated all 21 live Admin, HR Lead and HR Executive authorization assertions against Oracle; all passed without mutating data.
 
+## 28 December 2026 — Oracle backup freshness recheck
+
+- Revalidated the latest Oracle database/resume backup, restore-list safety and 36-hour freshness guard; all passed.
+
 ## 28 December 2026 — attendance review workspace rework
 
 - Reworked the HR Lead attendance workspace into a tighter team roster with clearer selected-member context, completion summary and pending indicators.
