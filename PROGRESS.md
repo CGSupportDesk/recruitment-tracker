@@ -23,6 +23,11 @@
 
 - A live Admin read-only measurement of `/api/v1/recruitment-data` returned HTTP 200 in 657.5 ms with a 101,933-byte payload containing 7 clients, 28 roles and 44 applications. It does not currently justify a risky contract change; the larger Smart Resume Database remains paginated separately.
 
+## 2026-12-29 — queued-release integrity recheck
+
+- Brand consistency passed across 63 source files and tracked-secret scanning passed across 219 files.
+- The complete backend suite passed 286 tests; only the existing `pytest-asyncio` deprecation warning remains.
+
 ## 2026-12-29 — dependency and secret security recheck
 
 - `npm audit --omit=dev` reported 0 vulnerabilities.
