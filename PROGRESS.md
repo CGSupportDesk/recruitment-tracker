@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — attendance calendar copy correction
+
+- Fixed the HR Lead calendar footer so its holiday guidance follows the selected year; focused attendance coverage is now 8 tests and full frontend coverage is 150 tests.
+- Build, lint, brand guard and diff checks pass locally. The source is ready for Vercel promotion.
+
 ## 28 December 2026 — Oracle backup and service health recheck
 
 - Read-only Oracle verification passed for the latest backup `/srv/truhyre/backups/20261228T024933Z`: database dump and resume archive checksums passed, the archive passed safety validation, and backup age was 30,905 seconds against a 36-hour limit.

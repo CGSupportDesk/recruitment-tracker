@@ -88,4 +88,12 @@ describe('Attendance calendar workflow', () => {
     expect(screen.getByRole('heading', { name: 'Executive Two' })).toBeInTheDocument();
     expect(screen.getByTitle('Leave · Awaiting approval')).toBeInTheDocument();
   });
+
+  it('keeps the HR Lead calendar guidance aligned to the selected year', async () => {
+    api.fetchAttendanceReview.mockResolvedValue({ members: [], attendance: [] });
+    render(<AttendancePage role="hr_lead" />);
+    expect(await screen.findByText(/Weekends and 2026 holidays remain visible/)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Attendance year'), { target: { value: '2027' } });
+    expect(await screen.findByText(/Weekends and 2027 holidays remain visible/)).toBeInTheDocument();
+  });
 });
