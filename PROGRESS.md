@@ -3,7 +3,7 @@
 ## 28 December 2026 — attendance calendar copy correction
 
 - Fixed the HR Lead calendar footer so its holiday guidance follows the selected year; focused attendance coverage is now 8 tests and full frontend coverage is 150 tests.
-- Build, lint, brand guard and diff checks pass locally. The source is ready for Vercel promotion.
+- Kept the 2027 calendar available in the year selector when the current year moves forward. Focused attendance coverage is now 9 tests and full frontend coverage is 151 tests; build, lint, brand guard and diff checks pass locally.
 
 ## 28 December 2026 — Oracle backup and service health recheck
 

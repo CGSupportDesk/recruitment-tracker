@@ -96,4 +96,13 @@ describe('Attendance calendar workflow', () => {
     fireEvent.change(screen.getByLabelText('Attendance year'), { target: { value: '2027' } });
     expect(await screen.findByText(/Weekends and 2027 holidays remain visible/)).toBeInTheDocument();
   });
+
+  it('keeps 2027 available in the year selector when the current year moves on', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2028, 0, 2));
+    api.fetchSelfAttendance.mockResolvedValue({ attendance: [] });
+    render(<AttendancePage role="hr_executive" />);
+    expect(screen.getByLabelText('Attendance year')).toHaveDisplayValue('2028');
+    expect(screen.getByRole('option', { name: '2027' })).toBeInTheDocument();
+  });
 });

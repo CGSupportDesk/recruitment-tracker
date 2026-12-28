@@ -70,7 +70,8 @@ function approvalLabel(record?: AttendanceCalendarEntry) {
 }
 
 function MonthPicker({ year, month, setYear, setMonth }: { year: number; month: number; setYear: (value: number) => void; setMonth: (value: number) => void }) {
-  const years = Array.from({ length: 5 }, (_, index) => new Date().getFullYear() - 1 + index);
+  const currentYear = new Date().getFullYear();
+  const years = Array.from(new Set([currentYear - 1, currentYear, currentYear + 1, currentYear + 2, 2027])).sort((left, right) => left - right);
   return <div className="flex flex-wrap items-center gap-2"><label className="sr-only" htmlFor="attendance-year">Attendance year</label><select id="attendance-year" aria-label="Attendance year" className="field min-w-[92px] bg-white" value={year} onChange={(event) => setYear(Number(event.target.value))}>{years.map((value) => <option key={value} value={value}>{value}</option>)}</select><label className="sr-only" htmlFor="attendance-month">Attendance month</label><select id="attendance-month" aria-label="Attendance month" className="field min-w-[132px] bg-white" value={month} onChange={(event) => setMonth(Number(event.target.value))}>{Array.from({ length: 12 }, (_, index) => index + 1).map((value) => <option key={value} value={value}>{monthName(value)}</option>)}</select></div>;
 }
 

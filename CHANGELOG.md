@@ -3,7 +3,7 @@
 ## 28 December 2026 — attendance calendar copy correction
 
 - Updated the HR Lead attendance guidance to name the currently selected calendar year instead of always saying “2027 holidays.”
-- Added regression coverage for year changes; the full frontend suite now passes 150 tests.
+- Kept 2027 in the year selector even after the current year advances, and added regression coverage for both behaviors; the full frontend suite now passes 151 tests.
 
 ## 28 December 2026 — Oracle operations recheck
 
