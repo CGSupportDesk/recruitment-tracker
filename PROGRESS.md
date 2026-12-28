@@ -19,6 +19,10 @@
 
 - DNS and HTTPS checks passed for `api.theclosinggap.net`, `careers.theclosinggap.net` and `truhyre.theclosinggap.net`; Oracle `/health`, the careers shell and the internal shell all returned HTTP 200.
 
+## 2026-12-29 — authenticated bootstrap payload measurement
+
+- A live Admin read-only measurement of `/api/v1/recruitment-data` returned HTTP 200 in 657.5 ms with a 101,933-byte payload containing 7 clients, 28 roles and 44 applications. It does not currently justify a risky contract change; the larger Smart Resume Database remains paginated separately.
+
 ## 2026-12-29 — dependency and secret security recheck
 
 - `npm audit --omit=dev` reported 0 vulnerabilities.
