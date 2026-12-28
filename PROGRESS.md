@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — attendance refinement promoted live
+
+- Vercel deployment `dpl_4zeSErc3SsF89AbteHEX3GvJwMMd` reached `Ready` and is aliased to `https://truhyre.theclosinggap.net` and the other configured internal aliases.
+- `infra/verify-live-bundle.ps1` passed with an exact local/live asset and SHA-256 match for `assets/index-GHCAOlHM.js`.
+- Hosted continuity passed immediately after promotion: internal and careers shells, Oracle provider/readiness, retired legacy routes, public career roles and both CORS preflights are healthy.
+
 ## 28 December 2026 — post-release QA recheck
 
 - Backend regression suite passed 272 tests with one existing pytest-asyncio deprecation warning; npm high-severity audit reported 0 vulnerabilities, tracked-secret scan passed across 212 files, and `git diff --check` passed.
