@@ -1866,3 +1866,11 @@ Last verified in this session:
 - `infra/verify-live-bundle.ps1` passed with an exact local/live JavaScript bundle hash match.
 - Hosted continuity passed with internal and careers shells at 200, legacy Vercel API routes at 410, Oracle provider/readiness at 200, 27 public roles and both approved CORS origins.
 
+## 2026-12-28 — Attendance UI/UX rework v2
+
+- Reworked the attendance page around the daily action: executives get a prominent check-in panel beside the monthly calendar, while HR Leads get a member-first review workspace and approval queue.
+- Added clearer semantic day colors for present, absent, leave, both half-day states, holidays and unmarked days using shared theme tokens; strengthened today/selected/focus states and responsive card spacing.
+- Added calendar data attributes for stable visual QA and preserved existing role permissions, month/year controls, leave validation and approval behavior.
+- Visual QA passed with mocked executive and HR Lead sessions at the local app; screenshots are stored under the ignored `output/playwright/` folder.
+- Verification: attendance tests 13/13, full frontend suite 29 files/178 tests, backend suite 275 passed, lint, production build, brand consistency and tracked-secret scan passed.
+

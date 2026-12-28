@@ -1040,3 +1040,10 @@
 - The live `truhyre.theclosinggap.net` bundle exactly matches the current local build (`assets/index-DTYEG_dw.js`).
 - Hosted continuity passed: internal shell 200, retired Vercel API paths 410, Oracle health/readiness 200, 27 public career roles and approved CORS origins verified.
 
+### 2026-12-28 — Attendance page UI/UX rework v2
+
+- Rebuilt the attendance visual hierarchy for daily use: one clear check-in action for executives and one clear approval queue for HR Leads.
+- Refined the calendar tiles, status color coding, selected/today states, focus treatment, member cards and responsive spacing using the shared truhyre theme.
+- No attendance API contracts or role permissions changed.
+- Verification: 29 frontend test files / 178 tests, 275 backend tests, lint, build, brand and secret checks passed.
+
