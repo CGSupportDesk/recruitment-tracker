@@ -16,6 +16,19 @@ describe('Modal', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  it('keeps Tab navigation inside the dialog', () => {
+    render(<Modal title="Edit client" open onClose={vi.fn()}><button type="button">Save client</button></Modal>);
+
+    const close = screen.getByRole('button', { name: 'Close' });
+    const save = screen.getByRole('button', { name: 'Save client' });
+    expect(close).toHaveFocus();
+    save.focus();
+    fireEvent.keyDown(window, { key: 'Tab' });
+    expect(close).toHaveFocus();
+    fireEvent.keyDown(window, { key: 'Tab', shiftKey: true });
+    expect(save).toHaveFocus();
+  });
+
   it('renders nothing while closed', () => {
     render(<Modal title="Hidden" open={false} onClose={vi.fn()}>Hidden content</Modal>);
 

@@ -17,10 +17,20 @@ const widths = {
 
 export function Modal({ title, open, onClose, children, width = 'md' }: ModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return undefined;
-    const handleKeyDown = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose(); };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { onClose(); return; }
+      if (event.key !== 'Tab') return;
+      const focusable = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])') || []);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
     window.addEventListener('keydown', handleKeyDown);
     closeButtonRef.current?.focus();
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -30,7 +40,7 @@ export function Modal({ title, open, onClose, children, width = 'md' }: ModalPro
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4" role="dialog" aria-modal="true" aria-labelledby="shared-modal-title">
-      <div className={`w-full ${widths[width]} rounded-lg bg-white shadow-soft`}>
+      <div ref={dialogRef} className={`w-full ${widths[width]} rounded-lg bg-white shadow-soft`}>
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
           <h2 id="shared-modal-title" className="text-base font-semibold text-ink">{title}</h2>
           <button
