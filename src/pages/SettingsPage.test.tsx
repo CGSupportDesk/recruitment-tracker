@@ -61,6 +61,26 @@ describe('SettingsPage admin controls', () => {
     expect(await screen.findByText('Password updated for recruiter.')).toBeInTheDocument();
   });
 
+  it('renders the bounded stale-candidate review list for admins', async () => {
+    mocks.fetchUsers.mockResolvedValue({ users });
+    mocks.fetchRetentionAudit.mockResolvedValue({
+      retention_days: 730,
+      cutoff_at: '2024-10-01T00:00:00Z',
+      candidate_count: 12,
+      stale_candidate_count: 1,
+      stale_candidates: [{ id: 'candidate-1', full_name: 'Stale Candidate', extraction_status: 'complete', last_activity_at: '2024-01-01T00:00:00Z' }],
+      resume_bytes: 5242880,
+      action: 'review_only',
+      deletion_enabled: false,
+    });
+
+    render(<SettingsPage profile={admin} onLogout={vi.fn()} />);
+
+    expect(await screen.findByText('Oldest candidates needing review')).toBeInTheDocument();
+    expect(screen.getByText('Stale Candidate')).toBeInTheDocument();
+    expect(screen.getByText('complete')).toBeInTheDocument();
+  });
+
   it('does not render admin user management for non-admin roles', () => {
     render(<SettingsPage profile={{ ...admin, role: 'hr_lead' }} onLogout={vi.fn()} />);
 

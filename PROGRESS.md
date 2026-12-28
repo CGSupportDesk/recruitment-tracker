@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — retention UI regression coverage
+
+- Added a frontend regression test for the Admin Settings retention review list, including the candidate name and extraction status shown to HR.
+- Focused Settings suite passes: 7 tests; ESLint, TypeScript/Vite production build and `git diff --check` also pass.
+
 ## 28 December 2026 — authenticated browser regression recheck
 
 - Re-ran the live authenticated browser smoke against `https://truhyre.theclosinggap.net` using the existing Admin account without changing production data.

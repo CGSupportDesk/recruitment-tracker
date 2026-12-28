@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Added regression coverage for the Admin Settings retention review list and verified the production build.
 - Completed an authenticated live browser regression sweep across every internal route.
 - Confirmed chart labels/numbers, mobile no-overflow behavior and a clean browser console on the production alias.
 - Improved safe recovery for scanned resumes whose filename is a single non-generic name, while preserving HR-review warnings and rejecting generic filenames.
