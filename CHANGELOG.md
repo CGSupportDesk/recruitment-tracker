@@ -3,6 +3,7 @@
 ## 28 December 2026
 
 - Centralized Briefcase neutral surfaces, muted text and toggle colors into the shared truhyre visual-token system so the integrated module no longer carries local palette values.
+- Hardened the brand-consistency guard so new raw hex colors in Briefcase styles fail validation instead of silently diverging from the shared palette.
 - Pushed the visual-token refactor as `0badc81`; Vercel's free-plan daily deployment quota currently prevents promotion, with no billing or production-data change.
 - Re-ran authenticated mobile QA at 390×844 across all 13 internal routes: zero unnamed enabled controls, zero horizontal overflow, and zero browser errors or warnings.
 - Added explicit accessible names to the three Admin Settings new-user form controls found by the route-wide UI audit; full frontend tests, lint, build and brand guard pass.

@@ -23,6 +23,8 @@ const forbiddenIconLibrary = /from ['"](?:react-icons|@fortawesome|@heroicons|@r
 const forbiddenStandaloneFonts = /(?:DM Sans|DM Mono|Fraunces)/;
 const forbiddenBriefcaseColors = /#(?:0f6e56|1d9e75|378add)/i;
 const forbiddenUnbrandedChartColors = /#(?:f59e0b|059669|3b82f6|8b5cf6|ec4899|06b6d4)/i;
+const briefcaseSection = /\/\* HR Briefcase:[\s\S]*$/;
+const rawHexColor = /#[0-9a-fA-F]{3,8}/;
 
 for (const path of sourceFiles) {
   const source = await readFile(path, 'utf8');
@@ -45,6 +47,10 @@ for (const path of sourceFiles) {
   }
   if (forbiddenBriefcaseColors.test(source)) violations.push(`${relativePath}: retired Briefcase teal/blue color found`);
   if (forbiddenUnbrandedChartColors.test(source)) violations.push(`${relativePath}: unbranded chart/accent color found`);
+  if (relativePath === 'src/index.css') {
+    const briefcaseSource = source.match(briefcaseSection)?.[0] ?? '';
+    if (rawHexColor.test(briefcaseSource)) violations.push(`${relativePath}: Briefcase styles must use shared truhyre color tokens instead of raw hex colors`);
+  }
 }
 
 if (violations.length) {
