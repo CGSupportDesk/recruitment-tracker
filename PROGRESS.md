@@ -132,6 +132,13 @@
 - Added the same constraint to every top-level Settings card and the page grid after the first live check found an intrinsic grid minimum.
 - Targeted Settings tests (6), ESLint and the production build pass. Production deployment `dpl_3Xun9dHEByzCbTUMJR3xK48MExwL` is READY and aliased to `truhyre.theclosinggap.net`; live verification at 390px now reports `scrollWidth=380`, no overflow, no error state and zero private-use glyphs.
 
+## 28 December 2026 — final regression gate after Settings release
+
+- Full backend suite: 251 tests passed with one existing pytest-asyncio deprecation warning.
+- Full frontend suite: 133 tests passed across 27 files.
+- Brand consistency passed across 60 source files; tracked-secret scan passed across 205 files.
+- ESLint and the production TypeScript/Vite build both passed.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.
