@@ -77,7 +77,7 @@ function MonthPicker({ year, month, setYear, setMonth }: { year: number; month: 
 }
 
 function Legend() {
-  const items: Array<[string, string, string]> = [['Unmarked', 'border-slate-200 bg-slate-50 text-slate-500', 'bg-slate-300'], ['Present', statusClasses.Present, statusTone('Present')], ['Absent', statusClasses.Absent, statusTone('Absent')], ['Leave', statusClasses.Leave, statusTone('Leave')], ['Half day', 'border-brand-200 bg-brand-50 text-brand-700', statusTone('Half day - first half')], ['Holiday', 'border-brand-100 bg-brand-50/60 text-brand-700', 'bg-brand-500']];
+  const items: Array<[string, string, string]> = [['Unmarked', 'border-slate-200 bg-slate-50 text-slate-500', 'bg-slate-300'], ['Present', statusClasses.Present, statusTone('Present')], ['Absent', statusClasses.Absent, statusTone('Absent')], ['Leave', statusClasses.Leave, statusTone('Leave')], ['1st half', statusClasses['Half day - first half'], statusTone('Half day - first half')], ['2nd half', statusClasses['Half day - second half'], statusTone('Half day - second half')], ['Holiday', 'border-brand-100 bg-brand-50/60 text-brand-700', 'bg-brand-500']];
   return <div className="attendance-legend flex flex-wrap gap-2" aria-label="Attendance legend">{items.map(([label, classes, dot]) => <span key={label} className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold ${classes}`}><span className={`h-1.5 w-1.5 rounded-full ${dot}`} />{label}</span>)}</div>;
 }
 

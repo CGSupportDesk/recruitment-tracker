@@ -21,6 +21,11 @@
 - Added regression coverage for the loading announcement while preserving the calendar structure.
 - Coverage now explicitly exercises both role-specific loading paths.
 
+## 28 December 2026 — attendance legend clarity
+
+- Split the attendance legend into explicit `1st half` and `2nd half` entries so the calendar's half-day colors are unambiguous.
+- Added regression coverage for both legend labels.
+
 ## 28 December 2026 — role-isolation recheck
 
 - Revalidated all 21 live Admin, HR Lead and HR Executive authorization assertions against Oracle; all passed without mutating data.

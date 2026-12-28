@@ -30,6 +30,12 @@ describe('Attendance calendar workflow', () => {
     expect(screen.getByRole('status', { name: 'Loading attendance calendar' })).toBeInTheDocument();
     expect(screen.getByRole('grid', { name: 'Select a team member' })).toBeInTheDocument();
   });
+  it('names both half-day variants in the attendance legend', async () => {
+    api.fetchSelfAttendance.mockResolvedValue({ attendance: [] });
+    render(<AttendancePage role="hr_executive" />);
+    expect(await screen.findByLabelText('Attendance legend')).toHaveTextContent('1st half');
+    expect(screen.getByLabelText('Attendance legend')).toHaveTextContent('2nd half');
+  });
   it('submits executive attendance for lead approval', async () => {
     api.fetchSelfAttendance.mockResolvedValue({ attendance: [] }); api.saveSelfAttendance.mockResolvedValue({});
     render(<AttendancePage role="hr_executive" />);
