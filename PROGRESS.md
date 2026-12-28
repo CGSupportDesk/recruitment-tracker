@@ -1969,3 +1969,10 @@ Last verified in this session:
 - Removed the unused standalone Communications icon mapping so the shell matches the merged candidate/client notes workflow.
 - Verification: AppShell focused suite 9/9, ESLint, production build and `git diff --check` passed.
 
+## 2026-12-28 — Resume warning release verified live
+
+- Vercel automatically promoted the Git-connected frontend release; exact local/live bundle verification passed for `assets/index-BWRA1q8r.js`.
+- Oracle was safely fast-forwarded from `f84df95` to `e7bf1a7` and only `truhyre-api` was restarted. Readiness returned database, migrations, Redis and resume storage `ok`.
+- Authenticated live resume search now returns `null` for empty warning arrays, while the resume UI shows no empty warning labels.
+- Hosted continuity preflight passed after both promotions: internal and careers shells 200, retired legacy routes 410, Oracle provider/readiness 200, 27 public roles and both approved CORS origins.
+
