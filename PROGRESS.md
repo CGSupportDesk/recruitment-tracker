@@ -165,6 +165,12 @@
 - Confirmed the remaining two DOCX files are encrypted/non-DOCX `MSMAMARPCRYPT` payloads. They remain documented in B-008 pending clean copies; no cryptographic bypass or guessed profile data was used.
 - Backend regression after the worker fix: 252 tests passed with one existing `pytest-asyncio` deprecation warning.
 
+## 28 December 2026 — isolated public search latency
+
+- Rechecked the candidate search after idle: the public API returned 10/10 HTTP 200 with p50 757.4 ms and p95 777.4 ms.
+- Direct Oracle-local HTTP returned p50 133.5 ms and p95 171.6 ms for the same concurrent request shape; local Caddy HTTPS readiness completed in 167 ms. The residual delay is outside the database/API process, consistent with public network/edge path overhead.
+- No paid capacity, DNS, schema or production data change was made.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.

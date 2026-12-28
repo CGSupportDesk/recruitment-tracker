@@ -117,6 +117,10 @@
 - Recovered nine multipart-wrapped PDFs and one nonstandard but valid DOCX package in memory, imported them into Oracle private storage, and verified all ten completed extraction.
 - Left two encrypted/non-DOCX source files blocked pending clean copies rather than attempting unsafe recovery.
 
+## 2026-12-28 — Isolated public search latency
+
+- Compared public, Caddy-local and API-local search timings. The API process remains within 172 ms p95 locally; the remaining public cold-burst delay is documented as network/edge overhead rather than a database regression.
+
 ## 2026-12-25 — Improved resume-name recovery and login latency
 
 - Recover cautious single-token names from numeric duplicate-copy filenames and add regression coverage.
