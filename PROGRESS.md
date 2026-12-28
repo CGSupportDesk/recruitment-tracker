@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — global palette drift guard and hosted recheck
+
+- Extended the brand-consistency guard so raw hex colors in any module outside the shared CSS/theme token files fail CI; all 60 source files pass.
+- Re-ran the full frontend suite: 137 tests across 27 files passed; lint and production build passed.
+- Re-ran hosted continuity: internal/careers shells returned 200, retired internal API routes returned 410, protected search returned 401, Oracle readiness/provider checks passed, 27 public roles were returned, and both portal CORS checks passed.
+
 ## 28 December 2026 — chart label and visual consistency QA
 
 - Audited all source modules for palette drift: gradients use shared `brand-*` tokens, charts use `truhyrePalette`/`chartPalette`, icons use Lucide, and no rogue accent utility colors were found.

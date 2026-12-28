@@ -47,6 +47,9 @@ for (const path of sourceFiles) {
   }
   if (forbiddenBriefcaseColors.test(source)) violations.push(`${relativePath}: retired Briefcase teal/blue color found`);
   if (forbiddenUnbrandedChartColors.test(source)) violations.push(`${relativePath}: unbranded chart/accent color found`);
+  if (rawHexColor.test(source) && relativePath !== 'src/index.css' && relativePath !== 'src/lib/theme.ts') {
+    violations.push(`${relativePath}: raw hex colors must be defined in the shared palette/token files`);
+  }
   if (relativePath === 'src/index.css') {
     const briefcaseSource = source.match(briefcaseSection)?.[0] ?? '';
     if (rawHexColor.test(briefcaseSource)) violations.push(`${relativePath}: Briefcase styles must use shared truhyre color tokens instead of raw hex colors`);
