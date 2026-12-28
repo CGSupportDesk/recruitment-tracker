@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 28 December 2026 — hosted CORS default hardening
+
+- Added a conservative API default for only `truhyre.theclosinggap.net` and `careers.theclosinggap.net` when `FRONTEND_ORIGINS` is omitted; explicit deployment values still override it.
+- Added regression coverage for approved and rejected browser preflights; full backend suite now passes 256 tests.
+- Deployed commit `d5b6029` through the guarded Oracle systemd rollout; live preflights returned 200 for both approved origins and 400 for `example.invalid`.
+- Oracle `/ready` remains healthy with database, migrations, Redis and private resume storage all `ok`.
+
 ## 28 December 2026 — Firefox/WebKit authenticated smoke recheck
 
 - Logged into the live Oracle-backed internal portal in disposable Firefox and WebKit sessions and verified the dashboard KPIs, chart labels/numbers, Resume DB route and Clients route.

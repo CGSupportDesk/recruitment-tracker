@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Hardened hosted CORS defaults, added approved/disallowed preflight tests, and deployed the API to Oracle; both hosted origins return 200, unapproved origins return 400, and Oracle readiness remains healthy.
 - Rechecked authenticated dashboard, Resume DB, Clients and 390×844 responsive rendering in Firefox and WebKit; zero console errors in both, with WebKit's three benign shared-chunk preload warnings recorded explicitly.
 - Rechecked the live Admin session after an old browser log showed historical CORS failures: current CORS preflight and authenticated presence, notifications, chat, users, retention and readiness requests returned 200, with a fresh console containing zero errors and warnings.
 - Unified icons, overlays and gradients across modules with shared truhyre red/ink/panel tokens; verified brand guard, lint, build and 134 frontend tests, then pushed commit `bff4655` to `main`.
