@@ -2,6 +2,8 @@
 
 ## 28 December 2026
 
+- Reverified the public careers portal: 27 roles render, the role search filter returns 11 of 27 for `Senior`, empty-form submission is blocked by native validation, and the browser console is clean after a transient Hostinger browser-check retry.
+- Re-ran the shared visual-system guard across all 60 source files and the production build; the truhyre red/ink palette remains consistent for icons, gradients, overlays and chart surfaces.
 - Verified the latest Vercel release live: the Admin dashboard exposes the Candidates by Status numeric/accessible labels and the browser console is clean.
 - Added and ran a read-only Oracle backup freshness check; the daily timer is active and the newest complete backup passed verification at 10,629 seconds old against a 36-hour threshold.
 - Standardized accessible numeric labels for Candidates by Status chart summaries and extended chart regression coverage; frontend tests, lint, build and brand guard pass.

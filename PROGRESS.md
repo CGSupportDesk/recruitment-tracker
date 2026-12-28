@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 28 December 2026 — public careers smoke and visual-system QA reverified
+
+- Re-ran the public careers smoke against `https://careers.theclosinggap.net` without submitting candidate data: 27 roles rendered, the `Senior` search filter narrowed the list to 11 of 27, and the required application controls were present.
+- Clicking submit on the empty form was correctly stopped by browser constraint validation; no application was created. The retry completed with 0 browser console errors and 0 warnings.
+- The first headed-browser request briefly received Hostinger's transient browser-check page (HTTP 403); retrying the same live page completed normally. Direct HTTP remained HTTP 200, so this is recorded as a CDN challenge rather than an application failure.
+- Re-ran the shared brand guard across all 60 source files and the production build; both passed. The shared truhyre palette now governs icons, gradients, overlays and chart surfaces across the application.
+
 ## 28 December 2026 — chart accessibility release verified live
 
 - Vercel check for the latest release completed successfully after the quota window recovered.
