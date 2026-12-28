@@ -86,3 +86,4 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Run automated hosted continuity smoke on every `main` push, with scheduled and manual triggers retained; the release workflow verifies Vercel, Hostinger, Oracle readiness, legacy API retirement, protected-route authentication and CORS boundaries.
 - [DONE] Re-run the current production regression gate after the latest Git-connected promotion: Vercel bundle matches local output, frontend 179/179 and backend 285/285 pass; the only test output is the known ErrorBoundary failure-path logging and one existing pytest-asyncio deprecation warning.
 - [DONE] Re-run the live 19-surface role-isolation matrix after the Admin credential reset: 57/57 assertions passed with no production mutations.
+- [DONE] Re-run the read-only Oracle backup freshness gate: checksum, PostgreSQL dump readability, resume-archive safety and 36-hour freshness all passed; off-host replication remains intentionally open.
