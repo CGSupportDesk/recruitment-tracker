@@ -125,6 +125,7 @@
 
 - Standardized the integrated Briefcase module on the shared Montserrat font stack and added a source guard against standalone module fonts.
 - Revalidated frontend tests, brand consistency, lint and the production build.
+- Published and verified the change on the current Vercel production alias; the live bundle matches the local build hash.
 
 ## 2026-12-25 — Improved resume-name recovery and login latency
 

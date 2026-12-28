@@ -176,6 +176,7 @@
 - Replaced the integrated Briefcase module's standalone DM Sans, DM Mono and Fraunces declarations with the shared truhyre Montserrat font stack.
 - Extended the brand-consistency guard to reject standalone module fonts in future source changes.
 - Frontend regression passed: 133 tests across 27 files; brand consistency, ESLint and the production build passed.
+- Vercel deployment `recruitment-tracker-a9j698cxk-cgs-upport-desk-s-projects.vercel.app` reached `Ready / Production (Current)` without a billing change. The live JavaScript bundle SHA-256 matches the local production build, and the custom `truhyre.theclosinggap.net` alias serves the new bundle.
 
 ## 2026-12-28 — Recovered compact filename/contact names
 
