@@ -96,6 +96,16 @@ describe('Attendance calendar workflow', () => {
     fireEvent.change(screen.getByLabelText('Attendance year'), { target: { value: '2027' } });
     expect(await screen.findByText(/Weekends and 2027 holidays remain visible/)).toBeInTheDocument();
   });
+  it('lets HR Lead return to the current month from the review header', () => {
+    vi.useFakeTimers(); vi.setSystemTime(new Date(2026, 11, 28));
+    api.fetchAttendanceReview.mockResolvedValue({ members: [], attendance: [] });
+    render(<AttendancePage role="hr_lead" />);
+    fireEvent.change(screen.getByLabelText('Attendance year'), { target: { value: '2027' } });
+    fireEvent.change(screen.getByLabelText('Attendance month'), { target: { value: '1' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Go to current month' }));
+    expect(screen.getByLabelText('Attendance year')).toHaveValue('2026');
+    expect(screen.getByLabelText('Attendance month')).toHaveValue('12');
+  });
 
   it('keeps 2027 available in the year selector when the current year moves on', () => {
     vi.useFakeTimers();

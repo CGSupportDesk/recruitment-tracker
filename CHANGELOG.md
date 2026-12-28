@@ -4,6 +4,7 @@
 
 - The attendance review navigation polish from commit `840fd30` was automatically promoted to the Vercel production alias after the GitHub push.
 - Live bundle verification passed with an exact local/live JavaScript hash match, and hosted endpoint preflight passed for the Oracle API, careers portal and internal portal.
+- Added regression coverage for the HR Lead Today shortcut; the full frontend suite now passes 152 tests.
 
 ## 28 December 2026 — attendance review navigation polish
 
