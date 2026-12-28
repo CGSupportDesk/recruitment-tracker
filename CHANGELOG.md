@@ -22,6 +22,7 @@
 - Tuned the Oracle PostgreSQL planner for the Always Free VM and verified the live candidate search now uses its GIN index by default.
 - Re-ran the complete backend/frontend, brand, secret, lint and production-build release gate successfully after the tuning.
 - Fixed legacy private-use icon glyphs appearing as candidate names; affected profiles are now cleared and explicitly marked for HR review when no reliable name can be extracted.
+- Fixed and deployed the Settings page mobile grid overflow; wide user/presence tables now stay within scroll containers.
 
 ## 2026-12-28 — Recovered compact filename/contact names
 

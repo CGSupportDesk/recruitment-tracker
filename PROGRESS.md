@@ -129,7 +129,8 @@
 
 - Live Playwright QA found the Settings page expanded the document to 926px at a 390px viewport because wide management tables could enlarge their grid cards.
 - Added `min-w-0` to the user-management and Admin presence cards so their tables scroll inside the card without widening the page.
-- Targeted Settings tests (6), ESLint and the production build all pass; the change is ready for frontend deployment.
+- Added the same constraint to every top-level Settings card and the page grid after the first live check found an intrinsic grid minimum.
+- Targeted Settings tests (6), ESLint and the production build pass. Production deployment `dpl_3Xun9dHEByzCbTUMJR3xK48MExwL` is READY and aliased to `truhyre.theclosinggap.net`; live verification at 390px now reports `scrollWidth=380`, no overflow, no error state and zero private-use glyphs.
 
 ## 2026-12-28 — Recovered compact filename/contact names
 
