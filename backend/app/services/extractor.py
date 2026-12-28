@@ -143,7 +143,7 @@ def _is_name_candidate(value: str | None) -> bool:
     return bool(re.fullmatch(r"[A-Za-z][A-Za-z.'-]*(?:\s+[A-Za-z][A-Za-z.'-]*){0,4}", candidate))
 
 
-def is_displayable_candidate_name(value: str | None) -> bool:
+def is_displayable_candidate_name(value: str | None, *, allow_role_terms: bool = False) -> bool:
     """Keep obvious legacy extraction artifacts out of API/UI identity fields.
 
     This is intentionally less strict than ``_is_name_candidate`` so an HR
@@ -163,7 +163,7 @@ def is_displayable_candidate_name(value: str | None) -> bool:
         return False
     if re.search(r'[#,]', candidate) and re.search(r'\d', candidate):
         return False
-    if re.search(r'\b(?:developer|engineer|tester|designer|manager|analyst|administrator|consultant)\b', candidate, re.IGNORECASE):
+    if not allow_role_terms and re.search(r'\b(?:developer|engineer|tester|designer|manager|analyst|administrator|consultant)\b', candidate, re.IGNORECASE):
         return False
     # Date ranges and tenure labels are common extraction false positives, not
     # candidate identities (for example, "04/06/2025 - Presently working").

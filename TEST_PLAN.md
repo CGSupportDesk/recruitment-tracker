@@ -17,6 +17,11 @@
 - Live bundle inspection confirmed the attendance rework marker, the approved brand-token status styles and absence of the rejected non-brand semantic utilities. The internal root, `/attendance` and `/settings` routes returned HTTP 200.
 - Authenticated live browser smoke rendered Admin attendance with the 3-member matrix, status legend, pending review queue and month controls; console error/warning logs were empty.
 
+## Smart Resume Database ranking recheck — 2026-12-28
+
+- Read-only live checks confirmed broad search and `engineer` keyword search now begin with displayable candidate names; legacy phone/date/address/title artifacts are no longer shown as identity fields in the first page.
+- Focused extractor/search regression: 31 passed. Oracle readiness remained healthy after deployment.
+
 ## Current release verification — 2026-12-28
 
 - Frontend regression: 27 test files / 144 tests passed; backend regression: 272 tests passed with one existing pytest-asyncio deprecation warning.

@@ -20,6 +20,12 @@
 - Internal root, `/attendance`, `/settings`, careers root and Oracle `/ready` all returned HTTP 200 after promotion.
 - Authenticated browser smoke on the live Admin route rendered the 3-member review matrix, status legend, pending queue and month controls; the live browser console reported zero errors or warnings and the rendered screenshot confirmed the branded hierarchy.
 
+## 28 December 2026 — Smart Resume Database ranking safety fix
+
+- Live QA found legacy identity artifacts (phone strings, dates, addresses, single-letter placeholders and job-title text) appearing ahead of real candidate names.
+- The extractor displayability guard and PostgreSQL search ordering now classify those artifacts as HR-review items and prioritize displayable names for both broad and keyword searches.
+- Focused extractor/search regression passed 31 tests; the Oracle deployment was verified live: the first 8 broad results and first 8 `engineer` results are named profiles, with Oracle readiness healthy.
+
 ## 28 December 2026 — Oracle staff parity recheck
 
 - Live Oracle `/api/users` now returns the four active identities: `admin`, `kris`, `sach` and `sarath`, with the requested Admin, HR Executive and HR Lead roles.

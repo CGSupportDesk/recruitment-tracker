@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Hardened Smart Resume Database identity safety and ranking: phone, date, address, title and placeholder extraction artifacts now require HR review and no longer outrank real candidate names; live Oracle search was verified for broad and `engineer` queries.
 - Verified the promoted attendance redesign in an authenticated live browser session: the Admin matrix, status legend, pending queue and month controls render correctly with zero console errors or warnings.
 - Aligned the attendance status treatments with the shared truhyre brand/slate token system after the release gate caught non-brand semantic utilities; attendance tests, lint, build and brand guard now pass.
 - Fixed a Smart Resume Database data-quality gap: missing, punctuation-only or otherwise unusable extracted names are now always surfaced as requiring HR review, while the original stored data and resume linkage remain unchanged; deployed to Oracle as `0867575`.

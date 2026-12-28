@@ -74,7 +74,7 @@ async def _process_resume(candidate_id: UUID, storage_key: str) -> None:
             filename_inferred_name = any('inferred from resume filename' in warning.lower() for warning in profile.warnings)
             extracted_name = profile.full_name if (
                 _is_name_candidate(profile.full_name)
-                or (filename_inferred_name and is_displayable_candidate_name(profile.full_name))
+                or (filename_inferred_name and is_displayable_candidate_name(profile.full_name, allow_role_terms=True))
             ) else None
             # New uploads start with no name. The previous conditional only
             # repaired an invalid legacy value, leaving every valid extraction
