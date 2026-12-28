@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Smart Resume Database completeness recheck
+
+- Read-only Admin audit found 5,591 candidate records across 56 pages; 5,547 are marked extraction-complete and 1,792 remain explicitly flagged for HR review.
+- Populated core fields include 4,714 names, 5,048 emails, 5,178 phone numbers, 813 locations, 3,413 experience values, 680 latest job-title values and 5,367 keyword sets.
+- Missing resume facts remain unfilled rather than inferred; no candidate records were modified.
+
 ## 2026-12-29 — cross-PowerShell live-bundle verifier fix
 
 - Replaced .NET 5-only hashing helpers with a compatible SHA-256 implementation and explicitly loaded `System.Net.Http` so `infra/verify-live-bundle.ps1` works in Windows PowerShell 5.1 and PowerShell 7.
