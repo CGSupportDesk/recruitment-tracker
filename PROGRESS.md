@@ -6,6 +6,8 @@
 - An explicit production deploy was rejected before build by Vercel's free-plan `api-deployments-free-per-day` limit. The existing custom-domain bundle was independently fetched and its SHA-256 exactly matched the local production build from the current checkout.
 - The live bundle contains the attendance `Viewing period`, Today/Selected calendar and full status-label UI, confirming the attendance redesign is live. No billing change or repeated retry loop was made.
 
+- Authenticated production browser QA: Admin login succeeded, `/attendance` rendered the team approval matrix with 3 users and the pending review queue, the year/month controls switched to January 2027 and displayed the 2027 month view, the responsive 390×844 layout rendered without a visible route failure, and Playwright reported zero console errors or warnings. No attendance record was approved or mutated during this check.
+
 ## 28 December 2026 — login rate-limit false lockout fixed
 
 - Successful staff logins no longer consume a shared source-IP quota.
