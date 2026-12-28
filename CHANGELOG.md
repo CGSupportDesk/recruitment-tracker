@@ -793,3 +793,10 @@
 - Preserved slate neutrals for structure and readability; all gradients, dashboard chart colors and Briefcase accents remain brand-derived.
 - Verified the full source palette with `npm run check:brand` and rebuilt the production bundle.
 
+## 2026-12-28 — Attendance UX rework
+
+- Reworked the attendance workspace around the daily check-in action rather than a dense form.
+- Added quick Present, Absent, first-half, second-half and Leave choices with accessible pressed states.
+- Added one-click Today/Open today actions, a compact responsive calendar, stronger status indicators and clearer daily approval context.
+- Preserved the mandatory leave remark validation and HR Lead approval workflow.
+
