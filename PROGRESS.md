@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-28 — Dependency security audit passed
+
+- `npm audit --audit-level=high` found 0 vulnerabilities.
+- `pip-audit -r backend/requirements-dev.txt` reported no known vulnerabilities.
+
 ## 2026-12-28 — Completed authenticated route and mobile smoke QA
 
 - Admin login succeeded against the live Oracle-backed Vercel app.
