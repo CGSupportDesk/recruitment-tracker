@@ -7,6 +7,12 @@
 - `infra/verify-hosted-continuity.ps1 -CheckOracle` passed: internal and careers shells 200, retired legacy routes 410, protected candidate search 401, Oracle health/readiness/careers 200, 27 public roles and both approved CORS origins.
 - Read-only Oracle snapshot: 5,591 candidates, 5,547 resumes, 28 roles, 7 clients, 44 applications and 7,394 audit events. Local Neon parity remains unverified because the checkout contains a redacted production URL; no database writes were made.
 
+## 28 December 2026 — Oracle backup freshness recheck
+
+- The `truhyre-backup.timer` is enabled and active on the Oracle VM.
+- The latest verified backup `/srv/truhyre/backups/20261228T024933Z` passed SHA-256 checks, PostgreSQL restore-list validation and resume archive safety validation.
+- Backup freshness passed with an age of 42,323 seconds against the configured 36-hour limit.
+
 ## 28 December 2026 — live HR Lead attendance smoke
 
 - Logged into the live internal app as `sach` without changing data; the HR Lead view showed `Attendance approvals`, team-member review, calendar and `Approval queue` controls.
