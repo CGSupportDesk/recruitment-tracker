@@ -1,6 +1,8 @@
 name: truhyre-hosted-smoke
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: '30 */6 * * *'
   workflow_dispatch:
@@ -20,7 +22,7 @@ jobs:
         shell: pwsh
         run: |
           $params = @{}
-          if ('${{ github.event_name }}' -eq 'schedule' -or '${{ inputs.check_oracle }}' -eq 'true') {
+          if ('${{ github.event_name }}' -eq 'schedule' -or '${{ github.event_name }}' -eq 'push' -or '${{ inputs.check_oracle }}' -eq 'true') {
             $params.CheckOracle = $true
           }
           ./infra/verify-hosted-continuity.ps1 @params
