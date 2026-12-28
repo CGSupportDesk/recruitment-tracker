@@ -1622,3 +1622,10 @@ Last verified in this session:
 
 - Added focused regression tests for the four operational error announcements: 25 tests across Communications, Submissions, Placements and Resume Database pass, including failed API responses asserting an accessible alert.
 
+### Attendance UI/UX refresh
+
+- Reworked the attendance visual hierarchy with a clearer calendar surface, stronger selected/today states, status dots, and improved spacing.
+- Made the calendar more usable on small screens by removing the forced wide canvas at mobile widths while preserving the full month grid.
+- Kept the daily check-in and HR Lead review panels visible on large screens through sticky positioning.
+- Verified with the full frontend suite (163 tests), lint, and production build.
+
