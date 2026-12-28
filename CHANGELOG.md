@@ -5,6 +5,7 @@
 - Added clear empty and filtered-result states to Clients and Roles instead of leaving blank tables with no explanation.
 - Empty databases now offer a direct first-client/first-role action, reducing dead ends for new HR workspaces.
 - Added workflow coverage for both states; the full frontend suite now passes 154 tests.
+- Delete failures for clients, roles and role candidates now render an actionable in-page error instead of becoming silent unhandled promise rejections; the full frontend suite now passes 156 tests.
 
 ## 28 December 2026 — attendance navigation promotion
 

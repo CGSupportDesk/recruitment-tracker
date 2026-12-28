@@ -24,6 +24,7 @@ export function ClientsPage({ clients, roles, candidates, actions }: ClientsPage
   const [selectedClient, setSelectedClient] = useState<Client | null>(clients[0] ?? null);
   const [clientModal, setClientModal] = useState<Client | null | 'new'>(null);
   const [roleModal, setRoleModal] = useState<Client | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   useEffect(() => {
     setSelectedClient((current) => {
@@ -50,13 +51,19 @@ export function ClientsPage({ clients, roles, candidates, actions }: ClientsPage
 
   async function deleteClient(client: Client) {
     if (window.confirm(`Delete ${client.client_name} and its roles?`)) {
-      await actions.deleteClient(client.id);
-      setSelectedClient(null);
+      setActionError(null);
+      try {
+        await actions.deleteClient(client.id);
+        setSelectedClient(null);
+      } catch (reason) {
+        setActionError(reason instanceof Error ? reason.message : 'Unable to delete client.');
+      }
     }
   }
 
   return (
     <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
+      {actionError && <div role="alert" className="xl:col-span-2 rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-800">{actionError}</div>}
       <section className="glass-panel overflow-hidden">
         <div className="flex flex-col gap-4 border-b border-slate-100 p-5 md:flex-row md:items-center md:justify-between">
           <div>

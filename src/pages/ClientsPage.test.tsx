@@ -105,6 +105,14 @@ describe('ClientsPage', () => {
     expect(window.confirm).toHaveBeenCalledWith('Delete Acme Hiring and its roles?');
   });
 
+  it('shows a recoverable error when client deletion is rejected', async () => {
+    renderPage({ deleteClient: vi.fn().mockRejectedValue(new Error('Client has linked recruitment history')) });
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Delete Acme Hiring' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Client has linked recruitment history');
+  });
+
   it('shows a recoverable error when client creation fails', async () => {
     const actions = renderPage({ createClient: vi.fn().mockRejectedValue(new Error('Client already exists')) });
     fireEvent.click(screen.getByRole('button', { name: 'Add Client' }));

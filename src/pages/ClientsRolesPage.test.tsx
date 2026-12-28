@@ -142,6 +142,15 @@ describe('client and role table keyboard interactions', () => {
     expect(screen.getByText('Strong sourcing experience.')).toBeInTheDocument();
   });
 
+  it('shows a recoverable error when role deletion is rejected', async () => {
+    const actions = { ...roleActions, deleteRole: vi.fn().mockRejectedValue(new Error('Role has linked applications')) };
+    render(<RolesPage clients={clients} roles={roles} candidates={candidates} actions={actions} />);
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Delete Recruiter' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Role has linked applications');
+  });
+
   it('creates a role and adds a candidate to the selected role', async () => {
     render(<RolesPage clients={clients} roles={roles} candidates={candidates} actions={roleActions} />);
 

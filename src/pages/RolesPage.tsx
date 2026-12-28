@@ -31,6 +31,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
   const [matches, setMatches] = useState<OracleMatchExplanation[]>([]);
   const [matchesBusy, setMatchesBusy] = useState(false);
   const [matchesError, setMatchesError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   useEffect(() => {
     setSelectedRoleId((current) => {
@@ -67,19 +68,30 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
 
   async function deleteRole(role: Role) {
     if (window.confirm(`Delete ${role.job_title}?`)) {
-      await actions.deleteRole(role.id);
-      setSelectedRoleId(null);
+      setActionError(null);
+      try {
+        await actions.deleteRole(role.id);
+        setSelectedRoleId(null);
+      } catch (reason) {
+        setActionError(reason instanceof Error ? reason.message : 'Unable to delete role.');
+      }
     }
   }
 
   async function deleteCandidate(candidate: CandidateSubmission) {
     if (window.confirm(`Delete ${candidate.candidate_name}?`)) {
-      await actions.deleteCandidate(candidate.id);
+      setActionError(null);
+      try {
+        await actions.deleteCandidate(candidate.id);
+      } catch (reason) {
+        setActionError(reason instanceof Error ? reason.message : 'Unable to delete candidate.');
+      }
     }
   }
 
   return (
     <div className="grid gap-6 2xl:grid-cols-[1fr_440px]">
+      {actionError && <div role="alert" className="2xl:col-span-2 rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-800">{actionError}</div>}
       <section className="glass-panel overflow-hidden">
         <div className="flex flex-col gap-4 border-b border-slate-100 p-5 md:flex-row md:items-center md:justify-between">
           <div>
