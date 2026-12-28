@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — Settings keyboard-label audit fixed
+
+- Fresh live keyboard/accessibility inspection found four unlabeled screen-reader-only username helpers in Admin Settings, one per managed user password form.
+- Added explicit accessible names (`Username for password change for …`) and a regression assertion; focused Settings tests pass 7/7, full frontend tests pass 134/134, and lint, build and brand guard pass.
+- Pushed commit `1a6c654`; no production data was changed during the audit.
+
 ## 28 December 2026 — bulk intake dry-run made fully offline
 
 - Fixed `backend/scripts/load_bulk.py` so `--dry-run` validates supported files and size limits without requiring `API_BASE_URL`, `API_TOKEN` or any network call.
