@@ -84,3 +84,12 @@ def test_build_profile_accepts_single_name_with_numeric_copy_suffix():
 
     assert profile.full_name == 'Harshinder'
     assert any('inferred from resume filename' in warning for warning in profile.warnings)
+
+
+def test_build_profile_accepts_single_name_after_explicit_resume_marker():
+    compact = build_profile('Resume\nPython developer', 'ResumeAneeshmohan.pdf')
+    uppercase = build_profile('Resume\nPython developer', 'ResumeMOHAMMEDNIYAS.pdf')
+
+    assert compact.full_name == 'Aneeshmohan'
+    assert uppercase.full_name == 'Mohammedniyas'
+    assert all(any('inferred from resume filename' in warning for warning in profile.warnings) for profile in (compact, uppercase))

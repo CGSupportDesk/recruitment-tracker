@@ -99,12 +99,14 @@ def _infer_name_from_filename(filename: str | None) -> str | None:
     words = [word for word in re.split(r'\s+', stem) if word and word.lower() not in ignored and not word.isdigit()]
     if not words or len(words) > 5:
         return None
-    explicit_resume_marker = bool(re.search(r'\b(?:resume|resumes|cv|curriculum|vitae)\b', Path(filename).stem, re.IGNORECASE))
+    name_after_resume_marker = bool(re.search(r'(?i)^(?:resume|resumes|cv|profile)[ _-]*[a-z]{3,}', Path(filename).stem))
     # A filename such as ``Harshinder 2.pdf`` is a common duplicate-copy
     # convention and leaves one clear name token after the numeric suffix.
     # Accept only that narrow shape; generic names such as
     # ``resume-final-2026.pdf`` still have no identity signal and remain blank.
-    if len(words) == 1 and not explicit_resume_marker and not numeric_copy_suffix:
+    if len(words) == 1 and not name_after_resume_marker and not numeric_copy_suffix:
+        return None
+    if len(words) == 1 and len(words[0]) < 3:
         return None
     if any(len(word) < 2 for word in words) and not all(len(word) >= 2 or len(word) == 1 for word in words):
         return None
