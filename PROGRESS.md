@@ -1969,6 +1969,12 @@ Last verified in this session:
 - Removed the unused standalone Communications icon mapping so the shell matches the merged candidate/client notes workflow.
 - Verification: AppShell focused suite 9/9, ESLint, production build and `git diff --check` passed.
 
+## 2026-12-29 — bounded resume review reprocessing verified
+
+- Used the protected Admin reprocessing action to queue one controlled batch of 25 completed, review-required resumes.
+- Oracle returned `requested=25`, `queued=25`, `skipped=0` and `enqueue_failures=0`; after processing, the live first page had no queued records and `/ready` remained healthy.
+- Search QA continues to expose missing identities as review-required rather than inventing names; the remaining historical backlog is intentionally not being reprocessed in one unbounded production operation.
+
 ## 2026-12-29 — Admin credential reset
 
 - Live Oracle admin password was reset through the authenticated admin user-management flow.
