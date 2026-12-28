@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — executive submission and placement scope coverage
+
+- Added backend regressions for HR Executive client-submission and placement lists with populated assigned records; both candidate and assigned-role predicates are asserted before results are returned.
+- Full backend verification passed: 300 tests, with only the existing `pytest-asyncio` deprecation warning.
+
 ## 2026-12-29 — executive submission-scope coverage
 
 - Added a backend regression for the HR Executive client-submission list with an assigned submission; both candidate visibility and assigned-role predicates are asserted before results are returned.

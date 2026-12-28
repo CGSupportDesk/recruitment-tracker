@@ -765,6 +765,48 @@ def test_executive_submission_list_returns_assigned_submission_with_scope_predic
     assert any('roles.id IN' in statement for statement in statements)
 
 
+def test_executive_placement_list_returns_assigned_placement_with_scope_predicates():
+    from backend.app.main import list_placements
+    from backend.app.models import Placement
+
+    placement = Placement(
+        id=UUID('00000000-0000-0000-0000-000000000090'),
+        candidate_id=UUID('00000000-0000-0000-0000-000000000091'),
+        role_id=UUID('00000000-0000-0000-0000-000000000092'),
+        client_id=UUID('00000000-0000-0000-0000-000000000093'),
+        status='Placed',
+    )
+    statements = []
+
+    class ScalarResult:
+        def scalars(self):
+            return self
+
+        def all(self):
+            return [placement]
+
+    class ScopedSession:
+        async def scalar(self, statement):
+            statements.append(str(statement))
+            return 1
+
+        async def execute(self, statement):
+            statements.append(str(statement))
+            return ScalarResult()
+
+    result = asyncio.run(list_placements(
+        page=1,
+        page_size=10,
+        claims={'id': '00000000-0000-0000-0000-000000000094', 'role': 'hr_executive'},
+        db=ScopedSession(),
+    ))
+
+    assert result['total'] == 1
+    assert result['placements'][0]['status'] == 'Placed'
+    assert any('owner_id' in statement and 'applications.assigned_to' in statement for statement in statements)
+    assert any('roles.id IN' in statement for statement in statements)
+
+
 def test_application_queue_default_path_uses_bounded_limit():
     from backend.app.main import list_applications
 
