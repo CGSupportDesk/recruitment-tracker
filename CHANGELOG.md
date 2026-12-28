@@ -799,4 +799,5 @@
 - Added quick Present, Absent, first-half, second-half and Leave choices with accessible pressed states.
 - Added one-click Today/Open today actions, a compact responsive calendar, stronger status indicators and clearer daily approval context.
 - Preserved the mandatory leave remark validation and HR Lead approval workflow.
+- Corrected quick-status accents to use only the shared truhyre brand and neutral palette.
 
