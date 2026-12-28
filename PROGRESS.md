@@ -55,6 +55,12 @@
 - Careers browser console returned zero errors/warnings after the page loaded.
 - Live response headers returned HTTP 200 with HSTS, the intended CSP, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` and `Referrer-Policy: strict-origin-when-cross-origin`.
 
+## 28 December 2026 — job-description document review marker
+
+- Added conservative detection for explicit job-description/job-spec signals in resume filenames or headings; it only adds an HR-review warning and never deletes or changes a profile by itself.
+- Deployed commit `0212425` and reprocessed the 34 remaining invalid-name review records. All jobs completed; five records are now explicitly marked as likely job-description documents.
+- Blank-name count remains 9, with no invented identities. Extractor and worker regression coverage passes 26 targeted tests; the full backend suite passes 242 tests.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.

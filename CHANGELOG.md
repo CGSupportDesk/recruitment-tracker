@@ -9,6 +9,7 @@
 - Recorded authenticated Firefox/WebKit route QA and a complete internal endpoint authorization-surface audit.
 - Added live fail-closed authorization and CORS preflight evidence to the QA record.
 - Recorded public careers role-listing, form-validation, console and security-header verification.
+- Added an HR-review marker for documents with explicit job-description signals.
 
 ## 2026-12-28 — Recovered compact filename/contact names
 
