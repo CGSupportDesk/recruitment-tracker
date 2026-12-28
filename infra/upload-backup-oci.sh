@@ -14,6 +14,11 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 : "${OCI_BUCKET:?Set OCI_BUCKET to an existing private backup bucket}"
 OCI_PREFIX="${OCI_PREFIX:-truhyre-backups}"
 OCI_AUTH="${OCI_AUTH:-api_key}"
+# OCI Always Free Object Storage has a documented 20 GiB combined allowance.
+# Keep a hard ceiling here so an explicitly enabled copy cannot create an
+# accidental bill or an unbounded retention problem. Operators may lower this
+# value for their tenancy, but must never raise it above the approved limit.
+OCI_MAX_BYTES="${OCI_MAX_BYTES:-21474836480}"
 OFFSITE_BACKUP_CONFIRM="${OFFSITE_BACKUP_CONFIRM:-}"
 
 if [[ -z "${OCI_PREFIX}" || "${OCI_PREFIX}" == /* || "${OCI_PREFIX}" == *'..'* || "${OCI_PREFIX}" =~ [[:cntrl:]] ]]; then
@@ -36,6 +41,10 @@ fi
 
 if [[ "${OCI_AUTH}" != "api_key" && "${OCI_AUTH}" != "instance_principal" ]]; then
   printf 'OCI_AUTH must be api_key or instance_principal.\n' >&2
+  exit 1
+fi
+if [[ ! "${OCI_MAX_BYTES}" =~ ^[0-9]+$ || "${OCI_MAX_BYTES}" -lt 1 || "${OCI_MAX_BYTES}" -gt 21474836480 ]]; then
+  printf 'OCI_MAX_BYTES must be a positive integer no greater than 21474836480.\n' >&2
   exit 1
 fi
 
@@ -67,9 +76,26 @@ STAMP="$(basename "$(realpath -- "${BACKUP_DIR}")")"
 REMOTE_PREFIX="${OCI_PREFIX%/}/${STAMP}"
 ARTIFACTS=(database.dump resumes.tar.gz SHA256SUMS)
 
+BACKUP_BYTES="$(stat --printf='%s\n' "${BACKUP_DIR}/database.dump" "${BACKUP_DIR}/resumes.tar.gz" "${BACKUP_DIR}/SHA256SUMS" | awk '{ total += $1 } END { print total + 0 }')"
+OBJECT_JSON="$(oci os object list \
+  --namespace-name "${OCI_NAMESPACE}" \
+  --bucket-name "${OCI_BUCKET}" \
+  --prefix "${OCI_PREFIX%/}/" \
+  --all \
+  --fields name,size \
+  "${AUTH_ARGS[@]}" \
+  --output json)"
+EXISTING_BYTES="$(printf '%s' "${OBJECT_JSON}" | python3 -c 'import json, sys; payload=json.load(sys.stdin); print(sum(int(item.get("size") or 0) for item in payload.get("data", [])))')"
+PROJECTED_BYTES=$((EXISTING_BYTES + BACKUP_BYTES))
+if (( PROJECTED_BYTES > OCI_MAX_BYTES )); then
+  printf 'Refusing upload: existing prefix usage (%s bytes) plus this backup (%s bytes) exceeds OCI_MAX_BYTES (%s bytes).\n' \
+    "${EXISTING_BYTES}" "${BACKUP_BYTES}" "${OCI_MAX_BYTES}" >&2
+  exit 1
+fi
+
 if [[ "${DRY_RUN}" == "--dry-run" ]]; then
-  printf 'DRY RUN: verified private bucket %s/%s; would upload %s/%s (%s)\n' \
-    "${OCI_NAMESPACE}" "${OCI_BUCKET}" "${REMOTE_PREFIX}" "${ARTIFACTS[*]}" "${BACKUP_DIR}"
+  printf 'DRY RUN: verified private bucket %s/%s; would upload %s/%s (%s); projected usage %s/%s bytes\n' \
+    "${OCI_NAMESPACE}" "${OCI_BUCKET}" "${REMOTE_PREFIX}" "${ARTIFACTS[*]}" "${BACKUP_DIR}" "${PROJECTED_BYTES}" "${OCI_MAX_BYTES}"
   exit 0
 fi
 
