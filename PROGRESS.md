@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — live staff registry recheck
+
+- Admin-authenticated read-only check returned exactly four active accounts with the intended roles: `admin` (Admin), `kris` (HR Executive), `sach` (HR Lead) and `sarath` (HR Lead).
+- Password values were not returned, logged or changed.
+
 ## 2026-12-29 — public careers smoke recheck
 
 - `careers.theclosinggap.net/` and `/roles` returned HTTP 200.
