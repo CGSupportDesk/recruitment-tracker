@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Oracle search warm-up rollout
+
+- Increased the API startup search warm-up from 10 to the Resume Database default page size of 25 and rolled commit `650ab84` to Oracle with a guarded fast-forward; no migration or data change was made.
+- Readiness returned database, migrations, Redis and resume storage `ok`; post-rollout search bursts returned 10/10 HTTP 200 responses.
+- The first post-restart burst measured p95 804 ms versus the earlier ~3.1 s cold burst, and a later burst measured p95 628.6 ms. This is an observed improvement, while variability and the strict sub-500 ms target remain tracked separately.
+
 ## 2026-12-29 — live resume-search performance recheck
 
 - Two authenticated, read-only bursts of ten `engineer` searches returned 20/20 HTTP 200 responses.
