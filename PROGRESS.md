@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — off-host backup configuration recheck
+
+- The Oracle VM has no OCI CLI, no user OCI config and no `OCI_*` uploader environment configured.
+- Same-volume backup verification remains healthy, but off-host disaster recovery is still unconfigured under blocker B-011; no bucket, upload or paid resource was created.
+
 ## 28 December 2026 — Oracle resume-storage capacity recheck
 
 - Oracle `/ready` reports database, migrations, Redis and private resume storage as `ok`.

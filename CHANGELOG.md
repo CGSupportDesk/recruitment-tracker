@@ -1,5 +1,9 @@
 # Changelog
 
+## 28 December 2026 — off-host backup configuration audit
+
+- Confirmed that OCI Object Storage upload tooling/configuration is not present on the Oracle VM; same-volume backups remain the only configured recovery copy.
+
 ## 28 December 2026 — Oracle resume-storage capacity check
 
 - Rechecked Oracle private resume storage and readiness: 1.5 GB used, 9.1 GB free on the 30 GB volume, with the storage guard healthy.
