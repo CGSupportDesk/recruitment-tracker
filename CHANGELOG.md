@@ -1,5 +1,11 @@
 # Changelog
 
+## 28 December 2026 — attendance review workspace rework
+
+- Reworked the HR Lead attendance workspace into a tighter team roster with clearer selected-member context, completion summary and pending indicators.
+- Kept the approval queue visible beside the calendar at laptop widths, reducing scrolling between a submission and its decision controls.
+- Preserved the brand palette, month/year navigation, status legend, mandatory leave remarks and existing attendance APIs.
+
 ## 28 December 2026 — verified Vercel promotion recovery
 
 - The current Vercel production alias automatically promoted after the free-plan window recovered.

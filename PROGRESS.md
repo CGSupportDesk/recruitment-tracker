@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — attendance review UX refinement
+
+- Reworked the HR Lead attendance page's visual hierarchy: team selection, member status and completion now read as one compact workspace, while the approval queue stays beside the month calendar from 1024px upward.
+- Focused attendance tests (10), full frontend tests (29 files / 173 tests), lint, brand consistency and production build all pass after the rework.
+
 ## 28 December 2026 — Vercel promotion recovery and exact live verification
 
 - Vercel automatically promoted the current verified build; `infra/verify-live-bundle.ps1` now reports an exact local/live JavaScript bundle match.
