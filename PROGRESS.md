@@ -95,6 +95,12 @@
 - Corrected the previous strict-comparison edge case and deployed commit `b22cba9` to Oracle; the API wiring was finalized in `be0ffed`, whose guarded rollout completed successfully on attempt 8 after transient service startup retries.
 - Full backend suite now passes 245 tests.
 
+## 28 December 2026 — Admin-only presence boundary QA
+
+- Added API role-isolation coverage proving HR Leads and HR Executives receive `403` for presence listing and Admin override endpoints.
+- Added frontend coverage proving non-Admin Settings pages do not fetch or render team presence data.
+- Targeted verification passed: 126 API-route tests and 6 Settings tests.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.

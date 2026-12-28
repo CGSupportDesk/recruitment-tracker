@@ -66,6 +66,7 @@ describe('SettingsPage admin controls', () => {
 
     expect(screen.queryByText('User management')).not.toBeInTheDocument();
     expect(mocks.fetchUsers).not.toHaveBeenCalled();
+    expect(mocks.fetchPresence).not.toHaveBeenCalled();
   });
 
   it('allows an admin to edit a managed user identity, role and password', async () => {
