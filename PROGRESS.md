@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — executive command-centre scope coverage
+
+- Added a backend regression for the HR Executive personal command centre with an assigned task and scheduled interview; task assignee, linked-record scope and personal performance queries are asserted.
+- Full backend verification passed: 302 tests, with only the existing `pytest-asyncio` deprecation warning.
+
 ## 2026-12-29 — executive task-feed scope coverage
 
 - Added a backend regression for the HR Executive task feed with a populated assigned task; assignee, candidate, role and client scope predicates are asserted before task results are returned.

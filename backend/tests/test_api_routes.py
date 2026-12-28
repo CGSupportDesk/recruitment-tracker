@@ -849,6 +849,71 @@ def test_executive_task_list_returns_assigned_task_with_scope_predicates():
     assert 'role_id IS NULL' in statements[0]
 
 
+def test_executive_command_centre_returns_personal_assigned_work():
+    from backend.app.main import command_centre
+    from backend.app.models import Application, Candidate, RecruiterTask
+
+    executive_id = UUID('00000000-0000-0000-0000-000000000100')
+    candidate_id = UUID('00000000-0000-0000-0000-000000000101')
+    task = RecruiterTask(
+        id=UUID('00000000-0000-0000-0000-000000000102'),
+        title='Call assigned candidate',
+        task_type='candidate_call',
+        assignee_id=executive_id,
+        candidate_id=candidate_id,
+        status='Open',
+        due_at=datetime.now(timezone.utc),
+    )
+    candidate = Candidate(id=candidate_id, full_name='Assigned Daily Candidate', resume_fingerprint='c' * 64)
+    application = Application(
+        id=UUID('00000000-0000-0000-0000-000000000103'),
+        candidate_id=candidate_id,
+        assigned_to=executive_id,
+        status='Interview Scheduled',
+        interview_date=datetime.now(timezone.utc).date(),
+    )
+    statements = []
+    execute_count = 0
+
+    class TaskResult:
+        def scalars(self):
+            return self
+
+        def all(self):
+            return [task]
+
+    class InterviewResult:
+        def all(self):
+            return [(application, candidate)]
+
+    class ScopedSession:
+        async def execute(self, statement):
+            nonlocal execute_count
+            execute_count += 1
+            statements.append(str(statement))
+            return TaskResult() if execute_count == 1 else InterviewResult()
+
+        async def scalar(self, statement):
+            statements.append(str(statement))
+            return 1
+
+    result = asyncio.run(command_centre(
+        limit=20,
+        claims={'id': str(executive_id), 'role': 'hr_executive'},
+        db=ScopedSession(),
+    ))
+
+    assert result['scope'] == 'personal'
+    assert result['tasks'][0]['title'] == 'Call assigned candidate'
+    assert result['scheduled_interviews'][0]['candidate_name'] == 'Assigned Daily Candidate'
+    assert result['performance']['assigned_candidates'] == 1
+    assert 'assignee_id' in statements[0] and 'applications.assigned_to' in statements[0]
+    assert 'applications.assigned_to' in statements[1]
+    assert 'assignee_id' in statements[2]
+    assert 'assigned_to' in statements[3]
+    assert 'submitted_by' in statements[4]
+
+
 def test_application_queue_default_path_uses_bounded_limit():
     from backend.app.main import list_applications
 
