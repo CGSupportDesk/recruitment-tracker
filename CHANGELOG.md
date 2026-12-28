@@ -4,6 +4,7 @@
 
 - Increased the hosted continuity smoke workflow to run every six hours for faster detection of API, CORS, DNS and portal regressions; checks remain read-only.
 - Verified the monitoring release in GitHub Actions; frontend and backend jobs both passed.
+- Rechecked production promotion: Vercel still rejects the latest release before build due to the free-plan daily deployment limit; the existing alias remains healthy and unchanged for the queued JavaScript fix.
 - Aligned the Oracle bulk-resume UI with the 25-file API limit and added a clear client-side validation message; frontend coverage is now 135 passing tests.
 - Fixed the bounded bulk-resume loader to scan nested folders and added regression coverage; backend tests now pass 263 tests. Revalidated the local archive in validation-only mode with 5,549 unique supported files and no upload.
 - Centralized Briefcase neutral surfaces, muted text and toggle colors into the shared truhyre visual-token system so the integrated module no longer carries local palette values.

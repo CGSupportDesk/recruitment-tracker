@@ -5,6 +5,7 @@
 - Increased the scheduled read-only hosted smoke check from daily to every six hours; each run still validates DNS, HTTPS shells, retired route boundaries, protected search, Oracle provider/readiness, public career roles and CORS.
 - No production data, infrastructure resources or billing settings are changed by the workflow.
 - GitHub Actions run `52243384113` completed successfully for commit `b621e4b`, with both frontend and backend jobs green.
+- Vercel's current alias contains the shared Briefcase CSS tokens, but the latest JavaScript bulk-upload limit release remains queued because the free-plan daily deployment limit still rejects promotion before build.
 
 ## 28 December 2026 — bulk upload limit aligned
 
