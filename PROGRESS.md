@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — cross-PowerShell live-bundle verifier fix
+
+- Replaced .NET 5-only hashing helpers with a compatible SHA-256 implementation and explicitly loaded `System.Net.Http` so `infra/verify-live-bundle.ps1` works in Windows PowerShell 5.1 and PowerShell 7.
+- Both shells now verify the exact local/live bundle `assets/index-P420JksC.js` with matching SHA-256 `717075f4dd837af2eca2ac3aeed4f156a432cc345d9431b5acbbc31ecec41859`.
+
 ## 2026-12-29 — Oracle storage-capacity recheck
 
 - Read-only Oracle inspection confirms the VM still has only a 46.6 GB boot disk: 30 GB root (9.1 GB free) plus 15 GB `/var/oled`; no separate private resume volume is mounted.

@@ -22,9 +22,18 @@ if (-not (Test-Path -LiteralPath $localPath)) {
 }
 
 function Get-Sha256([byte[]]$Bytes) {
-    return [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($Bytes)).ToLowerInvariant()
+    # Use APIs available in both Windows PowerShell 5.1/.NET Framework and
+    # PowerShell 7/.NET. The newer HashData/ToHexString helpers are not
+    # available in the Windows PowerShell runtime used by some release hosts.
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+        return (($sha.ComputeHash($Bytes) | ForEach-Object { $_.ToString('x2') }) -join '')
+    } finally {
+        $sha.Dispose()
+    }
 }
 
+Add-Type -AssemblyName System.Net.Http
 $client = New-Object System.Net.Http.HttpClient
 $client.Timeout = [TimeSpan]::FromSeconds(30)
 try {
