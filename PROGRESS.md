@@ -9,6 +9,12 @@
 - Browser console recheck returned zero errors and zero warnings.
 - Backend and frontend regression suites remain green: 239 backend tests and 133 frontend tests across 27 files.
 
+## 28 December 2026 — Oracle search performance recheck
+
+- Inspected the live PostgreSQL plan for the `engineer` resume search. With the default planner it selected a sequential scan taking 2,841.9 ms; the application’s transaction-local `enable_seqscan = off` guard selected the live GIN index and reduced the database portion to 81.3 ms.
+- Ran 20 authenticated read-only API searches against the live Oracle API after warm-up: all requests succeeded, p50 262.0 ms, p95 338.9 ms and maximum 389.5 ms.
+- No global planner setting was changed because the application-local index guard is already effective and the remaining cold-start latency is attributable to the constrained single-OCPU VM/page cache rather than an incorrect search index.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.
