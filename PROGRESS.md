@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — executive candidate-search scope coverage
+
+- Added a backend regression for the Smart Resume Database search path with a populated HR Executive profile; search results retain the owner/assigned-application predicate before profile serialization.
+- Full backend verification passed: 295 tests, with only the existing `pytest-asyncio` deprecation warning.
+
 ## 2026-12-29 — executive candidate-detail scope coverage
 
 - Added a backend regression for an HR Executive opening an assigned candidate profile; the detail query retains the owner/assigned-application predicate before serialization.

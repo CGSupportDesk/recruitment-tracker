@@ -3,7 +3,7 @@
 ## Current release verification — 29 December 2026
 
 - Frontend regression: 32 test files / 203 tests passed, including Roles workflow coverage, role-specific navigation and shared status/aging badge behavior.
-- Backend regression: 294 tests passed with one existing `pytest-asyncio` deprecation warning.
+- Backend regression: 295 tests passed with one existing `pytest-asyncio` deprecation warning.
 - ESLint, TypeScript/Vite production build, brand consistency and tracked-secret scans passed.
 - Live runtime checks passed: internal portal, careers portal, Oracle `/health` and Oracle `/ready` returned HTTP 200; readiness reported database, migrations, Redis and resume storage `ok`.
 - GitHub `truhyre-ci` run 871 and the hosted smoke run for commit `98d07b3` completed successfully.
@@ -11,6 +11,7 @@
 - Populated HR Executive assignment coverage is verified for the application queue: assigned candidate, role and assignee context are returned while the SQL remains constrained to the executive's assignment.
 - HR Executive private PDF preview coverage is also verified for an assigned candidate, including the owner/assigned-application predicates and authenticated byte-range response.
 - HR Executive candidate-detail coverage is verified for an assigned profile, including the owner/assigned-application predicate before profile serialization.
+- Smart Resume Database search coverage is verified for a populated HR Executive profile, including the owner/assigned-application predicate before profile serialization.
 
 The entries below are historical verification snapshots retained for traceability.
 

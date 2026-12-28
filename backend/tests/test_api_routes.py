@@ -567,6 +567,47 @@ def test_executive_candidate_detail_returns_an_assigned_profile_with_scope_predi
     assert 'applications.assigned_to' in statement_text[0]
 
 
+def test_executive_candidate_search_returns_assigned_profile_with_scope_predicate():
+    from backend.app.main import search_candidates
+    from backend.app.models import Candidate
+
+    candidate = Candidate(
+        id=UUID('00000000-0000-0000-0000-000000000077'),
+        full_name='Searchable Assigned Profile',
+        location='Kochi',
+        job_titles='Recruiter',
+        extraction_status='complete',
+        extraction_review_required=False,
+        resume_fingerprint='9' * 64,
+        created_at=datetime.now(timezone.utc),
+    )
+    candidate.resumes = []
+    statement_text = []
+
+    class RowResult:
+        def all(self):
+            return [(candidate,)]
+
+    class ScopedSession:
+        async def execute(self, statement):
+            statement_text.append(str(statement))
+            return RowResult()
+
+    result = asyncio.run(search_candidates(
+        query=None,
+        skill=None,
+        min_experience=None,
+        page=1,
+        page_size=10,
+        claims={'id': '00000000-0000-0000-0000-000000000078', 'role': 'hr_executive'},
+        db=ScopedSession(),
+    ))
+
+    assert result.items[0].full_name == 'Searchable Assigned Profile'
+    assert 'owner_id' in statement_text[0]
+    assert 'applications.assigned_to' in statement_text[0]
+
+
 def test_application_queue_default_path_uses_bounded_limit():
     from backend.app.main import list_applications
 
