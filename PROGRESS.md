@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — live 2027 holiday calendar smoke
+
+- Production Attendance UI was switched to January 2027 through the visible year/month selectors.
+- The live calendar rendered `New Year Day` on 1 January and `Republic Day` on 26 January as Holiday cells, confirming the requested holiday behavior is available on the current bundle.
+
 ## 2026-12-29 — holiday release promotion status
 
 - Commit `8a7fae0` is pushed to `main` and its focused tests, lint and build pass.
