@@ -1616,6 +1616,7 @@ Last verified in this session:
 - GitHub Actions run 599 for commit `97807f6` completed successfully.
 
 - Release verification: Vercel promoted the tested source to production; live bundle verification passed for `assets/index-Daw3G1BT.js` with matching SHA-256, and hosted Oracle continuity preflight passed. GitHub Actions run 600 completed successfully.
+- Cross-browser authenticated smoke: Firefox and WebKit both logged into the live Admin workspace and rendered `/attendance` with the protected navigation, month controls, team selector, status legend, calendar and approval queue. No production mutation was performed.
 
 - Added focused regression tests for the four operational error announcements: 25 tests across Communications, Submissions, Placements and Resume Database pass, including failed API responses asserting an accessible alert.
 
