@@ -1372,6 +1372,9 @@ Last verified in this session:
 
 ## Latest production verification
 
+- Resume data-quality recheck: reprocessed the 9 Oracle candidates with blank structured names through the deployed worker. The worker completed all 9 jobs; all 9 remain explicit HR-review records because their stored documents contain no extractable text. No candidate identity was inferred or invented.
+- Deployment audit: the currently accessible Vercel Hobby account has a separate `recruitment-tracker` project connected to `cgadmin24/recruitment-tracker` and reports no production deployment. The maintained source is `CGSupportDesk/recruitment-tracker`; reconnecting it requires authorizing the `CGSupportDesk` GitHub scope. The source remains pushed at `e9e2ce5`, but this account mismatch prevents a live-bundle claim from this session.
+
 - Attendance UX rework: converted executive check-in into a day-first workflow with quick status choices, one-click Today actions, a more compact responsive calendar, stronger status dots and weekend treatment, and a clearer approval-oriented update panel. Existing HR Lead approval behavior is preserved. Focused attendance tests passed 3/3; full frontend suite passed 27 files/143 tests; ESLint and production build passed.
 
 - Restored the explicitly requested Oracle Admin credential after live QA found `admin / Kris235!` returning 401. The maintenance update changed only the Admin password hash, incremented its session version to invalidate prior sessions, added an audit event, and verified production login plus Admin `/api/users` access returned 200.

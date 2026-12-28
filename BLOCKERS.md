@@ -2,6 +2,15 @@
 
 ## Active blockers
 
+### B-015 — Accessible Vercel account is connected to the wrong GitHub repository
+
+- Severity: High for live frontend promotion; source code and local build are unaffected.
+- Status: BLOCKED pending account-level GitHub scope authorization.
+- Evidence: the accessible Vercel project `cgadmin24s-projects/recruitment-tracker` was inspected directly and reports the connected repository as `cgadmin24/recruitment-tracker`; its deployment page reports `No Production Deployment`. The maintained remote is `CGSupportDesk/recruitment-tracker`, and commit `e9e2ce5` is pushed there.
+- Attempted: direct production deployment with the previously supplied token returned `Not authorized`; the incorrect GitHub connection was removed and the GitHub provider selector is ready to add the missing `CGSupportDesk` scope.
+- Impact: the attendance UX rework and any subsequent GitHub commits cannot be verified as live through this Vercel account until the correct scope is authorized and the project is reconnected.
+- Required next action: authorize the Vercel GitHub integration to access the `CGSupportDesk` organization/repository, reconnect the project to `CGSupportDesk/recruitment-tracker`, then trigger and verify a production deployment. No paid upgrade is required for this step.
+
 ### B-014 — Vercel alias has not promoted the Oracle-routing fix
 
 - Severity: High for internal login usability
