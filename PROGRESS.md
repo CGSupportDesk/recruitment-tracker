@@ -1,5 +1,13 @@
 # truhyre Progress
 
+## 28 December 2026 — self-service 2027 attendance calendar deployed
+
+- Added a month-at-a-time attendance calendar with year/month selectors, current-month default, shared truhyre palette status colors and the complete 2027 public/restricted holiday list.
+- HR Executives can submit their own daily status; leave submissions require a remark and every submission enters `pending` approval.
+- Admins and HR Leads can review the team matrix and approve or reject executive submissions; existing HR-recorded attendance remains approved and protected by the same audit path.
+- Migration 026 was applied on Oracle; live readiness, admin review access, anonymous rejection and the production frontend bundle were verified after deployment.
+- Backend regression: 265 passed. Frontend lint, brand guard, TypeScript build and attendance tests passed; the four frontend suites that timed out under parallel load each passed independently.
+
 ## 28 December 2026 — bounded resume reprocessing added to Smart Resume Database
 
 - Exposed the existing server-side bounded review-reprocessing endpoint in the Resume Database for Admin and HR Lead users; each action queues at most 25 review-required resumes and refreshes the current page.
