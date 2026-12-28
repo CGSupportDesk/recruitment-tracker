@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — post-promotion hosted continuity
+
+- After the holiday release promotion, internal and careers shells returned HTTP 200, Oracle health returned HTTP 200, and the exact local/live bundle check passed.
+- Retired internal Vercel API routes remained HTTP 410 and unauthenticated Oracle candidate search remained HTTP 401.
+
 ## 2026-12-29 — holiday release promoted and verified
 
 - Git-connected Vercel deployment `recruitment-tracker-in9rja4ek-cgs-upport-desk-s-projects.vercel.app` reached Ready/Current without billing changes.
