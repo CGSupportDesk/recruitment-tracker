@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 28 December 2026 — hosted continuity recheck
+
+- `infra/verify-hosted-continuity.ps1 -CheckOracle` passed: all three DNS records, internal/careers shells, retired legacy 410 boundaries, protected Oracle 401, Oracle provider/readiness, 27 public roles and both CORS preflights are healthy.
+
 ## 28 December 2026 — live role isolation recheck
 
 - Re-ran `infra/verify-role-isolation.ps1` against Oracle with Admin, HR Lead and HR Executive accounts after the attendance promotion.
