@@ -10,6 +10,11 @@
 - Hosted continuity passed: internal and careers shells returned HTTP 200, Oracle readiness and public careers returned HTTP 200, legacy Vercel API paths remained retired, protected search remained 401 without credentials, and both approved CORS origins passed.
 - The live role-isolation matrix passed 57/57 assertions for Admin, HR Lead and HR Executive, including the expected restricted 403 responses; no production records were mutated.
 
+## 2026-12-29 — Smart Resume Database performance recheck
+
+- A read-only authenticated Oracle search burst completed 20/20 successfully: minimum 139.8 ms, median 156.9 ms, p95 291.9 ms and maximum 309.1 ms.
+- No candidate records, resumes or search indexes were changed; bulk-upload load testing remains gated to approved staging data.
+
 ## 2026-12-29 — live Admin user-management UI smoke
 
 - Production Settings opened as Admin and visibly exposed user creation, identity edit, per-user password controls and delete controls for the three non-admin accounts.
