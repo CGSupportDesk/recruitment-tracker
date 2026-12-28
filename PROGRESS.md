@@ -84,6 +84,11 @@
 - Ran a disposable live Admin workflow without touching existing accounts: create a temporary HR Executive, verify duplicate username rejection (`409`), update full name/role/password, authenticate with the new password, delete the account, and confirm post-deletion login rejection (`401`).
 - The temporary account was removed successfully; no production user credentials were changed.
 
+## 28 December 2026 — attendance workflow live QA
+
+- The authenticated Attendance screen exposes exactly one `Save attendance` button and explicitly instructs HR Leads to mark the whole team before saving once.
+- Source and backend tests confirm the batch endpoint persists the complete team payload and requires a remark for every employee marked `Leave`.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.
