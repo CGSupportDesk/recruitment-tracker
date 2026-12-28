@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — executive candidate-history scope coverage
+
+- Added a backend regression proving candidate history is only loaded after the HR Executive visibility predicate passes, while the bounded event list returns assignment history correctly.
+- Full backend verification passed: 296 tests, with only the existing `pytest-asyncio` deprecation warning.
+
 ## 2026-12-29 — executive candidate-search scope coverage
 
 - Added a backend regression for the Smart Resume Database search path with a populated HR Executive profile; search results retain the owner/assigned-application predicate before profile serialization.

@@ -608,6 +608,51 @@ def test_executive_candidate_search_returns_assigned_profile_with_scope_predicat
     assert 'applications.assigned_to' in statement_text[0]
 
 
+def test_executive_candidate_history_requires_visible_profile_and_returns_events():
+    from backend.app.main import candidate_history
+    from backend.app.models import Candidate, CandidateEvent
+
+    candidate_id = UUID('00000000-0000-0000-0000-000000000079')
+    candidate = Candidate(id=candidate_id, resume_fingerprint='a' * 64)
+    event = CandidateEvent(
+        id=UUID('00000000-0000-0000-0000-000000000080'),
+        candidate_id=candidate_id,
+        event_type='application.assigned',
+        payload={'assigned_to': '00000000-0000-0000-0000-000000000078'},
+        created_at=datetime.now(timezone.utc),
+    )
+    statements = []
+
+    class ScalarEvents:
+        def scalars(self):
+            return self
+
+        def all(self):
+            return [event]
+
+    class ScopedSession:
+        async def scalar(self, statement):
+            statements.append(str(statement))
+            return candidate
+
+        async def execute(self, statement):
+            statements.append(str(statement))
+            return ScalarEvents()
+
+    result = asyncio.run(candidate_history(
+        candidate_id,
+        limit=20,
+        claims={'id': '00000000-0000-0000-0000-000000000078', 'role': 'hr_executive'},
+        db=ScopedSession(),
+    ))
+
+    assert result['candidate_id'] == candidate_id
+    assert result['events'][0]['event_type'] == 'application.assigned'
+    assert 'owner_id' in statements[0]
+    assert 'applications.assigned_to' in statements[0]
+    assert 'LIMIT' in statements[1]
+
+
 def test_application_queue_default_path_uses_bounded_limit():
     from backend.app.main import list_applications
 
