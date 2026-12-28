@@ -1079,3 +1079,9 @@
 - Legacy plain-text warnings remain supported, while JSON warning arrays now render as readable messages.
 - Added regression coverage; the Resume Database suite passes 11 tests, with lint and the production build passing.
 
+## 2026-12-28 — Normalize resume warnings at the API boundary
+
+- Oracle candidate profile responses now convert legacy JSON warning arrays to readable text and return `null` for empty arrays.
+- Plain-text warnings remain backward-compatible, so existing manual-review records are preserved.
+- Added API regression coverage; the full backend suite passes 283 tests.
+

@@ -1959,3 +1959,8 @@ Last verified in this session:
 - Added frontend normalization for empty and JSON warning values; empty warnings are hidden and non-empty arrays are displayed as readable text without changing stored candidate data.
 - Verification: Resume Database focused suite 11/11, ESLint and production build passed. The change is ready for the Git-connected Vercel promotion.
 
+## 2026-12-28 — Normalize resume warnings at the API boundary
+
+- Added backend normalization for legacy `extraction_warnings` values so all profile consumers receive readable warning text and empty arrays as `null`.
+- Verification: focused API tests 6/6 and full backend suite 283 passed with one existing `pytest-asyncio` deprecation warning; `git diff --check` passed.
+

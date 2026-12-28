@@ -153,6 +153,23 @@ def append_extraction_warning(candidate: Candidate, warning: str) -> None:
     candidate.extraction_review_required = True
 
 
+def display_extraction_warnings(value: str | None) -> str | None:
+    """Return legacy warning storage in a readable, empty-safe form."""
+    if not value or not value.strip():
+        return None
+    raw = value.strip()
+    try:
+        parsed = json.loads(raw)
+    except (TypeError, ValueError, json.JSONDecodeError):
+        return raw
+    if isinstance(parsed, list):
+        warnings = [item.strip() for item in parsed if isinstance(item, str) and item.strip()]
+        return ' · '.join(warnings) if warnings else None
+    if isinstance(parsed, str):
+        return parsed.strip() or None
+    return str(parsed)
+
+
 async def enqueue_resume_processing(db: AsyncSession, candidate: Candidate, storage_key: str, claims: dict | None = None) -> None:
     try:
         process_resume.delay(str(candidate.id), storage_key)
@@ -169,6 +186,7 @@ async def enqueue_resume_processing(db: AsyncSession, candidate: Candidate, stor
 
 def profile_response(candidate: Candidate) -> CandidateProfileResponse:
     response = CandidateProfileResponse.model_validate(candidate)
+    response.extraction_warnings = display_extraction_warnings(response.extraction_warnings)
     if not is_displayable_candidate_name(response.full_name):
         response.full_name = None
         # A legacy or incomplete extraction can be hidden from identity fields

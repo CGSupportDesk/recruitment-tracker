@@ -16,7 +16,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.db import get_db
-from backend.app.main import app, profile_response
+from backend.app.main import app, display_extraction_warnings, profile_response
 from backend.app.models import Candidate
 from backend.app.services.rate_limit import public_career_rate_limit, staff_login_rate_limit
 
@@ -58,6 +58,35 @@ def test_profile_response_hides_legacy_identity_artifact():
 
     assert response.full_name is None
     assert response.extraction_review_required is True
+
+
+@pytest.mark.parametrize(
+    ('stored', 'expected'),
+    [
+        (None, None),
+        ('[]', None),
+        ('["Missing location", "Phone needs review"]', 'Missing location · Phone needs review'),
+        ('Created manually; review profile details.', 'Created manually; review profile details.'),
+    ],
+)
+def test_display_extraction_warnings_normalizes_legacy_values(stored, expected):
+    assert display_extraction_warnings(stored) == expected
+
+
+def test_profile_response_hides_empty_legacy_warning_array():
+    candidate = Candidate(
+        id=UUID('00000000-0000-0000-0000-000000000098'),
+        full_name='Asha Rao',
+        extraction_status='complete',
+        extraction_warnings='[]',
+        extraction_review_required=False,
+        created_at=datetime.now(timezone.utc),
+    )
+    candidate.resumes = []
+
+    response = profile_response(candidate)
+
+    assert response.extraction_warnings is None
 
 
 def test_health_is_public_and_identifies_oracle_service():
