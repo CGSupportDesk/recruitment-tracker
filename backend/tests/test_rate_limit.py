@@ -127,6 +127,7 @@ def test_failed_staff_login_rate_limit_is_scoped_to_username(monkeypatch):
         asyncio.run(rate_limit.record_staff_login_failure(FakeRequest(), 'Admin'))
 
     assert error.value.status_code == 429
+    assert error.value.detail.endswith('Retry again in 120 seconds.')
     assert error.value.headers == {'Retry-After': '120'}
     assert redis.closed is True
 

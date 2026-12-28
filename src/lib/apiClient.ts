@@ -117,7 +117,9 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
       : payload?.detail;
     const message = detail ?? payload?.error ?? 'Request failed.';
     const retryAfter = response.headers?.get?.('Retry-After');
-    const retryHint = response.status === 429 && retryAfter ? ` Please retry in ${retryAfter} seconds.` : '';
+    const retryHint = response.status === 429 && retryAfter && !/retry (?:again )?in \d+ seconds/i.test(message)
+      ? ` Please retry in ${retryAfter} seconds.`
+      : '';
     throw new Error(`${message}${retryHint}`);
   }
 

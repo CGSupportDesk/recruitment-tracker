@@ -3,6 +3,7 @@
 ## 28 December 2026 — login throttle recovery guidance
 
 - Login API errors now preserve the server-provided `Retry-After` value for HTTP 429 responses, so users see an exact retry window instead of an opaque lockout message.
+- Oracle rate-limit responses now include the same retry-window text server-side, so the guidance remains useful even before a frontend bundle promotion.
 - Added regression coverage for throttled login feedback; the full frontend suite now passes 148 tests.
 
 ## 28 December 2026 — attendance workspace UX rework
