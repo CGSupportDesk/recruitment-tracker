@@ -649,6 +649,10 @@ export function logout() {
   clearToken();
 }
 
+export function notifySessionExpired() {
+  handleUnauthorized();
+}
+
 function handleUnauthorized() {
   clearToken();
   if (typeof window !== 'undefined') window.dispatchEvent(new Event('truhyre-session-expired'));

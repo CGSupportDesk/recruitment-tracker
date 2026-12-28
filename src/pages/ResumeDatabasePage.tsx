@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { ChevronLeft, ChevronRight, Download, Edit3, FileSearch, RefreshCw, Save, Search, Upload, X } from 'lucide-react';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-import { fetchResumePreview, getResumePreviewUrl, getStoredToken, reprocessOracleReviewBatch, retryOracleResume, searchOracleCandidates, updateOracleCandidate, uploadOracleResumes, usesOracleApi, type AuthProfile, type OracleCandidateProfile } from '../lib/apiClient';
+import { fetchResumePreview, getResumePreviewUrl, getStoredToken, notifySessionExpired, reprocessOracleReviewBatch, retryOracleResume, searchOracleCandidates, updateOracleCandidate, uploadOracleResumes, usesOracleApi, type AuthProfile, type OracleCandidateProfile } from '../lib/apiClient';
 import { useDialogKeyboard } from '../lib/useDialogKeyboard';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
@@ -46,7 +46,10 @@ function PdfPreview({ resumeId, filename, onClose }: { resumeId: string; filenam
       const document = await loadingTask.promise;
       if (!cancelled) setPdf(document);
     }
-    void loadDocument().catch(() => setError('Unable to render this PDF preview.'));
+    void loadDocument().catch((reason: unknown) => {
+      if (typeof reason === 'object' && reason !== null && 'status' in reason && (reason as { status?: unknown }).status === 401) notifySessionExpired();
+      setError('Unable to render this PDF preview.');
+    });
     return () => { cancelled = true; void loadingTask?.destroy(); if (objectUrl) URL.revokeObjectURL(objectUrl); };
   }, [resumeId]);
 

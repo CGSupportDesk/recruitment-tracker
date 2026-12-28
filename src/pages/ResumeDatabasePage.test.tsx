@@ -13,6 +13,7 @@ const api = vi.hoisted(() => ({
   fetchResumePreview: vi.fn().mockResolvedValue(new Blob(['pdf'])),
   getResumePreviewUrl: vi.fn((resumeId: string) => `/api/v1/resumes/${resumeId}/content`),
   getStoredToken: vi.fn(() => 'test-token'),
+  notifySessionExpired: vi.fn(),
   usesOracleApi: false,
 }));
 
@@ -190,6 +191,23 @@ describe('ResumeDatabasePage HR review workflow', () => {
       disableStream: true,
     }));
     expect(api.fetchResumePreview).not.toHaveBeenCalled();
+  });
+
+  it('expires the session when a ranged Oracle preview returns 401', async () => {
+    api.usesOracleApi = true;
+    api.searchOracleCandidates.mockResolvedValue({ items: [candidate()], total: 1, page: 1, page_size: 10 });
+    const pdfjs = await import('pdfjs-dist');
+    let rejectDocument!: (reason: unknown) => void;
+    const documentPromise = new Promise<never>((_resolve, reject) => { rejectDocument = reject; });
+    vi.mocked(pdfjs.getDocument).mockReturnValueOnce({ promise: documentPromise, destroy: vi.fn() } as never);
+
+    render(<ResumeDatabasePage />);
+    await screen.findByText('Asha Rao');
+    fireEvent.click(screen.getByRole('button', { name: 'Preview PDF for Asha Rao' }));
+    rejectDocument({ status: 401 });
+
+    await waitFor(() => expect(api.notifySessionExpired).toHaveBeenCalledTimes(1));
+    expect(await screen.findByText('Unable to render this PDF preview.')).toBeInTheDocument();
   });
 
   it('refreshes the results after a successful upload without requiring a second search', async () => {
