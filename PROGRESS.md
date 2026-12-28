@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — frontend/live bundle verification after release recheck
+
+- The authoritative Vercel project is now accessible through the authenticated CLI (`cgs-upport-desk-s-projects/recruitment-tracker`); the earlier repository-scope blocker is resolved.
+- An explicit production deploy was rejected before build by Vercel's free-plan `api-deployments-free-per-day` limit. The existing custom-domain bundle was independently fetched and its SHA-256 exactly matched the local production build from the current checkout.
+- The live bundle contains the attendance `Viewing period`, Today/Selected calendar and full status-label UI, confirming the attendance redesign is live. No billing change or repeated retry loop was made.
+
 ## 28 December 2026 — login rate-limit false lockout fixed
 
 - Successful staff logins no longer consume a shared source-IP quota.

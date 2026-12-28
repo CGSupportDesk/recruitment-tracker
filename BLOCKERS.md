@@ -2,14 +2,14 @@
 
 ## Active blockers
 
-### B-015 — Accessible Vercel account is connected to the wrong GitHub repository
+### B-015 — Accessible Vercel account is connected to the wrong GitHub repository (resolved)
 
-- Severity: High for live frontend promotion; source code and local build are unaffected.
-- Status: BLOCKED pending account-level GitHub scope authorization.
-- Evidence: the accessible Vercel project `cgadmin24s-projects/recruitment-tracker` was inspected directly and reports the connected repository as `cgadmin24/recruitment-tracker`; its deployment page reports `No Production Deployment`. The maintained remote is `CGSupportDesk/recruitment-tracker`, and commit `e9e2ce5` is pushed there.
-- Attempted: direct production deployment with the previously supplied token returned `Not authorized`; the incorrect GitHub connection was removed and the GitHub provider selector is ready to add the missing `CGSupportDesk` scope.
-- Impact: the attendance UX rework and any subsequent GitHub commits cannot be verified as live through this Vercel account until the correct scope is authorized and the project is reconnected.
-- Required next action: authorize the Vercel GitHub integration to access the `CGSupportDesk` organization/repository, reconnect the project to `CGSupportDesk/recruitment-tracker`, then trigger and verify a production deployment. No paid upgrade is required for this step.
+- Severity: High for live frontend promotion; resolved for the authoritative project.
+- Status: RESOLVED — authoritative project and repository are accessible.
+- Evidence: the authenticated Vercel CLI now reports the authoritative `cgs-upport-desk-s-projects/recruitment-tracker` project and `https://truhyre.theclosinggap.net`; the current live JavaScript asset is an exact SHA-256 match for the local production build and contains the attendance redesign. The separate `cgadmin24s-projects` browser project remains unrelated and was not modified.
+- Attempted: direct production promotion was retried against the authoritative scope and reached the Vercel free-plan deployment quota before build. That quota is tracked under B-007; it is no longer a repository-scope blocker.
+- Impact: resolved; the attendance UX is live and the maintained GitHub source is connected to the authoritative Vercel project.
+- Required next action: none for repository access. Retry promotion only after the free-plan quota window permits it; no paid upgrade is authorized.
 
 ### B-014 — Vercel alias has not promoted the Oracle-routing fix
 
@@ -65,6 +65,7 @@
 - Follow-up release verification (28 Dec 2026): the next current Ready deployment automatically promoted after the quota window recovered; the live bundle contains `Username for password change for`, and fresh authenticated Settings QA reported zero console errors/warnings. The earlier promotion blocker is resolved without billing changes.
 - Latest safe promotion attempt (28 Dec 2026): commit `0badc81` is pushed to `main`, but an explicit production deploy was rejected before build with `api-deployments-free-per-day` / `Resource is limited - try again in 1 day`. No paid upgrade or retry loop was used; the existing Ready alias remains unchanged while the shared Briefcase-token refactor waits for a permitted promotion.
 - Current recheck (28 Dec 2026): Vercel shows a newer Ready production deployment and the live CSS contains the shared Briefcase tokens, but the latest explicit promotion attempt was again rejected before build with `api-deployments-free-per-day`. The current alias does not yet contain the later JavaScript bulk-upload limit fix; no billing change or repeated retry loop was made.
+- Current recheck (28 Dec 2026, latest): the authoritative Vercel project is accessible through the CLI, but an explicit `vercel deploy --prod` was rejected before build with `api-deployments-free-per-day`. Independently, the live `assets/index-D_Hnt90T.js` SHA-256 exactly matches the local production build from the current checkout and contains the attendance `Viewing period`/status-label UI, so the attendance redesign is verified live. The login-throttle fix is backend-only and is live on Oracle; no paid upgrade or quota retry loop was made.
 
 ### B-001 — controlled Oracle source-of-truth cutover incomplete
 
