@@ -15,6 +15,10 @@
 - A read-only authenticated Oracle search burst completed 20/20 successfully: minimum 139.8 ms, median 156.9 ms, p95 291.9 ms and maximum 309.1 ms.
 - No candidate records, resumes or search indexes were changed; bulk-upload load testing remains gated to approved staging data.
 
+## 2026-12-29 — hosted endpoint preflight
+
+- DNS and HTTPS checks passed for `api.theclosinggap.net`, `careers.theclosinggap.net` and `truhyre.theclosinggap.net`; Oracle `/health`, the careers shell and the internal shell all returned HTTP 200.
+
 ## 2026-12-29 — live Admin user-management UI smoke
 
 - Production Settings opened as Admin and visibly exposed user creation, identity edit, per-user password controls and delete controls for the three non-admin accounts.
