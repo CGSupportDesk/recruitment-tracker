@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — Oracle backup freshness verified
+
+- Synced the Oracle checkout to `2cbeb91` and ran the new read-only `verify-backup-freshness-oracle.sh` with a 36-hour threshold.
+- The backup timer is enabled/active; the newest fully verified backup is `/srv/truhyre/backups/20261228T024933Z`, with database and resume archive checks passing.
+- Freshness passed at 10,629 seconds (under the 36-hour limit); no backup data was changed and no off-host upload was attempted.
+
 ## 28 December 2026 — chart label accessibility consistency
 
 - Audited all Dashboard chart groups and confirmed every chart renders numeric labels; added the missing accessible `aria-label` contracts to the Candidates by Status summary values.
