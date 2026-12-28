@@ -1875,3 +1875,9 @@ Last verified in this session:
 - Verification: attendance tests 13/13, full frontend suite 29 files/178 tests, backend suite 275 passed, lint, production build, brand consistency and tracked-secret scan passed.
 - Release verification: commit `16fb59c` is deployed to Vercel Production; live-bundle SHA-256 matches the local build, and hosted continuity preflight passed with Oracle readiness 200, 27 public roles and both approved CORS origins.
 
+## 2026-12-28 — Post-release role isolation and Oracle edge recheck
+
+- Re-ran `infra/verify-role-isolation.ps1` against the live Oracle API: all 21 Admin, HR Lead and HR Executive allow/deny assertions passed without data mutation.
+- A transient public API timeout was isolated to the Oracle Caddy edge process, while FastAPI, PostgreSQL and Redis remained healthy. The existing enabled `truhyre-caddy.service` was safely restarted with its unchanged configuration.
+- Verified after recovery: public `/ready` 200, database/migrations/Redis/resume-storage checks `ok`, and the production API is reachable again. The generic `caddy.service` unit remains unrelated; the deployed unit is `truhyre-caddy.service`.
+
