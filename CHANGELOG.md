@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Re-ran the live Oracle role-isolation matrix for all three roles after the resume-search deployment; all expected 200/403 outcomes passed with no production mutations.
 - Hardened Smart Resume Database identity safety and ranking: phone, date, address, title and placeholder extraction artifacts now require HR review and no longer outrank real candidate names; live Oracle search was verified for broad and `engineer` queries.
 - Verified the promoted attendance redesign in an authenticated live browser session: the Admin matrix, status legend, pending queue and month controls render correctly with zero console errors or warnings.
 - Aligned the attendance status treatments with the shared truhyre brand/slate token system after the release gate caught non-brand semantic utilities; attendance tests, lint, build and brand guard now pass.

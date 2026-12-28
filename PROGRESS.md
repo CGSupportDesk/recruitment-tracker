@@ -26,6 +26,12 @@
 - The extractor displayability guard and PostgreSQL search ordering now classify those artifacts as HR-review items and prioritize displayable names for both broad and keyword searches.
 - Focused extractor/search regression passed 31 tests; the Oracle deployment was verified live: the first 8 broad results and first 8 `engineer` results are named profiles, with Oracle readiness healthy.
 
+## 28 December 2026 — live role-isolation regression
+
+- Read-only Oracle checks passed for Admin, HR Lead and HR Executive after the resume-search deployment.
+- Admin received 200 for administration, audit, retention, operational and attendance-review surfaces; HR Lead received 403 for admin/audit/retention/presence and 200 for team/operational/review surfaces; HR Executive received 403 for admin/team/audit/retention/review/presence while retaining 200 for scoped operational reads.
+- No live permission violation was found and no production data was mutated.
+
 ## 28 December 2026 — Oracle staff parity recheck
 
 - Live Oracle `/api/users` now returns the four active identities: `admin`, `kris`, `sach` and `sarath`, with the requested Admin, HR Executive and HR Lead roles.

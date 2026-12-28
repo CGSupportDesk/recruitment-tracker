@@ -22,6 +22,11 @@
 - Read-only live checks confirmed broad search and `engineer` keyword search now begin with displayable candidate names; legacy phone/date/address/title artifacts are no longer shown as identity fields in the first page.
 - Focused extractor/search regression: 31 passed. Oracle readiness remained healthy after deployment.
 
+## Role-isolation regression — 2026-12-28
+
+- Live Oracle matrix passed for Admin, HR Lead and HR Executive across user administration, audit, retention, candidate search, clients, roles, communications, tasks, attendance review and presence.
+- Expected authorization outcomes held: Admin full access; HR Lead team/operational/review access but no Admin/audit/retention/presence; HR Executive operational access only, with Admin/team/audit/retention/review/presence denied.
+
 ## Current release verification — 2026-12-28
 
 - Frontend regression: 27 test files / 144 tests passed; backend regression: 272 tests passed with one existing pytest-asyncio deprecation warning.
