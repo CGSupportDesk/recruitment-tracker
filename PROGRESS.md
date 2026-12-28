@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — complete authenticated mobile route audit
+
+- Logged into the live Admin portal at 390×844 and checked all 13 internal routes: Dashboard, My Day, Work Hub, Candidates, Communications, Resume DB, Submissions, Roles, Clients, Placements, Attendance, Reports and Settings.
+- Every route stayed within the viewport (`scrollWidth` did not exceed `innerWidth`) and the cumulative browser console reported zero errors and zero warnings.
+- The audit was read-only; no production records were created, edited or deleted.
+
 ## 28 December 2026 — hosted CORS default hardening
 
 - Added a conservative API default for only `truhyre.theclosinggap.net` and `careers.theclosinggap.net` when `FRONTEND_ORIGINS` is omitted; explicit deployment values still override it.
