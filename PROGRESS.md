@@ -12,6 +12,11 @@
 - Removed the unused standalone Communications page and retained the smaller record-details notes workflow as the single user-facing implementation.
 - Verification: focused frontend regression passed (4 files / 26 tests); current full frontend regression passed (29 files / 176 tests); production build and lint passed.
 
+## 28 December 2026 — expanded live authorization matrix
+
+- Extended the reusable role-isolation verifier from the core seven checks to twenty read-only endpoint checks per role, covering the full operational surface.
+- Live Oracle result: 60/60 expected status checks passed. HR Executive remains denied from team command-centre, productivity reports, admin user management, audit, retention and presence; operational records remain accessible only within server-enforced scope.
+
 ## 28 December 2026 — shared UI/UX design system pass
 
 - Refined the shared shell, sidebar, mobile navigation, fields, buttons, cards, focus states and semantic accent palette so every module inherits the same premium interaction language.

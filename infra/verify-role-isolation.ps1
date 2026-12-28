@@ -22,7 +22,19 @@ $checks = @(
     @{ Path = '/api/v1/retention/audit'; Admin = 200; Lead = 403; Executive = 403 },
     @{ Path = '/api/v1/attendance/review?year=2026&month=12'; Admin = 200; Lead = 200; Executive = 403 },
     @{ Path = '/api/v1/candidates/search?page=1&page_size=1'; Admin = 200; Lead = 200; Executive = 200 },
-    @{ Path = '/api/v1/presence'; Admin = 200; Lead = 403; Executive = 403 }
+    @{ Path = '/api/v1/presence'; Admin = 200; Lead = 403; Executive = 403 },
+    @{ Path = '/api/v1/clients'; Admin = 200; Lead = 200; Executive = 200 },
+    @{ Path = '/api/v1/roles'; Admin = 200; Lead = 200; Executive = 200 },
+    @{ Path = '/api/v1/applications?page=1&page_size=1'; Admin = 200; Lead = 200; Executive = 200 },
+    @{ Path = '/api/v1/client-submissions?page=1&page_size=1'; Admin = 200; Lead = 200; Executive = 200 },
+    @{ Path = '/api/v1/placements?page=1&page_size=1'; Admin = 200; Lead = 200; Executive = 200 },
+    @{ Path = '/api/v1/tasks?limit=1'; Admin = 200; Lead = 200; Executive = 200 },
+    @{ Path = '/api/v1/communications?limit=1'; Admin = 200; Lead = 200; Executive = 200 },
+    @{ Path = '/api/v1/notifications?limit=1'; Admin = 200; Lead = 200; Executive = 200 },
+    @{ Path = '/api/v1/chat?limit=1'; Admin = 200; Lead = 200; Executive = 200 },
+    @{ Path = '/api/v1/command-centre'; Admin = 200; Lead = 200; Executive = 200 },
+    @{ Path = '/api/v1/team-command-centre'; Admin = 200; Lead = 200; Executive = 403 },
+    @{ Path = '/api/v1/reports/productivity'; Admin = 200; Lead = 200; Executive = 403 }
 )
 
 $users = @(
