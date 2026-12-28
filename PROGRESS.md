@@ -1382,6 +1382,8 @@ Last verified in this session:
 
 - Release-gate recheck after publishing commit `94e800b`: `main` pushed successfully to `CGSupportDesk/recruitment-tracker`; frontend Vitest passed 27 files/144 tests, backend pytest passed 270 tests with one existing pytest-asyncio deprecation warning, ESLint and production build passed, tracked-secret and brand scans passed, and hosted continuity preflight passed (internal/careers shells 200, retired Vercel API routes 410, protected Oracle search 401). The untracked `output/` screenshot directory remains preserved.
 
+- Login throttling reliability fix: successful staff authentication now clears only that username/source's failed-login counter, preventing a prior burst of typos from causing a later confusing lockout while preserving failed-login rate limiting and Redis fail-closed behavior. Added cleanup/error-path tests; backend suite now passes 272 tests and frontend suite remains 27 files/144 tests, with lint and build passing.
+
 - Attendance UX rework: converted executive check-in into a day-first workflow with quick status choices, one-click Today actions, a more compact responsive calendar, stronger status dots and weekend treatment, and a clearer approval-oriented update panel. Existing HR Lead approval behavior is preserved. Focused attendance tests passed 3/3; full frontend suite passed 27 files/143 tests; ESLint and production build passed.
 
 - Restored the explicitly requested Oracle Admin credential after live QA found `admin / Kris235!` returning 401. The maintenance update changed only the Admin password hash, incremented its session version to invalidate prior sessions, added an audit event, and verified production login plus Admin `/api/users` access returned 200.

@@ -803,3 +803,9 @@
 - Refined the calendar again with larger date tiles, full status labels, clearer Today/Selected treatment, stronger summary-card accents and a grouped viewing-period control.
 - Verification: attendance tests 4/4, full frontend suite 27 files/144 tests, ESLint, production build and brand consistency all passed.
 
+## 2026-12-28 — Login throttle recovery
+
+- Clear the failed-login counter for the authenticated username and source after a successful staff login.
+- Preserve per-account failed-login protection and fail-closed Redis behavior.
+- Added cleanup and Redis-error regression coverage; backend suite passes 272 tests.
+

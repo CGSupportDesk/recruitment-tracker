@@ -13,6 +13,7 @@ class FakeRedis:
         self.error = error
         self.expiry: int | None = None
         self.closed = False
+        self.deleted_key: str | None = None
 
     async def incr(self, _key: str) -> int:
         if self.error:
@@ -28,6 +29,12 @@ class FakeRedis:
     async def expire(self, _key: str, seconds: int) -> bool:
         self.expiry = seconds
         return True
+
+    async def delete(self, key: str) -> int:
+        if self.error:
+            raise self.error
+        self.deleted_key = key
+        return 1
 
     async def aclose(self) -> None:
         self.closed = True
@@ -137,4 +144,33 @@ def test_staff_login_rate_limit_fails_closed_when_redis_is_unavailable(monkeypat
         asyncio.run(rate_limit.staff_login_rate_limit(FakeRequest()))
 
     assert error.value.status_code == 503
+    assert redis.closed is True
+
+
+def test_successful_staff_login_clears_only_that_username_and_source(monkeypatch):
+    redis = FakeRedis()
+    monkeypatch.setattr(rate_limit.Redis, 'from_url', lambda *_args, **_kwargs: redis)
+    monkeypatch.setattr(
+        rate_limit,
+        'get_settings',
+        lambda: SimpleNamespace(redis_url='redis://test', staff_login_rate_limit=3, staff_login_rate_window_seconds=120),
+    )
+
+    asyncio.run(rate_limit.clear_staff_login_failures(FakeRequest(), ' Admin '))
+
+    assert redis.deleted_key == 'truhyre:staff-login-failure:admin:203.0.113.10'
+    assert redis.closed is True
+
+
+def test_login_failure_cleanup_does_not_block_success_when_redis_delete_fails(monkeypatch):
+    redis = FakeRedis(error=ConnectionError('redis unavailable'))
+    monkeypatch.setattr(rate_limit.Redis, 'from_url', lambda *_args, **_kwargs: redis)
+    monkeypatch.setattr(
+        rate_limit,
+        'get_settings',
+        lambda: SimpleNamespace(redis_url='redis://test', staff_login_rate_limit=3, staff_login_rate_window_seconds=120),
+    )
+
+    asyncio.run(rate_limit.clear_staff_login_failures(FakeRequest(), 'admin'))
+
     assert redis.closed is True

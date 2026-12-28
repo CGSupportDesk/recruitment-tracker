@@ -34,7 +34,7 @@ from .schemas import AIAssistRequest, ApplicationAssignment, ApplicationUpdate, 
 from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_communication_scope, restrict_role_scope, restrict_task_scope
 from .services.csv_import import parse_candidate_csv
 from .services.matching import explain_match
-from .services.rate_limit import public_career_rate_limit, record_staff_login_failure, staff_login_rate_limit
+from .services.rate_limit import clear_staff_login_failures, public_career_rate_limit, record_staff_login_failure, staff_login_rate_limit
 from .services.search import candidate_search_query
 from .services.storage import ALLOWED_EXTENSIONS, remove_saved_resume, save_resume, validate_filename, validate_resume_content
 from .services.presence import effective_presence_status, elapsed_active_seconds
@@ -346,6 +346,7 @@ async def staff_login(request: Request, payload: StaffLogin, _: None = Depends(s
     if user is None or not verify_password(payload.password, user.password_hash):
         await record_staff_login_failure(request, payload.username)
         raise HTTPException(status_code=401, detail='Invalid username or password.')
+    await clear_staff_login_failures(request, payload.username)
     if needs_rehash(user.password_hash):
         user.password_hash = hash_password(payload.password)
         await db.commit()

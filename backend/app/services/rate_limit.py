@@ -58,3 +58,25 @@ async def record_staff_login_failure(request: Request, username: str) -> None:
         'Authentication is temporarily unavailable.',
         'Too many failed login attempts for this account. Please try again later.',
     )
+
+
+async def clear_staff_login_failures(request: Request, username: str) -> None:
+    """Clear the failed-login window after the account authenticates successfully.
+
+    A successful login proves the user controls the account, so retaining old
+    failed attempts only creates a confusing lockout later in the same window.
+    Redis cleanup is best-effort here: the login has already been authenticated
+    and must not be turned into a failure because a cleanup request was lost.
+    """
+    normalized_username = username.strip().lower()[:120] or 'unknown'
+    settings = get_settings()
+    source = request.client.host if request.client else 'unknown'
+    key = f'truhyre:staff-login-failure:{normalized_username}:{source}'
+    redis = Redis.from_url(settings.redis_url, decode_responses=True)
+    try:
+        try:
+            await redis.delete(key)
+        except Exception:
+            return
+    finally:
+        await redis.aclose()
