@@ -17,7 +17,7 @@ export function CommandCentrePage() {
     catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to complete this task.'); }
     finally { setBusyTaskId(null); }
   }
-  if (error) return <div className="glass-panel p-8 text-center text-sm text-brand-700">{error}</div>;
+  if (error) return <div className="glass-panel p-8 text-center text-sm text-brand-700" role="alert">{error}</div>;
   if (!centre) return <div className="glass-panel p-8 text-center text-sm text-slate-500">Loading today’s command centre...</div>;
   const cards = [['Open tasks', centre.performance.open_tasks, ClipboardList], ['Overdue', centre.performance.overdue_tasks, CalendarClock], ['Assigned candidates', centre.performance.assigned_candidates, Users], ['Completed today', centre.performance.completed_tasks_today, CheckCircle2]] as const;
   return <div className="grid gap-6">

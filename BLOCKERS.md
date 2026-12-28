@@ -219,4 +219,5 @@ The Oracle Always Free runtime does not currently include Tesseract or Python OC
 - 28 Dec 2026: Vercel deployment `dpl_8UAZ8Qmpb3e8MmCxQW9P3VdJHvcw` reached Ready and is aliased to `truhyre.theclosinggap.net`.
 - `infra/verify-live-bundle.ps1` now passes with identical local/live asset `assets/index-BHbXBdvr.js` and matching SHA-256 hashes.
 - Hosted continuity preflight with Oracle enabled also passes. The previous free-plan deployment-quota blocker is resolved without a billing change.
+- Command Centre error-state coverage is now complete for the initial-load path; no remaining known defect was found in this audit.
 

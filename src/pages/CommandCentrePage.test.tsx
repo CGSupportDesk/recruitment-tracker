@@ -53,6 +53,6 @@ describe('CommandCentrePage', () => {
     api.fetchCommandCentre.mockRejectedValue(new Error('Command centre unavailable'));
     render(<CommandCentrePage />);
 
-    expect(await screen.findByText('Command centre unavailable')).toBeInTheDocument();
+    expect(await screen.findByRole('alert')).toHaveTextContent('Command centre unavailable');
   });
 });
