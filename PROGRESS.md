@@ -1462,6 +1462,7 @@ Last verified in this session:
 - The new hosted continuity preflight passed against live services: DNS resolved for all three hosts, the internal and careers shells returned HTTP 200, continuity health reported provider `neon`, public careers returned 27 roles, and the protected data endpoint correctly returned HTTP 401. The script is compatible with the available Windows PowerShell runtime.
 
 - Live read-only role-isolation recheck: Admin received 200 for staff management, attendance review, candidate search and presence; HR Lead received 403 for staff management/presence but 200 for attendance review/search; HR Executive received 403 for staff management/attendance review/presence but 200 for candidate search. A transient Oracle network timeout on the first probe cleared on retry; no permission defect was found.
+- Added `infra/verify-role-isolation.ps1`, a repeatable smoke verifier for the same Admin/HR Lead/HR Executive boundaries. With passwords supplied only through environment variables, all 15 checks passed against the live Oracle API.
 
 ## 2026-12-28 — Attendance approval workspace redesign
 
