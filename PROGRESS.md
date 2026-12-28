@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 28 December 2026 — JSON response compression deployed and verified
+
+- Added a JSON-only gzip middleware to the Oracle API; resume preview responses remain uncompressed so PDF/DOCX delivery is not buffered or recompressed.
+- Deployed commit `45c38c7` through the guarded Oracle systemd rollout; migrations were already current and local readiness passed on the first attempt.
+- A live authenticated 25-result `engineer` search returned HTTP 200 with `Content-Encoding: gzip`; the response reduced from 54,577 bytes to 17,657 bytes (67.6%). Oracle readiness remained `ready`.
+- The Oracle-enabled hosted continuity preflight passed after deployment, including the two approved CORS origins and the retired legacy-route checks.
+
 ## 28 December 2026 — fresh authenticated 13-route runtime sweep
 
 - Logged into the current production internal portal and opened Dashboard, My Day, Work Hub, Candidates, Communications, Resume DB, Submissions, Roles, Clients, Placements, Attendance, Reports and Settings.
