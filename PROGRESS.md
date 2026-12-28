@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — live Admin user-management smoke
+
+- Settings live smoke showed all four intended users (`admin`, `kris`, `sach`, `sarath`) with the expected Admin/HR Executive/HR Lead roles.
+- Admin can access edit, password-reset and delete controls; self-delete is correctly disabled. The admin-only presence/status table is also visible, with zero browser console errors.
+
 ## 28 December 2026 — public careers intake smoke
 
 - Live `careers.theclosinggap.net` smoke showed 27 available roles, the role selector, required applicant fields and resume control.
