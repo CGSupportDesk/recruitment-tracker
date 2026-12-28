@@ -32,7 +32,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Bound and index candidate timeline retrieval for large histories.
 - [DONE] Add workload indexes for application queues, interviews, role status, client submissions and dashboard ordering.
 - [DONE] Normalize empty resume-search filters and index dedicated skill/role/company substring filters.
-- [IN PROGRESS] Enforce HR Lead team scope and HR Executive assigned-candidate scope in every endpoint; the current reusable live matrix covers 19 read-only surfaces per role (57/57 passed), mutation boundaries pass 87/87 safe checks (29 per role, including user safeguards), and assigned-record scope is verified for the Executive account while populated-assignment coverage continues.
+- [IN PROGRESS] Enforce HR Lead team scope and HR Executive assigned-candidate scope in every endpoint; the current reusable live matrix covers 19 read-only surfaces per role (57/57 passed), mutation boundaries pass 36/36 safe checks (12 per role, including user safeguards), and assigned-record scope is verified for the Executive account while populated-assignment coverage continues.
 - [DONE] Add task completion and reassignment actions with assignee role validation.
 
 ## P1 — unified recruitment platform
@@ -78,7 +78,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Wire client-submission pagination into the Oracle Submissions screen with total counts and navigation controls.
 - [DONE] Wire placement pagination into the Oracle Placements screen with total counts and navigation controls.
 - [IN PROGRESS] Expand frontend component and API integration tests; API-client contracts, LoginPage success/throttle states, Work Hub landmark coverage and Settings admin controls—including duplicate-username, creation, and deletion failure handling—are covered, with broader mutation-heavy workflow coverage outstanding (182 frontend tests currently pass).
-- [IN PROGRESS] Add Playwright smoke and role-isolation suites; live authenticated Admin smoke covers all eleven internal routes with zero console errors, Firefox/WebKit login and Work Hub smoke pass, mobile overflow and heading audits pass, attendance QA passes at desktop and 390×844, role isolation passes 57/57 and mutation boundaries 27/27, and live public careers smoke confirms 27 roles, filtering and the application form.
+- [IN PROGRESS] Add Playwright smoke and role-isolation suites; live authenticated Admin smoke covers all eleven internal routes with zero console errors, Firefox/WebKit login and Work Hub smoke pass, mobile overflow and heading audits pass, attendance QA passes at desktop and 390×844, role isolation passes 57/57 and mutation boundaries 36/36 (12 per role), and live public careers smoke confirms 27 roles, filtering and the application form.
 - [IN PROGRESS] Add load tests for search and bulk resume intake; current Oracle read-only search bursts return 20/20 HTTP 200, with warm p95 216.5 ms and post-rollout samples of 628.6–804 ms; real bulk-upload load testing remains gated to approved staging data and cold-start variability remains tracked.
 - [IN PROGRESS] Add backup/restore verification and health monitoring; Oracle backup creation, checksum/archive-safety validation, timer freshness and a disposable staging restore rehearsal pass, while off-host storage remains outstanding.
 - [DONE] Add Oracle PostgreSQL/private-resume backup script, self-verifying daily timer and restore runbook; disposable restore rehearsal passed, while off-host storage remains outstanding.
@@ -86,7 +86,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Run automated hosted continuity smoke on every `main` push, with scheduled and manual triggers retained; the release workflow verifies Vercel, Hostinger, Oracle readiness, legacy API retirement, protected-route authentication and CORS boundaries.
 - [DONE] Re-run the current production regression gate after the latest Git-connected promotion: Vercel bundle matches local output, frontend 182/182 and backend 286/286 pass; the only test output is the known ErrorBoundary failure-path logging and one existing pytest-asyncio deprecation warning.
 - [DONE] Re-run the live 19-surface role-isolation matrix after the Admin credential reset: 57/57 assertions passed with no production mutations.
-- [DONE] Extend and run the live mutation-boundary verifier for user-management safeguards: 87/87 safe assertions passed with no production mutations.
+- [DONE] Extend and run the live mutation-boundary verifier for user-management safeguards: 36/36 safe assertions passed with no production mutations.
 - [DONE] Re-run the read-only Oracle backup freshness gate: checksum, PostgreSQL dump readability, resume-archive safety and 36-hour freshness all passed; off-host replication remains intentionally open.
 - [DONE] Run production dependency security audits: JavaScript production dependencies and Python backend requirements both report no known vulnerabilities.
 - [DONE] Ensure dashboard charts expose numeric context: monthly activity now has a visible totals summary in addition to chart labels; chart regression and full frontend suite pass.
