@@ -527,7 +527,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
           {message}
         </div>
       )}
-      <main className="briefcase-main">
+      <section className="briefcase-main" aria-label="HR Briefcase workspace">
         {tool === "jd" && (
           <>
             <section className="briefcase-card">
@@ -905,7 +905,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
             )}
           </section>
         )}
-      </main>
+      </section>
     </div>
   );
 }

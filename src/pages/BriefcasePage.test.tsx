@@ -114,4 +114,13 @@ describe("BriefcasePage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Match CV to JD" }));
     expect(await screen.findByText("0%")).toBeInTheDocument();
   });
+
+  it("does not create a nested main landmark inside the app shell", () => {
+    render(<BriefcasePage profile={profile} clients={[]} candidates={[]} />);
+
+    expect(screen.queryAllByRole("main")).toHaveLength(0);
+    expect(
+      screen.getByRole("region", { name: "HR Briefcase workspace" }),
+    ).toBeInTheDocument();
+  });
 });
