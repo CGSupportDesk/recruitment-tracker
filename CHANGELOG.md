@@ -3,6 +3,7 @@
 ## 28 December 2026 — Oracle resume-storage capacity check
 
 - Rechecked Oracle private resume storage and readiness: 1.5 GB used, 9.1 GB free on the 30 GB volume, with the storage guard healthy.
+- Documented that no separate 50 GB+ private resume volume is currently mounted; no cloud resource or billing change was made.
 
 ## 28 December 2026 — Oracle runtime service verification
 

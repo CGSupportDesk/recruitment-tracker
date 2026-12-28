@@ -2,6 +2,15 @@
 
 ## Active blockers
 
+### B-017 — Oracle private resume volume is below the 50 GB requirement
+
+- Severity: High for the planned 50 GB+ resume library.
+- Status: IN PROGRESS — current VM is healthy, but the required capacity is not provisioned.
+- Evidence (read-only recheck, 28 Dec 2026): `lsblk` shows only the 46.6 GB boot disk, with a 29.5 GB root logical volume and a separate 15 GB `/var/oled` logical volume; no additional resume block volume is mounted. The root filesystem has 9.1 GB free and `/var/lib/truhyre/resumes` uses approximately 1.5 GB.
+- Risk: the current setup can continue serving the imported library, but it cannot safely meet the stated 50 GB minimum or future 10 GB growth requirement with the current root volume and same-volume backups.
+- Constraint: no paid resource, billing change or unapproved cloud mutation will be created automatically.
+- Next action: provision or attach an approved Always Free-compatible private volume of at least 50 GB, mount it as the resume storage root, migrate/verify the existing private files and re-run readiness plus backup/restore checks.
+
 ### B-015 — Accessible Vercel account is connected to the wrong GitHub repository (resolved)
 
 - Severity: High for live frontend promotion; resolved for the authoritative project.

@@ -5,6 +5,7 @@
 - Oracle `/ready` reports database, migrations, Redis and private resume storage as `ok`.
 - The mounted 30 GB root volume has 9.1 GB free; `/var/lib/truhyre/resumes` currently uses approximately 1.5 GB.
 - The configured storage guard remains active; this is a capacity snapshot, not a claim that the 10 GB future library requirement is complete.
+- `lsblk` confirms no separate resume volume is mounted; the current 30 GB root layout does not yet satisfy the original 50 GB+ private-storage requirement. This is tracked as blocker B-017 without provisioning or billing changes.
 
 ## 28 December 2026 — Oracle runtime service recheck
 
