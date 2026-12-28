@@ -807,6 +807,48 @@ def test_executive_placement_list_returns_assigned_placement_with_scope_predicat
     assert any('roles.id IN' in statement for statement in statements)
 
 
+def test_executive_task_list_returns_assigned_task_with_scope_predicates():
+    from backend.app.main import list_tasks
+    from backend.app.models import RecruiterTask
+
+    executive_id = UUID('00000000-0000-0000-0000-000000000095')
+    task = RecruiterTask(
+        id=UUID('00000000-0000-0000-0000-000000000096'),
+        title='Confirm interview',
+        task_type='interview_confirmation',
+        assignee_id=executive_id,
+        candidate_id=UUID('00000000-0000-0000-0000-000000000097'),
+        role_id=UUID('00000000-0000-0000-0000-000000000098'),
+        client_id=UUID('00000000-0000-0000-0000-000000000099'),
+        status='Open',
+    )
+    statements = []
+
+    class ScalarResult:
+        def scalars(self):
+            return self
+
+        def all(self):
+            return [task]
+
+    class ScopedSession:
+        async def execute(self, statement):
+            statements.append(str(statement))
+            return ScalarResult()
+
+    result = asyncio.run(list_tasks(
+        limit=20,
+        claims={'id': str(executive_id), 'role': 'hr_executive'},
+        db=ScopedSession(),
+        _=None,
+    ))
+
+    assert result[0]['title'] == 'Confirm interview'
+    assert 'assignee_id' in statements[0]
+    assert 'applications.assigned_to' in statements[0]
+    assert 'role_id IS NULL' in statements[0]
+
+
 def test_application_queue_default_path_uses_bounded_limit():
     from backend.app.main import list_applications
 
