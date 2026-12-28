@@ -800,4 +800,6 @@
 - Added one-click Today/Open today actions, a compact responsive calendar, stronger status indicators and clearer daily approval context.
 - Preserved the mandatory leave remark validation and HR Lead approval workflow.
 - Corrected quick-status accents to use only the shared truhyre brand and neutral palette.
+- Refined the calendar again with larger date tiles, full status labels, clearer Today/Selected treatment, stronger summary-card accents and a grouped viewing-period control.
+- Verification: attendance tests 4/4, full frontend suite 27 files/144 tests, ESLint, production build and brand consistency all passed.
 
