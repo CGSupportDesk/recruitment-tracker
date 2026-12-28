@@ -111,6 +111,7 @@
 - Public careers skip-link accessibility fix is in commit `3fa9549`; focused test, full frontend suite, lint and build pass. Direct production promotion was rejected on 28 Dec 2026 by the same free deployment quota, so it is not claimed live until the Git-connected deployment succeeds.
 - The follow-up authenticated-shell skip link is in commit `af52425`; focused tests, lint and build pass. A fresh promotion check still returned `api-deployments-free-per-day` / more than 100, so both accessibility changes remain queued in GitHub only.
 - Latest controlled promotion (29 December 2026): deployment `dpl_A8mrsZLutq3kcN48pqsVkDnzuuNW` reached `READY`, target `production`, and is aliased to `https://truhyre.theclosinggap.net` for commit `2cb45fd`. The capability-aware Admin presence UI is deployed; no billing or plan change was made. Commercial eligibility remains a separate policy blocker.
+- Current release check (29 December 2026): the review-status filter release is committed as `cf1941a` and passes repository CI, but the public Vercel check reports `Deployment rate limited — retry in 24 hours` (`upgradeToPro=build-rate-limit`). `infra/verify-live-bundle.ps1` confirms the custom domain still serves the prior frontend bundle, so the filter is not claimed live yet. Oracle backend commit `3e0ed41` is live and independently verified. No paid upgrade or repeated deployment loop was attempted.
 
 ### B-001 — controlled Oracle source-of-truth cutover incomplete
 
