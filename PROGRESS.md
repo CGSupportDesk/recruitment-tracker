@@ -18,7 +18,7 @@
 ## 2026-12-29 — 2027 holiday calendar invariant
 
 - Moved the 2027 holiday and restricted-holiday data into a dedicated module and added a regression invariant covering all 16 supplied dates and labels.
-- Attendance focused suite passed 16/16; lint and production build passed. The frontend total is now 184 tests.
+- Attendance focused suite passed 16/16; lint and production build passed. A fresh full frontend regression passed 29 test files / 184 tests.
 
 ## 2026-12-29 — live attendance visual QA
 
