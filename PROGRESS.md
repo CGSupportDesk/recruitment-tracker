@@ -30,6 +30,11 @@
 - ESLint, brand consistency and the Vite production build passed; the build produced the expected `assets/index-mmCFfFvm.js` bundle.
 - The live custom-domain bundle matched the local bundle byte-for-byte by SHA-256, so the current production frontend is aligned with the checkout.
 
+## 2026-12-29 — consolidated communication regression coverage
+
+- Added an App-level regression test proving the retired standalone `/communications` route redirects into the Candidates workflow, where communication notes are embedded with candidate/client details.
+- Focused App tests passed 8/8 and the full frontend suite passed 185/185.
+
 ## 2026-12-29 — live Admin user-management UI smoke
 
 - Production Settings opened as Admin and visibly exposed user creation, identity edit, per-user password controls and delete controls for the three non-admin accounts.

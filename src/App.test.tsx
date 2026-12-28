@@ -22,6 +22,7 @@ vi.mock('./components/AppShell', async () => {
   return { AppShell: () => <Outlet /> };
 });
 vi.mock('./pages/ClientsPage', () => ({ ClientsPage: () => <div>Clients route</div> }));
+vi.mock('./pages/CandidatesPage', () => ({ CandidatesPage: () => <div>Candidates route</div> }));
 vi.mock('./pages/RoleDashboardPage', () => ({ RoleDashboardPage: () => <div>Dashboard route</div> }));
 vi.mock('./pages/SettingsPage', () => ({ SettingsPage: () => <div>Settings route</div> }));
 
@@ -56,6 +57,18 @@ describe('App route authorization', () => {
     renderAt('hr_executive');
     await waitFor(() => expect(screen.getByText('Dashboard route')).toBeInTheDocument());
     expect(screen.queryByText('Clients route')).not.toBeInTheDocument();
+  });
+
+  it('redirects the retired standalone Communications route into Candidates', async () => {
+    api.getStoredToken.mockReturnValue('session-token');
+    api.checkApiHealth.mockResolvedValue({ configured: true, provider: 'oracle' });
+    api.getCurrentProfile.mockResolvedValue({ profile: profile('admin') });
+    recruitment.useRecruitmentData.mockReturnValue({ clients: [], roles: [], candidates: [], loading: false, error: null, actions: {} });
+
+    render(<MemoryRouter initialEntries={['/communications']}><App /></MemoryRouter>);
+
+    expect(await screen.findByText('Candidates route')).toBeInTheDocument();
+    expect(screen.queryByText('Communications route')).not.toBeInTheDocument();
   });
 
   it('keeps an admin deep link while the session profile is bootstrapping', async () => {
