@@ -1,6 +1,6 @@
 import pytest
 
-from backend.scripts.cutover_preflight import APPLY_CONFIRMATION, validate_apply_confirmation, validate_cutover_targets
+from backend.scripts.cutover_preflight import APPLY_CONFIRMATION, validate_apply_confirmation, validate_cutover_targets, validate_database_url
 
 
 def test_cutover_preflight_dry_run_does_not_require_write_confirmation():
@@ -23,3 +23,13 @@ def test_cutover_preflight_rejects_identical_write_targets():
 
 def test_cutover_preflight_allows_distinct_write_targets():
     validate_cutover_targets(True, 'postgresql://neon.example:5432/truhyre', 'postgresql://oracle.example:5432/truhyre')
+
+
+def test_cutover_preflight_rejects_non_postgres_source_urls():
+    with pytest.raises(SystemExit, match='SOURCE_DATABASE_URL must be a PostgreSQL URL'):
+        validate_database_url('mysql://db.example/truhyre', 'SOURCE_DATABASE_URL')
+
+
+def test_cutover_preflight_rejects_urls_without_hostnames():
+    with pytest.raises(SystemExit, match='TARGET_DATABASE_URL must be a PostgreSQL URL'):
+        validate_database_url('postgresql:///truhyre', 'TARGET_DATABASE_URL')
