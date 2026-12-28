@@ -16,6 +16,7 @@ def test_broad_search_prioritizes_named_profiles_before_review_required_rows():
     sql = str(statement.compile(dialect=postgresql.dialect())).lower()
 
     assert 'trim(candidates.full_name)' in sql
+    assert 'candidates.extraction_review_required' in sql
     assert 'candidates.created_at desc' in sql
 
 
@@ -25,6 +26,7 @@ def test_keyword_search_keeps_full_text_filter_and_rank_ordering():
 
     assert 'search_document @@ plainto_tsquery' in sql
     assert 'ts_rank(search_document' in sql
+    assert 'candidates.extraction_review_required' in sql.lower()
     assert 'coalesce(candidates.full_name' in sql.lower()
     assert 'LIMIT' in sql
 

@@ -33,6 +33,21 @@ def candidate_search_query(query: str | None, role_id: UUID | str | None, skill:
         statement = statement.where(Candidate.experience_years >= min_experience)
     if role_id:
         statement = statement.join(Application, Application.candidate_id == Candidate.id).where(Application.role_id == role_id)
+    # Keep legacy extraction artifacts out of the first page. The API serializer
+    # hides these values, so allowing them to rank ahead of real names makes the
+    # database look blank even though usable profiles exist. This SQL predicate
+    # mirrors the displayability guard for the common persisted artifacts while
+    # retaining the full profile for HR review.
+    trimmed_name = func.btrim(Candidate.full_name)
+    invalid_name = or_(
+        Candidate.extraction_review_required.is_(True),
+        Candidate.full_name.is_(None),
+        trimmed_name == '',
+        func.length(trimmed_name) > 80,
+        Candidate.full_name.op('~')(r'[:@]'),
+        Candidate.full_name.op('!~')(r'[[:alnum:]]'),
+        Candidate.full_name.op('~')(r'^[+().[:space:]-]*[0-9][+().[:space:]-]*$'),
+    )
     if ranked:
         weighted_rank = func.ts_rank(text('search_document'), func.plainto_tsquery('simple', normalized_query))
         if not text_only:
@@ -49,20 +64,17 @@ def candidate_search_query(query: str | None, role_id: UUID | str | None, skill:
                 + case((Candidate.previous_companies.ilike(pattern), 0.10), else_=0.0)
             )
         statement = statement.order_by(
+            invalid_name.asc(),
             weighted_rank.desc(),
             func.coalesce(Candidate.full_name, '').asc(),
         ).params(search_query=normalized_query)
     else:
         # Keep the first page useful after a bulk import: scanned/unreadable
-        # resumes often have no extracted name, and sorting NULL names first
-        # made the Smart Resume Database look empty even when named profiles
-        # existed. Review-required rows remain available after usable profiles.
-        missing_name = case(
-            (func.coalesce(func.trim(Candidate.full_name), '') == '', 1),
-            else_=0,
-        )
+        # resumes often have no usable extracted name, and sorting those rows
+        # first made the Smart Resume Database look empty. Review-required and
+        # legacy-artifact rows remain available after usable profiles.
         statement = statement.order_by(
-            missing_name.asc(),
+            invalid_name.asc(),
             func.coalesce(Candidate.full_name, '').asc(),
             Candidate.created_at.desc(),
         )
