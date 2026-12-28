@@ -81,6 +81,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
 
   return (
     <div className="min-h-screen bg-canvas">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-brand-700 focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg">Skip to main content</a>
       <div className="pointer-events-none fixed inset-x-0 top-0 h-[360px] overflow-hidden bg-gradient-to-br from-brand-900 via-brand-700 to-brand-500">
         <div className="absolute -right-24 -top-28 h-80 w-80 rounded-full bg-brand-200/20 blur-2xl" />
         <div className="absolute left-[34%] top-20 h-52 w-52 rounded-full bg-brand-100/10 blur-3xl" />
@@ -165,7 +166,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
             ))}
           </nav>
 
-          <Outlet />
+          <main id="main-content" tabIndex={-1} className="outline-none focus:ring-4 focus:ring-brand-100"><Outlet /></main>
           {profile && <TeamChat profile={profile} open={showChat} onClose={() => setShowChat(false)} onRead={() => setChatUnread(0)} />}
         </div>
       </div>

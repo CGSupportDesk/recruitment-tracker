@@ -70,6 +70,17 @@ describe('role-specific navigation', () => {
     expect(locations).toContain('/candidates?search=Jane%20Doe');
   });
 
+  it('provides a keyboard skip link to the primary content region', () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppShell profile={{ id: 'admin-1', username: 'admin', full_name: 'Admin', role: 'admin' }} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole('link', { name: 'Skip to main content' })).toHaveAttribute('href', '#main-content');
+    expect(document.getElementById('main-content')).toHaveAttribute('tabindex', '-1');
+  });
+
   it('keeps inactive desktop and mobile navigation on brand tokens', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
