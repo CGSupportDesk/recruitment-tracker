@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — attendance approval regression coverage
+
+- Added a frontend regression test for the HR Lead “Return this submission for update” path, including the rejected approval payload and success feedback.
+- Focused AttendancePage suite passed 15/15 tests; the documented frontend total is now 183 tests.
+
 ## 2026-12-29 — retention audit recheck
 
 - Admin read-only retention audit returned 5,591 candidates and zero stale candidates under the 730-day review window.
