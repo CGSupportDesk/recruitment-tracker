@@ -1035,6 +1035,35 @@ def test_create_communication_persists_client_note_and_audit_event():
     assert any(item.__class__.__name__ == 'AuditEvent' for item in database.added)
 
 
+def test_executive_communication_creation_rejects_unassigned_client_scope():
+    from backend.app.models import Client
+
+    client_id = UUID('00000000-0000-0000-0000-000000000022')
+
+    class FakeSession:
+        async def get(self, model, _id):
+            return Client(id=client_id, client_name='Restricted Client') if model is Client else None
+
+        async def scalar(self, _statement):
+            return None
+
+    async def communication_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = communication_database
+    try:
+        response = TestClient(app).post(
+            '/api/v1/communications',
+            headers={'Authorization': f'Bearer {token("hr_executive")}'},
+            json={'client_id': str(client_id), 'channel': 'call', 'summary': 'Restricted client note'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 403
+    assert response.json()['detail'] == 'You do not have access to this client.'
+
+
 def test_create_communication_requires_candidate_or_client():
     response = TestClient(app).post(
         '/api/v1/communications',

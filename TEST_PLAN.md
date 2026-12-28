@@ -2,7 +2,7 @@
 
 ## Current release verification — 28 December 2026
 
-- Backend regression: 275 tests passed with one existing Python 3.16 deprecation warning.
+- Backend regression: 276 tests passed with one existing Python 3.16 deprecation warning.
 - Live Oracle role isolation: 60 checks passed across Admin, HR Lead and HR Executive after the Admin credential update, including clients, roles, applications, submissions, placements, tasks, communications, notifications, chat and command-centre/report surfaces.
 - Frontend regression for the merged record-notes change: 29 files / 176 tests passed; production build, lint, brand consistency, tracked-secret scan and live bundle hash verification passed.
 - Hosted smoke: Oracle readiness, internal shell/routes and public careers routes returned HTTP 200; selected client details visibly contain the compact Client notes workflow, and `/communications` safely redirects to Candidates.

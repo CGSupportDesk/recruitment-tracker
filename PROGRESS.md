@@ -28,6 +28,11 @@
 - Added a read-only Admin Settings warning when Oracle reports a resume volume below the planned 50 GB minimum, so the storage blocker is visible in the product instead of only in infrastructure notes.
 - Verification: Settings tests passed (8), production build and lint passed; source is pushed in commit `31b85de`, but the controlled Vercel promotion was rejected by the free-plan daily deployment limit, so the warning is not claimed live yet.
 
+## 28 December 2026 — mutation scope coverage
+
+- Added regression coverage for HR Executive client-note creation against an unassigned client; the API returns 403 before persistence.
+- Complete backend regression now passes 276 tests with the existing Python deprecation warning only.
+
 ## 28 December 2026 — shared UI/UX design system pass
 
 - Refined the shared shell, sidebar, mobile navigation, fields, buttons, cards, focus states and semantic accent palette so every module inherits the same premium interaction language.
