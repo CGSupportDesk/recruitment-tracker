@@ -50,6 +50,10 @@ def main() -> int:
     args = parser.parse_args()
     try:
         files = collect_files(args.directory)
+        print(f'validated_files={len(files)} total_bytes={sum(path.stat().st_size for path in files)}')
+        if args.dry_run:
+            print('PASS: dry-run validation completed; no files were uploaded.')
+            return 0
         base_url = os.environ.get('API_BASE_URL')
         if not base_url:
             raise ValueError('Set API_BASE_URL explicitly for an approved staging environment.')
@@ -59,10 +63,6 @@ def main() -> int:
             raise ValueError('Set API_TOKEN explicitly for an approved staging environment.')
     except ValueError as exc:
         raise SystemExit(str(exc)) from exc
-    print(f'validated_files={len(files)} total_bytes={sum(path.stat().st_size for path in files)}')
-    if args.dry_run:
-        print('PASS: dry-run validation completed; no files were uploaded.')
-        return 0
     result = asyncio.run(send_bulk(base_url, token, files))
     errors = [item for item in result.get('results', []) if 'error' in item]
     print(f'results={len(result.get("results", []))} failures={len(errors)}')
