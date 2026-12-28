@@ -14,6 +14,8 @@
 
 - Authenticated Admin route sweep: opened Dashboard, My Day, Work Hub, Candidates, Communications, Resume DB, Submissions, Roles, Clients, Placements, Attendance, Reports and Settings in the production browser session. Settings rendered user management, retention audit, team availability and deployment status; the sweep ended on the expected Settings route with zero console errors or warnings and no production mutations.
 
+- Public careers QA: direct HTTPS checks returned HTTP 200 for `careers.theclosinggap.net` and the Oracle `/api/careers` endpoint; 27 open roles were returned with job titles, locations and required-field contracts, and client identity remained the privacy-safe `Confidential client`. The automated browser received the host edge's “Checking your browser” 403 challenge, which is an anti-bot edge response rather than an API or shell failure; this known browser-only challenge remains documented for real-browser verification.
+
 ## 28 December 2026 — login rate-limit false lockout fixed
 
 - Successful staff logins no longer consume a shared source-IP quota.
