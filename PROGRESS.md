@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — live production smoke recheck
+
+- Oracle `/ready`, the internal Vercel root, and the careers portal each returned HTTP 200.
+- Admin authentication succeeded against the Oracle API; authenticated `/api/auth/me`, `/api/users`, retention audit, roles and public-careers reads each returned HTTP 200.
+- No production data was created, edited or deleted during this check.
+
 ## 28 December 2026 — complete regression gate after visual consistency QA
 
 - Frontend suite passes: 134 tests across 27 files.

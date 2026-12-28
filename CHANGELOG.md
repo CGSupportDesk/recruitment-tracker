@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Rechecked the live Oracle, internal Vercel and careers surfaces plus authenticated Admin read contracts; all smoke checks returned HTTP 200 without mutating production data.
 - Re-ran the complete frontend/backend regression gate after the visual consistency pass: 134 frontend tests and 252 backend tests passed.
 - Re-verified the shared brand guard across all 60 source files, including icon-library and gradient-token enforcement.
 - Added a reproducible root `npm run test:backend` QA command.
