@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — backup partial-run hardening
+
+- Found an old incomplete backup directory from a failed historical run; the latest complete backup `/srv/truhyre/backups/20261228T024933Z` still passes checksum, PostgreSQL dump and archive-safety verification.
+- Hardened `infra/backup-oracle.sh` to refuse timestamp collisions and remove only the newly-created partial directory when a future dump, archive or verification step fails.
+- Deployed commit `7b75530` to Oracle; all Oracle shell scripts pass `bash -n`.
+
 ## 28 December 2026 — post-name-safety hosted release check
 
 - Hosted continuity preflight passed after the Oracle candidate-name serialization deployment: DNS resolved, internal/careers shells returned 200, retired routes returned 410, protected Oracle search returned 401, Oracle provider was `oracle`, readiness was 200 and 27 public roles were returned.

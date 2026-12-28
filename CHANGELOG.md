@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Hardened local backup creation against failed-run leftovers and timestamp collisions; verified the latest complete backup remains readable and safe.
 - Re-ran hosted continuity and Vercel release checks after the candidate-name safety deployment; both passed without infrastructure or billing changes.
 - Hardened Smart Resume Database display safety for legacy phone-only, heading and icon-glyph names; deployed and verified the affected live search flow.
 - Applied candidate-name display safety across matching, aggregate recruitment data, interview tasks and command-centre payloads, then reverified the live API.
