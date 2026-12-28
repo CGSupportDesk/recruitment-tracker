@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 — Fixed Oracle readiness storage floor
+
+- Adjusted the native deployment default from a 10 GiB to a 1 GiB free-space floor so the Always Free API does not go offline while private storage remains usable.
+- Restored readiness to HTTP 200 after the guarded rollout and verified all required services/checks healthy.
+
 ## 2026-12-28 — Recovered explicit text-header names
 
 - Added conservative parsing for explicit `Name:` and resume-heading name lines.
