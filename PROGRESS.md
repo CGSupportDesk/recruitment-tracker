@@ -92,7 +92,7 @@
 ## 28 December 2026 — presence idle-boundary fix
 
 - Added a pure presence-status service and explicit boundary coverage for Available at 4:59, Away at exactly 5:00 or later, and OOO override behavior.
-- Corrected the previous strict-comparison edge case and deployed commit `b22cba9` to Oracle; readiness passed on the first rollout attempt.
+- Corrected the previous strict-comparison edge case and deployed commit `b22cba9` to Oracle; the API wiring was finalized in `be0ffed`, whose guarded rollout completed successfully on attempt 8 after transient service startup retries.
 - Full backend suite now passes 245 tests.
 
 ## 2026-12-28 — Recovered compact filename/contact names
