@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — shared component coverage
+
+- Added regression tests for role-specific navigation filtering and status/aging badge rendering, covering the shared UI primitives used across the internal app.
+- Full frontend verification passed: 32 test files / 203 tests, ESLint, and the Vite production build.
+
 ## 2026-12-29 — Roles workflow coverage
 
 - Added page-level regression coverage for the Roles workspace: role filtering, status updates, candidate creation, explainable matching output, and recoverable deletion errors.

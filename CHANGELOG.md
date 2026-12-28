@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added shared-component regression coverage for role-specific navigation and status/aging badges; frontend verification now passes 32 files / 203 tests.
 - Added RolesPage regression coverage for role filtering/status changes, candidate creation, explainable matching, and deletion error recovery; frontend verification now passes 30 files / 195 tests.
 - Added a configured free-space guard to resume writes; uploads now fail safely with HTTP 503 and rollback when the private volume is below its safety threshold.
 - Added an Admin Settings warning when the reported Oracle resume volume is below the planned 50 GB minimum; the warning is read-only and does not block or delete uploads.
