@@ -7,6 +7,7 @@
 - Kept the single-month flow, 2027 holiday visibility, executive self-marking, mandatory leave remarks and HR Lead approval workflow unchanged.
 - Added regression coverage for quick member switching and marked-day approval labels; focused attendance tests (7), full frontend tests (149), production build, lint and brand consistency checks pass.
 - Removed the unused legacy lead-calendar implementation from the production bundle so the attendance module has one maintained interaction model.
+- Verified the promoted page in an authenticated live browser session at desktop and 390×844 mobile widths; member switching, 2027 holiday rendering and zero-console-error behavior passed.
 
 ## 28 December 2026 — login throttle recovery guidance
 
