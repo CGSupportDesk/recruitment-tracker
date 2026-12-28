@@ -6,6 +6,7 @@ import type { AuthProfile, ManagedUser } from '../lib/apiClient';
 
 const mocks = vi.hoisted(() => ({
   createUser: vi.fn(),
+  deleteUser: vi.fn(),
   fetchUsers: vi.fn(),
   fetchRetentionAudit: vi.fn(),
   fetchPresence: vi.fn(),
@@ -15,7 +16,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('../lib/apiClient', () => ({
   createUser: mocks.createUser,
-  deleteUser: vi.fn(),
+  deleteUser: mocks.deleteUser,
   fetchUsers: mocks.fetchUsers,
   fetchRetentionAudit: mocks.fetchRetentionAudit,
   fetchPresence: mocks.fetchPresence,
@@ -35,6 +36,7 @@ describe('SettingsPage admin controls', () => {
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();
+    vi.restoreAllMocks();
   });
 
   beforeEach(() => {
@@ -144,6 +146,21 @@ describe('SettingsPage admin controls', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('That username is already in use.');
     expect(screen.getByLabelText('Edit username for Recruiter User')).toHaveValue('admin');
     expect(screen.getByRole('button', { name: 'Save changes for Recruiter User' })).toBeInTheDocument();
+  });
+
+  it('keeps a user in the list when deletion is rejected by the API', async () => {
+    mocks.fetchUsers.mockResolvedValue({ users });
+    mocks.fetchRetentionAudit.mockResolvedValue({ retention_days: 730, cutoff_at: '2024-10-01T00:00:00Z', candidate_count: 12, stale_candidate_count: 0, resume_bytes: 5242880, action: 'review_only', deletion_enabled: false });
+    mocks.deleteUser.mockRejectedValue(new Error('Cannot delete a user with attendance history.'));
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    render(<SettingsPage profile={admin} onLogout={vi.fn()} />);
+
+    expect(await screen.findByText('Recruiter User')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Delete Recruiter User' }));
+
+    expect(confirm).toHaveBeenCalledWith('Delete user recruiter? This cannot be undone.');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Cannot delete a user with attendance history.');
+    expect(screen.getByText('Recruiter User')).toBeInTheDocument();
   });
 
   it('trims new user identity fields and rejects blank identity before calling the API', async () => {
