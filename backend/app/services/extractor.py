@@ -193,6 +193,8 @@ def build_profile(text: str, source_filename: str | None = None) -> ExtractedPro
         warnings.append('Full name could not be confidently identified.')
     if not email: warnings.append('Email could not be confidently identified.')
     if not phone: warnings.append('Phone number could not be confidently identified.')
+    if not text.strip():
+        warnings.append('No text was extracted; this document may be scanned or unreadable and requires HR review.')
     filename_hint = source_filename or ''
     text_hint = text[:4000]
     is_job_description = bool(
