@@ -310,6 +310,10 @@ def build_profile(text: str, source_filename: str | None = None) -> ExtractedPro
         warnings.append('Full name could not be confidently identified.')
     if inferred_job_title:
         warnings.append('Latest designation inferred from the resume header; HR review is required.')
+    if not location:
+        warnings.append('Location could not be confidently identified; HR review is required.')
+    if not job_titles:
+        warnings.append('Latest designation could not be confidently identified; HR review is required.')
     if not email: warnings.append('Email could not be confidently identified.')
     if not phone: warnings.append('Phone number could not be confidently identified.')
     if not text.strip():

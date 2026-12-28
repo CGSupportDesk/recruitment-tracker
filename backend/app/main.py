@@ -202,6 +202,20 @@ def profile_response(candidate: Candidate) -> CandidateProfileResponse:
     response.resume_id = resume.id if resume else None
     response.resume_filename = resume.original_filename if resume else None
     response.resume_mime_type = resume.mime_type if resume else None
+    if resume:
+        missing_fields = [
+            label for label, value in (
+                ('Full name', response.full_name),
+                ('Email', response.email),
+                ('Phone', response.phone),
+                ('Location', response.location),
+                ('Latest designation', response.job_titles),
+            ) if not value
+        ]
+        if missing_fields:
+            response.extraction_review_required = True
+            missing_warning = f"Missing structured fields: {', '.join(missing_fields)}. HR review is required."
+            response.extraction_warnings = f'{response.extraction_warnings} · {missing_warning}' if response.extraction_warnings else missing_warning
     return response
 
 

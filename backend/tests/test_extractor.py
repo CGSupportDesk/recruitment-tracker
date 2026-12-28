@@ -9,7 +9,8 @@ def test_build_profile_extracts_obvious_contact_fields_without_inventing_unknown
     assert profile.phone == '+1 555 123 4567'
     assert profile.experience_years == 8
     assert profile.location is None
-    assert 'Location' not in profile.warnings
+    assert any('Location' in warning for warning in profile.warnings)
+    assert any('Latest designation' in warning for warning in profile.warnings)
 
 
 def test_build_profile_never_treats_a_resume_date_fragment_as_a_phone():

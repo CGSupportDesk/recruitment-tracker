@@ -106,6 +106,36 @@ def test_profile_response_hides_legacy_date_fragment_stored_as_phone():
     assert response.extraction_review_required is True
 
 
+def test_profile_response_marks_missing_core_resume_fields_for_review():
+    from backend.app.models import Resume
+
+    candidate = Candidate(
+        id=UUID('00000000-0000-0000-0000-000000000096'),
+        full_name='Asha Rao',
+        email='asha@example.com',
+        phone='+91 9999999999',
+        extraction_status='complete',
+        extraction_review_required=False,
+        created_at=datetime.now(timezone.utc),
+    )
+    candidate.resumes = [Resume(
+        id=UUID('00000000-0000-0000-0000-000000000095'),
+        candidate_id=candidate.id,
+        original_filename='asha.pdf',
+        storage_key='asha.pdf',
+        mime_type='application/pdf',
+        size_bytes=10,
+        fingerprint='f' * 64,
+    )]
+
+    response = profile_response(candidate)
+
+    assert response.extraction_review_required is True
+    assert response.extraction_warnings is not None
+    assert 'Location' in response.extraction_warnings
+    assert 'Latest designation' in response.extraction_warnings
+
+
 def test_health_is_public_and_identifies_oracle_service():
     response = TestClient(app).get('/health')
 
