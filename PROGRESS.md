@@ -1946,3 +1946,10 @@ Last verified in this session:
 - Oracle Always Free research confirms 200 GB of combined free block-volume capacity per tenancy, including boot and attached volumes, when created in the tenancy home region. No volume was created; the current 30 GB root-volume limitation remains open.
 - Release verification: commit `f84df95` is live on Vercel and Oracle. The live Admin retention endpoint reports 1,525,692,353 bytes of resumes, 31,608,274,944 total filesystem bytes and 9,754,804,224 free bytes; the live bundle hash matches local output and hosted continuity passed.
 
+## 2026-12-28 — Role mutation boundary QA
+
+- Added a read-safe live verifier for restricted mutation boundaries. It sends only invalid-resource requests or an invalid attendance record, so it cannot create, update or delete production records.
+- Covered attendance submit/batch/approval, application assignment, client update/delete, role update/delete and role matching for Admin, HR Lead and HR Executive.
+- Live result: 27/27 assertions passed. HR Executive received `403` on every restricted mutation; Admin and HR Lead received the expected `400`/`404` responses on the invalid fixtures.
+- Current local gates: backend 278 tests passed with one existing `pytest-asyncio` deprecation warning; ESLint, production build, brand consistency and tracked-secret scan passed.
+

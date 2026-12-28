@@ -1066,3 +1066,10 @@
 - Verification: full frontend suite 178 tests, backend suite 275 tests, lint, build, brand and secret scans passed.
 - Release verification: commit `f84df95` is deployed to Vercel and Oracle; the live Admin endpoint returns total/free capacity metrics, and the hosted continuity preflight passes.
 
+## 2026-12-28 — Role mutation boundary QA
+
+- Added `infra/verify-role-mutation-boundaries.ps1` to exercise restricted write boundaries without changing production data.
+- The verifier covers attendance submissions/approvals, application assignment, client edits/deletion, role edits/deletion and role matching for Admin, HR Lead and HR Executive.
+- Live verification passed all 27 role/mutation assertions; HR Executive restrictions returned `403` and invalid-resource checks for permitted roles returned the expected validation/not-found responses.
+- Full backend regression remains green at 278 tests; lint, production build, brand consistency and tracked-secret scans passed.
+
