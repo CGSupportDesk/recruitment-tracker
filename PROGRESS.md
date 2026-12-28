@@ -28,6 +28,13 @@
 - The remaining nine records have generic filenames or no safely extractable identity signal and remain marked for HR review; no names were invented.
 - Backend regression suite now passes 240 tests, including the new filename-recovery cases.
 
+## 28 December 2026 — legacy candidate-name cleanup
+
+- Deployed commit `be8916e` and reprocessed 210 review records whose stored full name failed the strict human-name shape check; all 210 retry requests were accepted.
+- Invalid stored names fell from 210 to 34 after reprocessing. The remaining records are primarily job-description documents, generic/unreadable files or ambiguous text and remain in HR review rather than being guessed.
+- The cleanup preserves plausible human-readable names and repairs only clearly invalid extraction artifacts. The previously observed icon-font value is no longer present in the invalid-name set.
+- Oracle readiness remains healthy and the backend suite passes 241 tests.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.
