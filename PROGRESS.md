@@ -1994,3 +1994,8 @@ Last verified in this session:
 - It marks inferred designations for HR review and refuses filename-only, prose or generic skill guesses.
 - Verification: extractor tests 26/26 and full backend suite 285 passed with one existing `pytest-asyncio` deprecation warning; `git diff --check` passed.
 
+## 2026-12-28 — Conservative extractor rollout verified
+
+- Oracle was fast-forwarded to `a3f5570` using a guarded repository update; the API and resume worker restarted without schema or data migration.
+- Oracle readiness returned healthy, authenticated resume search remained healthy, and hosted continuity passed with 27 public roles and both approved CORS origins.
+

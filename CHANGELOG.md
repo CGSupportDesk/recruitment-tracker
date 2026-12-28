@@ -1106,4 +1106,5 @@
 - Resume parsing now recognizes a role-like line immediately below an explicitly detected name as a possible latest designation.
 - The inferred value is always flagged for HR review; filename fallback, free-form prose and generic skill lines are excluded.
 - Added extractor regression coverage; full backend suite passes 285 tests.
+- Oracle rollout verified: API and resume worker are running commit `a3f5570`, readiness and hosted continuity checks pass.
 
