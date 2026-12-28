@@ -11,6 +11,10 @@
 
 - Exposed selected team-member and approval-queue states with `aria-pressed` and added regression coverage.
 
+## 28 December 2026 — attendance feedback states
+
+- Separated success and error feedback semantics on attendance actions; successful submissions now use a status announcement and confirmation icon.
+
 ## 28 December 2026 — attendance review workspace rework
 
 - Reworked the HR Lead attendance workspace into a tighter team roster with clearer selected-member context, completion summary and pending indicators.

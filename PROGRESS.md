@@ -11,6 +11,7 @@
 
 - HR Lead attendance member and queue selections now expose their active state to assistive technology; focused attendance tests, lint, brand checks and build pass.
 - The live-bundle verifier correctly reports that production still serves the prior JavaScript bundle; this is tracked as a deployment-quota blocker, not claimed as live.
+- Attendance success feedback now uses `role="status"`, while errors retain `role="alert"`; focused tests pass.
 
 ## 28 December 2026 — attendance review UX refinement
 

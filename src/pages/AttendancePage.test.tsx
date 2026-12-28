@@ -24,7 +24,7 @@ describe('Attendance calendar workflow', () => {
     fireEvent.click((await screen.findAllByRole('button', { name: /Not marked/i }))[0]);
     fireEvent.click(screen.getByRole('button', { name: 'Submit for approval' }));
     await waitFor(() => expect(api.saveSelfAttendance).toHaveBeenCalled());
-    expect(await screen.findByText('Attendance submitted for HR Lead approval.')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Attendance submitted for HR Lead approval.');
   });
   it('opens the current day by default for a daily check-in', async () => {
     vi.useFakeTimers(); vi.setSystemTime(new Date(2026, 11, 28));
