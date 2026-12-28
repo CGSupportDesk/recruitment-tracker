@@ -9,7 +9,12 @@
 ## Frontend promotion status — 2026-12-28
 
 - The attendance rework is covered by local tests, lint and production build, and is pushed to `main`.
-- The custom domain still serves the previous Vercel bundle; the current authoritative-scope promotion was rejected before build by the free-plan daily deployment limit. This is explicitly tracked as a release blocker and the newer UI is not claimed live.
+- At the time of the prior check, the custom domain still served the previous Vercel bundle because the free-plan daily deployment limit rejected promotion; that state was superseded by the successful automatic promotion recorded below.
+
+## Frontend promotion recheck — 2026-12-28
+
+- Vercel automatically promoted the current GitHub release after the quota window recovered.
+- Live bundle inspection confirmed the attendance rework marker, the approved brand-token status styles and absence of the rejected non-brand semantic utilities. The internal root, `/attendance` and `/settings` routes returned HTTP 200.
 
 ## Current release verification — 2026-12-28
 

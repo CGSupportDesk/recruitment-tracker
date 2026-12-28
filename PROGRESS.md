@@ -13,6 +13,12 @@
 - An explicit authoritative-scope production promotion was rejected before build with Vercel's free-plan `api-deployments-free-per-day` limit. No paid upgrade or billing change was made; the source remains ready for the next permitted promotion.
 - The release gate also caught non-brand semantic color utilities in the attendance rework; those were replaced with approved truhyre brand/slate tokens and the brand guard now passes across all 60 source files.
 
+## 28 December 2026 — attendance UX promoted
+
+- Vercel automatically promoted the current GitHub release after the free-plan quota window recovered.
+- Live `truhyre.theclosinggap.net` now serves `/assets/index-B-EloxxW.js` and the matching CSS bundle containing the attendance visual rework and approved truhyre brand-token status treatments.
+- Internal root, `/attendance`, `/settings`, careers root and Oracle `/ready` all returned HTTP 200 after promotion.
+
 ## 28 December 2026 — Oracle staff parity recheck
 
 - Live Oracle `/api/users` now returns the four active identities: `admin`, `kris`, `sach` and `sarath`, with the requested Admin, HR Executive and HR Lead roles.
