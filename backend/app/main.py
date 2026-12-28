@@ -28,6 +28,7 @@ from sqlalchemy.orm import load_only, selectinload
 
 from .config import get_settings
 from .db import get_db, session_factory
+from .middleware import JsonCompressionMiddleware
 from .models import Application, AuditEvent, Candidate, CandidateEvent, ChatMessage, ChatRead, Client, ClientSubmission, Communication, Placement, RecruiterTask, Resume, Role, StaffAttendance, StaffPresence, StaffUser
 from .schemas import AIAssistRequest, ApplicationAssignment, ApplicationUpdate, AttendanceBatch, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ChatMessageCreate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, ManualApplicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffUserCreate, StaffUserUpdate, TaskCreate, TaskUpdate
 from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_communication_scope, restrict_role_scope, restrict_task_scope
@@ -79,6 +80,7 @@ app = FastAPI(title='truhyre Oracle API', version='1.0.0', lifespan=lifespan)
 logger = logging.getLogger(__name__)
 settings = get_settings()
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True, allow_methods=['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'], allow_headers=['Authorization', 'Content-Type'])
+app.add_middleware(JsonCompressionMiddleware, minimum_size=1024, compresslevel=5)
 bearer = HTTPBearer(auto_error=False)
 _candidate_search_cache: dict[tuple[object, ...], tuple[float, SearchResponse]] = {}
 _candidate_search_locks: dict[tuple[object, ...], asyncio.Lock] = {}
