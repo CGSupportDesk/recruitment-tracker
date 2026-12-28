@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 — Authenticated route smoke QA
+
+- Verified all internal Admin routes and the 390×844 mobile dashboard against the live Oracle-backed deployment with no browser console errors or warning messages.
+
 ## 2026-12-28 — Recovered explicit single-name resume filenames
 
 - Resume extraction now accepts a cautious single name after a clear `Resume`, `CV` or `Profile` filename marker and keeps the result flagged for HR review.

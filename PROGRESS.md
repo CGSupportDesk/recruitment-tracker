@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-28 — Completed authenticated route and mobile smoke QA
+
+- Admin login succeeded against the live Oracle-backed Vercel app.
+- Navigated and snapshotted Dashboard, My Day, Work Hub, Candidates, Communications, Resume DB, Submissions, Roles, Clients, Placements, Attendance, Reports and Settings; no error/temporary-unavailable states appeared.
+- Mobile viewport smoke at 390×844 rendered the dashboard, navigation and labelled chart values; browser console reported 0 errors and 0 warnings.
+
 ## 2026-12-28 — Recovered explicit single-name resume filenames
 
 - Improved the cautious extractor to recover names from clear filename prefixes such as `ResumeAneeshmohan.pdf` and `ResumeMOHAMMEDNIYAS.pdf`, while keeping the profiles marked for HR review and continuing to reject generic filenames.
