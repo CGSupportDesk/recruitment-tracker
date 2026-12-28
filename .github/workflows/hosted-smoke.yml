@@ -2,7 +2,7 @@ name: truhyre-hosted-smoke
 
 on:
   schedule:
-    - cron: '30 3 * * *'
+    - cron: '30 */6 * * *'
   workflow_dispatch:
     inputs:
       check_oracle:

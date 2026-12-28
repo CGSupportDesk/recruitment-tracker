@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — hosted continuity monitoring increased
+
+- Increased the scheduled read-only hosted smoke check from daily to every six hours; each run still validates DNS, HTTPS shells, retired route boundaries, protected search, Oracle provider/readiness, public career roles and CORS.
+- No production data, infrastructure resources or billing settings are changed by the workflow.
+
 ## 28 December 2026 — bulk upload limit aligned
 
 - Added a client-side Oracle bulk-resume limit matching the API's 25-file request limit, with a clear validation error instead of a preventable 413 response.
