@@ -42,6 +42,12 @@
 - Enumerated the Oracle FastAPI route surface: health/readiness and the intended careers intake are the only unauthenticated application routes; authentication, candidate/resume, client, role, submission, placement, task, communication, chat, presence, reporting and user-management routes require bearer authorization.
 - No public internal data route was found during this static authorization audit; the detailed role-scope matrix remains covered by backend tests and continues to be tracked for endpoint-by-endpoint verification.
 
+## 28 December 2026 — live authorization fail-closed matrix
+
+- Read-only live checks against 20 protected internal GET endpoints returned HTTP 401 without credentials; four representative endpoints also returned HTTP 401 with an invalid bearer token.
+- Public `/health`, `/ready`, `/api/health` and `/api/careers` returned HTTP 200 as intended.
+- A browser-style CORS preflight from `https://truhyre.theclosinggap.net` returned HTTP 200 with the expected origin, methods and Authorization header allowance.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.

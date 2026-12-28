@@ -7,6 +7,7 @@
 - Improved safe recovery for scanned resumes whose filename is a single non-generic name, while preserving HR-review warnings and rejecting generic filenames.
 - Added conservative repair of legacy non-name extraction artifacts during resume reprocessing, protecting plausible human-edited names.
 - Recorded authenticated Firefox/WebKit route QA and a complete internal endpoint authorization-surface audit.
+- Added live fail-closed authorization and CORS preflight evidence to the QA record.
 
 ## 2026-12-28 — Recovered compact filename/contact names
 
