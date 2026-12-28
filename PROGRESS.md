@@ -33,6 +33,12 @@
 - Reworked the app bootstrap and live-data loading states from sparse text-only panels into branded, accessible status cards with visible progress treatment, so a slow Oracle readiness response no longer looks like a blank page.
 - Focused App tests passed 8/8; the full frontend suite remains 187/187, ESLint passed and the production build passed.
 
+## 2026-12-29 — queued frontend release promoted
+
+- Vercel deployment `recruitment-tracker-mn14jt4la-cgs-upport-desk-s-projects.vercel.app` reached Ready/Current after the free-plan quota window recovered.
+- The custom domain serves `assets/index-kemr035o.js`, with an exact SHA-256 match to the local build; live bundle markers confirm the branded loading state and ranged PDF preview implementation.
+- Hosted continuity passed after promotion: internal/careers shells, Oracle readiness and public roles returned 200, legacy API routes remained retired, protected search remained 401 without credentials, and both approved CORS origins passed.
+
 ## 2026-12-29 — dependency and secret security recheck
 
 - `npm audit --omit=dev` reported 0 vulnerabilities.
