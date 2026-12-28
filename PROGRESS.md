@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — search cold-start target passed after compression
+
+- Re-ran two separate post-idle authenticated bursts of 10 concurrent `engineer` searches against Oracle after the compressed release; both returned 10/10 HTTP 200.
+- The two p95 latencies were 368.5 ms and 405.2 ms, both below the 500 ms cold-burst target. The remaining cold-start latency blocker is resolved; bulk resume-intake load testing remains a separate open QA item.
+
 ## 28 December 2026 — JSON response compression deployed and verified
 
 - Added a JSON-only gzip middleware to the Oracle API; resume preview responses remain uncompressed so PDF/DOCX delivery is not buffered or recompressed.
