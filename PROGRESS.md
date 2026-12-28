@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — public careers intake smoke
+
+- Live `careers.theclosinggap.net` smoke showed 27 available roles, the role selector, required applicant fields and resume control.
+- Role search narrowed the live list from 27 to 9 matching roles for `network`; the page reported zero browser console errors or warnings and no application was submitted.
+
 ## 28 December 2026 — live data-surface smoke
 
 - Resume DB live smoke showed searchable extracted records, upload/reprocess controls and paginated results (`10+ matching candidates loaded` on the first page).
