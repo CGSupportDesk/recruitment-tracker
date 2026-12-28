@@ -10,7 +10,7 @@ from sqlalchemy import or_, select
 from .config import get_settings
 from .db import session_factory
 from .models import Candidate, CandidateEvent, Resume
-from .services.extractor import _is_name_candidate, build_profile, extract_text
+from .services.extractor import _is_name_candidate, build_profile, extract_text, is_displayable_candidate_name
 
 logger = logging.getLogger(__name__)
 
@@ -71,7 +71,11 @@ async def _process_resume(candidate_id: UUID, storage_key: str) -> None:
             # intentionally stricter than a truthiness check and never replaces
             # a human-readable name with an inferred value.
             invalid_stored_name = bool(candidate.full_name and not _is_name_candidate(candidate.full_name))
-            extracted_name = profile.full_name if _is_name_candidate(profile.full_name) else None
+            filename_inferred_name = any('inferred from resume filename' in warning.lower() for warning in profile.warnings)
+            extracted_name = profile.full_name if (
+                _is_name_candidate(profile.full_name)
+                or (filename_inferred_name and is_displayable_candidate_name(profile.full_name))
+            ) else None
             # New uploads start with no name. The previous conditional only
             # repaired an invalid legacy value, leaving every valid extraction
             # with a missing stored name. Populate empty profiles from the

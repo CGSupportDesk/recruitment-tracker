@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Preserved displayable filename-derived resume names with an explicit HR-review flag instead of discarding them when role words appear in the filename; backend suite now passes 265 tests.
 - Fixed Smart Resume Database default ordering so named profiles appear before unnamed review-required rows instead of making the first page appear blank; backend suite now passes 264 tests.
 - Rolled the smart-resume identity display fix to the live Oracle VM at `f01a36f` and verified Admin login, named profile search, readiness and hosted continuity.
 - Fixed smart resume search presentation for legacy punctuation-only and zero-width extracted names; invalid identities now render as needing HR review, with 153 focused and 263 full backend tests passing.

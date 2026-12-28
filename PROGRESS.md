@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — preserve review-flagged filename identity hints
+
+- Fixed the resume worker to retain displayable names cautiously inferred from filenames, including filenames containing role words, while keeping `HR review required` set.
+- This aligns worker behavior with the extractor's documented fallback and improves profile generation without inventing identity data.
+- Focused worker/extractor coverage passed 32 tests; full backend suite passed 265 tests.
+
 ## 28 December 2026 — Smart Resume Database default ordering fixed
 
 - Fixed the unfiltered candidate search ordering that placed unnamed scanned resumes first; named profiles now appear before review-required rows, with newest records preserved within each group.
