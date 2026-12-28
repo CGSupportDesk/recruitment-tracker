@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — live March 2027 holiday smoke
+
+- Production Attendance UI rendered March 2027 correctly through the month selector.
+- Verified live Holiday cells for Ramzan (10 March), Maundy Thursday (RH) (25 March) and Good Friday (26 March).
+
 ## 2026-12-29 — backend regression recheck
 
 - Full Oracle-facing backend suite passed 286/286 tests; only the existing `pytest-asyncio` deprecation warning remains.
