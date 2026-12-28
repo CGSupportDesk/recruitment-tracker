@@ -4,6 +4,7 @@
 
 - Verified the latest private backup, resume archive safety, backup freshness and systemd service state on Oracle without modifying production data.
 - API readiness remains healthy across database, migrations, Redis and resume storage.
+- Read-only hosted endpoint preflight passed for the Oracle API, careers portal and internal truhyre portal.
 
 ## 28 December 2026 — attendance workspace visual refinement
 

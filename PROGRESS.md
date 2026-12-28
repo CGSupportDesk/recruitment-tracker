@@ -4,6 +4,7 @@
 
 - Read-only Oracle verification passed for the latest backup `/srv/truhyre/backups/20261228T024933Z`: database dump and resume archive checksums passed, the archive passed safety validation, and backup age was 30,905 seconds against a 36-hour limit.
 - `truhyre-api`, `truhyre-worker` and `truhyre-backup.timer` are active; public `/ready` reports database, migrations, Redis and resume storage all `ok`.
+- Hosted endpoint preflight also passed: all three DNS records resolve, HTTPS is reachable, the Oracle health endpoint returns 200, and both portal shells return 200.
 
 ## 28 December 2026 — attendance refinement promoted live
 
