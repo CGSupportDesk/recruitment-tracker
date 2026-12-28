@@ -1372,6 +1372,7 @@ Last verified in this session:
 
 ## Latest production verification
 
+- Restored the explicitly requested Oracle Admin credential after live QA found `admin / Kris235!` returning 401. The maintenance update changed only the Admin password hash, incremented its session version to invalidate prior sessions, added an audit event, and verified production login plus Admin `/api/users` access returned 200.
 - Live HR Lead QA: `sach` authenticated and the production Attendance page rendered the team-control view with 3 team members, 1 pending submission, the 31-day matrix, review queue and HR Lead navigation. No approval mutation was performed during this check.
 - Redesigned the Attendance workspace in commit `5e4a0bb`: role-specific hero hierarchy, monthly summary cards, readable color/status legend, responsive calendar, persistent executive update panel, and HR Lead/Admin review queue with one-click approval actions. Focused attendance tests passed 3/3, full frontend suite passed 27 files/143 tests, lint/build passed, desktop and 390×844 mobile render checks passed, and production browser QA confirmed the new page after live HR Executive login.
 - Live role-isolation smoke: `kris` (HR Executive) authenticated successfully with command centre and candidate search access, while team command centre and user management correctly returned 403. `sach` and `sarath` (HR Leads) authenticated successfully with command-centre/team-command-centre/search access, while user management correctly returned 403. All three `/api/auth/me` checks returned 200.
