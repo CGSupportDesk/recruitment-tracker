@@ -132,6 +132,10 @@
 - Added an admin-only, bounded stale-candidate review list with last-activity dates to Settings.
 - Kept the retention endpoint strictly read-only; no candidate data is deleted or anonymized automatically.
 
+## 2026-12-28 — Reverified local backups
+
+- Re-ran the complete Oracle backup verifier successfully against the latest database/resume artifact; off-host replication remains intentionally unconfigured.
+
 ## 2026-12-25 — Improved resume-name recovery and login latency
 
 - Recover cautious single-token names from numeric duplicate-copy filenames and add regression coverage.

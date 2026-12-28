@@ -185,6 +185,11 @@
 - Focused verification passed: retention API test, 33 frontend/API-client tests, ESLint and production build.
 - Consolidated release gate after deployment: 252 backend tests and 133 frontend tests passed; brand consistency and tracked-secret scans passed; ESLint and the production build passed. The ErrorBoundary console lines are intentional failure-handling test output.
 
+## 28 December 2026 — reverified local disaster-recovery artifact
+
+- Confirmed `truhyre-backup.timer` is active and the latest run completed with systemd status 0.
+- Re-ran the full backup verifier against the 1.3 GB artifact; checksums, PostgreSQL dump readability and resume-archive safety all passed. No production data or infrastructure was changed.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.
