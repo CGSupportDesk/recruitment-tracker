@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — dependency and secret-scan recheck
+
+- JavaScript production dependency audit reported zero vulnerabilities across 94 production dependencies.
+- Python backend requirements audit reported no known vulnerabilities.
+- Tracked-secret scan passed across 218 tracked files and brand-consistency validation passed across 62 source files.
+
 ## 2026-12-29 — full regression and access-control recheck
 
 - Frontend regression passed 29 test files / 182 tests; backend regression passed 286 tests; lint and production build passed.
