@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — holiday release promoted and verified
+
+- Git-connected Vercel deployment `recruitment-tracker-in9rja4ek-cgs-upport-desk-s-projects.vercel.app` reached Ready/Current without billing changes.
+- Exact custom-domain bundle verification passed: local/live `assets/index-mmCFfFvm.js`, SHA-256 `b0a278050fab3b0881362888124f3318fcd815dd33179eb9cd4fbccb0c1559df`.
+- After reload, live Playwright QA verified March 2027, including Ramzan, Maundy Thursday (RH) and Good Friday.
+
 ## 2026-12-29 — live March 2027 holiday smoke
 
 - Production Attendance UI rendered March 2027 correctly through the month selector.
