@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — live HR Executive attendance smoke
+
+- Logged into the live internal app as `kris` without changing data; the Executive view showed `My attendance`, the December 2026 calendar, Present/Absent/Leave/Half-day choices, remark field and `Submit for approval`.
+- The live Executive attendance page reported zero browser console errors or warnings.
+
 ## 28 December 2026 — Resume DB label promotion queued
 
 - Commit `2b4f52d` labels the extracted title field `Latest designation` and adds focused regression coverage; local tests/build/lint/brand checks pass.
