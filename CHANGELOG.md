@@ -121,6 +121,11 @@
 
 - Compared public, Caddy-local and API-local search timings. The API process remains within 172 ms p95 locally; the remaining public cold-burst delay is documented as network/edge overhead rather than a database regression.
 
+## 2026-12-28 — Unified Briefcase typography
+
+- Standardized the integrated Briefcase module on the shared Montserrat font stack and added a source guard against standalone module fonts.
+- Revalidated frontend tests, brand consistency, lint and the production build.
+
 ## 2026-12-25 — Improved resume-name recovery and login latency
 
 - Recover cautious single-token names from numeric duplicate-copy filenames and add regression coverage.

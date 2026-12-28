@@ -20,6 +20,7 @@ const forbiddenLegacyGradient = /(?:from|via|to)-(?:amber|emerald|sky|violet|tea
 const forbiddenGradientToken = /(?:from|via|to)-(?!brand-|white(?:\/|\b)|slate-|transparent(?:\/|\b))[a-z]+-\d/;
 const forbiddenLegacyAccent = /(?:bg|text|border|ring)-(?:amber|emerald|sky|violet|teal|rose|fuchsia|pink|cyan|indigo|orange)-\d/;
 const forbiddenIconLibrary = /from ['"](?:react-icons|@fortawesome|@heroicons|@radix-ui\/react-icons|phosphor-react|react-feather)['"]/;
+const forbiddenStandaloneFonts = /(?:DM Sans|DM Mono|Fraunces)/;
 const forbiddenBriefcaseColors = /#(?:0f6e56|1d9e75|378add)/i;
 const forbiddenUnbrandedChartColors = /#(?:f59e0b|059669|3b82f6|8b5cf6|ec4899|06b6d4)/i;
 
@@ -38,6 +39,9 @@ for (const path of sourceFiles) {
   }
   if (forbiddenIconLibrary.test(source)) {
     violations.push(`${relativePath}: use Lucide icons for the shared truhyre icon language`);
+  }
+  if (forbiddenStandaloneFonts.test(source)) {
+    violations.push(`${relativePath}: use the shared truhyre font stack instead of standalone module fonts`);
   }
   if (forbiddenBriefcaseColors.test(source)) violations.push(`${relativePath}: retired Briefcase teal/blue color found`);
   if (forbiddenUnbrandedChartColors.test(source)) violations.push(`${relativePath}: unbranded chart/accent color found`);

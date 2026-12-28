@@ -171,6 +171,12 @@
 - Direct Oracle-local HTTP returned p50 133.5 ms and p95 171.6 ms for the same concurrent request shape; local Caddy HTTPS readiness completed in 167 ms. The residual delay is outside the database/API process, consistent with public network/edge path overhead.
 - No paid capacity, DNS, schema or production data change was made.
 
+## 28 December 2026 — unified Briefcase typography
+
+- Replaced the integrated Briefcase module's standalone DM Sans, DM Mono and Fraunces declarations with the shared truhyre Montserrat font stack.
+- Extended the brand-consistency guard to reject standalone module fonts in future source changes.
+- Frontend regression passed: 133 tests across 27 files; brand consistency, ESLint and the production build passed.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.
