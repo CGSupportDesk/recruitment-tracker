@@ -504,6 +504,16 @@ export async function retryOracleResume(resumeId: string, reprocessReview = fals
   return apiFetch<{ resume_id: string; candidate_id: string; status: string }>(`/api/v1/resumes/${encodeURIComponent(resumeId)}/retry${suffix}`, { method: 'POST' });
 }
 
+export async function reprocessOracleReviewBatch(limit = 25) {
+  const boundedLimit = Math.min(Math.max(Math.trunc(limit), 1), 100);
+  return apiFetch<{ requested: number; queued: number; skipped: number; enqueue_failures: number }>(
+    usesOracleApi
+      ? `/api/v1/resumes/reprocess-review?limit=${boundedLimit}`
+      : `/api/data?resource=resume-reprocess-review&limit=${boundedLimit}`,
+    { method: 'POST' },
+  );
+}
+
 export async function fetchResumePreview(resumeId: string) {
   if (!usesOracleApi) {
     const result = await apiFetch<{ data_url: string }>(`/api/data?resource=resume-content&id=${encodeURIComponent(resumeId)}`);

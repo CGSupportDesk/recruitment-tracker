@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — bounded resume reprocessing added to Smart Resume Database
+
+- Exposed the existing server-side bounded review-reprocessing endpoint in the Resume Database for Admin and HR Lead users; each action queues at most 25 review-required resumes and refreshes the current page.
+- HR Executives do not see the bulk action; backend authorization remains the source of truth.
+- Added API and UI regression coverage; full frontend suite passes 140 tests, with lint, brand guard and production build passing.
+
 ## 28 December 2026 — preserve review-flagged filename identity hints
 
 - Fixed the resume worker to retain displayable names cautiously inferred from filenames, including filenames containing role words, while keeping `HR review required` set.

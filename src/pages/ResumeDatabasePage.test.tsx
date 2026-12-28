@@ -8,6 +8,7 @@ const api = vi.hoisted(() => ({
   searchOracleCandidates: vi.fn(),
   updateOracleCandidate: vi.fn(),
   retryOracleResume: vi.fn(),
+  reprocessOracleReviewBatch: vi.fn(),
   uploadOracleResumes: vi.fn(),
   fetchResumePreview: vi.fn().mockResolvedValue(new Blob(['pdf']))
 }));
@@ -145,5 +146,27 @@ describe('ResumeDatabasePage HR review workflow', () => {
     expect(await screen.findByText('Asha Rao')).toBeInTheDocument();
     expect(screen.getByText('1 resume(s) queued.')).toBeInTheDocument();
     expect(api.searchOracleCandidates).toHaveBeenLastCalledWith({ query: '', skill: '', min_experience: '', page: 1, page_size: 10 });
+  });
+
+  it('exposes the bounded review reprocess action only to HR Leads', async () => {
+    api.searchOracleCandidates.mockResolvedValue({ items: [], total: 0, page: 1, page_size: 10 });
+    api.reprocessOracleReviewBatch.mockResolvedValue({ requested: 25, queued: 25, skipped: 0, enqueue_failures: 0 });
+
+    render(<ResumeDatabasePage role="hr_lead" />);
+
+    const action = await screen.findByRole('button', { name: 'Reprocess review-required resume batch' });
+    fireEvent.click(action);
+
+    await waitFor(() => expect(api.reprocessOracleReviewBatch).toHaveBeenCalledWith(25));
+    expect(await screen.findByText('25 review-required resume(s) queued for reprocessing.')).toBeInTheDocument();
+  });
+
+  it('does not expose the bulk review action to HR Executives', async () => {
+    api.searchOracleCandidates.mockResolvedValue({ items: [], total: 0, page: 1, page_size: 10 });
+
+    render(<ResumeDatabasePage role="hr_executive" />);
+
+    await waitFor(() => expect(api.searchOracleCandidates).toHaveBeenCalled());
+    expect(screen.queryByRole('button', { name: 'Reprocess review-required resume batch' })).not.toBeInTheDocument();
   });
 });

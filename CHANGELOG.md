@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Added a role-gated “Reprocess review batch” action to Smart Resume Database for Admin/HR Lead users, bounded to 25 resumes per request and covered by UI/API tests; frontend now passes 140 tests.
 - Preserved displayable filename-derived resume names with an explicit HR-review flag instead of discarding them when role words appear in the filename; backend suite now passes 265 tests.
 - Fixed Smart Resume Database default ordering so named profiles appear before unnamed review-required rows instead of making the first page appear blank; backend suite now passes 264 tests.
 - Rolled the smart-resume identity display fix to the live Oracle VM at `f01a36f` and verified Admin login, named profile search, readiness and hosted continuity.

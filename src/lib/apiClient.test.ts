@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { apiFetch, appendQuery, deleteUser, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, getCurrentProfile, getResumePreviewUrl, login, requestAIAssist, resolveApiRouting, resolveStaffUserPath, retryOracleResume, searchOracleCandidates, sendPresenceHeartbeat, submitCareerApplication, updateUser, updateUserPassword, uploadResume, validateBulkResumeCount, MAX_BULK_RESUME_COUNT } from './apiClient';
+import { apiFetch, appendQuery, deleteUser, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, getCurrentProfile, getResumePreviewUrl, login, reprocessOracleReviewBatch, requestAIAssist, resolveApiRouting, resolveStaffUserPath, retryOracleResume, searchOracleCandidates, sendPresenceHeartbeat, submitCareerApplication, updateUser, updateUserPassword, uploadResume, validateBulkResumeCount, MAX_BULK_RESUME_COUNT } from './apiClient';
 
 describe('apiClient', () => {
   it('keeps the Oracle bulk-resume limit aligned with the backend contract', () => {
@@ -13,6 +13,15 @@ describe('apiClient', () => {
 
     expect(appendQuery('/api/v1/applications', query)).toBe('/api/v1/applications?page=2&page_size=50');
     expect(appendQuery('/api/data?resource=applications', query)).toBe('/api/data?resource=applications&page=2&page_size=50');
+  });
+
+  it('bounds the review reprocessing batch and uses the legacy-compatible route', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ requested: 100, queued: 100, skipped: 0, enqueue_failures: 0 }) });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await reprocessOracleReviewBatch(500);
+
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/data?resource=resume-reprocess-review&limit=100');
   });
 
   it('rejects an HTML SPA fallback returned for an API request', async () => {
