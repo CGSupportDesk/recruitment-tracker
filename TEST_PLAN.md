@@ -4,7 +4,7 @@
 
 - Backend regression: 275 tests passed with one existing Python 3.16 deprecation warning.
 - Live Oracle role isolation: 21 checks passed across Admin, HR Lead and HR Executive after the Admin credential update.
-- Frontend regression for the merged record-notes change: 30 files / 180 tests passed; production build, lint, brand consistency, tracked-secret scan and live bundle hash verification passed.
+- Frontend regression for the merged record-notes change: 29 files / 176 tests passed; production build, lint, brand consistency, tracked-secret scan and live bundle hash verification passed.
 - Hosted smoke: Oracle readiness, internal shell/routes and public careers routes returned HTTP 200; selected client details visibly contain the compact Client notes workflow, and `/communications` safely redirects to Candidates.
 
 ## Live role-isolation smoke verifier
