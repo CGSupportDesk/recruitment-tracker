@@ -15,6 +15,12 @@
 - Ran 20 authenticated read-only API searches against the live Oracle API after warm-up: all requests succeeded, p50 262.0 ms, p95 338.9 ms and maximum 389.5 ms.
 - No global planner setting was changed because the application-local index guard is already effective and the remaining cold-start latency is attributable to the constrained single-OCPU VM/page cache rather than an incorrect search index.
 
+## 28 December 2026 — scheduled backup verification
+
+- Confirmed `truhyre-backup.timer` is active on Oracle and the latest scheduled run completed with systemd status 0.
+- Re-ran the backup verifier against `/srv/truhyre/backups/20261228T024933Z`; the PostgreSQL dump, resume archive checksum and archive-safety checks all passed. The verified artifact is approximately 1.3 GB.
+- No cloud bucket, upload or paid resource was created. Off-host replication remains the only disaster-recovery gap.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.
