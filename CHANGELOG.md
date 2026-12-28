@@ -6,6 +6,7 @@
 - Empty databases now offer a direct first-client/first-role action, reducing dead ends for new HR workspaces.
 - Added workflow coverage for both states; the full frontend suite now passes 154 tests.
 - Delete failures for clients, roles and role candidates now render an actionable in-page error instead of becoming silent unhandled promise rejections; the full frontend suite now passes 156 tests.
+- Candidate assignment, status, interview-date and comment updates now use the same recoverable error path; the full frontend suite now passes 157 tests.
 
 ## 28 December 2026 — attendance navigation promotion
 

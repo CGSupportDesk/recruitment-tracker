@@ -39,6 +39,9 @@ interface CandidatesPageProps {
 type HistoryEvent = Awaited<
   ReturnType<typeof fetchOracleCandidateHistory>
 >["events"][number];
+type CandidatePatch = Partial<
+  Omit<CandidateSubmission, "id" | "created_at" | "updated_at">
+>;
 const APPLICATION_PAGE_SIZE = 50;
 
 function applicationToCandidate(
@@ -105,6 +108,21 @@ export function CandidatesPage({
   const [pageLoading, setPageLoading] = useState(false);
   const [pageError, setPageError] = useState<string | null>(null);
   const [resumeBusy, setResumeBusy] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+
+  const applyCandidateUpdate = useCallback(
+    async (id: string, payload: CandidatePatch) => {
+      setActionError(null);
+      try {
+        await updateCandidate(id, payload);
+      } catch (reason) {
+        setActionError(
+          reason instanceof Error ? reason.message : "Unable to update candidate.",
+        );
+      }
+    },
+    [updateCandidate],
+  );
 
   useEffect(() => {
     setQuery(searchParams.get("search") ?? "");
@@ -276,6 +294,14 @@ export function CandidatesPage({
           {pageError}
         </p>
       )}
+      {actionError && (
+        <p
+          role="alert"
+          className="mx-4 mt-4 rounded-md bg-brand-50 px-3 py-2 text-sm text-brand-700"
+        >
+          {actionError}
+        </p>
+      )}
       <div className="overflow-x-auto">
         <table className="w-full min-w-[1160px]">
           <thead className="table-head">
@@ -328,7 +354,7 @@ export function CandidatesPage({
                       aria-label={`Assign ${candidate.candidate_name}`}
                       value={candidate.assigned_to || ""}
                       onChange={(event) =>
-                        void updateCandidate(candidate.id, {
+                        void applyCandidateUpdate(candidate.id, {
                           assigned_to: event.target.value || null,
                           status:
                             event.target.value && candidate.status === "New"
@@ -355,7 +381,7 @@ export function CandidatesPage({
                     aria-label={`Update ${candidate.candidate_name} status`}
                     value={candidate.status}
                     onChange={(event) =>
-                      void updateCandidate(candidate.id, {
+                      void applyCandidateUpdate(candidate.id, {
                         status: event.target.value as CandidateStatus,
                       })
                     }
@@ -372,7 +398,7 @@ export function CandidatesPage({
                     type="date"
                     value={candidate.interview_date || ""}
                     onChange={(event) =>
-                      void updateCandidate(candidate.id, {
+                      void applyCandidateUpdate(candidate.id, {
                         interview_date: event.target.value || null,
                       })
                     }
@@ -413,7 +439,7 @@ export function CandidatesPage({
                         event.target.value !==
                         (candidate.interview_comments || "")
                       )
-                        void updateCandidate(candidate.id, {
+                        void applyCandidateUpdate(candidate.id, {
                           interview_comments: event.target.value || null,
                         });
                     }}

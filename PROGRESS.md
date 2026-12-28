@@ -5,6 +5,7 @@
 - Clients and Roles now distinguish empty databases from filtered no-results states and provide a direct creation action when no records exist.
 - Added component regression coverage for both first-record flows; full frontend suite: 154 passing tests. Build, lint and diff checks passed.
 - Client, role and role-candidate deletion failures now show recoverable in-page errors. Full frontend suite: 156 passing tests; build, lint, brand guard and diff checks pass.
+- Candidate inline edits now show recoverable in-page errors instead of creating unhandled promise rejections. Full frontend suite: 157 passing tests; build, lint and diff checks pass.
 
 ## 28 December 2026 — attendance navigation promoted
 

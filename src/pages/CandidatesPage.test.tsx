@@ -85,6 +85,20 @@ describe('CandidatesPage search query', () => {
     expect(screen.getByText('Candidate One')).toBeInTheDocument();
   });
 
+  it('shows a recoverable error when an inline candidate update is rejected', async () => {
+    const updateCandidate = vi.fn().mockRejectedValue(new Error('Candidate is assigned to another recruiter'));
+    const candidate = {
+      id: 'application-1', candidate_entity_id: 'candidate-1', role_id: 'role-1', candidate_name: 'Candidate One',
+      date_shared: '2026-10-01', status: 'New' as const, remarks: null, candidate_email: 'candidate@example.test',
+      candidate_phone: null, interview_comments: null, interview_date: null, created_at: '2026-10-01', updated_at: '2026-10-01',
+    };
+
+    render(<MemoryRouter><CandidatesPage candidates={[candidate]} roles={[]} role="admin" updateCandidate={updateCandidate} /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Update Candidate One status'), { target: { value: 'Interviewed' } });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Candidate is assigned to another recruiter');
+  });
+
   it('loads and navigates the paginated Oracle application queue', async () => {
     api.usesOracleApi = true;
     api.fetchOracleApplications.mockImplementation((_status: string | undefined, pagination: { page: number }) => Promise.resolve({
