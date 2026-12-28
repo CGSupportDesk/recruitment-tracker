@@ -86,4 +86,18 @@ describe('TeamChat', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('chat unavailable');
   });
+
+  it('keeps the draft and shows a readable error when sending fails', async () => {
+    mocks.fetchChat.mockResolvedValue({ messages: [], unread_count: 0 });
+    mocks.markChatRead.mockResolvedValue({ ok: true });
+    mocks.sendChatMessage.mockRejectedValue(new Error('message rejected'));
+
+    render(<TeamChat profile={profile} open onClose={vi.fn()} onRead={vi.fn()} />);
+    const input = await screen.findByRole('textbox', { name: 'Chat message' });
+    fireEvent.change(input, { target: { value: 'Keep this draft' } });
+    fireEvent.submit(input.closest('form')!);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('message rejected');
+    expect(input).toHaveValue('Keep this draft');
+  });
 });

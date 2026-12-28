@@ -206,4 +206,5 @@ The Oracle Always Free runtime does not currently include Tesseract or Python OC
 ### Latest backend QA — team chat
 
 - 28 Dec 2026: corrected the team-chat audit call and verified the complete backend suite at 273 passing tests.
+- Frontend failure-state coverage now passes in the 159-test suite; no known chat-send defect remains in source.
 

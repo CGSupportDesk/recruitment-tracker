@@ -889,3 +889,8 @@
 - Added a regression test covering message persistence, sender serialization and audit attribution.
 - Verification: backend suite 273 tests passed.
 
+## 2026-12-28 — Team-chat failure-state QA
+
+- Added frontend regression coverage ensuring a failed chat send keeps the draft and shows a readable error.
+- Verification: frontend suite 27 files/159 tests, production build and ESLint passed.
+
