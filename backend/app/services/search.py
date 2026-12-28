@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from sqlalchemy import Select, String, case, func, or_, select, text
+from sqlalchemy import Select, String, and_, case, func, or_, select, text
 
 from ..models import Application, Candidate
 
@@ -48,6 +48,9 @@ def candidate_search_query(query: str | None, role_id: UUID | str | None, skill:
         Candidate.full_name.op('!~')(r'[[:alnum:]]'),
         Candidate.full_name.op('~')(r'^[^A-Za-z]*[0-9][^A-Za-z]*$'),
         Candidate.full_name.op('~')(r'^[0-9]'),
+        func.length(func.regexp_replace(Candidate.full_name, r'[^A-Za-z]', '', 'g')) < 3,
+        and_(Candidate.full_name.op('~')(r'[#,]'), Candidate.full_name.op('~')(r'[0-9]')),
+        Candidate.full_name.op('~*')(r'(developer|engineer|tester|designer|manager|analyst|administrator|consultant)'),
         Candidate.full_name.op('~')(r'[0-9][[:space:]]*/[[:space:]]*[0-9]'),
         Candidate.full_name.op('~')(r'(19|20)[0-9]{2}'),
     )

@@ -158,6 +158,13 @@ def is_displayable_candidate_name(value: str | None) -> bool:
         return False
     if candidate[0].isdigit():
         return False
+    letters_only = re.sub(r'[^A-Za-z]', '', candidate)
+    if len(letters_only) < 3:
+        return False
+    if re.search(r'[#,]', candidate) and re.search(r'\d', candidate):
+        return False
+    if re.search(r'\b(?:developer|engineer|tester|designer|manager|analyst|administrator|consultant)\b', candidate, re.IGNORECASE):
+        return False
     # Date ranges and tenure labels are common extraction false positives, not
     # candidate identities (for example, "04/06/2025 - Presently working").
     if re.search(r'\d\s*/\s*\d', candidate) or re.search(r'\b(?:19|20)\d{2}\b', candidate):

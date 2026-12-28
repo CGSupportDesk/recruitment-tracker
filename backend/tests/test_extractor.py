@@ -42,6 +42,9 @@ def test_displayable_name_filter_hides_legacy_identity_artifacts_but_keeps_edite
     assert not is_displayable_candidate_name('04/06/2025 - Presently working')
     assert not is_displayable_candidate_name('10 March, 2025')
     assert not is_displayable_candidate_name('121Shiraz Ahmed')
+    assert not is_displayable_candidate_name('#80, Mettu Street, Nettapakkam, Puducherry')
+    assert not is_displayable_candidate_name('A.')
+    assert not is_displayable_candidate_name('Desktop Support Engineer L2')
     assert is_displayable_candidate_name('Candidate 3')
 
 
