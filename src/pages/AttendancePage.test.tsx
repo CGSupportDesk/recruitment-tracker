@@ -2,10 +2,21 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import '@testing-library/jest-dom/vitest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AttendancePage } from './AttendancePage';
+import { holidays } from '../data/holidays';
 const api = vi.hoisted(() => ({ fetchSelfAttendance: vi.fn(), saveSelfAttendance: vi.fn(), fetchAttendanceReview: vi.fn(), approveAttendanceBatch: vi.fn() }));
 vi.mock('../lib/apiClient', () => api);
 describe('Attendance calendar workflow', () => {
   afterEach(() => { cleanup(); vi.clearAllMocks(); vi.useRealTimers(); });
+  it('keeps the complete 2027 holiday and restricted-holiday calendar', () => {
+    expect(holidays).toEqual({
+      '2027-01-01': 'New Year Day', '2027-01-26': 'Republic Day', '2027-03-10': 'Ramzan',
+      '2027-03-25': 'Maundy Thursday (RH)', '2027-03-26': 'Good Friday', '2027-04-15': 'Vishu',
+      '2027-05-01': 'May Day', '2027-05-17': 'Bakrid', '2027-06-15': 'Muharam',
+      '2027-08-02': 'Karkadaka Vavu (RH)', '2027-09-13': 'Third Onam', '2027-09-14': 'Fourth Onam',
+      '2027-09-15': 'Sree Narayana Jayanthi', '2027-10-02': 'Gandhi Jayanthi',
+      '2027-10-28': 'Deepavali', '2027-12-25': 'Christmas',
+    });
+  });
   it('loads an executive month calendar and requires leave remarks', async () => {
     api.fetchSelfAttendance.mockResolvedValue({ attendance: [] });
     render(<AttendancePage role="hr_executive" />);
