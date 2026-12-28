@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 28 December 2026 — backend and security release-gate recheck
+
+- `python -m pytest -q backend/tests`: 275 passed, with one non-blocking upstream deprecation warning.
+- `npm run check:secrets`: passed across 215 tracked files.
+- `npm audit --audit-level=high`: 0 vulnerabilities.
+- Vercel remains on the prior healthy production bundle while the free daily deployment quota is exhausted.
+
 ## 28 December 2026 — attendance review UX refinement
 
 - Reworked the HR Lead attendance page's visual hierarchy: team selection, member status and completion now read as one compact workspace, while the approval queue stays beside the month calendar from 1024px upward.
