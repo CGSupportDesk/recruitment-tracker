@@ -153,6 +153,7 @@
 - Latest recovery evidence: the existing VM is responsive with API, worker and Caddy services running. Guest `firewalld` allows only HTTP/HTTPS in addition to SSH; Caddy has a valid Let's Encrypt certificate for `api.theclosinggap.net`. Public `/ready` returns 200 with PostgreSQL, migrations, Redis and resume storage healthy. Oracle `/api/health` reports provider `oracle`.
 - Admin bootstrap evidence: the new Oracle database had zero staff rows. The explicitly requested `admin` account was inserted with a bcrypt hash, and public login plus authenticated `/api/auth/me` and protected clients access now succeed. The four active Oracle staff identities are now verified; broader Neon-to-Oracle data parity and legacy retirement remain outstanding.
 - Latest deployment evidence (25 Dec 2026): the guarded systemd rollout fast-forwarded Oracle to `c9bd953`; migrations were already current, both services restarted successfully, public `/api/health` returned `provider: oracle`, and the hosted continuity preflight passed with Oracle readiness enabled.
+- Current recheck (29 Dec 2026): SSH access is responsive, `truhyre-api` and `truhyre-worker` are active, `/ready` reports database, migrations, Redis and resume storage `ok`, and the guarded rate-limit rollout completed successfully. Earlier guest-freeze and `Stopping` entries above are historical recovery notes.
 
 ### B-004 — Oracle identity migration is complete
 
@@ -170,7 +171,7 @@
 - Evidence: `git push origin main` remains healthy through the latest verified commit, including the palette consistency correction, continuity preflight hardening, Oracle migration, resume-processing fixes, integrated Work Hub and AI endpoint failure containment. Oracle and the exact Vercel production bundle are synchronized to the same branch.
 - Attempted: restored the repository push path and verified the resulting remote update.
 - Current note: GitHub transport is currently responsive and the remote branch contains the verified Oracle and frontend fixes. Oracle remains the API authority and Vercel serves the current verified internal frontend bundle.
-- Next action: monitor CI and execute the guarded Oracle rollout after approved VM access is available.
+- Next action: monitor CI and keep the guarded Oracle rollout available for approved backend changes; the current Oracle API deployment is healthy and synchronized with `main`.
 
 ### B-006 — Hostinger careers static bundle publication
 
@@ -179,7 +180,7 @@
 - Evidence: Hostinger extraction confirmed 8 items replaced in `/domains/theclosinggap.net/public_html/careers`; `careers.theclosinggap.net` returns HTTP 200 and the frontend routes API calls to `truhyre.theclosinggap.net`. The target is separate from the corporate root.
 - Risk: none identified after target verification; the corporate root was not changed.
 - Completed: uploaded and extracted `truhyre-careers-dist-live-20261223.zip` with explicit replacement approval; live page/API-boundary checks passed. No DNS, billing change or corporate-site mutation was made.
-- Next action: keep the careers publication verified during future releases; focus remaining cutover work on B-001/B-003/B-004.
+- Next action: keep the careers publication verified during future releases; focus remaining cutover work on B-001 and the documented storage/backup constraints.
 
 ## Resolved security issue
 
@@ -208,8 +209,8 @@ The Oracle Always Free runtime does not currently include Tesseract or Python OC
 
 ## B-010 — Search cold-start latency on the Always Free micro
 
-- Status: RESOLVED — JSON response compression brought post-idle search bursts below the 500 ms target.
-- Severity: Medium — resolved for the current Always Free micro configuration.
+- Status: IN PROGRESS — response correctness is stable, but the public concurrent-latency target remains open.
+- Severity: Medium — the API is usable and local execution is fast, but public edge-path latency is above the target in some bursts.
 - Evidence: before compression, the first fresh authenticated benchmark against `api.theclosinggap.net` completed 100/100 requests with HTTP 200 at concurrency 10 and measured p95 2,879.7 ms; the immediate repeat measured p95 667.0 ms. After the JSON-only gzip deployment, two separate post-idle 10-request bursts completed 10/10 with p95 368.5 ms and 405.2 ms. The response remained correct and HTTP 200 in every request.
 - Root cause: the single-OCPU Oracle Always Free micro experiences cold-cache and concurrent PostgreSQL/API CPU contention during broad searches over 5,581 profiles. The API remains correct and search fallback behavior is covered: exact `engineer` returned 2,763 matches and partial `eng` returned 29 matches.
 - Mitigation applied: full-text GIN and structured trigram indexes are live in migration `024_candidate_search_trigram_indexes.sql`; the compact structured search document is live in migration `025_compact_candidate_search_document.sql`; repeated role-scoped searches are cached for three seconds and concurrent identical requests are coalesced; full resume text is not selected into search cards; exact `COUNT(*) OVER()` was replaced with `page_size + 1` pagination and `has_more`.
@@ -218,10 +219,12 @@ The Oracle Always Free runtime does not currently include Tesseract or Python OC
 - Layer profile (28 December 2026): the live indexed PostgreSQL query completed in 21.1 ms with 6,182 shared-buffer hits; the excess latency is therefore outside PostgreSQL execution, likely cold API connection/TLS/pool serialization on the single-worker micro. No further index change is justified by the evidence.
 - Mitigation recheck after commit `b9c1c56` (28 December 2026): bounded the async API pool to two fixed connections with no overflow on the 512 MiB guest. The next 10-request live burst returned 10/10 HTTP 200 with p50 707.6 ms and p95 807.0 ms, a material improvement over the prior 1,825.1 ms post-idle p95. The API is more stable under the constrained memory budget, but the cold-burst target remains open and no paid capacity change was made.
 - Layer isolation recheck (28 December 2026): a fresh public 10-request burst returned 10/10 HTTP 200 with p50 757.4 ms and p95 777.4 ms; the same burst directly against `127.0.0.1:8000` returned p50 133.5 ms and p95 171.6 ms. Local Caddy HTTPS readiness completed in 167 ms. This isolates the remaining gap to public network/edge path overhead rather than PostgreSQL or API execution; no further application query or VM tuning is justified on the current evidence.
-- Next action: retain the bounded API pool and JSON-only compression, and monitor the scheduled hosted smoke checks. No paid resource or shape change was made.
+- Latest recheck (29 December 2026): 20/20 public authenticated requests returned HTTP 200, with warm-sample p95 values of approximately 1,102 ms, 1,014 ms and 979 ms; the direct Oracle VM sample remained at approximately 67 ms p95. This reinforces that the remaining variance is outside the database/API process.
+- Next action: retain the bounded API pool and JSON-only compression, monitor hosted smoke checks, and revisit only with an approved edge/network change. No paid resource or shape change was made.
 
 ## B-011 — Backup is verified locally; off-host storage remains outstanding
 
+- Status: IN PROGRESS — local backup and restore verification pass; off-host replication is not configured.
 - Severity: High for disaster recovery readiness; live operation is unaffected.
 - Evidence: Oracle backup `/srv/truhyre/backups/20261224T111144Z` was created by the enabled daily timer and self-verified before systemd reported success. It contains a 12.1MB PostgreSQL custom-format dump, a 1.38GB resume archive and a valid SHA-256 manifest; checksum validation, PostgreSQL dump readability and safe resume-archive member checks passed. The disposable restore rehearsal also restored 5,581 candidates and 5,537 resume files into temporary targets and removed those targets successfully.
 - Latest scheduled verification (28 December 2026): `truhyre-backup.timer` is active and the run at `/srv/truhyre/backups/20261228T024933Z` completed with status 0. A fresh verifier pass reported the PostgreSQL dump and resume archive as `OK`, passed archive-safety checks and confirmed the approximately 1.3 GB artifact is readable.
