@@ -1615,5 +1615,7 @@ Last verified in this session:
 - Verification: focused regression 25/25 passed; the full frontend suite now passes 27 files / 163 tests, backend 273 tests passed, ESLint, production build, tracked-secret and brand scans passed.
 - GitHub Actions run 599 for commit `97807f6` completed successfully.
 
+- Release verification: Vercel promoted the tested source to production; live bundle verification passed for `assets/index-Daw3G1BT.js` with matching SHA-256, and hosted Oracle continuity preflight passed. GitHub Actions run 600 completed successfully.
+
 - Added focused regression tests for the four operational error announcements: 25 tests across Communications, Submissions, Placements and Resume Database pass, including failed API responses asserting an accessible alert.
 

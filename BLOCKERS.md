@@ -229,9 +229,11 @@ The Oracle Always Free runtime does not currently include Tesseract or Python OC
 - `pwsh -NoProfile -File infra/verify-live-bundle.ps1` passed with identical local/live SHA-256 `91003a94d1df89cf4bd6feff01f0b0f8493f68a70fa954d76f29472ad09db195`.
 - No paid upgrade or billing change was made. The prior free-plan quota error is resolved for this release; future quota errors should remain bounded and documented.
 
-### 2026-12-28 follow-up — latest source awaiting promotion
+### 2026-12-28 follow-up — latest source promoted and verified
 
 - Commit `263370e` adds accessible error alerts for Communications, Submissions, Placements and Resume Database profile editing; local frontend/backend gates pass.
-- The Git-connected deployment has not yet advanced beyond the previous live bundle, and one bounded direct promotion was rejected before build with `api-deployments-free-per-day` (more than 100). No billing change or retry loop was made.
-- The existing live alias remains healthy and verified; the new source change will require the quota window or Git promotion path to clear before live-bundle verification can include it.
+- Vercel later promoted the current source automatically to the Ready production deployment `recruitment-tracker-pp4jm48w3-cgs-upport-desk-s-projects.vercel.app`.
+- `pwsh -NoProfile -File infra/verify-live-bundle.ps1` passed with local/live `assets/index-Daw3G1BT.js` and matching SHA-256 `09be58fa0156989ad62317b985972985bfe8ae1e6e60e98b8690b79f565be70e`.
+- Hosted continuity preflight with Oracle enabled passed: internal/careers shells 200, retired legacy routes 410, protected search 401, Oracle readiness/careers 200, 27 roles and both CORS origins.
+- GitHub Actions run 600 for commit `7ba8995` completed successfully. No paid upgrade or billing change was made.
 
