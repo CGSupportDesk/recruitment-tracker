@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — client and role empty-state UX
+
+- Clients and Roles now distinguish empty databases from filtered no-results states and provide a direct creation action when no records exist.
+- Added component regression coverage for both first-record flows; full frontend suite: 154 passing tests. Build, lint and diff checks passed.
+
 ## 28 December 2026 — attendance navigation promoted
 
 - Vercel deployment `dpl_s7nvQjm9J1AwELYbjBT3AasNxCLn` reached `Ready` and is aliased to `https://truhyre.theclosinggap.net`.

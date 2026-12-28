@@ -172,6 +172,15 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                   </tr>
                 );
               })}
+              {!filtered.length && (
+                <tr>
+                  <td colSpan={12} className="px-4 py-12 text-center">
+                    <p className="text-sm font-semibold text-ink">{roles.length ? 'No roles match these filters' : 'No roles yet'}</p>
+                    <p className="mt-1 text-xs text-slate-500">{roles.length ? 'Try a different search or status.' : 'Add a role to start tracking candidates and matching recommendations.'}</p>
+                    {!roles.length && <button type="button" className="btn-primary mt-4" onClick={() => setRoleModal('new')}><Plus size={15} />Add your first role</button>}
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>

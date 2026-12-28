@@ -141,6 +141,15 @@ export function ClientsPage({ clients, roles, candidates, actions }: ClientsPage
                   </tr>
                 );
               })}
+              {!filtered.length && (
+                <tr>
+                  <td colSpan={7} className="px-4 py-12 text-center">
+                    <p className="text-sm font-semibold text-ink">{clients.length ? 'No clients match these filters' : 'No clients yet'}</p>
+                    <p className="mt-1 text-xs text-slate-500">{clients.length ? 'Try a different search or status.' : 'Add your first client to start tracking roles and submissions.'}</p>
+                    {!clients.length && <button type="button" className="btn-primary mt-4" onClick={() => setClientModal('new')}><Plus size={15} />Add your first client</button>}
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>

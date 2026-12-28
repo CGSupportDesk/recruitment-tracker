@@ -1,5 +1,11 @@
 # Changelog
 
+## 28 December 2026 — client and role empty-state UX
+
+- Added clear empty and filtered-result states to Clients and Roles instead of leaving blank tables with no explanation.
+- Empty databases now offer a direct first-client/first-role action, reducing dead ends for new HR workspaces.
+- Added workflow coverage for both states; the full frontend suite now passes 154 tests.
+
 ## 28 December 2026 — attendance navigation promotion
 
 - The attendance review navigation polish from commit `840fd30` was automatically promoted to the Vercel production alias after the GitHub push.

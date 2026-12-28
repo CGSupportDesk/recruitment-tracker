@@ -110,6 +110,14 @@ describe('client and role table keyboard interactions', () => {
     expect(await screen.findByRole('heading', { name: 'Recruiter' })).toBeInTheDocument();
   });
 
+  it('explains an empty role database and offers a first-role action', () => {
+    render(<RolesPage clients={clients} roles={[]} candidates={[]} actions={roleActions} />);
+
+    expect(screen.getByText('No roles yet')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Add your first role' }));
+    expect(screen.getByRole('heading', { name: 'Add Role' })).toBeInTheDocument();
+  });
+
   it('updates role status and renders explainable match results', async () => {
     vi.mocked(fetchOracleRoleMatches).mockResolvedValue([{
       candidate_id: 'candidate-1',

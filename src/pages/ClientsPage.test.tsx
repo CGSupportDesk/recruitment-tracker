@@ -115,4 +115,18 @@ describe('ClientsPage', () => {
     expect(actions.createClient).toHaveBeenCalled();
     expect(screen.getByRole('heading', { name: 'Add Client' })).toBeInTheDocument();
   });
+
+  it('explains an empty client database and offers a first-client action', () => {
+    const actions = {
+      createClient: vi.fn().mockResolvedValue(undefined),
+      updateClient: vi.fn().mockResolvedValue(undefined),
+      deleteClient: vi.fn().mockResolvedValue(undefined),
+      createRole: vi.fn().mockResolvedValue(undefined),
+    };
+    render(<ClientsPage clients={[]} roles={[]} candidates={[]} actions={actions} />);
+
+    expect(screen.getByText('No clients yet')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Add your first client' }));
+    expect(screen.getByRole('heading', { name: 'Add Client' })).toBeInTheDocument();
+  });
 });
