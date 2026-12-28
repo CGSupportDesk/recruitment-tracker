@@ -4,6 +4,7 @@
 
 - Added a frontend regression test for the HR Lead “Return this submission for update” path, including the rejected approval payload and success feedback.
 - Focused AttendancePage suite passed 15/15 tests; the documented frontend total is now 183 tests.
+- Full frontend regression passed 29 test files / 183 tests, and the production build passed.
 
 ## 2026-12-29 — retention audit recheck
 
