@@ -105,7 +105,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
 
   return (
     <div className="grid min-w-0 w-full gap-6 xl:grid-cols-2">
-      <section className="glass-panel p-6">
+      <section className="glass-panel min-w-0 p-6">
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-600 text-white">
             <ShieldCheck size={20} />
@@ -157,7 +157,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
         </section>
       )}
       {profile?.role === 'admin' && retentionAudit && (
-        <section className="glass-panel p-6 xl:col-span-2" aria-labelledby="retention-audit-heading">
+        <section className="glass-panel min-w-0 p-6 xl:col-span-2" aria-labelledby="retention-audit-heading">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-600 text-white"><ShieldCheck size={20} /></div>
             <div>
@@ -175,7 +175,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
         </section>
       )}
       {profile?.role === 'admin' && <AdminPresencePanel />}
-      <section className="glass-panel p-6">
+      <section className="glass-panel min-w-0 p-6">
         <h2 className="font-semibold">Deployment</h2>
         <div className="mt-4 space-y-4 text-sm leading-6 text-slate-600">
           {usesOracleApi ? <>
