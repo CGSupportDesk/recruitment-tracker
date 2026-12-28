@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — attendance review navigation polish
+
+- Added a Today shortcut to the shared attendance header for HR Lead review.
+- Approval queue selection now opens the correct member/month and cannot leave an outdated submission detail panel visible after context changes.
+- Focused attendance tests: 9 passed. Full frontend suite: 151 passed. Production build, lint and diff checks passed.
+
 ## 28 December 2026 — attendance calendar copy correction
 
 - Fixed the HR Lead calendar footer so its holiday guidance follows the selected year; focused attendance coverage is now 8 tests and full frontend coverage is 150 tests.

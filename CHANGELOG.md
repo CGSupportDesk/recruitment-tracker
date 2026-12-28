@@ -1,5 +1,11 @@
 # Changelog
 
+## 28 December 2026 — attendance review navigation polish
+
+- Added a one-click Today control to the HR Lead review header so reviewers can return to the current month without manually changing two selectors.
+- Selecting an approval-queue item now navigates to that submission’s month and member, and stale selection details clear when the review context changes.
+- Focused attendance coverage remains 9 tests; the full frontend suite passes 151 tests, with build and lint green.
+
 ## 28 December 2026 — attendance calendar copy correction
 
 - Updated the HR Lead attendance guidance to name the currently selected calendar year instead of always saying “2027 holidays.”
