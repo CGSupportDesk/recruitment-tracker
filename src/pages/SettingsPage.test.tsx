@@ -130,6 +130,22 @@ describe('SettingsPage admin controls', () => {
     expect(await screen.findByText('User updated.recruiter updated.')).toBeInTheDocument();
   });
 
+  it('keeps the edit form open and shows the API error when a username is already taken', async () => {
+    mocks.fetchUsers.mockResolvedValue({ users });
+    mocks.fetchRetentionAudit.mockResolvedValue({ retention_days: 730, cutoff_at: '2024-10-01T00:00:00Z', candidate_count: 12, stale_candidate_count: 0, resume_bytes: 5242880, action: 'review_only', deletion_enabled: false });
+    mocks.updateUser.mockRejectedValue(new Error('That username is already in use.'));
+    render(<SettingsPage profile={admin} onLogout={vi.fn()} />);
+
+    expect(await screen.findByText('Recruiter User')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Edit Recruiter User' }));
+    fireEvent.change(screen.getByLabelText('Edit username for Recruiter User'), { target: { value: 'admin' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes for Recruiter User' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('That username is already in use.');
+    expect(screen.getByLabelText('Edit username for Recruiter User')).toHaveValue('admin');
+    expect(screen.getByRole('button', { name: 'Save changes for Recruiter User' })).toBeInTheDocument();
+  });
+
   it('trims new user identity fields and rejects blank identity before calling the API', async () => {
     mocks.fetchUsers.mockResolvedValue({ users });
     mocks.fetchRetentionAudit.mockResolvedValue({ retention_days: 730, cutoff_at: '2024-10-01T00:00:00Z', candidate_count: 12, stale_candidate_count: 3, resume_bytes: 5242880, action: 'review_only', deletion_enabled: false });
