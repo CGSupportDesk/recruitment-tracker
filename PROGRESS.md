@@ -1,5 +1,14 @@
 # truhyre Progress
 
+## 28 December 2026 — authenticated browser regression recheck
+
+- Re-ran the live authenticated browser smoke against `https://truhyre.theclosinggap.net` using the existing Admin account without changing production data.
+- Opened all 13 internal routes: Dashboard, My Day, Work Hub, Candidates, Communications, Resume DB, Submissions, Roles, Clients, Placements, Attendance, Reports and Settings. Every route rendered its expected heading without the API-unavailable or generic error state.
+- Verified the dashboard charts render data labels and numeric values, including Candidates by Status, Roles by Status and Role Aging Distribution.
+- Verified the 390x844 mobile dashboard has no horizontal overflow (`scrollWidth === clientWidth === 390`).
+- Browser console recheck returned zero errors and zero warnings.
+- Backend and frontend regression suites remain green: 239 backend tests and 133 frontend tests across 27 files.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.

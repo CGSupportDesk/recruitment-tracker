@@ -1,5 +1,10 @@
 # Changelog
 
+## 28 December 2026
+
+- Completed an authenticated live browser regression sweep across every internal route.
+- Confirmed chart labels/numbers, mobile no-overflow behavior and a clean browser console on the production alias.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added conservative parsing for compact filename markers and explicit contact delimiters; 24 affected records were reprocessed successfully.
