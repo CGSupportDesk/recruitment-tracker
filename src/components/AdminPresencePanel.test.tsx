@@ -39,6 +39,14 @@ describe('AdminPresencePanel', () => {
     expect(screen.getByRole('combobox', { name: 'Set status for Recruiter User' })).toHaveValue('available');
   });
 
+  it('renders laptop minutes when a trusted tracking source reports them', async () => {
+    mocks.fetchPresence.mockResolvedValue({ users: [{ ...user, laptop_tracking_available: true, laptop_minutes_today: 18 }] });
+    render(<AdminPresencePanel />);
+
+    expect(await screen.findByText('18 min')).toBeInTheDocument();
+    expect(screen.queryByText('Not available from browser')).not.toBeInTheDocument();
+  });
+
   it('lets an admin set OOO and refreshes the table', async () => {
     mocks.fetchPresence.mockResolvedValue({ users: [user] });
     mocks.updatePresenceStatus.mockResolvedValue({ presence: { ...user, status: 'ooo', effective_status: 'ooo' } });
