@@ -190,6 +190,12 @@
 - Confirmed `truhyre-backup.timer` is active and the latest run completed with systemd status 0.
 - Re-ran the full backup verifier against the 1.3 GB artifact; checksums, PostgreSQL dump readability and resume-archive safety all passed. No production data or infrastructure was changed.
 
+## 28 December 2026 — live role-isolation smoke
+
+- Created temporary HR Lead and HR Executive accounts through the Admin API and verified 17 deployed endpoint permissions: all expected allowed and forbidden responses matched the role policy.
+- Confirmed HR Lead access to attendance, team command centre and productivity reports; confirmed HR Executive access to personal work/search surfaces and denial of team, attendance, reports and client-write operations.
+- Deleted both temporary accounts through the Admin API and verified zero QA accounts remained. No existing staff, candidate or recruitment records were modified.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.

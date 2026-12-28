@@ -136,6 +136,10 @@
 
 - Re-ran the complete Oracle backup verifier successfully against the latest database/resume artifact; off-host replication remains intentionally unconfigured.
 
+## 2026-12-28 — Revalidated deployed role isolation
+
+- Ran a live 17-check HR Lead/HR Executive permission smoke against Oracle, then removed the disposable QA accounts. All checks passed and no test accounts remain.
+
 ## 2026-12-25 — Improved resume-name recovery and login latency
 
 - Recover cautious single-token names from numeric duplicate-copy filenames and add regression coverage.
