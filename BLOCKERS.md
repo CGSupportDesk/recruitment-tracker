@@ -6,10 +6,10 @@
 
 - Severity: High for live frontend promotion; resolved for the authoritative project.
 - Status: RESOLVED — authoritative project and repository are accessible.
-- Evidence: the authenticated Vercel CLI now reports the authoritative `cgs-upport-desk-s-projects/recruitment-tracker` project and `https://truhyre.theclosinggap.net`; the current live JavaScript asset is an exact SHA-256 match for the local production build and contains the attendance redesign. The separate `cgadmin24s-projects` browser project remains unrelated and was not modified.
+- Evidence: the authenticated Vercel CLI now reports the authoritative `cgs-upport-desk-s-projects/recruitment-tracker` project and `https://truhyre.theclosinggap.net`; the separate `cgadmin24s-projects` browser project remains unrelated and was not modified. The currently served asset is the prior production bundle; the newer attendance visual rework in commits `3e76939` and later is verified locally but is not yet live.
 - Attempted: direct production promotion was retried against the authoritative scope and reached the Vercel free-plan deployment quota before build. That quota is tracked under B-007; it is no longer a repository-scope blocker.
-- Impact: resolved; the attendance UX is live and the maintained GitHub source is connected to the authoritative Vercel project.
-- Required next action: none for repository access. Retry promotion only after the free-plan quota window permits it; no paid upgrade is authorized.
+- Impact: repository access is resolved, but the latest frontend promotion remains pending the free-plan quota window. The maintained GitHub source is connected to the authoritative Vercel project.
+- Required next action: retry one promotion after the quota window permits it; no paid upgrade is authorized. Until then, do not claim the latest attendance UX is live.
 
 ### B-014 — Vercel alias has not promoted the Oracle-routing fix
 
@@ -66,6 +66,7 @@
 - Latest safe promotion attempt (28 Dec 2026): commit `0badc81` is pushed to `main`, but an explicit production deploy was rejected before build with `api-deployments-free-per-day` / `Resource is limited - try again in 1 day`. No paid upgrade or retry loop was used; the existing Ready alias remains unchanged while the shared Briefcase-token refactor waits for a permitted promotion.
 - Current recheck (28 Dec 2026): Vercel shows a newer Ready production deployment and the live CSS contains the shared Briefcase tokens, but the latest explicit promotion attempt was again rejected before build with `api-deployments-free-per-day`. The current alias does not yet contain the later JavaScript bulk-upload limit fix; no billing change or repeated retry loop was made.
 - Current recheck (28 Dec 2026, latest): the authoritative Vercel project is accessible through the CLI, but an explicit `vercel deploy --prod` was rejected before build with `api-deployments-free-per-day`. Independently, the live `assets/index-D_Hnt90T.js` SHA-256 exactly matches the local production build from the current checkout and contains the attendance `Viewing period`/status-label UI, so the attendance redesign is verified live. The login-throttle fix is backend-only and is live on Oracle; no paid upgrade or quota retry loop was made.
+- Current recheck (28 Dec 2026, latest): the authoritative Vercel project is accessible through the CLI, but an explicit `vercel deploy --prod --yes --scope cgs-upport-desk-s-projects` for the current checkout was rejected before build with `api-deployments-free-per-day` / `Resource is limited - try again in 1 day`. The live `assets/index-D_Hnt90T.js` bundle does not contain the newer attendance markers (`Pending cells have`, semantic status colors) from commits `3e76939`/later, so the latest attendance UX is not claimed live. No paid upgrade or retry loop was made.
 
 ### B-001 — controlled Oracle source-of-truth cutover incomplete
 

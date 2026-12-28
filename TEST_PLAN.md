@@ -6,6 +6,11 @@
 - The affected record now returns `full_name: null`, `extraction_review_required: true`, `extraction_status: complete`, and its original resume filename. No candidate or resume data was changed.
 - Focused API regression: 130 passed. Oracle `/ready`: database, migrations and Redis all `ok`.
 
+## Frontend promotion status — 2026-12-28
+
+- The attendance rework is covered by local tests, lint and production build, and is pushed to `main`.
+- The custom domain still serves the previous Vercel bundle; the current authoritative-scope promotion was rejected before build by the free-plan daily deployment limit. This is explicitly tracked as a release blocker and the newer UI is not claimed live.
+
 ## Current release verification — 2026-12-28
 
 - Frontend regression: 27 test files / 144 tests passed; backend regression: 272 tests passed with one existing pytest-asyncio deprecation warning.

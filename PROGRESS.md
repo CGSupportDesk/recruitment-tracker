@@ -7,11 +7,16 @@
 - Focused API regression passed 130 tests; the fix was deployed to Oracle commit `0867575`. The affected live candidate now returns `full_name: null`, `extraction_review_required: true`, and remains linked to its original resume.
 - Oracle `/ready` remains healthy with database, migrations and Redis checks `ok`.
 
+## 28 December 2026 — frontend promotion recheck
+
+- GitHub contains the attendance visual rework (`3e76939`) and subsequent documentation/backend fixes, but the current Vercel custom-domain bundle remains the prior production build.
+- An explicit authoritative-scope production promotion was rejected before build with Vercel's free-plan `api-deployments-free-per-day` limit. No paid upgrade or billing change was made; the source remains ready for the next permitted promotion.
+
 ## 28 December 2026 — frontend/live bundle verification after release recheck
 
 - The authoritative Vercel project is now accessible through the authenticated CLI (`cgs-upport-desk-s-projects/recruitment-tracker`); the earlier repository-scope blocker is resolved.
 - An explicit production deploy was rejected before build by Vercel's free-plan `api-deployments-free-per-day` limit. The existing custom-domain bundle was independently fetched and its SHA-256 exactly matched the local production build from the current checkout.
-- The live bundle contains the attendance `Viewing period`, Today/Selected calendar and full status-label UI, confirming the attendance redesign is live. No billing change or repeated retry loop was made.
+- The previously verified bundle contained the earlier attendance `Viewing period`, Today/Selected calendar and full status-label UI. The newer visual rework is not claimed live until its distinct bundle is promoted.
 
 - Authenticated production browser QA: Admin login succeeded, `/attendance` rendered the team approval matrix with 3 users and the pending review queue, the year/month controls switched to January 2027 and displayed the 2027 month view, the responsive 390×844 layout rendered without a visible route failure, and Playwright reported zero console errors or warnings. No attendance record was approved or mutated during this check.
 
