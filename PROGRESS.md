@@ -158,6 +158,13 @@
 - Brand consistency passed across 60 source files, tracked-secret scanning passed across 205 tracked files, ESLint passed, and the production TypeScript/Vite build passed.
 - This is a verification checkpoint only; the active Oracle source-of-truth, staff-parity, off-host-backup and commercial-eligibility blockers remain open where documented.
 
+## 28 December 2026 — recovered malformed resume payloads
+
+- Audited the 12 source files previously rejected during resume import. Nine PDFs contained a multipart boundary prefix/suffix around an otherwise valid PDF; one DOCX was a valid package whose main document was named `document2.xml` instead of the standard `document.xml`.
+- Repaired those ten payloads in memory only and uploaded them through the authenticated Oracle bulk-resume endpoint. All ten reached `complete` extraction status and their candidate profiles are searchable, with extracted names populated by the worker fix in commit `2a9c4da`.
+- Confirmed the remaining two DOCX files are encrypted/non-DOCX `MSMAMARPCRYPT` payloads. They remain documented in B-008 pending clean copies; no cryptographic bypass or guessed profile data was used.
+- Backend regression after the worker fix: 252 tests passed with one existing `pytest-asyncio` deprecation warning.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.

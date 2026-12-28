@@ -111,6 +111,12 @@
 - Re-ran the complete backend and frontend test suites: 251 backend tests and 133 frontend tests passed.
 - Brand consistency, tracked-secret scanning, ESLint and the production TypeScript/Vite build all passed.
 
+## 2026-12-28 — Recovered ten resume import payloads
+
+- Corrected the worker so valid extracted names are stored when a new candidate starts without a name; added regression coverage.
+- Recovered nine multipart-wrapped PDFs and one nonstandard but valid DOCX package in memory, imported them into Oracle private storage, and verified all ten completed extraction.
+- Left two encrypted/non-DOCX source files blocked pending clean copies rather than attempting unsafe recovery.
+
 ## 2026-12-25 — Improved resume-name recovery and login latency
 
 - Recover cautious single-token names from numeric duplicate-copy filenames and add regression coverage.

@@ -116,13 +116,13 @@
 
 The legacy Vercel career upload route was retired with `410 Gone`, and the unused Vercel Blob dependency was removed. The Oracle career path remains the intended private-storage path; signed preview verification is still part of the controlled cutover QA.
 
-## B-008 — 12 malformed source resumes rejected during archive import
+## B-008 — 2 encrypted source resumes remain unrecoverable
 
-- Severity: Low for the valid archive; the affected files cannot be safely parsed without replacing the source binaries.
+- Severity: Low for the valid archive; the remaining two files cannot be safely parsed without replacing the source binaries.
 - Status: BLOCKED pending clean copies from the source archive.
-- Evidence: 5,537 of 5,549 unique supported PDF/DOCX files were accepted by Oracle private resume storage. Twelve files were rejected by the backend's binary validation as invalid PDF/DOCX documents. Exact duplicates were excluded separately (92 files).
-- Affected source files: `180003000001980456_Arun Raj CV Resume.pdf`, `180003000002050948_Nityanand Resume1 (1) (1).docx`, `180003000002223027_Maaz Shaikh sap r1.docx`, `Ajay_Narendra_Kulkarni_new_cv_update[1].pdf`, `cs zaheer basha5.pdf`, `Divya Rajendran.pdf`, `Libin_Sam_CV.pdf`, `R.Vaitheeswari_Resume.docx`, `Ranjith KM QA Resume.pdf`, `REKHA.CV (5)-1.pdf`, `Resume - Akshay Chavan.pdf`, and `ResumeVinayS.pdf`.
-- Next action: obtain clean source copies only if these twelve candidates are required. The valid 5,537-resume import is complete and resumable checkpoint state is stored locally.
+- Evidence: nine PDF files had a recoverable multipart boundary wrapper and one DOCX had a recoverable nonstandard `document2.xml` package reference. Those ten resumes were repaired in memory, uploaded to Oracle, and all reached `complete` extraction status. The two remaining DOCX files begin with `MSMAMARPCRYPT` and are encrypted/non-DOCX payloads, so no safe content recovery is possible without a password or clean source copy: `180003000002050948_Nityanand Resume1 (1) (1).docx` and `180003000002223027_Maaz Shaikh sap r1.docx`.
+- Current import state: 5,547 originally valid profiles plus 10 recovered profiles are stored in Oracle; exact duplicates remain excluded separately. The two encrypted files are the only known source resumes not represented by a safely parsed profile.
+- Next action: obtain clean source copies or the decryption password only if these two candidates are required. Do not attempt cryptographic bypass or invent candidate details.
 
 ### OCR note
 
