@@ -223,3 +223,8 @@ The Oracle Always Free runtime does not currently include Tesseract or Python OC
 - A single direct promotion attempt after commit `98b2bcc` was rejected before build with Vercel `api-deployments-free-per-day` (more than 100). No repeated retry or billing change was made; the current live alias remains healthy on the previously verified bundle.
 - Role-specific dashboard error accessibility is covered for both executive and lead branches; focused suite passes 5/5.
 
+### Deployment promotion rechecked — free-plan quota still active
+
+- 28 Dec 2026: a single bounded `vercel deploy . --prod --yes` retry was attempted after the deployment list showed recent Ready builds. Vercel rejected it before build with `api-deployments-free-per-day` and instructed retry after one day.
+- No paid upgrade, billing change, repeated retry loop or production mutation was made. The live alias remains healthy on the last verified bundle; source changes after that bundle require the quota window to clear before live-bundle verification can pass again.
+
