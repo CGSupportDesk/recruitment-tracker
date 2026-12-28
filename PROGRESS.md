@@ -2315,3 +2315,9 @@ Last verified in this session:
 - Live Admin collaboration/operations API smoke passed read-only: notifications, team chat, personal command centre and team command centre all returned HTTP 200 with the expected response contracts. The current dataset has no pending notifications, chat messages, tasks or interviews; team workload returned three staff entries. No messages or tasks were created.
 - Re-ran the live role-mutation boundary verifier: 36/36 assertions passed for Admin, HR Lead and HR Executive, including duplicate-username, missing-user deletion and self-delete safeguards. The verifier created no production records and changed no production data.
 
+## 2026-12-29 — local release gates rechecked
+
+- Re-ran the production frontend build successfully; Vite emitted `assets/index-kemr035o.js`.
+- ESLint passed and `git diff --check` reported no whitespace errors.
+- The only untracked path remains the pre-existing `output/` directory; it was not modified or staged.
+
