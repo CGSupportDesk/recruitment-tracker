@@ -17,6 +17,7 @@
 - Confirmed the live Attendance screen uses one batch-save action for the full team.
 - Fixed the presence idle boundary so users become Away at five minutes without a heartbeat.
 - Added explicit Admin-only presence route and UI regression coverage.
+- Re-ran the consolidated backend/frontend, brand, secret, lint and production-build regression gate successfully.
 
 ## 2026-12-28 — Recovered compact filename/contact names
 

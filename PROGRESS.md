@@ -101,6 +101,13 @@
 - Added frontend coverage proving non-Admin Settings pages do not fetch or render team presence data.
 - Targeted verification passed: 126 API-route tests and 6 Settings tests.
 
+## 28 December 2026 — consolidated regression gate
+
+- Full backend suite: 248 tests passed with one existing pytest-asyncio deprecation warning.
+- Full frontend suite: 133 tests passed across 27 files.
+- Brand consistency passed across 60 source files; tracked-secret scan passed across 205 files.
+- ESLint and the production TypeScript/Vite build both passed.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.
