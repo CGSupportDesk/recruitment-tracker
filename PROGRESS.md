@@ -145,6 +145,12 @@
 - The result confirms the remaining B-010 gap is concurrent cold-cache/connection contention on the one-OCPU VM. No correctness or index regression was found, and no paid capacity change was made.
 - A live `EXPLAIN ANALYZE` of the same indexed query completed in 21.1 ms with 6,182 shared-buffer hits, separating database execution from the 1.8s end-to-end burst and narrowing the next tuning target to API connection/TLS/pool startup behavior.
 
+## 28 December 2026 — bounded Oracle API pool recheck
+
+- Reduced the async API pool to two fixed connections with no overflow for the 512 MiB Oracle guest, avoiding connection bursts and extra swap pressure while preserving concurrent request correctness.
+- After the guarded Oracle rollout at `b9c1c56`, a live 10-request authenticated candidate-search burst returned 10/10 HTTP 200 with p50 707.6 ms and p95 807.0 ms. This materially improves the prior post-idle p95 of 1,825.1 ms.
+- The cold-burst target is still not marked passed because p95 remains above 500 ms; no paid Oracle capacity or infrastructure shape change was made.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.

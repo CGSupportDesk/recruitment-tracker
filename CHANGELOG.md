@@ -101,6 +101,11 @@
 
 - Updated the Settings deployment panel so non-production continuity mode no longer presents obsolete Neon branding; hosted Oracle routing remains unchanged.
 
+## 2026-12-28 — Reduced Oracle API connection pressure
+
+- Bound the Oracle API async PostgreSQL pool to two fixed connections with no overflow for the constrained Always Free VM.
+- Live authenticated search QA after deployment returned 10/10 successful requests with p50 707.6 ms and p95 807.0 ms, improving the prior post-idle burst while keeping the unresolved cold-start target documented.
+
 ## 2026-12-25 — Improved resume-name recovery and login latency
 
 - Recover cautious single-token names from numeric duplicate-copy filenames and add regression coverage.
