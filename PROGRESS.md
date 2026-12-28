@@ -17,6 +17,12 @@
 - Extended the reusable role-isolation verifier from the core seven checks to twenty read-only endpoint checks per role, covering the full operational surface.
 - Live Oracle result: 60/60 expected status checks passed. HR Executive remains denied from team command-centre, productivity reports, admin user management, audit, retention and presence; operational records remain accessible only within server-enforced scope.
 
+## 28 December 2026 — hosted continuity recheck
+
+- DNS for all three production hosts resolves; internal shell and careers shell return HTTP 200; retired Vercel compatibility endpoints remain HTTP 410.
+- Oracle health/readiness and public careers roles return HTTP 200, with 27 public roles available; unauthenticated candidate search remains HTTP 401.
+- CORS preflight succeeds for both `truhyre.theclosinggap.net` and `careers.theclosinggap.net`; hosted continuity verifier passed without any production mutation.
+
 ## 28 December 2026 — shared UI/UX design system pass
 
 - Refined the shared shell, sidebar, mobile navigation, fields, buttons, cards, focus states and semantic accent palette so every module inherits the same premium interaction language.

@@ -32,7 +32,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Bound and index candidate timeline retrieval for large histories.
 - [DONE] Add workload indexes for application queues, interviews, role status, client submissions and dashboard ordering.
 - [DONE] Normalize empty resume-search filters and index dedicated skill/role/company substring filters.
-- [IN PROGRESS] Enforce HR Lead team scope and HR Executive assigned-candidate scope in every endpoint; candidate/search/resume/application/submission/task/communication/placement scopes are covered, including candidate-plus-role placement checks, with endpoint-by-endpoint verification continuing.
+- [IN PROGRESS] Enforce HR Lead team scope and HR Executive assigned-candidate scope in every endpoint; the reusable live matrix now covers 20 read-only surfaces per role (60/60 passed), while mutation-by-mutation and broader assigned-record verification continues.
 - [DONE] Add task completion and reassignment actions with assignee role validation.
 
 ## P1 — unified recruitment platform
@@ -78,7 +78,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Wire client-submission pagination into the Oracle Submissions screen with total counts and navigation controls.
 - [DONE] Wire placement pagination into the Oracle Placements screen with total counts and navigation controls.
 - [IN PROGRESS] Expand frontend component and API integration tests; API-client contracts and LoginPage success/error states are covered, broader workflow coverage remains outstanding.
-- [IN PROGRESS] Add Playwright smoke and role-isolation suites; live authenticated Admin smoke now covers all ten internal routes with zero console errors, attendance QA passes at desktop and 390×844 mobile widths, all 21 live role-isolation assertions pass, live public careers smoke confirms 27 roles, search filtering and the application form, and the broader keyboard/accessibility matrix remains outstanding.
+- [IN PROGRESS] Add Playwright smoke and role-isolation suites; live authenticated Admin smoke now covers all ten internal routes with zero console errors, attendance QA passes at desktop and 390×844 mobile widths, the expanded live role-isolation matrix passes 60/60 checks, live public careers smoke confirms 27 roles, search filtering and the application form, and the broader keyboard/accessibility matrix remains outstanding.
 - [IN PROGRESS] Add load tests for search and bulk resume intake; Oracle search now passes two post-idle 10-request bursts at p95 368.5 ms and 405.2 ms after JSON compression, while real bulk-upload load testing remains gated to approved staging data.
 - [IN PROGRESS] Add backup/restore verification and health monitoring; Oracle backup creation, verification and a disposable staging restore rehearsal passed on 24 Dec 2026 (5,581 candidates and 5,537 resume files restored and cleaned up), and a guarded daily local backup timer is now available, while off-host storage remains outstanding.
 - [DONE] Add Oracle PostgreSQL/private-resume backup script, self-verifying daily timer and restore runbook; disposable restore rehearsal passed, while off-host storage remains outstanding.
