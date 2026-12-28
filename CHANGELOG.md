@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 — Oracle service and search smoke verification
+
+- Verified all three Oracle service units and readiness checks.
+- Verified authenticated candidate search across name, skill, location, designation and empty-query paths.
+
 ## 2026-12-28 — Dependency security audit
 
 - Frontend npm audit and backend pip-audit both report no known high-severity vulnerabilities.

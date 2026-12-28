@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-28 — Oracle service and search smoke verified
+
+- Correct service units are healthy: `truhyre-api`, `truhyre-worker` and `truhyre-caddy` are all active; public readiness reports database, migrations, Redis and resume storage `ok`.
+- Authenticated live search returned results for `Aneeshmohan`, `Python`, `Chennai`, `Senior Test Engineer` and an empty query in 227–949 ms across the sampled requests.
+
 ## 2026-12-28 — Dependency security audit passed
 
 - `npm audit --audit-level=high` found 0 vulnerabilities.
