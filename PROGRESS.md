@@ -2322,4 +2322,6 @@ Last verified in this session:
 - The only untracked path remains the pre-existing `output/` directory; it was not modified or staged.
 - Full backend regression recheck passed: 286 tests, with only the existing `pytest-asyncio` deprecation warning.
 - Full frontend regression recheck passed: 29 test files and 187 tests; the only console output is from deliberate ErrorBoundary failure-path tests.
+- Hosted bundle parity and continuity recheck passed: the live custom-domain bundle exactly matches local output, and internal/careers/API shells, Oracle readiness, CORS, protected-route authentication and retired legacy routes all returned expected results.
+- Static release gates passed: brand consistency across 63 source files, tracked-secret scanning across 220 tracked files, and `npm audit --omit=dev` with zero advisories.
 
