@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — compression cache-safety fix deployed
+
+- Corrected JSON compression to merge `Accept-Encoding` into an existing CORS `Vary: Origin` header instead of dropping the cache variation.
+- Full backend suite passes 260 tests; the guarded Oracle rollout of commit `f17ff72` passed readiness on the first attempt.
+- Live search now returns `Content-Encoding: gzip`, `Vary: Origin, Accept-Encoding`, HTTP 200 and Oracle readiness `ready`.
+
 ## 28 December 2026 — frontend promotion quota rechecked
 
 - Verified the current Vercel production alias is Ready but still serves the pre-`1a6c654` bundle; the new Settings accessibility label is present in Git but not yet live.
