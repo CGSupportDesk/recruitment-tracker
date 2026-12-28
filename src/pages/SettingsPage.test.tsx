@@ -188,6 +188,23 @@ describe('SettingsPage admin controls', () => {
     expect(mocks.createUser).toHaveBeenCalledTimes(1);
   });
 
+  it('shows a duplicate-username error without clearing the create-user form', async () => {
+    mocks.fetchUsers.mockResolvedValue({ users });
+    mocks.fetchRetentionAudit.mockResolvedValue({ retention_days: 730, cutoff_at: '2024-10-01T00:00:00Z', candidate_count: 12, stale_candidate_count: 0, resume_bytes: 5242880, action: 'review_only', deletion_enabled: false });
+    mocks.createUser.mockRejectedValue(new Error('That username is already in use.'));
+    render(<SettingsPage profile={admin} onLogout={vi.fn()} />);
+
+    fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'New Recruiter' } });
+    fireEvent.change(screen.getByLabelText('Username'), { target: { value: 'admin' } });
+    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'admin-set' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Create user' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('That username is already in use.');
+    expect(screen.getByLabelText('Full name')).toHaveValue('New Recruiter');
+    expect(screen.getByLabelText('Username')).toHaveValue('admin');
+    expect(screen.getByLabelText('Password')).toHaveValue('admin-set');
+  });
+
   it('rejects blank edited identity before calling the API', async () => {
     mocks.fetchUsers.mockResolvedValue({ users });
     mocks.fetchRetentionAudit.mockResolvedValue({ retention_days: 730, cutoff_at: '2024-10-01T00:00:00Z', candidate_count: 12, stale_candidate_count: 3, resume_bytes: 5242880, action: 'review_only', deletion_enabled: false });

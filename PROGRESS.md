@@ -2062,6 +2062,6 @@ Last verified in this session:
 - Live Admin password reset was verified with a fresh `admin` login after the production deployment check; no other identities or business data were changed.
 - Re-ran the live role-isolation matrix with the current credentials after the reset: 57/57 assertions passed for Admin, HR Lead and HR Executive, including Admin-only user/presence/audit access and Executive restrictions.
 - Re-ran the Oracle backup freshness verifier over SSH: the database dump and resume archive checks passed, and the newest verified backup remains within the 36-hour freshness limit (`/srv/truhyre/backups/20261228T024933Z`).
-- Added Settings regressions for duplicate-username and deletion failures: API errors are surfaced, the edit form remains open, and a rejected deletion does not remove the user from the list. Focused Settings tests passed 10/10; the full frontend suite now passes 29 files/181 tests, with lint and production build passing.
+- Added Settings regressions for duplicate-username, creation, and deletion failures: API errors are surfaced, forms remain open with entered values, and a rejected deletion does not remove the user from the list. Focused Settings tests passed 11/11; the full frontend suite now passes 29 files/182 tests, with lint and production build passing.
 - Added backend coverage for case-insensitive username creation (` ADMIN ` versus existing `admin`); the focused username tests passed 3/3 and the full backend suite now passes 286 tests with the same existing deprecation warning.
 
