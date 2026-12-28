@@ -7,6 +7,10 @@
 - High-severity dependency audit found 0 vulnerabilities.
 - No additional Vercel deployment was attempted after the documented free-plan quota rejection.
 
+## 28 December 2026 — attendance selection accessibility
+
+- Exposed selected team-member and approval-queue states with `aria-pressed` and added regression coverage.
+
 ## 28 December 2026 — attendance review workspace rework
 
 - Reworked the HR Lead attendance workspace into a tighter team roster with clearer selected-member context, completion summary and pending indicators.

@@ -7,6 +7,10 @@
 - `npm audit --audit-level=high`: 0 vulnerabilities.
 - Vercel remains on the prior healthy production bundle while the free daily deployment quota is exhausted.
 
+## 28 December 2026 — attendance accessibility refinement
+
+- HR Lead attendance member and queue selections now expose their active state to assistive technology; focused attendance tests, lint, brand checks and build pass.
+
 ## 28 December 2026 — attendance review UX refinement
 
 - Reworked the HR Lead attendance page's visual hierarchy: team selection, member status and completion now read as one compact workspace, while the approval queue stays beside the month calendar from 1024px upward.
