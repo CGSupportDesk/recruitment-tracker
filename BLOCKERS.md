@@ -41,7 +41,7 @@
 
 - Severity: Resolved for the current production project
 - Status: RESOLVED — verified by Vercel CLI and live bundle hash
-- Evidence: Vercel project `cgs-upport-desk-s-projects/recruitment-tracker` reports Git repository `CGSupportDesk/recruitment-tracker`, production branch `main`, Vite build settings, and production URL `https://truhyre.theclosinggap.net`. The alias is Ready and the current `infra/verify-live-bundle.ps1` check confirms an exact bundle match with `main`.
+- Evidence: Vercel project `cgs-upport-desk-s-projects/recruitment-tracker` reports Git repository `CGSupportDesk/recruitment-tracker`, production branch `main`, Vite build settings, and production URL `https://truhyre.theclosinggap.net`. The alias is Ready and the last promoted baseline matched `main`; the current source commit `57dd0ae` is documented separately under B-007 because its new bundle is queued behind the free-plan quota.
 - Note: a separate browser session was logged into an unrelated Hobby project under `cgadmin24s-projects`; it was not modified. The authoritative project is the CGSupportDesk team project above.
 - Verification date: 24 December 2026.
 
