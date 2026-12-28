@@ -141,12 +141,31 @@ def _is_name_candidate(value: str | None) -> bool:
     return bool(re.fullmatch(r"[A-Za-z][A-Za-z.'-]*(?:\s+[A-Za-z][A-Za-z.'-]*){0,4}", candidate))
 
 
+def _infer_name_from_text(text: str) -> str | None:
+    """Recover only explicit resume/name headers; never guess from prose."""
+    explicit_patterns = (
+        r'(?im)^\s*(?:full\s+name|candidate\s+name|name)\s*[:\-]\s*([^\n|]+)',
+        r'(?im)^\s*(?:resume|curriculum[ \t]+vitae)[ \t]+(?:(?:mr|mrs|ms)\.?[ \t]+)?([A-Za-z][A-Za-z.\'-]*(?:[ \t]+[A-Za-z][A-Za-z.\'-]*){0,4})(?=[ \t]*(?:[,|.]|\d|contact\b|phone\b|email\b|mobile\b|summary\b|objective\b|$))',
+    )
+    for pattern in explicit_patterns:
+        match = re.search(pattern, text)
+        if not match:
+            continue
+        value = re.sub(r'\s+', ' ', match.group(1)).strip(' .:-')
+        value = re.split(r'\s*\.\s*(?:profile|contact|summary|objective)\b|\b(?:contact|phone|email|mobile|location|linkedin|summary|objective)\b', value, maxsplit=1, flags=re.IGNORECASE)[0].strip(' .:-')
+        if _is_name_candidate(value):
+            return value[:255]
+    return None
+
+
 def build_profile(text: str, source_filename: str | None = None) -> ExtractedProfile:
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     email = _first_match(r'([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})', text)
     phone = _first_match(r'(\+?\d[\d\t ().-]{7,}\d)', text)
-    name = lines[0][:255] if lines and _is_name_candidate(lines[0]) else None
+    name_from_first_line = lines[0][:255] if lines and _is_name_candidate(lines[0]) else None
+    name = name_from_first_line or _infer_name_from_text(text)
     inferred_name = False
+    inferred_name_from_text = bool(name and not name_from_first_line)
     if not name:
         name = _infer_name_from_filename(source_filename)
         inferred_name = bool(name)
@@ -158,7 +177,9 @@ def build_profile(text: str, source_filename: str | None = None) -> ExtractedPro
     education = _label_match(r'education|academic background|degree', text) or _section_match(r'education|academic background|degree', lines)
     certifications = _label_match(r'certifications?|certificates|professional certifications', text) or _section_match(r'certifications?|certificates|professional certifications', lines)
     warnings: list[str] = []
-    if inferred_name:
+    if inferred_name_from_text:
+        warnings.append('Full name inferred from an explicit resume text header; HR review is required.')
+    elif inferred_name:
         warnings.append('Full name inferred from resume filename; HR review is required.')
     elif not name:
         warnings.append('Full name could not be confidently identified.')

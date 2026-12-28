@@ -61,6 +61,19 @@ def test_build_profile_extracts_inline_contact_location_and_position():
     assert profile.job_titles == 'Senior Test Engineer'
 
 
+def test_build_profile_recovers_only_explicit_resume_text_headers():
+    labelled = build_profile('Resume\nName: -Monish Choughule\nContact No: 8149426222')
+    resume_header = build_profile('RESUME GANGADHAR R V 67#, Lakshmanmuthy Nagar')
+    cv_header = build_profile('CURRICULUM VITAE MR. Dipak Lallan Chauhan. Profile Summary')
+    ambiguous = build_profile('Professional summary for a strong engineer')
+
+    assert labelled.full_name == 'Monish Choughule'
+    assert resume_header.full_name == 'GANGADHAR R V'
+    assert cv_header.full_name == 'Dipak Lallan Chauhan'
+    assert ambiguous.full_name is None
+    assert any('explicit resume text header' in warning for warning in labelled.warnings)
+
+
 def test_build_profile_extracts_common_section_heading_values():
     profile = build_profile('Jane Doe\nSKILLS\nPython\nFastAPI\nEDUCATION\nB.Tech Computer Science\nEXPERIENCE\n8 years experience')
 
