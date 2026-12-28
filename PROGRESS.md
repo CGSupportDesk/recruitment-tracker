@@ -45,6 +45,7 @@
 - Fixed the Oracle resume preview path so PDF.js receives the protected content URL and bearer token directly, with streaming disabled and byte-range loading enabled; opening a preview no longer downloads the entire PDF up front.
 - Explicit Download remains available and performs a full authenticated download only when requested.
 - Focused resume tests passed 12/12; full frontend tests passed 186/186, lint passed and the production build passed.
+- The code is pushed in `57dd0ae`; one controlled Vercel promotion was rejected by the free-plan daily deployment quota, so the current custom-domain bundle remains the prior release until Vercel permits promotion.
 
 ## 2026-12-29 — live Admin user-management UI smoke
 
