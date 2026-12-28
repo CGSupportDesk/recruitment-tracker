@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — Resume DB label promotion queued
+
+- Commit `2b4f52d` labels the extracted title field `Latest designation` and adds focused regression coverage; local tests/build/lint/brand checks pass.
+- A single controlled Vercel production promotion was rejected before build by the existing free-plan `api-deployments-free-per-day` limit. No billing change or retry loop was used; the last healthy bundle remains live.
+
 ## 28 December 2026 — Resume DB profile-quality verification
 
 - Live first-page resume profiles show extracted names, email, phone and experience where available, with protected PDF preview and HR review controls.
