@@ -124,6 +124,10 @@ The legacy Vercel career upload route was retired with `410 Gone`, and the unuse
 - Affected source files: `180003000001980456_Arun Raj CV Resume.pdf`, `180003000002050948_Nityanand Resume1 (1) (1).docx`, `180003000002223027_Maaz Shaikh sap r1.docx`, `Ajay_Narendra_Kulkarni_new_cv_update[1].pdf`, `cs zaheer basha5.pdf`, `Divya Rajendran.pdf`, `Libin_Sam_CV.pdf`, `R.Vaitheeswari_Resume.docx`, `Ranjith KM QA Resume.pdf`, `REKHA.CV (5)-1.pdf`, `Resume - Akshay Chavan.pdf`, and `ResumeVinayS.pdf`.
 - Next action: obtain clean source copies only if these twelve candidates are required. The valid 5,537-resume import is complete and resumable checkpoint state is stored locally.
 
+### OCR note
+
+The Oracle Always Free runtime does not currently include Tesseract or Python OCR packages. Empty/scanned documents are therefore explicitly marked for HR review instead of being processed through an unverified or resource-heavy OCR installation.
+
 ## B-009 — Resume extraction worker failed while committing JSONB events (resolved)
 
 - Severity: High for smart search and automatic profile generation.

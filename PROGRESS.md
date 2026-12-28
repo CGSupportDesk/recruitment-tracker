@@ -61,6 +61,13 @@
 - Deployed commit `0212425` and reprocessed the 34 remaining invalid-name review records. All jobs completed; five records are now explicitly marked as likely job-description documents.
 - Blank-name count remains 9, with no invented identities. Extractor and worker regression coverage passes 26 targeted tests; the full backend suite passes 242 tests.
 
+## 28 December 2026 — scanned-document fallback clarity
+
+- Verified the Oracle runtime has no OCR engine or Python OCR packages installed; no heavyweight package installation was attempted on the 1 GB Always Free VM.
+- Added a safe extractor warning for empty-text documents: `No text was extracted; this document may be scanned or unreadable and requires HR review.`
+- Deployed commit `b282942` and reprocessed all nine blank-name records. All jobs completed, all nine now carry the scanned/unreadable warning, and no identity was invented.
+- Full backend regression suite passes 243 tests.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.

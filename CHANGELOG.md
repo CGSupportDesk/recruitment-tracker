@@ -10,6 +10,7 @@
 - Added live fail-closed authorization and CORS preflight evidence to the QA record.
 - Recorded public careers role-listing, form-validation, console and security-header verification.
 - Added an HR-review marker for documents with explicit job-description signals.
+- Clarified scanned/unreadable resume warnings and kept OCR optional because the constrained Oracle runtime has no OCR engine installed.
 
 ## 2026-12-28 — Recovered compact filename/contact names
 
