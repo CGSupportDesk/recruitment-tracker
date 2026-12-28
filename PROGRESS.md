@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — attendance navigation promoted
+
+- Vercel deployment `dpl_s7nvQjm9J1AwELYbjBT3AasNxCLn` reached `Ready` and is aliased to `https://truhyre.theclosinggap.net`.
+- `infra/verify-live-bundle.ps1` passed with identical local/live asset and SHA-256 values after commit `840fd30`.
+- Hosted endpoint preflight passed for `api.theclosinggap.net`, `careers.theclosinggap.net` and `truhyre.theclosinggap.net`.
+
 ## 28 December 2026 — attendance review navigation polish
 
 - Added a Today shortcut to the shared attendance header for HR Lead review.
