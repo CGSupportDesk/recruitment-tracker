@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — hosted continuity recheck after login investigation
+
+- Oracle admin login returned HTTP 200; `/ready` reported database, migrations, Redis and resume storage healthy.
+- Hosted continuity passed: internal/careers shells 200, retired Vercel API routes 410, protected candidate search 401, 27 public roles, and both approved CORS preflights 200.
+- The live internal alias still serves the pre-`b121a2f` frontend asset; this is recorded as blocker B-014. No production data or billing settings were changed.
+
 ## 28 December 2026 — self-service 2027 attendance calendar deployed
 
 - Added a month-at-a-time attendance calendar with year/month selectors, current-month default, shared truhyre palette status colors and the complete 2027 public/restricted holiday list.
