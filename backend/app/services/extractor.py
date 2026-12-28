@@ -1,4 +1,5 @@
 import re
+import unicodedata
 import zipfile
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
@@ -154,6 +155,14 @@ def is_displayable_candidate_name(value: str | None) -> bool:
         return False
     candidate = value.strip()
     if not candidate or len(candidate) > 80 or ':' in candidate or '@' in candidate:
+        return False
+    # Do not expose punctuation-only placeholders or invisible Unicode/control
+    # characters left behind by legacy extraction. A real HR-edited name can
+    # still contain spaces, digits or punctuation as long as it has a visible
+    # alphanumeric signal.
+    if not any(character.isalnum() for character in candidate):
+        return False
+    if any(unicodedata.category(character) in {'Cc', 'Cf'} for character in candidate):
         return False
     if any('\ue000' <= character <= '\uf8ff' for character in candidate):
         return False

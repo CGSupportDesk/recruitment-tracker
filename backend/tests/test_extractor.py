@@ -36,6 +36,9 @@ def test_displayable_name_filter_hides_legacy_identity_artifacts_but_keeps_edite
     assert not is_displayable_candidate_name('EXPERIENCE SUMMARY')
     assert not is_displayable_candidate_name('NAME : SMIT DARSHITKUMAR VYAS')
     assert not is_displayable_candidate_name('\ue947Summary')
+    assert not is_displayable_candidate_name('.')
+    assert not is_displayable_candidate_name('\u200b')
+    assert not is_displayable_candidate_name('\u200bSummary')
     assert is_displayable_candidate_name('Candidate 3')
 
 

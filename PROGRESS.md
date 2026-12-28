@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — smart resume identity display hardening
+
+- Read-only production QA found legacy search rows exposing unusable names such as `.` or zero-width text even though the extraction pipeline marked them unreliable.
+- Tightened `is_displayable_candidate_name` to reject punctuation-only and invisible/control-character identities while preserving visible HR-edited values; no database records were mutated.
+- Added regression coverage; focused extraction/API coverage passed 153 tests and the full backend suite passed 263 tests.
+
 ## 28 December 2026 — role dashboard palette semantics cleaned up
 
 - Replaced legacy `sky/violet/amber/teal` metric-tone names in the role dashboard with explicit truhyre brand semantics (`brand/soft/deep/ink`); all rendered values remain shared red-palette tokens.
