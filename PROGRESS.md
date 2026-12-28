@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — shared UI/UX design system pass
+
+- Refined the shared shell, sidebar, mobile navigation, fields, buttons, cards, focus states and semantic accent palette so every module inherits the same premium interaction language.
+- Added controlled complementary accents (sky, teal, amber, violet and rose) while keeping brand red as the primary action colour; strengthened surface borders, control sizing and keyboard focus visibility.
+- Hosted Admin QA: all 13 internal routes opened successfully at 1440px and 390px, with no horizontal overflow and no console/page errors in the route sweep.
+
 ## 28 December 2026 — Oracle storage capacity recheck
 
 - Read-only VM inspection confirms the current Oracle instance still has only a 46.6 GB boot disk split into a 29.5 GB root volume and a 15 GB `/var/oled` volume; no separate resume volume or OCI credential/configuration is present in the workspace.

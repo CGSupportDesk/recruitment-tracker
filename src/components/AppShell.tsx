@@ -87,10 +87,10 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
         <div className="absolute left-[34%] top-20 h-52 w-52 rounded-full bg-brand-100/10 blur-3xl" />
         <div className="absolute bottom-[-5rem] left-[52%] h-64 w-64 rounded-full bg-brand-200/10 blur-3xl" />
       </div>
-      <div className="relative mx-auto flex min-h-screen w-full max-w-[1440px] gap-6 px-4 py-8 sm:px-6 lg:px-10">
-        <aside className="hidden w-[132px] shrink-0 lg:block">
-          <div className="sticky top-8 rounded-2xl border border-white/70 bg-white/95 px-3 py-5 shadow-soft backdrop-blur">
-            <div className="brand-gradient mx-auto mb-5 flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-lg shadow-brand-600/25">
+      <div className="relative mx-auto flex min-h-screen w-full max-w-[1440px] gap-6 px-4 py-7 sm:px-6 lg:px-10 lg:gap-7">
+        <aside className="hidden w-[148px] shrink-0 lg:block">
+          <div className="sticky top-7 rounded-3xl border border-white/80 bg-white/95 px-3 py-5 shadow-soft backdrop-blur">
+            <div className="brand-gradient mx-auto mb-5 flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-lg shadow-brand-600/25">
               <BarChart3 size={18} />
             </div>
             <nav className="space-y-2">
@@ -99,7 +99,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
                   key={item.to}
                   to={item.to}
                   className={({ isActive }) =>
-                    `flex flex-col items-center gap-2 rounded-md px-2 py-4 text-[10px] font-semibold uppercase tracking-[0.08em] transition ${
+                    `flex flex-col items-center gap-2 rounded-xl px-2 py-3.5 text-[10px] font-semibold uppercase tracking-[0.08em] transition ${
                       isActive ? 'brand-gradient text-white shadow-lift' : 'text-brand-500 hover:bg-brand-50 hover:text-brand-700'
                     }`
                   }
@@ -113,7 +113,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
         </aside>
 
         <div className="min-w-0 flex-1">
-          <header className="mb-8 flex flex-col gap-4 text-white md:flex-row md:items-center md:justify-between">
+          <header className="mb-7 flex flex-col gap-4 text-white md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">Recruitment operations</p>
               <div className="mt-2 flex items-center gap-3">
@@ -125,20 +125,20 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
               <form className="relative hidden sm:block" onSubmit={(event) => { event.preventDefault(); const query = globalQuery.trim(); if (query) navigate(`/candidates?search=${encodeURIComponent(query)}`); }}>
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-white/55" size={16} />
                 <input
-                  className="h-10 w-[280px] rounded-md border border-white/10 bg-brand-900/20 pl-9 pr-3 text-sm text-white outline-none placeholder:text-white/55 focus:border-white/30"
+                  className="h-11 w-[300px] rounded-xl border border-white/15 bg-brand-900/20 pl-9 pr-3 text-sm text-white outline-none placeholder:text-white/55 focus:border-white/40 focus:ring-2 focus:ring-white/20"
                   aria-label="Search candidates"
                   placeholder="Search candidates"
                   value={globalQuery}
                   onChange={(event) => setGlobalQuery(event.target.value)}
                 />
               </form>
-              <button className="relative rounded-md p-2.5 text-white/80 hover:bg-white/10" aria-label="Team chat" aria-expanded={showChat} onClick={() => setShowChat((current) => !current)}><MessageSquare size={18} />{chatUnread > 0 && <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-brand-700">{chatUnread > 9 ? '9+' : chatUnread}</span>}</button>
+              <button className="relative rounded-xl p-2.5 text-white/80 transition hover:bg-white/10" aria-label="Team chat" aria-expanded={showChat} onClick={() => setShowChat((current) => !current)}><MessageSquare size={18} />{chatUnread > 0 && <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-brand-700">{chatUnread > 9 ? '9+' : chatUnread}</span>}</button>
               <div className="relative">
-                <button className="relative rounded-md p-2.5 text-white/80 hover:bg-white/10" aria-label="Notifications" aria-expanded={showNotifications} onClick={() => setShowNotifications((current) => !current)}>
+                <button className="relative rounded-xl p-2.5 text-white/80 transition hover:bg-white/10" aria-label="Notifications" aria-expanded={showNotifications} onClick={() => setShowNotifications((current) => !current)}>
                 <Bell size={18} />
                   {notifications.length > 0 && <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-brand-700">{notifications.length > 9 ? '9+' : notifications.length}</span>}
                 </button>
-                {showNotifications && <div className="absolute right-0 z-20 mt-2 w-80 rounded-lg bg-white p-2 text-ink shadow-lift">
+                {showNotifications && <div className="absolute right-0 z-20 mt-2 w-80 rounded-2xl border border-slate-200 bg-white p-2 text-ink shadow-lift">
                   <div className="border-b border-slate-100 px-3 py-2 text-sm font-semibold">Notifications</div>
                   {notificationError ? <div role="alert" className="px-3 py-4 text-sm text-brand-800">{notificationError}</div> : notifications.length ? notifications.map((notification) => <button key={notification.id} className="block w-full rounded-md px-3 py-2 text-left hover:bg-slate-50" onClick={() => { setShowNotifications(false); if (notification.kind === 'chat') setShowChat(true); else navigate(notification.link); }}><div className={`text-sm font-semibold ${notification.severity === 'urgent' ? 'text-brand-700' : 'text-ink'}`}>{notification.title}</div><div className="mt-1 text-xs text-slate-500">{notification.detail}</div></button>) : <div className="px-3 py-4 text-sm text-slate-500">No reminders right now.</div>}
                 </div>}
@@ -149,13 +149,13 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
             </div>
           </header>
 
-          <nav className="mb-5 flex gap-1 overflow-x-auto rounded-2xl border border-white/70 bg-white/95 p-1.5 shadow-soft backdrop-blur lg:hidden" aria-label="Primary navigation">
+          <nav className="mb-5 flex gap-1 overflow-x-auto rounded-2xl border border-white/80 bg-white/95 p-1.5 shadow-soft backdrop-blur lg:hidden" aria-label="Primary navigation">
             {items.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `flex min-w-[72px] shrink-0 flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold ${
+                    `flex min-w-[78px] shrink-0 flex-col items-center gap-1 rounded-xl px-2.5 py-2.5 text-[10px] font-semibold ${
                     isActive ? 'bg-brand-600 text-white' : 'text-brand-600'
                   }`
                 }
