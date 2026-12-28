@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Oracle storage-capacity recheck
+
+- Read-only Oracle inspection confirms the VM still has only a 46.6 GB boot disk: 30 GB root (9.1 GB free) plus 15 GB `/var/oled`; no separate private resume volume is mounted.
+- Current private resume usage is approximately 1.5 GB and `/ready` reports database, migrations, Redis and resume storage healthy.
+- The 50 GB+ resume-storage requirement remains an infrastructure blocker; no paid or destructive storage change was made.
+
 ## 2026-12-29 — Oracle backup freshness recheck
 
 - The verifier must run on the Oracle VM because it checks the remote systemd timer; a local workstation run correctly reported that the timer was absent locally.
