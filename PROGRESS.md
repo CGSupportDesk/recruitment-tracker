@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — frontend promotion quota rechecked
+
+- Verified the current Vercel production alias is Ready but still serves the pre-`1a6c654` bundle; the new Settings accessibility label is present in Git but not yet live.
+- An explicit production promotion was attempted once and rejected before build with Vercel's free-plan `api-deployments-free-per-day` limit. No billing change or retry loop was made; Oracle remains independently deployed and healthy.
+
 ## 28 December 2026 — Settings keyboard-label audit fixed
 
 - Fresh live keyboard/accessibility inspection found four unlabeled screen-reader-only username helpers in Admin Settings, one per managed user password form.

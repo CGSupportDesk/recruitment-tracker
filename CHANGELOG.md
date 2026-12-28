@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Rechecked frontend promotion after the Settings accessibility fix; Vercel rejected the explicit production deploy before build because the free team exceeded its daily deployment limit. The existing Ready alias remains untouched and the source change stays pushed in Git.
 - Fixed the four unlabeled password-form username helpers found during the live Settings keyboard/accessibility audit; added regression coverage and pushed the verified frontend change as `1a6c654`.
 - Fixed the bulk-resume load harness dry-run so it is genuinely offline and credential-free; added regression coverage and kept real upload benchmarking gated to staging.
 - Repeated the post-idle concurrent search benchmark after JSON compression: two 10-request bursts returned 20/20 HTTP 200 with p95 latencies of 368.5 ms and 405.2 ms, passing the 500 ms cold-burst target and resolving the tracked search-latency blocker.

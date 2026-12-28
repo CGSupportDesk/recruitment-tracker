@@ -43,6 +43,7 @@
 - Direct release recheck after the latest QA turn: `npx vercel deploy . --prod -y` was rejected before promotion with `api-deployments-free-per-day` (more than 100 deployments; retry in 24 hours). No paid upgrade or repeated retry loop was used.
 - Current release verification (25 Dec 2026): GitHub commit `62eec97` was accepted by the Vercel integration; deployment `recruitment-tracker-9sz8ea35x-cgs-upport-desk-s-projects.vercel.app` is `Ready / Production (Current)`. The custom internal domain returns HTTP 200. No billing change or upgrade was made. Commercial-eligibility policy review remains the only open item for this blocker.
 - Current recheck (28 Dec 2026): GitHub checks for the later commits `d5b6029`, `eb2e054` and `45cb65f` report `failure` with target `upgradeToPro=build-rate-limit`; the current production alias remains the last verified frontend release and continues to return HTTP 200. No paid upgrade, quota retry loop or billing change was attempted. The Oracle API deployment is independent and remains healthy.
+- Latest frontend promotion attempt (28 Dec 2026): explicit `vercel deploy . --prod --yes --scope cgs-upport-desk-s-projects` for the current repository was rejected before build with `api-deployments-free-per-day` / `Resource is limited - try again in 1 day`. The source accessibility fix is pushed in Git, but the existing Ready alias still serves the prior bundle; no paid upgrade or repeated retry was attempted.
 
 ### B-001 — controlled Oracle source-of-truth cutover incomplete
 
