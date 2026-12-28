@@ -214,6 +214,43 @@ def _infer_name_from_text(text: str) -> str | None:
     return None
 
 
+def _infer_header_job_title(lines: list[str], name: str | None) -> str | None:
+    """Read a role-like header directly below an explicitly detected name.
+
+    This is intentionally narrow: filenames, free-form resume prose and skill
+    lines are not reliable designation evidence. The result is always surfaced
+    with an HR-review warning by ``build_profile``.
+    """
+    if not name:
+        return None
+    name_index = next((index for index, line in enumerate(lines) if line.casefold() == name.casefold()), None)
+    if name_index is None:
+        return None
+    role_terms = re.compile(
+        r'\b(?:developer|engineer|tester|designer|manager|analyst|administrator|architect|'
+        r'consultant|specialist|officer|executive|coordinator|recruiter|accountant|'
+        r'director|lead|scientist|technician|support|sales|marketing|finance|human\s+resources)\b',
+        re.IGNORECASE,
+    )
+    section_heading = re.compile(
+        r'^\s*(?:summary|professional summary|objective|profile|resume|cv|experience|'
+        r'work experience|employment|education|certifications?|skills|technical skills|'
+        r'projects|references|languages|achievements)\s*:?[.]?\s*$',
+        re.IGNORECASE,
+    )
+    for line in lines[name_index + 1:name_index + 7]:
+        value = re.sub(r'\s+', ' ', line).strip(' |,-')
+        if not value or len(value) > 120 or section_heading.match(value):
+            continue
+        if '@' in value or re.search(r'\+?\d[\d ().-]{6,}\d', value) or re.search(r'https?://|linkedin\b', value, re.IGNORECASE):
+            continue
+        if ':' in value or re.search(r'\b(?:email|phone|mobile|contact|location|address|city)\b', value, re.IGNORECASE):
+            continue
+        if role_terms.search(value) and re.fullmatch(r"[A-Za-z0-9&/().,'+\- ]+", value):
+            return value[:255]
+    return None
+
+
 def build_profile(text: str, source_filename: str | None = None) -> ExtractedProfile:
     # PDF/DOCX extraction frequently leaves zero-width format characters at
     # the start of a contact line. They are invisible to HR but prevent the
@@ -234,6 +271,10 @@ def build_profile(text: str, source_filename: str | None = None) -> ExtractedPro
     location = _label_match(r'location|city|current location|address', text) or _inline_label_match(r'location|city|current location|address', text) or _section_match(r'location|city|current location|address', lines)
     skills = _label_match(r'skills|technical skills|core competencies|technologies', text) or _section_match(r'skills|technical skills|core competencies|technologies', lines)
     job_titles = _label_match(r'job titles?|current title|latest designation|designation|role|position', text) or _inline_label_match(r'job titles?|current title|latest designation|designation|role|position', text) or _section_match(r'job titles?|current title|latest designation|designation|role|position', lines)
+    inferred_job_title = False
+    if not job_titles and (name_from_first_line or inferred_name_from_text):
+        job_titles = _infer_header_job_title(lines, name)
+        inferred_job_title = bool(job_titles)
     previous_companies = _label_match(r'companies|previous companies|employers|previous employers', text) or _section_match(r'companies|previous companies|employers|previous employers', lines)
     education = _label_match(r'education|academic background|degree', text) or _section_match(r'education|academic background|degree', lines)
     certifications = _label_match(r'certifications?|certificates|professional certifications', text) or _section_match(r'certifications?|certificates|professional certifications', lines)
@@ -244,6 +285,8 @@ def build_profile(text: str, source_filename: str | None = None) -> ExtractedPro
         warnings.append('Full name inferred from resume filename; HR review is required.')
     elif not name:
         warnings.append('Full name could not be confidently identified.')
+    if inferred_job_title:
+        warnings.append('Latest designation inferred from the resume header; HR review is required.')
     if not email: warnings.append('Email could not be confidently identified.')
     if not phone: warnings.append('Phone number could not be confidently identified.')
     if not text.strip():

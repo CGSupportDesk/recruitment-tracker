@@ -1101,3 +1101,9 @@
 - Live audit covered 5,591 profiles: 5,547 extraction-complete and 1,792 flagged for review. It records missing fields without inventing resume details.
 - Current completeness evidence: 813 locations and 670 latest-designation values are present; missing values remain explicitly reviewable in the HR profile editor.
 
+## 2026-12-28 — Conservative header designation extraction
+
+- Resume parsing now recognizes a role-like line immediately below an explicitly detected name as a possible latest designation.
+- The inferred value is always flagged for HR review; filename fallback, free-form prose and generic skill lines are excluded.
+- Added extractor regression coverage; full backend suite passes 285 tests.
+

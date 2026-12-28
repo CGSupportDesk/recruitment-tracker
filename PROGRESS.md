@@ -1988,3 +1988,9 @@ Last verified in this session:
 - Live result across 5,591 profiles: 5,547 complete, 1,792 review-required; 813 locations and 670 latest designations are currently populated.
 - The audit deliberately reports missing facts rather than guessing them. Controlled reprocessing and HR review remain the correct next path for incomplete profiles.
 
+## 2026-12-28 — Conservative header designation extraction
+
+- Added a narrow parser heuristic for role-like headers directly below an explicitly detected candidate name.
+- It marks inferred designations for HR review and refuses filename-only, prose or generic skill guesses.
+- Verification: extractor tests 26/26 and full backend suite 285 passed with one existing `pytest-asyncio` deprecation warning; `git diff --check` passed.
+

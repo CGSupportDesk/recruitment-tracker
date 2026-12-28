@@ -78,6 +78,20 @@ def test_build_profile_extracts_inline_contact_location_and_position():
     assert profile.job_titles == 'Senior Test Engineer'
 
 
+def test_build_profile_infers_only_a_role_like_header_below_an_explicit_name():
+    profile = build_profile('Jane Doe\nSenior Backend Engineer\njane@example.com\n+91 9999999999\nPython, FastAPI')
+
+    assert profile.job_titles == 'Senior Backend Engineer'
+    assert any('Latest designation inferred' in warning for warning in profile.warnings)
+
+
+def test_build_profile_does_not_infer_a_designation_from_filename_fallback_or_skill_prose():
+    profile = build_profile('Resume\nPython developer\nPython, FastAPI', 'Resume-Jane-Doe.pdf')
+
+    assert profile.job_titles is None
+    assert not any('Latest designation inferred' in warning for warning in profile.warnings)
+
+
 def test_build_profile_recovers_only_explicit_resume_text_headers():
     labelled = build_profile('Resume\nName: -Monish Choughule\nContact No: 8149426222')
     resume_header = build_profile('RESUME GANGADHAR R V 67#, Lakshmanmuthy Nagar')
