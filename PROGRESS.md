@@ -48,6 +48,13 @@
 - Public `/health`, `/ready`, `/api/health` and `/api/careers` returned HTTP 200 as intended.
 - A browser-style CORS preflight from `https://truhyre.theclosinggap.net` returned HTTP 200 with the expected origin, methods and Authorization header allowance.
 
+## 28 December 2026 — careers portal live QA
+
+- Verified `https://careers.theclosinggap.net` after the transient browser challenge completed: 27 open roles render with search and location filtering, and the application form exposes role, full name, email, phone, resume and submit controls.
+- Clicked the empty application form without entering candidate data; browser constraint validation blocked submission and no application-success state appeared.
+- Careers browser console returned zero errors/warnings after the page loaded.
+- Live response headers returned HTTP 200 with HSTS, the intended CSP, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` and `Referrer-Policy: strict-origin-when-cross-origin`.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.
