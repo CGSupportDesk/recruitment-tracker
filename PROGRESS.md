@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — Oracle login guidance deployed
+
+- Ran the guarded Oracle rollout from the clean server checkout; it fast-forwarded to `8a77b84`, restarted the systemd API/worker services and reported local readiness healthy on the first attempt.
+- An isolated nonexistent-user probe returned 401 for attempts 1–10, then HTTP 429 with `Retry-After: 300` and `Retry again in 300 seconds.` on attempt 11. No real account or candidate data was touched.
+
 ## 28 December 2026 — live bundle freshness guard
 
 - Added `infra/verify-live-bundle.ps1`, which compares the local Vite JavaScript asset and SHA-256 with the authoritative `truhyre.theclosinggap.net` bundle.
