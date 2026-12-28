@@ -82,6 +82,16 @@ def test_build_profile_recovers_name_on_line_after_resume_heading():
     assert role_line.full_name is None
 
 
+def test_build_profile_recovers_name_before_explicit_contact_delimiter():
+    phone_delimited = build_profile('PRAGYA KUMARI +91-7084077260|pragya@example.com')
+    mobile_delimited = build_profile('HANUMANNA PUJARI Mobile: +91 9603064237')
+    curriculum_label = build_profile('Curriculum Vitae Name: Mayur Rajendra kankal Highest Qualification: B.E.')
+
+    assert phone_delimited.full_name == 'PRAGYA KUMARI'
+    assert mobile_delimited.full_name == 'HANUMANNA PUJARI'
+    assert curriculum_label.full_name == 'Mayur Rajendra kankal'
+
+
 def test_build_profile_extracts_common_section_heading_values():
     profile = build_profile('Jane Doe\nSKILLS\nPython\nFastAPI\nEDUCATION\nB.Tech Computer Science\nEXPERIENCE\n8 years experience')
 

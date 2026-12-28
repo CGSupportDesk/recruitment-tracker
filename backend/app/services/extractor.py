@@ -147,7 +147,9 @@ def _infer_name_from_text(text: str) -> str | None:
     """Recover only explicit resume/name headers; never guess from prose."""
     explicit_patterns = (
         r'(?im)^\s*(?:full\s+name|candidate\s+name|name)\s*[:\-]\s*([^\n|]+)',
+        r'(?im)^\s*(?:resume|curriculum[ \t]+vitae)[ \t]+(?:full\s+name|candidate\s+name|name)\s*[:\-]\s*([^\n|]+)',
         r'(?im)^\s*(?:resume|curriculum[ \t]+vitae)[ \t]*$\r?\n\s*(?:(?:mr|mrs|ms)\.?[ \t]+)?([^\n|]+)',
+        r'(?im)^\s*([A-Za-z][A-Za-z.\'-]*(?:[ \t]+[A-Za-z][A-Za-z.\'-]*){1,4})[ \t]+(?=(?:mobile|phone|email|e-mail|contact\b|\+?\d))',
         r'(?im)^\s*(?:resume|curriculum[ \t]+vitae)[ \t]+(?:(?:mr|mrs|ms)\.?[ \t]+)?([A-Za-z][A-Za-z.\'-]*(?:[ \t]+[A-Za-z][A-Za-z.\'-]*){0,4})(?=[ \t]*(?:[,|.]|\d|contact\b|phone\b|email\b|mobile\b|summary\b|objective\b|$))',
     )
     for pattern in explicit_patterns:
@@ -155,7 +157,8 @@ def _infer_name_from_text(text: str) -> str | None:
         if not match:
             continue
         value = re.sub(r'\s+', ' ', match.group(1)).strip(' .:-')
-        value = re.split(r'\s*\.\s*(?:profile|contact|summary|objective)\b|\b(?:contact|phone|email|mobile|location|linkedin|summary|objective)\b', value, maxsplit=1, flags=re.IGNORECASE)[0].strip(' .:-')
+        value = re.split(r'\s*\.\s*(?:profile|contact|summary|objective)\b|\b(?:contact|phone|email|mobile|location|linkedin|summary|objective|highest\s+qualification|qualification)\b', value, maxsplit=1, flags=re.IGNORECASE)[0].strip(' .:-')
+        value = re.sub(r'^(?:resume|curriculum\s+vitae)\s+', '', value, flags=re.IGNORECASE).strip(' .:-')
         if _is_name_candidate(value):
             return value[:255]
     return None
