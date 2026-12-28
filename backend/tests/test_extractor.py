@@ -1,4 +1,4 @@
-from backend.app.services.extractor import build_profile
+from backend.app.services.extractor import build_profile, is_displayable_candidate_name
 
 
 def test_build_profile_extracts_obvious_contact_fields_without_inventing_unknowns():
@@ -29,6 +29,14 @@ def test_build_profile_does_not_use_contact_data_or_section_headings_as_names():
     assert heading_first.full_name is None
     assert any('Full name' in warning for warning in phone_first.warnings)
     assert any('Full name' in warning for warning in heading_first.warnings)
+
+
+def test_displayable_name_filter_hides_legacy_identity_artifacts_but_keeps_edited_values():
+    assert not is_displayable_candidate_name('+91-9567996744')
+    assert not is_displayable_candidate_name('EXPERIENCE SUMMARY')
+    assert not is_displayable_candidate_name('NAME : SMIT DARSHITKUMAR VYAS')
+    assert not is_displayable_candidate_name('\ue947Summary')
+    assert is_displayable_candidate_name('Candidate 3')
 
 
 def test_build_profile_extracts_explicitly_labeled_structured_fields():

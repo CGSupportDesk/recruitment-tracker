@@ -39,6 +39,7 @@ from .services.storage import ALLOWED_EXTENSIONS, remove_saved_resume, save_resu
 from .services.presence import effective_presence_status, elapsed_active_seconds
 from .services.passwords import hash_password, needs_rehash, verify_password
 from .services.groq import assist_with_groq, local_assist
+from .services.extractor import is_displayable_candidate_name
 from .worker import process_resume
 
 
@@ -166,6 +167,8 @@ async def enqueue_resume_processing(db: AsyncSession, candidate: Candidate, stor
 
 def profile_response(candidate: Candidate) -> CandidateProfileResponse:
     response = CandidateProfileResponse.model_validate(candidate)
+    if not is_displayable_candidate_name(response.full_name):
+        response.full_name = None
     resume = candidate.resumes[0] if candidate.resumes else None
     response.resume_id = resume.id if resume else None
     response.resume_filename = resume.original_filename if resume else None
@@ -253,7 +256,7 @@ def serialize_application(application: Application, candidate: Candidate, role: 
     return {
         'id': application.id,
         'candidate_id': candidate.id,
-        'candidate_name': candidate.full_name,
+        'candidate_name': candidate.full_name if is_displayable_candidate_name(candidate.full_name) else None,
         'candidate_email': candidate.email,
         'candidate_phone': candidate.phone,
         'role_id': application.role_id,

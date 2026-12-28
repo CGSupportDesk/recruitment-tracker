@@ -142,6 +142,32 @@ def _is_name_candidate(value: str | None) -> bool:
     return bool(re.fullmatch(r"[A-Za-z][A-Za-z.'-]*(?:\s+[A-Za-z][A-Za-z.'-]*){0,4}", candidate))
 
 
+def is_displayable_candidate_name(value: str | None) -> bool:
+    """Keep obvious legacy extraction artifacts out of API/UI identity fields.
+
+    This is intentionally less strict than ``_is_name_candidate`` so an HR
+    edited value such as ``Candidate 3`` is not hidden, while phone-only
+    values, headings, labels and private-use icon glyphs are never presented
+    as a person's name.
+    """
+    if not value:
+        return False
+    candidate = value.strip()
+    if not candidate or len(candidate) > 80 or ':' in candidate or '@' in candidate:
+        return False
+    if any('\ue000' <= character <= '\uf8ff' for character in candidate):
+        return False
+    if re.fullmatch(r'[+().\s-]*\d[+().\s\d-]*', candidate):
+        return False
+    return not bool(re.fullmatch(
+        r'(?:summary|professional summary|experience summary|objective|profile|resume|cv|curriculum vitae|'
+        r'work experience|employment|education|certifications?|skills|technical skills|projects|references|'
+        r'languages|achievements)',
+        candidate,
+        re.IGNORECASE,
+    ))
+
+
 def _infer_name_from_text(text: str) -> str | None:
     """Recover only explicit resume/name headers; never guess from prose."""
     explicit_patterns = (

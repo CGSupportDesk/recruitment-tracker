@@ -16,7 +16,8 @@ from fastapi.testclient import TestClient
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.db import get_db
-from backend.app.main import app
+from backend.app.main import app, profile_response
+from backend.app.models import Candidate
 from backend.app.services.rate_limit import public_career_rate_limit, staff_login_rate_limit
 
 
@@ -41,6 +42,21 @@ def token(role: str) -> str:
         'test-secret-with-at-least-32-characters',
         algorithm='HS256',
     )
+
+
+def test_profile_response_hides_legacy_identity_artifact():
+    candidate = Candidate(
+        id=UUID('00000000-0000-0000-0000-000000000099'),
+        full_name='+91-9567996744',
+        extraction_status='complete',
+        extraction_review_required=False,
+        created_at=datetime.now(timezone.utc),
+    )
+    candidate.resumes = []
+
+    response = profile_response(candidate)
+
+    assert response.full_name is None
 
 
 def test_health_is_public_and_identifies_oracle_service():

@@ -209,6 +209,31 @@ def test_worker_clears_legacy_icon_name_when_extraction_has_no_reliable_name(mon
     assert 'Stored candidate name was not reliable and was cleared for HR review.' in candidate.extraction_warnings
 
 
+def test_worker_clears_phone_only_legacy_name_when_extraction_has_no_reliable_name(monkeypatch, tmp_path):
+    candidate = Candidate()
+    candidate.id = UUID('00000000-0000-0000-0000-000000000007')
+    candidate.full_name = '+91-9567996744'
+    session = SuccessfulSession(candidate)
+    (tmp_path / 'candidate').mkdir()
+    (tmp_path / 'candidate' / 'original.pdf').write_bytes(b'placeholder')
+    profile = ExtractedProfile(
+        full_name=None, email=None, phone='+91-9567996744', location=None, skills=None,
+        experience_years=None, job_titles=None, previous_companies=None, education=None,
+        certifications=None, keywords=None, extracted_text='phone only', warnings=[],
+    )
+
+    monkeypatch.setattr(worker, 'session_factory', FakeSessionFactory(session))
+    monkeypatch.setattr(worker, 'get_settings', lambda: SimpleNamespace(resume_storage_root=str(tmp_path)))
+    monkeypatch.setattr(worker, 'extract_text', lambda _path: 'phone only')
+    monkeypatch.setattr(worker, 'build_profile', lambda _text, _filename=None: profile)
+
+    asyncio.run(worker._process_resume(candidate.id, 'candidate/original.pdf'))
+
+    assert candidate.full_name is None
+    assert candidate.extraction_review_required is True
+    assert 'Stored candidate name was not reliable and was cleared for HR review.' in candidate.extraction_warnings
+
+
 def test_worker_rejects_resume_storage_path_traversal(monkeypatch):
     candidate = Candidate()
     candidate.id = UUID('00000000-0000-0000-0000-000000000003')
