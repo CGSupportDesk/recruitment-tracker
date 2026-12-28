@@ -83,7 +83,7 @@ The backup script canonicalizes and rejects broad system paths for `BACKUP_ROOT`
 
 ### Optional OCI Object Storage off-host copy
 
-`infra/upload-backup-oci.sh` copies one already-verified backup directory to an existing private OCI Object Storage bucket. It refuses non-private buckets, rejects unsafe object prefixes, never creates or deletes buckets/objects, enforces a hard 20 GiB projected-usage ceiling (`OCI_MAX_BYTES`, which may only be lowered), and requires `OFFSITE_BACKUP_CONFIRM=APPROVED_OFFSITE_BACKUP` for a real upload. Use `--dry-run` first:
+`infra/upload-backup-oci.sh` copies one already-verified backup directory to an existing private OCI Object Storage bucket. It refuses non-private buckets, rejects unsafe object prefixes, never creates or deletes buckets/objects, counts all existing objects in the target bucket and enforces a hard 20 GiB projected-usage ceiling (`OCI_MAX_BYTES`, which may only be lowered), and requires `OFFSITE_BACKUP_CONFIRM=APPROVED_OFFSITE_BACKUP` for a real upload. Use `--dry-run` first:
 
 ```bash
 OCI_NAMESPACE='...' OCI_BUCKET='truhyre-backups' \

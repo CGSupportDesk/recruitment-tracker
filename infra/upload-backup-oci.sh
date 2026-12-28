@@ -80,7 +80,6 @@ BACKUP_BYTES="$(stat --printf='%s\n' "${BACKUP_DIR}/database.dump" "${BACKUP_DIR
 OBJECT_JSON="$(oci os object list \
   --namespace-name "${OCI_NAMESPACE}" \
   --bucket-name "${OCI_BUCKET}" \
-  --prefix "${OCI_PREFIX%/}/" \
   --all \
   --fields name,size \
   "${AUTH_ARGS[@]}" \
