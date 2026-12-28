@@ -39,6 +39,11 @@
 - The custom domain serves `assets/index-kemr035o.js`, with an exact SHA-256 match to the local build; live bundle markers confirm the branded loading state and ranged PDF preview implementation.
 - Hosted continuity passed after promotion: internal/careers shells, Oracle readiness and public roles returned 200, legacy API routes remained retired, protected search remained 401 without credentials, and both approved CORS origins passed.
 
+## 2026-12-29 — post-promotion role regression
+
+- The exact live bundle verifier passed again after promotion.
+- The live role-isolation matrix passed 57/57 assertions for Admin, HR Lead and HR Executive, including all expected restricted 403 responses; no production records were mutated.
+
 ## 2026-12-29 — dependency and secret security recheck
 
 - `npm audit --omit=dev` reported 0 vulnerabilities.
