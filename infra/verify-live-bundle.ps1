@@ -45,8 +45,11 @@ $remoteHash = Get-Sha256 $remoteBytes
 Write-Host "Local:  $localAsset ($localHash)"
 Write-Host "Live:   $remoteAsset ($remoteHash)"
 
-if ($localAsset -ne $remoteAsset -or $localHash -ne $remoteHash) {
-    throw 'Live bundle does not match the current local production build.'
+if ($localHash -ne $remoteHash) {
+    throw 'Live bundle content does not match the current local production build.'
 }
 
+if ($localAsset -ne $remoteAsset) {
+    Write-Host 'Vercel renamed the hashed asset; content hash matches.' -ForegroundColor DarkYellow
+}
 Write-Host 'Live bundle verification passed.' -ForegroundColor Green
