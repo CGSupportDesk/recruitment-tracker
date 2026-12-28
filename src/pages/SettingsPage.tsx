@@ -265,6 +265,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
             <label>
               <span className="label">Full name</span>
               <input
+                aria-label="New user full name"
                 className="field mt-1"
                 autoComplete="name"
                 value={form.full_name}
@@ -277,6 +278,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
             <label>
               <span className="label">Username</span>
               <input
+                aria-label="New user username"
                 className="field mt-1"
                 name="username"
                 autoComplete="username"
@@ -290,6 +292,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
             <label>
               <span className="label">Password</span>
               <input
+                aria-label="New user password"
                 className="field mt-1"
                 name="password"
                 type="password"

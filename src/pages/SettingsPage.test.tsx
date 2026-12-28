@@ -115,6 +115,9 @@ describe('SettingsPage admin controls', () => {
     mocks.createUser.mockResolvedValue({ user: { id: 'lead-1', username: 'new.lead', full_name: 'New Lead', role: 'hr_lead' } });
     render(<SettingsPage profile={admin} onLogout={vi.fn()} />);
 
+    expect(screen.getByRole('textbox', { name: 'New user full name' })).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'New user username' })).toBeInTheDocument();
+    expect(screen.getByLabelText('New user password')).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Full name'), { target: { value: '  New Lead  ' } });
     fireEvent.change(screen.getByLabelText('Username'), { target: { value: '  new.lead  ' } });
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: '  admin-chosen  ' } });
