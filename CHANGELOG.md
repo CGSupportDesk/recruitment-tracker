@@ -1085,6 +1085,11 @@
 - Plain-text warnings remain backward-compatible, so existing manual-review records are preserved.
 - Added API regression coverage; the full backend suite passes 283 tests.
 
+## 2026-12-29 — Admin credential reset
+
+- Reset the live `admin` account through the protected admin user-management endpoint as requested.
+- Verified the new credential with a fresh login against the Oracle API; the password itself is intentionally not stored in the repository.
+
 ## 2026-12-28 — Remove retired navigation artifact
 
 - Removed the unused standalone Communications icon mapping from the application shell; contact notes remain embedded in candidate and client details.

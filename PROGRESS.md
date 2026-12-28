@@ -1969,6 +1969,11 @@ Last verified in this session:
 - Removed the unused standalone Communications icon mapping so the shell matches the merged candidate/client notes workflow.
 - Verification: AppShell focused suite 9/9, ESLint, production build and `git diff --check` passed.
 
+## 2026-12-29 — Admin credential reset
+
+- Live Oracle admin password was reset through the authenticated admin user-management flow.
+- Fresh login verification passed for the `admin` account; no user, resume, or schema data was changed.
+
 ## 2026-12-28 — Resume warning release verified live
 
 - Vercel automatically promoted the Git-connected frontend release; exact local/live bundle verification passed for `assets/index-BWRA1q8r.js`.
