@@ -4,6 +4,7 @@
 
 - Added a safe client-side retry hint for server-throttled login responses using the existing `Retry-After` header; no rate-limit weakening or credential change was made.
 - Added LoginPage coverage and verified 148 frontend tests, lint and production build.
+- The source is pushed as `3fbed69`; Vercel's free-plan daily deployment quota rejected the explicit promotion before build, so the current live alias remains the prior bundle until the quota window recovers.
 
 ## 28 December 2026 — authentication throttle audit
 
