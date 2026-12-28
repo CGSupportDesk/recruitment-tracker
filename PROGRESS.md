@@ -12,6 +12,8 @@
 
 - Authenticated HR Executive production QA: `kris` saw only executive navigation, opened `/attendance`, loaded the personal monthly calendar and existing pending record, used Today to select the current date, saw all five status choices with accessible pressed state, and selecting Leave changed the remark label to required with the leave-specific prompt. No submission was made; browser console remained clean.
 
+- Authenticated Admin route sweep: opened Dashboard, My Day, Work Hub, Candidates, Communications, Resume DB, Submissions, Roles, Clients, Placements, Attendance, Reports and Settings in the production browser session. Settings rendered user management, retention audit, team availability and deployment status; the sweep ended on the expected Settings route with zero console errors or warnings and no production mutations.
+
 ## 28 December 2026 — login rate-limit false lockout fixed
 
 - Successful staff logins no longer consume a shared source-IP quota.
