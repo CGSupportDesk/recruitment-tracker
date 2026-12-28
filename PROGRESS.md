@@ -2335,4 +2335,7 @@ Last verified in this session:
 - Fresh read-only live search benchmark returned 20/20 HTTP 200 responses with p50 1,205.1 ms and p95 2,223.2 ms. This confirms the API remains correct while the public edge/cold-concurrency latency variance remains tracked under B-010.
 - GitHub CI and hosted-smoke workflows for commit `ea9e0ce` both completed successfully. This confirms the pushed source passed the repository test/build gates and hosted continuity workflow.
 - The follow-up hosted-smoke run for docs-only commit `663f71d` failed in its hosted verification step while GitHub CI passed. An immediate local `verify-hosted-continuity.ps1 -CheckOracle` recheck passed every boundary (including Oracle readiness, 27 careers roles, CORS and retired routes), so no application regression is indicated; the transient runner/edge result remains visible rather than suppressed.
+- Current-state recheck: live bundle parity passed (Vercel renamed the asset but its content hash matches local), hosted continuity with Oracle passed, and `admin / 1234` login returned HTTP 200.
+- Full current regression recheck passed: 29 frontend test files / 189 tests and 286 backend tests. The only output is deliberate ErrorBoundary failure-path logging and the existing pytest-asyncio deprecation warning.
+- GitHub Actions for commit `d6d3d09b22a3d1d83a076a723adc9514c88273ee` completed successfully for both `truhyre-ci` and `truhyre-hosted-smoke` (runs 846 and 200).
 
