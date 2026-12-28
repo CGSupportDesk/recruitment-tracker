@@ -5,11 +5,11 @@ import { AttendancePage } from './AttendancePage';
 const api = vi.hoisted(() => ({ fetchSelfAttendance: vi.fn(), saveSelfAttendance: vi.fn(), fetchAttendanceReview: vi.fn(), approveAttendanceBatch: vi.fn() }));
 vi.mock('../lib/apiClient', () => api);
 describe('Attendance calendar workflow', () => {
-  afterEach(() => { cleanup(); vi.clearAllMocks(); });
+  afterEach(() => { cleanup(); vi.clearAllMocks(); vi.useRealTimers(); });
   it('loads an executive month calendar and requires leave remarks', async () => {
     api.fetchSelfAttendance.mockResolvedValue({ attendance: [] });
     render(<AttendancePage role="hr_executive" />);
-    expect(await screen.findByText('My attendance')).toBeInTheDocument();
+    expect(screen.getByText('My attendance')).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole('button', { name: /unmarked/i })[0]);
     fireEvent.change(screen.getByLabelText('My attendance status'), { target: { value: 'Leave' } });
     fireEvent.click(screen.getByRole('button', { name: 'Submit for approval' }));
@@ -23,6 +23,18 @@ describe('Attendance calendar workflow', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Submit for approval' }));
     await waitFor(() => expect(api.saveSelfAttendance).toHaveBeenCalled());
     expect(await screen.findByText('Attendance submitted for HR Lead approval.')).toBeInTheDocument();
+  });
+  it('Today restores the current-date record after browsing another month', async () => {
+    vi.useFakeTimers(); vi.setSystemTime(new Date(2026, 11, 28));
+    api.fetchSelfAttendance.mockImplementation(async (year: number, month: number) => ({ attendance: year === 2026 && month === 12 ? [{ user_id: 'e1', attendance_date: '2026-12-28', status: 'Leave', remark: 'Family leave', approval_status: 'pending', approval_remark: null }] : [] }));
+    render(<AttendancePage role="hr_executive" />);
+    expect(screen.getByText('My attendance')).toBeInTheDocument();
+    await vi.runAllTimersAsync();
+    expect(screen.getByRole('button', { name: /2026-12-28.*Leave/ })).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Attendance year'), { target: { value: '2027' } });
+    fireEvent.change(screen.getByLabelText('Attendance month'), { target: { value: '1' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Today' }));
+    expect(screen.getByLabelText('My attendance status')).toHaveValue('Leave');
   });
   it('shows review actions to HR Lead and approves a pending record', async () => {
     const row = { user_id: 'e1', attendance_date: '2027-01-02', status: 'Present', remark: null, approval_status: 'pending', approval_remark: null };
