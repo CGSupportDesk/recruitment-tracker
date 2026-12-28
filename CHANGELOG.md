@@ -1090,3 +1090,8 @@
 - Removed the unused standalone Communications icon mapping from the application shell; contact notes remain embedded in candidate and client details.
 - Verified the shell/navigation focused suite (9 tests), lint and production build.
 
+## 2026-12-28 — Assigned-record scope verifier
+
+- Added `infra/verify-assigned-scope.ps1`, a read-only live check that compares HR Executive applications, tasks, roles, clients, submissions and placements against the authenticated assignment context.
+- Live verification for `kris` passed with zero out-of-scope records across all seven surfaces.
+

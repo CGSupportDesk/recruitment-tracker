@@ -1976,3 +1976,9 @@ Last verified in this session:
 - Authenticated live resume search now returns `null` for empty warning arrays, while the resume UI shows no empty warning labels.
 - Hosted continuity preflight passed after both promotions: internal and careers shells 200, retired legacy routes 410, Oracle provider/readiness 200, 27 public roles and both approved CORS origins.
 
+## 2026-12-28 — Assigned-record scope verifier
+
+- Added a reusable read-only verifier for HR Executive assigned-record isolation across candidates, applications, tasks, roles, clients, submissions and placements.
+- Live result for `kris`: candidates=0, applications=0, tasks=0, roles=0, clients=0, submissions=0, placements=0; no out-of-scope records detected.
+- This strengthens the existing role-isolation matrix without creating or changing production data; broader mutation and populated-assignment testing remains tracked separately.
+
