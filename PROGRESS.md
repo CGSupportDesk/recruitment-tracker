@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-28 — Recovered explicit single-name resume filenames
+
+- Improved the cautious extractor to recover names from clear filename prefixes such as `ResumeAneeshmohan.pdf` and `ResumeMOHAMMEDNIYAS.pdf`, while keeping the profiles marked for HR review and continuing to reject generic filenames.
+- Deployed the extractor to Oracle at commit `686d5a2`; targeted 41 review-required resumes and queued all 41 successfully.
+- Live verification after the worker drained: 0 queued/processing, 5,537 complete, 1,001 review-required and 61 profiles still without a reliable name signal.
+
 ## 2026-12-25 — Unified truhyre visual language and drained resume queue
 
 - Added shared brand gradient, brand surface gradient and brand icon tile tokens, then applied them to the shell, primary dashboard metrics and Daily HR Command Centre so icons and gradients stay inside the truhyre red/ink palette.
