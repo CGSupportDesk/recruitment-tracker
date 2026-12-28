@@ -1372,6 +1372,7 @@ Last verified in this session:
 
 ## Latest production verification
 
+- Hardened the hosted continuity verifier with bounded retries for transient Oracle cold-start/network timeouts. The first recheck after the change passed all checks: internal and careers shells 200, retired Vercel API routes 410, protected Oracle search 401, Oracle provider/readiness/careers 200, 27 public roles, and both CORS preflights 200 with the expected origins.
 - Read-only Oracle operations recheck: the daily `truhyre-backup.timer` is enabled and active; the newest verified backup `/srv/truhyre/backups/20261228T024933Z` passed checksum, PostgreSQL dump readability and resume-archive safety checks and is within the 36-hour freshness window. The Oracle root volume has approximately 9.1 GB free (70% used), while local backups consume approximately 9.1 GB and private resume storage approximately 1.5 GB. No data or infrastructure was changed. Off-host backup remains the only disaster-recovery gap.
 
 - Regression verification on the current main branch: frontend Vitest 24 files/109 tests passed, ESLint passed, the TypeScript/Vite production build passed, and the backend suite passed 205 tests with one existing pytest-asyncio deprecation warning. Live HEAD/health checks also returned HTTP 200 for the internal app, careers portal and internal health endpoint. Oracle SSH still times out during banner exchange, so no guest deployment or cutover mutation was attempted.

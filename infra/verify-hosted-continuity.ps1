@@ -2,6 +2,7 @@ param(
   [string]$InternalHost = 'truhyre.theclosinggap.net',
   [string]$CareersHost = 'careers.theclosinggap.net',
   [string]$OracleHost = 'api.theclosinggap.net',
+  [int]$RetryCount = 2,
   [switch]$CheckOracle
 )
 
@@ -12,17 +13,24 @@ function Get-Http([string]$Name, [string]$Uri, [int[]]$ExpectedStatus) {
   $client = New-Object System.Net.Http.HttpClient
   $client.Timeout = [TimeSpan]::FromSeconds(20)
   try {
-    $response = $client.GetAsync($Uri).GetAwaiter().GetResult()
-    $content = $response.Content.ReadAsStringAsync().GetAwaiter().GetResult()
-    $statusCode = [int]$response.StatusCode
-    Write-Host "HTTP $statusCode $Uri"
-    if ($ExpectedStatus -notcontains $statusCode) {
-      $failures.Add("$Name returned HTTP $statusCode; expected $($ExpectedStatus -join ', ')")
+    for ($attempt = 0; $attempt -le $RetryCount; $attempt++) {
+      try {
+        $response = $client.GetAsync($Uri).GetAwaiter().GetResult()
+        $content = $response.Content.ReadAsStringAsync().GetAwaiter().GetResult()
+        $statusCode = [int]$response.StatusCode
+        Write-Host "HTTP $statusCode $Uri (attempt $($attempt + 1))"
+        if ($ExpectedStatus -notcontains $statusCode) {
+          $failures.Add("$Name returned HTTP $statusCode; expected $($ExpectedStatus -join ', ')")
+        }
+        return [pscustomobject]@{ StatusCode = $statusCode; Content = $content }
+      } catch {
+        if ($attempt -ge $RetryCount) {
+          $failures.Add("$Name failed after $($attempt + 1) attempts: $($_.Exception.Message)")
+          return $null
+        }
+        Start-Sleep -Seconds ([Math]::Min(5, [Math]::Max(1, $attempt + 1)))
+      }
     }
-    return [pscustomobject]@{ StatusCode = $statusCode; Content = $content }
-  } catch {
-    $failures.Add("$Name failed: $($_.Exception.Message)")
-    return $null
   } finally {
     $client.Dispose()
   }
@@ -41,25 +49,35 @@ function Require-Dns([string]$Name) {
 function Test-CorsPreflight([string]$Name, [string]$Uri, [string]$Origin) {
   $client = New-Object System.Net.Http.HttpClient
   $client.Timeout = [TimeSpan]::FromSeconds(20)
-  $request = New-Object System.Net.Http.HttpRequestMessage([System.Net.Http.HttpMethod]::Options, $Uri)
   try {
-    $request.Headers.Add('Origin', $Origin)
-    $request.Headers.Add('Access-Control-Request-Method', 'GET')
-    $request.Headers.Add('Access-Control-Request-Headers', 'Authorization,Content-Type')
-    $response = $client.SendAsync($request).GetAwaiter().GetResult()
-    $statusCode = [int]$response.StatusCode
-    $allowOrigin = $response.Headers.GetValues('Access-Control-Allow-Origin') -join ','
-    Write-Host "CORS $statusCode $Origin -> $Uri (allow-origin: $allowOrigin)"
-    if ($statusCode -ne 200) {
-      $failures.Add("$Name returned HTTP $statusCode; expected 200")
+    for ($attempt = 0; $attempt -le $RetryCount; $attempt++) {
+      $request = New-Object System.Net.Http.HttpRequestMessage([System.Net.Http.HttpMethod]::Options, $Uri)
+      try {
+        $request.Headers.Add('Origin', $Origin)
+        $request.Headers.Add('Access-Control-Request-Method', 'GET')
+        $request.Headers.Add('Access-Control-Request-Headers', 'Authorization,Content-Type')
+        $response = $client.SendAsync($request).GetAwaiter().GetResult()
+        $statusCode = [int]$response.StatusCode
+        $allowOrigin = $response.Headers.GetValues('Access-Control-Allow-Origin') -join ','
+        Write-Host "CORS $statusCode $Origin -> $Uri (allow-origin: $allowOrigin; attempt $($attempt + 1))"
+        if ($statusCode -ne 200) {
+          $failures.Add("$Name returned HTTP $statusCode; expected 200")
+        }
+        if ($allowOrigin -ne $Origin) {
+          $failures.Add("$Name returned Access-Control-Allow-Origin '$allowOrigin'; expected '$Origin'")
+        }
+        return
+      } catch {
+        if ($attempt -ge $RetryCount) {
+          $failures.Add("$Name failed after $($attempt + 1) attempts: $($_.Exception.Message)")
+          return
+        }
+        Start-Sleep -Seconds ([Math]::Min(5, [Math]::Max(1, $attempt + 1)))
+      } finally {
+        $request.Dispose()
+      }
     }
-    if ($allowOrigin -ne $Origin) {
-      $failures.Add("$Name returned Access-Control-Allow-Origin '$allowOrigin'; expected '$Origin'")
-    }
-  } catch {
-    $failures.Add("$Name failed: $($_.Exception.Message)")
   } finally {
-    $request.Dispose()
     $client.Dispose()
   }
 }
