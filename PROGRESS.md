@@ -2060,4 +2060,5 @@ Last verified in this session:
 - Full frontend regression passed: 29 test files and 179 tests. The expected ErrorBoundary failure logs are emitted only by its deliberate failure-path tests; the suite exited successfully.
 - Full backend regression passed: 285 tests, with one existing `pytest-asyncio` deprecation warning.
 - Live Admin password reset was verified with a fresh `admin` login after the production deployment check; no other identities or business data were changed.
+- Re-ran the live role-isolation matrix with the current credentials after the reset: 57/57 assertions passed for Admin, HR Lead and HR Executive, including Admin-only user/presence/audit access and Executive restrictions.
 
