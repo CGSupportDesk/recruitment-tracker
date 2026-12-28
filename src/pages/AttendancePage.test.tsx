@@ -89,6 +89,15 @@ describe('Attendance calendar workflow', () => {
     expect(screen.getByText('Family leave')).toBeInTheDocument();
   });
 
+  it('lets HR Lead approve directly from the queue without opening the calendar first', async () => {
+    const row = { user_id: 'e1', attendance_date: '2027-01-02', status: 'Present', remark: null, approval_status: 'pending', approval_remark: null };
+    api.fetchAttendanceReview.mockResolvedValue({ members: [{ user_id: 'e1', full_name: 'Executive One', username: 'exec1', role: 'hr_executive' }], attendance: [row] }); api.approveAttendanceBatch.mockResolvedValue({ saved: 1 });
+    render(<AttendancePage role="hr_lead" />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Approve this submission for Executive One' }));
+    await waitFor(() => expect(api.approveAttendanceBatch).toHaveBeenCalledWith([{ user_id: 'e1', attendance_date: '2027-01-02', approval_status: 'approved', approval_remark: null }]));
+  });
+
   it('lets HR Lead switch members from quick cards and exposes approval state on calendar cells', async () => {
     const rows = [
       { user_id: 'e1', attendance_date: '2027-01-02', status: 'Present', remark: null, approval_status: 'approved', approval_remark: null },

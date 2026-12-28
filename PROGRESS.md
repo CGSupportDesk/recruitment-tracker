@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — attendance review quick actions
+
+- HR Leads can now approve or return a pending executive attendance submission directly from the queue, without opening the calendar first.
+- The detailed selected-submission review remains available for remarks and context; focused attendance coverage is now 14 tests.
+
 ## 28 December 2026 — Oracle backup freshness recheck
 
 - Database and resume backup archives both verified successfully at `/srv/truhyre/backups/20261228T024933Z` and remain within the 36-hour freshness limit.

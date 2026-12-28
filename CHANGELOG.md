@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Improved the HR Lead attendance queue with direct approve/return actions, reducing the common review flow to one click while retaining the detailed calendar review.
+
 ## 28 December 2026 — login cooldown UX
 
 - Added a visible login retry countdown after a throttled attempt and prevented repeated submissions until the cooldown expires.
