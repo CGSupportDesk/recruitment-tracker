@@ -10,7 +10,7 @@ from sqlalchemy import or_, select
 from .config import get_settings
 from .db import session_factory
 from .models import Candidate, CandidateEvent, Resume
-from .services.extractor import _is_name_candidate, build_profile, extract_text, is_displayable_candidate_name
+from .services.extractor import _is_name_candidate, build_profile, extract_text, is_displayable_candidate_name, is_plausible_phone
 
 logger = logging.getLogger(__name__)
 
@@ -85,6 +85,8 @@ async def _process_resume(candidate_id: UUID, storage_key: str) -> None:
                 candidate.full_name = extracted_name
             candidate.email = candidate.email or profile.email
             candidate.email_normalized = (candidate.email or '').strip().lower() or None
+            if not is_plausible_phone(candidate.phone):
+                candidate.phone = None
             candidate.phone = candidate.phone or profile.phone
             candidate.phone_normalized = ''.join(char for char in (candidate.phone or '') if char.isdigit()) or None
             duplicate_filters = []

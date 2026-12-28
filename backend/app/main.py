@@ -40,7 +40,7 @@ from .services.storage import ALLOWED_EXTENSIONS, ResumeStorageCapacityError, re
 from .services.presence import effective_presence_status, elapsed_active_seconds
 from .services.passwords import hash_password, needs_rehash, verify_password
 from .services.groq import assist_with_groq, local_assist
-from .services.extractor import is_displayable_candidate_name
+from .services.extractor import is_displayable_candidate_name, is_plausible_phone
 from .worker import process_resume
 
 
@@ -189,6 +189,9 @@ async def enqueue_resume_processing(db: AsyncSession, candidate: Candidate, stor
 def profile_response(candidate: Candidate) -> CandidateProfileResponse:
     response = CandidateProfileResponse.model_validate(candidate)
     response.extraction_warnings = display_extraction_warnings(response.extraction_warnings)
+    if not is_plausible_phone(response.phone):
+        response.phone = None
+        response.extraction_review_required = True
     if not is_displayable_candidate_name(response.full_name):
         response.full_name = None
         # A legacy or incomplete extraction can be hidden from identity fields

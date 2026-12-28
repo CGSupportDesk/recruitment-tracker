@@ -1,4 +1,4 @@
-from backend.app.services.extractor import build_profile, is_displayable_candidate_name
+from backend.app.services.extractor import build_profile, is_displayable_candidate_name, is_plausible_phone
 
 
 def test_build_profile_extracts_obvious_contact_fields_without_inventing_unknowns():
@@ -10,6 +10,15 @@ def test_build_profile_extracts_obvious_contact_fields_without_inventing_unknown
     assert profile.experience_years == 8
     assert profile.location is None
     assert 'Location' not in profile.warnings
+
+
+def test_build_profile_never_treats_a_resume_date_fragment_as_a_phone():
+    profile = build_profile('Nadeem Nakkashi\nnadeem@example.com\n2023 - 06\nProduct Support Engineer')
+
+    assert profile.phone is None
+    assert any('Phone number' in warning for warning in profile.warnings)
+    assert not is_plausible_phone('2023 - 06')
+    assert is_plausible_phone('+91 99999 11111')
 
 
 def test_build_profile_marks_missing_confident_fields_for_review():

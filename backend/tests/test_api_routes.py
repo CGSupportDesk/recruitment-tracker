@@ -89,6 +89,23 @@ def test_profile_response_hides_empty_legacy_warning_array():
     assert response.extraction_warnings is None
 
 
+def test_profile_response_hides_legacy_date_fragment_stored_as_phone():
+    candidate = Candidate(
+        id=UUID('00000000-0000-0000-0000-000000000097'),
+        full_name='Nadeem Nakkashi',
+        phone='2023 - 06',
+        extraction_status='complete',
+        extraction_review_required=False,
+        created_at=datetime.now(timezone.utc),
+    )
+    candidate.resumes = []
+
+    response = profile_response(candidate)
+
+    assert response.phone is None
+    assert response.extraction_review_required is True
+
+
 def test_health_is_public_and_identifies_oracle_service():
     response = TestClient(app).get('/health')
 

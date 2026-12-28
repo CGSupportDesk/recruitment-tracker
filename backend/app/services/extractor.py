@@ -70,6 +70,29 @@ def _inline_label_match(labels: str, text: str) -> str | None:
     return _first_match(rf'(?:^|[|;,])\s*(?:{labels})\s*[:\-]\s*([^|;,\n]+?)\s*(?:\||$)', text)
 
 
+def is_plausible_phone(value: str | None) -> bool:
+    """Accept only phone-like values; date fragments must never become phones."""
+    if not value:
+        return False
+    candidate = value.strip()
+    digits = re.sub(r'\D', '', candidate)
+    if len(digits) < 8 or len(digits) > 15 or '/' in candidate:
+        return False
+    # Resume dates such as ``2023 - 06`` and employment ranges such as
+    # ``09/2020 - 10/2023`` are common false positives for broad digit regexes.
+    if re.search(r'(?<!\d)(?:19|20)\d{2}\s*[-/]\s*\d{1,2}(?:\s*[-/]\s*(?:\d{1,2}|(?:19|20)\d{2}))?(?!\d)', candidate):
+        return False
+    return True
+
+
+def _extract_phone(text: str) -> str | None:
+    for match in re.finditer(r'(\+?\d[\d\t ().-]{7,}\d)', text):
+        value = match.group(1).strip()
+        if is_plausible_phone(value):
+            return value
+    return None
+
+
 def _section_match(labels: str, lines: list[str]) -> str | None:
     heading_pattern = re.compile(rf'^\s*(?:{labels})\s*:?\s*$', re.IGNORECASE)
     known_heading = re.compile(r'^\s*(?:summary|objective|experience|work experience|employment|education|certifications?|skills|technical skills|projects|references|languages|achievements)\s*:?\s*$', re.IGNORECASE)
@@ -259,7 +282,7 @@ def build_profile(text: str, source_filename: str | None = None) -> ExtractedPro
     text = ''.join(character for character in text if unicodedata.category(character) != 'Cf')
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     email = _first_match(r'([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})', text)
-    phone = _first_match(r'(\+?\d[\d\t ().-]{7,}\d)', text)
+    phone = _extract_phone(text)
     name_from_first_line = lines[0][:255] if lines and _is_name_candidate(lines[0]) else None
     name = name_from_first_line or _infer_name_from_text(text)
     inferred_name = False
