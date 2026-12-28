@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — Resume DB profile-quality verification
+
+- Live first-page resume profiles show extracted names, email, phone and experience where available, with protected PDF preview and HR review controls.
+- Missing location, latest designation/roles or skills are displayed as `Needs review` rather than inferred or fabricated; this is consistent with the platform's no-invention extraction policy.
+
 ## 28 December 2026 — fresh production continuity gate
 
 - `npm audit --audit-level=high` found 0 vulnerabilities.
