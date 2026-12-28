@@ -128,8 +128,6 @@ def _is_name_candidate(value: str | None) -> bool:
     candidate = value.strip()
     if not candidate or len(candidate) > 80 or ':' in candidate or '@' in candidate:
         return False
-    if candidate[0].isdigit():
-        return False
     if re.search(r'\d', candidate) or re.fullmatch(r'[+().\s-]*\d[+().\s\d-]*', candidate):
         return False
     if re.fullmatch(
@@ -157,6 +155,8 @@ def is_displayable_candidate_name(value: str | None) -> bool:
         return False
     candidate = value.strip()
     if not candidate or len(candidate) > 80 or ':' in candidate or '@' in candidate:
+        return False
+    if candidate[0].isdigit():
         return False
     # Date ranges and tenure labels are common extraction false positives, not
     # candidate identities (for example, "04/06/2025 - Presently working").
