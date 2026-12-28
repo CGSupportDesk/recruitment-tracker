@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — bulk intake dry-run made fully offline
+
+- Fixed `backend/scripts/load_bulk.py` so `--dry-run` validates supported files and size limits without requiring `API_BASE_URL`, `API_TOKEN` or any network call.
+- Added regression coverage for the offline path; the full backend suite now passes 259 tests.
+- Actual bulk upload/load benchmarking remains intentionally gated to an approved staging environment so QA cannot create production candidate records accidentally.
+
 ## 28 December 2026 — search cold-start target passed after compression
 
 - Re-ran two separate post-idle authenticated bursts of 10 concurrent `engineer` searches against Oracle after the compressed release; both returned 10/10 HTTP 200.

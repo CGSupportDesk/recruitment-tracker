@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Fixed the bulk-resume load harness dry-run so it is genuinely offline and credential-free; added regression coverage and kept real upload benchmarking gated to staging.
 - Repeated the post-idle concurrent search benchmark after JSON compression: two 10-request bursts returned 20/20 HTTP 200 with p95 latencies of 368.5 ms and 405.2 ms, passing the 500 ms cold-burst target and resolving the tracked search-latency blocker.
 - Added and deployed JSON-only gzip compression for large API responses, excluding resume preview binaries; a live 25-result search shrank by 67.6% while returning HTTP 200, and the full hosted continuity preflight passed afterward.
 - Completed a fresh authenticated runtime sweep across all 13 internal routes at desktop and 390×844 mobile widths; every route loaded, none overflowed, and the browser reported zero errors or warnings.
