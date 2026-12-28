@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — live username uniqueness probe
+
+- Authenticated Admin attempted to create a case-variant duplicate of `admin`; Oracle rejected it with HTTP 409.
+- A follow-up user listing found zero QA probe records, confirming the uniqueness guard rejected the request before persistence.
+
 ## 2026-12-29 — Oracle backup freshness recheck
 
 - Read-only Oracle verification passed the database dump checksum, resume archive checksum and archive-safety validation.
