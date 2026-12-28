@@ -5,7 +5,7 @@
 - Reworked the attendance surface into a calmer, brand-aligned workspace with a compact white header, clearer month controls and stronger separation between the calendar, status legend and action panel.
 - Increased calendar cell legibility, added approval state text to marked days, improved selected-day focus and added quick team-member cards for HR Lead review without removing the accessible selector.
 - Kept the single-month flow, 2027 holiday visibility, executive self-marking, mandatory leave remarks and HR Lead approval workflow unchanged.
-- Focused attendance tests (6), production build, lint and brand consistency checks pass.
+- Added regression coverage for quick member switching and marked-day approval labels; focused attendance tests (7), full frontend tests (149), production build, lint and brand consistency checks pass.
 
 ## 28 December 2026 — login throttle recovery guidance
 

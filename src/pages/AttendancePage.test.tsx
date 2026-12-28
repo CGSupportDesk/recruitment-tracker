@@ -66,4 +66,26 @@ describe('Attendance calendar workflow', () => {
     fireEvent.click(screen.getByRole('button', { name: /Executive One.*2027-01-02.*Leave/ }));
     expect(screen.getByText('Family leave')).toBeInTheDocument();
   });
+
+  it('lets HR Lead switch members from quick cards and exposes approval state on calendar cells', async () => {
+    const rows = [
+      { user_id: 'e1', attendance_date: '2027-01-02', status: 'Present', remark: null, approval_status: 'approved', approval_remark: null },
+      { user_id: 'e2', attendance_date: '2027-01-03', status: 'Leave', remark: 'Personal leave', approval_status: 'pending', approval_remark: null },
+    ];
+    api.fetchAttendanceReview.mockResolvedValue({
+      members: [
+        { user_id: 'e1', full_name: 'Executive One', username: 'exec1', role: 'hr_executive' },
+        { user_id: 'e2', full_name: 'Executive Two', username: 'exec2', role: 'hr_executive' },
+      ],
+      attendance: rows,
+    });
+    render(<AttendancePage role="hr_lead" />);
+
+    fireEvent.change(screen.getByLabelText('Attendance year'), { target: { value: '2027' } });
+    fireEvent.change(screen.getByLabelText('Attendance month'), { target: { value: '1' } });
+    expect(await screen.findByTitle('Present · Approved')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Review Executive Two' }));
+    expect(screen.getByRole('heading', { name: 'Executive Two' })).toBeInTheDocument();
+    expect(screen.getByTitle('Leave · Awaiting approval')).toBeInTheDocument();
+  });
 });

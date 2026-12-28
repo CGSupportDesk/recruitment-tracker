@@ -9,7 +9,7 @@
 
 - Simplified the attendance header and month navigation, enlarged calendar cells for better status scanning, and added explicit approval state text to marked dates.
 - Added clickable HR Lead team-member cards alongside the existing accessible selector so reviewers can switch people with one click while keeping the approval queue prominent.
-- Focused attendance tests (6), TypeScript/Vite build, lint and brand consistency guard pass locally. The source change is ready for Git/Vercel promotion; live promotion remains subject to the existing Vercel quota gate.
+- Added regression coverage for quick member switching and approval labels. Focused attendance tests (7), full frontend tests (149), TypeScript/Vite build, lint and brand consistency guard pass locally. The source change is ready for Git/Vercel promotion; live promotion remains subject to the existing Vercel quota gate.
 
 ## 28 December 2026 — Oracle login guidance deployed
 
