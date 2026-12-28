@@ -11,6 +11,7 @@ async def _rate_limit(request: Request, key_prefix: str, limit: int, window_seco
     source = request.client.host if request.client else 'unknown'
     key = f'truhyre:{key_prefix}:{source}'
     redis = Redis.from_url(settings.redis_url, decode_responses=True)
+    retry_after = window_seconds
     try:
         try:
             count = await redis.incr(key)
@@ -18,21 +19,21 @@ async def _rate_limit(request: Request, key_prefix: str, limit: int, window_seco
                 await redis.expire(key, window_seconds)
         except Exception as exc:
             raise HTTPException(status_code=503, detail=unavailable_detail) from exc
+        if count > limit:
+            # Redis keeps the authoritative expiry. Returning the remaining TTL
+            # avoids making a legitimate user wait the full window after the
+            # counter has already been partially consumed.
+            try:
+                ttl = await redis.ttl(key)
+                if ttl > 0:
+                    retry_after = ttl
+            except Exception:
+                # The quota has already been enforced; retain the safe
+                # configured window if a best-effort TTL lookup is unavailable.
+                pass
     finally:
         await redis.aclose()
     if count > limit:
-        # Redis keeps the authoritative expiry. Returning the remaining TTL
-        # avoids making a legitimate user wait the full window after the
-        # counter has already been partially consumed.
-        retry_after = window_seconds
-        try:
-            ttl = await redis.ttl(key)
-            if ttl > 0:
-                retry_after = ttl
-        except Exception:
-            # The quota has already been enforced; retain the safe configured
-            # window if a best-effort TTL lookup is unavailable.
-            pass
         detail = quota_detail if re.search(r'retry again in \d+ seconds', quota_detail, re.IGNORECASE) else f'{quota_detail} Retry again in {retry_after} seconds.'
         raise HTTPException(status_code=429, detail=detail, headers={'Retry-After': str(retry_after)})
 

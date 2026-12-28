@@ -34,6 +34,7 @@ class FakeRedis:
     async def ttl(self, _key: str) -> int:
         if self.error:
             raise self.error
+        assert not self.closed, 'TTL must be read before Redis is closed'
         return self.ttl_value
 
     async def delete(self, key: str) -> int:
