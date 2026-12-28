@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added an Admin Settings warning when the reported Oracle resume volume is below the planned 50 GB minimum; the warning is read-only and does not block or delete uploads.
 - Removed the standalone Communications module from navigation and redirected its legacy route to Candidates.
 - Merged lightweight contact notes into candidate history and selected client details so recruiters can record a call, WhatsApp, email, meeting or general note without leaving the record.
 - Removed the unused standalone Communications page and its obsolete test; communication persistence remains available through the compact record-details component.

@@ -23,6 +23,11 @@
 - Oracle health/readiness and public careers roles return HTTP 200, with 27 public roles available; unauthenticated candidate search remains HTTP 401.
 - CORS preflight succeeds for both `truhyre.theclosinggap.net` and `careers.theclosinggap.net`; hosted continuity verifier passed without any production mutation.
 
+## 28 December 2026 — resume-volume capacity visibility
+
+- Added a read-only Admin Settings warning when Oracle reports a resume volume below the planned 50 GB minimum, so the storage blocker is visible in the product instead of only in infrastructure notes.
+- Verification: Settings tests passed (8), production build and lint passed; no storage or billing mutation was attempted.
+
 ## 28 December 2026 — shared UI/UX design system pass
 
 - Refined the shared shell, sidebar, mobile navigation, fields, buttons, cards, focus states and semantic accent palette so every module inherits the same premium interaction language.

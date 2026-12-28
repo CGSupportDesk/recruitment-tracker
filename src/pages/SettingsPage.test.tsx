@@ -83,6 +83,25 @@ describe('SettingsPage admin controls', () => {
     expect(screen.getByText('complete')).toBeInTheDocument();
   });
 
+  it('warns admins when the reported resume volume is below the planned minimum', async () => {
+    mocks.fetchUsers.mockResolvedValue({ users });
+    mocks.fetchRetentionAudit.mockResolvedValue({
+      retention_days: 730,
+      cutoff_at: '2024-10-01T00:00:00Z',
+      candidate_count: 12,
+      stale_candidate_count: 0,
+      resume_bytes: 5242880,
+      storage_free_bytes: 9 * 1024 * 1024 * 1024,
+      storage_total_bytes: 30 * 1024 * 1024 * 1024,
+      action: 'review_only',
+      deletion_enabled: false,
+    });
+
+    render(<SettingsPage profile={admin} onLogout={vi.fn()} />);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Below the planned 50 GB resume-volume minimum.');
+  });
+
   it('does not render admin user management for non-admin roles', () => {
     render(<SettingsPage profile={{ ...admin, role: 'hr_lead' }} onLogout={vi.fn()} />);
 
