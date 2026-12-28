@@ -139,6 +139,11 @@
 - Brand consistency passed across 60 source files; tracked-secret scan passed across 205 files.
 - ESLint and the production TypeScript/Vite build both passed.
 
+## 28 December 2026 — post-idle search performance recheck
+
+- A fresh 10-request burst against the live Oracle API returned 10/10 HTTP 200 with p50 1,782.8 ms and p95 1,825.1 ms after idle; a single subsequent request completed in 215.0 ms.
+- The result confirms the remaining B-010 gap is concurrent cold-cache/connection contention on the one-OCPU VM. No correctness or index regression was found, and no paid capacity change was made.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.
