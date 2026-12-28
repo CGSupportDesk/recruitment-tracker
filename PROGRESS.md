@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — CORS boundary recheck
+
+- Oracle preflight returned HTTP 200 with exact origin echo for `truhyre.theclosinggap.net` and `careers.theclosinggap.net`.
+- An unapproved `evil.example` origin was rejected with HTTP 400 and no allow-origin header.
+
 ## 2026-12-29 — live staff registry recheck
 
 - Admin-authenticated read-only check returned exactly four active accounts with the intended roles: `admin` (Admin), `kris` (HR Executive), `sach` (HR Lead) and `sarath` (HR Lead).
