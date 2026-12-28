@@ -46,9 +46,9 @@ mountpoint -q -- "$TARGET_MOUNTPOINT" || fail "target mountpoint is not mounted:
 mkdir -p -- "$TARGET_RESUME_ROOT"
 
 source_files="$(find "$SOURCE_RESUME_ROOT" -type f -printf '.' | wc -c)"
-source_bytes="$(du -sx --bytes "$SOURCE_RESUME_ROOT" | awk '{print $1}')"
+source_bytes="$(find "$SOURCE_RESUME_ROOT" -type f -printf '%s\n' | awk '{total += $1} END {print total + 0}')"
 target_files="$(find "$TARGET_RESUME_ROOT" -type f -printf '.' | wc -c)"
-target_bytes="$(du -sx --bytes "$TARGET_RESUME_ROOT" | awk '{print $1}')"
+target_bytes="$(find "$TARGET_RESUME_ROOT" -type f -printf '%s\n' | awk '{total += $1} END {print total + 0}')"
 
 printf 'Source: %s (%s files, %s bytes)\n' "$SOURCE_RESUME_ROOT" "$source_files" "$source_bytes"
 printf 'Target: %s (%s files, %s bytes)\n' "$TARGET_RESUME_ROOT" "$target_files" "$target_bytes"
@@ -63,7 +63,7 @@ command -v rsync >/dev/null 2>&1 || fail 'rsync is required for the copy step.'
 rsync -aHAX --numeric-ids --human-readable --info=stats2 "$SOURCE_RESUME_ROOT/" "$TARGET_RESUME_ROOT/"
 
 target_files_after="$(find "$TARGET_RESUME_ROOT" -type f -printf '.' | wc -c)"
-target_bytes_after="$(du -sx --bytes "$TARGET_RESUME_ROOT" | awk '{print $1}')"
+target_bytes_after="$(find "$TARGET_RESUME_ROOT" -type f -printf '%s\n' | awk '{total += $1} END {print total + 0}')"
 [[ "$target_files_after" == "$source_files" ]] || fail "file-count verification failed: source=$source_files target=$target_files_after"
 [[ "$target_bytes_after" == "$source_bytes" ]] || fail "byte-count verification failed: source=$source_bytes target=$target_bytes_after"
 printf 'Resume volume migration copy and count/byte verification passed. Source was retained.\n'
