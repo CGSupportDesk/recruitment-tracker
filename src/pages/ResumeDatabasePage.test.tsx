@@ -57,6 +57,8 @@ describe('ResumeDatabasePage HR review workflow', () => {
     render(<ResumeDatabasePage />);
 
     expect(await screen.findByText('Asha Rao')).toBeInTheDocument();
+    expect(screen.getByText('Latest designation')).toBeInTheDocument();
+    expect(screen.getByText('Frontend Engineer')).toBeInTheDocument();
     expect(api.searchOracleCandidates).toHaveBeenCalledWith({ query: '', skill: '', min_experience: '', page: 1, page_size: 10 });
   });
 
