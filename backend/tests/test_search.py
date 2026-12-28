@@ -11,6 +11,14 @@ def test_whitespace_search_filters_are_treated_as_empty():
     assert statement.whereclause is None
 
 
+def test_broad_search_prioritizes_named_profiles_before_review_required_rows():
+    statement = candidate_search_query(None, None, None, None, limit=25)
+    sql = str(statement.compile(dialect=postgresql.dialect())).lower()
+
+    assert 'trim(candidates.full_name)' in sql
+    assert 'candidates.created_at desc' in sql
+
+
 def test_keyword_search_keeps_full_text_filter_and_rank_ordering():
     statement = candidate_search_query('python engineer', None, None, None, limit=25)
     sql = str(statement.compile(dialect=postgresql.dialect()))

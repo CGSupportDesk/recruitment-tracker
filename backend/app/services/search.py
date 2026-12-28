@@ -53,7 +53,19 @@ def candidate_search_query(query: str | None, role_id: UUID | str | None, skill:
             func.coalesce(Candidate.full_name, '').asc(),
         ).params(search_query=normalized_query)
     else:
-        statement = statement.order_by(func.coalesce(Candidate.full_name, '').asc())
+        # Keep the first page useful after a bulk import: scanned/unreadable
+        # resumes often have no extracted name, and sorting NULL names first
+        # made the Smart Resume Database look empty even when named profiles
+        # existed. Review-required rows remain available after usable profiles.
+        missing_name = case(
+            (func.coalesce(func.trim(Candidate.full_name), '') == '', 1),
+            else_=0,
+        )
+        statement = statement.order_by(
+            missing_name.asc(),
+            func.coalesce(Candidate.full_name, '').asc(),
+            Candidate.created_at.desc(),
+        )
     if limit is not None:
         statement = statement.limit(limit).offset(offset)
     return statement

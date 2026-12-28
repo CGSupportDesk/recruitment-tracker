@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — Smart Resume Database default ordering fixed
+
+- Fixed the unfiltered candidate search ordering that placed unnamed scanned resumes first; named profiles now appear before review-required rows, with newest records preserved within each group.
+- Added a regression test for the ordering contract; full backend suite now passes 264 tests.
+
 ## 28 December 2026 — smart resume fix deployed to Oracle
 
 - Guarded Oracle rollout fast-forwarded the live VM from `1396b19` to `f01a36f`; migrations were current, API/worker restarted, and local readiness passed on the first attempt.
