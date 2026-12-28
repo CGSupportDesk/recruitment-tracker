@@ -8,6 +8,8 @@ Latest live recheck: all 21 Admin, HR Lead and HR Executive assertions passed ag
 
 Hosted continuity recheck also passed with Oracle enabled: DNS, portal shells, retired legacy boundaries, protected search, provider/readiness, public career roles and CORS all returned their expected results.
 
+Use `infra/verify-live-bundle.ps1` after `npm run build` to compare the local production JavaScript asset and SHA-256 with the authoritative internal custom domain. It intentionally fails when Git is ahead of the currently promoted Vercel bundle.
+
 ## Smart Resume Database identity-safety verification — 2026-12-28
 
 - Live read-only search found a completed extraction whose hidden/unusable name was not flagged for review; the serializer fix was deployed and verified directly through `GET /api/v1/candidates/{id}`.

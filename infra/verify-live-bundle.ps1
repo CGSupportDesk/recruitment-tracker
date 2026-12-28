@@ -1,0 +1,52 @@
+param(
+    [string]$InternalHost = 'truhyre.theclosinggap.net',
+    [string]$DistRoot = (Join-Path $PSScriptRoot '..\dist')
+)
+
+$ErrorActionPreference = 'Stop'
+$indexPath = Join-Path $DistRoot 'index.html'
+if (-not (Test-Path -LiteralPath $indexPath)) {
+    throw "Local production build not found at $indexPath. Run npm run build first."
+}
+
+$index = Get-Content -LiteralPath $indexPath -Raw
+$localMatch = [regex]::Match($index, 'assets/index-[^"'']+\.js')
+if (-not $localMatch.Success) {
+    throw 'Local index.html does not reference the production JavaScript bundle.'
+}
+
+$localAsset = $localMatch.Value
+$localPath = Join-Path $DistRoot $localAsset.Replace('/', '\')
+if (-not (Test-Path -LiteralPath $localPath)) {
+    throw "Local production bundle not found at $localPath."
+}
+
+function Get-Sha256([byte[]]$Bytes) {
+    return [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($Bytes)).ToLowerInvariant()
+}
+
+$client = New-Object System.Net.Http.HttpClient
+$client.Timeout = [TimeSpan]::FromSeconds(30)
+try {
+    $remoteIndex = $client.GetStringAsync("https://$InternalHost/").GetAwaiter().GetResult()
+    $remoteMatch = [regex]::Match($remoteIndex, 'assets/index-[^"'']+\.js')
+    if (-not $remoteMatch.Success) {
+        throw 'Live internal shell does not reference a production JavaScript bundle.'
+    }
+    $remoteAsset = $remoteMatch.Value
+    $remoteBytes = $client.GetByteArrayAsync("https://$InternalHost/$remoteAsset").GetAwaiter().GetResult()
+} finally {
+    $client.Dispose()
+}
+
+$localBytes = [IO.File]::ReadAllBytes($localPath)
+$localHash = Get-Sha256 $localBytes
+$remoteHash = Get-Sha256 $remoteBytes
+Write-Host "Local:  $localAsset ($localHash)"
+Write-Host "Live:   $remoteAsset ($remoteHash)"
+
+if ($localAsset -ne $remoteAsset -or $localHash -ne $remoteHash) {
+    throw 'Live bundle does not match the current local production build.'
+}
+
+Write-Host 'Live bundle verification passed.' -ForegroundColor Green

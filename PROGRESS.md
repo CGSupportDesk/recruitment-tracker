@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — live bundle freshness guard
+
+- Added `infra/verify-live-bundle.ps1`, which compares the local Vite JavaScript asset and SHA-256 with the authoritative `truhyre.theclosinggap.net` bundle.
+- Ran it after the login guidance build: it correctly failed with explicit hashes (`local assets/index-C8GY-OeC.js` vs live `assets/index-lz0pMMUb.js`), proving the current Vercel promotion gap instead of masking it.
+
 ## 28 December 2026 — login throttle recovery guidance
 
 - Added a safe client-side retry hint for server-throttled login responses using the existing `Retry-After` header; no rate-limit weakening or credential change was made.
