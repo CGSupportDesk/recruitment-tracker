@@ -126,6 +126,7 @@
 - Resume-import note: validation found 5,641 source files, 5,549 unique supported PDF/DOCX files, 92 exact duplicates and approximately 1.56 GB. Profile extraction/import tooling is ready; binary ingestion is held for Oracle private storage so the free Neon PostgreSQL project is not exceeded.
 - Historical parity evidence (25 Dec 2026) is retained above for audit context. Current live evidence (28 Dec 2026) supersedes its staff-account finding: Oracle now returns the four intended active identities (`admin`, `kris`, `sach`, `sarath`) with the requested roles, and all four logins have been verified. Remaining B-001 work is controlled legacy-data retirement, not staff identity creation.
 - Latest parity attempt (29 Dec 2026): Vercel CLI authentication succeeded, but `vercel env run -e production` refused to inject the 19 secret values into the local child process and supplied no `DATABASE_URL`. The read-only parity preflight therefore could not connect to Neon; no credentials were printed or stored and no database was changed.
+- Fresh parity recheck: Vercel production environment listing confirms the legacy `DATABASE_URL` exists but is secret-protected; `vercel env run --environment=production` again refused to inject secret values into a local process. The parity audit remains safely unrun, with no secret output or data mutation.
 
 ### B-002 — commercial Vercel eligibility
 
@@ -227,6 +228,7 @@ The Oracle Always Free runtime does not currently include Tesseract or Python OC
 - Latest recheck (29 December 2026): 20/20 public authenticated requests returned HTTP 200, with warm-sample p95 values of approximately 1,102 ms, 1,014 ms and 979 ms; the direct Oracle VM sample remained at approximately 67 ms p95. This reinforces that the remaining variance is outside the database/API process.
 - Latest read-only benchmark recheck (29 December 2026): 20/20 requests returned HTTP 200, but the concurrent public path measured p50 1,429.6 ms and p95 2,670.9 ms (min 195.2 ms). The target remains variable and open; no production tuning or data mutation was performed.
 - Fresh live benchmark recheck: 20/20 requests returned HTTP 200, with p50 1,205.1 ms, p95 2,223.2 ms and minimum 189.1 ms. Search correctness remains intact; the public latency target is still open and no production tuning or data mutation was performed.
+- Fresh live benchmark recheck: 20/20 authenticated `engineer` searches returned HTTP 200, with median 1,246.6 ms, p95 2,010.4 ms and minimum 196.8 ms. Correctness remains intact; public cold/concurrent latency variance remains open and no production tuning or data mutation was performed.
 - Next action: retain the bounded API pool and JSON-only compression, monitor hosted smoke checks, and revisit only with an approved edge/network change. No paid resource or shape change was made.
 
 ## B-011 — Backup is verified locally; off-host storage remains outstanding
