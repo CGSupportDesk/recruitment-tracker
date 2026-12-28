@@ -58,7 +58,9 @@ async def lifespan(_: FastAPI):
         async with session_factory()() as db:
             await db.execute(text('SELECT 1'))
             await db.execute(text('SET LOCAL enable_seqscan = off'))
-            warm_statement = candidate_search_query('engineer', None, None, None, limit=10, offset=0, text_only=True).options(
+            # Match the Resume Database's default page so the first real
+            # request does not immediately extend the cold result set.
+            warm_statement = candidate_search_query('engineer', None, None, None, limit=25, offset=0, text_only=True).options(
                 selectinload(Candidate.resumes),
                 load_only(
                     Candidate.id, Candidate.full_name, Candidate.email, Candidate.phone,
