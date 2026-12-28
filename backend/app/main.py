@@ -36,7 +36,7 @@ from .services.csv_import import parse_candidate_csv
 from .services.matching import explain_match
 from .services.rate_limit import clear_staff_login_failures, public_career_rate_limit, record_staff_login_failure, staff_login_rate_limit
 from .services.search import candidate_search_query
-from .services.storage import ALLOWED_EXTENSIONS, remove_saved_resume, save_resume, validate_filename, validate_resume_content
+from .services.storage import ALLOWED_EXTENSIONS, ResumeStorageCapacityError, remove_saved_resume, save_resume, validate_filename, validate_resume_content
 from .services.presence import effective_presence_status, elapsed_active_seconds
 from .services.passwords import hash_password, needs_rehash, verify_password
 from .services.groq import assist_with_groq, local_assist
@@ -1153,6 +1153,11 @@ async def public_career_upload(payload: PublicResumeUpload, _: None = Depends(pu
     upload = UploadFile(file=BytesIO(raw), filename=payload.filename, headers={'content-type': payload.content_type})
     try:
         storage_key, _, size, mime_type = await save_resume(upload, candidate.id)
+    except ResumeStorageCapacityError as exc:
+        rollback = getattr(db, 'rollback', None)
+        if callable(rollback):
+            await rollback()
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
     except IntegrityError as exc:
         rollback = getattr(db, 'rollback', None)
         if callable(rollback):
@@ -1309,6 +1314,11 @@ async def upload_resume(upload: UploadFile = File(...), claims: dict = Depends(r
     await db.flush()
     try:
         storage_key, _, size, mime_type = await save_resume(upload, candidate.id)
+    except ResumeStorageCapacityError as exc:
+        rollback = getattr(db, 'rollback', None)
+        if callable(rollback):
+            await rollback()
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
     except Exception:
         rollback = getattr(db, 'rollback', None)
         if callable(rollback):

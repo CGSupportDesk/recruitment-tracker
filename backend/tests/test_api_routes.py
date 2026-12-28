@@ -2136,6 +2136,44 @@ def test_resume_storage_failure_rolls_back_flushed_candidate(monkeypatch):
     assert rolled_back == [True]
 
 
+def test_resume_capacity_failure_returns_service_unavailable_and_rolls_back(monkeypatch):
+    from fastapi import HTTPException, UploadFile
+    from starlette.datastructures import Headers
+    from backend.app.main import upload_resume
+    from backend.app.services.storage import ResumeStorageCapacityError
+
+    rolled_back = []
+
+    async def failing_save_resume(_upload, _candidate_id):
+        raise ResumeStorageCapacityError('Resume storage is below the configured free-space safety threshold.')
+
+    monkeypatch.setattr('backend.app.main.save_resume', failing_save_resume)
+
+    class StorageCapacitySession:
+        async def scalar(self, _statement):
+            return None
+
+        def add(self, _item):
+            return None
+
+        async def flush(self):
+            return None
+
+        async def rollback(self):
+            rolled_back.append(True)
+
+    with pytest.raises(HTTPException) as error:
+        asyncio.run(upload_resume(
+            UploadFile(filename='resume.pdf', file=io.BytesIO(b'%PDF-1.7 sample'), headers=Headers({'content-type': 'application/pdf'})),
+            {'id': '00000000-0000-0000-0000-000000000001', 'role': 'admin'},
+            StorageCapacitySession(),
+        ))
+
+    assert error.value.status_code == 503
+    assert 'below the configured free-space safety threshold' in error.value.detail
+    assert rolled_back == [True]
+
+
 def test_resume_queue_failure_marks_candidate_for_review(monkeypatch):
     from fastapi import HTTPException
     from backend.app.main import enqueue_resume_processing, process_resume

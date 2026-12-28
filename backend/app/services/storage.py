@@ -1,6 +1,7 @@
 import hashlib
 import os
 import io
+import shutil
 import zipfile
 from pathlib import Path
 from uuid import UUID
@@ -11,6 +12,10 @@ from ..config import get_settings
 
 ALLOWED_EXTENSIONS = {'.pdf', '.docx'}
 ALLOWED_MIME_TYPES = {'application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}
+
+
+class ResumeStorageCapacityError(ValueError):
+    """Raised before a write when the configured resume volume is too full."""
 
 
 def validate_filename(filename: str, content_type: str | None) -> str:
@@ -37,7 +42,17 @@ def validate_resume_content(content: bytes, extension: str) -> None:
 async def save_resume(upload: UploadFile, candidate_id: UUID) -> tuple[str, str, int, str]:
     filename = upload.filename or 'resume'
     extension = validate_filename(filename, upload.content_type)
-    root = Path(get_settings().resume_storage_root).resolve()
+    settings = get_settings()
+    root = Path(settings.resume_storage_root).resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    minimum_free_bytes = int(getattr(settings, 'min_resume_free_bytes', 0) or 0)
+    if minimum_free_bytes > 0:
+        try:
+            available_bytes = shutil.disk_usage(root).free
+        except OSError as exc:
+            raise ResumeStorageCapacityError('Resume storage is unavailable.') from exc
+        if available_bytes < minimum_free_bytes:
+            raise ResumeStorageCapacityError('Resume storage is below the configured free-space safety threshold.')
     directory = (root / str(candidate_id)).resolve()
     if root not in directory.parents:
         raise ValueError('Invalid resume storage path.')
@@ -49,7 +64,7 @@ async def save_resume(upload: UploadFile, candidate_id: UUID) -> tuple[str, str,
         with path.open('wb') as destination:
             while chunk := await upload.read(1024 * 1024):
                 size += len(chunk)
-                if size > get_settings().max_resume_bytes:
+                if size > settings.max_resume_bytes:
                     raise ValueError('Resume exceeds the configured size limit.')
                 digest.update(chunk)
                 destination.write(chunk)

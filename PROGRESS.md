@@ -33,6 +33,11 @@
 - Added regression coverage for HR Executive client-note creation against an unassigned client; the API returns 403 before persistence.
 - Complete backend regression now passes 276 tests with the existing Python deprecation warning only.
 
+## 28 December 2026 — resume upload capacity guard
+
+- Resume writes now honor the configured `MIN_RESUME_FREE_BYTES` safety threshold and fail before writing when the private volume is too full; the API returns a clear 503 and rolls back the candidate transaction.
+- Added storage-layer and API rollback regression coverage. Complete backend regression now passes 278 tests; frontend build, lint and diff checks pass.
+
 ## 28 December 2026 — shared UI/UX design system pass
 
 - Refined the shared shell, sidebar, mobile navigation, fields, buttons, cards, focus states and semantic accent palette so every module inherits the same premium interaction language.
