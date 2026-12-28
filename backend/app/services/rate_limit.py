@@ -29,6 +29,32 @@ async def public_career_rate_limit(request: Request) -> None:
 
 
 async def staff_login_rate_limit(request: Request) -> None:
-    """Limit staff login attempts per source address and fail closed if Redis is unavailable."""
+    """Fail closed when Redis is unavailable without counting successful logins.
+
+    Failed attempts are recorded after credential verification by
+    ``record_staff_login_failure``. This prevents one shared office IP from
+    locking out every staff member after normal successful sign-ins.
+    """
     settings = get_settings()
-    await _rate_limit(request, 'staff-login', settings.staff_login_rate_limit, settings.staff_login_rate_window_seconds, 'Authentication is temporarily unavailable.', 'Too many login attempts from this source. Please try again later.')
+    redis = Redis.from_url(settings.redis_url, decode_responses=True)
+    try:
+        try:
+            await redis.ping()
+        except Exception as exc:
+            raise HTTPException(status_code=503, detail='Authentication is temporarily unavailable.') from exc
+    finally:
+        await redis.aclose()
+
+
+async def record_staff_login_failure(request: Request, username: str) -> None:
+    """Throttle failed credentials per source and normalized username."""
+    normalized_username = username.strip().lower()[:120] or 'unknown'
+    settings = get_settings()
+    await _rate_limit(
+        request,
+        f'staff-login-failure:{normalized_username}',
+        settings.staff_login_rate_limit,
+        settings.staff_login_rate_window_seconds,
+        'Authentication is temporarily unavailable.',
+        'Too many failed login attempts for this account. Please try again later.',
+    )

@@ -20,6 +20,11 @@ class FakeRedis:
         self.count += 1
         return self.count
 
+    async def ping(self) -> bool:
+        if self.error:
+            raise self.error
+        return True
+
     async def expire(self, _key: str, seconds: int) -> bool:
         self.expiry = seconds
         return True
@@ -86,7 +91,7 @@ def test_public_career_rate_limit_fails_closed_when_redis_is_unavailable(monkeyp
     assert redis.closed is True
 
 
-def test_staff_login_rate_limit_uses_its_own_quota_and_window(monkeypatch):
+def test_staff_login_rate_limit_only_checks_redis_availability(monkeypatch):
     redis = FakeRedis()
     monkeypatch.setattr(rate_limit.Redis, 'from_url', lambda *_args, **_kwargs: redis)
     monkeypatch.setattr(
@@ -97,13 +102,30 @@ def test_staff_login_rate_limit_uses_its_own_quota_and_window(monkeypatch):
 
     asyncio.run(rate_limit.staff_login_rate_limit(FakeRequest()))
 
-    assert redis.count == 1
-    assert redis.expiry == 120
+    assert redis.count == 0
+    assert redis.expiry is None
     assert redis.closed is True
 
 
-def test_staff_login_rate_limit_rejects_after_quota(monkeypatch):
+def test_failed_staff_login_rate_limit_is_scoped_to_username(monkeypatch):
     redis = FakeRedis(count=3)
+    monkeypatch.setattr(rate_limit.Redis, 'from_url', lambda *_args, **_kwargs: redis)
+    monkeypatch.setattr(
+        rate_limit,
+        'get_settings',
+        lambda: SimpleNamespace(redis_url='redis://test', staff_login_rate_limit=3, staff_login_rate_window_seconds=120),
+    )
+
+    with pytest.raises(HTTPException) as error:
+        asyncio.run(rate_limit.record_staff_login_failure(FakeRequest(), 'Admin'))
+
+    assert error.value.status_code == 429
+    assert error.value.headers == {'Retry-After': '120'}
+    assert redis.closed is True
+
+
+def test_staff_login_rate_limit_fails_closed_when_redis_is_unavailable(monkeypatch):
+    redis = FakeRedis(error=ConnectionError('redis unavailable'))
     monkeypatch.setattr(rate_limit.Redis, 'from_url', lambda *_args, **_kwargs: redis)
     monkeypatch.setattr(
         rate_limit,
@@ -114,6 +136,5 @@ def test_staff_login_rate_limit_rejects_after_quota(monkeypatch):
     with pytest.raises(HTTPException) as error:
         asyncio.run(rate_limit.staff_login_rate_limit(FakeRequest()))
 
-    assert error.value.status_code == 429
-    assert error.value.headers == {'Retry-After': '120'}
+    assert error.value.status_code == 503
     assert redis.closed is True
