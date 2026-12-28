@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Rolled the smart-resume identity display fix to the live Oracle VM at `f01a36f` and verified Admin login, named profile search, readiness and hosted continuity.
 - Fixed smart resume search presentation for legacy punctuation-only and zero-width extracted names; invalid identities now render as needing HR review, with 153 focused and 263 full backend tests passing.
 - Renamed role-dashboard metric tone semantics from legacy non-brand names to explicit truhyre brand names without changing the approved visual palette; focused tests, brand guard, lint and build pass.
 - Extended the palette guard globally so raw hex colors outside the shared token files fail validation; all 60 source files pass. Re-ran frontend tests (137/137), lint, build and hosted Oracle continuity successfully.

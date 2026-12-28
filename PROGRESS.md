@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — smart resume fix deployed to Oracle
+
+- Guarded Oracle rollout fast-forwarded the live VM from `1396b19` to `f01a36f`; migrations were current, API/worker restarted, and local readiness passed on the first attempt.
+- Production Admin login and protected candidate search passed after rollout. A live `engineer` search returned 20 named profiles out of 25 results with no punctuation-only or zero-width identities; unreadable rows remain explicitly review-required.
+- Consolidated hosted continuity passed again: internal/careers shells 200, retired routes 410, protected search 401, Oracle provider/readiness 200, 27 public roles and both CORS checks passed.
+
 ## 28 December 2026 — smart resume identity display hardening
 
 - Read-only production QA found legacy search rows exposing unusable names such as `.` or zero-width text even though the extraction pipeline marked them unreliable.
