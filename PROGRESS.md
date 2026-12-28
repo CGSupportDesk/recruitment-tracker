@@ -1964,3 +1964,8 @@ Last verified in this session:
 - Added backend normalization for legacy `extraction_warnings` values so all profile consumers receive readable warning text and empty arrays as `null`.
 - Verification: focused API tests 6/6 and full backend suite 283 passed with one existing `pytest-asyncio` deprecation warning; `git diff --check` passed.
 
+## 2026-12-28 — Remove retired navigation artifact
+
+- Removed the unused standalone Communications icon mapping so the shell matches the merged candidate/client notes workflow.
+- Verification: AppShell focused suite 9/9, ESLint, production build and `git diff --check` passed.
+

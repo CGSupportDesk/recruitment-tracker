@@ -30,7 +30,6 @@ const navIcons: Record<string, LucideIcon> = {
   Candidates: UserRound,
   'Resume DB': FileSearch,
   Submissions: Send,
-  Communications: MessageSquare,
   Roles: BriefcaseBusiness,
   Clients: Building2,
   Placements: BadgeDollarSign,

@@ -1085,3 +1085,8 @@
 - Plain-text warnings remain backward-compatible, so existing manual-review records are preserved.
 - Added API regression coverage; the full backend suite passes 283 tests.
 
+## 2026-12-28 — Remove retired navigation artifact
+
+- Removed the unused standalone Communications icon mapping from the application shell; contact notes remain embedded in candidate and client details.
+- Verified the shell/navigation focused suite (9 tests), lint and production build.
+
