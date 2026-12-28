@@ -39,6 +39,7 @@ def test_displayable_name_filter_hides_legacy_identity_artifacts_but_keeps_edite
     assert not is_displayable_candidate_name('.')
     assert not is_displayable_candidate_name('\u200b')
     assert not is_displayable_candidate_name('\u200bSummary')
+    assert not is_displayable_candidate_name('04/06/2025 - Presently working')
     assert is_displayable_candidate_name('Candidate 3')
 
 

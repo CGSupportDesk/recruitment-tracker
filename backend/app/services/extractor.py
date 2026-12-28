@@ -156,6 +156,10 @@ def is_displayable_candidate_name(value: str | None) -> bool:
     candidate = value.strip()
     if not candidate or len(candidate) > 80 or ':' in candidate or '@' in candidate:
         return False
+    # Date ranges and tenure labels are common extraction false positives, not
+    # candidate identities (for example, "04/06/2025 - Presently working").
+    if re.search(r'\d\s*/\s*\d', candidate):
+        return False
     # Do not expose punctuation-only placeholders or invisible Unicode/control
     # characters left behind by legacy extraction. A real HR-edited name can
     # still contain spaces, digits or punctuation as long as it has a visible

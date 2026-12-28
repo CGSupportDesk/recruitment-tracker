@@ -47,6 +47,7 @@ def candidate_search_query(query: str | None, role_id: UUID | str | None, skill:
         Candidate.full_name.op('~')(r'[:@]'),
         Candidate.full_name.op('!~')(r'[[:alnum:]]'),
         Candidate.full_name.op('~')(r'^[+().[:space:]-]*[0-9][+().[:space:]-]*$'),
+        Candidate.full_name.op('~')(r'[0-9][[:space:]]*/[[:space:]]*[0-9]'),
     )
     if ranked:
         weighted_rank = func.ts_rank(text('search_document'), func.plainto_tsquery('simple', normalized_query))
