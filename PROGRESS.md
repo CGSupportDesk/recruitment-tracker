@@ -2293,4 +2293,6 @@ Last verified in this session:
 - Backend regression passed: 286 tests; the only output was the existing `pytest-asyncio` deprecation warning.
 - ESLint and the production Vite build passed; the current build emits `assets/index-kemr035o.js`.
 - Live role-isolation verification passed 57/57 assertions for Admin, HR Lead and HR Executive, including expected 403 boundaries for Admin-only, team-wide and attendance-review surfaces. No production mutations were performed.
+- Hosted continuity preflight passed read-only: internal shell 200, careers shell 200, retired Vercel API routes 410, protected Oracle search 401 without a token, and approved DNS origins resolved correctly.
+- Local/live bundle verification passed with an exact SHA-256 match for `assets/index-kemr035o.js` (`fc793821def727a023d9872a9e956aae1e78d9f38c6983f482876540d05b59b6`).
 
