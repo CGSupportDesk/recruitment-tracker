@@ -1,5 +1,10 @@
 # Changelog
 
+## 28 December 2026 — bounded startup health latency
+
+- Bounded the Oracle startup readiness probe to 8 seconds so transient upstream slowness reaches the login fallback sooner.
+- Preserved the longer timeout budgets for ordinary reads, mutations and resume uploads.
+
 ## 28 December 2026 — post-resilience role isolation recheck
 
 - Revalidated all 21 role-isolation assertions against Oracle; Admin, HR Lead and HR Executive access boundaries remain correct.

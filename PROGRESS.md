@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — bounded startup health latency
+
+- Startup health/readiness checks now time out after 8 seconds instead of the general 20-second read timeout, while normal reads, mutations and uploads retain their existing limits.
+- Added regression coverage for the shorter health-probe timeout; focused API/App tests (39), lint and production build pass.
+
 ## 28 December 2026 — post-resilience role isolation recheck
 
 - `infra/verify-role-isolation.ps1` passed all 21 Admin, HR Lead and HR Executive assertions against the current Oracle API after the startup-resilience release.

@@ -33,6 +33,7 @@ export function validateBulkResumeCount(count: number): string | null {
 const READ_REQUEST_TIMEOUT_MS = 20_000;
 const MUTATION_REQUEST_TIMEOUT_MS = 60_000;
 const UPLOAD_REQUEST_TIMEOUT_MS = 120_000;
+const STARTUP_HEALTH_TIMEOUT_MS = 8_000;
 
 export function appendQuery(path: string, query: URLSearchParams) {
   const encoded = query.toString();
@@ -64,7 +65,7 @@ export function clearToken() {
   if (typeof window !== 'undefined') window.sessionStorage.removeItem(tokenKey);
 }
 
-export async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> {
+export async function apiFetch<T>(path: string, options: RequestInit = {}, timeoutOverrideMs?: number): Promise<T> {
   const token = getStoredToken();
   const headers = new Headers(options.headers);
 
@@ -77,7 +78,7 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
 
   const method = (options.method ?? 'GET').toUpperCase();
   const isUpload = options.body instanceof FormData || path.includes('/upload') || path.includes('/resumes/bulk');
-  const timeoutMs = isUpload ? UPLOAD_REQUEST_TIMEOUT_MS : method === 'GET' ? READ_REQUEST_TIMEOUT_MS : MUTATION_REQUEST_TIMEOUT_MS;
+  const timeoutMs = timeoutOverrideMs ?? (isUpload ? UPLOAD_REQUEST_TIMEOUT_MS : method === 'GET' ? READ_REQUEST_TIMEOUT_MS : MUTATION_REQUEST_TIMEOUT_MS);
   const controller = new AbortController();
   let externallyAborted = false;
   const abortFromCaller = () => {
@@ -128,7 +129,7 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
 
 export async function checkApiHealth() {
   if (usesOracleApi) {
-    const readiness = await apiFetch<{ status: string }>('/ready');
+    const readiness = await apiFetch<{ status: string }>('/ready', {}, STARTUP_HEALTH_TIMEOUT_MS);
     return { configured: readiness.status === 'ready', provider: 'oracle' as const };
   }
   return apiFetch<{ configured: boolean; provider: 'neon' | 'oracle' }>('/api/health');

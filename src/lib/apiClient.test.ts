@@ -72,6 +72,25 @@ describe('apiClient', () => {
     });
     vi.useRealTimers();
   });
+
+  it('supports a shorter timeout for startup health checks', async () => {
+    vi.useFakeTimers();
+    const fetchMock = vi.fn((_input: RequestInfo | URL, init?: RequestInit) => new Promise<Response>((_resolve, reject) => {
+      init?.signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true });
+    }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const pending = apiFetch('/ready', {}, 8_000).then(
+      () => ({ ok: true as const }),
+      (error: unknown) => ({ ok: false as const, error }),
+    );
+    await vi.advanceTimersByTimeAsync(7_999);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1);
+
+    await expect(pending).resolves.toMatchObject({ ok: false, error: expect.objectContaining({ message: 'The recruitment API timed out. Please retry in a moment.' }) });
+    vi.useRealTimers();
+  });
   beforeEach(() => {
     sessionStorage.clear();
     localStorage.clear();
