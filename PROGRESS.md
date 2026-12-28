@@ -4,6 +4,7 @@
 
 - Startup health/readiness checks now time out after 8 seconds instead of the general 20-second read timeout, while normal reads, mutations and uploads retain their existing limits.
 - Added regression coverage for the shorter health-probe timeout; focused API/App tests (39), lint and production build pass.
+- Commit `6d48f1f` is pushed to `main`; direct Vercel promotion is queued behind the free-plan daily deployment limit.
 
 ## 28 December 2026 — post-resilience role isolation recheck
 
