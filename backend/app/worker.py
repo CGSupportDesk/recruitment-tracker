@@ -64,12 +64,15 @@ async def _process_resume(candidate_id: UUID, storage_key: str) -> None:
             source_filename = getattr(resume, 'original_filename', None) or path.name
             profile = build_profile(extract_text(path), source_filename)
             # Preserve a reviewed/plausible name, but repair legacy extraction
-            # artifacts such as addresses, job headings or icon-font text when
-            # a fresh extraction provides a cautious name candidate. This is
+            # artifacts such as addresses, job headings or icon-font text. If a
+            # fresh extraction provides a cautious name candidate, use it;
+            # otherwise clear the unreliable stored value so the UI cannot
+            # present an icon glyph or heading as a candidate identity. This is
             # intentionally stricter than a truthiness check and never replaces
             # a human-readable name with an inferred value.
-            if profile.full_name and (not candidate.full_name or not _is_name_candidate(candidate.full_name)):
-                candidate.full_name = profile.full_name
+            invalid_stored_name = bool(candidate.full_name and not _is_name_candidate(candidate.full_name))
+            if invalid_stored_name:
+                candidate.full_name = profile.full_name if _is_name_candidate(profile.full_name) else None
             candidate.email = candidate.email or profile.email
             candidate.email_normalized = (candidate.email or '').strip().lower() or None
             candidate.phone = candidate.phone or profile.phone
@@ -91,6 +94,8 @@ async def _process_resume(candidate_id: UUID, storage_key: str) -> None:
             candidate.keywords = candidate.keywords or _clean_text(profile.keywords)
             candidate.extracted_text = _clean_text(profile.extracted_text) or ''
             warnings = list(profile.warnings)
+            if invalid_stored_name:
+                warnings.append('Stored candidate name was not reliable and was cleared for HR review.')
             if duplicate:
                 warnings.append(f'Possible duplicate candidate: {duplicate.id}')
             candidate.extraction_warnings = json.dumps(warnings)
