@@ -2136,6 +2136,47 @@ def test_resume_preview_supports_private_byte_ranges(tmp_path, monkeypatch):
     assert response.headers['accept-ranges'] == 'bytes'
 
 
+def test_executive_resume_preview_keeps_assigned_candidate_scope(tmp_path, monkeypatch):
+    from backend.app.main import settings
+    from backend.app.models import Resume
+
+    resume_id = UUID('00000000-0000-0000-0000-000000000012')
+    candidate_id = UUID('00000000-0000-0000-0000-000000000013')
+    (tmp_path / 'assigned.pdf').write_bytes(b'%PDF-1.7 assigned resume')
+    monkeypatch.setattr(settings, 'resume_storage_root', str(tmp_path))
+    statement_text = []
+
+    class FakeSession:
+        async def scalar(self, statement):
+            statement_text.append(str(statement))
+            return Resume(
+                id=resume_id,
+                candidate_id=candidate_id,
+                original_filename='assigned.pdf',
+                storage_key='assigned.pdf',
+                mime_type='application/pdf',
+                size_bytes=24,
+                fingerprint='b' * 64,
+            )
+
+    async def resume_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = resume_database
+    try:
+        response = TestClient(app).get(
+            f'/api/v1/resumes/{resume_id}/content',
+            headers={'Authorization': f'Bearer {token("hr_executive")}', 'Range': 'bytes=0-6'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 206
+    assert response.content == b'%PDF-1.'
+    assert 'owner_id' in statement_text[0]
+    assert 'applications.assigned_to' in statement_text[0]
+
+
 def test_candidate_csv_import_rejects_oversized_file_without_truncating():
     from backend.app.main import settings
 
