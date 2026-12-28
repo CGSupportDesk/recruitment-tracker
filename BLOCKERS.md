@@ -122,6 +122,7 @@
 - Next action: complete a read-only table-level parity audit where source credentials are available, then schedule the legacy Neon path retirement as a controlled change with backup and rollback evidence. Both hosted frontend contracts are already switched and live.
 - Resume-import note: validation found 5,641 source files, 5,549 unique supported PDF/DOCX files, 92 exact duplicates and approximately 1.56 GB. Profile extraction/import tooling is ready; binary ingestion is held for Oracle private storage so the free Neon PostgreSQL project is not exceeded.
 - Historical parity evidence (25 Dec 2026) is retained above for audit context. Current live evidence (28 Dec 2026) supersedes its staff-account finding: Oracle now returns the four intended active identities (`admin`, `kris`, `sach`, `sarath`) with the requested roles, and all four logins have been verified. Remaining B-001 work is controlled legacy-data retirement, not staff identity creation.
+- Latest parity attempt (29 Dec 2026): Vercel CLI authentication succeeded, but `vercel env run -e production` refused to inject the 19 secret values into the local child process and supplied no `DATABASE_URL`. The read-only parity preflight therefore could not connect to Neon; no credentials were printed or stored and no database was changed.
 
 ### B-002 — commercial Vercel eligibility
 
