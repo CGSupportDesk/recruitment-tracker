@@ -77,6 +77,7 @@
 - Recovery verification (28 Dec 2026): deployment `dpl_4zeSErc3SsF89AbteHEX3GvJwMMd` reached `Ready` and the custom domain now serves the exact current local bundle `assets/index-GHCAOlHM.js`; the refined attendance source, including the legacy-bundle cleanup, is live. No billing or plan change was made.
 - Latest promotion attempt (28 Dec 2026): the year-aware attendance copy correction in commit `e89bd75` is locally verified, but `vercel --prod --yes --scope cgs-upport-desk-s-projects` was rejected before build with `api-deployments-free-per-day` / `more than 100`. The live alias remains on `assets/index-GHCAOlHM.js`; no paid upgrade or retry loop was used.
 - Recovery after commit `840fd30` (28 Dec 2026): the Git-connected production build `dpl_s7nvQjm9J1AwELYbjBT3AasNxCLn` reached `Ready` and automatically promoted the attendance review navigation polish. `infra/verify-live-bundle.ps1` and hosted endpoint preflight both passed; the prior local/live mismatch is resolved.
+- Promotion attempt after commit `da23c7b` (28 Dec 2026): Vercel rejected the client/role empty-state release before build with `api-deployments-free-per-day` / more than 100 deployments. No paid upgrade or retry loop was used; the existing Ready alias remains healthy but does not yet include this UI change.
 
 ### B-001 — controlled Oracle source-of-truth cutover incomplete
 
