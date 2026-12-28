@@ -8,6 +8,8 @@
 
 - Authenticated production browser QA: Admin login succeeded, `/attendance` rendered the team approval matrix with 3 users and the pending review queue, the year/month controls switched to January 2027 and displayed the 2027 month view, the responsive 390×844 layout rendered without a visible route failure, and Playwright reported zero console errors or warnings. No attendance record was approved or mutated during this check.
 
+- Live privacy-control QA: Admin `/api/v1/retention/audit` returned HTTP 200 with `action: review_only`, `deletion_enabled: false`, 5,591 candidates and zero stale candidates; the same endpoint returned HTTP 403 for HR Lead `sach`. The Admin Settings retention surface is present and no deletion/anonymization policy was invented or executed.
+
 ## 28 December 2026 — login rate-limit false lockout fixed
 
 - Successful staff logins no longer consume a shared source-IP quota.
