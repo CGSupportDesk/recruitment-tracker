@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Unified icons, overlays and gradients across modules with shared truhyre red/ink/panel tokens; verified brand guard, lint, build and 134 frontend tests, then pushed commit `bff4655` to `main`.
 - Hardened local backup creation against failed-run leftovers and timestamp collisions; verified the latest complete backup remains readable and safe.
 - Re-ran hosted continuity and Vercel release checks after the candidate-name safety deployment; both passed without infrastructure or billing changes.
 - Hardened Smart Resume Database display safety for legacy phone-only, heading and icon-glyph names; deployed and verified the affected live search flow.

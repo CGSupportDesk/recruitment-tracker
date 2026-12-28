@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — shared brand visual system
+
+- Unified shared icon treatment around Lucide and the truhyre red/ink palette; slate-colored Lucide instances now resolve to the brand accent while explicit white/ink treatments remain available for contrast surfaces.
+- Added shared dark and soft brand gradient tokens, moved remaining dark overlays to the `ink` token, and replaced the final hard-coded chart white with the shared panel token.
+- Verified with the brand guard, ESLint, production build and 134 frontend tests; committed as `bff4655` and pushed to `main` for the Vercel release check.
+
 ## 28 December 2026 — backup partial-run hardening
 
 - Found an old incomplete backup directory from a failed historical run; the latest complete backup `/srv/truhyre/backups/20261228T024933Z` still passes checksum, PostgreSQL dump and archive-safety verification.
