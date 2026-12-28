@@ -87,3 +87,4 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Re-run the current production regression gate after the latest Git-connected promotion: Vercel bundle matches local output, frontend 182/182 and backend 286/286 pass; the only test output is the known ErrorBoundary failure-path logging and one existing pytest-asyncio deprecation warning.
 - [DONE] Re-run the live 19-surface role-isolation matrix after the Admin credential reset: 57/57 assertions passed with no production mutations.
 - [DONE] Re-run the read-only Oracle backup freshness gate: checksum, PostgreSQL dump readability, resume-archive safety and 36-hour freshness all passed; off-host replication remains intentionally open.
+- [DONE] Run production dependency security audits: JavaScript production dependencies and Python backend requirements both report no known vulnerabilities.
