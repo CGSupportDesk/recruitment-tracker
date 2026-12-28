@@ -92,6 +92,9 @@ def _infer_name_from_filename(filename: str | None) -> str | None:
     stem = Path(filename).stem
     stem = re.sub(r'^(?:\d{6,}[_ -]*)+', '', stem)
     stem = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', stem)
+    separated_resume_name = re.match(r'(?i)^(?:resume|resumes|cv|profile)\s*[-_]\s*(.+?)(?:\s+-\s+|$)', stem)
+    if separated_resume_name:
+        stem = f"Resume {separated_resume_name.group(1)}"
     stem = re.split(r'\s*[-|]\s*(?=(?:exp|experience|yrs?|years?)(?:\d|\b))', stem, maxsplit=1, flags=re.IGNORECASE)[0]
     numeric_copy_suffix = bool(re.search(r'(?:[_ -])\d{1,3}$', stem))
     stem = re.sub(r'[_().\-]+', ' ', stem)
@@ -99,7 +102,7 @@ def _infer_name_from_filename(filename: str | None) -> str | None:
     words = [word for word in re.split(r'\s+', stem) if word and word.lower() not in ignored and not word.isdigit()]
     if not words or len(words) > 5:
         return None
-    name_after_resume_marker = bool(re.search(r'(?i)^(?:resume|resumes|cv|profile)[ _-]*[a-z]{3,}', Path(filename).stem))
+    name_after_resume_marker = bool(re.search(r'(?i)^(?:resume|resumes|cv|profile)[ _-]*[a-z]{3,}', stem))
     # A filename such as ``Harshinder 2.pdf`` is a common duplicate-copy
     # convention and leaves one clear name token after the numeric suffix.
     # Accept only that narrow shape; generic names such as
