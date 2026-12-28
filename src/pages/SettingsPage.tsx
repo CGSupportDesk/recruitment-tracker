@@ -1,36 +1,88 @@
-import { useEffect, useState, type FormEvent } from 'react';
-import { Edit3, KeyRound, LogOut, Save, ShieldCheck, Trash2, UserPlus, X } from 'lucide-react';
-import { AdminPresencePanel } from '../components/AdminPresencePanel';
-import { createUser, deleteUser, fetchRetentionAudit, fetchUsers, logout, type AuthProfile, type ManagedUser, type RetentionAudit, updateUser, updateUserPassword, usesOracleApi } from '../lib/apiClient';
+import { useEffect, useState, type FormEvent } from "react";
+import {
+  Edit3,
+  KeyRound,
+  LogOut,
+  Save,
+  ShieldCheck,
+  Trash2,
+  UserPlus,
+  X,
+} from "lucide-react";
+import { AdminPresencePanel } from "../components/AdminPresencePanel";
+import {
+  createUser,
+  deleteUser,
+  fetchRetentionAudit,
+  fetchUsers,
+  logout,
+  type AuthProfile,
+  type ManagedUser,
+  type RetentionAudit,
+  updateUser,
+  updateUserPassword,
+  usesOracleApi,
+} from "../lib/apiClient";
 
 interface SettingsPageProps {
   profile: AuthProfile | null;
   onLogout: () => void;
 }
 
-const roleLabels: Record<AuthProfile['role'], string> = {
-  admin: 'Admin',
-  hr_lead: 'HR Lead',
-  hr_executive: 'HR Executive',
+const roleLabels: Record<AuthProfile["role"], string> = {
+  admin: "Admin",
+  hr_lead: "HR Lead",
+  hr_executive: "HR Executive",
 };
 
 export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
   const [users, setUsers] = useState<ManagedUser[]>([]);
-  const [form, setForm] = useState({ full_name: '', username: '', password: '', role: 'hr_executive' as AuthProfile['role'] });
+  const [form, setForm] = useState({
+    full_name: "",
+    username: "",
+    password: "",
+    role: "hr_executive" as AuthProfile["role"],
+  });
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [passwords, setPasswords] = useState<Record<string, string>>({});
   const [busyUserId, setBusyUserId] = useState<string | null>(null);
   const [editingUserId, setEditingUserId] = useState<string | null>(null);
-  const [edits, setEdits] = useState<Record<string, { full_name: string; username: string; role: AuthProfile['role']; password: string }>>({});
-  const [retentionAudit, setRetentionAudit] = useState<RetentionAudit | null>(null);
+  const [edits, setEdits] = useState<
+    Record<
+      string,
+      {
+        full_name: string;
+        username: string;
+        role: AuthProfile["role"];
+        password: string;
+      }
+    >
+  >({});
+  const [retentionAudit, setRetentionAudit] = useState<RetentionAudit | null>(
+    null,
+  );
 
   useEffect(() => {
-    if (profile?.role !== 'admin') return;
-    void fetchUsers().then((result) => setUsers(result.users)).catch((reason) => setError(reason instanceof Error ? reason.message : 'Unable to load users.'));
+    if (profile?.role !== "admin") return;
+    void fetchUsers()
+      .then((result) => setUsers(result.users))
+      .catch((reason) =>
+        setError(
+          reason instanceof Error ? reason.message : "Unable to load users.",
+        ),
+      );
     if (usesOracleApi) {
-      void fetchRetentionAudit().then(setRetentionAudit).catch((reason) => setError(reason instanceof Error ? reason.message : 'Unable to load retention audit.'));
+      void fetchRetentionAudit()
+        .then(setRetentionAudit)
+        .catch((reason) =>
+          setError(
+            reason instanceof Error
+              ? reason.message
+              : "Unable to load retention audit.",
+          ),
+        );
     }
   }, [profile?.role]);
 
@@ -42,47 +94,85 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
     const fullName = form.full_name.trim();
     const username = form.username.trim();
     if (!fullName || !username || !form.password) {
-      setError('Full name, username, and password are required.');
+      setError("Full name, username, and password are required.");
       setSaving(false);
       return;
     }
     try {
-      const result = await createUser({ ...form, full_name: fullName, username });
+      const result = await createUser({
+        ...form,
+        full_name: fullName,
+        username,
+      });
       setUsers((current) => [...current, result.user]);
-      setForm({ full_name: '', username: '', password: '', role: 'hr_executive' });
+      setForm({
+        full_name: "",
+        username: "",
+        password: "",
+        role: "hr_executive",
+      });
       setMessage(`User ${result.user.username} created.`);
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : 'Unable to create user.');
+      setError(
+        reason instanceof Error ? reason.message : "Unable to create user.",
+      );
     } finally {
       setSaving(false);
     }
   }
 
   async function changePassword(user: ManagedUser) {
-    const password = passwords[user.id] || '';
-    if (!password) return setError(`Enter a new password for ${user.username}.`);
-    setBusyUserId(user.id); setError(null); setMessage(null);
+    const password = passwords[user.id] || "";
+    if (!password)
+      return setError(`Enter a new password for ${user.username}.`);
+    setBusyUserId(user.id);
+    setError(null);
+    setMessage(null);
     try {
       await updateUserPassword(user.id, password);
-      setPasswords((current) => ({ ...current, [user.id]: '' }));
+      setPasswords((current) => ({ ...current, [user.id]: "" }));
       setMessage(`Password updated for ${user.username}.`);
-    } catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to update password.'); } finally { setBusyUserId(null); }
+    } catch (reason) {
+      setError(
+        reason instanceof Error ? reason.message : "Unable to update password.",
+      );
+    } finally {
+      setBusyUserId(null);
+    }
   }
 
   async function removeUser(user: ManagedUser) {
-    if (!window.confirm(`Delete user ${user.username}? This cannot be undone.`)) return;
-    setBusyUserId(user.id); setError(null); setMessage(null);
+    if (!window.confirm(`Delete user ${user.username}? This cannot be undone.`))
+      return;
+    setBusyUserId(user.id);
+    setError(null);
+    setMessage(null);
     try {
       await deleteUser(user.id);
       setUsers((current) => current.filter((item) => item.id !== user.id));
       setMessage(`User ${user.username} deleted.`);
-    } catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to delete user.'); } finally { setBusyUserId(null); }
+    } catch (reason) {
+      setError(
+        reason instanceof Error ? reason.message : "Unable to delete user.",
+      );
+    } finally {
+      setBusyUserId(null);
+    }
   }
 
   function beginEdit(user: ManagedUser) {
     setEditingUserId(user.id);
-    setEdits((current) => ({ ...current, [user.id]: { full_name: user.full_name, username: user.username, role: user.role, password: '' } }));
-    setError(null); setMessage(null);
+    setEdits((current) => ({
+      ...current,
+      [user.id]: {
+        full_name: user.full_name,
+        username: user.username,
+        role: user.role,
+        password: "",
+      },
+    }));
+    setError(null);
+    setMessage(null);
   }
 
   async function saveEdit(user: ManagedUser) {
@@ -91,16 +181,31 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
     const fullName = edit.full_name.trim();
     const username = edit.username.trim();
     if (!fullName || !username) {
-      setError('Full name and username cannot be blank.');
+      setError("Full name and username cannot be blank.");
       return;
     }
-    setBusyUserId(user.id); setError(null); setMessage(null);
+    setBusyUserId(user.id);
+    setError(null);
+    setMessage(null);
     try {
-      const result = await updateUser(user.id, { full_name: fullName, username, role: edit.role, ...(edit.password ? { password: edit.password } : {}) });
-      setUsers((current) => current.map((item) => item.id === user.id ? result.user : item));
+      const result = await updateUser(user.id, {
+        full_name: fullName,
+        username,
+        role: edit.role,
+        ...(edit.password ? { password: edit.password } : {}),
+      });
+      setUsers((current) =>
+        current.map((item) => (item.id === user.id ? result.user : item)),
+      );
       setEditingUserId(null);
       setMessage(`User ${result.user.username} updated.`);
-    } catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to update user.'); } finally { setBusyUserId(null); }
+    } catch (reason) {
+      setError(
+        reason instanceof Error ? reason.message : "Unable to update user.",
+      );
+    } finally {
+      setBusyUserId(null);
+    }
   }
 
   return (
@@ -112,7 +217,9 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
           </div>
           <div>
             <h2 className="font-semibold">Access</h2>
-            <p className="text-sm text-slate-500">Authenticated staff workspace</p>
+            <p className="text-sm text-slate-500">
+              Authenticated staff workspace
+            </p>
           </div>
         </div>
         <div className="mt-6 grid gap-3">
@@ -122,7 +229,9 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
           </div>
           <div className="rounded-lg bg-slate-50 p-4">
             <div className="label">Role</div>
-            <div className="mt-1 font-semibold">{profile?.role ? roleLabels[profile.role] : '-'}</div>
+            <div className="mt-1 font-semibold">
+              {profile?.role ? roleLabels[profile.role] : "-"}
+            </div>
           </div>
         </div>
         <button
@@ -136,58 +245,432 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
           Sign out
         </button>
       </section>
-      {profile?.role === 'admin' && (
+      {profile?.role === "admin" && (
         <section className="glass-panel min-w-0 p-6 xl:col-span-2">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-600 text-white"><UserPlus size={20} /></div>
+            <div className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-600 text-white">
+              <UserPlus size={20} />
+            </div>
             <div>
               <h2 className="font-semibold">User management</h2>
-              <p className="text-sm text-slate-500">Admin-controlled usernames, passwords, names, and access levels.</p>
+              <p className="text-sm text-slate-500">
+                Admin-controlled usernames, passwords, names, and access levels.
+              </p>
             </div>
           </div>
-          <form onSubmit={submitUser} className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            <label><span className="label">Full name</span><input className="field mt-1" autoComplete="name" value={form.full_name} onChange={(event) => setForm({ ...form, full_name: event.target.value })} required /></label>
-            <label><span className="label">Username</span><input className="field mt-1" name="username" autoComplete="username" value={form.username} onChange={(event) => setForm({ ...form, username: event.target.value })} required /></label>
-            <label><span className="label">Password</span><input className="field mt-1" name="password" type="password" autoComplete="new-password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} required /></label>
-            <label><span className="label">Access level</span><select aria-label="New user access level" className="field mt-1" value={form.role} onChange={(event) => setForm({ ...form, role: event.target.value as AuthProfile['role'] })}><option value="hr_lead">HR Lead</option><option value="hr_executive">HR Executive</option><option value="admin">Admin</option></select></label>
-            <div className="md:col-span-2 xl:col-span-4"><button className="btn-primary" disabled={saving}><UserPlus size={16} />{saving ? 'Creating user...' : 'Create user'}</button></div>
+          <form
+            onSubmit={submitUser}
+            className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4"
+          >
+            <label>
+              <span className="label">Full name</span>
+              <input
+                className="field mt-1"
+                autoComplete="name"
+                value={form.full_name}
+                onChange={(event) =>
+                  setForm({ ...form, full_name: event.target.value })
+                }
+                required
+              />
+            </label>
+            <label>
+              <span className="label">Username</span>
+              <input
+                className="field mt-1"
+                name="username"
+                autoComplete="username"
+                value={form.username}
+                onChange={(event) =>
+                  setForm({ ...form, username: event.target.value })
+                }
+                required
+              />
+            </label>
+            <label>
+              <span className="label">Password</span>
+              <input
+                className="field mt-1"
+                name="password"
+                type="password"
+                autoComplete="new-password"
+                value={form.password}
+                onChange={(event) =>
+                  setForm({ ...form, password: event.target.value })
+                }
+                required
+              />
+            </label>
+            <label>
+              <span className="label">Access level</span>
+              <select
+                aria-label="New user access level"
+                className="field mt-1"
+                value={form.role}
+                onChange={(event) =>
+                  setForm({
+                    ...form,
+                    role: event.target.value as AuthProfile["role"],
+                  })
+                }
+              >
+                <option value="hr_lead">HR Lead</option>
+                <option value="hr_executive">HR Executive</option>
+                <option value="admin">Admin</option>
+              </select>
+            </label>
+            <div className="md:col-span-2 xl:col-span-4">
+              <button className="btn-primary" disabled={saving}>
+                <UserPlus size={16} />
+                {saving ? "Creating user..." : "Create user"}
+              </button>
+            </div>
           </form>
-          {(error || message) && <div role={error ? 'alert' : 'status'} aria-live="polite" className={`mt-4 rounded-md px-3 py-2 text-sm ${error ? 'bg-brand-50 text-brand-700' : 'bg-brand-50 text-brand-700'}`}>{error ?? message}</div>}
-          <div className="mt-6 overflow-x-auto"><table className="w-full min-w-[860px] text-left text-sm"><thead><tr className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-400"><th className="px-3 py-3">Full name</th><th className="px-3 py-3">Username</th><th className="px-3 py-3">Access level</th><th className="px-3 py-3">Password</th><th className="px-3 py-3">Actions</th></tr></thead><tbody>{users.map((user) => { const edit = edits[user.id]; const isEditing = editingUserId === user.id && edit; return <tr key={user.id} className="border-b border-slate-50">{isEditing ? <><td className="px-3 py-3"><input aria-label={`Edit full name for ${user.full_name}`} className="field" autoComplete="name" value={edit.full_name} onChange={(event) => setEdits((current) => ({ ...current, [user.id]: { ...edit, full_name: event.target.value } }))} /></td><td className="px-3 py-3"><input aria-label={`Edit username for ${user.full_name}`} className="field" autoComplete="username" value={edit.username} onChange={(event) => setEdits((current) => ({ ...current, [user.id]: { ...edit, username: event.target.value } }))} /></td><td className="px-3 py-3"><select aria-label={`Edit access level for ${user.full_name}`} className="field" value={edit.role} onChange={(event) => setEdits((current) => ({ ...current, [user.id]: { ...edit, role: event.target.value as AuthProfile['role'] } }))}><option value="admin">Admin</option><option value="hr_lead">HR Lead</option><option value="hr_executive">HR Executive</option></select></td><td className="px-3 py-3"><input aria-label={`Edit password for ${user.full_name}`} className="field" type="password" autoComplete="new-password" placeholder="Leave blank to keep" value={edit.password} onChange={(event) => setEdits((current) => ({ ...current, [user.id]: { ...edit, password: event.target.value } }))} /></td><td className="px-3 py-3"><div className="flex gap-2"><button aria-label={`Save changes for ${user.full_name}`} className="btn-primary px-3 py-2" disabled={busyUserId === user.id} onClick={() => void saveEdit(user)}><Save size={14} />Save</button><button aria-label={`Cancel editing ${user.full_name}`} className="btn-secondary px-3 py-2" disabled={busyUserId === user.id} onClick={() => setEditingUserId(null)}><X size={14} />Cancel</button></div></td></> : <><td className="px-3 py-3 font-semibold">{user.full_name}</td><td className="px-3 py-3">{user.username}</td><td className="px-3 py-3">{roleLabels[user.role]}</td><td className="px-3 py-3"><form id={`password-${user.id}`} onSubmit={(event) => { event.preventDefault(); void changePassword(user); }}><input type="text" className="sr-only" name="username" autoComplete="username" defaultValue={user.username} /><input aria-label={`New password for ${user.full_name}`} className="field max-w-52" name="password" type="password" autoComplete="new-password" placeholder="Set new password" value={passwords[user.id] || ''} onChange={(event) => setPasswords((current) => ({ ...current, [user.id]: event.target.value }))} /></form></td><td className="px-3 py-3"><div className="flex flex-wrap gap-2"><button aria-label={`Edit ${user.full_name}`} className="btn-secondary px-3 py-2" onClick={() => beginEdit(user)}><Edit3 size={14} />Edit</button><button type="submit" form={`password-${user.id}`} aria-label={`Save password for ${user.full_name}`} className="btn-secondary px-3 py-2" disabled={busyUserId === user.id}><KeyRound size={14} />Password</button><button aria-label={`Delete ${user.full_name}`} className="btn-danger px-3 py-2" disabled={busyUserId === user.id || user.id === profile?.id} onClick={() => void removeUser(user)} title={user.id === profile?.id ? 'You cannot delete your current account' : 'Delete user'}><Trash2 size={14} />Delete</button></div></td></> }</tr>; })}</tbody></table></div>
+          {(error || message) && (
+            <div
+              role={error ? "alert" : "status"}
+              aria-live="polite"
+              className={`mt-4 rounded-md px-3 py-2 text-sm ${error ? "bg-brand-50 text-brand-700" : "bg-brand-50 text-brand-700"}`}
+            >
+              {error ?? message}
+            </div>
+          )}
+          <div className="mt-6 overflow-x-auto">
+            <table className="w-full min-w-[860px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-400">
+                  <th className="px-3 py-3">Full name</th>
+                  <th className="px-3 py-3">Username</th>
+                  <th className="px-3 py-3">Access level</th>
+                  <th className="px-3 py-3">Password</th>
+                  <th className="px-3 py-3">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {users.map((user) => {
+                  const edit = edits[user.id];
+                  const isEditing = editingUserId === user.id && edit;
+                  return (
+                    <tr key={user.id} className="border-b border-slate-50">
+                      {isEditing ? (
+                        <>
+                          <td className="px-3 py-3">
+                            <input
+                              aria-label={`Edit full name for ${user.full_name}`}
+                              className="field"
+                              autoComplete="name"
+                              value={edit.full_name}
+                              onChange={(event) =>
+                                setEdits((current) => ({
+                                  ...current,
+                                  [user.id]: {
+                                    ...edit,
+                                    full_name: event.target.value,
+                                  },
+                                }))
+                              }
+                            />
+                          </td>
+                          <td className="px-3 py-3">
+                            <input
+                              aria-label={`Edit username for ${user.full_name}`}
+                              className="field"
+                              autoComplete="username"
+                              value={edit.username}
+                              onChange={(event) =>
+                                setEdits((current) => ({
+                                  ...current,
+                                  [user.id]: {
+                                    ...edit,
+                                    username: event.target.value,
+                                  },
+                                }))
+                              }
+                            />
+                          </td>
+                          <td className="px-3 py-3">
+                            <select
+                              aria-label={`Edit access level for ${user.full_name}`}
+                              className="field"
+                              value={edit.role}
+                              onChange={(event) =>
+                                setEdits((current) => ({
+                                  ...current,
+                                  [user.id]: {
+                                    ...edit,
+                                    role: event.target
+                                      .value as AuthProfile["role"],
+                                  },
+                                }))
+                              }
+                            >
+                              <option value="admin">Admin</option>
+                              <option value="hr_lead">HR Lead</option>
+                              <option value="hr_executive">HR Executive</option>
+                            </select>
+                          </td>
+                          <td className="px-3 py-3">
+                            <input
+                              aria-label={`Edit password for ${user.full_name}`}
+                              className="field"
+                              type="password"
+                              autoComplete="new-password"
+                              placeholder="Leave blank to keep"
+                              value={edit.password}
+                              onChange={(event) =>
+                                setEdits((current) => ({
+                                  ...current,
+                                  [user.id]: {
+                                    ...edit,
+                                    password: event.target.value,
+                                  },
+                                }))
+                              }
+                            />
+                          </td>
+                          <td className="px-3 py-3">
+                            <div className="flex gap-2">
+                              <button
+                                aria-label={`Save changes for ${user.full_name}`}
+                                className="btn-primary px-3 py-2"
+                                disabled={busyUserId === user.id}
+                                onClick={() => void saveEdit(user)}
+                              >
+                                <Save size={14} />
+                                Save
+                              </button>
+                              <button
+                                aria-label={`Cancel editing ${user.full_name}`}
+                                className="btn-secondary px-3 py-2"
+                                disabled={busyUserId === user.id}
+                                onClick={() => setEditingUserId(null)}
+                              >
+                                <X size={14} />
+                                Cancel
+                              </button>
+                            </div>
+                          </td>
+                        </>
+                      ) : (
+                        <>
+                          <td className="px-3 py-3 font-semibold">
+                            {user.full_name}
+                          </td>
+                          <td className="px-3 py-3">{user.username}</td>
+                          <td className="px-3 py-3">{roleLabels[user.role]}</td>
+                          <td className="px-3 py-3">
+                            <form
+                              id={`password-${user.id}`}
+                              onSubmit={(event) => {
+                                event.preventDefault();
+                                void changePassword(user);
+                              }}
+                            >
+                              <input
+                                aria-label={`Username for password change for ${user.full_name}`}
+                                type="text"
+                                className="sr-only"
+                                name="username"
+                                autoComplete="username"
+                                defaultValue={user.username}
+                              />
+                              <input
+                                aria-label={`New password for ${user.full_name}`}
+                                className="field max-w-52"
+                                name="password"
+                                type="password"
+                                autoComplete="new-password"
+                                placeholder="Set new password"
+                                value={passwords[user.id] || ""}
+                                onChange={(event) =>
+                                  setPasswords((current) => ({
+                                    ...current,
+                                    [user.id]: event.target.value,
+                                  }))
+                                }
+                              />
+                            </form>
+                          </td>
+                          <td className="px-3 py-3">
+                            <div className="flex flex-wrap gap-2">
+                              <button
+                                aria-label={`Edit ${user.full_name}`}
+                                className="btn-secondary px-3 py-2"
+                                onClick={() => beginEdit(user)}
+                              >
+                                <Edit3 size={14} />
+                                Edit
+                              </button>
+                              <button
+                                type="submit"
+                                form={`password-${user.id}`}
+                                aria-label={`Save password for ${user.full_name}`}
+                                className="btn-secondary px-3 py-2"
+                                disabled={busyUserId === user.id}
+                              >
+                                <KeyRound size={14} />
+                                Password
+                              </button>
+                              <button
+                                aria-label={`Delete ${user.full_name}`}
+                                className="btn-danger px-3 py-2"
+                                disabled={
+                                  busyUserId === user.id ||
+                                  user.id === profile?.id
+                                }
+                                onClick={() => void removeUser(user)}
+                                title={
+                                  user.id === profile?.id
+                                    ? "You cannot delete your current account"
+                                    : "Delete user"
+                                }
+                              >
+                                <Trash2 size={14} />
+                                Delete
+                              </button>
+                            </div>
+                          </td>
+                        </>
+                      )}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </section>
       )}
-      {profile?.role === 'admin' && retentionAudit && (
-        <section className="glass-panel min-w-0 p-6 xl:col-span-2" aria-labelledby="retention-audit-heading">
+      {profile?.role === "admin" && retentionAudit && (
+        <section
+          className="glass-panel min-w-0 p-6 xl:col-span-2"
+          aria-labelledby="retention-audit-heading"
+        >
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-600 text-white"><ShieldCheck size={20} /></div>
+            <div className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-600 text-white">
+              <ShieldCheck size={20} />
+            </div>
             <div>
-              <h2 id="retention-audit-heading" className="font-semibold">Data retention audit</h2>
-              <p className="text-sm text-slate-500">Read-only review of candidate data that may need an approved retention decision.</p>
+              <h2 id="retention-audit-heading" className="font-semibold">
+                Data retention audit
+              </h2>
+              <p className="text-sm text-slate-500">
+                Read-only review of candidate data that may need an approved
+                retention decision.
+              </p>
             </div>
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="rounded-lg bg-slate-50 p-4"><div className="label">Candidates reviewed</div><div className="mt-1 text-2xl font-semibold">{retentionAudit.candidate_count}</div></div>
-            <div className="rounded-lg bg-brand-100 p-4"><div className="label">Potentially stale</div><div className="mt-1 text-2xl font-semibold text-brand-900">{retentionAudit.stale_candidate_count}</div></div>
-            <div className="rounded-lg bg-slate-50 p-4"><div className="label">Retention window</div><div className="mt-1 text-2xl font-semibold">{retentionAudit.retention_days}d</div></div>
-            <div className="rounded-lg bg-slate-50 p-4"><div className="label">Resume storage</div><div className="mt-1 text-2xl font-semibold">{(retentionAudit.resume_bytes / (1024 * 1024)).toFixed(1)} MB</div></div>
+            <div className="rounded-lg bg-slate-50 p-4">
+              <div className="label">Candidates reviewed</div>
+              <div className="mt-1 text-2xl font-semibold">
+                {retentionAudit.candidate_count}
+              </div>
+            </div>
+            <div className="rounded-lg bg-brand-100 p-4">
+              <div className="label">Potentially stale</div>
+              <div className="mt-1 text-2xl font-semibold text-brand-900">
+                {retentionAudit.stale_candidate_count}
+              </div>
+            </div>
+            <div className="rounded-lg bg-slate-50 p-4">
+              <div className="label">Retention window</div>
+              <div className="mt-1 text-2xl font-semibold">
+                {retentionAudit.retention_days}d
+              </div>
+            </div>
+            <div className="rounded-lg bg-slate-50 p-4">
+              <div className="label">Resume storage</div>
+              <div className="mt-1 text-2xl font-semibold">
+                {(retentionAudit.resume_bytes / (1024 * 1024)).toFixed(1)} MB
+              </div>
+            </div>
           </div>
-          {retentionAudit.stale_candidates?.length ? <div className="mt-5 overflow-x-auto rounded-xl border border-slate-100"><div className="border-b border-slate-100 bg-slate-50 px-4 py-3 text-sm font-semibold">Oldest candidates needing review</div><table className="w-full min-w-[620px] text-left text-sm"><thead className="table-head"><tr><th className="px-4 py-3">Candidate</th><th className="px-4 py-3">Extraction</th><th className="px-4 py-3">Last activity</th></tr></thead><tbody>{retentionAudit.stale_candidates.slice(0, 10).map((candidate) => <tr key={candidate.id} className="border-b border-slate-50"><td className="px-4 py-3 font-semibold">{candidate.full_name || 'Name needs review'}</td><td className="px-4 py-3 capitalize text-slate-500">{candidate.extraction_status}</td><td className="px-4 py-3 text-slate-500">{new Date(candidate.last_activity_at).toLocaleDateString()}</td></tr>)}</tbody></table>{retentionAudit.stale_candidates.length > 10 && <p className="px-4 py-3 text-xs text-slate-500">Showing the 10 oldest of {retentionAudit.stale_candidates.length} review records returned.</p>}</div> : null}
-          <p className="mt-4 text-sm text-slate-500">Status: review only. Automated deletion or anonymization is disabled until an approved retention and legal-hold policy exists.</p>
+          {retentionAudit.stale_candidates?.length ? (
+            <div className="mt-5 overflow-x-auto rounded-xl border border-slate-100">
+              <div className="border-b border-slate-100 bg-slate-50 px-4 py-3 text-sm font-semibold">
+                Oldest candidates needing review
+              </div>
+              <table className="w-full min-w-[620px] text-left text-sm">
+                <thead className="table-head">
+                  <tr>
+                    <th className="px-4 py-3">Candidate</th>
+                    <th className="px-4 py-3">Extraction</th>
+                    <th className="px-4 py-3">Last activity</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {retentionAudit.stale_candidates
+                    .slice(0, 10)
+                    .map((candidate) => (
+                      <tr
+                        key={candidate.id}
+                        className="border-b border-slate-50"
+                      >
+                        <td className="px-4 py-3 font-semibold">
+                          {candidate.full_name || "Name needs review"}
+                        </td>
+                        <td className="px-4 py-3 capitalize text-slate-500">
+                          {candidate.extraction_status}
+                        </td>
+                        <td className="px-4 py-3 text-slate-500">
+                          {new Date(
+                            candidate.last_activity_at,
+                          ).toLocaleDateString()}
+                        </td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+              {retentionAudit.stale_candidates.length > 10 && (
+                <p className="px-4 py-3 text-xs text-slate-500">
+                  Showing the 10 oldest of{" "}
+                  {retentionAudit.stale_candidates.length} review records
+                  returned.
+                </p>
+              )}
+            </div>
+          ) : null}
+          <p className="mt-4 text-sm text-slate-500">
+            Status: review only. Automated deletion or anonymization is disabled
+            until an approved retention and legal-hold policy exists.
+          </p>
         </section>
       )}
-      {profile?.role === 'admin' && <AdminPresencePanel />}
+      {profile?.role === "admin" && <AdminPresencePanel />}
       <section className="glass-panel min-w-0 p-6">
         <h2 className="font-semibold">Deployment</h2>
         <div className="mt-4 space-y-4 text-sm leading-6 text-slate-600">
-          {usesOracleApi ? <>
-            <p>Production data is served by the Oracle API. Keep PostgreSQL, Redis, JWT secrets and resume storage on the private API host.</p>
-            <div className="rounded-lg bg-ink p-4 font-mono text-xs text-white">VITE_API_BASE_URL=https://api.theclosinggap.net</div>
-            <p>The browser receives only the HTTPS API origin; database credentials and private resume storage never belong in Vercel or the frontend bundle.</p>
-          </> : <>
-            <p>This environment is using its configured continuity API. Keep continuity mode temporary and switch to the Oracle origin after its readiness check passes.</p>
-            <div className="rounded-lg bg-ink p-4 font-mono text-xs text-white">VITE_API_BASE_URL=https://api.theclosinggap.net</div>
-            <p>Never put database connection strings or JWT secrets in browser-exposed variables.</p>
-          </>}
+          {usesOracleApi ? (
+            <>
+              <p>
+                Production data is served by the Oracle API. Keep PostgreSQL,
+                Redis, JWT secrets and resume storage on the private API host.
+              </p>
+              <div className="rounded-lg bg-ink p-4 font-mono text-xs text-white">
+                VITE_API_BASE_URL=https://api.theclosinggap.net
+              </div>
+              <p>
+                The browser receives only the HTTPS API origin; database
+                credentials and private resume storage never belong in Vercel or
+                the frontend bundle.
+              </p>
+            </>
+          ) : (
+            <>
+              <p>
+                This environment is using its configured continuity API. Keep
+                continuity mode temporary and switch to the Oracle origin after
+                its readiness check passes.
+              </p>
+              <div className="rounded-lg bg-ink p-4 font-mono text-xs text-white">
+                VITE_API_BASE_URL=https://api.theclosinggap.net
+              </div>
+              <p>
+                Never put database connection strings or JWT secrets in
+                browser-exposed variables.
+              </p>
+            </>
+          )}
         </div>
       </section>
     </div>

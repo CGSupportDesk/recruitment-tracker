@@ -52,6 +52,7 @@ describe('SettingsPage admin controls', () => {
     expect(screen.getByText('Potentially stale')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Delete Admin User' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Delete Recruiter User' })).toBeEnabled();
+    expect(screen.getByLabelText('Username for password change for Recruiter User')).toHaveValue('recruiter');
     expect(screen.getByLabelText('New password for Recruiter User')).toHaveAttribute('autocomplete', 'new-password');
 
     fireEvent.change(screen.getByLabelText('New password for Recruiter User'), { target: { value: 'admin-set-password' } });
