@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Rechecked the public careers contract directly: careers host HTTP 200, required security headers present, Oracle API returned 27 public roles, and no candidate data was mutated.
 - Increased the hosted continuity smoke workflow to run every six hours for faster detection of API, CORS, DNS and portal regressions; checks remain read-only.
 - Verified the monitoring release in GitHub Actions; frontend and backend jobs both passed.
 - Rechecked production promotion: Vercel still rejects the latest release before build due to the free-plan daily deployment limit; the existing alias remains healthy and unchanged for the queued JavaScript fix.

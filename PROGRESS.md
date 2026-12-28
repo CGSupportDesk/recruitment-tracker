@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — public careers contract recheck
+
+- Direct HTTPS recheck returned the careers host with HTTP 200 and all expected security headers: HSTS, CSP restricted to the approved Oracle API, `nosniff`, `DENY`, strict referrer policy and a restrictive permissions policy.
+- Oracle `/api/careers` returned 27 public roles; no application was submitted. The browser-only “checking your browser” response is an edge anti-automation challenge, while direct production HTTP remains healthy.
+
 ## 28 December 2026 — hosted continuity monitoring increased
 
 - Increased the scheduled read-only hosted smoke check from daily to every six hours; each run still validates DNS, HTTPS shells, retired route boundaries, protected search, Oracle provider/readiness, public career roles and CORS.
