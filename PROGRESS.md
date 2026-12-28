@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 28 December 2026 — release gate repair and promotion status
+
+- Commit `c68fc3b` aligned attendance status styling with the shared truhyre brand/neutral palette and added the missing `brand-300` token.
+- Local brand guard, focused attendance tests, full frontend suite (29 files / 173 tests), lint, production build, secret scan and high-severity npm audit all passed.
+- GitHub CI and hosted smoke both passed for `c68fc3b`.
+- A single controlled Vercel production attempt was rejected by the free-plan `api-deployments-free-per-day` limit; the custom domain remains on the last healthy bundle and the new source is not claimed live.
+
 ## 28 December 2026 — attendance accessibility and hosted continuity recheck
 
 - Fixed the executive attendance calendar's `aria-labelledby` target so assistive technology announces the visible `Your attendance` heading; added regression coverage in commit `f1afaec`.

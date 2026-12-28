@@ -1,5 +1,11 @@
 # Changelog
 
+## 28 December 2026 — brand-system release repair
+
+- Replaced non-brand attendance status utilities with approved truhyre brand and neutral tokens.
+- Added the shared `brand-300` token used by attendance focus and pending-review states.
+- GitHub CI and hosted smoke passed; Vercel promotion remains deferred by the free-plan daily deployment limit.
+
 ## 28 December 2026 — attendance accessibility and continuity QA
 
 - Corrected the executive attendance calendar's accessible heading relationship and added a regression assertion.
