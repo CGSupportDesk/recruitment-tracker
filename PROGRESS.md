@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — fresh production continuity gate
+
+- `npm audit --audit-level=high` found 0 vulnerabilities.
+- `infra/verify-live-bundle.ps1` passed with an exact local/live JavaScript asset and SHA-256 match.
+- Hosted continuity passed: internal and careers shells 200, retired legacy routes 410, protected candidate search 401, Oracle provider/readiness/careers 200, 27 public roles and both approved CORS origins.
+
 ## 28 December 2026 — Settings mobile overflow smoke
 
 - Live Admin Settings at 390×844 reported `document.scrollWidth=380` against a 390px viewport, so no horizontal overflow was introduced.
