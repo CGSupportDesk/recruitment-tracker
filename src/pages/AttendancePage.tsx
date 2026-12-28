@@ -42,11 +42,11 @@ const count = (year: number, month: number) => new Date(year, month, 0).getDate(
 const monthName = (month: number, year?: number) => new Date(year ?? 2020, month - 1, 1).toLocaleString(undefined, { month: 'long' });
 
 const statusClasses: Record<string, string> = {
-  Present: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-  Absent: 'border-rose-200 bg-rose-50 text-rose-800',
-  Leave: 'border-violet-200 bg-violet-50 text-violet-800',
-  'Half day - first half': 'border-amber-200 bg-amber-50 text-amber-800',
-  'Half day - second half': 'border-sky-200 bg-sky-50 text-sky-800',
+  Present: 'border-brand-200 bg-brand-50 text-brand-800',
+  Absent: 'border-slate-300 bg-slate-200 text-slate-800',
+  Leave: 'border-brand-300 bg-brand-200 text-brand-900',
+  'Half day - first half': 'border-brand-200 bg-brand-100 text-brand-900',
+  'Half day - second half': 'border-slate-200 bg-slate-100 text-slate-700',
 };
 
 function statusShort(status?: string) {
@@ -58,11 +58,11 @@ function statusShort(status?: string) {
 }
 
 function statusTone(status?: string) {
-  if (status === 'Present') return 'bg-emerald-500';
-  if (status === 'Absent') return 'bg-rose-500';
-  if (status === 'Leave') return 'bg-violet-500';
-  if (status === 'Half day - first half') return 'bg-amber-500';
-  if (status === 'Half day - second half') return 'bg-sky-500';
+  if (status === 'Present') return 'bg-brand-500';
+  if (status === 'Absent') return 'bg-slate-500';
+  if (status === 'Leave') return 'bg-brand-400';
+  if (status === 'Half day - first half') return 'bg-brand-300';
+  if (status === 'Half day - second half') return 'bg-slate-400';
   return 'bg-slate-300';
 }
 
@@ -83,7 +83,7 @@ function MonthPicker({ year, month, setYear, setMonth }: { year: number; month: 
 }
 
 function Legend() {
-  const items: Array<[string, string, string]> = [['Unmarked', 'border-slate-200 bg-slate-50 text-slate-500', 'bg-slate-300'], ['Present', statusClasses.Present, 'bg-emerald-500'], ['Absent', statusClasses.Absent, 'bg-rose-500'], ['Leave', statusClasses.Leave, 'bg-violet-500'], ['Half day', 'border-amber-200 bg-amber-50 text-amber-800', 'bg-amber-500'], ['Holiday', 'border-brand-100 bg-brand-50/60 text-brand-700', 'bg-brand-500']];
+  const items: Array<[string, string, string]> = [['Unmarked', 'border-slate-200 bg-slate-50 text-slate-500', 'bg-slate-300'], ['Present', statusClasses.Present, 'bg-brand-500'], ['Absent', statusClasses.Absent, 'bg-slate-500'], ['Leave', statusClasses.Leave, 'bg-brand-400'], ['Half day', 'border-brand-200 bg-brand-100 text-brand-900', 'bg-brand-300'], ['Holiday', 'border-brand-100 bg-brand-50/60 text-brand-700', 'bg-brand-500']];
   return <div className="flex flex-wrap gap-2" aria-label="Attendance legend">{items.map(([label, classes, dot]) => <span key={label} className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold ${classes}`}><span className={`h-1.5 w-1.5 rounded-full ${dot}`} />{label}</span>)}</div>;
 }
 
@@ -112,11 +112,11 @@ function MonthToolbar({ year, month, countLabel }: { year: number; month: number
 
 function StatusChoices({ value, onChange }: { value: AttendanceStatus; onChange: (value: AttendanceStatus) => void }) {
   const choices: Array<{ value: AttendanceStatus; label: string; tone: string }> = [
-    { value: 'Present', label: 'Present', tone: 'border-emerald-200 bg-emerald-50 text-emerald-800' },
-    { value: 'Absent', label: 'Absent', tone: 'border-rose-200 bg-rose-50 text-rose-800' },
-    { value: 'Half day - first half', label: '1st half', tone: 'border-amber-200 bg-amber-50 text-amber-800' },
-    { value: 'Half day - second half', label: '2nd half', tone: 'border-sky-200 bg-sky-50 text-sky-800' },
-    { value: 'Leave', label: 'Leave', tone: 'border-violet-200 bg-violet-50 text-violet-800' },
+    { value: 'Present', label: 'Present', tone: 'border-brand-200 bg-brand-50 text-brand-800' },
+    { value: 'Absent', label: 'Absent', tone: 'border-slate-300 bg-slate-200 text-slate-800' },
+    { value: 'Half day - first half', label: '1st half', tone: 'border-brand-200 bg-brand-100 text-brand-900' },
+    { value: 'Half day - second half', label: '2nd half', tone: 'border-slate-200 bg-slate-100 text-slate-700' },
+    { value: 'Leave', label: 'Leave', tone: 'border-brand-300 bg-brand-200 text-brand-900' },
   ];
   return <div className="grid grid-cols-2 gap-2 sm:grid-cols-5" role="group" aria-label="Attendance status choices">{choices.map((choice) => <button key={choice.value} type="button" aria-pressed={value === choice.value} onClick={() => onChange(choice.value)} className={`rounded-xl border px-2 py-2.5 text-xs font-semibold transition hover:-translate-y-0.5 hover:shadow-sm ${choice.tone} ${value === choice.value ? 'ring-2 ring-brand-500 ring-offset-2' : 'opacity-70 hover:opacity-100'}`}>{choice.label}</button>)}</div>;
 }
