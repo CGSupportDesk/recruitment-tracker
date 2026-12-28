@@ -74,6 +74,11 @@
 - Oracle `/ready` remains `ready` with database, migrations, Redis and resume storage all `ok`.
 - Live resume counts remain stable at zero queued/processing jobs, nine scanned/unreadable review records and five likely job-description review records.
 
+## 28 December 2026 — live credentials-safety check
+
+- Authenticated Admin user-management read returned only `id`, `username`, `full_name`, `role`, `created_at` and `updated_at` fields.
+- Confirmed neither `password` nor `password_hash` is exposed by the live `/api/users` response; Oracle readiness remained `ready` during the check.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.
