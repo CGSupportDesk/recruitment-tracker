@@ -1,5 +1,9 @@
 # Changelog
 
+## 28 December 2026 — post-resilience role isolation recheck
+
+- Revalidated all 21 role-isolation assertions against Oracle; Admin, HR Lead and HR Executive access boundaries remain correct.
+
 ## 28 December 2026 — Oracle startup resilience
 
 - Prevented a transient Oracle `/ready` timeout from blanking the entire internal app.

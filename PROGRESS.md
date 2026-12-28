@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 28 December 2026 — post-resilience role isolation recheck
+
+- `infra/verify-role-isolation.ps1` passed all 21 Admin, HR Lead and HR Executive assertions against the current Oracle API after the startup-resilience release.
+
 ## 28 December 2026 — Oracle startup resilience
 
 - Hosted Oracle readiness timeouts no longer trap the entire app behind the outage screen; the app now fails open to the login page and lets the real authentication request report any remaining API issue.
