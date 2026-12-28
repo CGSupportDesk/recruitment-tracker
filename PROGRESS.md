@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — live attendance visual QA
+
+- Authenticated Chromium smoke opened the production Attendance page as Admin without console-visible failure.
+- Verified the one-month calendar, year/month selectors defaulting to December 2026, Today/previous/next controls, status legend, team-member selector, completion metrics, approval queue and the approved-day rendering.
+- Captured `output/playwright/attendance-live.png`; no clipping, overlap or palette inconsistency was observed in the rendered desktop layout.
+
 ## 2026-12-29 — attendance approval regression coverage
 
 - Added a frontend regression test for the HR Lead “Return this submission for update” path, including the rejected approval payload and success feedback.
