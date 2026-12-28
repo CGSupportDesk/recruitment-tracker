@@ -6,8 +6,8 @@
 
 ## 28 December 2026 — live role isolation recheck
 
-- Re-ran `infra/verify-role-isolation.ps1` against Oracle with Admin, HR Lead and HR Executive accounts after the attendance promotion.
-- All 15 assertions passed: Admin-only user/presence access remained protected, HR Lead retained team attendance review, and HR Executive retained candidate search without review/presence access.
+- Extended and re-ran `infra/verify-role-isolation.ps1` against Oracle with Admin, HR Lead and HR Executive accounts after the attendance promotion.
+- All 21 assertions passed: Admin-only user, audit, retention and presence access remained protected, HR Lead retained team attendance review, and HR Executive retained candidate search without review/presence access.
 
 ## 28 December 2026 — attendance UX promoted and verified
 

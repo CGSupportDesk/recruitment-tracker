@@ -4,7 +4,7 @@
 
 Run `infra/verify-role-isolation.ps1` with `TRUHYRE_QA_ADMIN_PASSWORD`, `TRUHYRE_QA_LEAD_PASSWORD` and `TRUHYRE_QA_EXECUTIVE_PASSWORD` supplied through the environment. The script checks authentication, Admin user management, attendance review, candidate search and Admin-only presence visibility for all three roles without storing credentials in the repository.
 
-Latest live recheck: all 15 Admin, HR Lead and HR Executive assertions passed against Oracle after the attendance UX promotion.
+Latest live recheck: all 21 Admin, HR Lead and HR Executive assertions passed against Oracle after adding audit-event and retention-audit authorization checks.
 
 Hosted continuity recheck also passed with Oracle enabled: DNS, portal shells, retired legacy boundaries, protected search, provider/readiness, public career roles and CORS all returned their expected results.
 

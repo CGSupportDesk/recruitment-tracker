@@ -18,6 +18,8 @@ if ([string]::IsNullOrWhiteSpace($AdminPassword) -or [string]::IsNullOrWhiteSpac
 $checks = @(
     @{ Path = '/api/auth/me'; Admin = 200; Lead = 200; Executive = 200 },
     @{ Path = '/api/users'; Admin = 200; Lead = 403; Executive = 403 },
+    @{ Path = '/api/v1/audit-events?limit=1'; Admin = 200; Lead = 403; Executive = 403 },
+    @{ Path = '/api/v1/retention/audit'; Admin = 200; Lead = 403; Executive = 403 },
     @{ Path = '/api/v1/attendance/review?year=2026&month=12'; Admin = 200; Lead = 200; Executive = 403 },
     @{ Path = '/api/v1/candidates/search?page=1&page_size=1'; Admin = 200; Lead = 200; Executive = 200 },
     @{ Path = '/api/v1/presence'; Admin = 200; Lead = 403; Executive = 403 }
