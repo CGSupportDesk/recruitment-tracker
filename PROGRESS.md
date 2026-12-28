@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — post-promotion source-quality checks
+
+- Brand consistency passed across 63 source files.
+- Tracked-secret scan passed across 219 tracked files.
+- ESLint passed with no warnings or errors.
+
 ## 2026-12-29 — post-promotion hosted continuity
 
 - After the holiday release promotion, internal and careers shells returned HTTP 200, Oracle health returned HTTP 200, and the exact local/live bundle check passed.
