@@ -4,6 +4,7 @@
 
 - Re-ran the complete frontend/backend regression gate after the visual consistency pass: 134 frontend tests and 252 backend tests passed.
 - Re-verified the shared brand guard across all 60 source files, including icon-library and gradient-token enforcement.
+- Added a reproducible root `npm run test:backend` QA command.
 - Added regression coverage for the Admin Settings retention review list and verified the production build.
 - Completed an authenticated live browser regression sweep across every internal route.
 - Confirmed chart labels/numbers, mobile no-overflow behavior and a clean browser console on the production alias.

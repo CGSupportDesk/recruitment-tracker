@@ -5,6 +5,7 @@
 - Frontend suite passes: 134 tests across 27 files.
 - Backend suite passes: 252 tests, with one existing `pytest-asyncio` deprecation warning and no test failures.
 - Shared brand guard passes across 60 source files; all Lucide icons and decorative gradients remain within the truhyre brand/neutral token policy.
+- Added the root `npm run test:backend` command so the backend suite runs from the repository root with the correct import path.
 
 ## 28 December 2026 — retention UI regression coverage
 
