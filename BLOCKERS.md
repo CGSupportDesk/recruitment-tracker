@@ -220,4 +220,5 @@ The Oracle Always Free runtime does not currently include Tesseract or Python OC
 - `infra/verify-live-bundle.ps1` now passes with identical local/live asset `assets/index-BHbXBdvr.js` and matching SHA-256 hashes.
 - Hosted continuity preflight with Oracle enabled also passes. The previous free-plan deployment-quota blocker is resolved without a billing change.
 - Command Centre error-state coverage is now complete for the initial-load path; no remaining known defect was found in this audit.
+- A single direct promotion attempt after commit `98b2bcc` was rejected before build with Vercel `api-deployments-free-per-day` (more than 100). No repeated retry or billing change was made; the current live alias remains healthy on the previously verified bundle.
 

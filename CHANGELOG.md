@@ -905,4 +905,5 @@
 - Hosted continuity preflight passed with Oracle enabled: internal shell 200, careers shell 200, Oracle readiness 200, 27 public career roles and both approved CORS origins verified.
 - Vercel production deployment is now aligned with the verified source; live-bundle hash verification passed on `truhyre.theclosinggap.net`.
 - Command Centre initial-load failures now expose a proper accessible alert; regression coverage added.
+- Verification after the fix: frontend suite 27 files/159 tests and production build passed.
 

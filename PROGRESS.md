@@ -1577,6 +1577,7 @@ Last verified in this session:
 - Latest CI run for commit `000b5ba` completed successfully. Hosted continuity preflight also passed with Oracle enabled; the live services remain healthy while the internal alias awaits source promotion.
 - Vercel deployment `dpl_8UAZ8Qmpb3e8MmCxQW9P3VdJHvcw` is Ready and aliased to the internal domain. Local/live bundle verification passes with identical `index-BHbXBdvr.js` hashes; the deployment quota blocker is resolved without billing changes.
 - Fixed the command-centre early error path so failed daily-workspace loads are announced as alerts; focused tests 3/3 and lint pass.
+- Full frontend regression after the fix: 27 files/159 tests passed and production build completed successfully. Direct Vercel promotion is parked again behind the free daily quota.
 - GitHub Actions run 124 for the latest main commit completed successfully; the frontend and backend CI jobs both passed their dependency audit, test, lint/build and compile checks.
 - Oracle recovery advanced to a responsive guest and a persistent 2 GB swap file was added to the existing 30 GB boot volume (24 GB was free); this is a no-cost, reversible memory safeguard. DNF repository metadata still overwhelmed the 498 MiB VM during the PostgreSQL/Redis transaction, so package installation stopped with no database, API service or resume data installed. The native installer now skips already-installed RPMs, uses the actual `git-core`/`file-libs` package names and disables unrelated repositories with bounded network retries.
 
