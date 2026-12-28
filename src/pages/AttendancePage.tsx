@@ -88,7 +88,7 @@ function CalendarGrid({ year, month, records, onSelect, selected, labelledBy, me
   const todayKey = key(today.getFullYear(), today.getMonth() + 1, today.getDate());
   const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   return (
-    <div className="overflow-x-auto" role="grid" aria-labelledby={labelledBy}>
+    <div className="overflow-x-auto" role="grid" aria-label={`${monthName(month, year)} ${year} attendance calendar`} aria-labelledby={labelledBy}>
       <div className="min-w-[650px] rounded-2xl border border-slate-200 bg-slate-50/70 p-2.5 sm:p-3">
         <div className="grid grid-cols-7 gap-2">
           {weekdays.map((day) => <div key={day} role="columnheader" className="px-2 py-1.5 text-left text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">{day}</div>)}

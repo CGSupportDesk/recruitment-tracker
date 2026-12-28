@@ -901,4 +901,5 @@
 - Updated attendance regression coverage for the richer calendar labels.
 - Verification: attendance tests 10/10, frontend suite 27 files/159 tests, production build and ESLint passed.
 - Calendar day controls use `aria-pressed` for selected state and `aria-current="date"` for today.
+- Added an explicit month/year accessible name to each attendance calendar grid.
 
