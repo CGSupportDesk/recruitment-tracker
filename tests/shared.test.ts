@@ -44,7 +44,7 @@ describe('legacy production guard', () => {
 
     expect(legacyApiDisabled(req, res)).toBe(true);
     expect(res.status).toHaveBeenCalledWith(410);
-    expect(res.json).toHaveBeenCalledWith({ error: 'Legacy Vercel API is disabled in production; use the Oracle API.' });
+    expect(res.json).toHaveBeenCalledWith({ error: 'Legacy Vercel API is disabled; use the Oracle API.' });
     vi.unstubAllEnvs();
   });
 
