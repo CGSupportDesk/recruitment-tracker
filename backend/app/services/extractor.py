@@ -138,6 +138,8 @@ def _is_name_candidate(value: str | None) -> bool:
         re.IGNORECASE,
     ):
         return False
+    if any(token in {'developer', 'engineer', 'tester', 'designer', 'manager', 'analyst', 'administrator', 'consultant', 'summary', 'objective'} for token in re.findall(r'[a-z]+', candidate.lower())):
+        return False
     return bool(re.fullmatch(r"[A-Za-z][A-Za-z.'-]*(?:\s+[A-Za-z][A-Za-z.'-]*){0,4}", candidate))
 
 
@@ -145,6 +147,7 @@ def _infer_name_from_text(text: str) -> str | None:
     """Recover only explicit resume/name headers; never guess from prose."""
     explicit_patterns = (
         r'(?im)^\s*(?:full\s+name|candidate\s+name|name)\s*[:\-]\s*([^\n|]+)',
+        r'(?im)^\s*(?:resume|curriculum[ \t]+vitae)[ \t]*$\r?\n\s*(?:(?:mr|mrs|ms)\.?[ \t]+)?([^\n|]+)',
         r'(?im)^\s*(?:resume|curriculum[ \t]+vitae)[ \t]+(?:(?:mr|mrs|ms)\.?[ \t]+)?([A-Za-z][A-Za-z.\'-]*(?:[ \t]+[A-Za-z][A-Za-z.\'-]*){0,4})(?=[ \t]*(?:[,|.]|\d|contact\b|phone\b|email\b|mobile\b|summary\b|objective\b|$))',
     )
     for pattern in explicit_patterns:

@@ -74,6 +74,14 @@ def test_build_profile_recovers_only_explicit_resume_text_headers():
     assert any('explicit resume text header' in warning for warning in labelled.warnings)
 
 
+def test_build_profile_recovers_name_on_line_after_resume_heading():
+    profile = build_profile('RESUME\nGANGADHAR R V\n67#, Lakshmanmuthy Nagar')
+    role_line = build_profile('Resume\nPython developer')
+
+    assert profile.full_name == 'GANGADHAR R V'
+    assert role_line.full_name is None
+
+
 def test_build_profile_extracts_common_section_heading_values():
     profile = build_profile('Jane Doe\nSKILLS\nPython\nFastAPI\nEDUCATION\nB.Tech Computer Science\nEXPERIENCE\n8 years experience')
 
