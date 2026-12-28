@@ -4,6 +4,8 @@
 
 Run `infra/verify-role-isolation.ps1` with `TRUHYRE_QA_ADMIN_PASSWORD`, `TRUHYRE_QA_LEAD_PASSWORD` and `TRUHYRE_QA_EXECUTIVE_PASSWORD` supplied through the environment. The script checks authentication, Admin user management, attendance review, candidate search and Admin-only presence visibility for all three roles without storing credentials in the repository.
 
+Latest live recheck: all 15 Admin, HR Lead and HR Executive assertions passed against Oracle after the attendance UX promotion.
+
 ## Smart Resume Database identity-safety verification — 2026-12-28
 
 - Live read-only search found a completed extraction whose hidden/unusable name was not flagged for review; the serializer fix was deployed and verified directly through `GET /api/v1/candidates/{id}`.

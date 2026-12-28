@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — live role isolation recheck
+
+- Re-ran `infra/verify-role-isolation.ps1` against Oracle with Admin, HR Lead and HR Executive accounts after the attendance promotion.
+- All 15 assertions passed: Admin-only user/presence access remained protected, HR Lead retained team attendance review, and HR Executive retained candidate search without review/presence access.
+
 ## 28 December 2026 — attendance UX promoted and verified
 
 - Vercel automatically promoted deployment `dpl_C64netcDRWv5cg4obR8kQWCZgS3k` after the free-plan quota window recovered.
