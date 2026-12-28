@@ -53,7 +53,7 @@ describe('Attendance calendar workflow', () => {
     render(<AttendancePage role="hr_lead" />);
 
     expect(await screen.findByText('Monthly review workspace')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Executive One.*1 pending/ })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Attendance team member' })).toHaveValue('e1');
     expect(screen.getByText('Approval queue')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Executive One.*2027-01-02.*Leave/ }));
     expect(screen.getByText('Family leave')).toBeInTheDocument();
