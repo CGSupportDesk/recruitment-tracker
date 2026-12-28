@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — live Admin user-management UI smoke
+
+- Production Settings opened as Admin and visibly exposed user creation, identity edit, per-user password controls and delete controls for the three non-admin accounts.
+- The current Admin delete button is correctly disabled for the Admin’s own account; no edit, password change or deletion was performed.
+
 ## 2026-12-29 — live four-user authentication matrix
 
 - Fresh Oracle login checks passed for `admin` (Admin), `sach` (HR Lead), `sarath` (HR Lead) and `kris` (HR Executive).
