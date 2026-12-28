@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — Vercel promotion recovery and exact live verification
+
+- Vercel automatically promoted the current verified build; `infra/verify-live-bundle.ps1` now reports an exact local/live JavaScript bundle match.
+- Hosted continuity passed after promotion: internal and careers shells 200, retired legacy routes 410, protected candidate search 401, Oracle provider/readiness/careers 200, 27 public roles and both approved CORS origins.
+- The technical frontend promotion gap is closed; commercial Vercel eligibility and the 50 GB Oracle resume-volume requirement remain separate open blockers.
+
 ## 28 December 2026 — off-host backup configuration recheck
 
 - The Oracle VM has no OCI CLI, no user OCI config and no `OCI_*` uploader environment configured.

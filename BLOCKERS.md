@@ -41,7 +41,7 @@
 
 - Severity: Resolved for the current production project
 - Status: RESOLVED — verified by Vercel CLI and live bundle hash
-- Evidence: Vercel project `cgs-upport-desk-s-projects/recruitment-tracker` reports Git repository `CGSupportDesk/recruitment-tracker`, production branch `main`, Vite build settings, and production URL `https://truhyre.theclosinggap.net`. The alias is Ready, but the current `infra/verify-live-bundle.ps1` check reports that its bundle does not yet match the current `main` checkout because the latest promotion was rejected by the free-plan deployment limit.
+- Evidence: Vercel project `cgs-upport-desk-s-projects/recruitment-tracker` reports Git repository `CGSupportDesk/recruitment-tracker`, production branch `main`, Vite build settings, and production URL `https://truhyre.theclosinggap.net`. The alias is Ready and the current `infra/verify-live-bundle.ps1` check confirms an exact bundle match with `main`.
 - Note: a separate browser session was logged into an unrelated Hobby project under `cgadmin24s-projects`; it was not modified. The authoritative project is the CGSupportDesk team project above.
 - Verification date: 24 December 2026.
 
@@ -120,7 +120,7 @@
 - Status: IN PROGRESS — Oracle deployment and hosted frontend cutover are healthy; final legacy retirement remains
 - Current verified state (25 Dec 2026): the existing VM is responsive; Oracle checkout is `c9bd953`, `truhyre-api` and `truhyre-worker` are active, and local `/ready` returns database, migrations, Redis and resume-storage `ok`. The older timeout/freeze entries below are historical recovery attempts, not the current service state.
 - Affected areas: Hostinger careers hosting, Oracle VM, DNS, TLS and Vercel custom domain.
-- Evidence update: the approved Oracle VM exists at `129.203.56.175` on the Always Free micro shape and the API is healthy at `https://api.theclosinggap.net`. The Hostinger careers portal and Vercel internal alias both serve Oracle-routed bundles; the internal alias is healthy but currently one verified frontend release behind the checkout. The legacy Neon/Vercel API path remains only as a continuity path pending controlled retirement.
+- Evidence update: the approved Oracle VM exists at `129.203.56.175` on the Always Free micro shape and the API is healthy at `https://api.theclosinggap.net`. The Hostinger careers portal and Vercel internal alias both serve Oracle-routed bundles; the internal alias now matches the current verified checkout. The legacy Neon/Vercel API path remains only as a continuity path pending controlled retirement.
 - Historical recovery evidence: Oracle console previously showed `ERR_CONNECTION_CLOSED` and SSH to `129.203.56.175:22` timed out. The hosted continuity path persists client submissions, communications and placements in Neon and serves applications through the existing Vercel function; this does not remove the Oracle source-of-truth/cutover requirement.
 - Fresh recheck: on 23 Dec 2026, SSH to `129.203.56.175:22` again timed out during banner exchange. The Oracle console still reported `Stopping` after the authorized normal reboot; no deployment or package installation was attempted against the unresponsive guest.
 - Latest Oracle capacity check: the console offered `VM.Standard.A1.Flex` at 1 OCPU/6 GB and marked it Always Free-eligible, but its cost estimator displayed `$2.76/month` with the default 50 GB boot volume. Reducing the boot-volume field to 20 GB produced a validation error because the selected image requires at least 50 GB, while the estimator still displayed `$1.17/month`. The creation form was cancelled; the instances list confirms that only the original `truhyre-api` VM remains. Because the project is constrained to zero-cost resources, no paid plan, upgrade, new VM, termination, reboot, or data deletion was selected.
@@ -148,9 +148,9 @@
 
 - Severity: Medium for repository delivery
 - Status: RESOLVED for the current development branch
-- Evidence: `git push origin main` remains healthy through the latest verified commit, including the palette consistency correction, continuity preflight hardening, Oracle migration, resume-processing fixes, integrated Work Hub and AI endpoint failure containment. Oracle is synchronized to the same branch; Vercel production remains on the last verified frontend bundle until the free-plan quota permits promotion.
+- Evidence: `git push origin main` remains healthy through the latest verified commit, including the palette consistency correction, continuity preflight hardening, Oracle migration, resume-processing fixes, integrated Work Hub and AI endpoint failure containment. Oracle and the exact Vercel production bundle are synchronized to the same branch.
 - Attempted: restored the repository push path and verified the resulting remote update.
-- Current note: GitHub transport is currently responsive and the remote branch contains the verified Oracle and frontend fixes. Oracle remains the API authority and Vercel serves the last verified internal frontend bundle, not yet the current checkout.
+- Current note: GitHub transport is currently responsive and the remote branch contains the verified Oracle and frontend fixes. Oracle remains the API authority and Vercel serves the current verified internal frontend bundle.
 - Next action: monitor CI and execute the guarded Oracle rollout after approved VM access is available.
 
 ### B-006 — Hostinger careers static bundle publication

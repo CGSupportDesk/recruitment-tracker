@@ -2,7 +2,7 @@
 
 ## Current publication note
 
-The GitHub source of truth is `CGSupportDesk/recruitment-tracker`. The authoritative Vercel project is `cgs-upport-desk-s-projects/recruitment-tracker`, connected to `CGSupportDesk/recruitment-tracker` on `main`. Its current production URL is `https://truhyre.theclosinggap.net`; the current alias is Ready and healthy, but the live JavaScript bundle is one verified release behind the current checkout because the free-plan `api-deployments-free-per-day` limit rejected the latest promotion. Do not claim the newest source is live until `infra/verify-live-bundle.ps1` passes again. A separate `cgadmin24s-projects` browser session showed an unrelated project and was not modified.
+The GitHub source of truth is `CGSupportDesk/recruitment-tracker`. The authoritative Vercel project is `cgs-upport-desk-s-projects/recruitment-tracker`, connected to `CGSupportDesk/recruitment-tracker` on `main`. Its current production URL is `https://truhyre.theclosinggap.net`; the alias is Ready and healthy, and `infra/verify-live-bundle.ps1` currently confirms an exact local/live JavaScript bundle match. A separate `cgadmin24s-projects` browser session showed an unrelated project and was not modified.
 
 ## Environments
 

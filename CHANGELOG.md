@@ -1,5 +1,10 @@
 # Changelog
 
+## 28 December 2026 — verified Vercel promotion recovery
+
+- The current Vercel production alias automatically promoted after the free-plan window recovered.
+- Exact bundle verification and hosted continuity both passed; the internal frontend is now verified live against the current checkout.
+
 ## 28 December 2026 — off-host backup configuration audit
 
 - Confirmed that OCI Object Storage upload tooling/configuration is not present on the Oracle VM; same-volume backups remain the only configured recovery copy.
