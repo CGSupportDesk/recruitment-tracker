@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — backend regression recheck
+
+- Full Oracle-facing backend suite passed 286/286 tests; only the existing `pytest-asyncio` deprecation warning remains.
+- Repository hygiene check passed with no tracked changes outside the intentional `output/` QA artifacts.
+
 ## 2026-12-29 — live 2027 holiday calendar smoke
 
 - Production Attendance UI was switched to January 2027 through the visible year/month selectors.
