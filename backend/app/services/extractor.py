@@ -128,6 +128,8 @@ def _is_name_candidate(value: str | None) -> bool:
     candidate = value.strip()
     if not candidate or len(candidate) > 80 or ':' in candidate or '@' in candidate:
         return False
+    if candidate[0].isdigit():
+        return False
     if re.search(r'\d', candidate) or re.fullmatch(r'[+().\s-]*\d[+().\s\d-]*', candidate):
         return False
     if re.fullmatch(

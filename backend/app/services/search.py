@@ -46,7 +46,8 @@ def candidate_search_query(query: str | None, role_id: UUID | str | None, skill:
         func.length(trimmed_name) > 80,
         Candidate.full_name.op('~')(r'[:@]'),
         Candidate.full_name.op('!~')(r'[[:alnum:]]'),
-        Candidate.full_name.op('~')(r'^[+().[:space:]-]*[0-9][+().[:space:]-]*$'),
+        Candidate.full_name.op('~')(r'^[^A-Za-z]*[0-9][^A-Za-z]*$'),
+        Candidate.full_name.op('~')(r'^[0-9]'),
         Candidate.full_name.op('~')(r'[0-9][[:space:]]*/[[:space:]]*[0-9]'),
         Candidate.full_name.op('~')(r'(19|20)[0-9]{2}'),
     )
