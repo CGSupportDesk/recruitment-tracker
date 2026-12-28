@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 28 December 2026 — latest attendance release promoted
+
+- Vercel deployment `recruitment-tracker-r5ozdf3iy-cgs-upport-desk-s-projects.vercel.app` is Ready and Production (Current), with GitHub metadata for commit `ce05255`.
+- `infra/verify-live-bundle.ps1` passed: local and live `assets/index-DBNJsGL6.js` match exactly, including the attendance loading, feedback and half-day legend refinements.
+- Hosted continuity passed again: internal/careers shells 200, retired Vercel API routes 410, Oracle readiness/careers 200, protected search 401 and both approved CORS origins 200.
+- Live authenticated attendance smoke passed: Admin sees the redesigned approval workspace, compact team roster, month controls, approval queue and explicit `1st half` / `2nd half` legend entries.
+
 ## 28 December 2026 — backend and security release-gate recheck
 
 - `python -m pytest -q backend/tests`: 275 passed, with one non-blocking upstream deprecation warning.
