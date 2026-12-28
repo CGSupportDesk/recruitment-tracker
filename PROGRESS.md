@@ -1953,3 +1953,9 @@ Last verified in this session:
 - Live result: 27/27 assertions passed. HR Executive received `403` on every restricted mutation; Admin and HR Lead received the expected `400`/`404` responses on the invalid fixtures.
 - Current local gates: backend 278 tests passed with one existing `pytest-asyncio` deprecation warning; ESLint, production build, brand consistency and tracked-secret scan passed.
 
+## 2026-12-28 — Resume warning display cleanup
+
+- Live UI smoke found clean Smart Resume Database cards displaying the raw `[]` warning value from legacy records.
+- Added frontend normalization for empty and JSON warning values; empty warnings are hidden and non-empty arrays are displayed as readable text without changing stored candidate data.
+- Verification: Resume Database focused suite 11/11, ESLint and production build passed. The change is ready for the Git-connected Vercel promotion.
+

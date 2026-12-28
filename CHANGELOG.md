@@ -1073,3 +1073,9 @@
 - Live verification passed all 27 role/mutation assertions; HR Executive restrictions returned `403` and invalid-resource checks for permitted roles returned the expected validation/not-found responses.
 - Full backend regression remains green at 278 tests; lint, production build, brand consistency and tracked-secret scans passed.
 
+## 2026-12-28 — Resume warning display cleanup
+
+- Clean resume profiles no longer display the raw empty JSON warning array (`[]`).
+- Legacy plain-text warnings remain supported, while JSON warning arrays now render as readable messages.
+- Added regression coverage; the Resume Database suite passes 11 tests, with lint and the production build passing.
+

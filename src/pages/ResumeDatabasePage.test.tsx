@@ -77,6 +77,20 @@ describe('ResumeDatabasePage HR review workflow', () => {
     expect(screen.getByRole('button', { name: 'Review candidate profile' })).toBeInTheDocument();
   });
 
+  it('does not show an empty JSON warning array on clean profiles', async () => {
+    api.searchOracleCandidates.mockResolvedValue({
+      items: [candidate({ extraction_status: 'complete', extraction_review_required: false, extraction_warnings: '[]' })],
+      total: 1,
+      page: 1,
+      page_size: 10,
+    });
+
+    render(<ResumeDatabasePage />);
+
+    expect(await screen.findByText('Asha Rao')).toBeInTheDocument();
+    expect(screen.queryByText('[]')).not.toBeInTheDocument();
+  });
+
   it('uses has_more for fast Oracle pagination when the exact total is deferred', async () => {
     const firstPage = Array.from({ length: 10 }, (_, index) => candidate({ id: `candidate-${index}`, full_name: `Candidate ${index}` }));
     api.searchOracleCandidates
