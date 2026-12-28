@@ -16,6 +16,11 @@ OCI_PREFIX="${OCI_PREFIX:-truhyre-backups}"
 OCI_AUTH="${OCI_AUTH:-api_key}"
 OFFSITE_BACKUP_CONFIRM="${OFFSITE_BACKUP_CONFIRM:-}"
 
+if [[ -z "${OCI_PREFIX}" || "${OCI_PREFIX}" == /* || "${OCI_PREFIX}" == *'..'* || "${OCI_PREFIX}" =~ [[:cntrl:]] ]]; then
+  printf 'OCI_PREFIX must be a non-empty relative object prefix without traversal or control characters.\n' >&2
+  exit 1
+fi
+
 if [[ ! -d "${BACKUP_DIR}" ]]; then
   printf 'Backup directory does not exist: %s\n' "${BACKUP_DIR}" >&2
   exit 1
