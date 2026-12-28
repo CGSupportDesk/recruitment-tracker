@@ -1646,4 +1646,5 @@ Last verified in this session:
 
 - Added focus-on-open and Escape-to-close behavior to the protected PDF preview and HR candidate profile editor.
 - Added explicit modal button types and regression coverage for focus and dismissal behavior.
+- Hardened the shared client/role/candidate `Modal` component with labelled dialog semantics, focus-on-open, Escape dismissal and direct regression coverage.
 
