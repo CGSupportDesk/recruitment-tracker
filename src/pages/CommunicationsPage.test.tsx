@@ -53,4 +53,16 @@ describe('CommunicationsPage', () => {
     await waitFor(() => expect(api.fetchOracleCommunications).toHaveBeenLastCalledWith({ limit: 100, offset: 100 }));
     expect(screen.getByText('History note 0')).toBeInTheDocument();
   });
+
+  it('announces a communication save failure as an alert', async () => {
+    api.fetchOracleCommunications.mockResolvedValue([]);
+    api.createOracleCommunication.mockRejectedValue(new Error('Communication service unavailable'));
+    render(<CommunicationsPage clients={[client]} candidates={[candidate]} />);
+
+    fireEvent.change(screen.getByLabelText('Communication candidate'), { target: { value: 'candidate-1' } });
+    fireEvent.change(screen.getByLabelText('Communication summary'), { target: { value: 'Follow-up note' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save communication note' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Communication service unavailable');
+  });
 });

@@ -97,4 +97,17 @@ describe('SubmissionsPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Next submission page' }));
     await waitFor(() => expect(api.fetchOracleClientSubmissions).toHaveBeenCalledWith({ page: 2, page_size: 50 }));
   });
+
+  it('announces a client submission failure as an alert', async () => {
+    api.fetchOracleClientSubmissions.mockResolvedValue([]);
+    api.createOracleClientSubmission.mockRejectedValue(new Error('Submission service unavailable'));
+    render(<SubmissionsPage {...props} />);
+
+    fireEvent.change(screen.getByLabelText('Candidate to submit'), { target: { value: 'candidate-1' } });
+    fireEvent.change(screen.getByLabelText('Role for client submission'), { target: { value: 'role-1' } });
+    fireEvent.change(screen.getByLabelText('Candidate summary'), { target: { value: 'Strong candidate.' } });
+    fireEvent.submit(screen.getByRole('button', { name: 'Submit candidate to client' }).closest('form')!);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Submission service unavailable');
+  });
 });

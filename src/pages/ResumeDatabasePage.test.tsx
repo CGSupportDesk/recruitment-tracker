@@ -184,4 +184,16 @@ describe('ResumeDatabasePage HR review workflow', () => {
     await waitFor(() => expect(api.searchOracleCandidates).toHaveBeenCalled());
     expect(screen.queryByRole('button', { name: 'Reprocess review-required resume batch' })).not.toBeInTheDocument();
   });
+
+  it('announces a profile save failure as an alert', async () => {
+    api.searchOracleCandidates.mockResolvedValue({ items: [candidate()], total: 1, page: 1, page_size: 10 });
+    api.updateOracleCandidate.mockRejectedValue(new Error('Candidate profile service unavailable'));
+    render(<ResumeDatabasePage />);
+
+    await screen.findByText('Asha Rao');
+    fireEvent.click(screen.getByRole('button', { name: 'Review Asha Rao profile' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save profile' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Candidate profile service unavailable');
+  });
 });

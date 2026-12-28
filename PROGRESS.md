@@ -1614,3 +1614,5 @@ Last verified in this session:
 - Corrected Resume Database profile-editor failures to use an accessible alert.
 - Verification: frontend 27 files / 159 tests passed, backend 273 tests passed, ESLint and production build passed.
 
+- Added focused regression tests for the four operational error announcements: 25 tests across Communications, Submissions, Placements and Resume Database pass, including failed API responses asserting an accessible alert.
+

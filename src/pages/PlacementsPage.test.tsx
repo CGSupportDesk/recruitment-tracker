@@ -92,4 +92,12 @@ describe('PlacementsPage', () => {
     expect(await screen.findByText('Placed')).toBeInTheDocument();
     expect(screen.getByText('Application queue unavailable')).toBeInTheDocument();
   });
+
+  it('announces a placement load failure as an alert', async () => {
+    api.fetchOracleApplications.mockResolvedValue({ applications: [] });
+    api.fetchOraclePlacements.mockRejectedValue(new Error('Placement service unavailable'));
+    render(<PlacementsPage />);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Placement service unavailable');
+  });
 });
