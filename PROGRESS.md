@@ -10,6 +10,8 @@
 
 - Live privacy-control QA: Admin `/api/v1/retention/audit` returned HTTP 200 with `action: review_only`, `deletion_enabled: false`, 5,591 candidates and zero stale candidates; the same endpoint returned HTTP 403 for HR Lead `sach`. The Admin Settings retention surface is present and no deletion/anonymization policy was invented or executed.
 
+- Authenticated HR Executive production QA: `kris` saw only executive navigation, opened `/attendance`, loaded the personal monthly calendar and existing pending record, used Today to select the current date, saw all five status choices with accessible pressed state, and selecting Leave changed the remark label to required with the leave-specific prompt. No submission was made; browser console remained clean.
+
 ## 28 December 2026 — login rate-limit false lockout fixed
 
 - Successful staff logins no longer consume a shared source-IP quota.
