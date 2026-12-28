@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — full regression and access-control recheck
+
+- Frontend regression passed 29 test files / 182 tests; backend regression passed 286 tests; lint and production build passed.
+- Live role isolation passed 57/57 checks, mutation boundaries passed 36/36 safe checks, and the HR Executive assigned-record scope verifier passed with no out-of-scope records exposed.
+- Hosted continuity and endpoint preflights passed for the internal app, careers portal and Oracle API; no production records were changed.
+
 ## 2026-12-29 — Oracle search warm-up rollout
 
 - Increased the API startup search warm-up from 10 to the Resume Database default page size of 25 and rolled commit `650ab84` to Oracle with a guarded fast-forward; no migration or data change was made.
