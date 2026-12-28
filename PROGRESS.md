@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 28 December 2026 — scheduled-monitoring release verified
+
+- Vercel reports the scheduled hosted-smoke workflow commit `6318b28` as successful; no deployment quota or billing change was required.
+
 ## 28 December 2026 — scheduled hosted smoke monitoring
 
 - Changed the hosted continuity workflow from manual-only to a daily scheduled run at 03:30 UTC.
