@@ -31,8 +31,6 @@ def candidate_search_query(query: str | None, role_id: UUID | str | None, skill:
         statement = statement.where(Candidate.skills.ilike(f'%{normalized_skill}%'))
     if min_experience is not None:
         statement = statement.where(Candidate.experience_years >= min_experience)
-    if review_required is not None:
-        statement = statement.where(Candidate.extraction_review_required.is_(review_required))
     if role_id:
         statement = statement.join(Application, Application.candidate_id == Candidate.id).where(Application.role_id == role_id)
     # Keep legacy extraction artifacts out of the first page. The API serializer
@@ -56,6 +54,25 @@ def candidate_search_query(query: str | None, role_id: UUID | str | None, skill:
         Candidate.full_name.op('~')(r'[0-9][[:space:]]*/[[:space:]]*[0-9]'),
         Candidate.full_name.op('~')(r'(19|20)[0-9]{2}'),
     )
+    if review_required is True:
+        statement = statement.where(Candidate.extraction_review_required.is_(True))
+    elif review_required is False:
+        # Keep the clean-profile filter aligned with profile_response(), which
+        # marks legacy rows for review when core structured fields are absent
+        # or the persisted name is not displayable.
+        statement = statement.where(
+            Candidate.extraction_review_required.is_(False),
+            ~invalid_name,
+            Candidate.email.is_not(None),
+            func.btrim(Candidate.email) != '',
+            Candidate.phone.is_not(None),
+            func.btrim(Candidate.phone) != '',
+            Candidate.location.is_not(None),
+            func.btrim(Candidate.location) != '',
+            Candidate.job_titles.is_not(None),
+            func.btrim(Candidate.job_titles) != '',
+            Candidate.phone.op('!~')(r'(19|20)[0-9]{2}\s*[-/]\s*[0-9]{1,2}'),
+        )
     if ranked:
         weighted_rank = func.ts_rank(text('search_document'), func.plainto_tsquery('simple', normalized_query))
         if not text_only:

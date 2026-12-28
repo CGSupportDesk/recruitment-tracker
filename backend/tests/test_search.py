@@ -64,6 +64,12 @@ def test_review_status_filter_is_applied_when_requested():
 
     assert 'candidates.extraction_review_required' in sql
 
+    clean_statement = candidate_search_query(None, None, None, None, limit=None, review_required=False)
+    clean_sql = str(clean_statement.compile(dialect=postgresql.dialect())).lower()
+    assert 'candidates.location is not null' in clean_sql
+    assert 'candidates.job_titles is not null' in clean_sql
+    assert 'candidates.phone is not null' in clean_sql
+
 
 def test_compact_search_migration_keeps_profile_fields_and_excludes_raw_resume_body():
     source = Path(__file__).parents[1].joinpath('migrations', '025_compact_candidate_search_document.sql').read_text(encoding='utf-8')
