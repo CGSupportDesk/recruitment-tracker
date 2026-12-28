@@ -182,3 +182,7 @@ The harness allows at most 25 PDF/DOCX files and 250 MB per request, and reports
 - Smoke checks: `https://careers.theclosinggap.net/` returned HTTP 200, the compiled asset returned HTTP 200, and its runtime API origin is `https://api.theclosinggap.net` with Oracle mode enabled.
 - Scope protection: the corporate root `theclosinggap.net` was not modified.
 
+## Vercel commercial eligibility
+
+The current Vercel Hobby project is technically healthy, but it must not be treated as the final commercial hosting arrangement for truhyre. Vercel's current [Terms of Service](https://vercel.com/legal/terms) and [pricing guidance](https://vercel.com/pricing) limit Hobby usage to personal or non-commercial projects. No billing change has been made; production commercial use requires an approved eligible plan or a hosting decision that satisfies the company's zero-cost constraint.
+
