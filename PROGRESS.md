@@ -6,6 +6,7 @@
 - `infra/verify-live-bundle.ps1` passed with an exact local/live asset and SHA-256 match for `assets/index-GHCAOlHM.js`.
 - Hosted continuity passed immediately after promotion: internal and careers shells, Oracle provider/readiness, retired legacy routes, public career roles and both CORS preflights are healthy.
 - Authenticated Playwright QA passed on the live custom domain at desktop and 390×844 mobile widths: HR Lead member switching worked, January 2027 holiday cells rendered, and the browser reported zero console errors or warnings.
+- Re-ran the live role-isolation matrix after promotion: all 21 Admin, HR Lead and HR Executive endpoint assertions passed, including attendance review, candidate search, admin-only surfaces and presence access.
 
 ## 28 December 2026 — post-release QA recheck
 

@@ -8,6 +8,7 @@
 - Added regression coverage for quick member switching and marked-day approval labels; focused attendance tests (7), full frontend tests (149), production build, lint and brand consistency checks pass.
 - Removed the unused legacy lead-calendar implementation from the production bundle so the attendance module has one maintained interaction model.
 - Verified the promoted page in an authenticated live browser session at desktop and 390×844 mobile widths; member switching, 2027 holiday rendering and zero-console-error behavior passed.
+- Re-ran the 21-assertion live role-isolation matrix after promotion; all expected 200/403 outcomes passed for Admin, HR Lead and HR Executive.
 
 ## 28 December 2026 — login throttle recovery guidance
 
