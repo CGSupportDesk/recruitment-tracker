@@ -1716,3 +1716,9 @@ Last verified in this session:
 - Applied the same keyboard boundary behavior to custom Team Chat, PDF preview and candidate profile overlays through a shared dialog-keyboard helper.
 - Made shared modal title IDs unique so ARIA labelling remains valid if multiple modal instances are rendered.
 
+### Legacy Vercel API guard
+
+- Vercel preview and production now fail closed for all legacy Neon handlers unless `ALLOW_LEGACY_VERCEL_API=1` is explicitly set for a controlled migration.
+- Local development remains available without the migration exception.
+- Verification: `server/_shared.test.ts` 3/3, ESLint and production build passed.
+

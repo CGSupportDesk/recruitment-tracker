@@ -915,3 +915,10 @@
 - Verification after the fix: frontend suite 27 files/159 tests and production build passed.
 - Role-specific dashboard early-load failures now expose accessible alerts for both HR Executive and HR Lead branches; focused tests 5/5 passed.
 
+### 2026-12-28 — Legacy Vercel API fail-closed guard
+
+- Tightened the legacy API guard so Vercel preview and production deployments both return `410` by default.
+- Kept local development available and required an explicit `ALLOW_LEGACY_VERCEL_API=1` exception for controlled migration work.
+- Added regression coverage for local, preview-blocked and explicit-exception behavior.
+- Verification: focused guard tests 3/3, lint and production build passed.
+
