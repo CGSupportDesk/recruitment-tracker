@@ -1969,6 +1969,12 @@ Last verified in this session:
 - Removed the unused standalone Communications icon mapping so the shell matches the merged candidate/client notes workflow.
 - Verification: AppShell focused suite 9/9, ESLint, production build and `git diff --check` passed.
 
+## 2026-12-29 — Work Hub landmark accessibility fix
+
+- Fixed Work Hub's nested `<main>` landmark by making its workspace a labeled section owned by the application shell.
+- Added a regression test; the full frontend suite now passes 179 tests, with lint, build, brand and tracked-secret checks passing.
+- Live Chromium, Firefox and WebKit smoke found no console errors or mobile overflow; the old production bundle still exposes the pre-fix nested landmark until Vercel promotes commit `2ac21fa`.
+
 ## 2026-12-29 — bounded resume review reprocessing verified
 
 - Used the protected Admin reprocessing action to queue one controlled batch of 25 completed, review-required resumes.

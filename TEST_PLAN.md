@@ -234,3 +234,9 @@ These checks are also defined in `.github/workflows/ci.yml` and run on pushes an
 - Live Settings responsive check at 390×844 reported document width equal to viewport width (390px), with no horizontal overflow; the page had one main landmark and no unnamed buttons, links, inputs or images.
 - The password value is not recorded in repository documentation or test artifacts.
 
+## Current verification snapshot — Work Hub landmark fix
+
+- `BriefcasePage` now renders a labeled workspace section instead of a nested `main` landmark inside `AppShell`.
+- Focused Work Hub coverage passes 5/5; the full frontend suite passes 179 tests.
+- The live alias was checked in Chromium, Firefox and WebKit; all three report zero console errors and no mobile overflow. The live bundle remains on the pre-fix release until the Git-connected Vercel promotion completes.
+
