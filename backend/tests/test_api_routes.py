@@ -914,6 +914,56 @@ def test_executive_command_centre_returns_personal_assigned_work():
     assert 'submitted_by' in statements[4]
 
 
+def test_hr_lead_team_command_centre_returns_populated_team_workload():
+    from backend.app.main import team_command_centre
+    from backend.app.models import RecruiterTask, StaffUser
+
+    lead = StaffUser(id=UUID('00000000-0000-0000-0000-000000000104'), username='lead', full_name='HR Lead', role='hr_lead')
+    executive = StaffUser(id=UUID('00000000-0000-0000-0000-000000000105'), username='exec', full_name='HR Executive', role='hr_executive')
+    task = RecruiterTask(
+        id=UUID('00000000-0000-0000-0000-000000000106'),
+        title='Collect feedback',
+        task_type='feedback_collection',
+        assignee_id=executive.id,
+        status='Open',
+    )
+    calls = 0
+
+    class TaskRows:
+        def all(self):
+            return [(task, executive)]
+
+    class TeamRows:
+        def scalars(self):
+            return self
+
+        def all(self):
+            return [lead, executive]
+
+    class CountRows:
+        def all(self):
+            return [(executive.id, 2)]
+
+    class TeamSession:
+        async def execute(self, _statement):
+            nonlocal calls
+            calls += 1
+            return [TaskRows(), TeamRows(), CountRows()][calls - 1]
+
+    result = asyncio.run(team_command_centre(
+        limit=20,
+        claims={'id': str(lead.id), 'role': 'hr_lead'},
+        db=TeamSession(),
+    ))
+
+    assert result['scope'] == 'team'
+    assert result['tasks'][0]['assignee_name'] == 'HR Executive'
+    assert result['workload'] == [
+        {'user_id': lead.id, 'full_name': 'HR Lead', 'role': 'hr_lead', 'open_tasks': 0},
+        {'user_id': executive.id, 'full_name': 'HR Executive', 'role': 'hr_executive', 'open_tasks': 2},
+    ]
+
+
 def test_application_queue_default_path_uses_bounded_limit():
     from backend.app.main import list_applications
 

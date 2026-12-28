@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — HR Lead team command-centre coverage
+
+- Added a backend regression for the populated HR Lead team command centre, covering assigned task display, recruiter names and workload counts alongside the existing personal command-centre coverage.
+- Full backend verification passed: 303 tests, with only the existing `pytest-asyncio` deprecation warning.
+
 ## 2026-12-29 — executive command-centre scope coverage
 
 - Added a backend regression for the HR Executive personal command centre with an assigned task and scheduled interview; task assignee, linked-record scope and personal performance queries are asserted.
