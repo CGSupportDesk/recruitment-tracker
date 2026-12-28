@@ -14,6 +14,10 @@
 - Attendance success feedback now uses `role="status"`, while errors retain `role="alert"`; focused tests pass.
 - Vercel's current deployment `dpl_6cvpMowe6ZBpUniUpqGd2NCrxfSs` is healthy and includes the main attendance workspace rework; the latest feedback-state refinement remains local until quota recovery.
 
+## 28 December 2026 — live role-isolation recheck
+
+- `infra/verify-role-isolation.ps1` passed all 21 Admin, HR Lead and HR Executive assertions against Oracle using the recorded account credentials; no data was changed.
+
 ## 28 December 2026 — attendance review UX refinement
 
 - Reworked the HR Lead attendance page's visual hierarchy: team selection, member status and completion now read as one compact workspace, while the approval queue stays beside the month calendar from 1024px upward.

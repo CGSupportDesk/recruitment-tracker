@@ -15,6 +15,10 @@
 
 - Separated success and error feedback semantics on attendance actions; successful submissions now use a status announcement and confirmation icon.
 
+## 28 December 2026 — role-isolation recheck
+
+- Revalidated all 21 live Admin, HR Lead and HR Executive authorization assertions against Oracle; all passed without mutating data.
+
 ## 28 December 2026 — attendance review workspace rework
 
 - Reworked the HR Lead attendance workspace into a tighter team roster with clearer selected-member context, completion summary and pending indicators.
