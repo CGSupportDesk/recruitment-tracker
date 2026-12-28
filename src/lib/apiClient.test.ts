@@ -1,7 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { apiFetch, appendQuery, deleteUser, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, getCurrentProfile, getResumePreviewUrl, login, requestAIAssist, resolveApiRouting, resolveStaffUserPath, retryOracleResume, searchOracleCandidates, sendPresenceHeartbeat, submitCareerApplication, updateUser, updateUserPassword, uploadResume } from './apiClient';
+import { apiFetch, appendQuery, deleteUser, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, getCurrentProfile, getResumePreviewUrl, login, requestAIAssist, resolveApiRouting, resolveStaffUserPath, retryOracleResume, searchOracleCandidates, sendPresenceHeartbeat, submitCareerApplication, updateUser, updateUserPassword, uploadResume, validateBulkResumeCount, MAX_BULK_RESUME_COUNT } from './apiClient';
 
 describe('apiClient', () => {
+  it('keeps the Oracle bulk-resume limit aligned with the backend contract', () => {
+    expect(MAX_BULK_RESUME_COUNT).toBe(25);
+    expect(validateBulkResumeCount(25)).toBeNull();
+    expect(validateBulkResumeCount(26)).toBe('Select no more than 25 resumes per batch.');
+  });
+
   it('uses the correct separator for Oracle and legacy query paths', () => {
     const query = new URLSearchParams({ page: '2', page_size: '50' });
 

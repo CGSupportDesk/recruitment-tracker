@@ -21,6 +21,13 @@ export function resolveApiRouting(currentHostname: string, configuredApiBaseUrl:
 const routing = resolveApiRouting(hostname, import.meta.env.VITE_API_BASE_URL ?? '');
 const apiBaseUrl = routing.apiBaseUrl;
 export const usesOracleApi = routing.usesOracleApi;
+export const MAX_BULK_RESUME_COUNT = 25;
+
+export function validateBulkResumeCount(count: number): string | null {
+  return count > MAX_BULK_RESUME_COUNT
+    ? `Select no more than ${MAX_BULK_RESUME_COUNT} resumes per batch.`
+    : null;
+}
 
 const READ_REQUEST_TIMEOUT_MS = 20_000;
 const MUTATION_REQUEST_TIMEOUT_MS = 60_000;
@@ -471,9 +478,10 @@ export async function updateOracleCandidate(candidateId: string, payload: Partia
 }
 
 export async function uploadOracleResumes(files: FileList | File[]) {
+  const selectedFiles = Array.from(files);
   if (!usesOracleApi) {
     const results: Array<Record<string, string | boolean>> = [];
-    for (const file of Array.from(files).slice(0, 20)) {
+    for (const file of selectedFiles.slice(0, 20)) {
       if (file.size > 2 * 1024 * 1024) { results.push({ filename: file.name, error: 'File exceeds the 2 MB continuity limit.' }); continue; }
       const data = await new Promise<string>((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(String(reader.result)); reader.onerror = () => reject(new Error(`Unable to read ${file.name}.`)); reader.readAsDataURL(file); });
       try {
@@ -483,8 +491,10 @@ export async function uploadOracleResumes(files: FileList | File[]) {
     }
     return { results };
   }
+  const bulkLimitError = validateBulkResumeCount(selectedFiles.length);
+  if (bulkLimitError) throw new Error(bulkLimitError);
   const formData = new FormData();
-  Array.from(files).forEach((file) => formData.append('uploads', file));
+  selectedFiles.forEach((file) => formData.append('uploads', file));
   return apiFetch<{ results: Array<Record<string, string | boolean>> }>('/api/v1/resumes/bulk', { method: 'POST', body: formData });
 }
 

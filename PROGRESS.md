@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — bulk upload limit aligned
+
+- Added a client-side Oracle bulk-resume limit matching the API's 25-file request limit, with a clear validation error instead of a preventable 413 response.
+- Added API-client regression coverage; the full frontend suite now passes 135 tests across 27 files, with lint, build and brand guard passing.
+
 ## 28 December 2026 — nested bulk-resume validation fixed
 
 - Updated the bounded staging bulk loader to scan nested resume folders, matching the production archive importer and preventing a nested archive root from being reported as empty.

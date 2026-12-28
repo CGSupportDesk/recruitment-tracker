@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Aligned the Oracle bulk-resume UI with the 25-file API limit and added a clear client-side validation message; frontend coverage is now 135 passing tests.
 - Fixed the bounded bulk-resume loader to scan nested folders and added regression coverage; backend tests now pass 263 tests. Revalidated the local archive in validation-only mode with 5,549 unique supported files and no upload.
 - Centralized Briefcase neutral surfaces, muted text and toggle colors into the shared truhyre visual-token system so the integrated module no longer carries local palette values.
 - Hardened the brand-consistency guard so new raw hex colors in Briefcase styles fail validation instead of silently diverging from the shared palette.
