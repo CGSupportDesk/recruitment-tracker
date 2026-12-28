@@ -653,6 +653,51 @@ def test_executive_candidate_history_requires_visible_profile_and_returns_events
     assert 'LIMIT' in statements[1]
 
 
+def test_executive_can_update_an_assigned_candidate_profile(monkeypatch):
+    from backend.app.main import update_candidate
+    from backend.app.models import Candidate
+    from backend.app.schemas import CandidateUpdate
+
+    candidate_id = UUID('00000000-0000-0000-0000-000000000081')
+    candidate = Candidate(
+        id=candidate_id,
+        full_name='Before Update',
+        extraction_status='complete',
+        extraction_review_required=False,
+        resume_fingerprint='b' * 64,
+        created_at=datetime.now(timezone.utc),
+    )
+    candidate.resumes = []
+    statement_text = []
+
+    class ScopedSession:
+        async def scalar(self, statement):
+            statement_text.append(str(statement))
+            return candidate
+
+        async def commit(self):
+            return None
+
+        async def refresh(self, _item):
+            return None
+
+    async def no_event(*_args, **_kwargs):
+        return None
+
+    monkeypatch.setattr('backend.app.main.record_candidate_event', no_event)
+    monkeypatch.setattr('backend.app.main.write_audit', no_event)
+    result = asyncio.run(update_candidate(
+        candidate_id,
+        CandidateUpdate(full_name='After Update'),
+        {'id': '00000000-0000-0000-0000-000000000082', 'role': 'hr_executive'},
+        ScopedSession(),
+    ))
+
+    assert result.full_name == 'After Update'
+    assert 'owner_id' in statement_text[0]
+    assert 'applications.assigned_to' in statement_text[0]
+
+
 def test_application_queue_default_path_uses_bounded_limit():
     from backend.app.main import list_applications
 

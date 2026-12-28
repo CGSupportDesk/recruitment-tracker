@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — executive candidate-update scope coverage
+
+- Added a backend regression proving an HR Executive can update an assigned candidate profile only through the owner/assigned-application visibility predicate, with audit/event hooks still invoked before commit.
+- Full backend verification passed: 297 tests, with only the existing `pytest-asyncio` deprecation warning.
+
 ## 2026-12-29 — executive candidate-history scope coverage
 
 - Added a backend regression proving candidate history is only loaded after the HR Executive visibility predicate passes, while the bounded event list returns assignment history correctly.
