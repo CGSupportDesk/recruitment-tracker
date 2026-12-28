@@ -232,7 +232,7 @@ async def collect_match_recommendations(db: AsyncSession, role: Role, maximum: i
             match = explain_match(candidate, role)
             explanation = MatchExplanation(
                 candidate_id=candidate.id,
-                candidate_name=candidate.full_name,
+                candidate_name=candidate.full_name if is_displayable_candidate_name(candidate.full_name) else None,
                 score=match.score,
                 components=match.components,
                 matched_skills=match.matched_skills,
@@ -860,7 +860,7 @@ async def recruitment_data(claims: dict = Depends(require_hr), db: AsyncSession 
         application_statement = application_statement.where(Application.assigned_to == UUID(claims['id']))
     applications = (await db.execute(application_statement)).all()
     roles = [{'id': role.id, 'client_id': role.client_id, 'job_title': role.title, 'role_received_date': role.received_date, 'budget': role.budget, 'openings': role.openings, 'experience_required': f'{role.min_experience_years}+ years' if role.min_experience_years is not None else None, 'required_skills': role.required_skills, 'job_location': role.location, 'priority': role.priority, 'role_status': role.status, 'qualifications': role.qualifications, 'job_description': role.description, 'internal_notes': role.internal_notes if claims.get('role') != 'hr_executive' else None, 'completion_date': role.completion_date, 'client_name': client_name, 'created_at': role.created_at, 'updated_at': role.created_at} for role, client_name in role_rows]
-    candidates = [{'id': application.id, 'candidate_entity_id': candidate.id, 'role_id': application.role_id, 'candidate_name': candidate.full_name or 'Name needs review', 'date_shared': application.shared_date, 'status': application.status, 'remarks': application.interview_comments, 'candidate_email': candidate.email, 'candidate_phone': candidate.phone, 'resume_url': None, 'source': application.source, 'assigned_to': application.assigned_to, 'assigned_name': assignee.full_name if assignee else None, 'interview_comments': application.interview_comments, 'interview_date': application.interview_date, 'created_at': application.created_at, 'updated_at': application.updated_at} for application, candidate, role, assignee in applications]
+    candidates = [{'id': application.id, 'candidate_entity_id': candidate.id, 'role_id': application.role_id, 'candidate_name': (candidate.full_name if is_displayable_candidate_name(candidate.full_name) else None) or 'Name needs review', 'date_shared': application.shared_date, 'status': application.status, 'remarks': application.interview_comments, 'candidate_email': candidate.email, 'candidate_phone': candidate.phone, 'resume_url': None, 'source': application.source, 'assigned_to': application.assigned_to, 'assigned_name': assignee.full_name if assignee else None, 'interview_comments': application.interview_comments, 'interview_date': application.interview_date, 'created_at': application.created_at, 'updated_at': application.updated_at} for application, candidate, role, assignee in applications]
     return {'clients': [serialize_client(client, claims.get('role') != 'hr_executive') for client in clients], 'roles': roles, 'candidates': candidates}
 
 
@@ -1804,7 +1804,7 @@ async def notifications(limit: int = Query(default=500, ge=1, le=1000), claims: 
     items.extend({
         'id': f'interview-{application.id}',
         'kind': 'interview',
-        'title': f'Interview: {candidate.full_name or "Candidate needs review"}',
+        'title': f'Interview: {(candidate.full_name if is_displayable_candidate_name(candidate.full_name) else None) or "Candidate needs review"}',
         'detail': 'Scheduled today',
         'due_at': now,
         'severity': 'normal',
@@ -1955,7 +1955,7 @@ async def command_centre(limit: int = Query(default=500, ge=1, le=1000), claims:
     tasks = list((await db.execute(task_scope)).scalars().all())
     interview_scope = select(Application, Candidate).join(Candidate, Application.candidate_id == Candidate.id).where(Application.assigned_to == user_id, Application.interview_date >= day_start.date(), Application.interview_date < day_end.date()).order_by(Application.interview_date.asc()).limit(limit)
     interviews = [
-        {'application_id': application.id, 'candidate_id': candidate.id, 'candidate_name': candidate.full_name, 'status': application.status, 'interview_date': application.interview_date}
+        {'application_id': application.id, 'candidate_id': candidate.id, 'candidate_name': candidate.full_name if is_displayable_candidate_name(candidate.full_name) else None, 'status': application.status, 'interview_date': application.interview_date}
         for application, candidate in (await db.execute(interview_scope)).all()
     ]
     completed_today = await db.scalar(select(func.count()).select_from(RecruiterTask).where(RecruiterTask.assignee_id == user_id, RecruiterTask.status == 'Completed', RecruiterTask.updated_at >= day_start, RecruiterTask.updated_at < day_end)) or 0
