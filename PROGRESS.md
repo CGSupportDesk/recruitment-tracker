@@ -35,6 +35,13 @@
 - The cleanup preserves plausible human-readable names and repairs only clearly invalid extraction artifacts. The previously observed icon-font value is no longer present in the invalid-name set.
 - Oracle readiness remains healthy and the backend suite passes 241 tests.
 
+## 28 December 2026 — cross-browser and endpoint authorization audit
+
+- Authenticated Firefox and WebKit sweeps opened all 13 internal routes without the API-unavailable or generic error state; both engines reported zero console errors and warnings.
+- WebKit mobile-width verification returned `scrollWidth === clientWidth === 390` on the dashboard.
+- Enumerated the Oracle FastAPI route surface: health/readiness and the intended careers intake are the only unauthenticated application routes; authentication, candidate/resume, client, role, submission, placement, task, communication, chat, presence, reporting and user-management routes require bearer authorization.
+- No public internal data route was found during this static authorization audit; the detailed role-scope matrix remains covered by backend tests and continues to be tracked for endpoint-by-endpoint verification.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.
