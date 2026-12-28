@@ -181,11 +181,11 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
         <div className="mt-4 space-y-4 text-sm leading-6 text-slate-600">
           {usesOracleApi ? <>
             <p>Production data is served by the Oracle API. Keep PostgreSQL, Redis, JWT secrets and resume storage on the private API host.</p>
-            <div className="rounded-lg bg-slate-950 p-4 font-mono text-xs text-white">VITE_API_BASE_URL=https://api.theclosinggap.net</div>
+            <div className="rounded-lg bg-ink p-4 font-mono text-xs text-white">VITE_API_BASE_URL=https://api.theclosinggap.net</div>
             <p>The browser receives only the HTTPS API origin; database credentials and private resume storage never belong in Vercel or the frontend bundle.</p>
           </> : <>
             <p>This environment is using its configured continuity API. Keep continuity mode temporary and switch to the Oracle origin after its readiness check passes.</p>
-            <div className="rounded-lg bg-slate-950 p-4 font-mono text-xs text-white">VITE_API_BASE_URL=https://api.theclosinggap.net</div>
+            <div className="rounded-lg bg-ink p-4 font-mono text-xs text-white">VITE_API_BASE_URL=https://api.theclosinggap.net</div>
             <p>Never put database connection strings or JWT secrets in browser-exposed variables.</p>
           </>}
         </div>

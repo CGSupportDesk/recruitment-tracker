@@ -22,6 +22,8 @@
   --color-accent-violet: #970d15;
   --color-accent-rose: #d01d24;
   --color-brand-gradient: linear-gradient(135deg, #4a0b10 0%, #970d15 58%, #d01d24 100%);
+  --color-brand-gradient-dark: linear-gradient(135deg, #4a0b10 0%, #751219 58%, #b90f17 100%);
+  --color-brand-gradient-soft: linear-gradient(135deg, #fff1f1 0%, #ffffff 58%, #ffe0e0 100%);
   --color-surface-soft: #f5f7fb;
   --color-border-soft: #e8ebf0;
   --shadow-soft: 0 22px 70px rgba(22, 25, 35, 0.10);
@@ -76,7 +78,15 @@ textarea {
 }
 
 .brand-gradient {
-  background: var(--color-brand-gradient);
+  background-image: var(--color-brand-gradient);
+}
+
+.brand-gradient-dark {
+  background-image: var(--color-brand-gradient-dark);
+}
+
+.brand-gradient-soft {
+  background-image: var(--color-brand-gradient-soft);
 }
 
 /* Shared visual language for every module: icons and surfaces stay inside the
@@ -96,6 +106,15 @@ textarea {
 }
 
 .brand-icon-muted {
+  color: var(--color-brand-600);
+}
+
+/* Lucide is the only icon family used in the product. Icons that previously
+   inherited a generic slate utility now resolve to the truhyre accent while
+   explicit white/brand/ink colors remain untouched. */
+.lucide.text-slate-400,
+.lucide.text-slate-500,
+.lucide.text-slate-600 {
   color: var(--color-brand-600);
 }
 

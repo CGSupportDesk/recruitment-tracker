@@ -183,7 +183,7 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
                   {candidatesByStatus.map((entry) => (
                     <Cell key={entry.name} fill={entry.color} />
                   ))}
-                  <LabelList dataKey="value" position="inside" fill="#ffffff" fontSize={12} fontWeight={700} />
+                  <LabelList dataKey="value" position="inside" fill={truhyrePalette.panel} fontSize={12} fontWeight={700} />
                 </Pie>
                 <Tooltip />
               </PieChart>

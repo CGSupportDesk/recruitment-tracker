@@ -9,6 +9,7 @@ export const truhyrePalette = {
   brand900: '#4a0b10',
   ink: '#151922',
   muted: '#8d929b',
+  panel: '#ffffff',
   grid: '#eef0f3',
 } as const;
 
