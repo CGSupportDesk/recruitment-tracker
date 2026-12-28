@@ -125,6 +125,12 @@
 - Deployed commit `57879d6` to Oracle, reprocessed the affected records, and verified the live database has zero remaining private-use name matches.
 - The live Resume DB at 390px has no private-use glyphs and no horizontal overflow; the full backend suite now passes 251 tests.
 
+## 28 December 2026 — Settings mobile overflow fix
+
+- Live Playwright QA found the Settings page expanded the document to 926px at a 390px viewport because wide management tables could enlarge their grid cards.
+- Added `min-w-0` to the user-management and Admin presence cards so their tables scroll inside the card without widening the page.
+- Targeted Settings tests (6), ESLint and the production build all pass; the change is ready for frontend deployment.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.

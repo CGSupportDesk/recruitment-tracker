@@ -137,7 +137,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
         </button>
       </section>
       {profile?.role === 'admin' && (
-        <section className="glass-panel p-6 xl:col-span-2">
+        <section className="glass-panel min-w-0 p-6 xl:col-span-2">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-600 text-white"><UserPlus size={20} /></div>
             <div>
