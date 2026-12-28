@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — authenticated internal route smoke
+
+- Live Admin smoke passed for `/`, `/candidates`, `/resume-database`, `/clients`, `/roles`, `/submissions`, `/placements`, `/reports`, `/settings` and `/briefcase`.
+- Every route reached the expected truhyre shell and reported zero browser console errors or warnings.
+
 ## 28 December 2026 — live role and keyboard QA recheck
 
 - `infra/verify-role-isolation.ps1` passed all 21 Admin, HR Lead and HR Executive assertions against Oracle: authentication, admin-only surfaces, attendance review, candidate search and presence permissions all returned expected status codes.
