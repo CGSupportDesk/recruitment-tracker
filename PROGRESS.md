@@ -118,6 +118,13 @@
 
 - Re-ran the complete gate after the Oracle planner tuning: 250 backend tests, 133 frontend tests across 27 files, brand consistency across 60 source files, tracked-secret scan across 205 files, ESLint and the production TypeScript/Vite build all passed.
 
+## 28 December 2026 — private-use candidate-name cleanup
+
+- Authenticated mobile QA found a class of legacy candidate names containing private-use icon glyphs that the earlier single-record audit had missed.
+- Updated the worker to clear any stored non-name artifact when extraction cannot provide a reliable replacement, add an HR-review warning, and never invent an identity.
+- Deployed commit `57879d6` to Oracle, reprocessed the affected records, and verified the live database has zero remaining private-use name matches.
+- The live Resume DB at 390px has no private-use glyphs and no horizontal overflow; the full backend suite now passes 251 tests.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.
