@@ -894,3 +894,10 @@
 - Added frontend regression coverage ensuring a failed chat send keeps the draft and shows a readable error.
 - Verification: frontend suite 27 files/159 tests, production build and ESLint passed.
 
+## 2026-12-28 — Attendance calendar accessibility states
+
+- Added accessible month/year/status context to every calendar cell.
+- Exposed today and selected-day state through `aria-current` and `aria-selected`.
+- Updated attendance regression coverage for the richer calendar labels.
+- Verification: attendance tests 10/10, frontend suite 27 files/159 tests, production build and ESLint passed.
+

@@ -1571,6 +1571,7 @@ Last verified in this session:
 - Fixed a team-chat send path that passed a UUID where audit logging expected claims, which could return HTTP 500 after a message was submitted.
 - Added a regression test for chat message creation and audit attribution. Backend suite now passes 273 tests.
 - Added TeamChat UI coverage for failed sends so drafts are preserved and the error is visible. Verification: frontend suite 27 files/159 tests, production build and ESLint passed.
+- Improved attendance calendar accessibility: cells now announce the full date, status and approval state, and expose today/selected semantics. Verification: attendance tests 10/10 and full frontend suite 27 files/159 tests passed with build and lint.
 - GitHub Actions run 124 for the latest main commit completed successfully; the frontend and backend CI jobs both passed their dependency audit, test, lint/build and compile checks.
 - Oracle recovery advanced to a responsive guest and a persistent 2 GB swap file was added to the existing 30 GB boot volume (24 GB was free); this is a no-cost, reversible memory safeguard. DNF repository metadata still overwhelmed the 498 MiB VM during the PostgreSQL/Redis transaction, so package installation stopped with no database, API service or resume data installed. The native installer now skips already-installed RPMs, uses the actual `git-core`/`file-libs` package names and disables unrelated repositories with bounded network retries.
 

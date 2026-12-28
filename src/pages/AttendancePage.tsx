@@ -87,7 +87,41 @@ function CalendarGrid({ year, month, records, onSelect, selected, labelledBy, me
   const today = new Date();
   const todayKey = key(today.getFullYear(), today.getMonth() + 1, today.getDate());
   const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  return <div className="overflow-x-auto" role="grid" aria-labelledby={labelledBy}><div className="min-w-[650px] rounded-2xl border border-slate-200 bg-slate-50/70 p-2.5 sm:p-3"><div className="grid grid-cols-7 gap-2">{weekdays.map((day) => <div key={day} role="columnheader" className="px-2 py-1.5 text-left text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">{day}</div>)}{cells.map((day, index) => { const dateKey = day > 0 && day <= days ? key(year, month, day) : ''; const holiday = holidays[dateKey]; const record = records.get(dateKey); const isToday = dateKey === todayKey; const isSelected = dateKey === selected; const weekday = dateKey ? new Date(year, month - 1, day).getDay() : -1; const weekend = weekday === 0 || weekday === 6; const statusLabel = record?.status || (holiday ? 'Holiday' : 'Not marked'); const approval = record?.approval_status === 'pending' ? 'Awaiting approval' : record?.approval_status === 'approved' ? 'Approved' : record?.approval_status === 'rejected' ? 'Needs update' : ''; return <button key={`${dateKey || 'empty'}-${index}`} type="button" disabled={!dateKey} onClick={() => dateKey && onSelect?.(day)} aria-label={dateKey ? (memberName ? `${memberName} ${day}` : `${dateKey} ${holiday || ''} ${record?.status || 'unmarked'}`) : 'empty'} title={dateKey ? `${statusLabel}${approval ? ` · ${approval}` : ''}` : undefined} className={`group relative flex min-h-[92px] flex-col rounded-xl border p-2.5 text-left transition sm:min-h-[104px] ${!dateKey ? 'border-transparent bg-transparent' : record ? statusClasses[record.status] || 'border-slate-200 bg-white text-slate-700 shadow-sm' : holiday ? 'border-brand-100 bg-brand-50/60 text-brand-700' : weekend ? 'border-slate-100 bg-slate-100/70 text-slate-400' : 'border-white bg-white text-slate-500 shadow-sm hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-md'} ${isSelected ? 'z-10 ring-2 ring-brand-500 ring-offset-2' : ''}`}>{dateKey && <><div className="flex items-start justify-between gap-1"><span className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold ${isToday ? 'bg-brand-600 text-white shadow-sm' : 'bg-white/70'}`}>{day}</span>{isToday && <span className="hidden rounded-full bg-brand-100 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-brand-700 sm:inline">Today</span>}</div>{holiday && <span className="mt-2 line-clamp-1 text-[9px] font-semibold leading-tight">{holiday}</span>}{record ? <div className="mt-auto space-y-1"><span className="inline-flex max-w-full items-center gap-1.5 text-[10px] font-bold"><span className={`h-2 w-2 shrink-0 rounded-full ${statusTone(record.status)}`} aria-hidden="true" /><span className="truncate">{statusLabel}</span></span>{approval && <span className="block truncate text-[9px] font-medium opacity-70">{approval}</span>}</div> : <span className="mt-auto text-[10px] font-medium opacity-60">{statusLabel}</span>}{isSelected && <span className="mt-1 text-[8px] font-bold uppercase tracking-wider text-brand-700">Selected</span>}</>}</button>; })}</div></div></div>;
+  return (
+    <div className="overflow-x-auto" role="grid" aria-labelledby={labelledBy}>
+      <div className="min-w-[650px] rounded-2xl border border-slate-200 bg-slate-50/70 p-2.5 sm:p-3">
+        <div className="grid grid-cols-7 gap-2">
+          {weekdays.map((day) => <div key={day} role="columnheader" className="px-2 py-1.5 text-left text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">{day}</div>)}
+          {cells.map((day, index) => {
+            const dateKey = day > 0 && day <= days ? key(year, month, day) : '';
+            const holiday = holidays[dateKey];
+            const record = records.get(dateKey);
+            const isToday = dateKey === todayKey;
+            const isSelected = dateKey === selected;
+            const weekday = dateKey ? new Date(year, month - 1, day).getDay() : -1;
+            const weekend = weekday === 0 || weekday === 6;
+            const statusLabel = record?.status || (holiday ? 'Holiday' : 'Not marked');
+            const approval = record?.approval_status === 'pending' ? 'Awaiting approval' : record?.approval_status === 'approved' ? 'Approved' : record?.approval_status === 'rejected' ? 'Needs update' : '';
+            const accessibleLabel = dateKey
+              ? `${memberName ? `${memberName} ` : ''}${day} ${monthName(month, year)} ${year} · ${statusLabel}${approval ? ` · ${approval}` : ''}`
+              : 'empty';
+            const classes = !dateKey
+              ? 'border-transparent bg-transparent'
+              : record
+                ? statusClasses[record.status] || 'border-slate-200 bg-white text-slate-700 shadow-sm'
+                : holiday
+                  ? 'border-brand-100 bg-brand-50/60 text-brand-700'
+                  : weekend
+                    ? 'border-slate-100 bg-slate-100/70 text-slate-400'
+                    : 'border-white bg-white text-slate-500 shadow-sm hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-md';
+            return <button key={`${dateKey || 'empty'}-${index}`} type="button" disabled={!dateKey} onClick={() => dateKey && onSelect?.(day)} aria-label={accessibleLabel} aria-current={isToday ? 'date' : undefined} aria-selected={isSelected} title={dateKey ? `${statusLabel}${approval ? ` · ${approval}` : ''}` : undefined} className={`group relative flex min-h-[92px] flex-col rounded-xl border p-2.5 text-left transition sm:min-h-[104px] ${classes} ${isSelected ? 'z-10 ring-2 ring-brand-500 ring-offset-2' : ''}`}>
+              {dateKey && <><div className="flex items-start justify-between gap-1"><span className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold ${isToday ? 'bg-brand-600 text-white shadow-sm' : 'bg-white/70'}`}>{day}</span>{isToday && <span className="hidden rounded-full bg-brand-100 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-brand-700 sm:inline">Today</span>}</div>{holiday && <span className="mt-2 line-clamp-1 text-[9px] font-semibold leading-tight">{holiday}</span>}{record ? <div className="mt-auto space-y-1"><span className="inline-flex max-w-full items-center gap-1.5 text-[10px] font-bold"><span className={`h-2 w-2 shrink-0 rounded-full ${statusTone(record.status)}`} aria-hidden="true" /><span className="truncate">{statusLabel}</span></span>{approval && <span className="block truncate text-[9px] font-medium opacity-70">{approval}</span>}</div> : <span className="mt-auto text-[10px] font-medium opacity-60">{statusLabel}</span>}{isSelected && <span className="mt-1 text-[8px] font-bold uppercase tracking-wider text-brand-700">Selected</span>}</>}
+            </button>;
+          })}
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function StatCard({ icon: Icon, label, value, detail, tone = 'brand' }: { icon: typeof CalendarCheck; label: string; value: string | number; detail: string; tone?: 'brand' | 'ink' }) {

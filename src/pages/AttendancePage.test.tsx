@@ -10,7 +10,7 @@ describe('Attendance calendar workflow', () => {
     api.fetchSelfAttendance.mockResolvedValue({ attendance: [] });
     render(<AttendancePage role="hr_executive" />);
     expect(screen.getByText('My attendance')).toBeInTheDocument();
-    fireEvent.click(screen.getAllByRole('button', { name: /unmarked/i })[0]);
+    fireEvent.click(screen.getAllByRole('button', { name: /Not marked/i })[0]);
     fireEvent.change(screen.getByLabelText('My attendance status'), { target: { value: 'Leave' } });
     fireEvent.click(screen.getByRole('button', { name: 'Submit for approval' }));
     expect(await screen.findByText('A leave remark is required.')).toBeInTheDocument();
@@ -19,7 +19,7 @@ describe('Attendance calendar workflow', () => {
   it('submits executive attendance for lead approval', async () => {
     api.fetchSelfAttendance.mockResolvedValue({ attendance: [] }); api.saveSelfAttendance.mockResolvedValue({});
     render(<AttendancePage role="hr_executive" />);
-    fireEvent.click((await screen.findAllByRole('button', { name: /unmarked/i }))[0]);
+    fireEvent.click((await screen.findAllByRole('button', { name: /Not marked/i }))[0]);
     fireEvent.click(screen.getByRole('button', { name: 'Submit for approval' }));
     await waitFor(() => expect(api.saveSelfAttendance).toHaveBeenCalled());
     expect(await screen.findByText('Attendance submitted for HR Lead approval.')).toBeInTheDocument();
@@ -38,7 +38,7 @@ describe('Attendance calendar workflow', () => {
     render(<AttendancePage role="hr_executive" />);
     expect(screen.getByText('My attendance')).toBeInTheDocument();
     await vi.runAllTimersAsync();
-    expect(screen.getByRole('button', { name: /2026-12-28.*Leave/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /28 December 2026.*Leave/ })).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Attendance year'), { target: { value: '2027' } });
     fireEvent.change(screen.getByLabelText('Attendance month'), { target: { value: '1' } });
     fireEvent.click(screen.getByRole('button', { name: 'Today' }));
@@ -50,7 +50,7 @@ describe('Attendance calendar workflow', () => {
     render(<AttendancePage role="hr_lead" />);
     fireEvent.change(screen.getByLabelText('Attendance year'), { target: { value: '2027' } });
     fireEvent.change(screen.getByLabelText('Attendance month'), { target: { value: '1' } });
-    fireEvent.click(await screen.findByRole('button', { name: 'Executive One 2' }));
+    fireEvent.click(await screen.findByRole('button', { name: /Executive One 2 January 2027 · Present/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Approve' }));
     await waitFor(() => expect(api.approveAttendanceBatch).toHaveBeenCalledWith([{ user_id: 'e1', attendance_date: '2027-01-02', approval_status: 'approved', approval_remark: null }]));
   });
