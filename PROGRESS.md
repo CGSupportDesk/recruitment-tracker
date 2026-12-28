@@ -2359,4 +2359,5 @@ Last verified in this session:
 - Fresh Oracle backup freshness verification passed read-only: `database.dump` and `resumes.tar.gz` validated, the enabled timer was healthy, and backup `20261228T024933Z` was within the 36-hour freshness limit. The artifact remains same-volume only; off-host replication is still intentionally open.
 - Fresh public search benchmark passed read-only: 20/20 authenticated `engineer` requests returned HTTP 200; median latency was 1,246.6 ms and p95 was 2,010.4 ms. This confirms current search correctness while retaining the documented public-edge latency gap.
 - Fresh Neon parity access check: Vercel lists the production database secret but refuses to inject secret values into local commands. No credentials were exposed, no parity claim was made, and no database was changed.
+- Added API-client regression coverage for review-status query serialization; focused API-client suite passed 34/34, full frontend regression passed 192 tests, lint and production build passed. The new filter contract is now protected across UI and client layers.
 
