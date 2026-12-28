@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — live HR Lead attendance smoke
+
+- Logged into the live internal app as `sach` without changing data; the HR Lead view showed `Attendance approvals`, team-member review, calendar and `Approval queue` controls.
+- The live HR Lead attendance page reported zero browser console errors or warnings; no approval or return action was performed.
+
 ## 28 December 2026 — live HR Executive attendance smoke
 
 - Logged into the live internal app as `kris` without changing data; the Executive view showed `My attendance`, the December 2026 calendar, Present/Absent/Leave/Half-day choices, remark field and `Submit for approval`.
