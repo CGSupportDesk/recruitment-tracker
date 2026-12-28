@@ -18,6 +18,7 @@
 - Vercel automatically promoted the current GitHub release after the free-plan quota window recovered.
 - Live `truhyre.theclosinggap.net` now serves `/assets/index-B-EloxxW.js` and the matching CSS bundle containing the attendance visual rework and approved truhyre brand-token status treatments.
 - Internal root, `/attendance`, `/settings`, careers root and Oracle `/ready` all returned HTTP 200 after promotion.
+- Authenticated browser smoke on the live Admin route rendered the 3-member review matrix, status legend, pending queue and month controls; the live browser console reported zero errors or warnings and the rendered screenshot confirmed the branded hierarchy.
 
 ## 28 December 2026 — Oracle staff parity recheck
 

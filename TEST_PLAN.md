@@ -15,6 +15,7 @@
 
 - Vercel automatically promoted the current GitHub release after the quota window recovered.
 - Live bundle inspection confirmed the attendance rework marker, the approved brand-token status styles and absence of the rejected non-brand semantic utilities. The internal root, `/attendance` and `/settings` routes returned HTTP 200.
+- Authenticated live browser smoke rendered Admin attendance with the 3-member matrix, status legend, pending review queue and month controls; console error/warning logs were empty.
 
 ## Current release verification — 2026-12-28
 
