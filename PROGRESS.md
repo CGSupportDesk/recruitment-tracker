@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — live resume-search performance recheck
+
+- Two authenticated, read-only bursts of ten `engineer` searches returned 20/20 HTTP 200 responses.
+- The first cold burst reached p95 3,065.8 ms; the immediately repeated warm burst reached p95 216.5 ms. This confirms the indexed warm-search target remains healthy while cold-cache/connection startup remains a separate latency consideration.
+
 ## 2026-12-29 — live username uniqueness probe
 
 - Authenticated Admin attempted to create a case-variant duplicate of `admin`; Oracle rejected it with HTTP 409.
