@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — attendance workspace UX simplification
+
+- Removed the duplicate HR Lead team-member dropdown so member cards are the single, faster selection surface.
+- Added explicit selected/reviewing state, `pending`/`clear` labels and a month-completion progress bar for the selected team member.
+- Updated attendance regression coverage; focused tests, lint and brand checks pass.
+
 ## 28 December 2026 — latest attendance release promoted
 
 - Vercel deployment `recruitment-tracker-r5ozdf3iy-cgs-upport-desk-s-projects.vercel.app` is Ready and Production (Current), with GitHub metadata for commit `ce05255`.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 28 December 2026 — attendance workspace UX simplification
+
+- Removed the redundant HR Lead member dropdown and made the team cards the single selection surface.
+- Added clearer selected/reviewing state, pending counts and completion progress for the selected member.
+- Updated the attendance regression test to match the simplified workflow.
+
 ## 28 December 2026 — post-promotion role isolation
 
 - Revalidated all 21 Admin, HR Lead and HR Executive authorization assertions after the attendance release promotion; all passed.
