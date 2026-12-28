@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 28 December 2026 — consolidated release gate passed
+
+- `npm audit --audit-level=high` found 0 vulnerabilities; the tracked-secret scan passed across 209 tracked files.
+- Brand consistency passed across 60 source files, frontend lint passed, 134 frontend tests passed, and the production build remained green.
+- Backend regression passed 260 tests with only the existing `pytest-asyncio` deprecation warning.
+- Oracle-enabled hosted continuity passed: internal/careers shells 200, retired routes 410, protected search 401, Oracle provider/readiness healthy, 27 public roles, and both CORS contracts 200.
+
 ## 28 December 2026 — compression cache-safety fix deployed
 
 - Corrected JSON compression to merge `Accept-Encoding` into an existing CORS `Vary: Origin` header instead of dropping the cache variation.

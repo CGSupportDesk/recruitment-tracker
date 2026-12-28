@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Ran the consolidated release gate: zero high-severity npm vulnerabilities, secret scan passed across 209 files, brand guard/lint/build passed, 134 frontend tests and 260 backend tests passed, and hosted Oracle continuity passed.
 - Fixed and deployed the compression cache-safety header merge so live JSON responses retain both CORS and encoding variance (`Vary: Origin, Accept-Encoding`); backend regression now passes 260 tests.
 - Rechecked frontend promotion after the Settings accessibility fix; Vercel rejected the explicit production deploy before build because the free team exceeded its daily deployment limit. The existing Ready alias remains untouched and the source change stays pushed in Git.
 - Fixed the four unlabeled password-form username helpers found during the live Settings keyboard/accessibility audit; added regression coverage and pushed the verified frontend change as `1a6c654`.
