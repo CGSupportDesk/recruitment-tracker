@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — live four-user authentication matrix
+
+- Fresh Oracle login checks passed for `admin` (Admin), `sach` (HR Lead), `sarath` (HR Lead) and `kris` (HR Executive).
+- Passwords were used only in-memory and were not printed, persisted or changed.
+
 ## 2026-12-29 — mobile attendance smoke
 
 - Promoted Attendance page was checked at 390×844 in Chromium with the March 2027 calendar selected.
