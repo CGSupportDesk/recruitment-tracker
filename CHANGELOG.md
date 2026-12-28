@@ -876,3 +876,10 @@
 - Added regression coverage for the focused member workspace and visible approval queue.
 - Frontend regression suite baseline: 27 files / 146 tests; lint, build, brand and secret scans passed.
 
+## 2026-12-28 — Recoverable inline role edits
+
+- Routed role status, candidate name/date/status and recruiter remarks edits through visible error handling.
+- Failed inline edits now show a recoverable alert instead of disappearing silently.
+- Added regression coverage for rejected role status updates.
+- Verification: frontend suite 27 files/158 tests, ESLint and production build passed.
+

@@ -151,6 +151,14 @@ describe('client and role table keyboard interactions', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Role has linked applications');
   });
 
+  it('shows a recoverable error when an inline role update is rejected', async () => {
+    const actions = { ...roleActions, updateRole: vi.fn().mockRejectedValue(new Error('Role update rejected')) };
+    render(<RolesPage clients={clients} roles={roles} candidates={candidates} actions={actions} />);
+    fireEvent.change(screen.getAllByLabelText('Update Recruiter status')[0], { target: { value: 'Filled' } });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Role update rejected');
+  });
+
   it('creates a role and adds a candidate to the selected role', async () => {
     render(<RolesPage clients={clients} roles={roles} candidates={candidates} actions={roleActions} />);
 

@@ -198,3 +198,8 @@ The Oracle Always Free runtime does not currently include Tesseract or Python OC
 - Fresh live verifier recheck: `/srv/truhyre/backups/20261228T024933Z` again passed checksum, PostgreSQL dump readability and resume-archive safety. The artifact contains a 12,268,616-byte database dump, a 1,380,389,383-byte resume archive and a 161-byte checksum manifest.
 - Risk: the verified artifact currently resides on the same Oracle boot volume as production, so it does not protect against VM or volume loss. No off-host destination has been authorized/configured.
 - Next action: place future backups on an approved separate/off-host destination. OCI Always Free Object Storage is a viable no-billing option, but its documented allowance is 20 GB combined across Object Storage tiers. The optional uploader now counts the target bucket and refuses any projected usage above 20 GiB; it still requires an existing private bucket plus explicit confirmation. Configure a lifecycle/retention policy before uploading candidate data. No bucket was created and no production restore was attempted.
+### Latest source verification — role inline edits
+
+- 28 Dec 2026: role inline-edit failure handling is implemented and verified after 27 frontend files / 158 tests, lint and build passed.
+- It remains pending on the current production alias until Vercel permits the next free-plan deployment; no paid upgrade or repeated retry was attempted.
+

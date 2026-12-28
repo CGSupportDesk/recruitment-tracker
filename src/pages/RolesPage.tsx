@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Edit3, FileText, Plus, Search, Sparkles, Trash2, UserPlus } from 'lucide-react';
 import { AgingBadge, Badge } from '../components/Badge';
 import { CandidateForm, RoleForm } from '../components/Forms';
@@ -21,6 +21,9 @@ interface RolesPageProps {
   };
 }
 
+type RolePatch = Partial<Omit<Role, 'id' | 'created_at' | 'updated_at'>>;
+type CandidatePatch = Partial<Omit<CandidateSubmission, 'id' | 'created_at' | 'updated_at'>>;
+
 export function RolesPage({ clients, roles, candidates, actions }: RolesPageProps) {
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState('All');
@@ -32,6 +35,24 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
   const [matchesBusy, setMatchesBusy] = useState(false);
   const [matchesError, setMatchesError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+
+  const applyRoleUpdate = useCallback(async (id: string, payload: RolePatch) => {
+    setActionError(null);
+    try {
+      await actions.updateRole(id, payload);
+    } catch (reason) {
+      setActionError(reason instanceof Error ? reason.message : 'Unable to update role.');
+    }
+  }, [actions]);
+
+  const applyCandidateUpdate = useCallback(async (id: string, payload: CandidatePatch) => {
+    setActionError(null);
+    try {
+      await actions.updateCandidate(id, payload);
+    } catch (reason) {
+      setActionError(reason instanceof Error ? reason.message : 'Unable to update candidate.');
+    }
+  }, [actions]);
 
   useEffect(() => {
     setSelectedRoleId((current) => {
@@ -150,7 +171,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                         className="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs"
                         value={role.role_status}
                         onClick={(event) => event.stopPropagation()}
-                        onChange={(event) => actions.updateRole(role.id, { role_status: event.target.value as RoleStatus })}
+                        onChange={(event) => void applyRoleUpdate(role.id, { role_status: event.target.value as RoleStatus })}
                       >
                         {roleStatuses.map((item) => (
                           <option key={item}>{item}</option>
@@ -214,7 +235,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                   aria-label={`Update ${selectedRole.job_title} status`}
                   className="rounded-md border border-slate-200 px-2 py-1 text-xs"
                   value={selectedRole.role_status}
-                  onChange={(event) => actions.updateRole(selectedRole.id, { role_status: event.target.value as RoleStatus })}
+                  onChange={(event) => void applyRoleUpdate(selectedRole.id, { role_status: event.target.value as RoleStatus })}
                 >
                   {roleStatuses.map((item) => (
                     <option key={item}>{item}</option>
@@ -290,7 +311,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                           className="w-full rounded-md border border-transparent px-1 py-1 font-semibold outline-none focus:border-slate-200"
                           defaultValue={candidate.candidate_name}
                           onBlur={(event) => {
-                            if (event.target.value !== candidate.candidate_name) actions.updateCandidate(candidate.id, { candidate_name: event.target.value });
+                            if (event.target.value !== candidate.candidate_name) void applyCandidateUpdate(candidate.id, { candidate_name: event.target.value });
                           }}
                         />
                         <input
@@ -298,7 +319,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                           type="date"
                           className="mt-1 rounded-md border border-slate-200 px-2 py-1 text-xs text-slate-500"
                           value={toDateInputValue(candidate.date_shared)}
-                          onChange={(event) => actions.updateCandidate(candidate.id, { date_shared: event.target.value })}
+                          onChange={(event) => void applyCandidateUpdate(candidate.id, { date_shared: event.target.value })}
                         />
                       </div>
                       <button className="rounded-md p-2 text-brand-600 hover:bg-brand-50" onClick={() => void deleteCandidate(candidate)} aria-label={`Delete ${candidate.candidate_name}`}>
@@ -310,7 +331,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                         aria-label={`Update ${candidate.candidate_name} status`}
                         className="rounded-md border border-slate-200 px-2 py-1 text-xs"
                         value={candidate.status}
-                        onChange={(event) => actions.updateCandidate(candidate.id, { status: event.target.value as CandidateStatus })}
+                        onChange={(event) => void applyCandidateUpdate(candidate.id, { status: event.target.value as CandidateStatus })}
                       >
                         {candidateStatuses.map((item) => (
                           <option key={item}>{item}</option>
@@ -321,7 +342,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                         className="min-w-0 flex-1 rounded-md border border-slate-200 px-2 py-1 text-xs"
                         placeholder="Remarks"
                         defaultValue={candidate.remarks ?? ''}
-                        onBlur={(event) => actions.updateCandidate(candidate.id, { remarks: event.target.value || null })}
+                        onBlur={(event) => void applyCandidateUpdate(candidate.id, { remarks: event.target.value || null })}
                       />
                     </div>
                   </div>
