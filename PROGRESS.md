@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — mobile attendance smoke
+
+- Promoted Attendance page was checked at 390×844 in Chromium with the March 2027 calendar selected.
+- Skip link, navigation, selectors, team cards, legend, calendar and approval queue remained exposed in the accessibility snapshot; document scroll width was 380px versus a 380px client width, so no horizontal overflow was detected.
+
 ## 2026-12-29 — post-promotion source-quality checks
 
 - Brand consistency passed across 63 source files.
