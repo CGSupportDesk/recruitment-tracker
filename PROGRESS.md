@@ -13,6 +13,7 @@
 - The live-bundle verifier correctly reports that production still serves the prior JavaScript bundle; this is tracked as a deployment-quota blocker, not claimed as live.
 - Attendance success feedback now uses `role="status"`, while errors retain `role="alert"`; focused tests pass.
 - Vercel's current deployment `dpl_6cvpMowe6ZBpUniUpqGd2NCrxfSs` is healthy and includes the main attendance workspace rework; the latest feedback-state refinement remains local until quota recovery.
+- Team-wide Vercel metadata confirms the current production deployment is built from `c71b93d`; no Ready artifact exists for the latest checkout through `3916390`.
 
 ## 28 December 2026 — attendance loading feedback
 
