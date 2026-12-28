@@ -36,7 +36,7 @@ from .services.matching import explain_match
 from .services.rate_limit import public_career_rate_limit, staff_login_rate_limit
 from .services.search import candidate_search_query
 from .services.storage import ALLOWED_EXTENSIONS, remove_saved_resume, save_resume, validate_filename, validate_resume_content
-from .services.presence import elapsed_active_seconds
+from .services.presence import effective_presence_status, elapsed_active_seconds
 from .services.passwords import hash_password, needs_rehash, verify_password
 from .services.groq import assist_with_groq, local_assist
 from .worker import process_resume
@@ -1848,12 +1848,7 @@ async def ai_assist(payload: AIAssistRequest, _: dict = Depends(require_hr)) -> 
 def serialize_presence(user: StaffUser, presence: StaffPresence | None, now: datetime) -> dict[str, object]:
     last_seen = presence.last_seen_at if presence else None
     status = presence.status if presence else 'available'
-    if status == 'ooo':
-        effective_status = 'ooo'
-    elif last_seen is None or last_seen < now - timedelta(minutes=5):
-        effective_status = 'away'
-    else:
-        effective_status = 'available'
+    effective_status = effective_presence_status(status, last_seen, now)
     active_seconds = presence.active_seconds_today if presence and presence.active_date == now.date() else 0
     return {
         'id': user.id,
