@@ -4,7 +4,7 @@ export default function handler(req: ApiRequest, res: ApiResponse) {
   if (legacyApiDisabled(req, res)) return;
   send(res, 200, {
     configured: isConfigured,
-    provider: 'neon',
+    provider: 'legacy-neon',
     legacy: true,
     authoritative_provider: 'oracle',
     authoritative_api_origin: 'https://api.theclosinggap.net',

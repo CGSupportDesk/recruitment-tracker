@@ -74,6 +74,13 @@ describe('legacy production guard', () => {
     vi.unstubAllEnvs();
     expect(legacyApiDisabled(req, res)).toBe(false);
   });
+
+  it('labels the compatibility health surface as legacy Neon', () => {
+    const source = readFileSync(resolve(process.cwd(), 'api/health.ts'), 'utf8');
+
+    expect(source).toContain("provider: 'legacy-neon'");
+    expect(source).toContain('authoritative_provider: \'oracle\'');
+  });
 });
 
 describe('legacy schema compatibility', () => {
