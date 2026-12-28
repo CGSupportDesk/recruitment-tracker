@@ -6,6 +6,7 @@
 - Increased calendar cell legibility, added approval state text to marked days, improved selected-day focus and added quick team-member cards for HR Lead review without removing the accessible selector.
 - Kept the single-month flow, 2027 holiday visibility, executive self-marking, mandatory leave remarks and HR Lead approval workflow unchanged.
 - Added regression coverage for quick member switching and marked-day approval labels; focused attendance tests (7), full frontend tests (149), production build, lint and brand consistency checks pass.
+- Removed the unused legacy lead-calendar implementation from the production bundle so the attendance module has one maintained interaction model.
 
 ## 28 December 2026 — login throttle recovery guidance
 
