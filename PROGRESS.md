@@ -46,6 +46,7 @@
 - Explicit Download remains available and performs a full authenticated download only when requested.
 - Focused resume tests passed 12/12; full frontend tests passed 186/186, lint passed and the production build passed.
 - The code is pushed in `57dd0ae`; one controlled Vercel promotion was rejected by the free-plan daily deployment quota, so the current custom-domain bundle remains the prior release until Vercel permits promotion.
+- Live Oracle contract check returned HTTP 206 for an authenticated 1,024-byte PDF range, with `Content-Range: bytes 0-1023/191079`, `Accept-Ranges: bytes` and `application/pdf` content type.
 
 ## 2026-12-29 — live Admin user-management UI smoke
 
