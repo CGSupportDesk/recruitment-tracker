@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-28 — Recovered compact filename/contact names
+
+- Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.
+- Deployed Oracle at `311f0b1`; reprocessed all 24 remaining blank-name profiles successfully.
+- Live queue verification: 0 queued/processing, 5,537 complete, 1,001 review-required and 14 profiles still without a reliable name signal.
+
 ## 2026-12-28 — Recovered Oracle readiness after storage-floor regression
 
 - The `4a4b140` rollout initially returned 503 because the VM had 9.77 GB free while `/etc/truhyre/backend.env` required 10 GB; database, migrations and Redis remained healthy.

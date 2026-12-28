@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 — Recovered compact filename/contact names
+
+- Added conservative parsing for compact filename markers and explicit contact delimiters; 24 affected records were reprocessed successfully.
+- Fourteen profiles remain blank because their source text/files do not provide a reliable identity signal.
+
 ## 2026-12-28 — Fixed Oracle readiness storage floor
 
 - Adjusted the native deployment default from a 10 GiB to a 1 GiB free-space floor so the Always Free API does not go offline while private storage remains usable.
