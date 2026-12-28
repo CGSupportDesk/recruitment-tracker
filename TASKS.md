@@ -94,5 +94,5 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Re-run hosted continuity after the dashboard release: all DNS, shell, Oracle readiness, CORS, protected-route and legacy-retirement checks passed.
 - [DONE] Perform a rendered live dashboard smoke after the chart release: Admin login, chart labels, numeric totals, navigation shell and branded layout all verified.
 - [DONE] Fix and test monthly chart chronology so trends read oldest-to-newest regardless of API result ordering; focused and full frontend QA pass.
-- [IN PROGRESS] Promote the chronological chart-order fix from commit `477edba`; source and tests are complete, but Vercel rejected the one controlled promotion attempt with `api-deployments-free-per-day`. Do not claim it live until bundle hashes match.
+- [DONE] Promote and verify the chronological chart-order and monthly aggregation fixes: Vercel deployment is Ready/Current, local/live bundle hashes match, and rendered month labels are chronological.
 - [DONE] Optimize dashboard monthly aggregation to a single pass and include completion-only months; focused/full frontend QA, lint and build pass.
