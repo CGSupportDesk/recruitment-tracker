@@ -2,6 +2,8 @@
 
 ## 28 December 2026
 
+- Hardened Smart Resume Database display safety for legacy phone-only, heading and icon-glyph names; deployed and verified the affected live search flow.
+- Added regression coverage for the API display filter, extractor artifacts and worker cleanup; backend suite now passes 255 tests.
 - Verified the Vercel release for the scheduled hosted-smoke workflow completed successfully.
 - Added a daily scheduled hosted smoke workflow with mandatory Oracle readiness checks, while retaining manual verification.
 - Confirmed the Vercel check for the hosted continuity release passed successfully without a plan or billing change.

@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 28 December 2026 — protected Smart Resume Database identity display
+
+- Fixed a live data-quality defect where legacy extracted values such as phone numbers, section headings and private-use icon text could appear as candidate names.
+- The API now hides obvious identity artifacts as `Name needs review` while preserving HR-edited values; the worker also clears phone-only legacy names during reprocessing.
+- Deployed commit `6b3eea0` to Oracle; live `engineer` search returned HTTP 200 with zero malformed display names, and the authenticated browser showed the affected record as `Name needs review`.
+- Full backend regression suite passes: 255 tests, with one existing `pytest-asyncio` deprecation warning.
+
 ## 28 December 2026 — scheduled-monitoring release verified
 
 - Vercel reports the scheduled hosted-smoke workflow commit `6318b28` as successful; no deployment quota or billing change was required.
