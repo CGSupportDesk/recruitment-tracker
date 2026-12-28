@@ -212,7 +212,7 @@ These checks are also defined in `.github/workflows/ci.yml` and run on pushes an
 - Mobile smoke: authenticated dashboard rendered at 390×844 with role navigation, charts, numeric summaries and recruitment metrics visible; the live Work Hub also rendered all seven tools and quick-note controls at that viewport. Full mutation-heavy workflow coverage remains pending.
 ## Current verification snapshot — 28 December 2026
 
-- Frontend regression: 28 test files / 168 tests passed with Vitest.
+- Frontend regression: 28 test files / 169 tests passed with Vitest.
 - Backend regression: 273 tests passed with one existing `pytest-asyncio` deprecation warning.
 - `npm run lint`, `npm run build`, tracked-secret scan, brand-consistency scan, `git diff --check`, and `npm audit --audit-level=high` passed.
 - Hosted continuity passed: internal shell 200, careers shell 200, Oracle `/ready` 200, Oracle public careers 200 with 27 roles, protected search 401, retired Vercel API paths 410, and both approved CORS origins.
