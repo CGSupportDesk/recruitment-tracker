@@ -1,5 +1,13 @@
 # truhyre Progress
 
+## 28 December 2026 — attendance UX and cutover guard release
+
+- Commit `eb36103` pushed to `main`; Vercel automatically promoted deployment `dpl_95zah4SnCD3EySHAoRxQQrB1JWmU` to `truhyre.theclosinggap.net`.
+- `infra/verify-live-bundle.ps1` passed with an exact local/live JavaScript asset and SHA-256 match.
+- Hosted continuity preflight passed: internal and careers shells, Oracle health/readiness, retired legacy boundaries, protected candidate search and both CORS checks are healthy.
+- Attendance regression tests, full backend suite (275 passed), frontend build, lint and diff checks passed.
+- Cutover preflight now validates PostgreSQL URLs and reports source/target staff username conflicts before any migration write.
+
 ## 28 December 2026 — client and role empty-state UX
 
 - Clients and Roles now distinguish empty databases from filtered no-results states and provide a direct creation action when no records exist.

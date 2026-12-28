@@ -1,5 +1,12 @@
 # Changelog
 
+## 28 December 2026 — attendance UX and cutover guard release
+
+- Refined the attendance page with a branded hero, clearer period controls, stronger calendar hierarchy and a prioritized daily action/review panel.
+- Preserved the executive self-submit, mandatory leave remark and HR Lead approval workflow while improving responsive presentation.
+- Hardened cutover preflight with PostgreSQL URL validation and source/target staff username conflict detection before write mode.
+- Pushed as `eb36103`; Vercel production promotion and exact live-bundle verification passed.
+
 ## 28 December 2026 — client and role empty-state UX
 
 - Added clear empty and filtered-result states to Clients and Roles instead of leaving blank tables with no explanation.
