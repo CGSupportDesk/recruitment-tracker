@@ -815,3 +815,10 @@
 - Preserve per-account failed-login protection and fail-closed Redis behavior.
 - Added cleanup and Redis-error regression coverage; backend suite passes 272 tests.
 
+## 2026-12-28 — Attendance approval workspace redesign
+
+- Replaced the dense HR Lead/Admin attendance grid with a responsive member-focused monthly review workspace.
+- Added member progress cards, clearer pending counts, a focused calendar and a persistent approval queue.
+- Kept the existing role permissions, approval actions, holiday calendar and mandatory leave remarks intact.
+- Frontend regression suite: 27 files / 145 tests passed; lint, build, brand and secret scans passed.
+

@@ -1460,6 +1460,14 @@ Last verified in this session:
 - Post-push live smoke confirmed the internal app and careers portal return HTTP 200, the continuity health endpoint reports `configured: true` with provider `neon`, and public careers data returns HTTP 200 with role records. `api.theclosinggap.net/ready` still times out, confirming the Oracle origin is not ready for cutover.
 - Release security audit: `npm audit --audit-level=high` reports 0 vulnerabilities on the current dependency tree. OCI still reports the Oracle VM as `Stopping` with Start disabled; no infrastructure mutation was attempted.
 - The new hosted continuity preflight passed against live services: DNS resolved for all three hosts, the internal and careers shells returned HTTP 200, continuity health reported provider `neon`, public careers returned 27 roles, and the protected data endpoint correctly returned HTTP 401. The script is compatible with the available Windows PowerShell runtime.
+
+## 2026-12-28 — Attendance approval workspace redesign
+
+- Replaced the HR Lead/Admin horizontal attendance matrix with a responsive member-focused monthly workspace.
+- Added team-member cards with marked-day progress, pending counts and clear active-state navigation.
+- Added a focused month calendar and persistent approval queue so leads can review a submission without losing context.
+- Preserved one-month navigation, holiday/weekend visibility, leave-remark requirements and the existing approval API workflow.
+- Verification: attendance tests 4/4, full frontend suite 27 files/145 tests, ESLint, production build, brand consistency and tracked-secret scan passed.
 - GitHub Actions run 124 for the latest main commit completed successfully; the frontend and backend CI jobs both passed their dependency audit, test, lint/build and compile checks.
 - Oracle recovery advanced to a responsive guest and a persistent 2 GB swap file was added to the existing 30 GB boot volume (24 GB was free); this is a no-cost, reversible memory safeguard. DNF repository metadata still overwhelmed the 498 MiB VM during the PostgreSQL/Redis transaction, so package installation stopped with no database, API service or resume data installed. The native installer now skips already-installed RPMs, uses the actual `git-core`/`file-libs` package names and disables unrelated repositories with bounded network retries.
 
