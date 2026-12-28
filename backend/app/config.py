@@ -19,7 +19,13 @@ class Settings(BaseSettings):
     # upload limit while allowing those legitimate files through.
     max_resume_bytes: int = Field(default=15 * 1024 * 1024, alias='MAX_RESUME_BYTES')
     max_bulk_resume_count: int = Field(default=25, ge=1, le=100, alias='MAX_BULK_RESUME_COUNT')
-    frontend_origins: str = Field(default='', alias='FRONTEND_ORIGINS')
+    # Keep the approved hosted surfaces safe by default if an operator forgets
+    # to copy the optional environment override. Local development can still
+    # provide an explicit FRONTEND_ORIGINS value when needed.
+    frontend_origins: str = Field(
+        default='https://truhyre.theclosinggap.net,https://careers.theclosinggap.net',
+        alias='FRONTEND_ORIGINS',
+    )
     api_public_url: str = Field(default='', alias='API_PUBLIC_URL')
     public_career_rate_limit: int = Field(default=10, alias='PUBLIC_CAREER_RATE_LIMIT')
     public_career_rate_window_seconds: int = Field(default=300, alias='PUBLIC_CAREER_RATE_WINDOW_SECONDS')

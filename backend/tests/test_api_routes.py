@@ -66,6 +66,32 @@ def test_health_is_public_and_identifies_oracle_service():
     assert response.json() == {'status': 'ok', 'service': 'truhyre-oracle-api'}
 
 
+def test_cors_preflight_allows_only_approved_hosted_frontends():
+    client = TestClient(app)
+    approved = client.options(
+        '/api/v1/presence',
+        headers={
+            'Origin': 'https://truhyre.theclosinggap.net',
+            'Access-Control-Request-Method': 'GET',
+            'Access-Control-Request-Headers': 'Authorization,Content-Type',
+        },
+    )
+    rejected = client.options(
+        '/api/v1/presence',
+        headers={
+            'Origin': 'https://example.invalid',
+            'Access-Control-Request-Method': 'GET',
+            'Access-Control-Request-Headers': 'Authorization,Content-Type',
+        },
+    )
+
+    assert approved.status_code == 200
+    assert approved.headers['access-control-allow-origin'] == 'https://truhyre.theclosinggap.net'
+    assert approved.headers['access-control-allow-credentials'] == 'true'
+    assert rejected.status_code == 400
+    assert 'access-control-allow-origin' not in rejected.headers
+
+
 def test_ai_assist_converts_unexpected_provider_failure_to_safe_fallback(monkeypatch):
     from backend.app import main
 
