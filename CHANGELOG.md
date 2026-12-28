@@ -1,5 +1,9 @@
 # Changelog
 
+## 28 December 2026 — post-promotion role isolation
+
+- Revalidated all 21 Admin, HR Lead and HR Executive authorization assertions after the attendance release promotion; all passed.
+
 ## 28 December 2026 — release gate recheck
 
 - Backend test suite passed: 275 tests.
