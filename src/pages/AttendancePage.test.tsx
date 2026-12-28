@@ -24,6 +24,14 @@ describe('Attendance calendar workflow', () => {
     await waitFor(() => expect(api.saveSelfAttendance).toHaveBeenCalled());
     expect(await screen.findByText('Attendance submitted for HR Lead approval.')).toBeInTheDocument();
   });
+  it('opens the current day by default for a daily check-in', async () => {
+    vi.useFakeTimers(); vi.setSystemTime(new Date(2026, 11, 28));
+    api.fetchSelfAttendance.mockResolvedValue({ attendance: [] });
+    render(<AttendancePage role="hr_executive" />);
+    await vi.runAllTimersAsync();
+    expect(screen.getByText('December 28')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Submit for approval' })).toBeInTheDocument();
+  });
   it('Today restores the current-date record after browsing another month', async () => {
     vi.useFakeTimers(); vi.setSystemTime(new Date(2026, 11, 28));
     api.fetchSelfAttendance.mockImplementation(async (year: number, month: number) => ({ attendance: year === 2026 && month === 12 ? [{ user_id: 'e1', attendance_date: '2026-12-28', status: 'Leave', remark: 'Family leave', approval_status: 'pending', approval_remark: null }] : [] }));
