@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Roles workflow coverage
+
+- Added page-level regression coverage for the Roles workspace: role filtering, status updates, candidate creation, explainable matching output, and recoverable deletion errors.
+- Full frontend verification passed: 30 test files / 195 tests, ESLint, and the Vite production build.
+
 ## 2026-12-29 — live Admin credential update
 
 - Admin password was reset through the protected Oracle user-management endpoint; the credential value is intentionally not recorded in project files or logs.
