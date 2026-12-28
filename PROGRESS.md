@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — attendance UX follow-up queued for promotion
+
+- Commit `23442f6` is pushed to `main` with the simplified HR Lead attendance selector and completion progress treatment.
+- Focused attendance tests (13), lint, brand checks and the production build pass locally.
+- Direct Vercel promotion was rejected by the free deployment limit (`api-deployments-free-per-day`); the current live bundle remains the previously verified attendance release until the quota window permits promotion.
+
 ## 28 December 2026 — attendance workspace UX simplification
 
 - Removed the duplicate HR Lead team-member dropdown so member cards are the single, faster selection surface.
