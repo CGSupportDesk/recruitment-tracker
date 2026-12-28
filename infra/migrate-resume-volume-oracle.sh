@@ -44,6 +44,8 @@ case "$TARGET_RESUME_ROOT" in
 esac
 mountpoint -q -- "$TARGET_MOUNTPOINT" || fail "target mountpoint is not mounted: $TARGET_MOUNTPOINT"
 mkdir -p -- "$TARGET_RESUME_ROOT"
+[[ -z "$(find "$SOURCE_RESUME_ROOT" -type l -print -quit)" ]] || fail 'source tree contains symlinks; replace them with regular files before migration.'
+[[ -z "$(find "$TARGET_RESUME_ROOT" -type l -print -quit)" ]] || fail 'target tree contains symlinks; clean the target before migration.'
 
 source_files="$(find "$SOURCE_RESUME_ROOT" -type f -printf '.' | wc -c)"
 source_bytes="$(find "$SOURCE_RESUME_ROOT" -type f -printf '%s\n' | awk '{total += $1} END {print total + 0}')"
