@@ -16,7 +16,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.db import get_db
-from backend.app.main import app, display_extraction_warnings, profile_response
+from backend.app.main import app, display_extraction_warnings, missing_core_resume_fields, profile_response
 from backend.app.models import Candidate
 from backend.app.services.rate_limit import public_career_rate_limit, staff_login_rate_limit
 
@@ -134,6 +134,17 @@ def test_profile_response_marks_missing_core_resume_fields_for_review():
     assert response.extraction_warnings is not None
     assert 'Location' in response.extraction_warnings
     assert 'Latest designation' in response.extraction_warnings
+
+
+def test_missing_core_resume_fields_helper_is_explicit_and_conservative():
+    class Profile:
+        full_name = 'Asha Rao'
+        email = 'asha@example.com'
+        phone = '+91 9999999999'
+        location = None
+        job_titles = None
+
+    assert missing_core_resume_fields(Profile()) == ['Location', 'Latest designation']
 
 
 def test_health_is_public_and_identifies_oracle_service():

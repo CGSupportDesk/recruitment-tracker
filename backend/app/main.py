@@ -172,6 +172,18 @@ def display_extraction_warnings(value: str | None) -> str | None:
     return str(parsed)
 
 
+def missing_core_resume_fields(profile: object) -> list[str]:
+    return [
+        label for label, value in (
+            ('Full name', getattr(profile, 'full_name', None)),
+            ('Email', getattr(profile, 'email', None)),
+            ('Phone', getattr(profile, 'phone', None)),
+            ('Location', getattr(profile, 'location', None)),
+            ('Latest designation', getattr(profile, 'job_titles', None)),
+        ) if not value
+    ]
+
+
 async def enqueue_resume_processing(db: AsyncSession, candidate: Candidate, storage_key: str, claims: dict | None = None) -> None:
     try:
         process_resume.delay(str(candidate.id), storage_key)
@@ -203,15 +215,7 @@ def profile_response(candidate: Candidate) -> CandidateProfileResponse:
     response.resume_filename = resume.original_filename if resume else None
     response.resume_mime_type = resume.mime_type if resume else None
     if resume:
-        missing_fields = [
-            label for label, value in (
-                ('Full name', response.full_name),
-                ('Email', response.email),
-                ('Phone', response.phone),
-                ('Location', response.location),
-                ('Latest designation', response.job_titles),
-            ) if not value
-        ]
+        missing_fields = missing_core_resume_fields(response)
         if missing_fields:
             response.extraction_review_required = True
             missing_warning = f"Missing structured fields: {', '.join(missing_fields)}. HR review is required."
@@ -1317,7 +1321,7 @@ async def update_candidate(candidate_id: UUID, payload: CandidateUpdate, claims:
             raise HTTPException(status_code=409, detail='Another candidate already uses that email or phone number.')
     for key, value in values.items():
         setattr(candidate, key, value)
-    candidate.extraction_review_required = False
+    candidate.extraction_review_required = bool(candidate.resumes and missing_core_resume_fields(candidate))
     await record_candidate_event(db, candidate.id, 'profile.updated', {'fields': sorted(values.keys())}, claims)
     await write_audit(db, claims, 'candidate.updated', 'candidate', candidate.id, {'fields': sorted(values.keys())})
     await db.commit()
