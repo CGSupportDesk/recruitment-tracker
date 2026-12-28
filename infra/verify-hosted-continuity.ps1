@@ -43,46 +43,30 @@ Require-Dns $CareersHost
 Require-Dns $OracleHost
 
 $internal = Get-Http 'internal shell' "https://$InternalHost/" @(200)
-$health = Get-Http 'continuity health' "https://$InternalHost/api/health" @(200)
+$legacyHealth = Get-Http 'retired compatibility health' "https://$InternalHost/api/health" @(410)
 $careers = Get-Http 'careers shell' "https://$CareersHost/" @(200)
-$careerRoles = Get-Http 'public careers data' "https://$InternalHost/api/careers" @(200)
-$protected = Get-Http 'protected data boundary' "https://$InternalHost/api/data" @(401)
-
-if ($health -and $health.Content) {
-  try {
-    $healthJson = $health.Content | ConvertFrom-Json
-    if ($healthJson.configured -ne $true) {
-      $failures.Add('Continuity health did not report configured=true')
-    }
-    if ($healthJson.legacy -ne $true) {
-      $failures.Add('Continuity health did not explicitly identify the compatibility API as legacy=true')
-    }
-    if ($healthJson.authoritative_provider -ne 'oracle') {
-      $failures.Add("Continuity health did not identify Oracle as authoritative (got '$($healthJson.authoritative_provider)')")
-    }
-    if ($healthJson.authoritative_api_origin -ne 'https://api.theclosinggap.net') {
-      $failures.Add("Continuity health reported an unexpected authoritative API origin ('$($healthJson.authoritative_api_origin)')")
-    }
-    Write-Host "Continuity provider: $($healthJson.provider)"
-    Write-Host "Authoritative provider: $($healthJson.authoritative_provider)"
-  } catch {
-    $failures.Add("Continuity health was not valid JSON: $($_.Exception.Message)")
-  }
-}
-
-if ($careerRoles -and $careerRoles.Content) {
-  try {
-    $rolesJson = $careerRoles.Content | ConvertFrom-Json
-    if ($null -eq $rolesJson.roles) {
-      $failures.Add('Public careers response did not contain a roles collection')
-    }
-    Write-Host "Public career roles returned: $(@($rolesJson.roles).Count)"
-  } catch {
-    $failures.Add("Public careers response was not valid JSON: $($_.Exception.Message)")
-  }
-}
+# The old Vercel compatibility API is deliberately retired. Keep this check so
+# a future deployment cannot silently resurrect the public legacy surface.
+$legacyCareers = Get-Http 'retired compatibility careers data' "https://$InternalHost/api/careers" @(410)
+$legacyData = Get-Http 'retired compatibility data' "https://$InternalHost/api/data" @(410)
+# Protected internal data must fail closed at the Oracle authority, not at the
+# retired Vercel compatibility shell.
+$protected = Get-Http 'protected Oracle candidate search' "https://$OracleHost/api/v1/candidates/search?limit=1" @(401)
 
 if ($CheckOracle) {
+  $oracleHealth = Get-Http 'Oracle provider health' "https://$OracleHost/api/health" @(200)
+  if ($oracleHealth -and $oracleHealth.Content) {
+    try {
+      $healthJson = $oracleHealth.Content | ConvertFrom-Json
+      if ($healthJson.provider -ne 'oracle') {
+        $failures.Add("Oracle provider health did not identify Oracle (got '$($healthJson.provider)')")
+      }
+      Write-Host "Oracle provider: $($healthJson.provider)"
+    } catch {
+      $failures.Add("Oracle provider health was not valid JSON: $($_.Exception.Message)")
+    }
+  }
+
   $oracle = Get-Http 'Oracle readiness' "https://$OracleHost/ready" @(200)
   if ($oracle -and $oracle.Content) {
     try {

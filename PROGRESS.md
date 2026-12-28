@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — fixed and passed hosted continuity verifier
+
+- Updated `infra/verify-hosted-continuity.ps1` to test the approved architecture: the retired Vercel compatibility routes must return 410, protected candidate search is checked against Oracle and must return 401, and Oracle provider health/readiness are checked directly.
+- Production preflight passed: DNS resolved for all three hosts, internal/careers shells returned 200, retired routes returned 410, Oracle protected search returned 401, Oracle provider was `oracle`, readiness was 200 and 27 public career roles were returned.
+
 ## 28 December 2026 — Oracle authority and hosted bundle recheck
 
 - Oracle `/api/health` returned HTTP 200 with `provider=oracle`; `/ready` returned `status=ready` with database and private resume storage healthy.
