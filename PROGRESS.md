@@ -89,6 +89,12 @@
 - The authenticated Attendance screen exposes exactly one `Save attendance` button and explicitly instructs HR Leads to mark the whole team before saving once.
 - Source and backend tests confirm the batch endpoint persists the complete team payload and requires a remark for every employee marked `Leave`.
 
+## 28 December 2026 — presence idle-boundary fix
+
+- Added a pure presence-status service and explicit boundary coverage for Available at 4:59, Away at exactly 5:00 or later, and OOO override behavior.
+- Corrected the previous strict-comparison edge case and deployed commit `b22cba9` to Oracle; readiness passed on the first rollout attempt.
+- Full backend suite now passes 245 tests.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.

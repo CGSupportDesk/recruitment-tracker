@@ -15,6 +15,7 @@
 - Verified the live Admin user list never exposes password fields or password hashes.
 - Completed a disposable live create/update/password/delete workflow test for Admin user management.
 - Confirmed the live Attendance screen uses one batch-save action for the full team.
+- Fixed the presence idle boundary so users become Away at five minutes without a heartbeat.
 
 ## 2026-12-28 — Recovered compact filename/contact names
 
