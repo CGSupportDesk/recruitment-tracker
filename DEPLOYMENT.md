@@ -15,6 +15,15 @@ The frontend routes both approved hosted domains directly to `api.theclosinggap.
 
 Before hosted smoke testing, publish the approved DNS records for `api.theclosinggap.net` (Oracle VM public IP), `careers.theclosinggap.net` (Hostinger careers site or its approved hosting target) and `_vercel.theclosinggap.net` (the Vercel ownership TXT record when required). Verify the careers and internal frontend names resolve publicly and return HTTPS. Do not treat the full Vercel/frontend/API integration as live until the Oracle API is reachable and ready.
 
+The guarded Oracle backup timer can be checked without changing data:
+
+```bash
+sudo -n env BACKUP_ROOT=/srv/truhyre/backups MAX_AGE_HOURS=36 \
+  bash /srv/truhyre/repository/infra/verify-backup-freshness-oracle.sh
+```
+
+This verifies that `truhyre-backup.timer` is enabled and active, then runs the full artifact/checksum/archive-safety verifier against the newest backup and fails if it is stale. It is intentionally read-only.
+
 Run the read-only hosted preflight from a PowerShell workstation:
 
 ```powershell
