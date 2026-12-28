@@ -183,6 +183,7 @@
 - Extended the admin-only retention audit with a bounded list of up to 100 oldest stale candidate IDs, names, extraction states and last-activity timestamps.
 - Added the first 10 records to the Admin Settings review panel. The endpoint remains read-only; automated deletion/anonymization stays disabled pending an approved retention and legal-hold policy.
 - Focused verification passed: retention API test, 33 frontend/API-client tests, ESLint and production build.
+- Consolidated release gate after deployment: 252 backend tests and 133 frontend tests passed; brand consistency and tracked-secret scans passed; ESLint and the production build passed. The ErrorBoundary console lines are intentional failure-handling test output.
 
 ## 2026-12-28 — Recovered compact filename/contact names
 
