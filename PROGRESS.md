@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 28 December 2026 — Firefox/WebKit authenticated smoke recheck
+
+- Logged into the live Oracle-backed internal portal in disposable Firefox and WebKit sessions and verified the dashboard KPIs, chart labels/numbers, Resume DB route and Clients route.
+- Repeated the dashboard at 390×844 in both engines; both rendered successfully with zero console errors.
+- Firefox reported zero console warnings. WebKit reported three non-fatal Vite preload warnings for shared chunks; no application, API or accessibility errors were observed.
+- Sessions were closed after read-only verification; no production data was created or changed.
+
 ## 28 December 2026 — fresh authenticated console and CORS recheck
 
 - Reopened the existing Admin session against the live internal portal after an old long-lived browser log contained historical CORS failures.
