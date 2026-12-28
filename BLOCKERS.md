@@ -87,6 +87,7 @@
 - Severity: High for commercial production
 - Status: BLOCKED pending plan/account change
 - Evidence: authenticated Vercel CLI reported the available team plan as Hobby.
+- Official policy recheck (28 December 2026): Vercel's [Terms of Service](https://vercel.com/legal/terms) state that Hobby is for personal or non-commercial use, and Vercel's [pricing page](https://vercel.com/pricing) repeats that Hobby is not for business workloads. truhyre is an internal recruitment system for a company, so the current Hobby deployment cannot be treated as commercially eligible even though it is technically live.
 - Attempted: verified account/team metadata without changing billing.
 - Current free-state note: the user explicitly prohibited payment or upgrades. The existing Hobby project is serving `truhyre.theclosinggap.net` over HTTPS, but commercial eligibility for a business production workload remains unverified.
 - Next action: obtain a business/commercial eligibility decision before treating this free Hobby deployment as the final commercial production arrangement; do not upgrade or incur cost automatically.
