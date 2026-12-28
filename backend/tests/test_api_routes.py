@@ -2152,6 +2152,57 @@ def test_review_required_resume_can_be_reprocessed_with_explicit_flag(monkeypatc
     assert queued == [(str(candidate_id), 'candidate/original.pdf')]
 
 
+def test_hr_lead_can_queue_a_bounded_review_reprocessing_batch(monkeypatch, tmp_path):
+    from backend.app.main import process_resume, settings
+    from backend.app.models import Candidate, Resume
+
+    candidate_id = UUID('00000000-0000-0000-0000-000000000057')
+    resume_id = UUID('00000000-0000-0000-0000-000000000058')
+    candidate = Candidate(id=candidate_id, extraction_status='complete', extraction_review_required=True, resume_fingerprint='9' * 64)
+    resume = Resume(id=resume_id, candidate_id=candidate_id, original_filename='Harshinder 2.pdf', storage_key='candidate/original.pdf', mime_type='application/pdf', size_bytes=10, fingerprint='a' * 64)
+    resume.candidate = candidate
+    (tmp_path / 'candidate').mkdir()
+    (tmp_path / 'candidate' / 'original.pdf').write_bytes(b'%PDF-1.7')
+    monkeypatch.setattr(settings, 'resume_storage_root', str(tmp_path))
+    queued = []
+
+    class FakeResult:
+        def scalars(self):
+            return self
+
+        def all(self):
+            return [resume]
+
+    class FakeSession:
+        async def execute(self, _statement):
+            return FakeResult()
+
+        def add(self, _item):
+            return None
+
+        async def commit(self):
+            return None
+
+    monkeypatch.setattr(process_resume, 'delay', lambda candidate_id_value, storage_key: queued.append((candidate_id_value, storage_key)))
+
+    async def resume_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = resume_database
+    try:
+        response = TestClient(app).post(
+            '/api/v1/resumes/reprocess-review?limit=1',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 200
+    assert response.json()['queued'] == 1
+    assert candidate.extraction_status == 'queued'
+    assert queued == [(str(candidate_id), 'candidate/original.pdf')]
+
+
 def test_bulk_resume_upload_rejects_too_many_files_before_database_access():
     from backend.app.main import settings
 

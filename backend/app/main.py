@@ -1257,6 +1257,50 @@ async def retry_resume_processing(resume_id: UUID, reprocess_review: bool = Quer
     return {'resume_id': resume.id, 'candidate_id': candidate.id, 'status': 'queued'}
 
 
+@app.post('/api/v1/resumes/reprocess-review')
+async def reprocess_review_resumes(limit: int = Query(default=25, ge=1, le=100), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    """Queue a bounded batch of completed profiles that still need HR review.
+
+    This intentionally excludes HR Executives and never clears profile fields;
+    the worker only fills missing extracted values, preserving HR edits.
+    """
+    if claims.get('role') == 'hr_executive':
+        raise HTTPException(status_code=403, detail='HR Lead access required.')
+    statement = (
+        select(Resume)
+        .join(Candidate, Resume.candidate_id == Candidate.id)
+        .options(selectinload(Resume.candidate))
+        .where(Candidate.extraction_status == 'complete', Candidate.extraction_review_required.is_(True))
+        .order_by(Candidate.created_at.asc())
+        .limit(limit)
+        .with_for_update(skip_locked=True)
+    )
+    resumes = list((await db.execute(statement)).scalars().all())
+    root = Path(settings.resume_storage_root).resolve()
+    queued: list[Resume] = []
+    skipped = 0
+    for resume in resumes:
+        path = (root / resume.storage_key).resolve()
+        if root not in path.parents or not path.is_file() or resume.candidate is None:
+            skipped += 1
+            continue
+        resume.candidate.extraction_status = 'queued'
+        resume.candidate.extraction_review_required = False
+        resume.candidate.extraction_warnings = 'Bulk resume reprocessing requested by HR.'
+        queued.append(resume)
+        await write_audit(db, claims, 'resume.bulk_reprocess_requested', 'resume', resume.id)
+    await db.commit()
+    enqueue_failures = 0
+    for resume in queued:
+        try:
+            await enqueue_resume_processing(db, resume.candidate, resume.storage_key, claims)
+        except Exception:
+            enqueue_failures += 1
+    if enqueue_failures:
+        await db.commit()
+    return {'requested': len(resumes), 'queued': len(queued) - enqueue_failures, 'skipped': skipped, 'enqueue_failures': enqueue_failures}
+
+
 @app.get('/api/v1/resumes/{resume_id}/content', response_model=None)
 async def resume_content(resume_id: UUID, request: Request, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> Response:
     statement = select(Resume).where(Resume.id == resume_id)

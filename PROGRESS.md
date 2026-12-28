@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-25 — Added bounded bulk resume reprocessing
+
+- Oracle now exposes an Admin/HR Lead-only `POST /api/v1/resumes/reprocess-review?limit=1..100` endpoint for completed profiles that still require review. It checks private-file existence, preserves HR-edited fields, writes audit events and queues only a bounded batch.
+- Live data audit found 1,011 review-required profiles and 105 blank names among 5,581 candidates; no bulk mutation has been started yet.
+- Backend regression passes 229 tests; frontend lint/build, brand and secret gates pass.
+
 ## 2026-12-25 — Published resume reprocessing UI release
 
 - Vercel production now serves bundle `index-V6NcQvcu.js` from GitHub `main` commit `ec4a897`; live bundle inspection confirms the `Reprocess extraction` action is present.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 — Added bounded bulk resume reprocessing
+
+- Added a protected, capped endpoint to queue review-required resume extraction in batches while preserving HR edits and recording audit events.
+- Live data audit identified 1,011 review-required profiles and 105 blank names for controlled reprocessing.
+
 ## 2026-12-25 — Published resume reprocessing UI release
 
 - Verified the Vercel production bundle includes the HR reprocessing action and Oracle readiness remains healthy.
