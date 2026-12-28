@@ -2063,4 +2063,5 @@ Last verified in this session:
 - Re-ran the live role-isolation matrix with the current credentials after the reset: 57/57 assertions passed for Admin, HR Lead and HR Executive, including Admin-only user/presence/audit access and Executive restrictions.
 - Re-ran the Oracle backup freshness verifier over SSH: the database dump and resume archive checks passed, and the newest verified backup remains within the 36-hour freshness limit (`/srv/truhyre/backups/20261228T024933Z`).
 - Added a Settings regression for duplicate-username failures: the API error is surfaced and the Admin edit form remains open with the attempted values. Focused Settings tests passed 9/9; the full frontend suite now passes 29 files/180 tests, with lint and production build passing.
+- Added backend coverage for case-insensitive username creation (` ADMIN ` versus existing `admin`); the focused username tests passed 3/3 and the full backend suite now passes 286 tests with the same existing deprecation warning.
 

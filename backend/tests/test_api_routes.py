@@ -1716,6 +1716,38 @@ def test_admin_user_creation_maps_database_username_race_to_conflict():
     assert response.json()['detail'] == 'That username is already in use.'
 
 
+def test_admin_user_creation_rejects_case_variant_of_existing_username():
+    from backend.app.models import StaffUser
+
+    existing = StaffUser(
+        id=UUID('00000000-0000-0000-0000-000000000010'),
+        username='admin',
+        full_name='Admin',
+        password_hash='hash',
+        role='admin',
+    )
+
+    class ExistingUserSession:
+        async def scalar(self, _statement):
+            return existing
+
+    async def existing_user_database():
+        yield ExistingUserSession()
+
+    app.dependency_overrides[get_db] = existing_user_database
+    try:
+        response = TestClient(app).post(
+            '/api/users',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            json={'username': ' ADMIN ', 'full_name': 'Second Admin', 'password': 'password', 'role': 'hr_executive'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 409
+    assert response.json()['detail'] == 'That username is already in use.'
+
+
 def test_admin_user_creation_rejects_blank_full_name_before_database_access():
     response = TestClient(app).post(
         '/api/users',
