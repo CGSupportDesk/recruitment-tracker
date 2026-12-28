@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — attendance calendar accessibility semantics
+
+- Calendar dates now expose proper `gridcell` semantics with selected-state metadata, while keeping the existing date buttons and visual layout.
+- Focused attendance tests (13), lint and the production build pass.
+
 ## 28 December 2026 — attendance UX follow-up queued for promotion
 
 - Commit `23442f6` is pushed to `main` with the simplified HR Lead attendance selector and completion progress treatment.

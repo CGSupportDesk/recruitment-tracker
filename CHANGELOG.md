@@ -1,5 +1,10 @@
 # Changelog
 
+## 28 December 2026 — attendance calendar accessibility semantics
+
+- Added proper grid-cell semantics and selected-state metadata to attendance calendar dates.
+- Preserved existing date selection behavior and responsive layout.
+
 ## 28 December 2026 — attendance workspace UX simplification
 
 - Removed the redundant HR Lead member dropdown and made the team cards the single selection surface.
