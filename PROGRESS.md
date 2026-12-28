@@ -68,6 +68,12 @@
 - Deployed commit `b282942` and reprocessed all nine blank-name records. All jobs completed, all nine now carry the scanned/unreadable warning, and no identity was invented.
 - Full backend regression suite passes 243 tests.
 
+## 28 December 2026 — production surface consistency recheck
+
+- Internal Vercel and Hostinger careers responses both return HTTP 200 with matching HSTS, CSP, `nosniff`, frame-denial and strict-referrer protections.
+- Oracle `/ready` remains `ready` with database, migrations, Redis and resume storage all `ok`.
+- Live resume counts remain stable at zero queued/processing jobs, nine scanned/unreadable review records and five likely job-description review records.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.

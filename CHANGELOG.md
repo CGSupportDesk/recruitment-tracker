@@ -11,6 +11,7 @@
 - Recorded public careers role-listing, form-validation, console and security-header verification.
 - Added an HR-review marker for documents with explicit job-description signals.
 - Clarified scanned/unreadable resume warnings and kept OCR optional because the constrained Oracle runtime has no OCR engine installed.
+- Rechecked security-header parity across the internal and careers production surfaces and Oracle readiness.
 
 ## 2026-12-28 — Recovered compact filename/contact names
 
