@@ -20,6 +20,8 @@
 
 - Full regression/security gate recheck: `npm audit --audit-level=high` found 0 vulnerabilities; frontend Vitest passed 27 files/144 tests; backend pytest passed 272 tests with one existing pytest-asyncio deprecation warning; ESLint/build, `git diff --check`, tracked-secret scan and brand consistency scan passed. The pre-existing untracked `output/` directory was preserved.
 
+- Live Oracle authorization matrix recheck: Admin returned 200 for user management, audit, retention, candidate, client, role, communication, task and attendance-review surfaces; HR Lead returned 200 for team users, operational surfaces and attendance review but 403 for user administration, audit events and retention; HR Executive returned 200 for scoped operational surfaces but 403 for user administration, audit events, retention and attendance review. No live permission violation was found and no mutation was performed.
+
 ## 28 December 2026 — login rate-limit false lockout fixed
 
 - Successful staff logins no longer consume a shared source-IP quota.
