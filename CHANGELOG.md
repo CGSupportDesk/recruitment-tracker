@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Verified the latest Vercel release live: the Admin dashboard exposes the Candidates by Status numeric/accessible labels and the browser console is clean.
 - Added and ran a read-only Oracle backup freshness check; the daily timer is active and the newest complete backup passed verification at 10,629 seconds old against a 36-hour threshold.
 - Standardized accessible numeric labels for Candidates by Status chart summaries and extended chart regression coverage; frontend tests, lint, build and brand guard pass.
 - Extended the hosted continuity verifier with approved-origin CORS preflight checks; the full Oracle-enabled preflight now validates both frontend origins as part of the release gate.

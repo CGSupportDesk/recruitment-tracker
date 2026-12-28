@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — chart accessibility release verified live
+
+- Vercel check for the latest release completed successfully after the quota window recovered.
+- Live production bundle `index-B-nitWwO.js` contains the chart update; authenticated Admin browser smoke found the `Candidates by Status` chart, `Pending: 18` accessible label and numeric summary, with zero console errors.
+
 ## 28 December 2026 — Oracle backup freshness verified
 
 - Synced the Oracle checkout to `2cbeb91` and ran the new read-only `verify-backup-freshness-oracle.sh` with a 36-hour threshold.
