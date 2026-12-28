@@ -2065,4 +2065,5 @@ Last verified in this session:
 - Added Settings regressions for duplicate-username, creation, and deletion failures: API errors are surfaced, forms remain open with entered values, and a rejected deletion does not remove the user from the list. Focused Settings tests passed 11/11; the full frontend suite now passes 29 files/182 tests, with lint and production build passing.
 - Added backend coverage for case-insensitive username creation (` ADMIN ` versus existing `admin`); the focused username tests passed 3/3 and the full backend suite now passes 286 tests with the same existing deprecation warning.
 - Production dependency audit passed: `npm audit --omit=dev` reports zero advisories, and `pip-audit` reports no known vulnerabilities for `backend/requirements.txt`. No dependency or lockfile changes were needed.
+- Expanded the read-safe live mutation verifier with duplicate-username creation, missing-user deletion and self-delete safeguards. Live result: 87/87 assertions passed (29 checks each for Admin, HR Lead and HR Executive); no production records were created or changed.
 

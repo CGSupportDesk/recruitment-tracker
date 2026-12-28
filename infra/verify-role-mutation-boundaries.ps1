@@ -25,6 +25,7 @@ $invalidBatch = @{ records = @($invalidAttendanceRecord) } | ConvertTo-Json -Com
 $invalidApprovalRecord = @{ user_id = $missingId; attendance_date = '2026-12-28'; approval_status = 'approved' }
 $invalidApprovalBatch = @{ records = @($invalidApprovalRecord) } | ConvertTo-Json -Compress
 $assignment = @{ auto_assign = $false; assigned_to = $null } | ConvertTo-Json -Compress
+$duplicateUser = @{ username = $AdminUsername.ToUpperInvariant(); full_name = 'Duplicate QA Probe'; password = 'qa-probe-password'; role = 'hr_executive' } | ConvertTo-Json -Compress
 
 $checks = @(
     @{ Name = 'create attendance'; Method = 'Post'; Path = '/api/v1/attendance'; Body = $attendance; Admin = 400; Lead = 400; Executive = 403 },
@@ -35,7 +36,9 @@ $checks = @(
     @{ Name = 'delete client'; Method = 'Delete'; Path = "/api/v1/clients/$missingId"; Body = $null; Admin = 404; Lead = 404; Executive = 403 },
     @{ Name = 'update role'; Method = 'Patch'; Path = "/api/v1/roles/$missingId"; Body = '{}'; Admin = 404; Lead = 404; Executive = 403 },
     @{ Name = 'delete role'; Method = 'Delete'; Path = "/api/v1/roles/$missingId"; Body = $null; Admin = 404; Lead = 404; Executive = 403 },
-    @{ Name = 'role matching'; Method = 'Get'; Path = "/api/v1/roles/$missingId/matches"; Body = $null; Admin = 404; Lead = 404; Executive = 403 }
+    @{ Name = 'role matching'; Method = 'Get'; Path = "/api/v1/roles/$missingId/matches"; Body = $null; Admin = 404; Lead = 404; Executive = 403 },
+    @{ Name = 'delete missing user'; Method = 'Delete'; Path = "/api/users/$missingId"; Body = $null; Admin = 404; Lead = 403; Executive = 403 },
+    @{ Name = 'create duplicate username'; Method = 'Post'; Path = '/api/users'; Body = $duplicateUser; Admin = 409; Lead = 403; Executive = 403 }
 )
 
 $users = @(
@@ -79,6 +82,20 @@ foreach ($user in $users) {
         Write-Output "$result [$($user.Name)] $($check.Name) expected=$expected actual=$actual"
         if ($actual -ne $expected) { $failures.Add("$($user.Name) $($check.Name): expected $expected, got $actual") }
     }
+
+    # An Admin must not be able to delete the account currently used for this
+    # session. Non-admins must still be denied before the self-delete guard.
+    $currentDeletePath = "/api/users/$($login.profile.id)"
+    try {
+        $response = Invoke-WebRequest -Uri "$ApiBaseUrl$currentDeletePath" -Method Delete -Headers $headers -UseBasicParsing -TimeoutSec $TimeoutSeconds -ErrorAction Stop
+        $actual = [int]$response.StatusCode
+    } catch {
+        $actual = if ($_.Exception.Response) { [int]$_.Exception.Response.StatusCode.value__ } else { 0 }
+    }
+    $expected = if ($user.Key -eq 'Admin') { 400 } else { 403 }
+    $result = if ($actual -eq $expected) { 'PASS' } else { 'FAIL' }
+    Write-Output "$result [$($user.Name)] delete current user expected=$expected actual=$actual"
+    if ($actual -ne $expected) { $failures.Add("$($user.Name) delete current user: expected $expected, got $actual") }
 }
 
 if ($failures.Count -gt 0) {
