@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — fresh authenticated 13-route runtime sweep
+
+- Logged into the current production internal portal and opened Dashboard, My Day, Work Hub, Candidates, Communications, Resume DB, Submissions, Roles, Clients, Placements, Attendance, Reports and Settings.
+- Every route loaded without the API-unavailable or generic error state; the desktop sweep had no horizontal overflow and the browser reported 0 console errors and 0 warnings.
+- Repeated the same route sweep at 390×844; every route remained within the viewport and no error state appeared. The session was closed after read-only verification.
+
 ## 28 December 2026 — hosted continuity revalidated after visual release
 
 - Re-ran `infra/verify-hosted-continuity.ps1 -CheckOracle` against the live architecture: internal and careers shells returned HTTP 200, retired compatibility routes returned HTTP 410, protected Oracle candidate search returned HTTP 401, Oracle reported `provider=oracle`, readiness returned HTTP 200, and 27 public roles were returned.

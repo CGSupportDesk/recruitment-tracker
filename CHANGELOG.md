@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Completed a fresh authenticated runtime sweep across all 13 internal routes at desktop and 390×844 mobile widths; every route loaded, none overflowed, and the browser reported zero errors or warnings.
 - Re-ran the Oracle-enabled hosted continuity preflight after the visual-system release: hosted shells are 200, retired compatibility routes are 410, protected search is 401, Oracle readiness/provider are healthy, 27 public roles are available, and both CORS contracts pass.
 - Reverified the public careers portal: 27 roles render, the role search filter returns 11 of 27 for `Senior`, empty-form submission is blocked by native validation, and the browser console is clean after a transient Hostinger browser-check retry.
 - Re-ran the shared visual-system guard across all 60 source files and the production build; the truhyre red/ink palette remains consistent for icons, gradients, overlays and chart surfaces.
