@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — retention audit recheck
+
+- Admin read-only retention audit returned 5,591 candidates and zero stale candidates under the 730-day review window.
+- Resume storage usage is 1,525,692,353 bytes with 9,767,288,832 bytes free on the current root-backed storage.
+- Retention remains `review_only` with deletion disabled, so no candidate data was removed.
+
 ## 2026-12-29 — CORS boundary recheck
 
 - Oracle preflight returned HTTP 200 with exact origin echo for `truhyre.theclosinggap.net` and `careers.theclosinggap.net`.
