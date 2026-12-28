@@ -1,5 +1,10 @@
 # Changelog
 
+## 28 December 2026 — Oracle runtime service verification
+
+- Confirmed the API, worker, PostgreSQL, Redis and configured Caddy reverse-proxy units are healthy on Oracle.
+- Documented the generic `caddy.service` distinction to avoid a false-positive service alert.
+
 ## 28 December 2026 — role-isolation verification
 
 - Re-ran the live role matrix against Oracle; all 21 expected Admin, HR Lead and HR Executive responses passed.

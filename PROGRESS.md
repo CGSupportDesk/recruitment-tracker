@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — Oracle runtime service recheck
+
+- Oracle `truhyre-api`, `truhyre-worker`, PostgreSQL and Redis services are active.
+- The configured `truhyre-caddy.service` is enabled and active, with Caddy listening on ports 80 and 443; the unrelated generic `caddy.service` unit is inactive and is not the deployed reverse proxy.
+
 ## 28 December 2026 — live role-isolation recheck
 
 - `infra/verify-role-isolation.ps1` passed all 21 Admin, HR Lead and HR Executive assertions against the Oracle API.
