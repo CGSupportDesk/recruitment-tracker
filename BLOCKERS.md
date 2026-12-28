@@ -79,6 +79,7 @@
 - Recovery after commit `840fd30` (28 Dec 2026): the Git-connected production build `dpl_s7nvQjm9J1AwELYbjBT3AasNxCLn` reached `Ready` and automatically promoted the attendance review navigation polish. `infra/verify-live-bundle.ps1` and hosted endpoint preflight both passed; the prior local/live mismatch is resolved.
 - Promotion attempt after commit `da23c7b` (28 Dec 2026): Vercel rejected the client/role empty-state release before build with `api-deployments-free-per-day` / more than 100 deployments. No paid upgrade or retry loop was used; the existing Ready alias remains healthy but does not yet include this UI change.
 - The follow-up delete-error UX fix is in commit `5cd51f8`; it is pushed to GitHub and locally verified, but is also waiting behind the same Vercel promotion quota. No second manual retry was made.
+- Candidate inline-edit error handling is in commit `8de6041`; it is pushed and locally verified, and remains pending the same quota-gated frontend promotion.
 
 ### B-001 — controlled Oracle source-of-truth cutover incomplete
 
