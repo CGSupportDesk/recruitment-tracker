@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Oracle backup freshness recheck
+
+- Read-only Oracle verification passed the database dump checksum, resume archive checksum and archive-safety validation.
+- `truhyre-backup.timer` is enabled and active; the latest verified backup is `/srv/truhyre/backups/20261228T024933Z`, age 58,876 seconds (about 16.4 hours) against the 36-hour limit.
+- Off-host backup storage remains outstanding; this confirms local recovery artifacts are valid and fresh, not disaster recovery outside the VM.
+
 ## 2026-12-29 — bounded resume reprocessing follow-up
 
 - Queued another bounded 100-record review batch through the protected Admin workflow; Oracle returned `requested=100`, `queued=100`, `skipped=0` and `enqueue_failures=0`.
