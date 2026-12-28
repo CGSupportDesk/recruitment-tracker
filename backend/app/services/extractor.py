@@ -158,7 +158,7 @@ def is_displayable_candidate_name(value: str | None) -> bool:
         return False
     # Date ranges and tenure labels are common extraction false positives, not
     # candidate identities (for example, "04/06/2025 - Presently working").
-    if re.search(r'\d\s*/\s*\d', candidate):
+    if re.search(r'\d\s*/\s*\d', candidate) or re.search(r'\b(?:19|20)\d{2}\b', candidate):
         return False
     # Do not expose punctuation-only placeholders or invisible Unicode/control
     # characters left behind by legacy extraction. A real HR-edited name can
