@@ -1634,4 +1634,5 @@ Last verified in this session:
 - Added a visible-on-focus skip link so keyboard users can jump directly from the role catalogue to the application form.
 - Added a regression test for the skip target and keyboard landmark.
 - Added the same skip-to-content landmark to the authenticated application shell so every internal route has a keyboard shortcut past navigation.
+- Refreshed the audit matrix to distinguish the completed skip-link work from the still-pending broader keyboard/cross-browser matrix and current Vercel quota gate.
 
