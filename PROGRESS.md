@@ -21,6 +21,13 @@
 - Re-ran the backup verifier against `/srv/truhyre/backups/20261228T024933Z`; the PostgreSQL dump, resume archive checksum and archive-safety checks all passed. The verified artifact is approximately 1.3 GB.
 - No cloud bucket, upload or paid resource was created. Off-host replication remains the only disaster-recovery gap.
 
+## 28 December 2026 — safe scanned-resume filename recovery
+
+- Deployed commit `7868ed7` to Oracle and reprocessed the remaining blank-name review records through the protected retry endpoint.
+- Blank-name profiles decreased from 13 to 9. Four profiles were recovered from unambiguous non-generic filenames such as `Ahmed.pdf`, `Alex.docx`, `seena.pdf` and `Swathi.pdf`.
+- The remaining nine records have generic filenames or no safely extractable identity signal and remain marked for HR review; no names were invented.
+- Backend regression suite now passes 240 tests, including the new filename-recovery cases.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.

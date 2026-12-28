@@ -4,6 +4,7 @@
 
 - Completed an authenticated live browser regression sweep across every internal route.
 - Confirmed chart labels/numbers, mobile no-overflow behavior and a clean browser console on the production alias.
+- Improved safe recovery for scanned resumes whose filename is a single non-generic name, while preserving HR-review warnings and rejecting generic filenames.
 
 ## 2026-12-28 — Recovered compact filename/contact names
 
