@@ -10,7 +10,7 @@ from sqlalchemy import or_, select
 from .config import get_settings
 from .db import session_factory
 from .models import Candidate, CandidateEvent, Resume
-from .services.extractor import build_profile, extract_text
+from .services.extractor import _is_name_candidate, build_profile, extract_text
 
 logger = logging.getLogger(__name__)
 
@@ -63,7 +63,13 @@ async def _process_resume(candidate_id: UUID, storage_key: str) -> None:
             )
             source_filename = getattr(resume, 'original_filename', None) or path.name
             profile = build_profile(extract_text(path), source_filename)
-            candidate.full_name = candidate.full_name or profile.full_name
+            # Preserve a reviewed/plausible name, but repair legacy extraction
+            # artifacts such as addresses, job headings or icon-font text when
+            # a fresh extraction provides a cautious name candidate. This is
+            # intentionally stricter than a truthiness check and never replaces
+            # a human-readable name with an inferred value.
+            if profile.full_name and (not candidate.full_name or not _is_name_candidate(candidate.full_name)):
+                candidate.full_name = profile.full_name
             candidate.email = candidate.email or profile.email
             candidate.email_normalized = (candidate.email or '').strip().lower() or None
             candidate.phone = candidate.phone or profile.phone

@@ -136,6 +136,29 @@ def test_resume_reprocessing_preserves_existing_reviewed_fields_when_extraction_
     assert candidate.extraction_review_required is True
 
 
+def test_worker_repairs_legacy_non_name_artifact_when_extraction_finds_name(monkeypatch, tmp_path):
+    candidate = Candidate()
+    candidate.id = UUID('00000000-0000-0000-0000-000000000005')
+    candidate.full_name = '\uf147Summary'
+    session = SuccessfulSession(candidate)
+    (tmp_path / 'candidate').mkdir()
+    (tmp_path / 'candidate' / 'original.pdf').write_bytes(b'placeholder')
+    profile = ExtractedProfile(
+        full_name='Neethus', email=None, phone=None, location=None, skills=None,
+        experience_years=None, job_titles=None, previous_companies=None, education=None,
+        certifications=None, keywords=None, extracted_text='Neethus', warnings=[],
+    )
+
+    monkeypatch.setattr(worker, 'session_factory', FakeSessionFactory(session))
+    monkeypatch.setattr(worker, 'get_settings', lambda: SimpleNamespace(resume_storage_root=str(tmp_path)))
+    monkeypatch.setattr(worker, 'extract_text', lambda _path: 'resume text')
+    monkeypatch.setattr(worker, 'build_profile', lambda _text, _filename=None: profile)
+
+    asyncio.run(worker._process_resume(candidate.id, 'candidate/original.pdf'))
+
+    assert candidate.full_name == 'Neethus'
+
+
 def test_worker_rejects_resume_storage_path_traversal(monkeypatch):
     candidate = Candidate()
     candidate.id = UUID('00000000-0000-0000-0000-000000000003')
