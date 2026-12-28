@@ -63,6 +63,18 @@ describe('TeamChat', () => {
     expect(onRead).toHaveBeenCalledTimes(1);
   });
 
+  it('focuses the close control and closes on Escape', async () => {
+    const onClose = vi.fn();
+    mocks.fetchChat.mockResolvedValue({ messages: [], unread_count: 0 });
+    mocks.markChatRead.mockResolvedValue({ ok: true });
+
+    render(<TeamChat profile={profile} open onClose={onClose} onRead={vi.fn()} />);
+
+    expect(await screen.findByRole('button', { name: 'Close team chat' })).toHaveFocus();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
   it('sends a trimmed message and refreshes the conversation', async () => {
     mocks.fetchChat
       .mockResolvedValueOnce({ messages: [], unread_count: 0 })

@@ -1640,4 +1640,5 @@ Last verified in this session:
 
 - Added explicit dialog semantics and a labelled live message log to the internal team chat.
 - Added a regression assertion for the dialog and live-log roles; focused tests, lint and production build pass.
+- Added focus-on-open and Escape-to-close behavior for keyboard users, with regression coverage.
 
