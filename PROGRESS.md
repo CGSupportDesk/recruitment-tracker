@@ -16,6 +16,8 @@
 
 - Public careers QA: direct HTTPS checks returned HTTP 200 for `careers.theclosinggap.net` and the Oracle `/api/careers` endpoint; 27 open roles were returned with job titles, locations and required-field contracts, and client identity remained the privacy-safe `Confidential client`. The automated browser received the host edge's “Checking your browser” 403 challenge, which is an anti-bot edge response rather than an API or shell failure; this known browser-only challenge remains documented for real-browser verification.
 
+- Oracle operations recheck: `/srv/truhyre/backups/20261228T024933Z` passed database-dump, resume-archive and freshness verification within the 36-hour limit; the Oracle root volume has 9.1 GB free (70% used). Backup remains same-volume only, so off-host disaster recovery is still the outstanding operational gap.
+
 ## 28 December 2026 — login rate-limit false lockout fixed
 
 - Successful staff logins no longer consume a shared source-IP quota.
