@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — attendance page UX rework
+
+- Replaced the lead view's large member-card wall with a single accessible team-member selector and compact completion summary.
+- Made the approval queue the primary action area and tightened the month calendar so the selected-day context is easier to scan on desktop and mobile.
+- Verified with 5 focused attendance tests, 146 full frontend tests, lint, TypeScript/Vite build and `git diff --check`.
+
 ## 28 December 2026 — resume identity review safety recheck
 
 - Live Smart Resume Database QA found one completed extraction with an unusable identity value hidden from the API while `extraction_review_required` was incorrectly false.

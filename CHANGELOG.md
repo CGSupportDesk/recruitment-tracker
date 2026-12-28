@@ -1,5 +1,11 @@
 # Changelog
 
+## 28 December 2026 — attendance workspace UX rework
+
+- Reworked the attendance page around a focused review flow: compact month calendar, clear member selector, completion summary and a scrollable approval queue.
+- Reduced calendar density while preserving month/year navigation, brand status colors, holiday visibility, leave remarks and approval actions.
+- Updated attendance workflow tests; all 146 frontend tests, lint and production build pass.
+
 ## 28 December 2026
 
 - Re-ran the live Oracle role-isolation matrix for all three roles after the resume-search deployment; all expected 200/403 outcomes passed with no production mutations.
