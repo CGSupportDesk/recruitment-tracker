@@ -6,6 +6,12 @@
 - Deployed the extractor to Oracle at commit `9ca9b0c`; targeted 53 review-required resumes across two bounded repair batches and queued all successfully.
 - Live verification after the worker drained: 0 queued/processing, 5,537 complete, 1,001 review-required and 50 profiles still without a reliable name signal.
 
+## 2026-12-28 — Recovered inline location and designation fields
+
+- Added bounded inline-label extraction for contact lines such as `Location: Chennai` and structured labels such as `Position: Senior Test Engineer`, without inferring from free-form prose.
+- Oracle live QA reprocessed 27 matching profiles with no enqueue failures. Example verification: Mohankumar now has `Chennai` and `Functional Testing, API Testing, and Automation Testing` populated while remaining HR-review flagged.
+- Queue verification: 0 queued/processing; 811 profiles have a location and 667 have a designation/title.
+
 ## 2026-12-25 — Unified truhyre visual language and drained resume queue
 
 - Added shared brand gradient, brand surface gradient and brand icon tile tokens, then applied them to the shell, primary dashboard metrics and Daily HR Command Centre so icons and gradients stay inside the truhyre red/ink palette.

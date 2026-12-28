@@ -5,6 +5,11 @@
 - Resume extraction now accepts a cautious single name after a clear `Resume`, `CV` or `Profile` filename marker and keeps the result flagged for HR review.
 - Oracle was deployed and 53 targeted review-required resumes were reprocessed successfully across two bounded batches; the queue drained with no failures.
 
+## 2026-12-28 — Extracted inline resume fields
+
+- Added safe extraction for inline location and position/designation labels found in contact lines and structured resume fields.
+- Reprocessed 27 matching Oracle profiles successfully and verified populated location/title data on the live database.
+
 ## 2026-12-25 — Standardized palette and icon treatment
 
 - Added shared truhyre brand gradient, soft surface gradient and icon tile styles.
