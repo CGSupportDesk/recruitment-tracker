@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — Oracle storage capacity recheck
+
+- Read-only VM inspection confirms the current Oracle instance still has only a 46.6 GB boot disk split into a 29.5 GB root volume and a 15 GB `/var/oled` volume; no separate resume volume or OCI credential/configuration is present in the workspace.
+- The app remains healthy with approximately 9.1 GB free on the resume filesystem; the 50 GB private resume-volume requirement remains the only storage blocker and no billable or destructive change was attempted.
+- Backend regression suite passed: 275 tests, one existing Python deprecation warning.
+
 ## 28 December 2026 — attendance review quick actions
 
 - HR Leads can now approve or return a pending executive attendance submission directly from the queue, without opening the calendar first.
