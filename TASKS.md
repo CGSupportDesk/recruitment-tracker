@@ -32,7 +32,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Bound and index candidate timeline retrieval for large histories.
 - [DONE] Add workload indexes for application queues, interviews, role status, client submissions and dashboard ordering.
 - [DONE] Normalize empty resume-search filters and index dedicated skill/role/company substring filters.
-- [IN PROGRESS] Enforce HR Lead team scope and HR Executive assigned-candidate scope in every endpoint; the reusable live matrix covers 20 read-only surfaces per role (60/60 passed), mutation boundaries pass 27/27 safe checks, and assigned-record scope is verified for the Executive account while populated-assignment coverage continues.
+- [IN PROGRESS] Enforce HR Lead team scope and HR Executive assigned-candidate scope in every endpoint; the current reusable live matrix covers 19 read-only surfaces per role (57/57 passed), mutation boundaries pass 27/27 safe checks, and assigned-record scope is verified for the Executive account while populated-assignment coverage continues.
 - [DONE] Add task completion and reassignment actions with assignee role validation.
 
 ## P1 — unified recruitment platform
@@ -78,7 +78,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Wire client-submission pagination into the Oracle Submissions screen with total counts and navigation controls.
 - [DONE] Wire placement pagination into the Oracle Placements screen with total counts and navigation controls.
 - [IN PROGRESS] Expand frontend component and API integration tests; API-client contracts, LoginPage success/throttle states, Work Hub landmark coverage and Settings admin controls are covered, with broader mutation-heavy workflow coverage outstanding (179 frontend tests currently pass).
-- [IN PROGRESS] Add Playwright smoke and role-isolation suites; live authenticated Admin smoke covers all eleven internal routes with zero console errors, Firefox/WebKit login and Work Hub smoke pass, mobile overflow and heading audits pass, attendance QA passes at desktop and 390×844, role isolation passes 60/60 and mutation boundaries 27/27, and live public careers smoke confirms 27 roles, filtering and the application form.
+- [IN PROGRESS] Add Playwright smoke and role-isolation suites; live authenticated Admin smoke covers all eleven internal routes with zero console errors, Firefox/WebKit login and Work Hub smoke pass, mobile overflow and heading audits pass, attendance QA passes at desktop and 390×844, role isolation passes 57/57 and mutation boundaries 27/27, and live public careers smoke confirms 27 roles, filtering and the application form.
 - [IN PROGRESS] Add load tests for search and bulk resume intake; current Oracle read-only search bursts return 20/20 HTTP 200, with warm p95 216.5 ms and post-rollout samples of 628.6–804 ms; real bulk-upload load testing remains gated to approved staging data and cold-start variability remains tracked.
 - [IN PROGRESS] Add backup/restore verification and health monitoring; Oracle backup creation, checksum/archive-safety validation, timer freshness and a disposable staging restore rehearsal pass, while off-host storage remains outstanding.
 - [DONE] Add Oracle PostgreSQL/private-resume backup script, self-verifying daily timer and restore runbook; disposable restore rehearsal passed, while off-host storage remains outstanding.
