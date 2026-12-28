@@ -212,4 +212,5 @@ The Oracle Always Free runtime does not currently include Tesseract or Python OC
 
 - 28 Dec 2026: calendar cells now expose full date/status labels plus today and selected state; attendance and full frontend tests pass.
 - The live-bundle verifier currently reports local `assets/index-BHbXBdvr.js` versus live `assets/index-CCeKggN6.js`; source is verified but not yet promoted.
+- CI run `52292234979` for `000b5ba` completed successfully. Hosted continuity preflight passed independently; the remaining gap is deployment promotion only.
 

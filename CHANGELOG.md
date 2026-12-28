@@ -902,4 +902,5 @@
 - Verification: attendance tests 10/10, frontend suite 27 files/159 tests, production build and ESLint passed.
 - Calendar day controls use `aria-pressed` for selected state and `aria-current="date"` for today.
 - Added an explicit month/year accessible name to each attendance calendar grid.
+- Hosted continuity preflight passed with Oracle enabled: internal shell 200, careers shell 200, Oracle readiness 200, 27 public career roles and both approved CORS origins verified.
 
