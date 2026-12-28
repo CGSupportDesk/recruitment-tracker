@@ -92,6 +92,24 @@ def test_build_profile_recovers_name_before_explicit_contact_delimiter():
     assert curriculum_label.full_name == 'Mayur Rajendra kankal'
 
 
+def test_build_profile_handles_compact_and_parenthesized_filename_names():
+    parenthesized = build_profile('Resume\nPython developer', '180003000000347666_aravindtac (1).docx')
+    compact_resume = build_profile('Resume\nPython developer', 'SekharResume.pdf')
+    cv_suffix = build_profile('Resume\nPython developer', 'SHITAL_CV_UPDATED.pdf')
+    assert parenthesized.full_name == 'Aravindtac'
+    assert compact_resume.full_name == 'Sekhar'
+    assert cv_suffix.full_name == 'Shital'
+
+
+def test_build_profile_handles_name_and_contact_or_email_lines():
+    contact_header = build_profile('Resume Name & Contact HANUMANNA PUJARI Mobile: +91 9603064237')
+    email_delimited = build_profile('ASWATHY HARIKUMAR aswathybamblam2000@gmail.com 9037109052')
+    title_delimited = build_profile('Balakrishna Gajula(SQL DBA)E-mail Id: krishnabala@example.com')
+    assert contact_header.full_name == 'HANUMANNA PUJARI'
+    assert email_delimited.full_name == 'ASWATHY HARIKUMAR'
+    assert title_delimited.full_name == 'Balakrishna Gajula'
+
+
 def test_build_profile_extracts_common_section_heading_values():
     profile = build_profile('Jane Doe\nSKILLS\nPython\nFastAPI\nEDUCATION\nB.Tech Computer Science\nEXPERIENCE\n8 years experience')
 

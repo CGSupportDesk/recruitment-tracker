@@ -101,18 +101,19 @@ def _infer_name_from_filename(filename: str | None) -> str | None:
     if separated_resume_name:
         stem = f"Resume {separated_resume_name.group(1)}"
     stem = re.split(r'\s*[-|]\s*(?=(?:exp|experience|yrs?|years?)(?:\d|\b))', stem, maxsplit=1, flags=re.IGNORECASE)[0]
-    numeric_copy_suffix = bool(re.search(r'(?:[_ -])\d{1,3}$', stem))
+    numeric_copy_suffix = bool(re.search(r'(?:[_ ()-])\d{1,3}\)?$', stem))
     stem = re.sub(r'[_().\-]+', ' ', stem)
     ignored = {'resume', 'resumes', 'cv', 'curriculum', 'vitae', 'profile', 'updated', 'latest', 'final', 'copy', 'new', 'document', 'exp', 'experience', 'yrs', 'yr', 'years', 'year'}
     words = [word for word in re.split(r'\s+', stem) if word and word.lower() not in ignored and not word.isdigit()]
     if not words or len(words) > 5:
         return None
     name_after_resume_marker = bool(re.search(r'(?i)^(?:resume|resumes|cv|profile)[ _-]*[a-z]{3,}', stem))
+    name_before_resume_marker = bool(re.search(r'(?i)^[a-z]{3,}[ \t]+(?:resume|resumes|cv|profile)(?:[ \t]+(?:updated|final|copy))?$', stem))
     # A filename such as ``Harshinder 2.pdf`` is a common duplicate-copy
     # convention and leaves one clear name token after the numeric suffix.
     # Accept only that narrow shape; generic names such as
     # ``resume-final-2026.pdf`` still have no identity signal and remain blank.
-    if len(words) == 1 and not name_after_resume_marker and not numeric_copy_suffix:
+    if len(words) == 1 and not name_after_resume_marker and not name_before_resume_marker and not numeric_copy_suffix:
         return None
     if len(words) == 1 and len(words[0]) < 3:
         return None
@@ -148,8 +149,10 @@ def _infer_name_from_text(text: str) -> str | None:
     explicit_patterns = (
         r'(?im)^\s*(?:full\s+name|candidate\s+name|name)\s*[:\-]\s*([^\n|]+)',
         r'(?im)^\s*(?:resume|curriculum[ \t]+vitae)[ \t]+(?:full\s+name|candidate\s+name|name)\s*[:\-]\s*([^\n|]+)',
+        r'(?im)^\s*(?:resume[ \t]+)?name\s*&\s*contact[ \t]+([^\n|]+)',
         r'(?im)^\s*(?:resume|curriculum[ \t]+vitae)[ \t]*$\r?\n\s*(?:(?:mr|mrs|ms)\.?[ \t]+)?([^\n|]+)',
-        r'(?im)^\s*([A-Za-z][A-Za-z.\'-]*(?:[ \t]+[A-Za-z][A-Za-z.\'-]*){1,4})[ \t]+(?=(?:mobile|phone|email|e-mail|contact\b|\+?\d))',
+        r'(?im)^\s*([A-Za-z][A-Za-z.\'-]*(?:[ \t]+[A-Za-z][A-Za-z.\'-]*){1,4})(?=\([A-Za-z])',
+        r'(?im)^\s*([A-Za-z][A-Za-z.\'-]*(?:[ \t]+[A-Za-z][A-Za-z.\'-]*){1,4})[ \t]+(?=(?:mobile|phone|email|e-mail|contact\b|\+?\d|\(|[A-Za-z0-9._%+-]+@))',
         r'(?im)^\s*(?:resume|curriculum[ \t]+vitae)[ \t]+(?:(?:mr|mrs|ms)\.?[ \t]+)?([A-Za-z][A-Za-z.\'-]*(?:[ \t]+[A-Za-z][A-Za-z.\'-]*){0,4})(?=[ \t]*(?:[,|.]|\d|contact\b|phone\b|email\b|mobile\b|summary\b|objective\b|$))',
     )
     for pattern in explicit_patterns:
