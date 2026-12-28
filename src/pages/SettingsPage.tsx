@@ -104,7 +104,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
   }
 
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
+    <div className="grid min-w-0 w-full gap-6 xl:grid-cols-2">
       <section className="glass-panel p-6">
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-600 text-white">
