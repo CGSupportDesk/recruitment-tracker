@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — chart label accessibility consistency
+
+- Audited all Dashboard chart groups and confirmed every chart renders numeric labels; added the missing accessible `aria-label` contracts to the Candidates by Status summary values.
+- Dashboard chart test now covers the pie summary label as well as the existing line/bar label contracts.
+- Full frontend suite passes: 134 tests across 27 files; lint, production build and brand guard also pass.
+
 ## 28 December 2026 — hosted preflight now covers CORS
 
 - Extended `infra/verify-hosted-continuity.ps1 -CheckOracle` to test browser-style CORS preflights for both approved frontend origins and verify the exact `Access-Control-Allow-Origin` response.

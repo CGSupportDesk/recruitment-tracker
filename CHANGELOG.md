@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Standardized accessible numeric labels for Candidates by Status chart summaries and extended chart regression coverage; frontend tests, lint, build and brand guard pass.
 - Extended the hosted continuity verifier with approved-origin CORS preflight checks; the full Oracle-enabled preflight now validates both frontend origins as part of the release gate.
 - Completed an authenticated 390×844 mobile audit across all 13 internal routes with no horizontal overflow and zero browser console errors or warnings.
 - Hardened hosted CORS defaults, added approved/disallowed preflight tests, and deployed the API to Oracle; both hosted origins return 200, unapproved origins return 400, and Oracle readiness remains healthy.

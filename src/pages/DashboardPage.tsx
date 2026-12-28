@@ -189,7 +189,7 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
               </PieChart>
             </ResponsiveContainer> : <ChartEmptyState message="No candidate status data yet" />}
           </div>
-          <div className="mt-3 grid grid-cols-3 gap-2">{candidatesByStatus.map((entry) => <div key={entry.name} className="rounded-md bg-slate-50 p-2 text-center"><div className="text-lg font-semibold" style={{ color: entry.color }}>{entry.value}</div><div className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{entry.name}</div></div>)}</div>
+          <div className="mt-3 grid grid-cols-3 gap-2">{candidatesByStatus.map((entry) => <div key={entry.name} aria-label={`${entry.name}: ${entry.value}`} className="rounded-md bg-slate-50 p-2 text-center"><div className="text-lg font-semibold" style={{ color: entry.color }}>{entry.value}</div><div className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{entry.name}</div></div>)}</div>
         </div>
       </section>
 
