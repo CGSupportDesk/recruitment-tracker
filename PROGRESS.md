@@ -5,6 +5,7 @@
 - Hosted Oracle readiness timeouts no longer trap the entire app behind the outage screen; the app now fails open to the login page and lets the real authentication request report any remaining API issue.
 - Non-Oracle environments retain the explicit retry screen.
 - App tests (7), lint and production build pass for the change.
+- Source commit `dac871a` is pushed to `main`; the current Vercel production deployment remains `375e5fd` because the Vercel API returned `fetch failed` during controlled promotion attempts.
 
 ## 28 December 2026 — attendance calendar accessibility semantics
 
