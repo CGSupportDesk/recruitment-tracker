@@ -1618,6 +1618,7 @@ Last verified in this session:
 - Release verification: Vercel promoted the tested source to production; live bundle verification passed for `assets/index-Daw3G1BT.js` with matching SHA-256, and hosted Oracle continuity preflight passed. GitHub Actions run 600 completed successfully.
 - Cross-browser authenticated smoke: Firefox and WebKit both logged into the live Admin workspace and rendered `/attendance` with the protected navigation, month controls, team selector, status legend, calendar and approval queue. No production mutation was performed.
 - Public careers smoke: WebKit rendered the Hostinger portal with 27 live roles, populated the role selector and required application fields; role search reduced the visible result set from 27 to 9 without affecting the application form. No application was submitted.
+- Keyboard smoke: WebKit tab navigation reached the login username field and, after authenticated navigation, the Attendance header's Today control with a visible active focus state. This is a basic smoke only; the full keyboard/accessibility matrix remains open.
 
 - Added focused regression tests for the four operational error announcements: 25 tests across Communications, Submissions, Placements and Resume Database pass, including failed API responses asserting an accessible alert.
 
