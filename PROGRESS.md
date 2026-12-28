@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — executive candidate-detail scope coverage
+
+- Added a backend regression for an HR Executive opening an assigned candidate profile; the detail query retains the owner/assigned-application predicate before serialization.
+- Full backend verification passed: 294 tests, with only the existing `pytest-asyncio` deprecation warning.
+
 ## 2026-12-29 — executive private-resume scope coverage
 
 - Added a backend regression for HR Executive PDF preview with an assigned candidate; the protected preview query includes both candidate ownership and assigned-application scope before serving byte ranges.

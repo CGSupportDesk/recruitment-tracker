@@ -535,6 +535,38 @@ def test_executive_application_queue_keeps_populated_assignments_scoped():
     assert 'applications.assigned_to' in session.statements[0]
 
 
+def test_executive_candidate_detail_returns_an_assigned_profile_with_scope_predicate():
+    from backend.app.main import get_candidate
+    from backend.app.models import Candidate
+
+    candidate_id = UUID('00000000-0000-0000-0000-000000000075')
+    candidate = Candidate(
+        id=candidate_id,
+        full_name='Assigned Profile',
+        resume_fingerprint='8' * 64,
+        extraction_status='complete',
+        extraction_review_required=False,
+        created_at=datetime.now(timezone.utc),
+    )
+    candidate.resumes = []
+    statement_text = []
+
+    class ScopedSession:
+        async def scalar(self, statement):
+            statement_text.append(str(statement))
+            return candidate
+
+    result = asyncio.run(get_candidate(
+        candidate_id,
+        {'id': '00000000-0000-0000-0000-000000000076', 'role': 'hr_executive'},
+        ScopedSession(),
+    ))
+
+    assert result.full_name == 'Assigned Profile'
+    assert 'owner_id' in statement_text[0]
+    assert 'applications.assigned_to' in statement_text[0]
+
+
 def test_application_queue_default_path_uses_bounded_limit():
     from backend.app.main import list_applications
 
