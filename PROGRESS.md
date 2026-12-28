@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — authenticated resume-search burst
+
+- Ran 20 sequential, read-only Oracle candidate searches using the indexed `engineer` query.
+- All 20 requests returned successfully; observed latency was min 142.3 ms, median 153.3 ms, p95 172.0 ms and max 1,432.8 ms.
+- No candidate data was modified; the occasional max outlier remains consistent with the tracked cold-start variability.
+
 ## 2026-12-29 — dependency and secret-scan recheck
 
 - JavaScript production dependency audit reported zero vulnerabilities across 94 production dependencies.
