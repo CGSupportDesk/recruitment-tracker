@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 28 December 2026 — authenticated mobile accessibility sweep
+
+- Re-ran the complete authenticated internal route set at 390×844 after the Settings label release: all 13 routes reported zero unnamed enabled controls and no horizontal overflow.
+- The browser recorded zero console errors and zero warnings across the sweep; the remaining accessibility backlog is limited to a broader keyboard interaction matrix rather than route-level labels or responsive overflow.
+
 ## 28 December 2026 — Settings new-user accessibility sweep
 
 - Added explicit accessible names to the Admin Settings new-user Full name, Username and Password controls after the route-wide audit found three unnamed inputs.

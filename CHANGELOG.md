@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- Re-ran authenticated mobile QA at 390×844 across all 13 internal routes: zero unnamed enabled controls, zero horizontal overflow, and zero browser errors or warnings.
 - Added explicit accessible names to the three Admin Settings new-user form controls found by the route-wide UI audit; full frontend tests, lint, build and brand guard pass.
 - Promoted commit `92f2509` to the Vercel production alias and verified the live bundle contains the three new-user accessible names.
 - Verified the Settings accessibility fix live after Vercel's quota window recovered; the current production bundle contains the new label and fresh authenticated Admin Settings QA reported zero console errors or warnings.
