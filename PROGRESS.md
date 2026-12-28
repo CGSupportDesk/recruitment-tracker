@@ -3,8 +3,8 @@
 ## 2026-12-28 — Recovered explicit single-name resume filenames
 
 - Improved the cautious extractor to recover names from clear filename prefixes such as `ResumeAneeshmohan.pdf` and `ResumeMOHAMMEDNIYAS.pdf`, while keeping the profiles marked for HR review and continuing to reject generic filenames.
-- Deployed the extractor to Oracle at commit `686d5a2`; targeted 41 review-required resumes and queued all 41 successfully.
-- Live verification after the worker drained: 0 queued/processing, 5,537 complete, 1,001 review-required and 61 profiles still without a reliable name signal.
+- Deployed the extractor to Oracle at commit `9ca9b0c`; targeted 53 review-required resumes across two bounded repair batches and queued all successfully.
+- Live verification after the worker drained: 0 queued/processing, 5,537 complete, 1,001 review-required and 50 profiles still without a reliable name signal.
 
 ## 2026-12-25 — Unified truhyre visual language and drained resume queue
 

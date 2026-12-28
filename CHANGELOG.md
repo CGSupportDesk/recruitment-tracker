@@ -3,7 +3,7 @@
 ## 2026-12-28 — Recovered explicit single-name resume filenames
 
 - Resume extraction now accepts a cautious single name after a clear `Resume`, `CV` or `Profile` filename marker and keeps the result flagged for HR review.
-- Oracle was deployed and 41 targeted review-required resumes were reprocessed successfully; the queue drained with no failures.
+- Oracle was deployed and 53 targeted review-required resumes were reprocessed successfully across two bounded batches; the queue drained with no failures.
 
 ## 2026-12-25 — Standardized palette and icon treatment
 
