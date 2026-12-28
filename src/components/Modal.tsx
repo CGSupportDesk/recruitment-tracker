@@ -1,5 +1,5 @@
 import { X } from 'lucide-react';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 
 interface ModalProps {
   title: string;
@@ -16,6 +16,7 @@ const widths = {
 };
 
 export function Modal({ title, open, onClose, children, width = 'md' }: ModalProps) {
+  const titleId = `shared-modal-title-${useId().replace(/:/g, '')}`;
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
 
@@ -39,10 +40,10 @@ export function Modal({ title, open, onClose, children, width = 'md' }: ModalPro
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4" role="dialog" aria-modal="true" aria-labelledby="shared-modal-title">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4" role="dialog" aria-modal="true" aria-labelledby={titleId}>
       <div ref={dialogRef} className={`w-full ${widths[width]} rounded-lg bg-white shadow-soft`}>
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-          <h2 id="shared-modal-title" className="text-base font-semibold text-ink">{title}</h2>
+          <h2 id={titleId} className="text-base font-semibold text-ink">{title}</h2>
           <button
             ref={closeButtonRef}
             type="button"
