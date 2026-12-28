@@ -2324,4 +2324,5 @@ Last verified in this session:
 - Full frontend regression recheck passed: 29 test files and 187 tests; the only console output is from deliberate ErrorBoundary failure-path tests.
 - Hosted bundle parity and continuity recheck passed: the live custom-domain bundle exactly matches local output, and internal/careers/API shells, Oracle readiness, CORS, protected-route authentication and retired legacy routes all returned expected results.
 - Static release gates passed: brand consistency across 63 source files, tracked-secret scanning across 220 tracked files, and `npm audit --omit=dev` with zero advisories.
+- Re-ran live authorization QA after the Admin credential reset: role isolation passed 57/57 assertions and mutation boundaries passed 36/36 safe assertions for Admin, HR Lead and HR Executive. The probes created no records and changed no production data.
 
