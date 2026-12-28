@@ -698,6 +698,27 @@ def test_executive_can_update_an_assigned_candidate_profile(monkeypatch):
     assert 'applications.assigned_to' in statement_text[0]
 
 
+def test_executive_candidate_update_hides_an_unassigned_profile():
+    from fastapi import HTTPException
+    from backend.app.main import update_candidate
+    from backend.app.schemas import CandidateUpdate
+
+    class ScopedSession:
+        async def scalar(self, _statement):
+            return None
+
+    with pytest.raises(HTTPException) as error:
+        asyncio.run(update_candidate(
+            UUID('00000000-0000-0000-0000-000000000083'),
+            CandidateUpdate(full_name='Should not change'),
+            {'id': '00000000-0000-0000-0000-000000000084', 'role': 'hr_executive'},
+            ScopedSession(),
+        ))
+
+    assert error.value.status_code == 404
+    assert error.value.detail == 'Candidate not found.'
+
+
 def test_application_queue_default_path_uses_bounded_limit():
     from backend.app.main import list_applications
 

@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — executive candidate-update denial coverage
+
+- Added the negative regression for HR Executive candidate updates: an unassigned profile returns 404 before mutation or audit work, while assigned updates remain covered.
+- Full backend verification passed: 298 tests, with only the existing `pytest-asyncio` deprecation warning.
+
 ## 2026-12-29 — executive candidate-update scope coverage
 
 - Added a backend regression proving an HR Executive can update an assigned candidate profile only through the owner/assigned-application visibility predicate, with audit/event hooks still invoked before commit.
