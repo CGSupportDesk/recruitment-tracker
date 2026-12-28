@@ -2054,3 +2054,10 @@ Last verified in this session:
 - Oracle was fast-forwarded to `a3f5570` using a guarded repository update; the API and resume worker restarted without schema or data migration.
 - Oracle readiness returned healthy, authenticated resume search remained healthy, and hosted continuity passed with 27 public roles and both approved CORS origins.
 
+## 2026-12-29 — current production regression verification
+
+- Vercel production deployment `recruitment-tracker-c52cfq7dp-cgs-upport-desk-s-projects.vercel.app` is Ready and Current; the custom domain serves the exact current local bundle `assets/index-BuYXGNSr.js` (SHA-256 match).
+- Full frontend regression passed: 29 test files and 179 tests. The expected ErrorBoundary failure logs are emitted only by its deliberate failure-path tests; the suite exited successfully.
+- Full backend regression passed: 285 tests, with one existing `pytest-asyncio` deprecation warning.
+- Live Admin password reset was verified with a fresh `admin` login after the production deployment check; no other identities or business data were changed.
+
