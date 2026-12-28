@@ -18,6 +18,12 @@ describe('Attendance calendar workflow', () => {
     expect(await screen.findByText('A leave remark is required.')).toBeInTheDocument();
     expect(api.saveSelfAttendance).not.toHaveBeenCalled();
   });
+  it('announces calendar loading without removing the calendar structure', () => {
+    api.fetchSelfAttendance.mockReturnValue(new Promise(() => undefined));
+    render(<AttendancePage role="hr_executive" />);
+    expect(screen.getByRole('status', { name: 'Loading attendance calendar' })).toBeInTheDocument();
+    expect(screen.getByRole('grid', { name: 'Your attendance' })).toBeInTheDocument();
+  });
   it('submits executive attendance for lead approval', async () => {
     api.fetchSelfAttendance.mockResolvedValue({ attendance: [] }); api.saveSelfAttendance.mockResolvedValue({});
     render(<AttendancePage role="hr_executive" />);

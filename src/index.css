@@ -218,6 +218,10 @@ textarea {
 .attendance-member-card[aria-pressed="true"], .attendance-member-card:focus-visible { outline: 0; }
 .attendance-member-card:hover { transform: translateY(-1px); }
 .attendance-queue { min-height: 18rem; }
+.attendance-calendar-stage { position: relative; }
+.attendance-calendar-loading { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; gap: .6rem; border-radius: 1rem; background: rgba(255,255,255,.78); color: var(--color-brand-700); font-size: .75rem; font-weight: 800; letter-spacing: .02em; backdrop-filter: blur(3px); }
+.attendance-loading-dot { width: .55rem; height: .55rem; border-radius: 999px; background: var(--color-brand-500); box-shadow: 0 0 0 .25rem var(--color-brand-50); animation: attendance-loading-pulse 1.2s ease-in-out infinite; }
+@keyframes attendance-loading-pulse { 0%, 100% { opacity: .45; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }
 
 @media (min-width: 1024px) {
   [aria-label="Attendance update panel"],
