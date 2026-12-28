@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Oracle backup freshness recheck
+
+- The verifier must run on the Oracle VM because it checks the remote systemd timer; a local workstation run correctly reported that the timer was absent locally.
+- Remote read-only verification through `opc@129.203.56.175` passed: `truhyre-backup.timer` is enabled/active, `database.dump` and `resumes.tar.gz` checksums are valid, and backup freshness is within the 36-hour limit.
+- Verified backup: `/srv/truhyre/backups/20261228T024933Z`, age 62,504 seconds; no data was changed.
+
 ## 2026-12-29 — authenticated resume-search burst
 
 - Ran 20 sequential, read-only Oracle candidate searches using the indexed `engineer` query.
