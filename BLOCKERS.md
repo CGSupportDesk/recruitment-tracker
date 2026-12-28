@@ -80,6 +80,7 @@
 - Promotion attempt after commit `da23c7b` (28 Dec 2026): Vercel rejected the client/role empty-state release before build with `api-deployments-free-per-day` / more than 100 deployments. No paid upgrade or retry loop was used; the existing Ready alias remains healthy but does not yet include this UI change.
 - The follow-up delete-error UX fix is in commit `5cd51f8`; it is pushed to GitHub and locally verified, but is also waiting behind the same Vercel promotion quota. No second manual retry was made.
 - Candidate inline-edit error handling is in commit `8de6041`; it is pushed and locally verified, and remains pending the same quota-gated frontend promotion.
+- Public careers skip-link accessibility fix is in commit `3fa9549`; focused test, full frontend suite, lint and build pass. Direct production promotion was rejected on 28 Dec 2026 by the same free deployment quota, so it is not claimed live until the Git-connected deployment succeeds.
 
 ### B-001 — controlled Oracle source-of-truth cutover incomplete
 
