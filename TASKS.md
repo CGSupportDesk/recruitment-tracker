@@ -93,3 +93,4 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Verify the dashboard chart release on the custom Vercel domain: current deployment is Ready and the local/live bundle hashes match.
 - [DONE] Re-run hosted continuity after the dashboard release: all DNS, shell, Oracle readiness, CORS, protected-route and legacy-retirement checks passed.
 - [DONE] Perform a rendered live dashboard smoke after the chart release: Admin login, chart labels, numeric totals, navigation shell and branded layout all verified.
+- [DONE] Fix and test monthly chart chronology so trends read oldest-to-newest regardless of API result ordering; focused and full frontend QA pass.

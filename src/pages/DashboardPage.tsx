@@ -53,6 +53,11 @@ function monthKey(value: string) {
   return formatMonth(value);
 }
 
+function monthSortKey(value: string) {
+  const date = new Date(value);
+  return date.getFullYear() * 12 + date.getMonth();
+}
+
 function ChartEmptyState({ message = 'No data available' }: { message?: string }) {
   return <div className="grid h-full place-items-center rounded-md bg-slate-50 text-sm font-medium text-slate-400">{message}</div>;
 }
@@ -95,14 +100,15 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
         const key = monthKey(date);
         map.set(key, {
           month: key,
+          sortKey: monthSortKey(date),
           roles: roles.filter((role) => monthKey(role.role_received_date) === key).length,
           candidates: candidates.filter((candidate) => monthKey(candidate.date_shared) === key).length,
           filled: roles.filter((role) => role.completion_date && monthKey(role.completion_date) === key && role.role_status === 'Filled').length,
         });
         return map;
-      }, new Map<string, { month: string; roles: number; candidates: number; filled: number }>())
+      }, new Map<string, { month: string; sortKey: number; roles: number; candidates: number; filled: number }>())
       .values(),
-  ).slice(-6);
+  ).sort((a, b) => a.sortKey - b.sortKey).slice(-6);
   const monthlyTotals = [
     { name: 'Roles', value: monthly.reduce((total, item) => total + item.roles, 0) },
     { name: 'Candidates', value: monthly.reduce((total, item) => total + item.candidates, 0) },
