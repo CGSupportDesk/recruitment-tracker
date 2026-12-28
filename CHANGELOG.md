@@ -18,6 +18,7 @@
 - Fixed the presence idle boundary so users become Away at five minutes without a heartbeat.
 - Added explicit Admin-only presence route and UI regression coverage.
 - Re-ran the consolidated backend/frontend, brand, secret, lint and production-build regression gate successfully.
+- Expanded role-isolation regression coverage for role matching and bulk resume review reprocessing.
 
 ## 2026-12-28 — Recovered compact filename/contact names
 

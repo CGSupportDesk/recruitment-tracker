@@ -869,6 +869,8 @@ def test_candidate_search_rejects_unbounded_filter_input_at_api_boundary():
         ('patch', '/api/v1/clients/00000000-0000-0000-0000-000000000002', 'hr_executive', {'client_name': 'Restricted Client'}, 'HR Lead access required.'),
         ('delete', '/api/v1/clients/00000000-0000-0000-0000-000000000002', 'hr_executive', None, 'HR Lead access required.'),
         ('post', '/api/v1/applications/00000000-0000-0000-0000-000000000002/assign', 'hr_executive', {'auto_assign': True}, 'HR Lead access required.'),
+        ('get', '/api/v1/roles/00000000-0000-0000-0000-000000000002/matches', 'hr_executive', None, 'HR Lead access required.'),
+        ('post', '/api/v1/resumes/reprocess-review', 'hr_executive', None, 'HR Lead access required.'),
     ],
 )
 def test_role_isolation_matrix_rejects_restricted_operations(method, path, role, payload, detail):
