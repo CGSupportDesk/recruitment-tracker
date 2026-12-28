@@ -178,6 +178,7 @@ export interface RetentionAudit {
   cutoff_at: string;
   candidate_count: number;
   stale_candidate_count: number;
+  stale_candidates?: Array<{ id: string; full_name: string | null; extraction_status: string; last_activity_at: string }>;
   resume_bytes: number;
   action: 'review_only';
   deletion_enabled: false;

@@ -484,12 +484,31 @@ async def retention_audit(_: dict = Depends(require_admin), db: AsyncSession = D
         .outerjoin(application_latest, application_latest.c.candidate_id == Candidate.id)
         .outerjoin(communication_latest, communication_latest.c.candidate_id == Candidate.id)
     )).one()
+    stale_activity = latest_activity.label('last_activity_at')
+    stale_rows = (await db.execute(
+        select(Candidate.id, Candidate.full_name, Candidate.extraction_status, stale_activity)
+        .outerjoin(event_latest, event_latest.c.candidate_id == Candidate.id)
+        .outerjoin(application_latest, application_latest.c.candidate_id == Candidate.id)
+        .outerjoin(communication_latest, communication_latest.c.candidate_id == Candidate.id)
+        .where(latest_activity < cutoff)
+        .order_by(latest_activity.asc())
+        .limit(100)
+    )).all()
     resume_bytes = int(await db.scalar(select(func.coalesce(func.sum(Resume.size_bytes), 0))) or 0)
     return {
         'retention_days': settings.candidate_retention_days,
         'cutoff_at': cutoff,
         'candidate_count': int(retention_counts.candidate_count or 0),
         'stale_candidate_count': int(retention_counts.stale_candidate_count or 0),
+        'stale_candidates': [
+            {
+                'id': candidate_id,
+                'full_name': full_name,
+                'extraction_status': extraction_status,
+                'last_activity_at': last_activity_at,
+            }
+            for candidate_id, full_name, extraction_status, last_activity_at in stale_rows
+        ],
         'resume_bytes': resume_bytes,
         'action': 'review_only',
         'deletion_enabled': False,

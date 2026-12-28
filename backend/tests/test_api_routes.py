@@ -627,12 +627,21 @@ def test_admin_retention_audit_reports_stale_candidates_and_storage():
     from types import SimpleNamespace
 
     class Result:
+        def __init__(self):
+            self.calls = 0
+
         def one(self):
             return SimpleNamespace(candidate_count=2, stale_candidate_count=1)
 
+        def all(self):
+            return [(UUID('00000000-0000-0000-0000-000000000099'), 'Old Candidate', 'complete', datetime(2024, 1, 1, tzinfo=timezone.utc))]
+
     class FakeSession:
+        def __init__(self):
+            self.result = Result()
+
         async def execute(self, _statement):
-            return Result()
+            return self.result
 
         async def scalar(self, _statement):
             return 5 * 1024 * 1024
@@ -649,6 +658,7 @@ def test_admin_retention_audit_reports_stale_candidates_and_storage():
     assert response.status_code == 200
     assert response.json()['candidate_count'] == 2
     assert response.json()['stale_candidate_count'] == 1
+    assert response.json()['stale_candidates'][0]['full_name'] == 'Old Candidate'
     assert response.json()['resume_bytes'] == 5 * 1024 * 1024
     assert response.json()['deletion_enabled'] is False
 

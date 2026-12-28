@@ -178,6 +178,12 @@
 - Frontend regression passed: 133 tests across 27 files; brand consistency, ESLint and the production build passed.
 - Vercel deployment `recruitment-tracker-a9j698cxk-cgs-upport-desk-s-projects.vercel.app` reached `Ready / Production (Current)` without a billing change. The live JavaScript bundle SHA-256 matches the local production build, and the custom `truhyre.theclosinggap.net` alias serves the new bundle.
 
+## 28 December 2026 — made retention review actionable
+
+- Extended the admin-only retention audit with a bounded list of up to 100 oldest stale candidate IDs, names, extraction states and last-activity timestamps.
+- Added the first 10 records to the Admin Settings review panel. The endpoint remains read-only; automated deletion/anonymization stays disabled pending an approved retention and legal-hold policy.
+- Focused verification passed: retention API test, 33 frontend/API-client tests, ESLint and production build.
+
 ## 2026-12-28 — Recovered compact filename/contact names
 
 - Added narrow handling for parenthesized duplicate suffixes, compact `SekharResume`/`SHITAL_CV_UPDATED` names, `Name & Contact` headers, and names immediately before email or parenthesized title data.

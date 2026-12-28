@@ -127,6 +127,11 @@
 - Revalidated frontend tests, brand consistency, lint and the production build.
 - Published and verified the change on the current Vercel production alias; the live bundle matches the local build hash.
 
+## 2026-12-28 — Improved retention review
+
+- Added an admin-only, bounded stale-candidate review list with last-activity dates to Settings.
+- Kept the retention endpoint strictly read-only; no candidate data is deleted or anonymized automatically.
+
 ## 2026-12-25 — Improved resume-name recovery and login latency
 
 - Recover cautious single-token names from numeric duplicate-copy filenames and add regression coverage.
