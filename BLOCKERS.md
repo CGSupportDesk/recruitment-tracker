@@ -237,6 +237,14 @@ The Oracle Always Free runtime does not currently include Tesseract or Python OC
 - Risk: the verified artifact currently resides on the same Oracle boot volume as production, so it does not protect against VM or volume loss. No off-host destination has been authorized/configured.
 - Fresh infrastructure check: the VM has no OCI CLI installation and no `OCI_*`/`OFFSITE_*` configuration in `/etc/truhyre/backend.env`; `truhyre-api`, `truhyre-worker` and `truhyre-backup.timer` are active. The guarded uploader therefore remains safely unused, and no bucket or candidate-data copy was created.
 - Next action: place future backups on an approved separate/off-host destination. OCI Always Free Object Storage is a viable no-billing option, but its documented allowance is 20 GB combined across Object Storage tiers. The optional uploader now counts the target bucket and refuses any projected usage above 20 GiB; it still requires an existing private bucket plus explicit confirmation. Configure a lifecycle/retention policy before uploading candidate data. No bucket was created and no production restore was attempted.
+
+## B-018 — Resume field completeness requires HR review
+
+- Status: IN PROGRESS — the system correctly preserves uncertainty, but the live dataset still contains profiles without explicit source evidence for several structured fields.
+- Severity: Medium — Smart Resume search remains available, while incomplete fields reduce filtering and matching coverage for affected candidates.
+- Evidence: the latest read-only audit covered 5,591 live profiles: full name missing 877, email missing 543, phone missing 498, location missing 4,778, skills missing 2,326, experience missing 2,178, latest job title missing 4,911, previous companies missing 5,586, education missing 1,926, certifications missing 3,834, and keywords missing 224. The audit reported 5,547 extraction-complete profiles and 1,823 profiles requiring review.
+- Safeguard: extraction only accepts explicit labels or a narrow role-like header heuristic; it does not infer location, job title, employer or education from arbitrary prose, filenames or unrelated address text. Missing facts are shown to HR as review-needed rather than fabricated.
+- Next action: continue adding only conservative, evidence-backed extraction patterns with regression tests; provide HR review/edit workflows for unresolved fields. Do not bulk-generate missing facts with AI or mutate the live dataset without source evidence and auditability.
 ### Latest source verification — role inline edits
 
 - 28 Dec 2026: role inline-edit failure handling is implemented and verified after 27 frontend files / 158 tests, lint and build passed.
