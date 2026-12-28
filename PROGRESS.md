@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 28 December 2026 — Oracle resume-storage capacity recheck
+
+- Oracle `/ready` reports database, migrations, Redis and private resume storage as `ok`.
+- The mounted 30 GB root volume has 9.1 GB free; `/var/lib/truhyre/resumes` currently uses approximately 1.5 GB.
+- The configured storage guard remains active; this is a capacity snapshot, not a claim that the 10 GB future library requirement is complete.
+
 ## 28 December 2026 — Oracle runtime service recheck
 
 - Oracle `truhyre-api`, `truhyre-worker`, PostgreSQL and Redis services are active.
