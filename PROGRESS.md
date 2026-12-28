@@ -2298,4 +2298,6 @@ Last verified in this session:
 - Performed a backend route-surface audit: the explicit public/protected invariant passed, confirming every FastAPI route is either intentionally public with its rate limiter or behind an HR/Admin dependency. Focused test passed 1/1; only the existing pytest-asyncio deprecation warning was emitted.
 - Re-ran the full authorization service suite covering Admin/HR guards and Executive candidate, role, client, communication, task, placement and submission scopes: 20/20 passed. Production data was not touched.
 - Improved staff-login and public-intake throttling feedback to use Redis's remaining TTL in the `Retry-After` header and user message, instead of always reporting the full configured window. The security limit and fail-closed behavior are unchanged; rate-limit tests pass 8/8 and the full backend suite remains 286/286.
+- Deployed the rate-limit change to the Oracle VM through the guarded `APPROVED_MAINTENANCE` systemd rollout. Oracle readiness returned `status=ready` with database, migrations, Redis and resume storage all `ok`; live Admin login with the current credentials returned HTTP 200.
+- Re-ran hosted continuity after the API rollout: internal and careers shells 200, retired legacy routes 410, protected Oracle search 401 without a token and all approved DNS origins resolved correctly.
 
