@@ -116,7 +116,7 @@ function ExecutiveDashboard({ profile, roles, candidates }: Props) {
   }
   if (error)
     return (
-      <div className="glass-panel p-8 text-center text-sm text-brand-700">
+      <div className="glass-panel p-8 text-center text-sm text-brand-700" role="alert">
         {error}
       </div>
     );
@@ -417,7 +417,7 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
     );
   if (error && !team.length && !teamTasks.length)
     return (
-      <div className="glass-panel p-8 text-center text-sm text-brand-700">
+      <div className="glass-panel p-8 text-center text-sm text-brand-700" role="alert">
         {error}
       </div>
     );

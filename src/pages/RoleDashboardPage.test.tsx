@@ -32,7 +32,7 @@ describe('RoleDashboardPage', () => {
 
     render(<RoleDashboardPage {...baseProps} profile={{ id: 'lead-1', username: 'lead', full_name: 'Lead', role: 'hr_lead' }} />);
 
-    expect(await screen.findByText('Team API unavailable')).toBeInTheDocument();
+    expect(await screen.findByRole('alert')).toHaveTextContent('Team API unavailable');
   });
 
   it('shows an actionable error when the HR Executive command centre cannot load', async () => {
@@ -40,7 +40,7 @@ describe('RoleDashboardPage', () => {
 
     render(<RoleDashboardPage {...baseProps} profile={{ id: 'exec-1', username: 'exec', full_name: 'Executive', role: 'hr_executive' }} />);
 
-    expect(await screen.findByText('Command centre unavailable')).toBeInTheDocument();
+    expect(await screen.findByRole('alert')).toHaveTextContent('Command centre unavailable');
   });
 
   it('lets an HR Executive complete a command-centre task', async () => {

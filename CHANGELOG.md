@@ -906,4 +906,5 @@
 - Vercel production deployment is now aligned with the verified source; live-bundle hash verification passed on `truhyre.theclosinggap.net`.
 - Command Centre initial-load failures now expose a proper accessible alert; regression coverage added.
 - Verification after the fix: frontend suite 27 files/159 tests and production build passed.
+- Role-specific dashboard early-load failures now expose accessible alerts for both HR Executive and HR Lead branches; focused tests 5/5 passed.
 
