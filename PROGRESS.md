@@ -2066,4 +2066,5 @@ Last verified in this session:
 - Added backend coverage for case-insensitive username creation (` ADMIN ` versus existing `admin`); the focused username tests passed 3/3 and the full backend suite now passes 286 tests with the same existing deprecation warning.
 - Production dependency audit passed: `npm audit --omit=dev` reports zero advisories, and `pip-audit` reports no known vulnerabilities for `backend/requirements.txt`. No dependency or lockfile changes were needed.
 - Expanded the read-safe live mutation verifier with duplicate-username creation, missing-user deletion and self-delete safeguards. Live result: 87/87 assertions passed (29 checks each for Admin, HR Lead and HR Executive); no production records were created or changed.
+- Improved dashboard chart readability by adding visible monthly totals for Roles, Candidates and Filled alongside the existing line-point, pie and bar labels. Dashboard chart coverage passed, and the full frontend suite remains 29 files/182 tests.
 

@@ -89,3 +89,4 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Extend and run the live mutation-boundary verifier for user-management safeguards: 87/87 safe assertions passed with no production mutations.
 - [DONE] Re-run the read-only Oracle backup freshness gate: checksum, PostgreSQL dump readability, resume-archive safety and 36-hour freshness all passed; off-host replication remains intentionally open.
 - [DONE] Run production dependency security audits: JavaScript production dependencies and Python backend requirements both report no known vulnerabilities.
+- [DONE] Ensure dashboard charts expose numeric context: monthly activity now has a visible totals summary in addition to chart labels; chart regression and full frontend suite pass.

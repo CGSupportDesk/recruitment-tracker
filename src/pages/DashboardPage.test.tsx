@@ -58,12 +58,15 @@ describe('DashboardPage charts', () => {
     expect(screen.getByLabelText('Open: 1')).toBeInTheDocument();
     expect(screen.getByLabelText('In Progress: 0')).toBeInTheDocument();
     expect(screen.getByLabelText('On Hold: 0')).toBeInTheDocument();
-    expect(screen.getByLabelText('Filled: 0')).toBeInTheDocument();
+    expect(screen.getAllByLabelText('Filled: 0')).toHaveLength(2);
     expect(screen.getByLabelText('Closed: 0')).toBeInTheDocument();
     expect(screen.getByLabelText('Cancelled: 0')).toBeInTheDocument();
     expect(screen.getByLabelText('Fresh: 1')).toBeInTheDocument();
     expect(screen.getByLabelText('Monitor: 0')).toBeInTheDocument();
     expect(screen.getByLabelText('Attention: 0')).toBeInTheDocument();
     expect(screen.getByLabelText('Critical: 0')).toBeInTheDocument();
+    expect(screen.getByLabelText('Roles: 1')).toBeInTheDocument();
+    expect(screen.getByLabelText('Candidates: 1')).toBeInTheDocument();
+    expect(screen.getAllByLabelText('Filled: 0')).toHaveLength(2);
   });
 });

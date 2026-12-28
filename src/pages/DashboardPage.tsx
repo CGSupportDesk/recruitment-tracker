@@ -103,6 +103,11 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
       }, new Map<string, { month: string; roles: number; candidates: number; filled: number }>())
       .values(),
   ).slice(-6);
+  const monthlyTotals = [
+    { name: 'Roles', value: monthly.reduce((total, item) => total + item.roles, 0) },
+    { name: 'Candidates', value: monthly.reduce((total, item) => total + item.candidates, 0) },
+    { name: 'Filled', value: monthly.reduce((total, item) => total + item.filled, 0) },
+  ];
 
   const oldestActive = [...activeRoles].sort((a, b) => roleAging(b) - roleAging(a)).slice(0, 5);
   const recentCandidates = candidates.slice(0, 5);
@@ -172,6 +177,7 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
               </LineChart>
             </ResponsiveContainer> : <ChartEmptyState message="No monthly activity yet" />}
           </div>
+          <ChartValueSummary items={monthlyTotals} />
         </div>
 
         <div className="glass-panel p-5">
