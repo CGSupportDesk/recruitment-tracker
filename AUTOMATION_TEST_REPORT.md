@@ -4,4 +4,4 @@ Latest frontend regression: **33 test files, 228 tests passed** after the button
 
 Dependency hygiene: `npm audit --audit-level=high` found 0 vulnerabilities and `pip-audit -r backend/requirements-dev.txt` reported no known vulnerabilities.
 
-Current hosted continuity preflight passed: internal shell 200, careers shell 200, retired compatibility endpoints 410, protected Oracle candidate search 401, Oracle health/readiness 200, 27 public career roles, and CORS 200 for both approved origins. Authenticated browser-matrix smoke is not rerun in this shell because the three QA password environment variables are absent.
+Current hosted continuity preflight passed: internal shell 200, careers shell 200, retired compatibility endpoints 410, protected Oracle candidate search 401, Oracle health/readiness 200, 27 public career roles, and CORS 200 for both approved origins. Authenticated live browser smoke then passed on Chrome, Firefox and WebKit: 11 internal routes, 3 mobile routes, 2 role checks, Careers loaded, and zero console/page errors.

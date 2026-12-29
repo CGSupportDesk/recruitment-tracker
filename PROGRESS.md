@@ -7,6 +7,7 @@
 - ESLint, production build and documentation artifact check also passed.
 - Current security hygiene passed: npm audit found 0 vulnerabilities, pip-audit reported no known vulnerabilities, and the tracked-secret scan passed across 271 files.
 - Live hosted continuity preflight passed: internal/careers shells 200, retired Vercel boundaries 410, protected Oracle search 401, Oracle health/readiness 200, 27 career roles, and both approved CORS origins.
+- Authenticated live UI smoke passed on Chrome, Firefox and WebKit: 11 internal routes, 3 mobile routes, 2 role checks, Careers loaded, and zero console/page errors.
 
 ## 2026-12-30 — Enterprise audit foundation and brand assets
 

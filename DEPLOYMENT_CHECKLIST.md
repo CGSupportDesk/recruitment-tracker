@@ -10,4 +10,4 @@
 - [ ] Confirm Oracle private storage capacity >= 50GB.
 - [ ] Execute and evidence backup restoration.
 - [ ] Complete release-candidate browser/accessibility/performance matrix.
-- [ ] Run authenticated browser matrix after `TRUHYRE_QA_*_PASSWORD` variables are provided to the QA shell.
+- [x] Run authenticated browser matrix on Chrome, Firefox and WebKit with isolated QA credentials.
