@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Oracle runtime log recheck
+
+- Oracle API, worker, Caddy and backup timer services are active.
+- Error-level journal checks for the API and worker over the previous two hours returned no entries.
+
 ## 2026-12-29 — dependency security recheck
 
 - JavaScript production dependencies: `npm audit --omit=dev --audit-level=high` found 0 vulnerabilities.
