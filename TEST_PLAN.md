@@ -2,8 +2,8 @@
 
 ## Current release verification — 29 December 2026
 
-- Frontend regression: 32 test files / 203 tests passed, including Roles workflow coverage, role-specific navigation and shared status/aging badge behavior.
-- Backend regression: 306 tests passed with one existing `pytest-asyncio` deprecation warning.
+- Frontend regression: 32 test files / 210 tests passed, including Roles workflow coverage, role-specific navigation and shared status/aging badge behavior.
+- Backend regression: 323 tests passed with one existing `pytest-asyncio` deprecation warning.
 - ESLint, TypeScript/Vite production build, brand consistency and tracked-secret scans passed.
 - Live runtime checks passed: internal portal, careers portal, Oracle `/health` and Oracle `/ready` returned HTTP 200; readiness reported database, migrations, Redis and resume storage `ok`.
 - GitHub `truhyre-ci` run 871 and the hosted smoke run for commit `98d07b3` completed successfully.
@@ -36,7 +36,7 @@ The entries below are historical verification snapshots retained for traceabilit
 
 Run `infra/verify-role-isolation.ps1` with `TRUHYRE_QA_ADMIN_PASSWORD`, `TRUHYRE_QA_LEAD_PASSWORD` and `TRUHYRE_QA_EXECUTIVE_PASSWORD` supplied through the environment. The script checks authentication, admin-only surfaces, operational records, team command-centre/report boundaries and scoped presence visibility for all three roles without storing credentials in the repository.
 
-Latest live recheck: all 60 Admin, HR Lead and HR Executive assertions passed against Oracle across 20 endpoint checks per role.
+Latest live recheck: all 57 Admin, HR Lead and HR Executive assertions passed against Oracle across 19 endpoint checks per role.
 
 Hosted continuity recheck also passed with Oracle enabled: DNS, portal shells, retired legacy boundaries, protected search, provider/readiness, public career roles and CORS all returned their expected results.
 
