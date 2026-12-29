@@ -13,6 +13,7 @@
 - Documentation, named-landmark, brand-consistency, tracked-secret and initial-bundle checks all passed.
 - Infrastructure safety checks passed: Python bytecode compilation, backup-failure cleanup, resume-volume migration/capacity guards, restore-rehearsal safety and OCI backup-uploader safety.
 - The new `npm run check:release` aggregate gate passed all 15 checks in 136.6 seconds, providing a repeatable local release-candidate command.
+- Strengthened the live UI verifier with document-language and visible heading-hierarchy checks; `node --check`, ESLint and the documentation gate pass after correcting the browser-context `window` global declaration.
 - Local `pip-audit` is now installed and callable; its isolated pinned-requirements scan completed with no known vulnerabilities. The dependency-resolution path remains CI-owned for repeatable verification.
 - The authenticated Oracle console was not open in the available Chrome windows, so OCI quota/home-region capacity was not re-verified in this pass. No OCI resource was created, resized, deleted or otherwise changed.
 
