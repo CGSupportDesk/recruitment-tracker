@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Normalized button semantics across core workflows so standalone actions cannot accidentally submit a surrounding form, while login and public application actions explicitly remain `type="submit"`; frontend regression, lint and build pass.
+- Re-ran dependency and secret hygiene: npm audit found 0 vulnerabilities, Python pip-audit reported no known vulnerabilities, and tracked-secret scanning passed across 271 tracked files.
 - Added an enterprise audit and QA documentation set covering application inventory, design system, brand guidelines, test strategy/cases, traceability, defect register, security, performance, accessibility, browser/device compatibility, deployment and production readiness.
 - Added original truhyre SVG logo variants, favicon/manifest wiring and replaced the sidebar placeholder mark with the branded logo asset; local runtime asset checks return HTTP 200.
 - Validated the change with production build, ESLint, brand consistency, tracked-secret scan and 33 frontend test files / 228 passing tests.
