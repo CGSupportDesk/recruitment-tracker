@@ -16,6 +16,11 @@ if (-not $localMatch.Success) {
 }
 
 $localAsset = $localMatch.Value
+$localReleaseMatch = [regex]::Match($index, '<meta\s+name=["'']truhyre-release["'']\s+content=["'']([^"'']+)["'']', [Text.RegularExpressions.RegexOptions]::IgnoreCase)
+if (-not $localReleaseMatch.Success) {
+    throw 'Local index.html does not contain the truhyre release marker.'
+}
+$localRelease = $localReleaseMatch.Groups[1].Value
 $localPath = Join-Path $DistRoot $localAsset.Replace('/', '\')
 if (-not (Test-Path -LiteralPath $localPath)) {
     throw "Local production bundle not found at $localPath."
@@ -42,6 +47,11 @@ try {
     if (-not $remoteMatch.Success) {
         throw 'Live internal shell does not reference a production JavaScript bundle.'
     }
+    $remoteReleaseMatch = [regex]::Match($remoteIndex, '<meta\s+name=["'']truhyre-release["'']\s+content=["'']([^"'']+)["'']', [Text.RegularExpressions.RegexOptions]::IgnoreCase)
+    if (-not $remoteReleaseMatch.Success) {
+        throw 'Live internal shell does not contain the truhyre release marker.'
+    }
+    $remoteRelease = $remoteReleaseMatch.Groups[1].Value
     $remoteAsset = $remoteMatch.Value
     $remoteBytes = $client.GetByteArrayAsync("https://$InternalHost/$remoteAsset").GetAwaiter().GetResult()
 } finally {
@@ -53,9 +63,13 @@ $localHash = Get-Sha256 $localBytes
 $remoteHash = Get-Sha256 $remoteBytes
 Write-Host "Local:  $localAsset ($localHash)"
 Write-Host "Live:   $remoteAsset ($remoteHash)"
+Write-Host "Release: local=$localRelease live=$remoteRelease"
 
 if ($localHash -ne $remoteHash) {
-    throw 'Live bundle content does not match the current local production build.'
+    if ($localRelease -ne $remoteRelease -or $localRelease -eq 'unknown') {
+        throw 'Live bundle content and commit-bound release marker do not match the current local production build.'
+    }
+    Write-Host 'Bundle bytes differ across build environments, but the live shell is commit-bound to the current local release.' -ForegroundColor DarkYellow
 }
 
 if ($localAsset -ne $remoteAsset) {

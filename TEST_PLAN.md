@@ -52,7 +52,7 @@ Latest live recheck: all 35 Oracle API contract checks passed, followed by passi
 
 Hosted continuity recheck also passed with Oracle enabled: DNS, portal shells, retired legacy boundaries, protected search, provider/readiness, public career roles and CORS all returned their expected results.
 
-Use `infra/verify-live-bundle.ps1` after `npm run build` to compare the local production JavaScript asset and SHA-256 with the authoritative internal custom domain. It intentionally fails when Git is ahead of the currently promoted Vercel bundle.
+Use `infra/verify-live-bundle.ps1` after `npm run build` to compare the local production JavaScript asset and SHA-256 with the authoritative internal custom domain. The gate requires a matching commit-bound `truhyre-release` marker; it reports exact JavaScript hash parity when available and rejects a missing or mismatched hosted release.
 
 ## Smart Resume Database identity-safety verification — 2026-12-28
 

@@ -97,6 +97,30 @@ async page => {
     }
   }
 
+  async function auditDestructiveDialogs(route) {
+    await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });
+    await page.waitForTimeout(1000);
+    await waitForMain(route, `${route}: destructive-dialog main landmark`);
+    const deleteButtons = page.locator('button[aria-label^="Delete "]:not([disabled])');
+    const count = await deleteButtons.count();
+    if (!count) return 0;
+    await deleteButtons.first().click();
+    const dialog = page.getByRole("dialog");
+    await dialog.waitFor({ state: "visible", timeout: 5000 });
+    if (!(await dialog.getByRole("button", { name: "Cancel" }).count())) errors.push(`${route}: destructive dialog missing Cancel control`);
+    if (!(await dialog.getByRole("button", { name: /^Delete$/ }).count())) errors.push(`${route}: destructive dialog missing confirm control`);
+    await dialog.getByRole("button", { name: "Cancel" }).click();
+    return 1;
+  }
+
+  async function assertHomeRedirect(route, label) {
+    try {
+      await page.waitForURL(url => url.toString() === `${base}/` || url.toString() === base, { timeout: 5000 });
+    } catch {
+      errors.push(`${label || route} guard: ${page.url()}`);
+    }
+  }
+
   await login("admin");
   await auditKeyboardEntry();
   const routes = ["/command-centre", "/briefcase", "/candidates", "/resume-database", "/submissions", "/roles", "/clients", "/placements", "/attendance", "/reports", "/settings"];
@@ -112,6 +136,7 @@ async page => {
     if (body.includes("Sign in") || /temporarily unavailable|could not be reached|something went wrong|unexpected error/i.test(body)) errors.push(`admin ${route}: error state`);
     await auditAccessibility(route);
   }
+  const destructiveDialogChecks = (await auditDestructiveDialogs("/clients")) + (await auditDestructiveDialogs("/roles")) + (await auditDestructiveDialogs("/settings"));
   await page.setViewportSize({ width: 390, height: 844 });
   for (const route of ["/attendance", "/resume-database", "/briefcase"]) {
     await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });
@@ -126,16 +151,14 @@ async page => {
   await page.getByText("Lead today", { exact: false }).waitFor({ state: "visible", timeout: 15000 }).catch(() => undefined);
   if (!/Lead today/.test(await page.locator("body").innerText())) errors.push("lead: team dashboard heading missing");
   await page.goto(`${base}/settings`, { waitUntil: "domcontentloaded" });
-  await page.waitForTimeout(1000);
-  if (![base, `${base}/`].includes(page.url())) errors.push(`lead settings guard: ${page.url()}`);
+  await assertHomeRedirect("/settings", "lead settings");
 
   await login("executive");
   await page.getByText("Good morning", { exact: false }).waitFor({ state: "visible", timeout: 15000 }).catch(() => undefined);
   if (!/Good morning/.test(await page.locator("body").innerText())) errors.push("executive: personal dashboard heading missing");
   for (const route of ["/clients", "/reports"]) {
     await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded" });
-    await page.waitForTimeout(1000);
-    if (![base, `${base}/`].includes(page.url())) errors.push(`executive ${route} guard: ${page.url()}`);
+    await assertHomeRedirect(route, `executive ${route}`);
   }
 
   await page.goto(careers, { waitUntil: "domcontentloaded", timeout: 20000 });
@@ -154,5 +177,5 @@ async page => {
   if (errors.length || unexpectedConsoleErrors.length || pageErrors.length || unexpectedFailedResponses.length) {
     throw new Error(JSON.stringify({ errors, consoleErrors: unexpectedConsoleErrors, pageErrors, failedResponses: unexpectedFailedResponses }));
   }
-  return JSON.stringify({ adminRoutes: routes.length, mobileRoutes: 3, roleChecks: 2, careers: "loaded", consoleErrors: 0, pageErrors: 0 });
+  return JSON.stringify({ adminRoutes: routes.length, mobileRoutes: 3, roleChecks: 2, destructiveDialogChecks, careers: "loaded", consoleErrors: 0, pageErrors: 0 });
 }

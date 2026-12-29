@@ -3569,3 +3569,10 @@ Last verified in this session:
 - Added the initial-bundle budget check to the frontend CI job after the production build.
 - Added a conditional authenticated hosted-UI smoke step to the hosted workflow; it runs when the three QA password secrets are configured and skips without failure when they are absent.
 - GitHub hosted-smoke run `52604149880` and CI run `52604149916` for commit `dae8ff7` both completed successfully.
+
+## 2026-12-30 — Destructive dialog and release-bound verification
+
+- Replaced native deletion confirmations in Clients, Roles and Admin Settings with the accessible branded `ConfirmDialog`; it traps focus through the shared modal, exposes Cancel/confirm controls and preserves recoverable API errors.
+- Focused dialog and workflow tests passed 34 tests; the full frontend regression passed 34 files / 231 tests. Build, lint, bundle, brand, docs and tracked-secret gates passed.
+- Extended the live UI verifier to exercise all three available destructive-dialog flows and to wait for role redirects deterministically. The hosted Chrome run passed 11 routes, 3 mobile checks, 2 role guards, 3 destructive-dialog checks and Careers with zero console/page errors.
+- Added a commit-bound `truhyre-release` HTML marker to make hosted release verification robust to harmless Vercel/local byte-level bundler differences. The marker gate will become authoritative after the next deployment.

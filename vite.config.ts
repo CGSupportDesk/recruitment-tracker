@@ -1,8 +1,24 @@
 import { defineConfig } from 'vite';
+import { execFileSync } from 'node:child_process';
 import react from '@vitejs/plugin-react';
 
+function releaseSha() {
+  const vercelSha = process.env.VERCEL_GIT_COMMIT_SHA?.trim();
+  if (vercelSha) return vercelSha;
+  try {
+    return execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  } catch {
+    return 'unknown';
+  }
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), {
+    name: 'truhyre-release-marker',
+    transformIndexHtml(html) {
+      return html.replace('%TRUHYRE_RELEASE_SHA%', releaseSha());
+    },
+  }],
   build: {
     modulePreload: {
       // Modern browsers support modulepreload natively. The injected fallback
