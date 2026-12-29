@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-30 — Current hosted release evidence
+
+- Internal Vercel release `262ea1e` remains live and verified.
+- Republished the Hostinger Careers portal from the same release archive; Hostinger extracted 38 files into `/public_html/careers`.
+- Verified `https://careers.theclosinggap.net/` returns HTTP 200 and serves `assets/index-Cs5ZToVq.js` byte-for-byte equal to the local build (53,865 bytes; matching SHA-256). The served bundle contains the `careers-heading` landmark.
+
 ## 2026-12-30 — Route-change focus management
 
 - Added the CI-enforced `check:landmarks` static gate; it passes for all 6 application `main` landmarks and guards future accessible-name regressions.

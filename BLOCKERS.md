@@ -1,5 +1,11 @@
 # truhyre Blockers
 
+## Current release evidence — 30 Dec 2026
+
+- Internal Vercel production alias is serving release `262ea1e` and hosted continuity is passing.
+- Hostinger Careers was republished from the same verified `dist/` output. The served `assets/index-Cs5ZToVq.js` is byte-for-byte identical to the local release asset and includes the named `careers-heading` landmark.
+- No production data, DNS, corporate root site or paid cloud resource was changed during this publication.
+
 ## Active blockers
 
 ### B-017 — Oracle private resume volume is below the 50 GB requirement
