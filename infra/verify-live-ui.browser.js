@@ -33,6 +33,32 @@ async page => {
     }
   }
 
+  async function auditAccessibility(route) {
+    const audit = await page.evaluate(() => {
+      const accessibleName = (element) => {
+        const labelledBy = (element.getAttribute("aria-labelledby") || "")
+          .split(/\s+/)
+          .filter(Boolean)
+          .map(id => document.getElementById(id)?.textContent || "")
+          .join(" ");
+        const labels = Array.from(element.labels || []).map(label => label.textContent || "").join(" ");
+        return [element.getAttribute("aria-label"), labelledBy, element.getAttribute("title"), element.getAttribute("placeholder"), labels, element.textContent]
+          .filter(Boolean)
+          .join(" ")
+          .trim();
+      };
+      const controls = Array.from(document.querySelectorAll("button,a,input,textarea,select,[role=button]"));
+      return {
+        mainCount: document.querySelectorAll("main").length,
+        unnamedControls: controls.filter(element => !accessibleName(element)).map(element => element.tagName.toLowerCase()),
+        missingImageAlt: Array.from(document.images).filter(image => !image.hasAttribute("alt")).length,
+      };
+    });
+    if (audit.mainCount !== 1) errors.push(`${route}: expected one main landmark, found ${audit.mainCount}`);
+    if (audit.unnamedControls.length) errors.push(`${route}: unnamed controls (${audit.unnamedControls.join(", ")})`);
+    if (audit.missingImageAlt) errors.push(`${route}: ${audit.missingImageAlt} images missing alt text`);
+  }
+
   await login("admin");
   const routes = ["/command-centre", "/briefcase", "/candidates", "/resume-database", "/submissions", "/roles", "/clients", "/placements", "/attendance", "/reports", "/settings"];
   for (const route of routes) {
@@ -44,6 +70,7 @@ async page => {
     const body = await page.locator("body").innerText();
     if (!response || response.status() !== 200) errors.push(`admin ${route}: HTTP ${response ? response.status() : "no response"}`);
     if (body.includes("Sign in") || /temporarily unavailable|could not be reached|something went wrong|unexpected error/i.test(body)) errors.push(`admin ${route}: error state`);
+    await auditAccessibility(route);
   }
   await page.setViewportSize({ width: 390, height: 844 });
   for (const route of ["/attendance", "/resume-database", "/briefcase"]) {

@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Live accessibility smoke coverage
+
+- The cross-browser live verifier now checks one `main` landmark per internal route, accessible names for buttons/links/form controls and `alt` attributes on images.
+- Chrome, Firefox and WebKit passed the expanded checks across 11 Admin routes, 3 mobile layouts, 2 role guards and Careers with zero console/page errors. No production data was changed.
+
 ## 2026-12-29 — Cross-browser live smoke hardening
 
 - Extended `infra/verify-live-ui.ps1` to select Chrome, Firefox, WebKit or Edge explicitly, while preserving the Chrome default.
