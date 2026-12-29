@@ -14,3 +14,5 @@ Live deployment parity was subsequently verified: the hosted entry is 52,954 byt
 ## 2026-12-30 — Document-processing route split
 
 Moved `pdfjs-dist` out of the shared vendor chunk into a Resume Database route chunk. The production build now reports a 376KB shared vendor chunk and a 443KB PDF chunk, with the initial entry still 53.9KB. The bundle gate now asserts that PDF, document-conversion and chart chunks are not module-preloaded on the unauthenticated entry path; build, bundle and lint checks passed.
+
+PDF.js is now dynamically imported only when an HR user opens a preview, rather than when the Resume Database route is loaded. The focused Resume Database regression passed 20/20, including the deferred-load assertion and authenticated preview contract.

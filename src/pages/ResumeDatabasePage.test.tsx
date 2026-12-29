@@ -72,6 +72,19 @@ describe('ResumeDatabasePage HR review workflow', () => {
     expect(api.searchOracleCandidates).toHaveBeenCalledWith({ query: '', skill: '', min_experience: '', page: 1, page_size: 10 });
   });
 
+  it('defers PDF.js loading until a preview is opened', async () => {
+    api.searchOracleCandidates.mockResolvedValue({ items: [candidate()], total: 1, page: 1, page_size: 10 });
+    const pdfjs = await import('pdfjs-dist');
+
+    render(<ResumeDatabasePage />);
+    expect(await screen.findByText('Asha Rao')).toBeInTheDocument();
+    expect(pdfjs.getDocument).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Preview PDF for Asha Rao' }));
+    expect(await screen.findByRole('dialog', { name: 'Resume preview' })).toBeInTheDocument();
+    expect(pdfjs.getDocument).toHaveBeenCalledTimes(1);
+  });
+
   it('filters the database to profiles that need HR review', async () => {
     api.searchOracleCandidates.mockResolvedValue({ items: [], total: 0, page: 1, page_size: 10 });
 

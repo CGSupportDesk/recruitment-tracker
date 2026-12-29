@@ -8,7 +8,7 @@
 
 ## 2026-12-30 — Autonomous release-gate recheck
 
-- Frontend regression passed: 35 test files / 236 tests.
+- Frontend regression passed: 35 test files / 237 tests.
 - Backend regression passed: 325 tests; one existing `pytest-asyncio` deprecation warning remains.
 - Documentation, named-landmark, brand-consistency, tracked-secret and initial-bundle checks all passed.
 - Infrastructure safety checks passed: Python bytecode compilation, backup-failure cleanup, resume-volume migration/capacity guards, restore-rehearsal safety and OCI backup-uploader safety.

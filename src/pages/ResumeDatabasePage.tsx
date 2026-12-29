@@ -1,17 +1,14 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { ChevronLeft, ChevronRight, Download, Edit3, FileSearch, RefreshCw, Save, Search, Upload, X } from 'lucide-react';
-import * as pdfjsLib from 'pdfjs-dist';
-import pdfWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+import type { PDFDocumentProxy } from 'pdfjs-dist';
 import { fetchOracleRoles, fetchResumePreview, getResumePreviewUrl, getStoredToken, notifySessionExpired, reprocessOracleReviewBatch, retryOracleResume, searchOracleCandidates, updateOracleCandidate, uploadOracleResumes, usesOracleApi, type AuthProfile, type OracleCandidateProfile } from '../lib/apiClient';
 import { useDialogKeyboard } from '../lib/useDialogKeyboard';
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
 
 function PdfPreview({ resumeId, filename, onClose }: { resumeId: string; filename: string; onClose: () => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const [pdf, setPdf] = useState<pdfjsLib.PDFDocumentProxy | null>(null);
+  const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null);
   const [page, setPage] = useState(1);
   const [error, setError] = useState<string | null>(null);
   const [resumeBlob, setResumeBlob] = useState<Blob | null>(null);
@@ -21,10 +18,13 @@ function PdfPreview({ resumeId, filename, onClose }: { resumeId: string; filenam
 
   useEffect(() => {
     let cancelled = false;
-    let loadingTask: ReturnType<typeof pdfjsLib.getDocument> | null = null;
+    let loadingTask: ReturnType<(typeof import('pdfjs-dist'))['getDocument']> | null = null;
     setPdf(null); setPage(1); setError(null); setResumeBlob(null);
     let objectUrl: string | null = null;
     async function loadDocument() {
+      const pdfjsLib = await import('pdfjs-dist');
+      const { default: pdfWorker } = await import('pdfjs-dist/build/pdf.worker.min.mjs?url');
+      pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
       if (usesOracleApi) {
         const token = getStoredToken();
         loadingTask = pdfjsLib.getDocument({

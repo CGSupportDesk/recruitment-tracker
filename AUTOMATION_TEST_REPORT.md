@@ -1,8 +1,8 @@
 # Automation Test Report
 
-Latest frontend regression: **35 test files, 236 tests passed** after adding route-change focus management, accessible notification/chat overlay semantics, stable modal focus behavior and CSV formula-injection protection. The current backend regression run also passed **325 tests** with one existing pytest-asyncio deprecation warning. Production TypeScript build, ESLint, brand consistency, tracked-secret scan, documentation artifact gate and initial bundle budget passed. Brand raster dimensions were verified at 16, 32, 48, 192 and 512px. Live Oracle API contracts, role isolation, ranked resume search and protected range preview were previously verified. No new claim is made here for tests not rerun in this execution pass.
+Latest frontend regression: **35 test files, 237 tests passed** after adding route-change focus management, accessible notification/chat overlay semantics, stable modal focus behavior, CSV formula-injection protection and deferred PDF.js loading. The current backend regression run also passed **325 tests** with one existing pytest-asyncio deprecation warning. Production TypeScript build, ESLint, brand consistency, tracked-secret scan, documentation artifact gate and initial bundle budget passed. Brand raster dimensions were verified at 16, 32, 48, 192 and 512px. Live Oracle API contracts, role isolation, ranked resume search and protected range preview were previously verified. No new claim is made here for tests not rerun in this execution pass.
 
-The 30 Dec 2026 autonomous release-gate recheck reproduced the 35-file / 236-test frontend result, the 325-test backend result, and passing documentation, landmark, brand, secret and bundle checks. The existing pytest-asyncio deprecation warning is non-blocking. OCI quota/home-region capacity was not claimed as re-verified because the authenticated Oracle Console was not open in the available browser session.
+The 30 Dec 2026 autonomous release-gate recheck reproduced the 35-file / 237-test frontend result, the 325-test backend result, and passing documentation, landmark, brand, secret and bundle checks. The existing pytest-asyncio deprecation warning is non-blocking. OCI quota/home-region capacity was not claimed as re-verified because the authenticated Oracle Console was not open in the available browser session.
 
 The same pass also ran Python bytecode compilation plus the repository's backup-failure cleanup, resume-volume migration/capacity guard, restore-rehearsal safety and OCI backup-uploader safety scripts; all passed.
 
@@ -11,6 +11,8 @@ Added `npm run check:release`, a fixed-order fail-fast runner for the local rele
 Hosted recheck after this evidence-only commit passed continuity, but the live alias remains on `abf9269`. Vercel rejected the new documentation-only build through the free-plan build-rate limit; the current hosted application was not changed.
 
 Local dependency-audit follow-up: `python -m pip_audit --version` is available at version 2.10.1, and the isolated pinned-requirements scan (`--no-deps --disable-pip`) completed with **No known vulnerabilities found** for `backend/requirements-dev.txt`. The dependency-resolution path was not used for this local result; GitHub CI remains configured to run the full `pip-audit` command.
+
+The Resume Database performance refinement passed its focused regression at **20/20**: the PDF engine is not invoked on route load and is invoked only after the user opens a PDF preview. Production build, lint and entry-bundle checks also passed.
 
 Dependency hygiene: `npm audit --audit-level=high` found 0 vulnerabilities and `pip-audit -r backend/requirements-dev.txt` reported no known vulnerabilities.
 
