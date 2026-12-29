@@ -21,6 +21,14 @@ It applies pending `backend/migrations/*.sql` files in numeric filename order an
 
 The database engine is initialized lazily on the first database-backed request, allowing `/health` and authentication/authorization checks to start independently while PostgreSQL connectivity is being established.
 
+Run the complete backend regression suite from either the repository root or this `backend` directory:
+
+```bash
+python -m pytest -q
+```
+
+The repository-level `pytest.ini` supplies the root import path so the command is not dependent on the caller's working directory.
+
 ## Resume processing
 
 `POST /api/v1/resumes` accepts PDF and DOCX uploads up to the configured size limit. The API stores the original file, fingerprints it with SHA-256, creates a queued candidate record, and sends a Celery job to Redis. The worker extracts text with PyMuPDF or python-docx, fills only fields it can identify, and marks the profile for HR review when extraction is uncertain.

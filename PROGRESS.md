@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Backend test invocation hardening
+
+- Added repository-level `pytest.ini` with the backend test path and root import path.
+- `python -m pytest -q` now passes 324 tests from both the repository root and `backend/`; the only output is the existing pytest-asyncio deprecation warning.
+
 ## 2026-12-29 — Live staff registry recheck
 
 - Admin login with the requested credential succeeded, and the live registry contains the four intended accounts with the expected roles: Admin, HR Executive and two HR Leads.
