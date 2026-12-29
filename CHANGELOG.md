@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran the authenticated Oracle API contract gate with all three current roles: 35 checks passed across health/readiness, profiles, recruitment data, search, applications, tasks, chat, notifications, command centre, attendance, reports and team operations.
 - Completed a focused code audit of assigned-record authorization across candidates, applications, roles, clients, submissions, placements, tasks and communication notes; each inspected HR Executive path applies the expected ownership/assignment predicate, with no new bypass found.
 - GitHub Actions completed successfully for the latest operational documentation push `9f0d5e8`; both `truhyre-ci` and `truhyre-hosted-smoke` are green.
 - Rechecked Oracle operations over SSH: `truhyre-api`, worker, Caddy and backup timer are active; `/ready` reports database, migrations, Redis and resume storage `ok`; backup verification passed checksums, PostgreSQL dump readability, resume-archive safety and the 36-hour freshness limit.
