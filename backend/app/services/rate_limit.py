@@ -39,9 +39,24 @@ async def _rate_limit(request: Request, key_prefix: str, limit: int, window_seco
 
 
 async def public_career_rate_limit(request: Request) -> None:
-    """Limit public career submissions per source address using the private Redis service."""
+    """Limit public Careers traffic without letting browsing consume intake quota.
+
+    The public role listing is requested repeatedly while candidates browse and
+    filter jobs. Keep that read traffic on a separate, higher budget so normal
+    browsing cannot block a later application or resume upload from the same
+    network. Writes retain the tighter intake budget.
+    """
     settings = get_settings()
-    await _rate_limit(request, 'public-careers', settings.public_career_rate_limit, settings.public_career_rate_window_seconds, 'Public applications are temporarily unavailable.', 'Too many applications from this source. Please try again later.')
+    is_read = getattr(request, 'method', 'POST').upper() == 'GET'
+    if is_read:
+        key_prefix = 'public-careers-read'
+        limit = max(settings.public_career_rate_limit * 12, settings.public_career_rate_limit)
+        quota_detail = 'Too many Careers page requests from this source. Please try again later.'
+    else:
+        key_prefix = 'public-careers'
+        limit = settings.public_career_rate_limit
+        quota_detail = 'Too many applications from this source. Please try again later.'
+    await _rate_limit(request, key_prefix, limit, settings.public_career_rate_window_seconds, 'Public applications are temporarily unavailable.', quota_detail)
 
 
 async def staff_login_rate_limit(request: Request) -> None:

@@ -15,8 +15,10 @@ class FakeRedis:
         self.expiry: int | None = None
         self.closed = False
         self.deleted_key: str | None = None
+        self.last_key: str | None = None
 
-    async def incr(self, _key: str) -> int:
+    async def incr(self, key: str) -> int:
+        self.last_key = key
         if self.error:
             raise self.error
         self.count += 1
@@ -49,6 +51,10 @@ class FakeRedis:
 
 class FakeRequest:
     client = SimpleNamespace(host='203.0.113.10')
+    method = 'POST'
+
+    def __init__(self, method: str = 'POST'):
+        self.method = method
 
 
 def test_public_career_rate_limit_allows_request_and_sets_window(monkeypatch):
@@ -104,6 +110,22 @@ def test_public_career_rate_limit_fails_closed_when_redis_is_unavailable(monkeyp
     else:
         raise AssertionError('Expected public career intake to fail closed')
 
+    assert redis.closed is True
+
+
+def test_public_career_listing_uses_a_separate_read_budget(monkeypatch):
+    redis = FakeRedis(count=2)
+    monkeypatch.setattr(rate_limit.Redis, 'from_url', lambda *_args, **_kwargs: redis)
+    monkeypatch.setattr(
+        rate_limit,
+        'get_settings',
+        lambda: SimpleNamespace(redis_url='redis://test', public_career_rate_limit=2, public_career_rate_window_seconds=300),
+    )
+
+    asyncio.run(rate_limit.public_career_rate_limit(FakeRequest('GET')))
+
+    assert redis.count == 3
+    assert redis.last_key == 'truhyre:public-careers-read:203.0.113.10'
     assert redis.closed is True
 
 

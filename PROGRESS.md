@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Public Careers rate-limit usability fix
+
+- Separated public Careers read and write rate-limit counters so normal job browsing/filtering cannot consume the tighter application/resume-upload quota.
+- Added regression coverage for the separate read budget; focused rate-limit/authorization tests pass 29/29 and the full backend suite passes 325/325.
+- The guarded Oracle rollout remains required before this backend change is claimed live.
+
 ## 2026-12-29 — Current-head release confirmation
 
 - The current pushed head `bbe8fed` passed the live Oracle contract gate with 35/35 checks across health, readiness and all three roles.

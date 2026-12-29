@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Separated public Careers browsing rate limits from application/resume-upload limits; focused tests pass 29/29 and the full backend suite passes 325/325. The change is ready for the guarded Oracle rollout.
 - Confirmed current head `bbe8fed`: live Oracle contract verification passed 35/35 and both GitHub release workflows completed successfully.
 - Re-ran the read-only Smart Resume completeness audit across 5,591 profiles; incomplete fields remain review-required and no missing resume facts are invented or changed.
 - Confirmed GitHub Actions `truhyre-ci` and `truhyre-hosted-smoke` completed successfully for commit `3386c91`.
