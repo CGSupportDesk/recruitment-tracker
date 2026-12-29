@@ -12,6 +12,7 @@
 - Production recheck reached 97/100/100/100 desktop Lighthouse scores; mobile samples were 82 before and 76/77 after removing the chart preload. The live login HTML no longer preloads charts, but mobile LCP remains an open optimization item.
 - Added an Oracle-only unauthenticated bootstrap fast path so the login form renders without waiting for `/ready`; full frontend regression is now 33 files / 229 tests, including a readiness-pending regression test.
 - Split the chart-heavy Admin dashboard import behind a nested lazy boundary so the chart vendor does not enter the initial login/role-dashboard graph; build and mobile Lighthouse will be rechecked after deployment.
+- Production smoke after the nested lazy deployment passed on Chrome: 11 internal routes, 3 mobile routes, 2 role checks, Careers loaded, zero console/page errors.
 
 ## 2026-12-30 — Enterprise audit foundation and brand assets
 
