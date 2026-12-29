@@ -78,6 +78,7 @@ describe('role-specific navigation', () => {
     );
 
     expect(screen.getByRole('link', { name: 'Skip to main content' })).toHaveAttribute('href', '#main-content');
+    expect(screen.getByRole('main', { name: 'Main content' })).toHaveAttribute('id', 'main-content');
     expect(document.getElementById('main-content')).toHaveAttribute('tabindex', '-1');
   });
 
