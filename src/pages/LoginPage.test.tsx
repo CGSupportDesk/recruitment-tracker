@@ -19,6 +19,8 @@ describe('LoginPage', () => {
     const onLogin = vi.fn();
     render(<LoginPage onLogin={onLogin} />);
 
+    expect(screen.getByRole('main', { name: 'truhyre' })).toBeInTheDocument();
+
     fireEvent.change(screen.getByLabelText('Username'), { target: { value: 'admin' } });
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'password' } });
     fireEvent.click(screen.getByRole('button', { name: /sign in/i }));

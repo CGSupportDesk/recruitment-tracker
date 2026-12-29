@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Named the public login page `main` landmark after a live browser check found it was present but unnamed; LoginPage, bootstrap and AppShell landmark coverage now pass in focused tests.
 - Expanded the requirements traceability matrix from 8 to 11 rows to explicitly cover accessibility, security and performance gates, while preserving honest partial and blocked statuses; documentation artifact check passes.
 - Named the loading, API-outage, setup-required and authenticated-shell `main` landmarks so screen-reader users can distinguish bootstrap and workspace content regions; focused landmark/AppShell tests (22) pass.
 - Added semantic `main` landmarks to loading, API-outage and setup-required screens so every bootstrap state has a consistent accessible page structure; focused tests, full frontend regression (35 files / 236 tests), lint and production build pass.

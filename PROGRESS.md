@@ -2,6 +2,7 @@
 
 ## 2026-12-30 — Route-change focus management
 
+- Live public-shell QA found and corrected an unnamed login `main` landmark; focused LoginPage/AppShell/bootstrap tests passed 25/25, with lint and production build green.
 - Expanded QA traceability from 8 to 11 meaningful requirement rows covering accessibility, security and performance; unresolved external evidence remains explicitly marked rather than treated as passed.
 - Named the primary `main` landmarks in the authenticated shell and all bootstrap states; focused accessibility/AppShell tests passed 22/22, with lint and production build green.
 - Added semantic `main` landmarks to loading, API-outage and setup-required bootstrap states; focused tests passed 11/11 and the full frontend regression passed 35 files / 236 tests.
