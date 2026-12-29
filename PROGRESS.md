@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Oracle mutation-routing audit
+
+- Audited the active frontend mutation entry points for clients, roles, applications, assignments, submissions, placements, tasks, attendance, chat, presence and user management.
+- Hosted routing resolves to `https://api.theclosinggap.net`, and the audited actions use the Oracle API contracts; no active page was found silently writing through the retired Vercel/Neon path.
+
 ## 2026-12-29 — Full regression and live parity recheck
 
 - The custom Vercel domain and Oracle readiness endpoint both returned HTTP 200; Oracle reported database, migrations, Redis and resume storage as healthy.
