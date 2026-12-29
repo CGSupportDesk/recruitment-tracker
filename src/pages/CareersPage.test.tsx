@@ -134,6 +134,7 @@ describe('CareersPage', () => {
     render(<CareersPage />);
 
     expect(await screen.findByText('Recruiter')).toBeInTheDocument();
+    expect(screen.getByRole('main', { name: 'truhyre' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Skip to application' })).toHaveAttribute('href', '#career-application');
     expect(document.getElementById('career-application')).toHaveAttribute('tabindex', '-1');
   });

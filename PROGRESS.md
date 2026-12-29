@@ -2,6 +2,7 @@
 
 ## 2026-12-30 — Route-change focus management
 
+- Live Careers-shell QA found and corrected an unnamed `main` landmark; focused Careers/Login/AppShell/bootstrap tests passed 35/35, with lint and production build green.
 - Live public-shell QA found and corrected an unnamed login `main` landmark; focused LoginPage/AppShell/bootstrap tests passed 25/25, with lint and production build green.
 - Expanded QA traceability from 8 to 11 meaningful requirement rows covering accessibility, security and performance; unresolved external evidence remains explicitly marked rather than treated as passed.
 - Named the primary `main` landmarks in the authenticated shell and all bootstrap states; focused accessibility/AppShell tests passed 22/22, with lint and production build green.

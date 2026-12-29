@@ -8,7 +8,7 @@ Shared recruitment data-load failures now use an assertive alert region, so assi
 
 The API bootstrap outage screen uses the same assertive alert semantics, covering the pre-authentication failure path as well as in-workspace data failures.
 
-The public login, loading, API-outage and setup-required bootstrap screens now each expose a single, programmatically named semantic `main` landmark, keeping the page structure predictable before authentication and when configuration is incomplete. The authenticated shell names its primary landmark as `Main content` for consistent screen-reader navigation.
+The public login, Careers, loading, API-outage and setup-required bootstrap screens now each expose a single, programmatically named semantic `main` landmark, keeping the page structure predictable before authentication and when configuration is incomplete. The authenticated shell names its primary landmark as `Main content` for consistent screen-reader navigation.
 
 The live Lighthouse baseline identified and the source fixed a missing login `<main>` landmark and one low-contrast login helper line. A live axe-core 4.14.1 scan of the deployed Vercel internal login and the Hostinger Careers portal found **0 WCAG 2 A/AA violations** after the current Careers build was republished. Full WCAG 2.2 AA conformance is **NOT CLAIMED** until zoom/text scaling, reduced-motion and screen-reader checks are executed across the route matrix.
 
