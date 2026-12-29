@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran the live mutation-boundary verifier with the current credentials: all 36 invalid/safeguard assertions passed for Admin, HR Lead and HR Executive, with no production records created, updated or deleted.
 - Tightened the API route-surface guard to require `staff_login_rate_limit` on staff login and `public_career_rate_limit` on both public careers endpoints, preventing future removal of the public abuse controls.
 - Added a backend route-surface regression test requiring every non-public `/api` endpoint to declare `require_hr` or `require_admin`; explicitly public health/career/login boundaries remain covered by their approved controls. Backend suite now passes 324 tests.
 - Re-ran the live role-isolation matrix with the current staff credentials: all 57 Admin, HR Lead and HR Executive authorization assertions passed, including Admin-only settings/audit/presence access, Lead team/report access and Executive restrictions.
