@@ -1,5 +1,13 @@
 # truhyre Progress
 
+## 2026-12-29 — current regression and Smart Resume pagination recheck
+
+- Re-ran the backend regression suite: `306 passed`, with only the existing `pytest-asyncio` deprecation warning.
+- Re-ran the frontend suite: 32 test files / `203 passed`; the ErrorBoundary failure-path console output is expected test logging.
+- Rechecked the live Oracle Smart Resume Database contract with an authenticated read-only request: the response contains candidate `items`, `page`, `page_size` and `has_more`; `total` is intentionally nullable for the fast-count path.
+- Confirmed the frontend handles the nullable total by showing a loaded-count indicator and using `has_more` for pagination. No null-count defect or production code change was warranted.
+- Repository state remains clean apart from the pre-existing untracked `output/` directory, which was not touched.
+
 ## 2026-12-29 — source/runtime parity recheck
 
 - Oracle checkout remains at deployed functional commit `c90c8a2`; the later Git commits through `0d07959` contain no backend, infrastructure or frontend source changes, only QA documentation. Production is therefore functionally synchronized with the latest code rollout.
