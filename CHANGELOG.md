@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- GitHub Actions completed successfully for the latest operational documentation push `9f0d5e8`; both `truhyre-ci` and `truhyre-hosted-smoke` are green.
 - Rechecked Oracle operations over SSH: `truhyre-api`, worker, Caddy and backup timer are active; `/ready` reports database, migrations, Redis and resume storage `ok`; backup verification passed checksums, PostgreSQL dump readability, resume-archive safety and the 36-hour freshness limit.
 - Re-ran the hosted Playwright smoke with the current credentials: 11 Admin routes, 3 mobile overflow routes, 2 role guards and public Careers loading passed with zero console/page errors.
 - Re-ran the live mutation-boundary verifier with the current credentials: all 36 invalid/safeguard assertions passed for Admin, HR Lead and HR Executive, with no production records created, updated or deleted.
