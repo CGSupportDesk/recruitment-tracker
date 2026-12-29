@@ -6,7 +6,7 @@
 - Backend regression: 324 tests passed with one existing `pytest-asyncio` deprecation warning.
 - ESLint, TypeScript/Vite production build, brand consistency and tracked-secret scans passed.
 - Live runtime checks passed: internal portal, careers portal, Oracle `/health` and Oracle `/ready` returned HTTP 200; readiness reported database, migrations, Redis and resume storage `ok`.
-- GitHub `truhyre-ci` and `truhyre-hosted-smoke` completed successfully for the current documentation release `faae838`.
+- GitHub `truhyre-ci#1081` and `truhyre-hosted-smoke#436` completed successfully for the current documentation release `4e92f33`.
 - No production data was mutated during this verification pass. The pre-existing untracked `output/` QA artifacts remain outside the release commit.
 - Populated HR Executive assignment coverage is verified for the application queue: assigned candidate, role and assignee context are returned while the SQL remains constrained to the executive's assignment.
 - HR Executive private PDF preview coverage is also verified for an assigned candidate, including the owner/assigned-application predicates and authenticated byte-range response.

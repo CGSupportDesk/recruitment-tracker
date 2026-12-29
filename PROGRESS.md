@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 2026-12-29 — QA baseline documentation verification
+
+- Documentation commit `4e92f33` passed CI `#1081` and hosted smoke `#436`; the synchronized 220-frontend-test / 324-backend-test baseline is verified.
+
 ## 2026-12-29 — Fresh live Chrome smoke
 
 - The current custom domains passed the read-only browser verifier: 11 Admin routes, 3 mobile routes, 2 role guards and Careers loaded with zero console/page errors.
