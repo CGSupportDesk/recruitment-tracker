@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Dependency security gate recheck
+
+- JavaScript production dependencies report 0 vulnerabilities with `npm audit --omit=dev --audit-level=moderate`.
+- Python backend requirements report no known vulnerabilities with `pip-audit`; the tracked-source scan found only documented placeholder/test connection strings, not credentials.
+
 ## 2026-12-29 — Added bulk upload failure identification
 
 - Smart Resume bulk uploads now identify up to five failed filenames in the status message, with an “and more” suffix for larger failure batches.

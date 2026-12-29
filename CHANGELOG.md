@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran production dependency security checks: JavaScript reports 0 vulnerabilities and Python requirements report no known vulnerabilities; no credentials were found in tracked source.
 - Smart Resume bulk-upload status now identifies failed filenames for partial-success recovery; full frontend QA now passes 33 files / 228 tests, lint and build pass.
 - Recorded the Careers retry source release and deployment boundary: source is tested and pushed, but Vercel's free-plan daily deployment quota currently prevents promotion; the visitor-facing change is not claimed live.
 - Added an in-page Careers role retry action for transient role-loading failures, with regression coverage proving recovery without losing page context; full frontend QA now passes 33 files / 227 tests.
