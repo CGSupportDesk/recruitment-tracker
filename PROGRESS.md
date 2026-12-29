@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Oracle backup freshness recheck
+
+- The live backup verifier passed: PostgreSQL `database.dump` and private `resumes.tar.gz` both validated, the backup timer is active, and the latest archive is within the 36-hour freshness limit.
+- Off-host replication remains intentionally unconfigured; the verified backup currently resides on the Oracle host.
+
 ## 2026-12-29 — local release gate recheck
 
 - Brand consistency passed across 66 source files, the tracked-secret scan passed across 226 tracked files, and the full frontend regression passed: 32 test files / 203 tests.
