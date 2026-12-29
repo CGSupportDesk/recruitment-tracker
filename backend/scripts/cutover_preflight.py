@@ -37,7 +37,7 @@ APPLY_CONFIRMATION = 'APPROVED_MAINTENANCE'
 
 def asyncpg_database_url(value: str) -> str:
     """Normalize SQLAlchemy's asyncpg URL form for direct asyncpg.connect()."""
-    return value.replace('postgresql+asyncpg://', 'postgresql://', 1)
+    return value.replace('postgresql+asyncpg://', 'postgresql://', 1).replace('postgres://', 'postgresql://', 1)
 
 
 def validate_database_url(value: str, label: str) -> None:

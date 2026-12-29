@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Hardened cutover connection parsing
+
+- Fixed the read-only Neon-to-Oracle cutover preflight to normalize both `postgresql+asyncpg://` and standard `postgres://` connection URLs before validation and `asyncpg` connection.
+- Added regression coverage; focused cutover/migration tests passed 19/19. The live parity run remains read-only and requires an available, unmasked legacy connection value.
+
 ## 2026-12-29 — Live Oracle authorization recheck
 
 - The live Oracle API contract verifier passed 35 checks across health, readiness and all three roles.

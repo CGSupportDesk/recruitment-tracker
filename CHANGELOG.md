@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed cutover preflight parsing for standard `postgres://` legacy database URLs and added regression coverage; focused cutover tests pass 19/19.
 - Re-ran live Oracle authorization QA: 35 API contract checks and all 57 role-isolation assertions passed for Admin, HR Lead and HR Executive with no production mutations.
 - Hardened the Oracle resume-volume migration helper with free-space checks and checksum verification; the source tree remains retained for rollback and both unmounted-target and insufficient-capacity safety regressions pass.
 - Stabilized the default frontend regression command with a 15-second Vitest test timeout; the full 32-file / 220-test suite now passes under parallel jsdom load, with lint and production build green.

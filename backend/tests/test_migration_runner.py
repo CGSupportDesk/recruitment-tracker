@@ -45,6 +45,7 @@ def test_role_client_integrity_migration_fails_fast_on_orphans():
 def test_cutover_preflight_accepts_sqlalchemy_asyncpg_urls():
     assert asyncpg_database_url('postgresql+asyncpg://user:pass@host/db') == 'postgresql://user:pass@host/db'
     assert asyncpg_database_url('postgresql://user:pass@host/db') == 'postgresql://user:pass@host/db'
+    assert asyncpg_database_url('postgres://user:pass@host/db') == 'postgresql://user:pass@host/db'
 
 
 def test_core_ownership_migration_checks_orphans_before_constraints():
