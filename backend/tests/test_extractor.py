@@ -137,6 +137,25 @@ def test_build_profile_extracts_common_alternate_section_labels():
     assert profile.certifications == 'AWS Certified Developer'
 
 
+def test_build_profile_extracts_explicit_profile_field_label_variants():
+    profile = build_profile(
+        'Jane Doe\n'
+        'Job Profile: Senior Talent Acquisition Specialist\n'
+        'Technical Expertise: Sourcing, ATS, Interviewing\n'
+        'Educational Qualification: MBA Human Resources\n'
+    )
+
+    assert profile.job_titles == 'Senior Talent Acquisition Specialist'
+    assert profile.skills == 'Sourcing, ATS, Interviewing'
+    assert profile.education == 'MBA Human Resources'
+
+
+def test_build_profile_does_not_treat_unlabelled_experience_prose_as_a_title():
+    profile = build_profile('Jane Doe\nProfessional experience in hiring and candidate sourcing.')
+
+    assert profile.job_titles is None
+
+
 def test_build_profile_extracts_explicit_experience_and_keyword_labels():
     profile = build_profile(
         'Jane Doe\n'

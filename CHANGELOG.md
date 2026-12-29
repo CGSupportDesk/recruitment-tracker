@@ -1157,3 +1157,9 @@
 - Oracle API/worker rollout passed readiness on attempt 1. A bounded reprocess of 25 review-required resumes completed with zero enqueue failures; the subsequent read-only audit measured two additional explicit locations and two additional explicit employers.
 - Post-release QA passed hosted continuity, role isolation (57/57), mutation boundaries (36/36), 32 frontend test files/210 tests, lint, production build, brand consistency and tracked-secret scanning. The only test output remains the intentional ErrorBoundary failure-path logging and the existing pytest-asyncio deprecation warning.
 
+## 2026-12-29 — Additional explicit resume labels
+
+- Added deterministic parsing for explicit job-profile/position/occupation, technical-expertise/core-skills and educational-qualification labels.
+- Unlabelled work-history prose is still not promoted into structured fields.
+- Extractor coverage passes 36 tests and the full backend suite passes 323 tests.
+

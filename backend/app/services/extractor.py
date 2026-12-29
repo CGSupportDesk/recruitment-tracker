@@ -105,7 +105,7 @@ def _extract_experience_years(text: str) -> int | None:
 
 def _section_match(labels: str, lines: list[str]) -> str | None:
     heading_pattern = re.compile(rf'^\s*(?:{labels})\s*:?\s*$', re.IGNORECASE)
-    known_heading = re.compile(r'^\s*(?:summary|objective|experience|professional experience|work experience|employment|employment history|work history|career history|education|academic background|academic qualifications?|qualifications?|certifications?|certificates?|licenses?(?:\s+&\s+certifications?)?|skills|key skills|technical skills|technical proficiency|core competencies|competencies|projects|references|languages|achievements)\s*:?\s*$', re.IGNORECASE)
+    known_heading = re.compile(r'^\s*(?:summary|objective|experience|professional experience|work experience|employment|employment history|work history|career history|education|educational qualifications?|academic background|academic qualifications?|academic credentials?|qualifications?|certifications?|certificates?|licenses?(?:\s+&\s+certifications?)?|skills|key skills|core skills|technical skills|technical proficiency|technical expertise|areas of expertise|core competencies|competencies|speciali[sz]ations?|projects|references|languages|achievements|professional profile)\s*:?\s*$', re.IGNORECASE)
     for index, line in enumerate(lines):
         if not heading_pattern.match(line):
             continue
@@ -267,7 +267,7 @@ def _infer_header_job_title(lines: list[str], name: str | None) -> str | None:
     )
     section_heading = re.compile(
         r'^\s*(?:summary|professional summary|objective|profile|resume|cv|experience|professional experience|'
-        r'work experience|employment|employment history|work history|career history|education|certifications?|skills|technical skills|'
+        r'work experience|employment|employment history|work history|career history|education|educational qualifications?|certifications?|skills|technical skills|'
         r'projects|references|languages|achievements)\s*:?[.]?\s*$',
         re.IGNORECASE,
     )
@@ -303,15 +303,18 @@ def build_profile(text: str, source_filename: str | None = None) -> ExtractedPro
     experience = _extract_experience_years(text)
     location_labels = r'location|city|current location|current city|address|present address|permanent address|based in|based at|located in|residing in|residence|current residence|hometown|home town'
     location = _label_match(location_labels, text) or _inline_label_match(location_labels, text) or _section_match(location_labels, lines)
-    skills = _label_match(r'skills|key skills|technical skills|technical proficiency|core competencies|competencies|technologies', text) or _section_match(r'skills|key skills|technical skills|technical proficiency|core competencies|competencies|technologies', lines)
-    job_titles = _label_match(r'job titles?|current title|current designation|present designation|latest designation|designation|current role|present role|role|position', text) or _inline_label_match(r'job titles?|current title|current designation|present designation|latest designation|designation|current role|present role|role|position', text) or _section_match(r'job titles?|current title|current designation|present designation|latest designation|designation|current role|present role|role|position', lines)
+    skills_labels = r'skills|key skills|core skills|technical skills|technical proficiency|technical expertise|areas of expertise|core competencies|competencies|speciali[sz]ations?|technologies'
+    skills = _label_match(skills_labels, text) or _section_match(skills_labels, lines)
+    title_labels = r'job titles?|job profile|current title|professional title|current designation|present designation|latest designation|designation|current role|present role|current position|job position|role|position|current occupation|occupation|profession'
+    job_titles = _label_match(title_labels, text) or _inline_label_match(title_labels, text) or _section_match(title_labels, lines)
     inferred_job_title = False
     if not job_titles and (name_from_first_line or inferred_name_from_text):
         job_titles = _infer_header_job_title(lines, name)
         inferred_job_title = bool(job_titles)
     company_labels = r'companies|company|previous companies|previous company|employers|employer|previous employers|previous employer|past employer|former employer|organization|organisation|workplace|firm|worked at'
     previous_companies = _label_match(company_labels, text) or _inline_label_match(company_labels, text) or _section_match(company_labels, lines)
-    education = _label_match(r'education|academic background|academic qualifications?|qualifications?|degree', text) or _section_match(r'education|academic background|academic qualifications?|qualifications?|degree', lines)
+    education_labels = r'education|educational qualifications?|academic background|academic qualifications?|academic credentials?|qualifications?|degree'
+    education = _label_match(education_labels, text) or _section_match(education_labels, lines)
     certifications = _label_match(r'certifications?|certificates|professional certifications|licenses?(?:\s+&\s+certifications?)?|certifications?\s+&\s+licenses?', text) or _section_match(r'certifications?|certificates|professional certifications|licenses?(?:\s+&\s+certifications?)?|certifications?\s+&\s+licenses?', lines)
     warnings: list[str] = []
     if inferred_name_from_text:
