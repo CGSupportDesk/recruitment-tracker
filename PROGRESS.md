@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Added shared recruitment mutation coverage
+
+- Added regression coverage for the shared recruitment-data hook: successful client mutations refresh the data, rejected mutations preserve loaded records and propagate errors, and disabled loading performs no request.
+- Full frontend QA now passes 33 files / 224 tests; ESLint and the production build pass.
+
 ## 2026-12-29 — Fresh live authorization and scope QA
 
 - Role-isolation and mutation-boundary verifiers passed for Admin, HR Lead and HR Executive, including the Admin duplicate-username, self-delete and attendance safeguards.
