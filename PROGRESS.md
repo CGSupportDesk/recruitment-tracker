@@ -2979,3 +2979,7 @@ Last verified in this session:
 - Added `infra/verify-live-ui.ps1` and `infra/verify-live-ui.browser.js` as a read-only production smoke harness. Passwords are read from environment variables and substituted only into a temporary runtime file that is deleted in `finally`; no credential value is stored in source, logs or documentation.
 - Live run passed: Admin 11-route sweep, Attendance/Resume DB/Work Hub 390×844 overflow checks, HR Lead dashboard/settings guard, HR Executive dashboard/clients/reports guards, and Careers roles/search/application-form smoke. Result was 11 admin routes, 3 mobile routes, 2 role checks, and zero unexpected console/page errors.
 - The Careers portal’s initial 403 browser-protection challenge is handled narrowly: it is ignored only when Careers subsequently renders its expected role listing and form. Other failed responses remain fatal.
+
+## 2026-12-29 — Direct Oracle live API continuity recheck
+
+- Read-only authenticated API smoke passed against `https://api.theclosinggap.net`: Admin login returned a token, `/api/auth/me` returned the Admin profile, recruitment data returned 7 clients, 28 roles and 44 candidates, candidate search returned HTTP 200 with a result, `/ready` returned `ready`, and `/api/health` reported provider `oracle`. The token was not printed or stored, and no production data was changed.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Rechecked the live Oracle API without mutations: Admin authentication/profile, recruitment data (7 clients, 28 roles, 44 candidates), indexed candidate search, readiness and provider health all returned expected results.
 - Added `infra/verify-live-ui.ps1` plus its browser script for repeatable, read-only production UI QA. It reads credentials from environment variables, verifies all eleven Admin routes, mobile overflow, HR Lead/HR Executive authorization guards and Careers loading, and cleans up its runtime script. The live run passed with zero unexpected console/page errors; the known Careers protection challenge is tolerated only after successful portal load.
 - Ran live role-specific dashboard smoke: HR Lead received the team dashboard and was redirected away from Admin Settings; HR Executive received the personal dashboard and was redirected away from Clients and Reports.
 - Ran a read-only Smart Resume Database smoke: live candidate cards loaded, profile review opened, and a private PDF preview opened successfully without changing or downloading data.
