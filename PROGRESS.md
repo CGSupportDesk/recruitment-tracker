@@ -2711,6 +2711,7 @@ Last verified in this session:
 - Added explicit location-label extraction for `Based in`, `Residing in`, `Current City`, and related labels. Extractor tests pass 29/29 and backend regression passes 310 tests. Guarded Oracle rollout for commit `41ee283` recovered after three brief restart-time connection refusals; local readiness passed on attempt 4.
 - Added explicit previous-employer extraction for singular `Previous Company`, `Previous Employer`, `Past Employer`, and `Former Employer` labels without broad company guessing. Extractor tests pass 30/30 and backend regression passes 311 tests. Guarded Oracle rollout for commit `a2db746` passed local readiness on attempt 1.
 - Live Smart Resume Database regression passed read-only after the extractor rollouts: Admin authentication succeeded, indexed `engineer` search returned five records, and result objects retained structured profile fields plus protected `resume_id` metadata.
+- Live resume privacy smoke passed: an authenticated stored-PDF request returned HTTP 206 with a 1,024-byte range and `Content-Range`, while the identical unauthenticated request returned HTTP 401. No resume or candidate data was changed.
 - Re-ran the production frontend build successfully; Vite emitted `assets/index-kemr035o.js`.
 - ESLint passed and `git diff --check` reported no whitespace errors.
 - The only untracked path remains the pre-existing `output/` directory; it was not modified or staged.
