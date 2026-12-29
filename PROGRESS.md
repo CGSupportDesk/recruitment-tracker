@@ -2703,6 +2703,7 @@ Last verified in this session:
 
 - Added public Careers-page regressions for role-loading outage handling and post-upload application submission failures. Focused coverage passes 9/9; full frontend regression now passes 32 test files and 207 tests.
 - Current release gates rechecked: backend regression passed 308 tests with one existing pytest-asyncio deprecation warning, ESLint passed, production Vite build passed, and `git diff --check` reported no whitespace errors. The generated build emitted `assets/index-DTlUTdLJ.js`; no production promotion was claimed from this local check.
+- Hosted release gate subsequently verified: local/live bundle `assets/index-DTlUTdLJ.js` matches exactly; internal and careers shells return 200, Oracle `/health` and `/ready` return 200, public careers returns 27 roles, legacy Vercel routes return 410, unauthenticated candidate search returns 401, and both approved CORS origins pass.
 - Re-ran the production frontend build successfully; Vite emitted `assets/index-kemr035o.js`.
 - ESLint passed and `git diff --check` reported no whitespace errors.
 - The only untracked path remains the pre-existing `output/` directory; it was not modified or staged.
