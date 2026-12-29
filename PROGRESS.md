@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-29 — Latest production promotion and live authorization gate
+
+- Git-connected Vercel deployment `recruitment-tracker-jbrzj60yz-cgs-upport-desk-s-projects.vercel.app` is Ready and Production Current.
+- Exact local/live bundle parity passed for `assets/index-B7ts2rm_.js`; the semantic table-header release is now live.
+- Hosted continuity passed across the internal shell, Careers shell, retired legacy routes, protected Oracle search and DNS boundaries.
+- Live role isolation passed 57/57 and safe mutation-boundary verification passed 36/36 for Admin, HR Lead and HR Executive; no production records were mutated.
+
 ## 2026-12-29 — Table accessibility regression coverage
 
 - Added regression assertions covering semantic `scope="col"` headers on the active Candidates, Clients, Roles, Reports and Settings tables.
