@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — hosted continuity release gate
+
+- `infra/verify-hosted-continuity.ps1 -CheckOracle` passed: internal and careers shells returned HTTP 200, retired Vercel API routes returned HTTP 410, protected Oracle candidate search returned HTTP 401, Oracle health/readiness and public careers returned HTTP 200, and both approved CORS origins passed.
+- `infra/verify-live-bundle.ps1` passed with an exact local/live JavaScript bundle hash match for `assets/index-DdlCGsGz.js`.
+
 ## 2026-12-29 — live role-isolation and release-gate audit
 
 - Admin authenticated with the current Oracle credentials and opened all eleven internal routes; the dashboard showed populated metrics, numeric chart labels, the Smart Resume Database, client details, attendance review, reports and admin user controls without a visible error state.
