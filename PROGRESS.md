@@ -4,7 +4,8 @@
 
 - Separated public Careers read and write rate-limit counters so normal job browsing/filtering cannot consume the tighter application/resume-upload quota.
 - Added regression coverage for the separate read budget; focused rate-limit/authorization tests pass 29/29 and the full backend suite passes 325/325.
-- The guarded Oracle rollout remains required before this backend change is claimed live.
+- Deployed to the Oracle API through the guarded systemd rollout at `18a8599`; local readiness returned healthy on the first attempt.
+- Post-deploy live Oracle contract verification passed 35/35 and hosted continuity passed, including Oracle readiness, CORS and legacy-route retirement.
 
 ## 2026-12-29 — Current-head release confirmation
 
