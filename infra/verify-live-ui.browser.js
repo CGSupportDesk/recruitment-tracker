@@ -48,14 +48,29 @@ async page => {
           .trim();
       };
       const controls = Array.from(document.querySelectorAll("button,a,input,textarea,select,[role=button]"));
+      const formFields = Array.from(document.querySelectorAll("input:not([type=hidden]),textarea,select"));
+      const duplicateIds = Array.from(document.querySelectorAll("[id]"))
+        .map(element => element.id)
+        .filter((id, index, ids) => ids.indexOf(id) !== index)
+        .filter((id, index, ids) => ids.indexOf(id) === index);
+      const unnamedDialogs = Array.from(document.querySelectorAll('[role="dialog"],dialog')).filter(element => !accessibleName(element));
+      const incompleteTables = Array.from(document.querySelectorAll("table")).filter(table => !table.querySelector("caption") || !table.querySelector("thead th,th[scope]"));
       return {
         mainCount: document.querySelectorAll("main").length,
         unnamedControls: controls.filter(element => !accessibleName(element)).map(element => element.tagName.toLowerCase()),
+        unnamedFormFields: formFields.filter(element => !accessibleName(element)).map(element => element.tagName.toLowerCase()),
+        duplicateIds,
+        unnamedDialogs: unnamedDialogs.length,
+        incompleteTables: incompleteTables.length,
         missingImageAlt: Array.from(document.images).filter(image => !image.hasAttribute("alt")).length,
       };
     });
     if (audit.mainCount !== 1) errors.push(`${route}: expected one main landmark, found ${audit.mainCount}`);
     if (audit.unnamedControls.length) errors.push(`${route}: unnamed controls (${audit.unnamedControls.join(", ")})`);
+    if (audit.unnamedFormFields.length) errors.push(`${route}: unnamed form fields (${audit.unnamedFormFields.join(", ")})`);
+    if (audit.duplicateIds.length) errors.push(`${route}: duplicate ids (${audit.duplicateIds.join(", ")})`);
+    if (audit.unnamedDialogs) errors.push(`${route}: ${audit.unnamedDialogs} unnamed dialogs`);
+    if (audit.incompleteTables) errors.push(`${route}: ${audit.incompleteTables} tables missing a caption or header cells`);
     if (audit.missingImageAlt) errors.push(`${route}: ${audit.missingImageAlt} images missing alt text`);
   }
 

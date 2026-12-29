@@ -1388,3 +1388,4 @@
 - Republished the current Careers `dist/` output to Hostinger's dedicated careers document root and verified the new hashed bundle live.
 - Re-ran live axe-core 4.14.1 against truhyre and Careers: both pages returned 0 WCAG 2A/2AA violations.
 
+- Strengthened the maintained live UI verifier to catch duplicate IDs, unnamed form fields/dialogs and incomplete table semantics across every audited route; syntax validation passed, while a fresh authenticated execution remains environment-gated.

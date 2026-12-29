@@ -7,3 +7,5 @@ Dependency hygiene: `npm audit --audit-level=high` found 0 vulnerabilities and `
 Current hosted continuity preflight passed: internal shell 200, careers shell 200, retired compatibility endpoints 410, protected Oracle candidate search 401, Oracle health/readiness 200, 27 public career roles, and CORS 200 for both approved origins. Authenticated live browser smoke then passed on Chrome, Firefox and WebKit: 11 internal routes, 3 mobile routes, 2 role checks, Careers loaded, and zero console/page errors.
 
 After the nested Admin dashboard lazy-load deployment, authenticated Chrome smoke was rerun live with the same 11-route/3-mobile/2-role result and zero console/page errors.
+
+The maintained Playwright verifier now audits duplicate DOM IDs, unnamed form fields, unnamed dialogs and incomplete data tables (caption/header structure) on every authenticated route in addition to its existing landmark, control-name, image-alt, keyboard-entry, destructive-dialog and responsive-overflow checks. The verifier source passes `node --check`; a new authenticated run is not claimed in this pass because QA credentials are not present in the current environment.
