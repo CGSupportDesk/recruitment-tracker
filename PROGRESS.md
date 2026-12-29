@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — hosted endpoint preflight recheck
+
+- `api.theclosinggap.net/health`, `careers.theclosinggap.net/` and `truhyre.theclosinggap.net/` all resolved successfully and returned HTTP 200 over HTTPS.
+- No DNS, TLS or hosted-shell regression was found after the latest repository pushes.
+
 ## 2026-12-29 — repository release gate recheck
 
 - `npm run lint` passed.
