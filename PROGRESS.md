@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Live Oracle authorization recheck
+
+- The live Oracle API contract verifier passed 35 checks across health, readiness and all three roles.
+- The live role-isolation matrix passed all 57 assertions: Admin-only endpoints remain protected, HR Lead team/report access is correct, and HR Executive restrictions remain enforced. No production records were mutated.
+
 ## 2026-12-29 — Hardened private resume-volume migration
 
 - The Oracle resume-volume migration helper now reports target free space, refuses a copy when the mounted target cannot hold the source bytes, and performs checksum-based dry-run verification after transfer while retaining the boot-disk source for rollback.
