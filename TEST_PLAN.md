@@ -36,6 +36,15 @@ The entries below are historical verification snapshots retained for traceabilit
 
 Run `infra/verify-role-isolation.ps1` with `TRUHYRE_QA_ADMIN_PASSWORD`, `TRUHYRE_QA_LEAD_PASSWORD` and `TRUHYRE_QA_EXECUTIVE_PASSWORD` supplied through the environment. The script checks authentication, admin-only surfaces, operational records, team command-centre/report boundaries and scoped presence visibility for all three roles without storing credentials in the repository.
 
+Run `infra/verify-live-ui.ps1` with the same environment-only password variables for a repeatable, read-only browser gate covering all eleven Admin routes, the 390px Attendance/Resume DB/Work Hub overflow checks, HR Lead and HR Executive route guards, and the public Careers listing/form. The script creates a temporary runtime file, deletes it in `finally`, and never writes credential values to the repository. Example (PowerShell):
+
+```powershell
+$env:TRUHYRE_QA_ADMIN_PASSWORD = '<admin-password>'
+$env:TRUHYRE_QA_LEAD_PASSWORD = '<lead-password>'
+$env:TRUHYRE_QA_EXECUTIVE_PASSWORD = '<executive-password>'
+powershell -ExecutionPolicy Bypass -File infra/verify-live-ui.ps1
+```
+
 Latest live recheck: all 57 Admin, HR Lead and HR Executive assertions passed against Oracle across 19 endpoint checks per role.
 
 Hosted continuity recheck also passed with Oracle enabled: DNS, portal shells, retired legacy boundaries, protected search, provider/readiness, public career roles and CORS all returned their expected results.
