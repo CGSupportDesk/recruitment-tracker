@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-29 — post-promotion hosted continuity gate
+
+- `infra/verify-hosted-continuity.ps1 -CheckOracle` passed after the lazy-loading release promotion.
+- Internal and careers shells returned HTTP 200; legacy compatibility endpoints remained HTTP 410.
+- Oracle health identified `provider=oracle`, readiness returned HTTP 200, and public careers returned 27 roles.
+- Protected candidate search returned HTTP 401 without credentials; internal and careers CORS preflights both passed.
+
 ## 2026-12-29 — lazy-loading release promoted and verified
 
 - Git-connected Vercel deployment `dpl_5tnNPE36YoqUcdHTQ8pCAeePTR3e` reached Ready/Production and is aliased to `truhyre.theclosinggap.net`.
