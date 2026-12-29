@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — lazy-loading release promoted and verified
+
+- Git-connected Vercel deployment `dpl_5tnNPE36YoqUcdHTQ8pCAeePTR3e` reached Ready/Production and is aliased to `truhyre.theclosinggap.net`.
+- `infra/verify-live-bundle.ps1` passed with exact local/live hash for `assets/index-DTlUTdLJ.js`.
+- Live Admin browser smoke passed after promotion: login succeeded, dashboard rendered through the lazy route boundary, no console errors or alerts appeared, and the page had no horizontal overflow.
+
 ## 2026-12-29 — authenticated bootstrap payload measurement
 
 - Read-only live measurement of `/api/v1/recruitment-data`: HTTP 200, 101,933 response bytes, 259 ms from the current Oracle API.
