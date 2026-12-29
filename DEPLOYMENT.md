@@ -69,7 +69,7 @@ Use this guarded sequence during an approved maintenance window:
    bash /srv/truhyre/repository/infra/migrate-resume-volume-oracle.sh
    ```
 
-5. After reviewing matching source/target file counts, run the copy only with the explicit confirmation required by the helper. Keep the source tree until the API, worker, `/ready`, PDF preview, backup checksum and restore rehearsal all pass. Never delete the source as part of the first migration.
+5. After reviewing source/target file counts, target free space and the read-only preflight, run the copy only with the explicit confirmation required by the helper. The helper refuses insufficient capacity and performs checksum verification after the copy. Keep the source tree until the API, worker, `/ready`, PDF preview, backup checksum and restore rehearsal all pass. Never delete the source as part of the first migration.
 
 ## Safe release sequence
 

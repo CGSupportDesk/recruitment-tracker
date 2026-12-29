@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Hardened the Oracle resume-volume migration helper with free-space checks and checksum verification; the source tree remains retained for rollback and the unmounted-target safety regression passes.
 - Stabilized the default frontend regression command with a 15-second Vitest test timeout; the full 32-file / 220-test suite now passes under parallel jsdom load, with lint and production build green.
 - Re-ran read-only live QA against Oracle: role mutation boundaries passed 36/36; Smart Resume search returned 20/20 HTTP 200 for both `engineer` and no-query bursts. At concurrency 4, `engineer` p95 was 1,554.6ms and no-query p95 was 362.7ms; no production data changed.
 - Re-ran the live Chrome smoke after the current release: 11 Admin routes, 3 mobile routes, 2 role guards and public Careers passed with zero console/page errors; no production data was changed.

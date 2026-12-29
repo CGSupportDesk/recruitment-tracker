@@ -51,9 +51,12 @@ source_files="$(find "$SOURCE_RESUME_ROOT" -type f -printf '.' | wc -c)"
 source_bytes="$(find "$SOURCE_RESUME_ROOT" -type f -printf '%s\n' | awk '{total += $1} END {print total + 0}')"
 target_files="$(find "$TARGET_RESUME_ROOT" -type f -printf '.' | wc -c)"
 target_bytes="$(find "$TARGET_RESUME_ROOT" -type f -printf '%s\n' | awk '{total += $1} END {print total + 0}')"
+target_free_bytes="$(df --output=avail -B1 -- "$TARGET_MOUNTPOINT" | tail -n 1 | tr -d '[:space:]')"
+[[ "$target_free_bytes" =~ ^[0-9]+$ ]] || fail 'could not determine free space on the target volume.'
 
 printf 'Source: %s (%s files, %s bytes)\n' "$SOURCE_RESUME_ROOT" "$source_files" "$source_bytes"
 printf 'Target: %s (%s files, %s bytes)\n' "$TARGET_RESUME_ROOT" "$target_files" "$target_bytes"
+printf 'Target volume free: %s bytes\n' "$target_free_bytes"
 if [[ "$APPLY_RESUME_MIGRATION" != '1' ]]; then
   printf 'Preflight passed. Re-run with MIGRATION_CONFIRM=APPROVED_RESUME_VOLUME_MIGRATION APPLY_RESUME_MIGRATION=1 to copy files.\n'
   exit 0
@@ -61,6 +64,7 @@ fi
 
 [[ "$MIGRATION_CONFIRM" == 'APPROVED_RESUME_VOLUME_MIGRATION' ]] || fail 'set MIGRATION_CONFIRM=APPROVED_RESUME_VOLUME_MIGRATION for the copy step.'
 command -v rsync >/dev/null 2>&1 || fail 'rsync is required for the copy step.'
+(( target_free_bytes >= source_bytes )) || fail "target volume does not have enough free space: need=${source_bytes} bytes available=${target_free_bytes} bytes"
 
 rsync -aHAX --numeric-ids --human-readable --info=stats2 "$SOURCE_RESUME_ROOT/" "$TARGET_RESUME_ROOT/"
 
@@ -68,4 +72,6 @@ target_files_after="$(find "$TARGET_RESUME_ROOT" -type f -printf '.' | wc -c)"
 target_bytes_after="$(find "$TARGET_RESUME_ROOT" -type f -printf '%s\n' | awk '{total += $1} END {print total + 0}')"
 [[ "$target_files_after" == "$source_files" ]] || fail "file-count verification failed: source=$source_files target=$target_files_after"
 [[ "$target_bytes_after" == "$source_bytes" ]] || fail "byte-count verification failed: source=$source_bytes target=$target_bytes_after"
-printf 'Resume volume migration copy and count/byte verification passed. Source was retained.\n'
+checksum_differences="$(rsync -aHAXc --dry-run --delete --out-format='%n%L' "$SOURCE_RESUME_ROOT/" "$TARGET_RESUME_ROOT/")"
+[[ -z "$checksum_differences" ]] || fail "checksum verification failed; differing entries: $checksum_differences"
+printf 'Resume volume migration copy, count/byte and checksum verification passed. Source was retained.\n'
