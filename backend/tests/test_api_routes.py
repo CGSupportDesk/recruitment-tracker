@@ -45,6 +45,29 @@ def token(role: str) -> str:
     )
 
 
+def test_api_route_surface_requires_authentication_or_explicit_public_boundary():
+    public_paths = {'/api/health', '/api/auth/login', '/api/careers', '/api/careers/upload'}
+    internal_routes = []
+
+    for route in app.routes:
+        path = getattr(route, 'path', '')
+        if not path.startswith('/api'):
+            continue
+        dependency_names = {
+            getattr(dependency.call, '__name__', '')
+            for dependency in getattr(route, 'dependant', None).dependencies
+        }
+        if path in public_paths:
+            assert path == '/api/auth/login' or 'public_career_rate_limit' in dependency_names or path == '/api/health'
+            continue
+        internal_routes.append(path)
+        assert {'require_hr', 'require_admin'} & dependency_names, (
+            f'Internal API route {path} has no staff authorization dependency.'
+        )
+
+    assert internal_routes
+
+
 def test_profile_response_hides_legacy_identity_artifact():
     candidate = Candidate(
         id=UUID('00000000-0000-0000-0000-000000000099'),
