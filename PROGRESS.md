@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Oracle backup and service recheck
+
+- API, worker, Caddy and the backup timer are active; the latest verified backup `20261229T025601Z` passed checksums, PostgreSQL dump readability, resume-archive safety and the 36-hour freshness gate at approximately 3.1 hours old.
+- Private resumes use 1.5GB on the current boot-volume layout. No data movement, deletion or infrastructure mutation was performed; the 50GB+ volume requirement remains open.
+
 ## 2026-12-29 — Smart Resume latency recheck
 
 - Read-only Oracle benchmark returned 20/20 HTTP 200 for both the default no-query page and the ranked `engineer` search.

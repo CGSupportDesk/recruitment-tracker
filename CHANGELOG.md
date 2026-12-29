@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Rechecked Oracle operations over SSH: API, worker, Caddy and backup timer are active; the latest verified backup `20261229T025601Z` passed checksums, PostgreSQL dump readability, resume-archive safety and the 36-hour freshness gate at approximately 3.1 hours old. Resume storage remains 1.5GB on the current boot-volume layout; no data was changed.
 - Re-ran the read-only Smart Resume benchmark against Oracle: no-query and `engineer` bursts returned 20/20 HTTP 200; cold-burst p95 ranged from 755.0ms to 1,547.4ms, while immediate warm repeats fell to 223.8ms and 394.3ms. The documented single-micro cold-start variance remains open; no production tuning or data mutation was performed.
 - Added conservative live accessibility assertions to the cross-browser verifier: one `main` landmark per internal route, accessible names for interactive controls, `alt` attributes on images and keyboard/programmatic focus on the skip link after login. Chrome, Firefox and WebKit all passed the new checks with zero console/page errors.
 - Hardened `infra/verify-live-ui.ps1` with explicit Chrome, Firefox, WebKit and Edge selection and a 1-second lazy-route stabilization window. The current read-only live smoke passed in Firefox, WebKit and Chrome: 11 Admin routes, 3 mobile routes, 2 role guards, Careers loading and zero console/page errors in each browser.
