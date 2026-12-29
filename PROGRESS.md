@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Submission and placement form hierarchy
+
+- Added visible field labels to Client Submissions and Offers/Placements creation flows so dropdown values and summary fields remain understandable without relying on placeholders.
+- Kept response editing, lifecycle updates, duplicate protection and pagination behavior unchanged.
+- Focused Submissions/Placements tests pass 13/13; ESLint and the production build pass.
+
 ## 2026-12-29 — Reports responsive hierarchy
 
 - Added visible labels for report type, client, status and date-range filters so the reporting workflow is clear at every breakpoint.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added explicit labels to the Submission and Placement creation forms, improving hierarchy and mobile clarity without changing pipeline behavior; focused tests, lint and build pass.
 - Improved Reports hierarchy with visible filter labels and responsive result cards for mobile widths; report filtering and CSV export behavior is unchanged, and focused tests, lint and build pass.
 - Updated remaining integrated Work Hub labels from “Closing Gap” to `truhyre` so the module uses the same product identity as the rest of the application.
 - Made Roles and Candidates responsive at phone widths: dense tables now become labeled cards so status, assignments, resume actions and history remain visible without horizontal clipping; focused tests, lint and build pass.
