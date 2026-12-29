@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Populated executive-scope evidence check
+
+- The live assigned-scope verifier authenticated `kris` but found no assigned applications or recruiter tasks, so it stopped without claiming populated relationship coverage.
+- No synthetic production records were created; unpopulated role-isolation and mutation-boundary checks remain the available live evidence.
+
 ## 2026-12-29 — Hosted continuity recheck
 
 - DNS for internal, Careers and Oracle API hosts resolved correctly; internal and Careers shells returned HTTP 200.

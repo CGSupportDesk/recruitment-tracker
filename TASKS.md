@@ -32,7 +32,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Bound and index candidate timeline retrieval for large histories.
 - [DONE] Add workload indexes for application queues, interviews, role status, client submissions and dashboard ordering.
 - [DONE] Normalize empty resume-search filters and index dedicated skill/role/company substring filters.
-- [IN PROGRESS] Enforce HR Lead team scope and HR Executive assigned-candidate scope in every endpoint; the current reusable live matrix covers 19 read-only surfaces per role (57/57 passed), mutation boundaries pass 36/36 safe checks (12 per role, including user safeguards), populated HR Executive application assignment, candidate search/detail/history/update (including unassigned denial), client-submission and placement lists, task feed, personal/team command centres, and private PDF preview scope now have backend regressions, and broader assigned-record coverage continues.
+- [IN PROGRESS] Enforce HR Lead team scope and HR Executive assigned-candidate scope in every endpoint; the current reusable live matrix covers 19 read-only surfaces per role (57/57 passed), mutation boundaries pass 36/36 safe checks (12 per role, including user safeguards), and backend regressions cover populated-scope logic. The live populated-scope verifier currently cannot exercise production relationships because `kris` has no assigned applications/tasks; no synthetic production data will be created solely for QA.
 - [DONE] Add task completion and reassignment actions with assignee role validation.
 
 ## P1 — unified recruitment platform

@@ -146,6 +146,14 @@
 - Fresh parity recheck: Vercel production environment listing confirms the legacy `DATABASE_URL` exists but is secret-protected; `vercel env run --environment=production` again refused to inject secret values into a local process. The parity audit remains safely unrun, with no secret output or data mutation.
 - Latest read-only attempt (29 Dec 2026): installed the declared local `asyncpg` dependency and ran the preflight against the checked-out production environment and Oracle service configuration. The checked-out source value is the literal redacted placeholder `[SENSITIVE]`, so the utility rejected it as a non-PostgreSQL URL before opening a connection. No credentials were printed, stored or changed, and no database was mutated.
 
+### B-018 — populated HR Executive scope evidence unavailable
+
+- Severity: Medium for the live authorization evidence gate.
+- Status: IN PROGRESS — unpopulated role-boundary checks pass; populated relationship coverage is pending real assigned work or an approved staging fixture.
+- Evidence (29 Dec 2026): `infra/verify-assigned-scope.ps1 -RequirePopulatedScope` logged in as `kris` successfully but returned zero candidates, applications, tasks, roles, clients, submissions and placements, then correctly refused to claim populated coverage.
+- Constraint: no synthetic production candidates, tasks or assignments will be created solely for QA without an approved staging dataset.
+- Next action: run the same verifier against approved staging data or after genuine assigned work exists; retain the existing live role-isolation and mutation-boundary checks in the meantime.
+
 ### B-002 — commercial Vercel eligibility
 
 - Severity: High for commercial production
