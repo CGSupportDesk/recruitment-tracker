@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Oracle resume-search performance recheck
+
+- The read-only authenticated search benchmark completed 20/20 HTTP 200 requests.
+- Current timings: minimum 173 ms, median 963 ms, p95 1,739 ms, maximum 1,756 ms.
+- No search correctness or availability failure appeared in the concurrent sample.
+
 ## 2026-12-29 — live security header audit
 
 - Internal app, careers portal and Oracle API all returned HTTP 200 over HTTPS with HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, strict referrer policy and restrictive permissions policy.
