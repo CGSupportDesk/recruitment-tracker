@@ -3017,3 +3017,4 @@ Last verified in this session:
 
 - Current source verification passed: 32 frontend test files / 216 tests, 323 backend tests, lint, production build, brand consistency and tracked-secret scan.
 - The freshly generated JavaScript bundle remains byte-identical to the live Vercel bundle, and the hosted continuity gate passed again without production mutations.
+- The live role-isolation verifier passed 57/57 assertions for Admin, HR Lead and HR Executive; no mutation endpoints were called.

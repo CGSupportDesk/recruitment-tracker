@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran the live role-isolation matrix with the current staff credentials: all 57 Admin, HR Lead and HR Executive authorization assertions passed, including Admin-only settings/audit/presence access, Lead team/report access and Executive restrictions.
 - Re-ran the current regression and hosted release gate: 32 frontend test files / 216 tests, 323 backend tests, lint, production build, brand consistency and tracked-secret scans passed; the fresh local bundle still matches the live Vercel bundle and hosted continuity passed all checks.
 - Rechecked production parity after the latest workflow changes: local/live Vercel bundle hashes match exactly (`assets/index-B7ts2rm_.js`), and hosted continuity passed DNS, portal shells, legacy API retirement, Oracle health/readiness, 27 public roles and both CORS origins.
 - Verified the post-push GitHub Actions runs for `60dda33`: hosted-smoke succeeded; `truhyre-ci` succeeded with frontend audit/brand/secret checks, 216 frontend tests, lint/build, Python dependency audit, shell checks and 323 backend tests.
