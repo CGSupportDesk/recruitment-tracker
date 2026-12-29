@@ -9,7 +9,8 @@
 - [x] Hosted continuity preflight passed for internal, careers and Oracle boundaries.
 - [ ] Confirm Vercel commercial-hosting eligibility.
 - [ ] Confirm Oracle private storage capacity >= 50GB.
-- [ ] Execute and evidence backup restoration.
+- [x] Execute and evidence local backup verification plus disposable staging restore rehearsal.
+- [ ] Configure and test off-host backup replication and isolated disaster recovery.
 - [ ] Complete release-candidate browser/accessibility/performance matrix.
 - [x] Run authenticated browser matrix on Chrome, Firefox and WebKit with isolated QA credentials.
 - [x] Republish the current `dist/` output to Hostinger Careers and verify the new bundle is served.

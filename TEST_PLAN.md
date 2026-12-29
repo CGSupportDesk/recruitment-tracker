@@ -142,7 +142,7 @@ Use `infra/verify-live-bundle.ps1` after `npm run build` to compare the local pr
 
 ## Current checks
 
-- Current regression baseline: 324 backend tests and 218 frontend tests pass. The shared brand guard, ESLint, TypeScript/Vite production build, tracked-secret scan and hosted Oracle continuity preflight also pass.
+- Current regression baseline: 325 backend tests and 229 frontend tests pass. The shared brand guard, ESLint, TypeScript/Vite production build, tracked-secret scan and hosted Oracle continuity preflight also pass.
 - Current authenticated route QA: all 11 verified internal Admin routes pass at desktop and 390×844 mobile widths with no horizontal overflow, API-unavailable state or console/page errors. Firefox and WebKit route smoke also pass; remaining cross-browser work is the broader keyboard/accessibility matrix.
 
 - Latest live browser sweep: Admin login, dashboard KPI/chart labels, Smart Resume Database records, protected PDF preview dialog, Clients table/detail route and 390×844 responsive layout all passed in Chromium. The mobile navigation is intentionally horizontally scrollable to retain access to every module.

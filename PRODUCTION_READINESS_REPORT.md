@@ -6,4 +6,4 @@ Frontend tests, build, lint, core hosted smoke, role isolation, API contracts, i
 
 ## Not ready / blocked
 
-Production readiness is not fully approved: Oracle storage capacity and restore evidence are unresolved, formal UAT/beta is not executed, and full accessibility/performance/device matrices are incomplete. These are release blockers, not hidden assumptions.
+Production readiness is not fully approved: Oracle storage capacity and off-host disaster recovery remain unresolved, formal UAT/beta is not executed, and full accessibility/performance/device matrices are incomplete. Local backup verification and a disposable staging restore rehearsal have passed. These are release blockers, not hidden assumptions.
