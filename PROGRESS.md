@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Added in-place Careers role retry
+
+- Added a branded Retry loading roles action when the public Careers role request fails; retry clears the transient error and reloads the roles without a browser refresh.
+- Added regression coverage for recovery after a transient failure. Full frontend QA passes 33 files / 227 tests, ESLint and the production build pass.
+
 ## 2026-12-29 — Read-only Smart Resume performance sample
 
 - Authenticated search benchmark returned 20/20 HTTP 200 for both ranked `engineer` and default no-query searches at concurrency 4.

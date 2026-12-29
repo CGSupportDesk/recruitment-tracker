@@ -144,7 +144,21 @@ describe('CareersPage', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Careers service unavailable.');
     expect(screen.getByRole('button', { name: 'Submit application' })).toBeDisabled();
-    expect(screen.getByText('Open roles are temporarily unavailable. Please refresh and try again.')).toBeInTheDocument();
+    expect(screen.getByText('Open roles are temporarily unavailable. Please try again.')).toBeInTheDocument();
+  });
+
+  it('retries loading open roles in place after a transient failure', async () => {
+    mocks.fetchCareerRoles
+      .mockRejectedValueOnce(new Error('Careers service unavailable.'))
+      .mockResolvedValueOnce({ roles: [role] });
+    render(<CareersPage />);
+
+    expect(await screen.findByRole('button', { name: 'Retry loading open roles' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Retry loading open roles' }));
+
+    expect(await screen.findByText('Recruiter')).toBeInTheDocument();
+    expect(mocks.fetchCareerRoles).toHaveBeenCalledTimes(2);
+    expect(screen.queryByRole('button', { name: 'Retry loading open roles' })).not.toBeInTheDocument();
   });
 
   it('surfaces application submission failures after a successful resume upload', async () => {
