@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Completed a focused code audit of assigned-record authorization across candidates, applications, roles, clients, submissions, placements, tasks and communication notes; each inspected HR Executive path applies the expected ownership/assignment predicate, with no new bypass found.
 - GitHub Actions completed successfully for the latest operational documentation push `9f0d5e8`; both `truhyre-ci` and `truhyre-hosted-smoke` are green.
 - Rechecked Oracle operations over SSH: `truhyre-api`, worker, Caddy and backup timer are active; `/ready` reports database, migrations, Redis and resume storage `ok`; backup verification passed checksums, PostgreSQL dump readability, resume-archive safety and the 36-hour freshness limit.
 - Re-ran the hosted Playwright smoke with the current credentials: 11 Admin routes, 3 mobile overflow routes, 2 role guards and public Careers loading passed with zero console/page errors.

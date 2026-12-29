@@ -3029,3 +3029,4 @@ Last verified in this session:
 - Oracle API, worker, Caddy and backup timer are active; local readiness reports database, migrations, Redis and resume storage as `ok`.
 - The latest same-volume backup `/srv/truhyre/backups/20261229T025601Z` passed checksum, PostgreSQL dump, resume archive safety and freshness validation at 8,401 seconds old against a 36-hour limit.
 - GitHub Actions for commit `9f0d5e8` completed successfully for both `truhyre-ci` and `truhyre-hosted-smoke`.
+- Focused assigned-record code audit found no new HR Executive scope bypass across candidate, application, role, client, submission, placement, task or communication-note handlers.
