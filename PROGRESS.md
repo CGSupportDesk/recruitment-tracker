@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-29 — live authenticated route and console smoke
+
+- Admin browser smoke opened all 11 internal routes: Dashboard, My Day, Work Hub, Candidates, Resume DB, Submissions, Roles, Clients, Placements, Attendance, Reports and Settings.
+- Every route rendered a main content landmark with no horizontal overflow at 1280px and no browser console errors.
+- The only visible alert was the intentional Settings warning that the current Oracle resume volume is below the planned 50 GB minimum; it matches blocker B-017 and is not a runtime failure.
+- Client detail rendered the integrated Client notes panel with existing data-driven controls.
+
 ## 2026-12-29 — hosted continuity release gate recheck
 
 - Internal shell and careers shell returned HTTP 200; DNS resolved for all three hosted origins.
