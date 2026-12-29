@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Dependency and secret hygiene recheck
+
+- `npm audit --omit=dev --audit-level=moderate` reported 0 vulnerabilities.
+- `pip-audit -r backend/requirements.txt` reported no known vulnerabilities.
+- The tracked-secret scan passed across 237 tracked files; no credentials were added to source or documentation.
+
 ## 2026-12-29 — Static and hosted release-gate recheck
 
 - ESLint and the production Vite build passed on the current checkout.
