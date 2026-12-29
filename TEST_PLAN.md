@@ -6,7 +6,7 @@
 - Backend regression: 324 tests passed with one existing `pytest-asyncio` deprecation warning.
 - ESLint, TypeScript/Vite production build, brand consistency and tracked-secret scans passed.
 - Live runtime checks passed: internal portal, careers portal, Oracle `/health` and Oracle `/ready` returned HTTP 200; readiness reported database, migrations, Redis and resume storage `ok`.
-- GitHub `truhyre-ci` run 871 and the hosted smoke run for commit `98d07b3` completed successfully.
+- GitHub `truhyre-ci` and `truhyre-hosted-smoke` completed successfully for the current documentation release `f9c6929`.
 - No production data was mutated during this verification pass. The pre-existing untracked `output/` QA artifacts remain outside the release commit.
 - Populated HR Executive assignment coverage is verified for the application queue: assigned candidate, role and assignee context are returned while the SQL remains constrained to the executive's assignment.
 - HR Executive private PDF preview coverage is also verified for an assigned candidate, including the owner/assigned-application predicates and authenticated byte-range response.
@@ -141,8 +141,8 @@ Use `infra/verify-live-bundle.ps1` after `npm run build` to compare the local pr
 
 ## Current checks
 
-- Current regression baseline: 262 backend tests and 134 frontend tests pass. The shared brand guard, ESLint, TypeScript/Vite production build, tracked-secret scan and hosted Oracle continuity preflight also pass.
-- Current authenticated route QA: all 13 internal routes pass at desktop and 390×844 mobile widths with no horizontal overflow, API-unavailable state, console errors or console warnings. Firefox and WebKit route smoke also pass; remaining cross-browser work is the broader keyboard/accessibility matrix.
+- Current regression baseline: 324 backend tests and 216 frontend tests pass. The shared brand guard, ESLint, TypeScript/Vite production build, tracked-secret scan and hosted Oracle continuity preflight also pass.
+- Current authenticated route QA: all 11 verified internal Admin routes pass at desktop and 390×844 mobile widths with no horizontal overflow, API-unavailable state or console/page errors. Firefox and WebKit route smoke also pass; remaining cross-browser work is the broader keyboard/accessibility matrix.
 
 - Latest live browser sweep: Admin login, dashboard KPI/chart labels, Smart Resume Database records, protected PDF preview dialog, Clients table/detail route and 390×844 responsive layout all passed in Chromium. The mobile navigation is intentionally horizontally scrollable to retain access to every module.
 - Extended live smoke: Work Hub rendered all seven integrated tools in the authenticated Admin session; careers rendered 27 open roles, search filtered to 9 `network` matches, and empty required application submission was blocked by browser validation without creating data.
