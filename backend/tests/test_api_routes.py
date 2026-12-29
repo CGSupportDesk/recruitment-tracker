@@ -2411,6 +2411,65 @@ def test_clearing_application_assignment_returns_assigned_status_to_new(monkeypa
     assert result['application']['status'] == 'New'
 
 
+def test_auto_assignment_chooses_present_executive_with_lowest_active_load():
+    from backend.app.main import choose_available_recruiter
+    from backend.app.models import StaffAttendance, StaffUser
+
+    busy_id = UUID('00000000-0000-0000-0000-000000000070')
+    available_id = UUID('00000000-0000-0000-0000-000000000071')
+    busy = StaffUser(
+        id=busy_id,
+        username='busy.exec',
+        full_name='Busy Executive',
+        password_hash='hash',
+        role='hr_executive',
+    )
+    available = StaffUser(
+        id=available_id,
+        username='available.exec',
+        full_name='Available Executive',
+        password_hash='hash',
+        role='hr_executive',
+    )
+    today = datetime.now(timezone.utc).date()
+
+    class ScalarResult:
+        def __init__(self, items):
+            self.items = items
+
+        def scalars(self):
+            return self
+
+        def all(self):
+            return self.items
+
+    class RowResult:
+        def __init__(self, rows):
+            self.rows = rows
+
+        def all(self):
+            return self.rows
+
+    class FakeSession:
+        def __init__(self):
+            self.calls = 0
+
+        async def execute(self, _statement):
+            self.calls += 1
+            if self.calls == 1:
+                return ScalarResult([busy, available])
+            if self.calls == 2:
+                return ScalarResult([
+                    StaffAttendance(user_id=busy_id, attendance_date=today, status='Present'),
+                    StaffAttendance(user_id=available_id, attendance_date=today, status='Present'),
+                ])
+            return RowResult([(busy_id, 3), (available_id, 1)])
+
+    selected = asyncio.run(choose_available_recruiter(FakeSession()))
+
+    assert selected.id == available_id
+
+
 def test_executive_task_update_rejects_out_of_scope_linked_context(monkeypatch):
     from fastapi import HTTPException
     from backend.app.main import update_task

@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — auto-assignment regression coverage
+
+- Added a backend regression for availability-based application assignment: present HR Executives are eligible and the least-loaded eligible Executive is selected.
+- Targeted API suite passed (`157 passed`); complete backend suite passed (`307 passed`, one existing pytest-asyncio deprecation warning).
+- The live database currently has 44 applications but no assigned applications or recruiter tasks; no artificial production assignments were created during QA.
+
 ## 2026-12-29 — live Playwright responsive smoke
 
 - Admin login with the current credential succeeded on `truhyre.theclosinggap.net`.
