@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Dashboard chart label recheck
+
+- Audited all Dashboard Recharts surfaces: monthly activity, candidate status, role status and role aging each expose numeric labels or a visible numeric summary, with explicit empty states when no data exists.
+- Dashboard chart regression passed 1/1, including chronological month ordering and numeric-label contracts.
+
 ## 2026-12-29 — Embedded communication workflow recheck
 
 - Confirmed the standalone `/communications` route redirects to Candidates rather than exposing a separate platform section.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Rechecked all Dashboard charts for visible labels and numeric context; the chart regression passed 1/1 with empty-state handling intact.
 - Revalidated the embedded communication workflow: the retired standalone route redirects correctly and candidate/client note integration passed 24 focused tests.
 - Rechecked the Python dependency audit with the repository requirements and a bounded timeout; the local tool remained silent/hung, so no clean Python-audit result is claimed and no dependencies were changed.
 - Confirmed the standalone `pip-audit` executable is not installed on the local PATH; the Python audit limitation is environmental rather than a dependency change.
