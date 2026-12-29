@@ -440,7 +440,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
         createdAt: new Date().toISOString(),
       });
       setNoteBody("");
-      flash("Saved to the linked communication timeline.");
+      flash("Saved to the linked record notes.");
     } catch (error) {
       flash(
         error instanceof Error ? error.message : "Unable to save to timeline.",

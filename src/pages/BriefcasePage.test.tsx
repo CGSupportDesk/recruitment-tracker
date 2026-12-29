@@ -104,7 +104,7 @@ describe("BriefcasePage", () => {
     expect(screen.getByRole("button", { name: "Make task" })).toBeEnabled();
   });
 
-  it("saves a linked candidate note to the communication timeline", async () => {
+  it("saves a linked candidate note to the record notes", async () => {
     api.createOracleCommunication.mockResolvedValue({ id: "communication-1" });
     render(
       <BriefcasePage
@@ -141,10 +141,10 @@ describe("BriefcasePage", () => {
         summary: "Quick note\nCandidate confirmed availability.",
       }),
     );
-    expect(await screen.findByText("Saved to the linked communication timeline.")).toBeInTheDocument();
+    expect(await screen.findByText("Saved to the linked record notes.")).toBeInTheDocument();
   });
 
-  it("keeps the note draft when the communication timeline rejects a save", async () => {
+  it("keeps the note draft when linked note storage rejects a save", async () => {
     api.createOracleCommunication.mockRejectedValue(new Error("Timeline service unavailable"));
     render(
       <BriefcasePage
