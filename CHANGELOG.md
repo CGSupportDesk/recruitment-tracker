@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed lint integration for the standalone Playwright browser verifier by declaring its intentional runtime/browser globals; lint, production build, frontend tests (216) and backend tests (323) now pass together.
 - Revalidated the private resume-volume preparation path: the migration safety test refuses an unmounted target, all infrastructure shell scripts pass syntax validation, and no production storage was changed.
 - Rechecked the live Oracle API without mutations: Admin authentication/profile, recruitment data (7 clients, 28 roles, 44 candidates), indexed candidate search, readiness and provider health all returned expected results.
 - Added `infra/verify-live-ui.ps1` plus its browser script for repeatable, read-only production UI QA. It reads credentials from environment variables, verifies all eleven Admin routes, mobile overflow, HR Lead/HR Executive authorization guards and Careers loading, and cleans up its runtime script. The live run passed with zero unexpected console/page errors; the known Careers protection challenge is tolerated only after successful portal load.

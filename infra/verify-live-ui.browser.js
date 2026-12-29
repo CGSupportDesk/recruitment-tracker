@@ -1,3 +1,6 @@
+/* global __TRUHYRE_QA_CREDENTIALS__, document, localStorage, sessionStorage */
+/* eslint-disable @typescript-eslint/no-unused-expressions */
+
 async page => {
   const base = "__TRUHYRE_QA_UI_INTERNAL_HOST__";
   const careers = "__TRUHYRE_QA_UI_CAREERS_HOST__";

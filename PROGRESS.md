@@ -2987,3 +2987,7 @@ Last verified in this session:
 ## 2026-12-29 — Resume-volume migration safety recheck
 
 - Ran `infra/test-resume-volume-migration.sh`; it passed by refusing to copy when the target is not a mounted volume. Bash syntax validation also passed for all `infra/*.sh` scripts. The guarded migration helper is ready for a future Always Free-eligible volume and keeps the source data intact until verification succeeds.
+
+## 2026-12-29 — Release gate after QA harness integration
+
+- ESLint initially caught the standalone browser verifier’s intentional runtime/browser globals; the file was corrected without changing application behavior. The release gate now passes: lint, production build, 32 frontend test files / 216 tests, and 323 backend tests. The only backend output is the existing Python 3.16 deprecation warning.
