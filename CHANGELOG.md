@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran hosted Chrome smoke: 11 internal routes, 3 mobile routes, 2 role guards and Careers loaded with zero console/page errors.
 - Re-ran the consolidated release gate: frontend 220 tests, backend 324 tests, lint, production build, brand/secret scans and all backup/restore safety tests passed.
 - Added a CI regression for failed backups: a forced `pg_dump` failure must leave no partial timestamp directory behind.
 - Added a CI safety regression for staging restores: production-looking database targets, invalid restore roots and missing staging confirmation are all refused before restore work begins.

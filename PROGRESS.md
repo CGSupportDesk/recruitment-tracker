@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 2026-12-29 — Fresh hosted Chrome smoke
+
+- The live UI verifier passed 11 Admin routes, 3 mobile routes, 2 role guards and public Careers loading with zero console errors and zero page errors.
+
 ## 2026-12-29 — Consolidated release gate
 
 - Current checkout passed frontend 32 files / 220 tests, backend 324 tests, ESLint, TypeScript/Vite production build, brand consistency across 66 source files, tracked-secret scan across 235 tracked files, shell syntax validation and all four non-destructive backup/restore safety regressions.
