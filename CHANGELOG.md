@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Simplified embedded contact-note language in Work Hub and record details; the underlying linked audit storage is unchanged. Focused tests, lint and build pass.
 - Re-ran simplified-navigation QA: App routing, role navigation, Briefcase and embedded contact-note tests passed 22/22; standalone Communications remains redirected and hidden from navigation.
 - Re-ran Dashboard chart QA: monthly chronology, numeric summaries and labeled status/aging charts passed with shared brand colors.
 - Rechecked the live Admin retention audit: 5,591 candidates, zero stale candidates, approximately 1.53GB of resumes and 7.78GB free; deletion remains disabled and review-only.

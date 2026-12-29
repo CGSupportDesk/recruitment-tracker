@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Simplified embedded note language
+
+- Reworded Work Hub and candidate/client note surfaces from “communication timeline/history” to simple linked record notes/contact updates, while retaining the existing audit-backed storage.
+- Focused tests pass 19/19, ESLint passes and the production build passes. Source commit `039cdda` is pushed; live promotion remains subject to the normal Git-connected Vercel build.
+
 ## 2026-12-29 — Simplified navigation and embedded notes QA
 
 - Navigation, App routing, Briefcase and embedded candidate/client contact-note tests passed 22/22.
