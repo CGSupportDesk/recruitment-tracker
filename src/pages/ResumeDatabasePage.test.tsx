@@ -290,6 +290,20 @@ describe('ResumeDatabasePage HR review workflow', () => {
     expect(api.searchOracleCandidates).toHaveBeenLastCalledWith({ query: '', skill: '', min_experience: '', page: 1, page_size: 10 });
   });
 
+  it('keeps loaded profiles visible and announces an upload failure', async () => {
+    api.searchOracleCandidates.mockResolvedValue({ items: [candidate()], total: 1, page: 1, page_size: 10 });
+    api.uploadOracleResumes.mockRejectedValue(new Error('Resume storage is temporarily unavailable.'));
+
+    render(<ResumeDatabasePage />);
+    expect(await screen.findByText('Asha Rao')).toBeInTheDocument();
+    const file = new File(['%PDF-1.7'], 'new-resume.pdf', { type: 'application/pdf' });
+    fireEvent.change(screen.getByLabelText('Upload PDF or DOCX resumes'), { target: { files: [file] } });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Resume storage is temporarily unavailable.');
+    expect(screen.getByText('Asha Rao')).toBeInTheDocument();
+    expect(api.searchOracleCandidates).toHaveBeenCalledTimes(1);
+  });
+
   it('exposes the bounded review reprocess action only to HR Leads', async () => {
     api.searchOracleCandidates.mockResolvedValue({ items: [], total: 0, page: 1, page_size: 10 });
     api.reprocessOracleReviewBatch.mockResolvedValue({ requested: 25, queued: 25, skipped: 0, enqueue_failures: 0 });

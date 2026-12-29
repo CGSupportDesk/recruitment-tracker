@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added Smart Resume upload failure coverage so rejected uploads preserve the loaded results and expose a retryable error; full frontend QA now passes 33 files / 226 tests, lint and build pass.
 - Re-ran the read-only Smart Resume completeness audit across 5,591 profiles with no page errors; incomplete fields remain review-required rather than being fabricated.
 - Verified the Smart Resume production path directly: authenticated search returned a result and its linked private resume preview returned HTTP 206 for a bounded byte-range request.
 - Re-ran the hosted Chrome functional smoke: all 11 internal routes, including Smart Resume, 3 mobile routes, 2 role guards and Careers passed with zero console/page errors.

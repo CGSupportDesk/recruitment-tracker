@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Added Smart Resume upload failure regression
+
+- Added coverage proving a rejected resume upload announces the error and keeps already-loaded candidate profiles visible.
+- Focused Resume Database QA passes 18/18; full frontend QA passes 33 files / 226 tests, ESLint and the production build pass.
+
 ## 2026-12-29 — Smart Resume completeness audit
 
 - Read-only audit traversed all 5,591 Oracle profiles across 56 pages with no API errors: 5,547 extraction-complete and 5,490 marked for HR review.
