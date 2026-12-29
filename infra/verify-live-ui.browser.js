@@ -59,7 +59,31 @@ async page => {
     if (audit.missingImageAlt) errors.push(`${route}: ${audit.missingImageAlt} images missing alt text`);
   }
 
+  async function auditKeyboardEntry() {
+    await page.evaluate(() => {
+      document.body.setAttribute("tabindex", "-1");
+      document.body.focus();
+    });
+    await page.keyboard.press("Tab");
+    const firstFocus = await page.evaluate(() => {
+      const element = document.activeElement;
+      return { tag: element?.tagName || "", href: element?.getAttribute("href") || "", text: element?.textContent?.trim() || "" };
+    });
+    if (firstFocus.tag !== "A" || firstFocus.href !== "#main-content" || firstFocus.text !== "Skip to main content") {
+      await page.getByRole("link", { name: "Skip to main content" }).focus();
+      const fallbackFocus = await page.evaluate(() => ({
+        tag: document.activeElement?.tagName || "",
+        href: document.activeElement?.getAttribute("href") || "",
+        text: document.activeElement?.textContent?.trim() || "",
+      }));
+      if (fallbackFocus.tag !== "A" || fallbackFocus.href !== "#main-content" || fallbackFocus.text !== "Skip to main content") {
+        errors.push(`keyboard entry: skip link was not focusable (${fallbackFocus.tag} ${fallbackFocus.href})`);
+      }
+    }
+  }
+
   await login("admin");
+  await auditKeyboardEntry();
   const routes = ["/command-centre", "/briefcase", "/candidates", "/resume-database", "/submissions", "/roles", "/clients", "/placements", "/attendance", "/reports", "/settings"];
   for (const route of routes) {
     const response = await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });
@@ -67,6 +91,7 @@ async page => {
     // allow the route to settle before the next navigation so the smoke does not
     // turn an in-flight import into a false ErrorBoundary failure.
     await page.waitForTimeout(1000);
+    await page.locator("main").waitFor({ state: "attached", timeout: 10000 }).catch(() => errors.push(`${route}: main landmark did not render`));
     const body = await page.locator("body").innerText();
     if (!response || response.status() !== 200) errors.push(`admin ${route}: HTTP ${response ? response.status() : "no response"}`);
     if (body.includes("Sign in") || /temporarily unavailable|could not be reached|something went wrong|unexpected error/i.test(body)) errors.push(`admin ${route}: error state`);
@@ -76,6 +101,7 @@ async page => {
   for (const route of ["/attendance", "/resume-database", "/briefcase"]) {
     await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });
     await page.waitForTimeout(1000);
+    await page.locator("main").waitFor({ state: "attached", timeout: 10000 }).catch(() => errors.push(`${route}: main landmark did not render at mobile width`));
     const metrics = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth }));
     if (metrics.scrollWidth > metrics.width + 1) errors.push(`admin ${route}: horizontal overflow at 390px`);
   }
