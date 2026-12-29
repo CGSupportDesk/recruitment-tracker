@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — resume privacy and public careers boundary smoke
+
+- Unauthenticated access to the previously verified private PDF preview returned HTTP 401.
+- The public careers endpoint returned 27 roles and only job-facing fields (`id`, title, location, experience, skills, qualifications, description, openings and client name).
+- No resume bytes or internal candidate fields were exposed by the public route.
+
 ## 2026-12-29 — live Smart Resume search and preview smoke
 
 - Authenticated Oracle search for `skill=Python` returned three candidate profiles.
