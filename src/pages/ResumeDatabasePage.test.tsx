@@ -82,6 +82,17 @@ describe('ResumeDatabasePage HR review workflow', () => {
     await waitFor(() => expect(api.searchOracleCandidates).toHaveBeenLastCalledWith({ query: '', skill: '', min_experience: '', review_required: true, page: 1, page_size: 10 }));
   });
 
+  it('serializes the location filter when searching the database', async () => {
+    api.searchOracleCandidates.mockResolvedValue({ items: [], total: 0, page: 1, page_size: 10 });
+
+    render(<ResumeDatabasePage />);
+    await waitFor(() => expect(api.searchOracleCandidates).toHaveBeenCalledTimes(1));
+    fireEvent.change(screen.getByRole('textbox', { name: 'Filter by location' }), { target: { value: 'Bengaluru' } });
+    fireEvent.submit(screen.getByRole('form', { name: 'Search resume database' }));
+
+    await waitFor(() => expect(api.searchOracleCandidates).toHaveBeenLastCalledWith({ query: '', skill: '', location: 'Bengaluru', min_experience: '', page: 1, page_size: 10 }));
+  });
+
   it('clearly labels a profile whose extracted identity needs HR review', async () => {
     api.searchOracleCandidates.mockResolvedValue({
       items: [candidate({ full_name: null, extraction_status: 'complete', extraction_review_required: true })],

@@ -5,11 +5,12 @@ from sqlalchemy import Select, String, and_, case, func, or_, select, text
 from ..models import Application, Candidate
 
 
-def candidate_search_query(query: str | None, role_id: UUID | str | None, skill: str | None, min_experience: int | None, limit: int | None = 100, offset: int = 0, text_only: bool = False, review_required: bool | None = None) -> Select:
+def candidate_search_query(query: str | None, role_id: UUID | str | None, skill: str | None, min_experience: int | None, limit: int | None = 100, offset: int = 0, text_only: bool = False, review_required: bool | None = None, location: str | None = None) -> Select:
     statement = select(Candidate)
     ranked = False
     normalized_query = query.strip() if query and query.strip() else None
     normalized_skill = skill.strip() if skill and skill.strip() else None
+    normalized_location = location.strip() if location and location.strip() else None
     if normalized_query:
         pattern = f'%{normalized_query}%'
         conditions = [text("search_document @@ plainto_tsquery('simple', :search_query)")]
@@ -29,6 +30,8 @@ def candidate_search_query(query: str | None, role_id: UUID | str | None, skill:
         ranked = True
     if normalized_skill:
         statement = statement.where(Candidate.skills.ilike(f'%{normalized_skill}%'))
+    if normalized_location:
+        statement = statement.where(Candidate.location.ilike(f'%{normalized_location}%'))
     if min_experience is not None:
         statement = statement.where(Candidate.experience_years >= min_experience)
     if role_id:

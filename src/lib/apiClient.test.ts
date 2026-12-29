@@ -327,6 +327,15 @@ describe('apiClient', () => {
     expect(fetchMock.mock.calls[0][0]).toBe('/api/data?resource=resume-search&query=&review_required=true&page=1&page_size=10');
   });
 
+  it('serializes the resume location filter for the continuity search contract', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ items: [], total: 0, page: 1, page_size: 10 }) });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await searchOracleCandidates({ location: 'Bengaluru', page: 1, page_size: 10 });
+
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/data?resource=resume-search&query=&location=Bengaluru&page=1&page_size=10');
+  });
+
   it('uses the continuity resume retry endpoint when Oracle is not configured', async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ resume_id: 'resume-1', candidate_id: 'candidate-1', status: 'queued' }) });
     vi.stubGlobal('fetch', fetchMock);

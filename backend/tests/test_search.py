@@ -71,6 +71,13 @@ def test_review_status_filter_is_applied_when_requested():
     assert 'candidates.phone is not null' in clean_sql
 
 
+def test_location_filter_uses_a_bounded_substring_match():
+    statement = candidate_search_query(None, None, None, None, limit=25, location='Bengaluru')
+    sql = str(statement.compile(dialect=postgresql.dialect())).lower()
+
+    assert 'candidates.location ilike' in sql
+
+
 def test_compact_search_migration_keeps_profile_fields_and_excludes_raw_resume_body():
     source = Path(__file__).parents[1].joinpath('migrations', '025_compact_candidate_search_document.sql').read_text(encoding='utf-8')
 

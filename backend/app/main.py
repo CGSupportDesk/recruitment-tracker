@@ -1238,8 +1238,10 @@ async def public_career_upload(payload: PublicResumeUpload, _: None = Depends(pu
 
 
 @app.get('/api/v1/candidates/search', response_model=SearchResponse)
-async def search_candidates(query: str | None = Query(default=None, max_length=200), role_id: UUID | None = None, skill: str | None = Query(default=None, max_length=120), min_experience: int | None = Query(default=None, ge=0, le=80), review_required: bool | None = None, page: int = Query(default=1, ge=1, le=10000), page_size: int = Query(default=25, ge=1, le=100), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> SearchResponse:
-    cache_key = (claims.get('role'), claims.get('id'), query or '', str(role_id or ''), skill or '', min_experience, review_required, page, page_size)
+async def search_candidates(query: str | None = Query(default=None, max_length=200), role_id: UUID | None = None, skill: str | None = Query(default=None, max_length=120), location: str | None = Query(default=None, max_length=120), min_experience: int | None = Query(default=None, ge=0, le=80), review_required: bool | None = None, page: int = Query(default=1, ge=1, le=10000), page_size: int = Query(default=25, ge=1, le=100), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> SearchResponse:
+    if not isinstance(location, str):
+        location = None
+    cache_key = (claims.get('role'), claims.get('id'), query or '', str(role_id or ''), skill or '', location or '', min_experience, review_required, page, page_size)
     now = monotonic()
     cached = _candidate_search_cache.get(cache_key)
     if cached and now - cached[0] < _candidate_search_cache_ttl_seconds:
@@ -1256,7 +1258,7 @@ async def search_candidates(query: str | None = Query(default=None, max_length=2
         # sequential scan for broad text matches even though the GIN/trigram
         # indexes are materially faster on this workload. Keep the planner hint
         # transaction-local so unrelated API queries retain their normal plan.
-        if (query and query.strip()) or (skill and skill.strip()):
+        if (query and query.strip()) or (skill and skill.strip()) or (location and location.strip()):
             await db.execute(text('SET LOCAL enable_seqscan = off'))
         text_only = bool(query and query.strip())
         search_options = (
@@ -1273,12 +1275,12 @@ async def search_candidates(query: str | None = Query(default=None, max_length=2
         # Fetch one extra row so pagination can be decided without forcing
         # PostgreSQL to count the entire filtered relation for every page.
         fetch_limit = page_size + 1
-        statement = restrict_candidate_scope(candidate_search_query(query, role_filter, skill, min_experience, limit=fetch_limit, offset=offset, text_only=text_only, review_required=review_required).options(*search_options), claims)
+        statement = restrict_candidate_scope(candidate_search_query(query, role_filter, skill, min_experience, limit=fetch_limit, offset=offset, text_only=text_only, review_required=review_required, location=location).options(*search_options), claims)
         rows = (await db.execute(statement)).all()
         if not rows and text_only:
             # Preserve partial-name/structured-field search when full-text
             # tokenization finds no match, without penalizing normal searches.
-            fallback = restrict_candidate_scope(candidate_search_query(query, role_filter, skill, min_experience, limit=fetch_limit, offset=offset, text_only=False, review_required=review_required).options(*search_options), claims)
+            fallback = restrict_candidate_scope(candidate_search_query(query, role_filter, skill, min_experience, limit=fetch_limit, offset=offset, text_only=False, review_required=review_required, location=location).options(*search_options), claims)
             rows = (await db.execute(fallback)).all()
         has_more = len(rows) > page_size
         items = [row[0] for row in rows[:page_size]]
