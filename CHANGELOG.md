@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Formalized `TEST_CASES.csv` into a 23-column execution repository covering identity, module/submodule, requirement linkage, scenario, preconditions, test data, steps, expected/actual result, status, environment, browser/device, automation, date, defects and evidence; the project-docs gate now rejects malformed or incomplete rows.
+- Re-ran the hosted Playwright audit at 390px across all 12 authenticated routes: one named `main` per route, no unnamed buttons/links/inputs, no page-level horizontal overflow and no console errors. The 2027 attendance selector rendered January holidays including New Year Day and Republic Day.
 - Re-ran the autonomous release gate: frontend 35 files / 237 tests, backend 325 tests, documentation/landmark/brand/secret/bundle checks and infrastructure safety scripts passed. The existing pytest-asyncio deprecation warning remains non-blocking.
 - Added `npm run check:release`, a fixed-order fail-fast local release gate; its latest end-to-end run passed all 15 checks in 138.1 seconds.
 - Strengthened the live UI verifier with document-language and visible heading-hierarchy checks alongside its existing landmark, control, dialog, table, image-alt and duplicate-ID audits.
