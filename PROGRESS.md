@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — live Smart Resume search and preview smoke
+
+- Authenticated Oracle search for `skill=Python` returned three candidate profiles.
+- The first PDF profile returned an authenticated byte-range response: HTTP 206, `Content-Range: bytes 0-1023/165442`, `Accept-Ranges: bytes`, `application/pdf`, and exactly 1,024 bytes.
+- Search and private preview remained functional without downloading the complete resume.
+
 ## 2026-12-29 — OCI credential availability recheck
 
 - No OCI API configuration, Terraform credentials or OCI CLI profile is present in the workspace.
