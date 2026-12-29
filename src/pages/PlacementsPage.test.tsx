@@ -84,6 +84,27 @@ describe('PlacementsPage', () => {
     expect(await screen.findByText('Placement record updated.')).toBeInTheDocument();
   });
 
+  it('keeps the selected placement available when an update is rejected', async () => {
+    const placement = {
+      id: 'placement-1', candidate_id: 'candidate-1', role_id: 'role-1', client_id: 'client-1', status: 'Offer extended',
+      offer_date: null, joining_date: null, placement_date: null, replacement_until: null, salary: null, fee_amount: null,
+      invoice_number: null, invoice_status: 'Not invoiced', invoice_date: null, payment_due_date: null, payment_received_date: null,
+      payment_amount: null, notes: null,
+    } as const;
+    api.fetchOracleApplications.mockResolvedValue({ applications: [{ id: 'application-1', candidate_id: 'candidate-1', candidate_name: 'Candidate One', role_id: 'role-1', role_title: 'Recruiter' }] });
+    api.fetchOraclePlacements.mockResolvedValue({ placements: [placement] });
+    api.updateOraclePlacement.mockRejectedValue(new Error('Placement update rejected'));
+    render(<PlacementsPage />);
+
+    await screen.findByText('Candidate One');
+    fireEvent.click(screen.getByRole('button', { name: /Candidate One/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save placement changes' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Placement update rejected');
+    expect(screen.getByRole('heading', { name: 'Update placement' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Save placement changes' })).toBeEnabled();
+  });
+
   it('keeps placement records visible when the application queue is unavailable', async () => {
     api.fetchOracleApplications.mockRejectedValue(new Error('Application queue unavailable'));
     api.fetchOraclePlacements.mockResolvedValue({ placements: [{ id: 'placement-2', candidate_id: 'candidate-2', role_id: 'role-2', client_id: null, status: 'Placed', invoice_status: 'Paid' }] });

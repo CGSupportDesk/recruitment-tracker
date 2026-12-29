@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added frontend failure-path coverage for placement lifecycle updates and client-response saves; rejected mutations now have regressions proving the selected record/editor remains available for retry. Full frontend suite now passes 32 files / 220 tests; lint passes.
 - Verified the runtime-maintenance push `b3ef0a2`: `truhyre-ci#1075` completed successfully in 59 seconds and `truhyre-hosted-smoke#430` completed successfully in 24 seconds; the hosted run no longer reports the deprecated Node 20 action warning.
 - Updated the GitHub Actions workflow dependencies to the current Node 24-compatible major releases (`checkout@v7`, `setup-node@v7`, `setup-python@v7`) to remove the deprecated Node 20 runtime warning from CI. The workflow files pass whitespace validation; hosted verification will run on push.
 - Added Roles workspace regression coverage for candidate status updates and safe deletion failure handling; the candidate row remains visible when the API rejects deletion. Full frontend suite now passes 32 files / 218 tests.

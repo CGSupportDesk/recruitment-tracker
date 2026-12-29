@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Frontend mutation failure coverage
+
+- Added regressions for rejected placement lifecycle updates and rejected client-response saves; both preserve the selected record/editor and expose a retryable alert.
+- Focused placement/submission coverage passed 13/13, the full frontend suite passed 32 files / 220 tests, and lint passed.
+
 ## 2026-12-29 — Runtime-maintenance CI verification
 
 - GitHub `truhyre-ci#1075` passed in 59 seconds and `truhyre-hosted-smoke#430` passed in 24 seconds for commit `b3ef0a2`; the new hosted run has no Node 20 deprecation annotation.

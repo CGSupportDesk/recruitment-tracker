@@ -83,6 +83,20 @@ describe('SubmissionsPage', () => {
     expect(await screen.findByText('Client response saved.')).toBeInTheDocument();
   });
 
+  it('keeps the response editor available when the client-response update is rejected', async () => {
+    api.fetchOracleClientSubmissions.mockResolvedValue([{ id: 'submission-1', candidate_id: 'candidate-1', role_id: 'role-1', client_id: 'client-1', submitted_by: 'lead-1', submitted_at: '2026-10-01', candidate_summary: 'Existing', client_response: null, response_status: 'Awaiting response' }]);
+    api.updateOracleClientSubmission.mockRejectedValue(new Error('Client response service unavailable'));
+    render(<SubmissionsPage {...props} />);
+
+    const response = await screen.findByLabelText('Client response for Candidate One');
+    fireEvent.change(response, { target: { value: 'Please follow up next week.' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save response for Candidate One' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Client response service unavailable');
+    expect(screen.getByDisplayValue('Please follow up next week.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Save response for Candidate One' })).toBeEnabled();
+  });
+
   it('navigates paginated client submissions', async () => {
     api.fetchOracleClientSubmissions.mockImplementation((_pagination: { page: number }) => Promise.resolve({
       submissions: [{ id: `submission-${_pagination.page}`, candidate_id: 'candidate-1', role_id: 'role-1', client_id: 'client-1', submitted_by: 'lead-1', submitted_at: '2026-10-01', candidate_summary: 'Existing', client_response: null, response_status: 'Awaiting response' }],
