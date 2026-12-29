@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-29 — live resume-search performance and Oracle health recheck
+
+- Read-only authenticated search burst: 20/20 HTTP 200 responses; minimum 191.5 ms, median 1,460.1 ms, p95 2,435.4 ms, maximum 2,440.3 ms.
+- Oracle `/ready` reports `database=ok`, `migrations=ok`, `redis=ok` and `resume_storage=ok`.
+- Oracle services `truhyre-api`, `truhyre-worker`, `truhyre-caddy` and `truhyre-backup.timer` are all active.
+- The current result is within the existing cold-start variability track; no speculative performance rewrite or production mutation was made.
+
 ## 2026-12-29 — current regression and Smart Resume pagination recheck
 
 - Re-ran the backend regression suite: `306 passed`, with only the existing `pytest-asyncio` deprecation warning.
