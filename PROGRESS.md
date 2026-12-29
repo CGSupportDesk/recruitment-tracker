@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — mobile Admin settings workflow recheck
+
+- Authenticated Settings QA at 390×844 rendered the main content landmark and all four user password controls without horizontal overflow (`scrollWidth=380`, viewport `390`).
+- Four password-change controls were present for the four active staff accounts; the storage warning remained the only expected alert.
+- The viewport override was reset after the check; no production data was modified.
+
 ## 2026-12-29 — admin credential-control UX hardening
 
 - Removed the redundant hidden username input from each Admin password-change form; the password field remains masked and uses `autocomplete=new-password`.
