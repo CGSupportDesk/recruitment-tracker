@@ -13,6 +13,7 @@
 - Constraint: no paid resource, billing change or unapproved cloud mutation will be created automatically.
 - Next action: provision or attach an approved Always Free-compatible private volume of at least 50 GB, mount it as the resume storage root, migrate/verify the existing private files and re-run readiness plus backup/restore checks.
 - Official Oracle Free Tier guidance rechecked 29 Dec 2026: the home region includes 200 GB total of combined Always Free boot and block-volume storage, and an attached block volume can expand a compute instance. The volume must be created in the tenancy home region to remain Always Free; creating it elsewhere can incur regular charges. Safe next action is therefore to confirm the tenancy home region and remaining block-volume quota in the OCI console, then create only an Always Free-eligible 50 GB+ block volume there. No cloud resource was created during this recheck.
+- Official reference: https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm
 
 ### B-015 — Accessible Vercel account is connected to the wrong GitHub repository (resolved)
 
