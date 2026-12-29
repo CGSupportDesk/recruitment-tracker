@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-29 — Current full regression and live role recheck
+
+- Frontend regression passes 33 files / 224 tests; backend regression passes 324 tests with one existing `pytest-asyncio` deprecation warning.
+- ESLint and the production build pass.
+- Live Oracle API contract verification passes 35 checks across health, readiness and Admin, HR Lead and HR Executive.
+- Live role-isolation and mutation-boundary verification pass for all three roles, including duplicate-username, self-delete and attendance safeguards; no production records were created or changed.
+
 ## 2026-12-29 — Cross-browser smoke after mobile retry hardening
 
 - Firefox and WebKit both passed the live UI verifier: 11 internal routes, 3 mobile routes, 2 role guards and Careers, with zero console/page errors.

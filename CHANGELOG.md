@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran the full regression and live authorization gates: frontend 224 tests, backend 324 tests, lint, production build, 35 Oracle API contract checks, role isolation and mutation boundaries all passed; no production data was changed.
 - Re-ran the hardened hosted UI smoke in Firefox and WebKit; both passed all internal, mobile, role-guard and Careers checks with zero console/page errors.
 - Rechecked Oracle operations and backup recovery evidence: all services are active, the latest database/resume backup passed checksums and readability, and freshness is within the 36-hour limit.
 - Hardened the hosted UI verifier against a transient session/bootstrap race on mobile route navigation by retrying one missing main landmark; the full Chrome smoke passed with zero console/page errors.
