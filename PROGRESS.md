@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — public careers client/API smoke
+
+- Hostinger careers shell returned HTTP 200 and its referenced client bundle returned HTTP 200.
+- The bundle contains the `Open roles` and `Apply` UI markers; the Oracle public careers API returned 27 roles.
+- No candidate application was submitted; the initial shell-only text check was discarded because the Vite page loads content client-side.
+
 ## 2026-12-29 — Vercel commercial eligibility policy recheck
 
 - Vercel’s current official Terms of Service still limit Hobby use to personal or non-commercial use, and the pricing page describes Hobby as intended for personal projects.
