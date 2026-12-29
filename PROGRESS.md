@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Simplified navigation and embedded notes QA
+
+- Navigation, App routing, Briefcase and embedded candidate/client contact-note tests passed 22/22.
+- Confirmed the standalone Communications route redirects to Candidates and is absent from role navigation; contact notes remain available within record details and Work Hub.
+
 ## 2026-12-29 — Dashboard chart-label regression
 
 - Dashboard chart coverage passes 1/1; monthly labels remain chronological, numeric totals are visible, and status/aging charts expose data labels and summary values using the shared brand palette.
