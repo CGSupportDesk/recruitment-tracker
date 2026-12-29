@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Live authorization and search benchmark recheck
+
+- The read-only role mutation boundary verifier passed 36/36 assertions across Admin, HR Lead and HR Executive.
+- Smart Resume search returned 20/20 HTTP 200 for both `engineer` and no-query bursts at concurrency 4; p95 was 1,554.6ms and 362.7ms respectively. No production data changed.
+
 ## 2026-12-29 — QA baseline documentation verification
 
 - Documentation commit `4e92f33` passed CI `#1081` and hosted smoke `#436`; the synchronized 220-frontend-test / 324-backend-test baseline is verified.

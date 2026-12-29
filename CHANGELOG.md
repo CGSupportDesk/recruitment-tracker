@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran read-only live QA against Oracle: role mutation boundaries passed 36/36; Smart Resume search returned 20/20 HTTP 200 for both `engineer` and no-query bursts. At concurrency 4, `engineer` p95 was 1,554.6ms and no-query p95 was 362.7ms; no production data changed.
 - Re-ran the live Chrome smoke after the current release: 11 Admin routes, 3 mobile routes, 2 role guards and public Careers passed with zero console/page errors; no production data was changed.
 - Verified documentation follow-up `a5d1279`: `truhyre-ci#1078` and `truhyre-hosted-smoke#433` both completed successfully.
 - Verified mutation-coverage commit `a399d48`: `truhyre-ci#1077` and `truhyre-hosted-smoke#432` are successful for the current source, with frontend/backend jobs green and hosted smoke passing.
