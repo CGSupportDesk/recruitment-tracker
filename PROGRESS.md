@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Vercel commercial eligibility policy recheck
+
+- Vercel’s current official Terms of Service still limit Hobby use to personal or non-commercial use, and the pricing page describes Hobby as intended for personal projects.
+- truhyre is an internal company recruitment system, so the current technically healthy Hobby deployment cannot be treated as commercially eligible without an approved plan or a different zero-cost hosting decision.
+- No billing change, upgrade or hosting migration was made. References: <https://vercel.com/legal/terms> and <https://vercel.com/pricing>.
+
 ## 2026-12-29 — Oracle resume-search performance recheck
 
 - The read-only authenticated search benchmark completed 20/20 HTTP 200 requests.
