@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-29 — Route-wide UI/UX audit pass
+
+- Completed live visual inspection of Login, Dashboard, My Day, Work Hub, Candidates, Resume DB, Submissions, Roles, Clients, Placements, Attendance, Reports and Settings.
+- Verified the responsive layouts at 390×844 for the redesigned login, Resume DB, Roles, Candidates, Settings, Work Hub, Reports, Submissions, Placements and My Day surfaces; dense operational tables now remain readable as labeled cards.
+- Confirmed the shared truhyre red palette, Lucide icon treatment, focus affordances, visible form labels, chart labels/numbers and empty/loading states across the inspected routes.
+- No source changes were required during the final Command Centre pass; the latest production source remains `da55bad`, with focused and full frontend QA already green for the preceding changes.
+
 ## 2026-12-29 — Submission and placement form hierarchy
 
 - Added visible field labels to Client Submissions and Offers/Placements creation flows so dropdown values and summary fields remain understandable without relying on placeholders.

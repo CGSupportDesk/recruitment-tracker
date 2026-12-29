@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Completed a route-wide live UI/UX inspection across all internal modules and recorded responsive, branding, accessibility, chart-label and empty-state verification evidence.
 - Added explicit labels to the Submission and Placement creation forms, improving hierarchy and mobile clarity without changing pipeline behavior; focused tests, lint and build pass.
 - Improved Reports hierarchy with visible filter labels and responsive result cards for mobile widths; report filtering and CSV export behavior is unchanged, and focused tests, lint and build pass.
 - Updated remaining integrated Work Hub labels from “Closing Gap” to `truhyre` so the module uses the same product identity as the rest of the application.
