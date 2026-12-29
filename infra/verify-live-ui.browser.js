@@ -145,6 +145,27 @@ async page => {
     const metrics = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth }));
     if (metrics.scrollWidth > metrics.width + 1) errors.push(`admin ${route}: horizontal overflow at 390px`);
   }
+  const responsiveRoutes = ["/attendance", "/resume-database", "/briefcase", "/clients", "/roles", "/reports", "/settings"];
+  const responsiveWidths = [320, 360, 375, 390, 414, 768, 1024];
+  let responsiveChecks = 0;
+  for (const width of responsiveWidths) {
+    await page.setViewportSize({ width, height: width < 768 ? 844 : 900 });
+    for (const route of responsiveRoutes) {
+      await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });
+      await page.waitForTimeout(300);
+      await waitForMain(route, `${route}: ${width}px responsive main landmark`);
+      const metrics = await page.evaluate(() => {
+        const width = document.documentElement.clientWidth;
+        const offenders = Array.from(document.querySelectorAll("body *")).map((element) => {
+          const rect = element.getBoundingClientRect();
+          return { tag: element.tagName.toLowerCase(), className: element.className, left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width), clientWidth: element.clientWidth, scrollWidth: element.scrollWidth };
+        }).filter((item) => item.right > width + 1 || item.left < -1 || item.scrollWidth > item.clientWidth + 1).sort((a, b) => Math.max(b.right - width, b.scrollWidth - b.clientWidth) - Math.max(a.right - width, a.scrollWidth - a.clientWidth)).slice(0, 5);
+        return { width, documentScrollWidth: document.documentElement.scrollWidth, bodyScrollWidth: document.body.scrollWidth, offenders };
+      });
+      responsiveChecks += 1;
+      if (metrics.scrollWidth > metrics.width + 1) errors.push(`admin ${route}: horizontal overflow at ${width}px (${JSON.stringify(metrics.offenders)})`);
+    }
+  }
   await page.setViewportSize({ width: 1280, height: 900 });
 
   await login("lead");
@@ -177,5 +198,5 @@ async page => {
   if (errors.length || unexpectedConsoleErrors.length || pageErrors.length || unexpectedFailedResponses.length) {
     throw new Error(JSON.stringify({ errors, consoleErrors: unexpectedConsoleErrors, pageErrors, failedResponses: unexpectedFailedResponses }));
   }
-  return JSON.stringify({ adminRoutes: routes.length, mobileRoutes: 3, roleChecks: 2, destructiveDialogChecks, careers: "loaded", consoleErrors: 0, pageErrors: 0 });
+  return JSON.stringify({ adminRoutes: routes.length, mobileRoutes: 3, responsiveChecks, roleChecks: 2, destructiveDialogChecks, careers: "loaded", consoleErrors: 0, pageErrors: 0 });
 }

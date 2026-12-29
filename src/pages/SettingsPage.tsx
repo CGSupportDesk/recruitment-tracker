@@ -673,7 +673,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                 Production data is served by the Oracle API. Keep PostgreSQL,
                 Redis, JWT secrets and resume storage on the private API host.
               </p>
-              <div className="rounded-lg bg-ink p-4 font-mono text-xs text-white">
+              <div className="break-all rounded-lg bg-ink p-4 font-mono text-xs text-white">
                 VITE_API_BASE_URL=https://api.theclosinggap.net
               </div>
               <p>
@@ -689,7 +689,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                 continuity mode temporary and switch to the Oracle origin after
                 its readiness check passes.
               </p>
-              <div className="rounded-lg bg-ink p-4 font-mono text-xs text-white">
+              <div className="break-all rounded-lg bg-ink p-4 font-mono text-xs text-white">
                 VITE_API_BASE_URL=https://api.theclosinggap.net
               </div>
               <p>

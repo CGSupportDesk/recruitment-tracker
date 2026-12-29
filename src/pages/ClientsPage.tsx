@@ -69,9 +69,9 @@ export function ClientsPage({ clients, roles, candidates, actions }: ClientsPage
   }
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
+    <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
       {actionError && <div role="alert" className="xl:col-span-2 rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-800">{actionError}</div>}
-      <section className="glass-panel overflow-hidden">
+      <section className="glass-panel min-w-0 overflow-hidden">
         <div className="flex flex-col gap-4 border-b border-slate-100 p-5 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-lg font-semibold">Clients</h2>
