@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-29 — consolidated release gate recheck
+
+- Backend suite passed: `306 passed`.
+- Frontend suite passed: `32` test files / `204 passed`.
+- `pip-audit -r backend/requirements.txt` reported no known vulnerabilities.
+- The admin login credential was independently verified against the live Oracle API with username `admin` and the newly requested password; the live response returned HTTP 200 with the Admin role.
+
 ## 2026-12-29 — post-promotion hosted continuity gate
 
 - `infra/verify-hosted-continuity.ps1 -CheckOracle` passed after the lazy-loading release promotion.
