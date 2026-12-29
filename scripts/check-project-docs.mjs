@@ -20,11 +20,23 @@ const required = [
 const missing = required.filter((file) => !existsSync(file));
 const traceability = readFileSync('REQUIREMENTS_TRACEABILITY_MATRIX.csv', 'utf8').split(/\r?\n/).filter(Boolean);
 const testCases = readFileSync('TEST_CASES.csv', 'utf8').split(/\r?\n/).filter(Boolean);
+const requiredTestCaseFields = [
+  'Test Case ID', 'Module', 'Submodule', 'Feature', 'Requirement Reference',
+  'Scenario', 'Test Case Description', 'Testing Type', 'Priority', 'Severity',
+  'Preconditions', 'Test Data', 'Execution Steps', 'Expected Result', 'Actual Result',
+  'Execution Status', 'Environment', 'Browser or Device', 'Automation Status',
+  'Execution Date', 'Defect Reference', 'Evidence or Screenshot', 'Additional Remarks',
+];
+const testCaseHeader = testCases[0]?.split(',') ?? [];
+const missingTestCaseFields = requiredTestCaseFields.filter((field) => !testCaseHeader.includes(field));
+const malformedTestCaseRows = testCases.slice(1).filter((row) => row.split(',').length !== testCaseHeader.length);
 
-if (missing.length || traceability.length < 2 || testCases.length < 2) {
+if (missing.length || traceability.length < 2 || testCases.length < 2 || missingTestCaseFields.length || malformedTestCaseRows.length) {
   if (missing.length) console.error(`Missing project artifacts: ${missing.join(', ')}`);
   if (traceability.length < 2) console.error('Requirements traceability matrix has no data rows.');
   if (testCases.length < 2) console.error('Test case repository has no data rows.');
+  if (missingTestCaseFields.length) console.error(`Test case repository is missing required fields: ${missingTestCaseFields.join(', ')}`);
+  if (malformedTestCaseRows.length) console.error(`Test case repository has ${malformedTestCaseRows.length} malformed row(s).`);
   process.exit(1);
 }
 
