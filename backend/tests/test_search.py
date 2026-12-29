@@ -54,12 +54,11 @@ def test_role_filter_matches_linked_and_resume_only_profiles_for_role_specific_s
     statement = candidate_search_query(None, 'role-123', None, None, limit=None)
     sql = str(statement.compile(dialect=postgresql.dialect())).lower()
 
-    assert 'left outer join applications' in sql
+    assert 'exists (select applications.id' in sql
     assert 'applications.role_id' in sql
     assert 'join roles' in sql
     assert 'roles.title' in sql
     assert 'candidates.job_titles ilike' in sql
-    assert 'select distinct' in sql
 
 
 def test_review_status_filter_is_applied_when_requested():
