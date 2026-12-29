@@ -55,13 +55,26 @@ async page => {
         .filter((id, index, ids) => ids.indexOf(id) === index);
       const unnamedDialogs = Array.from(document.querySelectorAll('[role="dialog"],dialog')).filter(element => !accessibleName(element));
       const incompleteTables = Array.from(document.querySelectorAll("table")).filter(table => !table.querySelector("caption") || !table.querySelector("thead th,th[scope]"));
+      const visibleHeadings = Array.from(document.querySelectorAll("h1,h2,h3,h4,h5,h6")).filter(element => {
+        const style = window.getComputedStyle(element);
+        return style.display !== "none" && style.visibility !== "hidden" && element.getClientRects().length > 0;
+      });
+      const headingLevels = visibleHeadings.map(element => Number(element.tagName.slice(1)));
+      const headingIssues = [];
+      if (!headingLevels.includes(1)) headingIssues.push("missing h1");
+      if (headingLevels.filter(level => level === 1).length > 1) headingIssues.push("multiple h1 elements");
+      for (let index = 1; index < headingLevels.length; index += 1) {
+        if (headingLevels[index] > headingLevels[index - 1] + 1) headingIssues.push(`heading level jumps from h${headingLevels[index - 1]} to h${headingLevels[index]}`);
+      }
       return {
         mainCount: document.querySelectorAll("main").length,
+        documentLanguage: document.documentElement.getAttribute("lang")?.trim() || "",
         unnamedControls: controls.filter(element => !accessibleName(element)).map(element => element.tagName.toLowerCase()),
         unnamedFormFields: formFields.filter(element => !accessibleName(element)).map(element => element.tagName.toLowerCase()),
         duplicateIds,
         unnamedDialogs: unnamedDialogs.length,
         incompleteTables: incompleteTables.length,
+        headingIssues,
         missingImageAlt: Array.from(document.images).filter(image => !image.hasAttribute("alt")).length,
       };
     });
@@ -71,6 +84,8 @@ async page => {
     if (audit.duplicateIds.length) errors.push(`${route}: duplicate ids (${audit.duplicateIds.join(", ")})`);
     if (audit.unnamedDialogs) errors.push(`${route}: ${audit.unnamedDialogs} unnamed dialogs`);
     if (audit.incompleteTables) errors.push(`${route}: ${audit.incompleteTables} tables missing a caption or header cells`);
+    if (!audit.documentLanguage) errors.push(`${route}: document language is missing`);
+    if (audit.headingIssues.length) errors.push(`${route}: heading structure (${audit.headingIssues.join("; ")})`);
     if (audit.missingImageAlt) errors.push(`${route}: ${audit.missingImageAlt} images missing alt text`);
   }
 
