@@ -3576,3 +3576,9 @@ Last verified in this session:
 - Focused dialog and workflow tests passed 34 tests; the full frontend regression passed 34 files / 231 tests. Build, lint, bundle, brand, docs and tracked-secret gates passed.
 - Extended the live UI verifier to exercise all three available destructive-dialog flows and to wait for role redirects deterministically. The hosted Chrome run passed 11 routes, 3 mobile checks, 2 role guards, 3 destructive-dialog checks and Careers with zero console/page errors.
 - Added a commit-bound `truhyre-release` HTML marker to make hosted release verification robust to harmless Vercel/local byte-level bundler differences. The marker gate will become authoritative after the next deployment.
+
+## 2026-12-30 — Commit-bound hosted release verified
+
+- Production HTML now reports the same commit-bound release marker as the current checkout: `9ba020f`.
+- `infra/verify-live-bundle.ps1` passed. Vercel’s generated JavaScript bytes differ from the local Windows build, but the hosted shell is bound to the exact current Git commit; no stale release is being accepted.
+- GitHub hosted-smoke run `52611693357` and CI run `52611693456` completed successfully for the release.
