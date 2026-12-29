@@ -4,6 +4,11 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   build: {
+    modulePreload: {
+      // Charts are only needed after an authenticated dashboard route opens.
+      // Do not put the 400KB chart vendor chunk on the login critical path.
+      resolveDependencies: (_filename, dependencies) => dependencies.filter((dependency) => !dependency.includes('charts-')),
+    },
     rollupOptions: {
       output: {
         manualChunks(id: string) {

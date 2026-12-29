@@ -9,6 +9,7 @@
 - Live hosted continuity preflight passed: internal/careers shells 200, retired Vercel boundaries 410, protected Oracle search 401, Oracle health/readiness 200, 27 career roles, and both approved CORS origins.
 - Authenticated live UI smoke passed on Chrome, Firefox and WebKit: 11 internal routes, 3 mobile routes, 2 role checks, Careers loaded, and zero console/page errors.
 - Lighthouse baseline identified internal live scores of Performance 69, Accessibility 92, Best Practices 100 and SEO 91; source fixes added for the login landmark, contrast failure and missing robots.txt, pending deployment recheck.
+- Production recheck reached 97/100/100/100 desktop Lighthouse scores; mobile performance was 82, so Vite now excludes the 410KB chart chunk from the login module-preload critical path while preserving route-level lazy loading.
 
 ## 2026-12-30 — Enterprise audit foundation and brand assets
 
