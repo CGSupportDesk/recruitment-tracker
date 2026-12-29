@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Updated the GitHub Actions workflow dependencies to the current Node 24-compatible major releases (`checkout@v7`, `setup-node@v7`, `setup-python@v7`) to remove the deprecated Node 20 runtime warning from CI. The workflow files pass whitespace validation; hosted verification will run on push.
 - Added Roles workspace regression coverage for candidate status updates and safe deletion failure handling; the candidate row remains visible when the API rejects deletion. Full frontend suite now passes 32 files / 218 tests.
 - Added HR Lead command-centre regression coverage for team-task creation, including trimmed title, selected assignee, due-date serialization, API payload and immediate queue insertion. Full frontend suite now passes 32 files / 217 tests.
 - Rechecked Oracle operations over SSH: API, worker, Caddy and backup timer are active; the latest verified backup `20261229T025601Z` passed checksums, PostgreSQL dump readability, resume-archive safety and the 36-hour freshness gate at approximately 3.1 hours old. Resume storage remains 1.5GB on the current boot-volume layout; no data was changed.

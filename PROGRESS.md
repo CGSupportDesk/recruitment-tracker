@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — GitHub Actions runtime maintenance
+
+- Updated checkout, setup-node and setup-python to their current Node 24-compatible major releases in both workflows, addressing the GitHub Actions Node 20 deprecation warning without changing application behavior or deployment targets.
+- Local workflow diff whitespace validation passed; the remote CI and hosted-smoke runs remain the authoritative post-push verification.
+
 ## 2026-12-29 — Roles mutation regression coverage
 
 - Added a Roles workspace regression for candidate status updates and deletion rejection handling; the API payload is verified and the candidate row remains available after a failed delete.
