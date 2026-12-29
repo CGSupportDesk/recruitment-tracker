@@ -1162,4 +1162,5 @@
 - Added deterministic parsing for explicit job-profile/position/occupation, technical-expertise/core-skills and educational-qualification labels.
 - Unlabelled work-history prose is still not promoted into structured fields.
 - Extractor coverage passes 36 tests and the full backend suite passes 323 tests.
+- Oracle readiness passed after rollout; a bounded 50-resume review reprocess completed with zero enqueue failures. The live audit measured additional explicit location, skills, title, employer and education values without fabricating missing facts.
 
