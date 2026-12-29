@@ -8,6 +8,7 @@
 - Validation passed: production build, ESLint, brand consistency, tracked-secret scan and frontend regression (33 files / 228 tests).
 - Follow-up validation passed: backend regression (325 tests), initial bundle budget (53.3KB / 102.4KB), with one documented pytest-asyncio deprecation warning.
 - Added `check:docs` and a CI quality gate that verifies all 29 required project/QA/brand artifacts plus non-empty test-case and traceability repositories; the check, lint and build pass.
+- Added 16px, 32px, 48px, 192px and 512px PNG exports generated from the canonical SVG mark; manifest and Apple Touch icon now use the raster assets where appropriate. Dimensions were verified exactly and the artifact gate now covers 34 files.
 - The documentation transparently records remaining operational blockers: Oracle capacity/restore evidence, formal UAT/beta, full accessibility/performance/device matrices and Vercel commercial eligibility.
 
 ## 2026-12-29 — Route-wide UI/UX audit pass

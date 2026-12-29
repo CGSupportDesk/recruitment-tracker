@@ -10,6 +10,9 @@ const required = [
   'PRODUCTION_READINESS_REPORT.md', 'KNOWN_ISSUES.md', 'CHANGELOG.md', 'FINAL_RELEASE_REPORT.md',
   'public/brand/truhyre-mark.svg', 'public/brand/truhyre-logo-horizontal.svg',
   'public/brand/truhyre-logo-stacked.svg', 'public/brand/truhyre-logo-monochrome.svg',
+  'public/brand/truhyre-mark-16.png', 'public/brand/truhyre-mark-32.png',
+  'public/brand/truhyre-mark-48.png', 'public/brand/truhyre-mark-192.png',
+  'public/brand/truhyre-mark-512.png',
   'public/site.webmanifest',
 ];
 

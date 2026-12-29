@@ -10,5 +10,6 @@ The truhyre mark is a connected `T` path: a clear route from talent to opportuni
 - `/brand/truhyre-logo-horizontal.svg` — primary horizontal lockup.
 - `/brand/truhyre-logo-stacked.svg` — centered/vertical lockup.
 - `/brand/truhyre-logo-monochrome.svg` — monochrome fallback.
+- `/brand/truhyre-mark-16.png`, `-32.png`, `-48.png`, `-192.png`, `-512.png` — raster exports generated from the same mark for browser and app-icon compatibility.
 
 Use the mark at 16px minimum only when the surrounding context already identifies truhyre; otherwise use the wordmark. Keep clear space equal to the mark's corner radius. Do not recolour, stretch, rotate or add unapproved effects.
