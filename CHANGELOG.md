@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Audited the Admin-only presence workflow: browser heartbeats count platform activity, visible-but-idle tabs stop adding minutes, manual Available/Away/OOO controls remain protected, and the effective status resolves to Away after five minutes without a heartbeat.
 - Re-ran the authenticated Oracle API contract gate with all three current roles: 35 checks passed across health/readiness, profiles, recruitment data, search, applications, tasks, chat, notifications, command centre, attendance, reports and team operations.
 - Completed a focused code audit of assigned-record authorization across candidates, applications, roles, clients, submissions, placements, tasks and communication notes; each inspected HR Executive path applies the expected ownership/assignment predicate, with no new bypass found.
 - GitHub Actions completed successfully for the latest operational documentation push `9f0d5e8`; both `truhyre-ci` and `truhyre-hosted-smoke` are green.

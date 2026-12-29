@@ -3031,3 +3031,4 @@ Last verified in this session:
 - GitHub Actions for commit `9f0d5e8` completed successfully for both `truhyre-ci` and `truhyre-hosted-smoke`.
 - Focused assigned-record code audit found no new HR Executive scope bypass across candidate, application, role, client, submission, placement, task or communication-note handlers.
 - The read-only Oracle API contract verifier passed all 35 checks across health/readiness and the three live roles.
+- Presence workflow audit confirmed the five-minute inactivity rule, platform-minute accounting and Admin-only status controls; existing unit/live authorization coverage remains green.
