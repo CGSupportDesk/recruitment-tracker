@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Firefox and WebKit hosted smoke
+
+- Live Firefox and WebKit verification each passed 11 internal routes, 3 mobile routes, 2 role guards and public Careers.
+- Both browsers reported zero console errors and zero page errors; no production records were changed.
+
 ## 2026-12-29 — Live Smart Resume search benchmark
 
 - Read-only authenticated burst against Oracle returned 20/20 HTTP 200 for ranked `engineer` search (concurrency 4, p95 3,692.0 ms; median 311.2 ms).
