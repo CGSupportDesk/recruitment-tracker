@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Direct Smart Resume API and preview check
+
+- Authenticated Oracle search returned a candidate result for a role query and the linked private resume content endpoint returned HTTP 206 for a byte-range request.
+- The check confirmed the search-to-resume link and protected partial-content preview path without exposing candidate data or downloading a complete resume.
+
 ## 2026-12-29 — Fresh hosted functional smoke
 
 - Chrome smoke passed all 11 internal routes, including Smart Resume, 3 mobile routes, 2 role guards and public Careers with zero console/page errors.
