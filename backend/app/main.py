@@ -260,7 +260,7 @@ async def choose_available_recruiter(db: AsyncSession) -> StaffUser:
     if not executives:
         raise HTTPException(status_code=409, detail='No HR Executives are available for assignment.')
     today = datetime.now(timezone.utc).date()
-    attendance_rows = list((await db.execute(select(StaffAttendance).where(StaffAttendance.user_id.in_([user.id for user in executives]), StaffAttendance.attendance_date == today))).scalars().all())
+    attendance_rows = list((await db.execute(select(StaffAttendance).where(StaffAttendance.user_id.in_([user.id for user in executives]), StaffAttendance.attendance_date == today, StaffAttendance.approval_status == 'approved'))).scalars().all())
     attendance = {row.user_id: row.status for row in attendance_rows}
     available = [user for user in executives if attendance.get(user.id) in {'Present', 'Half day - first half', 'Half day - second half'}]
     if not available:

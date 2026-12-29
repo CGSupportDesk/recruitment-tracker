@@ -2544,6 +2544,47 @@ def test_application_auto_assignment_updates_assignee_and_status(monkeypatch):
     assert result['application']['assigned_name'] == 'Available Executive'
 
 
+def test_auto_assignment_ignores_pending_attendance():
+    from backend.app.main import choose_available_recruiter
+    from backend.app.models import StaffAttendance, StaffUser
+
+    executive_id = UUID('00000000-0000-0000-0000-000000000076')
+    executive = StaffUser(id=executive_id, username='pending.exec', full_name='Pending Executive', password_hash='hash', role='hr_executive')
+    today = datetime.now(timezone.utc).date()
+
+    class ScalarResult:
+        def __init__(self, items):
+            self.items = items
+
+        def scalars(self):
+            return self
+
+        def all(self):
+            return self.items
+
+    class RowResult:
+        def all(self):
+            return []
+
+    class FakeSession:
+        def __init__(self):
+            self.calls = 0
+
+        async def execute(self, _statement):
+            self.calls += 1
+            if self.calls == 1:
+                return ScalarResult([executive])
+            if self.calls == 2:
+                statement = str(_statement)
+                assert 'staff_attendance.approval_status' in statement
+                assert _statement.compile().params.get('approval_status_1') == 'approved'
+                return ScalarResult([])
+            return RowResult()
+
+    with pytest.raises(HTTPException, match='No available HR Executive'):
+        asyncio.run(choose_available_recruiter(FakeSession()))
+
+
 def test_executive_task_update_rejects_out_of_scope_linked_context(monkeypatch):
     from fastapi import HTTPException
     from backend.app.main import update_task
