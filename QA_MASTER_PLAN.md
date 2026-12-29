@@ -12,4 +12,4 @@ Build, lint, frontend regression, backend regression, authorization, secrets sca
 
 ## Current case inventory
 
-`TEST_CASES.csv` contains 57 risk-based cases across authentication, authorization, security, resume intelligence, Careers, attendance, tasks, matching, submissions, placements, collaboration, UI, accessibility, performance, database recovery and compatibility. Current documented status is 49 PASS, 1 PARTIAL, 5 NOT EXECUTED and 2 BLOCKED. The unexecuted and blocked cases are intentionally visible; they are not counted as release-complete evidence.
+`TEST_CASES.csv` contains 57 risk-based cases across authentication, authorization, security, resume intelligence, Careers, attendance, tasks, matching, submissions, placements, collaboration, UI, accessibility, performance, database recovery and compatibility. Current documented status is 50 PASS, 1 PARTIAL, 4 NOT EXECUTED and 2 BLOCKED. The unexecuted and blocked cases are intentionally visible; they are not counted as release-complete evidence.

@@ -3582,3 +3582,8 @@ Last verified in this session:
 - Production HTML now reports the same commit-bound release marker as the current checkout: `9ba020f`.
 - `infra/verify-live-bundle.ps1` passed. Vercel’s generated JavaScript bytes differ from the local Windows build, but the hosted shell is bound to the exact current Git commit; no stale release is being accepted.
 - GitHub hosted-smoke run `52611693357` and CI run `52611693456` completed successfully for the release.
+
+## 2026-12-30 — Responsive overflow matrix fixed and verified
+
+- The expanded live matrix initially found overflow in Resume DB, Clients and Settings at narrow and tablet widths. Root causes were fixed with shrinkable grid items, delayed fixed filter columns, and breakable deployment text.
+- Production smoke after Vercel promotion passed 49 responsive route/viewport checks across 320, 360, 375, 390, 414, 768 and 1024px; all 11 Admin routes, 3 mobile checks, 2 role guards, 3 destructive-dialog checks and Careers also passed with zero console/page errors.

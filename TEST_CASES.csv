@@ -43,7 +43,7 @@ TC-COMMS-0002,Collaboration,Chat keyboard access,COMMS,Chat dialog exposes a nam
 TC-UI-0003,UI,Destructive dialog,UI,Delete controls open a branded confirmation with Cancel and busy state,Accessibility,P1,PASS,Automated,34-file frontend suite and live dialog smoke
 TC-UI-0004,UI,Error recovery,UI,Rejected mutations preserve the selected record and expose a retryable error,Functional,P1,PASS,Automated,Client role placement and submission failure tests
 TC-UI-0005,UI,Empty states,UI,Empty lists show an actionable explanation without broken controls,Usability,P2,PASS,Automated,Page component coverage
-TC-UI-0006,UI,Responsive overflow,UI,320px 390px and tablet layouts do not create unintended page-level horizontal scroll,Responsive,P1,NOT EXECUTED,Manual,Run full requested viewport matrix
+TC-UI-0006,UI,Responsive overflow,UI,320px 390px and tablet layouts do not create unintended page-level horizontal scroll,Responsive,P1,PASS,Automated,Live verifier passed 49 dense-route checks across 320 360 375 390 414 768 and 1024px
 TC-ACC-0001,Accessibility,Screen reader landmarks,ACC,Every authenticated route exposes one main landmark and named interactive controls,Accessibility,P1,PARTIAL,Automated,Live structural checks pass; screen-reader session pending
 TC-ACC-0002,Accessibility,Zoom and text scaling,ACC,200 percent zoom retains access to primary workflows without clipping,Accessibility,P1,NOT EXECUTED,Manual,Run browser zoom matrix
 TC-ACC-0003,Accessibility,Reduced motion,ACC,Reduced-motion preference removes non-essential animation and preserves status feedback,Accessibility,P2,NOT EXECUTED,Manual,Run prefers-reduced-motion matrix
