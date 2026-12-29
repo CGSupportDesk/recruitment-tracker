@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — live Smart Resume Database workflow
+
+- Authenticated Oracle skill search returned a candidate item, candidate profile retrieval returned its linked `resume_id`, and the protected resume endpoint returned HTTP 206 for a 1,024-byte request range.
+- The preview response reported `application/pdf`, a valid `Content-Range` and `Accept-Ranges: bytes`, confirming indexed search, profile linkage and partial PDF preview are working together.
+
 ## 2026-12-29 — frontend module coverage inventory
 
 - The source inventory found all 16 page modules paired with page-level tests and all 8 shared React components paired with component tests; no missing page/component test target was found.
