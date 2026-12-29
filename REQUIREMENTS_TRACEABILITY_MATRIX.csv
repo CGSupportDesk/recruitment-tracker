@@ -1,0 +1,9 @@
+Requirement ID,Requirement,Implementation Evidence,Test Evidence,Status
+REQ-BRAND-01,Original truhyre logo and favicon,public/brand and index.html,TC-UI-0001,Implemented
+REQ-UI-01,Consistent palette and typography,src/index.css and page components,TC-UI-0001,Implemented
+REQ-RESP-01,Responsive primary routes,src/pages and responsive-table CSS,TC-UI-0001; TC-UI-0002,Implemented
+REQ-AUTH-01,Role-based authentication and authorization,backend middleware/services and apiClient,TC-AUTH-0001; TC-SEC-0001,Implemented
+REQ-RESUME-01,Indexed candidate resume search and preview,backend services and ResumeDatabasePage,TC-RESUME-0001; TC-RESUME-0002,Implemented
+REQ-ATT-01,Attendance entry and approval,AttendancePage and attendance migrations,TC-ATT-0001; TC-ATT-0002,Implemented
+REQ-ADMIN-01,Admin user lifecycle and uniqueness,SettingsPage and user API,TC-CRUD-0001,Implemented
+REQ-OPS-01,Private 50GB storage and tested restore,backend storage and infra,TC-OPS-0001,Blocked operational verification

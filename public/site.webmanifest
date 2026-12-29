@@ -1,0 +1,12 @@
+{
+  "name": "truhyre",
+  "short_name": "truhyre",
+  "description": "Recruitment operations for modern hiring teams.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#b90f17",
+  "icons": [
+    { "src": "/brand/truhyre-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

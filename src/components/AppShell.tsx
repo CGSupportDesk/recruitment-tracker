@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import {
-  BarChart3,
   Bell,
   BriefcaseBusiness,
   NotebookPen,
@@ -89,8 +88,8 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
       <div className="relative mx-auto flex min-h-screen w-full max-w-[1440px] gap-6 px-4 py-7 sm:px-6 lg:px-10 lg:gap-7">
         <aside className="hidden w-[148px] shrink-0 lg:block">
           <div className="sticky top-7 rounded-3xl border border-white/80 bg-white/95 px-3 py-5 shadow-soft backdrop-blur">
-            <div className="brand-gradient mx-auto mb-5 flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-lg shadow-brand-600/25">
-              <BarChart3 size={18} />
+            <div className="mx-auto mb-5 h-11 w-11 overflow-hidden rounded-2xl shadow-lg shadow-brand-600/25">
+              <img src="/brand/truhyre-mark.svg" alt="truhyre" className="h-full w-full" />
             </div>
             <nav className="space-y-2">
                 {items.map((item) => (

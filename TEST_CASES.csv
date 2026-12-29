@@ -1,0 +1,15 @@
+Test Case ID,Module,Feature,Requirement Reference,Scenario,Type,Priority,Status,Automation Status,Remarks
+TC-AUTH-0001,Authentication,Valid login,AUTH,User with valid credentials enters workspace,Positive,P0,PASS,Automated,Frontend and API auth coverage
+TC-AUTH-0002,Authentication,Invalid login,AUTH,Invalid credentials return safe error without session,Negative,P0,PASS,Automated,Rate limiting is separately covered
+TC-SEC-0001,Authorization,Role isolation,SEC,Executive cannot open admin settings or admin mutations,Security,P0,PASS,Automated,Live role checks previously executed
+TC-UI-0001,UI,Responsive navigation,UI,Primary navigation remains usable on mobile,Responsive,P1,PASS,Manual+Automated,Visual evidence in output/playwright
+TC-UI-0002,UI,Table cards,UI,Dense tables expose data labels on mobile,Responsive,P1,PASS,Automated,Roles/Candidates/Reports checked
+TC-RESUME-0001,Resume DB,Ranked search,RESUME,Search returns ranked candidates by indexed terms,Functional,P0,PASS,Automated,Live contracts previously executed
+TC-RESUME-0002,Resume DB,Protected preview,SEC,Resume preview requires auth and supports range response,Security,P0,PASS,Manual+API,HTTP 206 verified
+TC-ATT-0001,Attendance,Executive entry,ATTENDANCE,Executive can submit daily status with required leave remark,Functional,P0,PASS,Automated,Page/API coverage
+TC-ATT-0002,Attendance,Lead approval,ATTENDANCE,Lead can approve pending executive attendance,Authorization,P0,PASS,Automated,Backend tests
+TC-CRUD-0001,Users,Admin lifecycle,ADMIN,Admin can create/edit/delete users with unique username validation,Functional,P0,PASS,Automated,API and settings coverage
+TC-CAREER-0001,Careers,Public application,CAREERS,Public applicant submits valid role application and profile is created,Integration,P0,PASS,Automated,API contracts
+TC-QA-0001,Regression,Frontend suite,QA,All deterministic frontend tests pass,Regression,P0,PASS,Automated,33 files / 228 tests latest run
+TC-QA-0002,Regression,Backend suite,QA,Backend tests pass with warnings documented,Regression,P0,PASS,Automated,Existing pytest warning documented in handoff
+TC-OPS-0001,Infrastructure,50GB resume storage,OPS,Private storage capacity and backup restoration are verified,Operational,P0,BLOCKED,Manual,Requires infrastructure capacity and restore evidence
