@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — live bundle alignment recheck
+
+- `infra/verify-live-bundle.ps1` passed: the local and production Vercel bundle are both `assets/index-DTlUTdLJ.js` with identical SHA-256 `dfbec8522b11a7b172875d43636b848e9ddd52e300bf7e0d73da50e2730fe3a2`.
+- The deployment documentation update introduced no frontend drift.
+
 ## 2026-12-29 — mobile device smoke
 
 - Emulated mobile QA at 360px opened and authenticated the live internal app successfully.
