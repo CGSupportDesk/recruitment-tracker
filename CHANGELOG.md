@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Rechecked the Python dependency audit with the repository requirements and a bounded timeout; the local tool remained silent/hung, so no clean Python-audit result is claimed and no dependencies were changed.
 - Re-ran security and backend release gates: brand consistency, tracked-secret scanning and JavaScript dependency audit passed; backend suite passed 323 tests.
 - Added Work Hub client-link regression coverage for timeline notes and candidate/client mutual selection; full frontend coverage now passes 32 files / 215 tests.
 - Added Work Hub timeline mutation coverage for candidate-linked notes and failed-save draft preservation; full frontend coverage now passes 32 files / 214 tests.
