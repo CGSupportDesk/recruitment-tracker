@@ -4,7 +4,12 @@
 
 - Admin authenticated with the current Oracle credentials and opened all eleven internal routes; the dashboard showed populated metrics, numeric chart labels, the Smart Resume Database, client details, attendance review, reports and admin user controls without a visible error state.
 - HR Executive and HR Lead authenticated successfully. HR Executive was redirected away from Settings, Clients, Roles and Reports and retained only assigned-work navigation; HR Lead received the team command centre with workload and unassigned-candidate queues.
-- Local release gates passed: frontend 32 test files / 203 tests, backend 304 tests, ESLint, TypeScript and Vite production build. The only known output is the intentional ErrorBoundary failure-path logging and one existing `pytest-asyncio` deprecation warning.
+- Local release gates passed: frontend 32 test files / 203 tests, backend 306 tests, ESLint, TypeScript and Vite production build. The only known output is the intentional ErrorBoundary failure-path logging and one existing `pytest-asyncio` deprecation warning.
+
+## 2026-12-29 — attendance approval scope hardening
+
+- HR Lead attendance review now lists only HR Executive submissions, and the API rejects an HR Lead attempting to approve another HR Lead's attendance. Admin retains full team review access.
+- Focused attendance regressions and the full backend suite passed: 306 tests, with only the existing `pytest-asyncio` deprecation warning.
 
 ## 2026-12-29 — endpoint authentication regression guard
 

@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 pytest.importorskip('celery')
 import jwt
 from fastapi.testclient import TestClient
+from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.db import get_db
@@ -1432,6 +1433,65 @@ def test_attendance_batch_rejects_duplicate_team_member_records_before_database_
 
     assert response.status_code == 400
     assert 'only once' in response.json()['detail']
+
+
+def test_hr_lead_attendance_review_scopes_members_and_rows_to_executives():
+    from datetime import date
+    from backend.app.main import list_attendance_review
+    from backend.app.models import StaffAttendance, StaffUser
+
+    lead = StaffUser(id=UUID('00000000-0000-0000-0000-000000000006'), username='lead', full_name='Team Lead', role='hr_lead')
+    executive = StaffUser(id=UUID('00000000-0000-0000-0000-000000000007'), username='exec', full_name='Team Executive', role='hr_executive')
+    attendance = StaffAttendance(user_id=executive.id, attendance_date=date(2027, 1, 2), status='Present', approval_status='pending')
+    statements = []
+
+    class Rows:
+        def __init__(self, values):
+            self.values = values
+
+        def scalars(self):
+            return self
+
+        def all(self):
+            return self.values
+
+    class Session:
+        async def execute(self, statement):
+            statements.append(str(statement))
+            return Rows([executive] if len(statements) == 1 else [attendance])
+
+    result = asyncio.run(list_attendance_review(year=2027, month=1, claims={'role': 'hr_lead'}, db=Session()))
+
+    assert [member['role'] for member in result['members']] == ['hr_executive']
+    assert result['attendance'][0]['user_id'] == executive.id
+    assert 'staff_attendance.user_id IN' in statements[1]
+
+
+def test_hr_lead_cannot_approve_hr_lead_attendance():
+    from datetime import date
+    from backend.app.main import approve_attendance_batch
+    from backend.app.models import StaffUser
+    from backend.app.schemas import AttendanceApprovalBatch
+
+    lead = StaffUser(id=UUID('00000000-0000-0000-0000-000000000008'), username='lead', full_name='Other Lead', role='hr_lead')
+
+    class Session:
+        async def scalar(self, _statement):
+            return lead
+
+    with pytest.raises(HTTPException) as error:
+        asyncio.run(approve_attendance_batch(
+            AttendanceApprovalBatch(records=[{
+                'user_id': lead.id,
+                'attendance_date': date(2027, 1, 2),
+                'approval_status': 'approved',
+            }]),
+            claims={'id': '00000000-0000-0000-0000-000000000009', 'role': 'hr_lead'},
+            db=Session(),
+        ))
+
+    assert error.value.status_code == 403
+    assert error.value.detail == 'HR Leads can only approve HR Executive attendance.'
 
 
 def test_task_creation_rejects_unknown_candidate_before_database_insert():

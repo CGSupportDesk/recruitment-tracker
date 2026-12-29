@@ -917,8 +917,10 @@ async def list_attendance_review(year: int = Query(..., ge=2020, le=2100), month
     if claims.get('role') not in {'admin', 'hr_lead'}:
         raise HTTPException(status_code=403, detail='HR Lead access required.')
     start, end = _month_bounds(year, month)
-    members = list((await db.execute(select(StaffUser).where(StaffUser.role.in_(['hr_lead', 'hr_executive'])).order_by(StaffUser.full_name.asc()))).scalars().all())
-    rows = list((await db.execute(select(StaffAttendance).where(StaffAttendance.attendance_date >= start, StaffAttendance.attendance_date < end).order_by(StaffAttendance.attendance_date.asc()))).scalars().all())
+    review_roles = ['hr_lead', 'hr_executive'] if claims.get('role') == 'admin' else ['hr_executive']
+    members = list((await db.execute(select(StaffUser).where(StaffUser.role.in_(review_roles)).order_by(StaffUser.full_name.asc()))).scalars().all())
+    member_ids = [member.id for member in members]
+    rows = list((await db.execute(select(StaffAttendance).where(StaffAttendance.user_id.in_(member_ids), StaffAttendance.attendance_date >= start, StaffAttendance.attendance_date < end).order_by(StaffAttendance.attendance_date.asc()))).scalars().all())
     return {'members': [{'user_id': member.id, 'full_name': member.full_name, 'username': member.username, 'role': member.role} for member in members], 'attendance': [{'id': row.id, 'user_id': row.user_id, 'attendance_date': row.attendance_date, 'status': row.status, 'remark': row.remark, 'approval_status': row.approval_status, 'approval_remark': row.approval_remark} for row in rows]}
 
 
@@ -932,6 +934,11 @@ async def approve_attendance_batch(payload: AttendanceApprovalBatch, claims: dic
         if key in seen:
             raise HTTPException(status_code=400, detail='Attendance approval records must be unique.')
         seen.add(key)
+        member = await db.scalar(select(StaffUser).where(StaffUser.id == item.user_id, StaffUser.role.in_(['hr_lead', 'hr_executive'])))
+        if member is None:
+            raise HTTPException(status_code=404, detail='Attendance team member not found.')
+        if claims.get('role') == 'hr_lead' and member.role != 'hr_executive':
+            raise HTTPException(status_code=403, detail='HR Leads can only approve HR Executive attendance.')
         attendance = await db.scalar(select(StaffAttendance).where(StaffAttendance.user_id == item.user_id, StaffAttendance.attendance_date == item.attendance_date).with_for_update())
         if attendance is None:
             raise HTTPException(status_code=404, detail='Attendance record not found for approval.')
