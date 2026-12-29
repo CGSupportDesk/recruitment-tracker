@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Backup and migration safety regression suite
+
+- OCI off-site uploader safety tests passed without creating buckets or objects.
+- Backup failure cleanup, restore-rehearsal safety and resume-volume migration capacity guards all passed.
+- No production database, resume file or cloud resource was changed.
+
 ## 2026-12-29 — Public Careers rate-limit usability fix
 
 - Separated public Careers read and write rate-limit counters so normal job browsing/filtering cannot consume the tighter application/resume-upload quota.
