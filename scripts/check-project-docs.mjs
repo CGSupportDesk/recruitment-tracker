@@ -14,6 +14,7 @@ const required = [
   'public/brand/truhyre-mark-48.png', 'public/brand/truhyre-mark-192.png',
   'public/brand/truhyre-mark-512.png',
   'public/site.webmanifest',
+  'public/robots.txt',
 ];
 
 const missing = required.filter((file) => !existsSync(file));
