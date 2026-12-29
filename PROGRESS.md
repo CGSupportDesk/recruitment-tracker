@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Smart Resume latency recheck
+
+- Read-only Oracle benchmark returned 20/20 HTTP 200 for both the default no-query page and the ranked `engineer` search.
+- Cold bursts reached p95 755.0ms and 1,547.4ms; immediate warm repeats fell to 223.8ms and 394.3ms. This reconfirms cold-start variance on the single Always Free micro rather than a correctness failure; no production tuning or data was changed.
+
 ## 2026-12-29 — Live accessibility smoke coverage
 
 - The cross-browser live verifier now checks one `main` landmark per internal route, accessible names for buttons/links/form controls, `alt` attributes on images and keyboard/programmatic focus on the skip link after authentication.

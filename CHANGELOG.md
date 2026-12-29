@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran the read-only Smart Resume benchmark against Oracle: no-query and `engineer` bursts returned 20/20 HTTP 200; cold-burst p95 ranged from 755.0ms to 1,547.4ms, while immediate warm repeats fell to 223.8ms and 394.3ms. The documented single-micro cold-start variance remains open; no production tuning or data mutation was performed.
 - Added conservative live accessibility assertions to the cross-browser verifier: one `main` landmark per internal route, accessible names for interactive controls, `alt` attributes on images and keyboard/programmatic focus on the skip link after login. Chrome, Firefox and WebKit all passed the new checks with zero console/page errors.
 - Hardened `infra/verify-live-ui.ps1` with explicit Chrome, Firefox, WebKit and Edge selection and a 1-second lazy-route stabilization window. The current read-only live smoke passed in Firefox, WebKit and Chrome: 11 Admin routes, 3 mobile routes, 2 role guards, Careers loading and zero console/page errors in each browser.
 - Re-ran the current local and live quality gate: 32 frontend test files / 216 tests and 324 backend tests passed; Oracle API contracts passed all 35 checks, and the browser smoke passed 11 Admin routes, 3 mobile routes, 2 role guards and Careers with zero console/page errors.
