@@ -102,6 +102,14 @@ def test_build_profile_extracts_explicit_location_variants():
     assert residing.location == 'Bengaluru'
 
 
+def test_build_profile_extracts_explicit_previous_company_variants():
+    previous_company = build_profile('Jane Doe\nPrevious Company: Acme Ltd\n')
+    former_employer = build_profile('Jane Doe\nFormer Employer: Globex Inc\n')
+
+    assert previous_company.previous_companies == 'Acme Ltd'
+    assert former_employer.previous_companies == 'Globex Inc'
+
+
 def test_build_profile_infers_only_a_role_like_header_below_an_explicit_name():
     profile = build_profile('Jane Doe\nSenior Backend Engineer\njane@example.com\n+91 9999999999\nPython, FastAPI')
 

@@ -298,7 +298,7 @@ def build_profile(text: str, source_filename: str | None = None) -> ExtractedPro
     if not job_titles and (name_from_first_line or inferred_name_from_text):
         job_titles = _infer_header_job_title(lines, name)
         inferred_job_title = bool(job_titles)
-    previous_companies = _label_match(r'companies|previous companies|employers|previous employers', text) or _section_match(r'companies|previous companies|employers|previous employers', lines)
+    previous_companies = _label_match(r'companies|previous companies|previous company|employers|previous employers|previous employer|past employer|former employer', text) or _section_match(r'companies|previous companies|previous company|employers|previous employers|previous employer|past employer|former employer', lines)
     education = _label_match(r'education|academic background|degree', text) or _section_match(r'education|academic background|degree', lines)
     certifications = _label_match(r'certifications?|certificates|professional certifications', text) or _section_match(r'certifications?|certificates|professional certifications', lines)
     warnings: list[str] = []
