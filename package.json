@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "check:brand": "node scripts/check-brand-consistency.mjs",
+    "check:docs": "node scripts/check-project-docs.mjs",
     "check:secrets": "node scripts/check-tracked-secrets.mjs",
     "test:backend": "python -m pytest -q backend/tests",
     "test": "vitest run --environment jsdom --testTimeout=15000"

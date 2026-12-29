@@ -6,6 +6,7 @@
 - Added original truhyre SVG logo variants, favicon/manifest wiring and replaced the sidebar placeholder mark with the branded logo asset; local runtime asset checks return HTTP 200.
 - Validated the change with production build, ESLint, brand consistency, tracked-secret scan and 33 frontend test files / 228 passing tests.
 - Follow-up validation also passed 325 backend tests and the initial bundle budget check (53.3KB against 102.4KB).
+- Added a deterministic `check:docs` repository gate and wired it into CI to prevent missing QA, traceability and brand artifacts.
 - Completed a route-wide live UI/UX inspection across all internal modules and recorded responsive, branding, accessibility, chart-label and empty-state verification evidence.
 - Added explicit labels to the Submission and Placement creation forms, improving hierarchy and mobile clarity without changing pipeline behavior; focused tests, lint and build pass.
 - Improved Reports hierarchy with visible filter labels and responsive result cards for mobile widths; report filtering and CSV export behavior is unchanged, and focused tests, lint and build pass.

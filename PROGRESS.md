@@ -7,6 +7,7 @@
 - Replaced the sidebar placeholder chart icon with the truhyre mark and verified the new public assets return HTTP 200 from the local Vite runtime.
 - Validation passed: production build, ESLint, brand consistency, tracked-secret scan and frontend regression (33 files / 228 tests).
 - Follow-up validation passed: backend regression (325 tests), initial bundle budget (53.3KB / 102.4KB), with one documented pytest-asyncio deprecation warning.
+- Added `check:docs` and a CI quality gate that verifies all 29 required project/QA/brand artifacts plus non-empty test-case and traceability repositories; the check, lint and build pass.
 - The documentation transparently records remaining operational blockers: Oracle capacity/restore evidence, formal UAT/beta, full accessibility/performance/device matrices and Vercel commercial eligibility.
 
 ## 2026-12-29 — Route-wide UI/UX audit pass
