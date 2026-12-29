@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Live authorization recheck after Admin credential update
+
+- The requested Admin credential was verified through the live Oracle login endpoint.
+- Read-only live Oracle contract verification passed 35/35 checks across Admin, HR Lead and HR Executive.
+- Role isolation passed 57/57 assertions and mutation-boundary verification passed 36/36 assertions; no production records were created or changed by the QA run.
+
 ## 2026-12-29 — Populated executive-scope evidence check
 
 - The live assigned-scope verifier authenticated `kris` but found no assigned applications or recruiter tasks, so it stopped without claiming populated relationship coverage.

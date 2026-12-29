@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-verified the requested Admin credential through Oracle and reran the live authorization gate: 35/35 API contracts, 57/57 role-isolation assertions and 36/36 mutation-boundary assertions passed without production mutations.
 - Re-ran hosted continuity: all DNS/shell, legacy-retirement and protected-route checks passed across Vercel, Hostinger Careers and Oracle.
 - Added a repository-level pytest configuration so backend QA runs consistently from root or `backend/`; 324 tests pass in both locations.
 - Rechecked the live staff registry and logins: all four intended accounts authenticate with the expected Admin, HR Lead and HR Executive roles; no credentials or user records were modified.
