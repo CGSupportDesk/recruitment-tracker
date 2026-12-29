@@ -2701,6 +2701,7 @@ Last verified in this session:
 
 ## 2026-12-29 — local release gates rechecked
 
+- Added public Careers-page regressions for role-loading outage handling and post-upload application submission failures. Focused coverage passes 9/9; full frontend regression now passes 32 test files and 207 tests.
 - Re-ran the production frontend build successfully; Vite emitted `assets/index-kemr035o.js`.
 - ESLint passed and `git diff --check` reported no whitespace errors.
 - The only untracked path remains the pre-existing `output/` directory; it was not modified or staged.
