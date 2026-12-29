@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Extended hosted browser QA to Firefox and WebKit; both passed 11 internal routes, 3 mobile routes, 2 role guards and Careers with zero console/page errors.
 - Re-ran hosted Chrome smoke: 11 internal routes, 3 mobile routes, 2 role guards and Careers loaded with zero console/page errors.
 - Re-ran the consolidated release gate: frontend 220 tests, backend 324 tests, lint, production build, brand/secret scans and all backup/restore safety tests passed.
 - Added a CI regression for failed backups: a forced `pg_dump` failure must leave no partial timestamp directory behind.

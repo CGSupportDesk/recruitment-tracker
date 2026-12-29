@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 2026-12-29 — Cross-browser hosted smoke
+
+- Firefox and WebKit both passed the live UI verifier: 11 Admin routes, 3 mobile routes, 2 role guards and Careers loaded with zero console errors and zero page errors.
+
 ## 2026-12-29 — Fresh hosted Chrome smoke
 
 - The live UI verifier passed 11 Admin routes, 3 mobile routes, 2 role guards and public Careers loading with zero console errors and zero page errors.
