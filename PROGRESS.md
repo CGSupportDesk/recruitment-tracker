@@ -3021,3 +3021,4 @@ Last verified in this session:
 - Added a route-surface guard test that rejects new internal API routes without staff authorization dependencies; the backend regression suite now passes 324 tests.
 - The guard also asserts the staff-login and public-career rate-limit dependencies remain attached.
 - The live mutation-boundary verifier passed 36/36 safeguard assertions without changing production data.
+- The hosted Playwright smoke passed 11 Admin routes, 3 mobile checks, 2 role guards and Careers loading with zero console/page errors.
