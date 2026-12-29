@@ -15,8 +15,8 @@ def test_broad_search_prioritizes_named_profiles_before_review_required_rows():
     statement = candidate_search_query(None, None, None, None, limit=25)
     sql = str(statement.compile(dialect=postgresql.dialect())).lower()
 
-    assert 'trim(candidates.full_name)' in sql
     assert 'candidates.extraction_review_required' in sql
+    assert 'candidates.full_name asc' in sql
     assert 'candidates.created_at desc' in sql
     assert ' ~ ' not in sql
 

@@ -1177,3 +1177,9 @@
 - Readiness is exposed only after those bounded read-only queries have materialized, reducing the chance that the first user pays the cold disk-read cost.
 - Verification: full backend suite passes 323 tests; compile, lint and diff checks pass.
 
+## 2026-12-29 — Index default Resume Database ordering
+
+- Changed the no-filter first-page order to `extraction_review_required`, `full_name`, then newest record.
+- Added migration `028_candidate_default_search_order.sql` for the matching composite index.
+- This removes the remaining computed-name ordering from the default cold path while retaining review safeguards in API serialization and review-complete filtering.
+

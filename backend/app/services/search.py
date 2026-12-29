@@ -130,8 +130,8 @@ def candidate_search_query(query: str | None, role_id: UUID | str | None, skill:
         # first made the Smart Resume Database look empty. Review-required and
         # legacy-artifact rows remain available after usable profiles.
         statement = statement.order_by(
-            _search_order_invalid_name(Candidate).asc(),
-            func.coalesce(Candidate.full_name, '').asc(),
+            Candidate.extraction_review_required.asc(),
+            Candidate.full_name.asc(),
             Candidate.created_at.desc(),
         )
     if limit is not None:

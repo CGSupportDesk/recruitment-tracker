@@ -21,7 +21,7 @@ def test_migration_files_are_numeric_and_include_latest_indexes():
     files = migration_files(Path(__file__).parents[1] / 'migrations')
 
     assert files[0].name.startswith('001_')
-    assert files[-1].name == '027_presence_manual_overrides.sql'
+    assert files[-1].name == '028_candidate_default_search_order.sql'
 
 
 def test_dry_run_documentation_keeps_schema_mutation_explicit():
