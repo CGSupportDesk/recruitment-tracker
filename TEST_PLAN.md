@@ -2,9 +2,9 @@
 
 ## Current release verification — 29 December 2026
 
-- Frontend regression: 32 test files / 220 tests passed, including Roles workflow coverage, candidate mutation failure handling, role-specific navigation, shared status/aging badge behavior, Work Hub task/timeline mutation coverage, HR Lead team-task creation, placement lifecycle failure handling and client-response failure handling. The repository test command uses a 15-second Vitest per-test timeout to avoid false failures from parallel jsdom startup on slower runners.
-- Consolidated local release gate also passed: backend 324 tests, ESLint, TypeScript/Vite production build, brand consistency, tracked-secret scan, shell syntax validation and backup/restore safety regressions.
-- Backend regression: 324 tests passed with one existing `pytest-asyncio` deprecation warning.
+- Frontend regression: 33 test files / 229 tests passed, including Roles workflow coverage, candidate mutation failure handling, role-specific navigation, shared status/aging badge behavior, Work Hub task/timeline mutation coverage, HR Lead team-task creation, placement lifecycle failure handling and client-response failure handling. The repository test command uses a 15-second Vitest per-test timeout to avoid false failures from parallel jsdom startup on slower runners.
+- Consolidated local release gate also passed: backend 325 tests, ESLint, TypeScript/Vite production build, brand consistency, tracked-secret scan, shell syntax validation and backup/restore safety regressions.
+- Backend regression: 325 tests passed with one existing `pytest-asyncio` deprecation warning.
 - ESLint, TypeScript/Vite production build, brand consistency and tracked-secret scans passed.
 - Live runtime checks passed: internal portal, careers portal, Oracle `/health` and Oracle `/ready` returned HTTP 200; readiness reported database, migrations, Redis and resume storage `ok`.
 - GitHub `truhyre-ci#1081` and `truhyre-hosted-smoke#436` completed successfully for the current documentation release `4e92f33`.
@@ -48,7 +48,7 @@ powershell -ExecutionPolicy Bypass -File infra/verify-live-ui.ps1
 
 Run `infra/verify-live-api.ps1` with the same environment variables for a read-only Oracle contract gate. It validates health/readiness, authentication/profile payloads, aggregate recruitment data, candidate search, applications, tasks, chat, notifications, command centre, attendance, productivity reports and the HR Lead team command centre without mutating production data.
 
-Latest live recheck: all 57 Admin, HR Lead and HR Executive assertions passed against Oracle across 19 endpoint checks per role.
+Latest live recheck: all 35 Oracle API contract checks passed, followed by passing role-isolation and mutation-boundary verification for Admin, HR Lead and HR Executive. No production data was mutated.
 
 Hosted continuity recheck also passed with Oracle enabled: DNS, portal shells, retired legacy boundaries, protected search, provider/readiness, public career roles and CORS all returned their expected results.
 

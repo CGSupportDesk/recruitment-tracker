@@ -3550,3 +3550,10 @@ Last verified in this session:
 - Published the current `dist/` archive to the confirmed Hostinger careers directory `/domains/theclosinggap.net/public_html/careers` and extracted it with replacement; the corporate root was not touched.
 - Live Careers now serves `/assets/index-DNDwYbPW.js`; the public HTML, asset, manifest and 27-role Oracle continuity checks returned successfully.
 - Re-ran axe-core 4.14.1 with Chrome 159 against internal truhyre and Careers: 0 WCAG 2A/2AA violations on both surfaces.
+
+## 2026-12-29 — Fresh live authorization and API contract gate
+
+- Re-ran the read-only live Oracle contract verifier against the current hosted release: all 35 contract checks passed across health/readiness, authentication, profile payloads, recruitment data, candidate search, applications, tasks, chat, notifications, command centre, attendance and reports.
+- Re-ran role isolation for Admin, HR Lead and HR Executive: all assertions passed, including expected restrictions for team command centre and productivity reports.
+- Re-ran safe mutation-boundary probes: all Admin, HR Lead and HR Executive safeguards passed, including duplicate-username conflict, self-delete protection, restricted mutations and invalid-record handling.
+- The probes did not create, update or delete production data. Credentials were supplied only through transient environment variables and were not written to source, logs or documentation.
