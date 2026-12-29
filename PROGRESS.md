@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — live mobile workflow QA
+
+- At a 390×844 viewport, Admin attendance approvals and Smart Resume Database rendered without horizontal overflow (`scrollWidth=390`) or visible alert errors.
+- Attendance calendar labels, approval queue, member controls, resume profile cards, review/reprocess/preview actions and pagination remained accessible in the mobile layout.
+
 ## 2026-12-29 — hosted continuity release gate
 
 - `infra/verify-hosted-continuity.ps1 -CheckOracle` passed: internal and careers shells returned HTTP 200, retired Vercel API routes returned HTTP 410, protected Oracle candidate search returned HTTP 401, Oracle health/readiness and public careers returned HTTP 200, and both approved CORS origins passed.
