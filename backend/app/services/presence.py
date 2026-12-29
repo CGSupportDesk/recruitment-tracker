@@ -15,3 +15,12 @@ def effective_presence_status(status: str, last_seen: datetime | None, now: date
     if last_seen is None or last_seen <= now - timedelta(minutes=5):
         return 'away'
     return 'available'
+
+
+def status_after_heartbeat(status: str, manual_status: str | None, active: bool) -> str:
+    """Keep an Admin override; otherwise let an active browser resume Available."""
+    if manual_status in {'away', 'ooo'}:
+        return manual_status
+    if active:
+        return 'available'
+    return status

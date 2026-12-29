@@ -41,6 +41,9 @@ class StaffPresence(Base):
     __tablename__ = 'staff_presence'
     user_id: Mapped[UUID] = mapped_column(ForeignKey('staff_users.id', ondelete='CASCADE'), primary_key=True)
     status: Mapped[str] = mapped_column(String(16), nullable=False, default='available')
+    # Null means the status is heartbeat-driven. Away/OOO set by an Admin are
+    # explicit overrides and must not be erased by the next browser heartbeat.
+    manual_status: Mapped[str | None] = mapped_column(String(16))
     last_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     active_seconds_today: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     active_date: Mapped[date] = mapped_column(Date, nullable=False, server_default=func.current_date())

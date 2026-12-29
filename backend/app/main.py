@@ -37,7 +37,7 @@ from .services.matching import explain_match
 from .services.rate_limit import clear_staff_login_failures, public_career_rate_limit, record_staff_login_failure, staff_login_rate_limit
 from .services.search import candidate_search_query
 from .services.storage import ALLOWED_EXTENSIONS, ResumeStorageCapacityError, remove_saved_resume, save_resume, validate_filename, validate_resume_content
-from .services.presence import effective_presence_status, elapsed_active_seconds
+from .services.presence import effective_presence_status, elapsed_active_seconds, status_after_heartbeat
 from .services.passwords import hash_password, needs_rehash, verify_password
 from .services.groq import assist_with_groq, local_assist
 from .services.extractor import is_displayable_candidate_name, is_plausible_phone
@@ -2053,7 +2053,7 @@ async def heartbeat_presence(payload: dict[str, object] | None = None, claims: d
     active = not payload or payload.get('active') is not False
     presence = await db.get(StaffPresence, user_id)
     if presence is None:
-        presence = StaffPresence(user_id=user_id, status='available', last_seen_at=now if active else None, active_seconds_today=0, active_date=now.date())
+        presence = StaffPresence(user_id=user_id, status='available', manual_status=None, last_seen_at=now if active else None, active_seconds_today=0, active_date=now.date())
         db.add(presence)
     else:
         previous_seen = presence.last_seen_at
@@ -2062,8 +2062,7 @@ async def heartbeat_presence(payload: dict[str, object] | None = None, claims: d
             presence.active_date = now.date()
         elif active and previous_seen is not None:
             presence.active_seconds_today += elapsed_active_seconds(previous_seen, now)
-        if active and presence.status != 'ooo':
-            presence.status = 'available'
+        presence.status = status_after_heartbeat(presence.status, presence.manual_status, active)
         if active:
             presence.last_seen_at = now
         presence.updated_at = now
@@ -2089,10 +2088,11 @@ async def update_presence(user_id: UUID, payload: dict[str, str], claims: dict =
     now = datetime.now(timezone.utc)
     presence = await db.get(StaffPresence, user_id)
     if presence is None:
-        presence = StaffPresence(user_id=user_id, status=status, last_seen_at=now if status == 'available' else None, active_seconds_today=0, active_date=now.date())
+        presence = StaffPresence(user_id=user_id, status=status, manual_status=status if status in {'away', 'ooo'} else None, last_seen_at=now if status == 'available' else None, active_seconds_today=0, active_date=now.date())
         db.add(presence)
     else:
         presence.status = status
+        presence.manual_status = status if status in {'away', 'ooo'} else None
         presence.last_seen_at = now if status == 'available' else presence.last_seen_at
         presence.updated_at = now
     await db.commit()
