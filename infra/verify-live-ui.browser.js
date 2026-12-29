@@ -37,7 +37,10 @@ async page => {
   const routes = ["/command-centre", "/briefcase", "/candidates", "/resume-database", "/submissions", "/roles", "/clients", "/placements", "/attendance", "/reports", "/settings"];
   for (const route of routes) {
     const response = await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });
-    await page.waitForTimeout(350);
+    // Firefox and WebKit can finish the lazy route import after DOMContentLoaded;
+    // allow the route to settle before the next navigation so the smoke does not
+    // turn an in-flight import into a false ErrorBoundary failure.
+    await page.waitForTimeout(1000);
     const body = await page.locator("body").innerText();
     if (!response || response.status() !== 200) errors.push(`admin ${route}: HTTP ${response ? response.status() : "no response"}`);
     if (body.includes("Sign in") || /temporarily unavailable|could not be reached|something went wrong|unexpected error/i.test(body)) errors.push(`admin ${route}: error state`);
@@ -45,6 +48,7 @@ async page => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const route of ["/attendance", "/resume-database", "/briefcase"]) {
     await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });
+    await page.waitForTimeout(1000);
     const metrics = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth }));
     if (metrics.scrollWidth > metrics.width + 1) errors.push(`admin ${route}: horizontal overflow at 390px`);
   }

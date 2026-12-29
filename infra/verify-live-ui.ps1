@@ -1,7 +1,9 @@
 param(
     [string]$InternalHost = 'https://truhyre.theclosinggap.net',
     [string]$CareersHost = 'https://careers.theclosinggap.net',
-    [string]$SessionName = 'truhyre-live-ui-qa'
+    [string]$SessionName = 'truhyre-live-ui-qa',
+    [ValidateSet('chrome', 'firefox', 'webkit', 'msedge')]
+    [string]$Browser = 'chrome'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -29,7 +31,8 @@ $runtimeScript = $runtimeScript.Replace('__TRUHYRE_QA_CREDENTIALS__', ($credenti
 [System.IO.File]::WriteAllText($runtimeScriptPath, $runtimeScript)
 
 try {
-    & npx --yes --package @playwright/cli playwright-cli --session $SessionName open $InternalHost
+    Write-Output "Running live UI verification in $Browser."
+    & npx --yes --package @playwright/cli playwright-cli --session $SessionName open $InternalHost --browser $Browser
     if ($LASTEXITCODE -ne 0) { throw "Unable to open Playwright session: $LASTEXITCODE" }
     & npx --yes --package @playwright/cli playwright-cli --session $SessionName run-code --filename $runtimeScriptPath
     $result = $LASTEXITCODE

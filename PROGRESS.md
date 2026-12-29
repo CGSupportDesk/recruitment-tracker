@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Cross-browser live smoke hardening
+
+- Extended `infra/verify-live-ui.ps1` to select Chrome, Firefox, WebKit or Edge explicitly, while preserving the Chrome default.
+- Increased the read-only route stabilization window before navigation so slower lazy imports are not mistaken for route-render failures.
+- Live smoke passed in Firefox, WebKit and Chrome: 11 Admin routes, 3 mobile overflow routes, 2 role guards, Careers loading and zero console/page errors in each browser. No production data was changed.
+
 ## 2026-12-29 — Current regression and browser QA gate
 
 - Frontend regression passed: 32 test files / 216 tests. Backend regression passed: 324 tests with only the existing `pytest-asyncio` deprecation warning.
