@@ -268,6 +268,7 @@ These checks are also defined in `.github/workflows/ci.yml` and run on pushes an
 - Authenticated live smoke passed all eleven internal routes with HTTP 200, expected content and zero console/page errors. Attendance, Resume DB and Work Hub passed 390×844 horizontal-overflow checks.
 - Public Careers smoke passed after the transient browser-protection challenge: 27 roles loaded, `network` filtering showed 9 roles, role details opened, and the application form rendered without submission.
 - Smart Resume Database smoke loaded live candidate cards, opened profile review and opened a private PDF preview without edits or downloads.
+- Live role dashboard smoke passed: HR Lead rendered the team dashboard and was redirected from Admin Settings; HR Executive rendered the personal dashboard and was redirected from Clients and Reports.
 - Oracle capacity remains below the requested 50 GB private resume volume: the VM has only a 46.6 GB boot disk and approximately 7.8 GB free; no volume was created because OCI quota/home-region eligibility is not available for a safe read-only confirmation.
 
 ## Current verification snapshot — Work Hub landmark fix

@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Live role-specific dashboard smoke
+
+- HR Lead login rendered the lead-specific dashboard (`Lead today’s recruitment operation`) and the team command-centre content; the Admin-only Settings route redirected to the Lead dashboard.
+- HR Executive login rendered the personal dashboard (`Good morning, kristom robert`); the restricted Clients and Reports routes both redirected to the Executive dashboard.
+- No recruitment records were created or changed during the role smoke.
+
 ## 2026-12-29 — Smart Resume Database live workflow smoke
 
 - Admin Smart Resume Database loaded 10 paginated candidate cards from the live library.
