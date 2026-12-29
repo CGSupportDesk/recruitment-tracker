@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Vercel current deployment inspection
+
+- Read-only Vercel inspection reports a Ready production deployment aliased to `truhyre.theclosinggap.net`.
+- The current deployment was created before the latest Admin password-control source commit, so the new accessibility fix is not claimed live yet.
+- No new deployment was triggered; the remaining promotion issue is the documented free-plan daily deployment limit under B-007.
+
 ## 2026-12-29 — Oracle Always Free storage path recheck
 
 - Oracle’s official Always Free resource guidance confirms 200 GB total combined boot/block-volume storage and supports attaching block volumes to expand a compute instance.
