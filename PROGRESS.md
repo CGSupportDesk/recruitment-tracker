@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Oracle backup freshness recheck
+
+- The latest Oracle backup passed PostgreSQL dump checksum, resume archive checksum/safety and freshness verification: age approximately 5.8 hours against the 36-hour limit.
+- No database, resume or backup contents were modified.
+
 ## 2026-12-29 — Dependency security gate recheck
 
 - JavaScript production dependencies report 0 vulnerabilities with `npm audit --omit=dev --audit-level=moderate`.
