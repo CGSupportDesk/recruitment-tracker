@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-29 — Oracle backup and storage readiness recheck
+
+- `truhyre-backup.timer` is enabled and active on Oracle.
+- Backup `20261228T024933Z` is approximately 22 hours old, within the 36-hour freshness limit.
+- PostgreSQL dump listing and SHA-256 checks passed for both `database.dump` and `resumes.tar.gz`.
+- Private resume storage is readable and currently uses approximately 1.5 GB; the VM still exposes only the 46.6 GB boot disk, so the 50 GB+ capacity blocker remains open.
+
 ## 2026-12-29 — assigned-scope verifier made evidence-aware
 
 - Updated `infra/verify-assigned-scope.ps1` to warn when an Executive has no assigned applications or recruiter tasks, while retaining the non-mutating pass/fail behavior.
