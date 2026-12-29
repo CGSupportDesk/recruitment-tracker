@@ -123,6 +123,17 @@ def test_build_profile_extracts_common_alternate_section_labels():
     assert profile.certifications == 'AWS Certified Developer'
 
 
+def test_build_profile_extracts_explicit_experience_and_keyword_labels():
+    profile = build_profile(
+        'Jane Doe\n'
+        'Experience: 5+ years\n'
+        'Keywords: Python, FastAPI, PostgreSQL\n'
+    )
+
+    assert profile.experience_years == 5
+    assert profile.keywords == 'Python, FastAPI, PostgreSQL'
+
+
 def test_build_profile_infers_only_a_role_like_header_below_an_explicit_name():
     profile = build_profile('Jane Doe\nSenior Backend Engineer\njane@example.com\n+91 9999999999\nPython, FastAPI')
 

@@ -93,6 +93,16 @@ def _extract_phone(text: str) -> str | None:
     return None
 
 
+def _extract_experience_years(text: str) -> int | None:
+    """Read an explicit experience label before falling back to resume text."""
+    labelled = _label_match(r'total experience|professional experience|years of experience|experience', text)
+    labelled_match = re.search(r'(?<!\d)(\d{1,2})\s*\+?\s*(?:years?|yrs?)\b', labelled or '', re.IGNORECASE)
+    if labelled_match:
+        return int(labelled_match.group(1))
+    match = re.search(r'(\d{1,2})\s*\+?\s*(?:years?|yrs?)\s*(?:of)?\s*(?:experience)?', text, re.IGNORECASE)
+    return int(match.group(1)) if match else None
+
+
 def _section_match(labels: str, lines: list[str]) -> str | None:
     heading_pattern = re.compile(rf'^\s*(?:{labels})\s*:?\s*$', re.IGNORECASE)
     known_heading = re.compile(r'^\s*(?:summary|objective|experience|work experience|employment|education|academic background|academic qualifications?|qualifications?|certifications?|certificates?|licenses?(?:\s+&\s+certifications?)?|skills|key skills|technical skills|technical proficiency|core competencies|competencies|projects|references|languages|achievements)\s*:?\s*$', re.IGNORECASE)
@@ -290,7 +300,7 @@ def build_profile(text: str, source_filename: str | None = None) -> ExtractedPro
     if not name:
         name = _infer_name_from_filename(source_filename)
         inferred_name = bool(name)
-    experience = _first_match(r'(\d{1,2})\s*\+?\s*(?:years?|yrs?)\s*(?:of)?\s*(?:experience)?', text)
+    experience = _extract_experience_years(text)
     location = _label_match(r'location|city|current location|current city|address|based in|residing in', text) or _inline_label_match(r'location|city|current location|current city|address|based in|residing in', text) or _section_match(r'location|city|current location|current city|address|based in|residing in', lines)
     skills = _label_match(r'skills|key skills|technical skills|technical proficiency|core competencies|competencies|technologies', text) or _section_match(r'skills|key skills|technical skills|technical proficiency|core competencies|competencies|technologies', lines)
     job_titles = _label_match(r'job titles?|current title|current designation|present designation|latest designation|designation|current role|present role|role|position', text) or _inline_label_match(r'job titles?|current title|current designation|present designation|latest designation|designation|current role|present role|role|position', text) or _section_match(r'job titles?|current title|current designation|present designation|latest designation|designation|current role|present role|role|position', lines)
@@ -326,18 +336,19 @@ def build_profile(text: str, source_filename: str | None = None) -> ExtractedPro
     )
     if is_job_description:
         warnings.append('Document may be a job description rather than a candidate resume; HR review is required.')
+    keyword_value = _label_match(r'keywords?|key words|search keywords', text) or (' '.join(lines[:20]) if lines else None)
     return ExtractedProfile(
         full_name=name,
         email=email.lower() if email else None,
         phone=phone,
         location=location,
         skills=skills,
-        experience_years=int(experience) if experience else None,
+        experience_years=experience,
         job_titles=job_titles,
         previous_companies=previous_companies,
         education=education,
         certifications=certifications,
-        keywords=' '.join(lines[:20])[:4000] if lines else None,
+        keywords=keyword_value[:4000] if keyword_value else None,
         extracted_text=text,
         warnings=warnings,
     )
