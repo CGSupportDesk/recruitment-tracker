@@ -1118,6 +1118,12 @@
 - Removed the unused standalone Communications icon mapping from the application shell; contact notes remain embedded in candidate and client details.
 - Verified the shell/navigation focused suite (9 tests), lint and production build.
 
+## 2026-12-29 — Preserve Admin presence overrides
+
+- Added a durable presence override field so Admin-set Away/OOO statuses survive active browser heartbeats.
+- Selecting Available clears the override and restores the automatic five-minute idle rule.
+- Added migration 027 and regression coverage; Oracle rollout completed with readiness HTTP 200.
+
 ## 2026-12-28 — Assigned-record scope verifier
 
 - Added `infra/verify-assigned-scope.ps1`, a read-only live check that compares HR Executive applications, tasks, roles, clients, submissions and placements against the authenticated assignment context.
