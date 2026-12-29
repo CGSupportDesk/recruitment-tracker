@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Ran a read-only Smart Resume Database smoke: live candidate cards loaded, profile review opened, and a private PDF preview opened successfully without changing or downloading data.
 - Ran a read-only Careers smoke: 27 roles loaded, `network` filtering narrowed the list to 9 roles, role details opened, and the application form rendered without submitting candidate data.
 - Ran an authenticated live Admin route smoke across all eleven internal workspaces: HTTP 200 responses, expected content, no outage/error-boundary states, and zero console/page errors.
 - Rechecked mobile layout at 390×844 for Attendance, Resume DB and Work Hub; all three pages passed the horizontal-overflow gate.

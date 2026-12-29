@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Smart Resume Database live workflow smoke
+
+- Admin Smart Resume Database loaded 10 paginated candidate cards from the live library.
+- A candidate profile opened in the review editor, and the private PDF preview opened successfully; no profile edits or downloads were performed.
+
 ## 2026-12-29 — Public Careers live smoke
 
 - Public Careers loaded 27 live roles after the Hostinger edge check completed; the visible role list and application form rendered successfully.
