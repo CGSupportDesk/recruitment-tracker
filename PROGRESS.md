@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Reports responsive hierarchy
+
+- Added visible labels for report type, client, status and date-range filters so the reporting workflow is clear at every breakpoint.
+- Reused the responsive labeled-card table treatment for report results, keeping all CSV/export and filtering behavior unchanged.
+- Reports tests pass 3/3; ESLint and the production build pass.
+
 ## 2026-12-29 — Work Hub brand consistency
 
 - Replaced the remaining visible “Closing Gap” labels inside the integrated Work Hub with the active `truhyre` brand, including its header, guidebook fallback and generated-output helper text.

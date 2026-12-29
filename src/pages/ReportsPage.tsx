@@ -162,30 +162,30 @@ export function ReportsPage({ clients, roles, candidates }: ReportsPageProps) {
         </button>
       </div>
       <div className="grid gap-3 border-b border-slate-100 p-4 md:grid-cols-5">
-        <select aria-label="Report type" className="field" value={reportType} onChange={(event) => setReportType(event.target.value)}>
+        <label className="min-w-0"><span className="label">Report type</span><select aria-label="Report type" className="field mt-1" value={reportType} onChange={(event) => setReportType(event.target.value)}>
           {reportTypes.map((item) => (
             <option key={item}>{item}</option>
           ))}
-        </select>
-        <select aria-label="Filter report by client" className="field" value={clientId} onChange={(event) => setClientId(event.target.value)}>
+        </select></label>
+        <label className="min-w-0"><span className="label">Client</span><select aria-label="Filter report by client" className="field mt-1" value={clientId} onChange={(event) => setClientId(event.target.value)}>
           <option>All</option>
           {clients.map((client) => (
             <option key={client.id} value={client.id}>
               {client.client_name}
             </option>
           ))}
-        </select>
-        <select aria-label="Filter report by status" className="field" value={status} onChange={(event) => setStatus(event.target.value)}>
+        </select></label>
+        <label className="min-w-0"><span className="label">Status</span><select aria-label="Filter report by status" className="field mt-1" value={status} onChange={(event) => setStatus(event.target.value)}>
           <option>All</option>
           {roleStatuses.map((item) => (
             <option key={item}>{item}</option>
           ))}
-        </select>
-        <input aria-label="Report start date" type="date" className="field" value={from} onChange={(event) => setFrom(event.target.value)} />
-        <input aria-label="Report end date" type="date" className="field" value={to} onChange={(event) => setTo(event.target.value)} />
+        </select></label>
+        <label className="min-w-0"><span className="label">From</span><input aria-label="Report start date" type="date" className="field mt-1" value={from} onChange={(event) => setFrom(event.target.value)} /></label>
+        <label className="min-w-0"><span className="label">To</span><input aria-label="Report end date" type="date" className="field mt-1" value={to} onChange={(event) => setTo(event.target.value)} /></label>
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[900px]">
+        <table className="responsive-table w-full min-w-[900px]">
           <thead className="table-head">
             <tr>
               {Object.keys(rows[0] ?? { Report: '' }).map((heading) => (
@@ -199,7 +199,7 @@ export function ReportsPage({ clients, roles, candidates }: ReportsPageProps) {
             {rows.map((row, index) => (
               <tr key={index} className="hover:bg-slate-50">
                 {Object.entries(row).map(([key, value]) => (
-                  <td key={key} className="table-cell">
+                  <td key={key} data-label={key} className="table-cell">
                     {key === 'Status' && typeof value === 'string' && ['Active', 'Inactive', 'On Hold', ...roleStatuses, 'Pending', 'Selected', 'Rejected'].includes(value) ? (
                       <Badge label={value as never} />
                     ) : key === 'Aging' && typeof value === 'string' ? (

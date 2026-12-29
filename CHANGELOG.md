@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Improved Reports hierarchy with visible filter labels and responsive result cards for mobile widths; report filtering and CSV export behavior is unchanged, and focused tests, lint and build pass.
 - Updated remaining integrated Work Hub labels from “Closing Gap” to `truhyre` so the module uses the same product identity as the rest of the application.
 - Made Roles and Candidates responsive at phone widths: dense tables now become labeled cards so status, assignments, resume actions and history remain visible without horizontal clipping; focused tests, lint and build pass.
 - Refined the Smart Resume Database hierarchy and responsive candidate cards: page context now leads the workspace, operational filters are grouped below it, and long profile content/actions wrap safely without changing behavior; full frontend tests, lint and build pass.
