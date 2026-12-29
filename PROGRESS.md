@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Login throttling regression recheck
+
+- Backend rate-limit coverage passes 8/8, including Redis-unavailable fail-closed behavior, username-scoped failed attempts, Retry-After calculation and successful-login clearing.
+- Login UI coverage passes 3/3, including the visible countdown and retry guidance for a throttled sign-in.
+
 ## 2026-12-29 — Bulk resume intake safety regression
 
 - Local bulk-loader, archive-import and archive-safety tests passed 12/12; the expected pytest-asyncio deprecation warning is the only warning.
