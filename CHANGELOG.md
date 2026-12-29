@@ -2,9 +2,10 @@
 
 ## Unreleased
 
-- Added route-change focus management to the authenticated shell: keyboard and assistive-technology users now land on the main content landmark after internal navigation instead of remaining on the clicked navigation control. Added regression coverage; focused AppShell tests (10), lint and production build pass.
+- Added route-change focus management to the authenticated shell: keyboard and assistive-technology users now land on the main content landmark after internal navigation instead of remaining on the clicked navigation control. Added regression coverage; focused AppShell tests (11), lint and production build pass.
+- Added accessible relationships for Team Chat and Notifications overlays, including `aria-controls`, dialog naming and Escape-to-close behavior for notifications. Full frontend regression now passes 34 files / 233 tests.
 - Added a shared reduced-motion media query that suppresses non-essential animation and transitions for users who request less motion, while preserving visible focus and state feedback.
-- Replaced native `window.confirm` deletion prompts in Clients, Roles and Admin Settings with the branded accessible `ConfirmDialog`, preserving the existing API calls and error recovery while adding focus-trap/busy-state regression coverage. Frontend now passes 34 files / 232 tests.
+- Replaced native `window.confirm` deletion prompts in Clients, Roles and Admin Settings with the branded accessible `ConfirmDialog`, preserving the existing API calls and error recovery while adding focus-trap/busy-state regression coverage. Frontend now passes 34 files / 233 tests.
 - Strengthened hosted UI QA with direct destructive-dialog interaction checks and added a commit-bound `truhyre-release` marker so Vercel builds can be verified even when byte-level minification differs across build environments.
 - Verified production marker parity for commit `9ba020f`; hosted-smoke and full CI completed successfully, and the marker-aware bundle gate passed against `truhyre.theclosinggap.net`.
 - Refreshed dependency hygiene after the local toolchain repair: `npm audit --audit-level=high` found 0 vulnerabilities and `pip-audit` found no known Python vulnerabilities.
