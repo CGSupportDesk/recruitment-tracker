@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Admin availability accessibility hardening
+
+- Added an accessible table name, caption, column scopes and refresh busy state to the Admin-only Team availability panel.
+- Added a regression test for the accessibility contract; focused coverage passed 4/4 and the full frontend suite now passes 32 files / 216 tests.
+- ESLint and the production Vite build passed after the change; no backend or production data was changed.
+
 ## 2026-12-29 — Live authorization and Oracle storage recheck
 
 - The live role-isolation verifier passed for Admin, HR Lead and HR Executive after the Admin credential update; all 57 expected status checks passed and no production records were mutated.

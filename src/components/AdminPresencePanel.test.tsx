@@ -39,6 +39,17 @@ describe('AdminPresencePanel', () => {
     expect(screen.getByRole('combobox', { name: 'Set status for Recruiter User' })).toHaveValue('available');
   });
 
+  it('provides an accessible table name, caption and column scopes', async () => {
+    mocks.fetchPresence.mockResolvedValue({ users: [user] });
+    render(<AdminPresencePanel />);
+
+    const table = await screen.findByRole('table', { name: 'Team availability details' });
+    expect(table).toHaveAccessibleName('Team availability details');
+    expect(screen.getByText('Team availability, platform activity and administrator status controls')).toHaveClass('sr-only');
+    expect(screen.getAllByRole('columnheader')).toHaveLength(6);
+    expect(screen.getAllByRole('columnheader').every((header) => header.getAttribute('scope') === 'col')).toBe(true);
+  });
+
   it('renders laptop minutes when a trusted tracking source reports them', async () => {
     mocks.fetchPresence.mockResolvedValue({ users: [{ ...user, laptop_tracking_available: true, laptop_minutes_today: 18 }] });
     render(<AdminPresencePanel />);
