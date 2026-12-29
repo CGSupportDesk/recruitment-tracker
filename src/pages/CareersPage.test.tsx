@@ -162,5 +162,9 @@ describe('CareersPage', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Duplicate application.');
     expect(screen.getByRole('button', { name: 'Submit application' })).not.toBeDisabled();
+    expect(screen.getByLabelText('Full name')).toHaveValue('Candidate One');
+    expect(screen.getByLabelText('Email')).toHaveValue('candidate@example.test');
+    expect(screen.getByLabelText('Phone')).toHaveValue('+1 555 0100');
+    expect((screen.getByLabelText('Resume') as HTMLInputElement).files).toHaveLength(1);
   });
 });

@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Strengthened Careers retry-state regression
+
+- Careers submission failure coverage now verifies candidate identity fields and the selected resume remain intact after a duplicate/application error, allowing retry without re-entry.
+- Full frontend QA remains green at 33 files / 226 tests and ESLint passes.
+
 ## 2026-12-29 — Hosted continuity preflight after latest push
 
 - DNS, Vercel internal shell, Hostinger Careers shell, retired legacy routes, Oracle health/readiness, protected-route authentication boundary and both CORS origins passed.
