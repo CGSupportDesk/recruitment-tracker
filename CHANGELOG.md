@@ -1154,4 +1154,5 @@
 - Added deterministic parsing for explicit company/employer/organization variants, including inline contact-line labels.
 - Added common employment-history headings to section boundaries so extracted values stop at the next resume section.
 - No broad guessing or fabricated candidate facts was introduced. Extractor coverage passes 34 tests; full backend coverage passes 321 tests.
+- Oracle API/worker rollout passed readiness on attempt 1. A bounded reprocess of 25 review-required resumes completed with zero enqueue failures; the subsequent read-only audit measured two additional explicit locations and two additional explicit employers.
 

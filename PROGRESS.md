@@ -2817,4 +2817,5 @@ Last verified in this session:
 - Expanded section boundaries for common work-history headings so structured fields do not absorb the next section.
 - No location, title or employer is inferred from unlabeled prose; missing facts remain blank and reviewable.
 - Extractor tests pass 34/34 and the full backend regression passes 321 tests with only the existing pytest-asyncio deprecation warning.
+- Oracle rollout completed for `ed7e5f9`; API and worker readiness passed on attempt 1. A bounded Admin-triggered reprocess queued 25 review-required resumes with zero skips or enqueue failures, and worker logs show all 25 tasks succeeded. The subsequent read-only audit recorded location present=815 and previous companies present=7 (up from 813 and 5 in the prior audit); all other values remained unchanged in the sampled batch.
 
