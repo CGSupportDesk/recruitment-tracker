@@ -2811,3 +2811,10 @@ Last verified in this session:
 - Fresh Neon parity access check: Vercel lists the production database secret but refuses to inject secret values into local commands. No credentials were exposed, no parity claim was made, and no database was changed.
 - Added API-client regression coverage for review-status query serialization; focused API-client suite passed 34/34, full frontend regression passed 192 tests, lint and production build passed. The new filter contract is now protected across UI and client layers.
 
+## 2026-12-29 — Conservative resume label coverage
+
+- Expanded deterministic extraction for explicit location labels (`Based at`, `Located in`, `Present Address`, residence/home-town variants) and explicit employer/organization labels (`Company`, `Employer`, `Organization`, `Worked at` and related forms).
+- Expanded section boundaries for common work-history headings so structured fields do not absorb the next section.
+- No location, title or employer is inferred from unlabeled prose; missing facts remain blank and reviewable.
+- Extractor tests pass 34/34 and the full backend regression passes 321 tests with only the existing pytest-asyncio deprecation warning.
+

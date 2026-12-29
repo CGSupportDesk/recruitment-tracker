@@ -105,9 +105,23 @@ def test_build_profile_extracts_explicit_location_variants():
 def test_build_profile_extracts_explicit_previous_company_variants():
     previous_company = build_profile('Jane Doe\nPrevious Company: Acme Ltd\n')
     former_employer = build_profile('Jane Doe\nFormer Employer: Globex Inc\n')
+    organization = build_profile('Jane Doe\nOrganization: Initech\n')
+    inline_company = build_profile('Jane Doe\nEmail: jane@example.com | Company: Umbrella Corp | Location: Kochi\n')
 
     assert previous_company.previous_companies == 'Acme Ltd'
     assert former_employer.previous_companies == 'Globex Inc'
+    assert organization.previous_companies == 'Initech'
+    assert inline_company.previous_companies == 'Umbrella Corp'
+
+
+def test_build_profile_extracts_conservative_location_label_variants():
+    based_at = build_profile('Jane Doe\nBased at: Kochi\n')
+    located_in = build_profile('Jane Doe\nLocated in: Bengaluru\n')
+    present_address = build_profile('Jane Doe\nPresent Address: 12 MG Road, Chennai\n')
+
+    assert based_at.location == 'Kochi'
+    assert located_in.location == 'Bengaluru'
+    assert present_address.location == '12 MG Road, Chennai'
 
 
 def test_build_profile_extracts_common_alternate_section_labels():
@@ -208,6 +222,13 @@ def test_build_profile_extracts_common_section_heading_values():
 
     assert profile.skills == 'Python FastAPI'
     assert profile.education == 'B.Tech Computer Science'
+
+
+def test_build_profile_stops_new_experience_heading_when_reading_a_section():
+    profile = build_profile('Jane Doe\nSkills\nPython\nProfessional Experience\nAcme Ltd\nEducation\nB.Tech')
+
+    assert profile.skills == 'Python'
+    assert profile.education == 'B.Tech'
 
 
 def test_build_profile_uses_only_cautious_filename_fallback_for_missing_name():

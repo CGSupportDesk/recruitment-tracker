@@ -1148,3 +1148,10 @@
 - Added extractor regression coverage; full backend suite passes 285 tests.
 - Oracle rollout verified: API and resume worker are running commit `a3f5570`, readiness and hosted continuity checks pass.
 
+## 2026-12-29 — Conservative resume label coverage
+
+- Added deterministic parsing for explicit location variants such as `Based at`, `Located in`, `Present Address`, `Residence` and `Hometown`.
+- Added deterministic parsing for explicit company/employer/organization variants, including inline contact-line labels.
+- Added common employment-history headings to section boundaries so extracted values stop at the next resume section.
+- No broad guessing or fabricated candidate facts was introduced. Extractor coverage passes 34 tests; full backend coverage passes 321 tests.
+
