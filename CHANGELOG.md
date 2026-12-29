@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Expanded the requirements traceability matrix from 8 to 11 rows to explicitly cover accessibility, security and performance gates, while preserving honest partial and blocked statuses; documentation artifact check passes.
 - Named the loading, API-outage, setup-required and authenticated-shell `main` landmarks so screen-reader users can distinguish bootstrap and workspace content regions; focused landmark/AppShell tests (22) pass.
 - Added semantic `main` landmarks to loading, API-outage and setup-required screens so every bootstrap state has a consistent accessible page structure; focused tests, full frontend regression (35 files / 236 tests), lint and production build pass.
 - Marked shared data-load and API-startup failures as assertive alerts so screen readers announce recovery-required errors, while preserving the existing retry action; the full frontend regression remains 35 files / 236 tests.
