@@ -51,6 +51,9 @@ if (@($submissions | Where-Object { $applicationCandidateIds -notcontains [strin
 if (@($placements | Where-Object { $applicationCandidateIds -notcontains [string]$_.candidate_id -or $applicationRoleIds -notcontains [string]$_.role_id }).Count -gt 0) { $violations.Add('Executive can see a placement outside assigned candidate/role context.') }
 
 Write-Output "Executive $ExecutiveUsername scoped counts: candidates=$candidateCount applications=$(@($applications).Count) tasks=$(@($tasks).Count) roles=$(@($roles).Count) clients=$(@($clients).Count) submissions=$(@($submissions).Count) placements=$(@($placements).Count)"
+if (@($applications).Count -eq 0 -and @($tasks).Count -eq 0) {
+    Write-Warning 'No assigned applications or recruiter tasks were returned; scope relationships were not exercised against populated executive work.'
+}
 if ($violations.Count -gt 0) {
     throw ("Assigned-record scope verification failed:`n" + ($violations -join "`n"))
 }

@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — assigned-scope verifier made evidence-aware
+
+- Updated `infra/verify-assigned-scope.ps1` to warn when an Executive has no assigned applications or recruiter tasks, while retaining the non-mutating pass/fail behavior.
+- This prevents an empty live workload from being reported as proof of populated-record authorization coverage.
+
 ## 2026-12-29 — auto-assignment regression coverage
 
 - Added a backend regression for availability-based application assignment: present HR Executives are eligible and the least-loaded eligible Executive is selected.
