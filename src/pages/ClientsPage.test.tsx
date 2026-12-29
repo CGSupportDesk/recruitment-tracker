@@ -82,6 +82,7 @@ describe('ClientsPage', () => {
     expect(screen.getByText('Senior Recruiter')).toBeInTheDocument();
     expect(screen.getByText('Candidates Shared')).toBeInTheDocument();
     expect(screen.getByText('Priya Shah')).toBeInTheDocument();
+    expect(screen.getAllByRole('columnheader').every((header) => header.getAttribute('scope') === 'col')).toBe(true);
   });
 
   it('filters clients and submits the add-client form', async () => {

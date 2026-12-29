@@ -18,6 +18,7 @@ describe('ReportsPage controls', () => {
     expect(screen.getByLabelText('Report start date')).toBeInTheDocument();
     expect(screen.getByLabelText('Report end date')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Export current report as CSV' })).toBeDisabled();
+    expect(screen.getAllByRole('columnheader').every((header) => header.getAttribute('scope') === 'col')).toBe(true);
   });
 
   it('filters report rows by date and exports the resulting CSV', async () => {

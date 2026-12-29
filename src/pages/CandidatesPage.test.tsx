@@ -56,6 +56,8 @@ describe('CandidatesPage search query', () => {
 
     render(<MemoryRouter><CandidatesPage candidates={[candidate]} roles={[role]} role="hr_lead" updateCandidate={updateCandidate} /></MemoryRouter>);
 
+    expect(screen.getAllByRole('columnheader').every((header) => header.getAttribute('scope') === 'col')).toBe(true);
+
     fireEvent.change(await screen.findByLabelText('Assign Candidate One'), { target: { value: 'exec-1' } });
     fireEvent.change(screen.getByLabelText('Update Candidate One status'), { target: { value: 'Interviewed' } });
     fireEvent.change(screen.getByLabelText('Interview date for Candidate One'), { target: { value: '2026-10-15' } });

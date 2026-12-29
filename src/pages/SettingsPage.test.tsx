@@ -53,6 +53,7 @@ describe('SettingsPage admin controls', () => {
     expect(screen.getByRole('heading', { name: 'Data retention audit' })).toBeInTheDocument();
     expect(screen.getByText('Potentially stale')).toBeInTheDocument();
     expect(screen.getByText('60.0 GB free of 100.0 GB')).toBeInTheDocument();
+    expect(screen.getAllByRole('columnheader').every((header) => header.getAttribute('scope') === 'col')).toBe(true);
     expect(screen.getByRole('button', { name: 'Delete Admin User' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Delete Recruiter User' })).toBeEnabled();
     expect(screen.getByLabelText('New password for Recruiter User')).toHaveAttribute('autocomplete', 'new-password');
