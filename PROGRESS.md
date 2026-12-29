@@ -3514,3 +3514,10 @@ Last verified in this session:
 ## 2026-12-29 — Hosted continuity recheck
 
 - Current DNS, internal/Careers shells, legacy API retirement, protected Oracle route, Oracle readiness, 27 public roles and both CORS preflights passed.
+
+## 2026-12-29 — Remove chart dependency from entry graph
+
+- Removed the shared Recharts manual chunk and disabled the legacy Vite module-preload polyfill after bundle inspection showed it importing the chart bundle through the entry module.
+- The generated entry is now 52,954 bytes and contains no `charts-` import; chart dependencies remain behind the lazy dashboard route.
+- Verification passed: production build, lint, initial-bundle budget, brand/docs/secret gates and 33 frontend test files / 229 tests.
+- A fresh post-deploy mobile Lighthouse run is still required; the prior fresh run is retained as non-authoritative because its trace still included chart and readiness requests.

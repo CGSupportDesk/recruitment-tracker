@@ -5,6 +5,10 @@ export default defineConfig({
   plugins: [react()],
   build: {
     modulePreload: {
+      // Modern browsers support modulepreload natively. The injected fallback
+      // runtime otherwise creates a hard dependency on the chart chunk from
+      // the entry bundle, even though charts are route-lazy.
+      polyfill: false,
       // Charts are only needed after an authenticated dashboard route opens.
       // Do not put the 400KB chart vendor chunk on the login critical path.
       resolveDependencies: (_filename, dependencies) => dependencies.filter((dependency) => !dependency.includes('charts-')),
@@ -14,7 +18,9 @@ export default defineConfig({
         manualChunks(id: string) {
           if (!id.includes('node_modules')) return undefined;
           if (id.includes('react') || id.includes('scheduler')) return 'react';
-          if (id.includes('recharts') || id.includes('d3-') || id.includes('victory-vendor')) return 'charts';
+          // Keep chart dependencies with the lazy dashboard route. A shared
+          // chart chunk can make the entry bundle import React through that
+          // chunk and defeat the login critical path split.
           if (id.includes('lucide-react')) return 'icons';
           return 'vendor';
         },

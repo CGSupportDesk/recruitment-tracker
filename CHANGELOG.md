@@ -1333,3 +1333,9 @@
 - Added `--no-query` to the read-only search benchmark so the default Resume Database request is measured without a query parameter.
 - This avoids ambiguous empty-string/shell-escaping probes in future latency QA.
 
+## 2026-12-29 — Keep charts off the login entry graph
+
+- Removed the shared Recharts manual chunk and disabled Vite's legacy module-preload polyfill.
+- The generated entry no longer imports the chart bundle; charts remain route-lazy with the dashboard.
+- Verification: build, lint, bundle, brand, docs and secret gates passed; frontend suite passed 229/229.
+
