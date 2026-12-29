@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Oracle tooling syntax gate
+
+- Bash syntax validation passed for all 11 Oracle deployment, backup, restore and resume-volume scripts.
+- The check used repository-relative paths after correcting a Windows-to-Bash path-handling issue in the local QA command.
+
 ## 2026-12-29 — live bundle alignment recheck
 
 - `infra/verify-live-bundle.ps1` passed: the local and production Vercel bundle are both `assets/index-DTlUTdLJ.js` with identical SHA-256 `dfbec8522b11a7b172875d43636b848e9ddd52e300bf7e0d73da50e2730fe3a2`.
