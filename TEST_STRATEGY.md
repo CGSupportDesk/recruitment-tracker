@@ -12,4 +12,4 @@
 
 Unauthorized role access, duplicate records, malformed uploads, oversized files, expired sessions, rate limiting, failed dependencies, empty data, long/unicode input, concurrent updates and interrupted network requests must be exercised without weakening assertions.
 
-The maintained case repository currently has 57 cases with explicit PASS, PARTIAL, NOT EXECUTED and BLOCKED states. It is deliberately proportionate to the current product surface; future modules must add cases by business rule and risk rather than by duplicating rows to reach an arbitrary count.
+The maintained case repository currently has 57 cases with explicit PASS, PARTIAL, NOT EXECUTED and BLOCKED states. Its traceability matrix separately maps product, accessibility, security and performance acceptance gates, including the external evidence that remains open. It is deliberately proportionate to the current product surface; future modules must add cases by business rule and risk rather than by duplicating rows to reach an arbitrary count.

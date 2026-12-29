@@ -7,3 +7,6 @@ REQ-RESUME-01,Indexed candidate resume search and preview,backend services and R
 REQ-ATT-01,Attendance entry and approval,AttendancePage and attendance migrations,TC-ATT-0001; TC-ATT-0002,Implemented
 REQ-ADMIN-01,Admin user lifecycle and uniqueness,SettingsPage and user API,TC-CRUD-0001,Implemented
 REQ-OPS-01,Private 50GB storage and tested restore,backend storage and infra,TC-OPS-0001,Blocked operational verification
+REQ-ACC-01,Named landmarks keyboard focus and reduced-motion behavior,AppShell App bootstrap states and shared CSS,TC-ACC-0001; TC-ACC-0002; TC-ACC-0003,Partial evidence; screen-reader and authenticated zoom/reduced-motion matrix remain open
+REQ-SEC-01,Security headers protected data and dependency hygiene,vercel.json backend authorization middleware and CI security checks,TC-SEC-0001; TC-SEC-0004; TC-SEC-0006,Implemented with hosted and automated evidence
+REQ-PERF-01,Fast startup indexed search and bounded initial bundle,Vite split points PostgreSQL indexes and benchmark harness,TC-PERF-0001; TC-PERF-0002; TC-PERF-0003,Partial evidence; large staging-volume run and cold-edge variance remain open
