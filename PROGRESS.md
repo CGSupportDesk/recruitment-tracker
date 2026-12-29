@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Current-head release confirmation
+
+- The current pushed head `bbe8fed` passed the live Oracle contract gate with 35/35 checks across health, readiness and all three roles.
+- GitHub Actions `truhyre-ci` and `truhyre-hosted-smoke` both completed successfully for that head.
+
 ## 2026-12-29 — Smart Resume completeness audit
 
 - The read-only Oracle audit covered 5,591 candidate profiles across 56 pages.
