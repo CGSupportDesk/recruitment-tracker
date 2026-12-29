@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-29 — live authorization and continuity gate recheck
+
+- `infra/verify-hosted-continuity.ps1 -CheckOracle` passed: internal and careers shells returned HTTP 200, retired legacy routes returned HTTP 410, Oracle readiness returned HTTP 200, public careers returned 27 roles, protected search returned HTTP 401, and both CORS preflights passed.
+- Live role isolation passed all 57/57 assertions for Admin, HR Lead and HR Executive.
+- Live mutation-boundary verification passed all 36/36 safe assertions, including duplicate-username, current-user and role-scope safeguards; no production records were created or deleted.
+- Updated the backlog's frontend test count to the current 204 passing tests.
+
 ## 2026-12-29 — consolidated release gate recheck
 
 - Backend suite passed: `306 passed`.
