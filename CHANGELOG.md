@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Verified documentation follow-up `a5d1279`: `truhyre-ci#1078` and `truhyre-hosted-smoke#433` both completed successfully.
 - Verified mutation-coverage commit `a399d48`: `truhyre-ci#1077` and `truhyre-hosted-smoke#432` are successful for the current source, with frontend/backend jobs green and hosted smoke passing.
 - Added frontend failure-path coverage for placement lifecycle updates and client-response saves; rejected mutations now have regressions proving the selected record/editor remains available for retry. Full frontend suite now passes 32 files / 220 tests; lint passes.
 - Verified the runtime-maintenance push `b3ef0a2`: `truhyre-ci#1075` completed successfully in 59 seconds and `truhyre-hosted-smoke#430` completed successfully in 24 seconds; the hosted run no longer reports the deprecated Node 20 action warning.

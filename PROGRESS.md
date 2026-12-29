@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 2026-12-29 — Current documentation release verification
+
+- Documentation commit `a5d1279` passed CI run `#1078` and hosted smoke run `#433`; both are successful.
+
 ## 2026-12-29 — Mutation coverage release verification
 
 - Commit `a399d48` passed the full CI workflow and hosted smoke after adding placement and client-response failure regressions; frontend/backend jobs are green and the hosted smoke is successful.
