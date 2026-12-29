@@ -3521,3 +3521,9 @@ Last verified in this session:
 - The generated entry is now 52,954 bytes and contains no `charts-` import; chart dependencies remain behind the lazy dashboard route.
 - Verification passed: production build, lint, initial-bundle budget, brand/docs/secret gates and 33 frontend test files / 229 tests.
 - A fresh post-deploy mobile Lighthouse run is still required; the prior fresh run is retained as non-authoritative because its trace still included chart and readiness requests.
+
+## 2026-12-29 — Workflow control semantics regression gate
+
+- Added explicit button types to Briefcase, Candidates and Role Dashboard workflow controls to prevent accidental form submission and make keyboard/form behavior deterministic.
+- Verification passed: frontend 229/229, backend 325 passed, build, lint, bundle, brand, docs and tracked-secret gates.
+- The backend suite retains one existing pytest-asyncio deprecation warning; no test failures were observed.

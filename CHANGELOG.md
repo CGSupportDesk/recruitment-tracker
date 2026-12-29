@@ -1339,3 +1339,9 @@
 - The generated entry no longer imports the chart bundle; charts remain route-lazy with the dashboard.
 - Verification: build, lint, bundle, brand, docs and secret gates passed; frontend suite passed 229/229.
 
+## 2026-12-29 — Harden workflow button semantics
+
+- Added explicit `type` attributes to remaining multiline Briefcase, Candidates and Role Dashboard controls.
+- This prevents accidental submits when controls are rendered within or near forms and improves predictable keyboard behavior.
+- Verification: frontend 229/229, backend 325 passed, build, lint, bundle, brand, docs and secret checks passed.
+
