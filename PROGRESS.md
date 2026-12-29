@@ -2708,6 +2708,7 @@ Last verified in this session:
 - Corrected the public Careers empty state so a role-service outage says roles are temporarily unavailable instead of implying there are no jobs. Focused Careers coverage passes 9/9; full frontend regression remains 32 files / 207 tests, lint and production build pass.
 - Resume extraction improvement: explicitly-labelled `Current Designation`, `Present Designation`, `Current Role` and `Present Role` values are now accepted as latest designation evidence; ambiguous prose remains excluded. Extractor tests pass 28/28 and full backend regression passes 309 tests.
 - Guarded Oracle rollout completed for commit `4547727`: migrations were already current, API and worker restarted successfully, local readiness passed on attempt 1, and public `/ready` plus Admin login both returned HTTP 200. Oracle services report active.
+- Added explicit location-label extraction for `Based in`, `Residing in`, `Current City`, and related labels. Extractor tests pass 29/29 and backend regression passes 310 tests. Guarded Oracle rollout for commit `41ee283` recovered after three brief restart-time connection refusals; local readiness passed on attempt 4.
 - Re-ran the production frontend build successfully; Vite emitted `assets/index-kemr035o.js`.
 - ESLint passed and `git diff --check` reported no whitespace errors.
 - The only untracked path remains the pre-existing `output/` directory; it was not modified or staged.
