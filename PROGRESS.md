@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Accessibility release promotion
+
+- Git-connected Vercel deployment `recruitment-tracker-8kmd4ikbn-cgs-upport-desk-s-projects.vercel.app` reached Ready/Production Current automatically after the accessibility release.
+- Exact local/live bundle parity passed for `assets/index-Cob-3Yva.js`; hosted continuity also passed with internal/careers shells 200, retired internal API routes 410 and protected Oracle search 401.
+- The Admin availability table accessibility fix is now live without a billing change or manual deployment retry.
+
 ## 2026-12-29 — Admin availability accessibility hardening
 
 - Added an accessible table name, caption, column scopes and refresh busy state to the Admin-only Team availability panel.
