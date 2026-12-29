@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — live role-isolation matrix recheck
+
+- The read-only production verifier passed all 57 Admin, HR Lead and HR Executive assertions across authentication, users, audit/retention, attendance, candidates, presence, clients, roles, applications, submissions, placements, tasks, communications, notifications, chat, command centres and productivity reports.
+- No production records were created, edited or deleted during this check.
+
 ## 2026-12-29 — live mobile workflow QA
 
 - At a 390×844 viewport, Admin attendance approvals and Smart Resume Database rendered without horizontal overflow (`scrollWidth=390`) or visible alert errors.
