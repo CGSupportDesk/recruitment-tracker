@@ -5,6 +5,7 @@
 - Re-ran the autonomous release gate: frontend 35 files / 236 tests, backend 325 tests, documentation/landmark/brand/secret/bundle checks and infrastructure safety scripts passed. The existing pytest-asyncio deprecation warning remains non-blocking.
 - Added `npm run check:release`, a fixed-order fail-fast local release gate; its first end-to-end run passed all 15 checks in 136.6 seconds.
 - Strengthened the live UI verifier with document-language and visible heading-hierarchy checks alongside its existing landmark, control, dialog, table, image-alt and duplicate-ID audits.
+- Split PDF rendering out of the shared vendor chunk and added a bundle-gate assertion that PDF, document-conversion and chart route chunks are not preloaded on the login entry path; the shared vendor chunk fell from 820KB to 376KB while the initial entry stayed within budget.
 - Recorded hosted continuity and current platform evidence: the production alias remains on `abf9269`, while newer documentation-only commits are held by Vercel's free-plan build-rate limit; no deployment retry or billing change was made.
 - Recorded the Oracle capacity evidence gap because no authenticated OCI Console window was available for a read-only quota/home-region check; no cloud resource was changed.
 - Added a CI `check:landmarks` gate that statically verifies every application `main` landmark has an accessible name, protecting the login/Careers regression fix.

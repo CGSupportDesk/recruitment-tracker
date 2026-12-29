@@ -34,6 +34,12 @@ export default defineConfig({
         manualChunks(id: string) {
           if (!id.includes('node_modules')) return undefined;
           if (id.includes('react') || id.includes('scheduler')) return 'react';
+          // PDF rendering and DOCX conversion are only needed by the Resume
+          // Database/Briefcase routes. Keep them out of the shared vendor
+          // chunk so ordinary login and operational routes do not download
+          // document-processing code.
+          if (id.includes('pdfjs-dist')) return 'pdf';
+          if (id.includes('mammoth')) return 'documents';
           // Keep chart dependencies with the lazy dashboard route. A shared
           // chart chunk can make the entry bundle import React through that
           // chunk and defeat the login critical path split.

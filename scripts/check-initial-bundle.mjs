@@ -1,4 +1,4 @@
-import { readdir, stat } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const distAssets = join(process.cwd(), 'dist', 'assets');
@@ -16,3 +16,12 @@ console.log(`Initial bundle: ${file} (${size} bytes; budget ${budgetBytes} bytes
 if (size > budgetBytes) {
   throw new Error(`Initial bundle exceeds the ${budgetBytes}-byte budget.`);
 }
+
+const indexHtml = await readFile(join(process.cwd(), 'dist', 'index.html'), 'utf8');
+const routeOnlyPreloads = [...indexHtml.matchAll(/modulepreload[^>]+href="([^"]+)"/g)]
+  .map((match) => match[1])
+  .filter((href) => /(?:pdf|documents|charts?)[-_]/i.test(href));
+if (routeOnlyPreloads.length) {
+  throw new Error(`Route-only dependencies were preloaded on the entry path: ${routeOnlyPreloads.join(', ')}`);
+}
+console.log('Entry path excludes PDF, document-conversion and chart route chunks.');

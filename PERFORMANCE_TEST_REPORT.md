@@ -11,3 +11,6 @@ The live internal shell baseline measured Lighthouse Performance **69**, Accessi
 Removed the shared Recharts manual chunk and disabled Vite's legacy module-preload polyfill. The generated entry no longer imports the chart chunk; chart dependencies remain with the lazy dashboard route. Verification: production build passed, initial entry `52,954` bytes, `check:bundle` passed, and the full frontend suite passed `33` files / `229` tests. A post-deploy mobile rerun is still required before claiming a production mobile score for this change.
 
 Live deployment parity was subsequently verified: the hosted entry is 52,954 bytes and contains no chart import or chart module preload. Authenticated Chrome smoke passed 11 Admin routes, 3 mobile route checks, 2 role guards and Careers loading with zero console/page errors. The final clean-profile mobile Lighthouse run passed the 90-point performance target at 93.
+## 2026-12-30 — Document-processing route split
+
+Moved `pdfjs-dist` out of the shared vendor chunk into a Resume Database route chunk. The production build now reports a 376KB shared vendor chunk and a 443KB PDF chunk, with the initial entry still 53.9KB. The bundle gate now asserts that PDF, document-conversion and chart chunks are not module-preloaded on the unauthenticated entry path; build, bundle and lint checks passed.
