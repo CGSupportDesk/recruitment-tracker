@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran the live Chrome smoke after the current release: 11 Admin routes, 3 mobile routes, 2 role guards and public Careers passed with zero console/page errors; no production data was changed.
 - Verified documentation follow-up `a5d1279`: `truhyre-ci#1078` and `truhyre-hosted-smoke#433` both completed successfully.
 - Verified mutation-coverage commit `a399d48`: `truhyre-ci#1077` and `truhyre-hosted-smoke#432` are successful for the current source, with frontend/backend jobs green and hosted smoke passing.
 - Added frontend failure-path coverage for placement lifecycle updates and client-response saves; rejected mutations now have regressions proving the selected record/editor remains available for retry. Full frontend suite now passes 32 files / 220 tests; lint passes.

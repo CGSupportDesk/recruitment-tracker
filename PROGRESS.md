@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 2026-12-29 — Fresh live Chrome smoke
+
+- The current custom domains passed the read-only browser verifier: 11 Admin routes, 3 mobile routes, 2 role guards and Careers loaded with zero console/page errors.
+
 ## 2026-12-29 — Current documentation release verification
 
 - Documentation commit `a5d1279` passed CI run `#1078` and hosted smoke run `#433`; both are successful.
