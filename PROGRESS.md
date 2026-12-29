@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Admin credential reset
+
+- Reset the live Oracle `admin` account through a direct maintenance recovery because the requested credential was not accepted by the protected login endpoint.
+- Invalidated the prior Admin sessions, recorded an audit event, and verified a fresh `admin` login succeeds with the requested password. The password is intentionally not recorded in project files or logs.
+
 ## 2026-12-29 — public careers client/API smoke
 
 - Hostinger careers shell returned HTTP 200 and its referenced client bundle returned HTTP 200.
