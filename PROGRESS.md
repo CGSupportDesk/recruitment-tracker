@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — initial bundle performance guard
+
+- Added `npm run check:bundle`, which enforces a 100 KB budget for the generated initial JavaScript bundle after a production build.
+- The current lazy-loaded build reports a 50,130-byte initial bundle and passes the guard.
+
 ## 2026-12-29 — Vercel promotion recheck after performance commit
 
 - Read-only `vercel ls` still reports the earlier Ready deployment as Production/Current; the lazy-loading commit is not live yet.
