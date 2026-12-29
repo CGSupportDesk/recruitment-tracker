@@ -1,5 +1,14 @@
 # truhyre Progress
 
+## 2026-12-29 — hosted continuity release gate recheck
+
+- Internal shell and careers shell returned HTTP 200; DNS resolved for all three hosted origins.
+- Retired internal compatibility routes `/api/health`, `/api/careers` and `/api/data` continue to return HTTP 410.
+- Oracle provider health returned `provider=oracle`; `/ready` returned HTTP 200 and `status=ready`.
+- Public Oracle careers returned 27 roles; unauthenticated candidate search correctly returned HTTP 401.
+- CORS preflights passed for both `truhyre.theclosinggap.net` and `careers.theclosinggap.net`.
+- `infra/verify-hosted-continuity.ps1 -CheckOracle` passed without mutations.
+
 ## 2026-12-29 — client detail notes integration coverage
 
 - Added a page-level regression for the simplified client workflow: existing contact notes render inside the selected client detail, and a new note persists with the selected client ID and chosen channel.
