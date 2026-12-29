@@ -19,6 +19,7 @@
 - Rechecked the live Admin UI with a rendered browser smoke; navigation, dashboard metrics and labelled chart numbers rendered correctly. The known Hostinger Cloudflare automation challenge remains separate from the passing public shell/API checks.
 - Re-ran the authenticated Smart Resume search burst: 20/20 requests returned HTTP 200 with p95 latency of 751.5 ms.
 - Re-ran live mutation-boundary QA; all 36 safeguards passed without creating or changing production records.
+- Rechecked the live Daily HR Command Centre, Team Command Centre, notifications and chat read contracts without production mutations.
 - Added shared-component regression coverage for role-specific navigation and status/aging badges; frontend verification now passes 32 files / 203 tests.
 - Added RolesPage regression coverage for role filtering/status changes, candidate creation, explainable matching, and deletion error recovery; frontend verification now passes 30 files / 195 tests.
 - Added a configured free-space guard to resume writes; uploads now fail safely with HTTP 503 and rollback when the private volume is below its safety threshold.
