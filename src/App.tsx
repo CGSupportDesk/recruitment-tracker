@@ -1,24 +1,25 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState, type ReactNode } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
 import { checkApiHealth, getCurrentProfile, getStoredToken, usesOracleApi, type AuthProfile } from './lib/apiClient';
 import { useRecruitmentData } from './lib/useRecruitmentData';
-import { ClientsPage } from './pages/ClientsPage';
-import { CandidatesPage } from './pages/CandidatesPage';
 import { CareersPage } from './pages/CareersPage';
-import { AttendancePage } from './pages/AttendancePage';
-import { ResumeDatabasePage } from './pages/ResumeDatabasePage';
-import { CommandCentrePage } from './pages/CommandCentrePage';
-import { RoleDashboardPage } from './pages/RoleDashboardPage';
 import { LoginPage } from './pages/LoginPage';
-import { ReportsPage } from './pages/ReportsPage';
-import { PlacementsPage } from './pages/PlacementsPage';
-import { RolesPage } from './pages/RolesPage';
-import { SettingsPage } from './pages/SettingsPage';
-import { SubmissionsPage } from './pages/SubmissionsPage';
 import { SetupRequired } from './pages/SetupRequired';
-import { BriefcasePage } from './pages/BriefcasePage';
 import { ErrorBoundary } from './components/ErrorBoundary';
+
+const ClientsPage = lazy(() => import('./pages/ClientsPage').then(({ ClientsPage: page }) => ({ default: page })));
+const CandidatesPage = lazy(() => import('./pages/CandidatesPage').then(({ CandidatesPage: page }) => ({ default: page })));
+const AttendancePage = lazy(() => import('./pages/AttendancePage').then(({ AttendancePage: page }) => ({ default: page })));
+const ResumeDatabasePage = lazy(() => import('./pages/ResumeDatabasePage').then(({ ResumeDatabasePage: page }) => ({ default: page })));
+const CommandCentrePage = lazy(() => import('./pages/CommandCentrePage').then(({ CommandCentrePage: page }) => ({ default: page })));
+const RoleDashboardPage = lazy(() => import('./pages/RoleDashboardPage').then(({ RoleDashboardPage: page }) => ({ default: page })));
+const ReportsPage = lazy(() => import('./pages/ReportsPage').then(({ ReportsPage: page }) => ({ default: page })));
+const PlacementsPage = lazy(() => import('./pages/PlacementsPage').then(({ PlacementsPage: page }) => ({ default: page })));
+const RolesPage = lazy(() => import('./pages/RolesPage').then(({ RolesPage: page }) => ({ default: page })));
+const SettingsPage = lazy(() => import('./pages/SettingsPage').then(({ SettingsPage: page }) => ({ default: page })));
+const SubmissionsPage = lazy(() => import('./pages/SubmissionsPage').then(({ SubmissionsPage: page }) => ({ default: page })));
+const BriefcasePage = lazy(() => import('./pages/BriefcasePage').then(({ BriefcasePage: page }) => ({ default: page })));
 
 function LoadingScreen() {
   return (
@@ -53,6 +54,10 @@ function DataBoundary({ children, loading, error, onRetry }: { children: ReactNo
     return <div className="glass-panel p-8 text-center"><p className="text-sm font-semibold text-brand-700">{error}</p>{onRetry && <button className="btn-secondary mt-4" onClick={onRetry}>Retry loading data</button>}</div>;
   }
   return children;
+}
+
+function RouteLoading() {
+  return <div role="status" aria-live="polite" className="glass-panel p-8 text-center"><div className="mx-auto h-8 w-8 animate-pulse rounded-xl bg-brand-100" aria-hidden="true" /><p className="mt-3 text-sm font-semibold text-slate-500">Opening workspace...</p></div>;
 }
 
 export default function App() {
@@ -132,7 +137,8 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <Routes>
+      <Suspense fallback={<RouteLoading />}>
+        <Routes>
       <Route element={<AppShell profile={profile} />}>
         <Route
           index
@@ -182,7 +188,8 @@ export default function App() {
         />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+        </Routes>
+      </Suspense>
     </ErrorBoundary>
   );
 }

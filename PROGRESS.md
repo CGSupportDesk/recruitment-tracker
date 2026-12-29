@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-29 — route-level lazy loading performance improvement
+
+- Replaced eager imports for authenticated pages with React route-level lazy loading and a branded Suspense loading state.
+- The initial application chunk decreased from approximately 226 KB to 50 KB; heavy workflows now load in separate route chunks, including Resume DB, Work Hub, Attendance, Settings and Reports.
+- App route tests: 8/8 passed; full frontend suite: 32 test files / `204 passed`; lint and production build passed.
+- The source is ready for promotion, but the current Vercel free-plan daily deployment quota remains the only release blocker; no deployment retry or billing change was made in this pass.
+
 ## 2026-12-29 — Vercel current deployment inspection
 
 - Read-only Vercel inspection reports a Ready production deployment aliased to `truhyre.theclosinggap.net`.
