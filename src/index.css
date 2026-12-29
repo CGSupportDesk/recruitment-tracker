@@ -226,6 +226,18 @@ summary:focus-visible {
   outline-offset: 2px;
 }
 
+/* Respect users who request less motion while preserving state changes and focus feedback. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 @media (max-width: 640px) {
   .glass-panel { border-radius: 1rem; }
   .field { min-height: 2.625rem; }

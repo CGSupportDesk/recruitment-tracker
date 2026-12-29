@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Added route-change focus management to the authenticated shell: keyboard and assistive-technology users now land on the main content landmark after internal navigation instead of remaining on the clicked navigation control. Added regression coverage; focused AppShell tests (10), lint and production build pass.
+- Added a shared reduced-motion media query that suppresses non-essential animation and transitions for users who request less motion, while preserving visible focus and state feedback.
 - Replaced native `window.confirm` deletion prompts in Clients, Roles and Admin Settings with the branded accessible `ConfirmDialog`, preserving the existing API calls and error recovery while adding focus-trap/busy-state regression coverage. Frontend now passes 34 files / 231 tests.
 - Strengthened hosted UI QA with direct destructive-dialog interaction checks and added a commit-bound `truhyre-release` marker so Vercel builds can be verified even when byte-level minification differs across build environments.
 - Verified production marker parity for commit `9ba020f`; hosted-smoke and full CI completed successfully, and the marker-aware bundle gate passed against `truhyre.theclosinggap.net`.

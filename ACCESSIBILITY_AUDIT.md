@@ -2,7 +2,7 @@
 
 Implemented: semantic headings, labels, skip navigation, visible focus rings, live status regions, keyboard-friendly controls, responsive touch sizing and table labels on mobile. Automated component tests cover key accessible labels. Full WCAG 2.2 AA conformance is **NOT CLAIMED** until axe scans, zoom/text scaling, reduced-motion and screen-reader checks are executed across the route matrix.
 
-The authenticated shell now moves focus to the `main` landmark after an internal pathname change, preserving a predictable reading position for keyboard and assistive-technology users. This behavior is covered by the AppShell regression suite.
+The authenticated shell now moves focus to the `main` landmark after an internal pathname change, preserving a predictable reading position for keyboard and assistive-technology users. This behavior is covered by the AppShell regression suite. The shared stylesheet also disables non-essential animation and transitions under `prefers-reduced-motion: reduce` while retaining focus and state feedback.
 
 The live Lighthouse baseline identified and the source fixed a missing login `<main>` landmark and one low-contrast login helper line. A live axe-core 4.14.1 scan of the deployed Vercel internal login and the Hostinger Careers portal found **0 WCAG 2 A/AA violations** after the current Careers build was republished. Full WCAG 2.2 AA conformance is **NOT CLAIMED** until zoom/text scaling, reduced-motion and screen-reader checks are executed across the route matrix.
 
