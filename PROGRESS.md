@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-30 — Autonomous release-gate recheck
+
+- Frontend regression passed: 35 test files / 236 tests.
+- Backend regression passed: 325 tests; one existing `pytest-asyncio` deprecation warning remains.
+- Documentation, named-landmark, brand-consistency, tracked-secret and initial-bundle checks all passed.
+- The authenticated Oracle console was not open in the available Chrome windows, so OCI quota/home-region capacity was not re-verified in this pass. No OCI resource was created, resized, deleted or otherwise changed.
+
 ## 2026-12-30 — Current hosted release evidence
 
 - Internal Vercel release `262ea1e` remains live and verified.
