@@ -8,7 +8,7 @@ The same pass also ran Python bytecode compilation plus the repository's backup-
 
 Hosted recheck after this evidence-only commit passed continuity, but the live alias remains on `abf9269`. Vercel rejected the new documentation-only build through the free-plan build-rate limit; the current hosted application was not changed.
 
-Local dependency-audit follow-up: `python -m pip_audit --version` is available at version 2.10.1 after installing the same tool used by CI. The full requirements scan produced no result during repeated waits and was stopped; no local vulnerability result is claimed. GitHub CI remains configured to install and run `pip-audit` on the backend requirements.
+Local dependency-audit follow-up: `python -m pip_audit --version` is available at version 2.10.1, and the isolated pinned-requirements scan (`--no-deps --disable-pip`) completed with **No known vulnerabilities found** for `backend/requirements-dev.txt`. The dependency-resolution path was not used for this local result; GitHub CI remains configured to run the full `pip-audit` command.
 
 Dependency hygiene: `npm audit --audit-level=high` found 0 vulnerabilities and `pip-audit -r backend/requirements-dev.txt` reported no known vulnerabilities.
 

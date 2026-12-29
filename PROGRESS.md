@@ -12,7 +12,7 @@
 - Backend regression passed: 325 tests; one existing `pytest-asyncio` deprecation warning remains.
 - Documentation, named-landmark, brand-consistency, tracked-secret and initial-bundle checks all passed.
 - Infrastructure safety checks passed: Python bytecode compilation, backup-failure cleanup, resume-volume migration/capacity guards, restore-rehearsal safety and OCI backup-uploader safety.
-- Local `pip-audit` is now installed and callable, but its requirements scan did not return within repeated waits; the result remains unverified locally and is not represented as a pass. CI still owns the repeatable backend dependency-audit gate.
+- Local `pip-audit` is now installed and callable; its isolated pinned-requirements scan completed with no known vulnerabilities. The dependency-resolution path remains CI-owned for repeatable verification.
 - The authenticated Oracle console was not open in the available Chrome windows, so OCI quota/home-region capacity was not re-verified in this pass. No OCI resource was created, resized, deleted or otherwise changed.
 
 ## 2026-12-30 — Current hosted release evidence
