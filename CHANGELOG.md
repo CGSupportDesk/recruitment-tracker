@@ -10,6 +10,7 @@
 - Rolled the extractor change out to Oracle through the guarded systemd deployment; migrations were current, API/worker are active, readiness is healthy and Admin login was reverified.
 - Added conservative parsing for explicitly-labelled location variants and rolled it out to Oracle; the service recovered normally after a brief restart window and readiness passed on attempt 4.
 - Added conservative parsing for explicitly-labelled previous-company and employer variants and rolled it out to Oracle; readiness passed on attempt 1.
+- Rechecked the live Smart Resume Database with an authenticated indexed search; structured profile fields and protected resume metadata remain available.
 - Added shared-component regression coverage for role-specific navigation and status/aging badges; frontend verification now passes 32 files / 203 tests.
 - Added RolesPage regression coverage for role filtering/status changes, candidate creation, explainable matching, and deletion error recovery; frontend verification now passes 30 files / 195 tests.
 - Added a configured free-space guard to resume writes; uploads now fail safely with HTTP 503 and rollback when the private volume is below its safety threshold.
