@@ -37,7 +37,7 @@ function LoadingScreen() {
 export function ApiUnavailableScreen({ onRetry, retrying }: { onRetry: () => void; retrying: boolean }) {
   return (
     <div className="grid min-h-screen place-items-center bg-canvas px-4">
-      <div className="max-w-md rounded-lg bg-white p-8 text-center shadow-soft">
+      <div className="max-w-md rounded-lg bg-white p-8 text-center shadow-soft" role="alert" aria-live="assertive">
         <h1 className="text-xl font-semibold text-ink">truhyre is temporarily unavailable</h1>
         <p className="mt-3 text-sm leading-6 text-slate-500">The recruitment API could not be reached. Please try again shortly or contact your administrator if the issue continues.</p>
         <button type="button" className="btn-primary mt-5" disabled={retrying} onClick={onRetry}>{retrying ? 'Retrying...' : 'Retry connection'}</button>

@@ -10,6 +10,7 @@
 - Chromium DevTools page-scale spot check at `scale: 2` preserved the login shell's main landmark and all three controls without horizontal overflow. This is recorded as partial evidence only; full authenticated zoom coverage remains open.
 - Hardened CSV report exports against spreadsheet formula injection and added two regression cases. Full frontend regression passed 35 files / 236 tests; lint and production build passed.
 - Added assertive alert semantics to the shared data-load error boundary and verified the recoverable retry flow in App tests; the full frontend regression remains 35 files / 236 tests.
+- Applied the same alert semantics to the API-startup outage screen and re-ran the full frontend regression: 35 files / 236 tests passed, with lint and build green.
 
 ## 2026-12-30 — Interaction semantics and accidental-submit audit
 

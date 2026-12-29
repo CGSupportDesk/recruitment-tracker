@@ -6,6 +6,8 @@ The authenticated shell now moves focus to the `main` landmark after an internal
 
 Shared recruitment data-load failures now use an assertive alert region, so assistive-technology users receive the failure and can reach the existing retry action without relying on visual changes.
 
+The API bootstrap outage screen uses the same assertive alert semantics, covering the pre-authentication failure path as well as in-workspace data failures.
+
 The live Lighthouse baseline identified and the source fixed a missing login `<main>` landmark and one low-contrast login helper line. A live axe-core 4.14.1 scan of the deployed Vercel internal login and the Hostinger Careers portal found **0 WCAG 2 A/AA violations** after the current Careers build was republished. Full WCAG 2.2 AA conformance is **NOT CLAIMED** until zoom/text scaling, reduced-motion and screen-reader checks are executed across the route matrix.
 
 ## Live reduced-motion spot check — 2026-12-30

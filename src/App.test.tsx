@@ -95,7 +95,7 @@ describe('App route authorization', () => {
     recruitment.useRecruitmentData.mockReturnValue({ clients: [], roles: [], candidates: [], loading: false, error: null, actions: {} });
 
     render(<MemoryRouter initialEntries={['/']}><App /></MemoryRouter>);
-    expect(await screen.findByText('truhyre is temporarily unavailable')).toBeInTheDocument();
+    expect(await screen.findByRole('alert')).toHaveTextContent('truhyre is temporarily unavailable');
     fireEvent.click(screen.getByRole('button', { name: 'Retry connection' }));
     expect(await screen.findByRole('button', { name: 'Sign in' })).toBeInTheDocument();
     expect(api.checkApiHealth).toHaveBeenCalledTimes(2);
