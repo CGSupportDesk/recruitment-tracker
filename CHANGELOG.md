@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran live role-isolation and mutation-boundary QA after the Admin credential update: 57/57 and 36/36 assertions passed without production mutations.
 - Re-applied the requested live Admin password through the protected Oracle user-management API and verified login success before and after the update; the credential value is not stored in project files or logs.
 - Git-connected Vercel promotion is now live for the Smart Resume role-filter release; exact bundle parity passed and rendered Admin QA confirmed role selection and filtered candidate results.
 - Rechecked live Oracle role matching and authorization boundaries: role recommendations returned HTTP 200, and the 57-assertion Admin/HR Lead/HR Executive matrix passed.

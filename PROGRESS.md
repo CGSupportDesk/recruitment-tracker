@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Post-reset authorization QA
+
+- Re-ran the live Admin, HR Lead and HR Executive read-scope matrix after the Admin credential update: 57/57 assertions passed.
+- Re-ran the live mutation-boundary verifier: 36/36 safe assertions passed, including duplicate-username, current-account and role-specific write safeguards.
+- The probes used nonexistent IDs or empty/invalid payloads only; no production record was created, updated or deleted.
+
 ## 2026-12-29 — Admin credential recheck
 
 - Re-applied the requested Admin password through the protected Oracle user-management endpoint; no password value was written to source, documentation or logs.
