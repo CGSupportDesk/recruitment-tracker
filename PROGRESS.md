@@ -3527,3 +3527,9 @@ Last verified in this session:
 - Added explicit button types to Briefcase, Candidates and Role Dashboard workflow controls to prevent accidental form submission and make keyboard/form behavior deterministic.
 - Verification passed: frontend 229/229, backend 325 passed, build, lint, bundle, brand, docs and tracked-secret gates.
 - The backend suite retains one existing pytest-asyncio deprecation warning; no test failures were observed.
+
+## 2026-12-29 — Live deployment parity and browser smoke
+
+- Verified the live Vercel shell serves the latest 52,954-byte entry bundle with no chart import and no chart module preload.
+- Hosted continuity passed against the live domains: internal/Careers shells, retired Vercel API paths, protected Oracle search, Oracle health/readiness, 27 public roles and both CORS preflights.
+- Authenticated Chrome smoke passed 11 Admin routes, 3 mobile route checks, 2 role-isolation checks and Careers loading with zero console errors or page errors.

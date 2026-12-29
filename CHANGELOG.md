@@ -1345,3 +1345,8 @@
 - This prevents accidental submits when controls are rendered within or near forms and improves predictable keyboard behavior.
 - Verification: frontend 229/229, backend 325 passed, build, lint, bundle, brand, docs and secret checks passed.
 
+## 2026-12-29 — Verify deployed parity and hosted smoke
+
+- Confirmed the live Vercel entry bundle matches the 52,954-byte optimized source entry and does not import the chart chunk.
+- Hosted continuity and authenticated Chrome smoke passed across internal routes, role guards, mobile checks and the Careers portal with zero console/page errors.
+
