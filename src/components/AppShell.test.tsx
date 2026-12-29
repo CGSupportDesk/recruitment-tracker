@@ -81,6 +81,18 @@ describe('role-specific navigation', () => {
     expect(document.getElementById('main-content')).toHaveAttribute('tabindex', '-1');
   });
 
+  it('moves focus to the main landmark after an in-app route change', () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppShell profile={{ id: 'admin-1', username: 'admin', full_name: 'Admin', role: 'admin' }} />
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(screen.getAllByRole('link', { name: 'Clients' })[0]);
+
+    expect(document.getElementById('main-content')).toHaveFocus();
+  });
+
   it('keeps inactive desktop and mobile navigation on brand tokens', () => {
     render(
       <MemoryRouter initialEntries={['/']}>

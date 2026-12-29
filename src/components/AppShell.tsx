@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Bell,
   BriefcaseBusiness,
@@ -17,7 +17,7 @@ import {
   Settings,
   type LucideIcon,
 } from 'lucide-react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { fetchChat, fetchNotifications, sendPresenceHeartbeat, type AuthProfile, type OracleNotification } from '../lib/apiClient';
 import { navigationForRole } from './navigation';
 import { TeamChat } from './TeamChat';
@@ -39,7 +39,10 @@ const navIcons: Record<string, LucideIcon> = {
 
 export function AppShell({ profile }: { profile: AuthProfile | null }) {
   const items = navigationForRole(profile?.role ?? null);
+  const location = useLocation();
   const navigate = useNavigate();
+  const mainRef = useRef<HTMLElement>(null);
+  const previousPathRef = useRef(location.pathname);
   const [globalQuery, setGlobalQuery] = useState('');
   const [notifications, setNotifications] = useState<OracleNotification[]>([]);
   const [notificationError, setNotificationError] = useState<string | null>(null);
@@ -48,6 +51,13 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
   const [chatUnread, setChatUnread] = useState(0);
   const initials = profile?.full_name?.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toLowerCase() || 'th';
   const roleLabel = profile?.role === 'hr_lead' ? 'HR Lead' : profile?.role === 'hr_executive' ? 'HR Executive' : 'Admin';
+
+  useEffect(() => {
+    if (previousPathRef.current !== location.pathname) {
+      mainRef.current?.focus();
+      previousPathRef.current = location.pathname;
+    }
+  }, [location.pathname]);
 
   useEffect(() => {
     if (!profile) return undefined;
@@ -164,7 +174,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
             ))}
           </nav>
 
-          <main id="main-content" tabIndex={-1} className="outline-none focus:ring-4 focus:ring-brand-100"><Outlet /></main>
+          <main ref={mainRef} id="main-content" tabIndex={-1} className="outline-none focus:ring-4 focus:ring-brand-100"><Outlet /></main>
           {profile && <TeamChat profile={profile} open={showChat} onClose={() => setShowChat(false)} onRead={() => setChatUnread(0)} />}
         </div>
       </div>

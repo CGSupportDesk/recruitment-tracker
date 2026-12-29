@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-30 — Route-change focus management
+
+- Added authenticated-shell focus management so internal route changes move keyboard focus to the primary `main` landmark. This closes a concrete navigation accessibility gap without changing route permissions or business behavior.
+- AppShell focused tests passed 10/10; ESLint and the production build passed. The full frontend regression baseline remains scheduled for the release gate.
+
 ## 2026-12-30 — Interaction semantics and accidental-submit audit
 
 - Audited production button controls for implicit browser submit behavior and normalized retry, login, career application, client, role, task, error-boundary and report controls with explicit button types.
