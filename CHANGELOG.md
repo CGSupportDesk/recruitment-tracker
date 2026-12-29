@@ -2,12 +2,13 @@
 
 ## Unreleased
 
+- Added Roles workspace regression coverage for candidate status updates and safe deletion failure handling; the candidate row remains visible when the API rejects deletion. Full frontend suite now passes 32 files / 218 tests.
 - Added HR Lead command-centre regression coverage for team-task creation, including trimmed title, selected assignee, due-date serialization, API payload and immediate queue insertion. Full frontend suite now passes 32 files / 217 tests.
 - Rechecked Oracle operations over SSH: API, worker, Caddy and backup timer are active; the latest verified backup `20261229T025601Z` passed checksums, PostgreSQL dump readability, resume-archive safety and the 36-hour freshness gate at approximately 3.1 hours old. Resume storage remains 1.5GB on the current boot-volume layout; no data was changed.
 - Re-ran the read-only Smart Resume benchmark against Oracle: no-query and `engineer` bursts returned 20/20 HTTP 200; cold-burst p95 ranged from 755.0ms to 1,547.4ms, while immediate warm repeats fell to 223.8ms and 394.3ms. The documented single-micro cold-start variance remains open; no production tuning or data mutation was performed.
 - Added conservative live accessibility assertions to the cross-browser verifier: one `main` landmark per internal route, accessible names for interactive controls, `alt` attributes on images and keyboard/programmatic focus on the skip link after login. Chrome, Firefox and WebKit all passed the new checks with zero console/page errors.
 - Hardened `infra/verify-live-ui.ps1` with explicit Chrome, Firefox, WebKit and Edge selection and a 1-second lazy-route stabilization window. The current read-only live smoke passed in Firefox, WebKit and Chrome: 11 Admin routes, 3 mobile routes, 2 role guards, Careers loading and zero console/page errors in each browser.
-- Re-ran the current local and live quality gate: 32 frontend test files / 217 tests and 324 backend tests passed; Oracle API contracts passed all 35 checks, and the browser smoke passed 11 Admin routes, 3 mobile routes, 2 role guards and Careers with zero console/page errors.
+- Re-ran the current local and live quality gate: 32 frontend test files / 218 tests and 324 backend tests passed; Oracle API contracts passed all 35 checks, and the browser smoke passed 11 Admin routes, 3 mobile routes, 2 role guards and Careers with zero console/page errors.
 - Reconciled GitHub `main` at `38f4da9` with both `truhyre-ci` and `truhyre-hosted-smoke` completed successfully for that exact commit.
 - Re-ran hosted continuity on the current domains: internal and Careers shells returned 200, retired legacy paths returned 410, protected Oracle search returned 401, Oracle health/readiness and 27 public roles returned 200, and both approved CORS origins passed.
 - The earlier `5223671` release gate also completed successfully; it is retained as historical CI evidence below.
