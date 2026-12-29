@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Attendance workflow regression recheck
+
+- Focused attendance QA passes 16/16, covering the 2027 holiday calendar, one-day executive submission, mandatory leave remarks, HR Lead approval/return and current-month navigation.
+- The single-save interaction remains intact; no attendance records were changed.
+
 ## 2026-12-29 — Oracle backup freshness recheck
 
 - The latest Oracle backup passed PostgreSQL dump checksum, resume archive checksum/safety and freshness verification: age approximately 5.8 hours against the 36-hour limit.
