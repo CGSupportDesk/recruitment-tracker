@@ -2,8 +2,10 @@
 
 ## Unreleased
 
+- Re-ran the current local and live quality gate: 32 frontend test files / 216 tests and 324 backend tests passed; Oracle API contracts passed all 35 checks, and the browser smoke passed 11 Admin routes, 3 mobile routes, 2 role guards and Careers with zero console/page errors.
+- Reconciled GitHub `main` at `38f4da9` with both `truhyre-ci` and `truhyre-hosted-smoke` completed successfully for that exact commit.
 - Re-ran hosted continuity on the current domains: internal and Careers shells returned 200, retired legacy paths returned 410, protected Oracle search returned 401, Oracle health/readiness and 27 public roles returned 200, and both approved CORS origins passed.
-- Reconciled the remote release gate: GitHub now reports `main` at `5223671`, with both `truhyre-ci` and `truhyre-hosted-smoke` completed successfully for that exact commit.
+- The earlier `5223671` release gate also completed successfully; it is retained as historical CI evidence below.
 - GitHub Actions verified commit `18d6c31`: both `truhyre-ci` and `truhyre-hosted-smoke` completed successfully, including the new mock-OCI backup safety regression.
 - Added `infra/test-upload-backup-oci.sh`, a mock-OCI safety regression proving the optional off-host uploader rejects public buckets, projected usage over 20 GiB and missing confirmation, while allowing only the explicitly confirmed mocked upload; CI now runs it without contacting OCI.
 - Audited the Admin-only presence workflow: browser heartbeats count platform activity, visible-but-idle tabs stop adding minutes, manual Available/Away/OOO controls remain protected, and the effective status resolves to Away after five minutes without a heartbeat.

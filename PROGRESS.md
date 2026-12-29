@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-29 — Current regression and browser QA gate
+
+- Frontend regression passed: 32 test files / 216 tests. Backend regression passed: 324 tests with only the existing `pytest-asyncio` deprecation warning.
+- The live Oracle API contract verifier passed all 35 read-only checks across Admin, HR Lead and HR Executive, including readiness, search, applications, tasks, chat, notifications, command centre and attendance.
+- The live Playwright smoke passed 11 Admin routes, 3 mobile overflow routes, 2 role guards and Careers loading with zero console errors or page errors.
+- GitHub `main` is at `38f4da9`; both required workflows are completed successfully for that exact commit. No production records were mutated.
+
 ## 2026-12-29 — Live role-specific dashboard smoke
 
 - HR Lead login rendered the lead-specific dashboard (`Lead today’s recruitment operation`) and the team command-centre content; the Admin-only Settings route redirected to the Lead dashboard.

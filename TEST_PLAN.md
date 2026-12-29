@@ -2,8 +2,8 @@
 
 ## Current release verification — 29 December 2026
 
-- Frontend regression: 32 test files / 215 tests passed, including Roles workflow coverage, role-specific navigation, shared status/aging badge behavior and Work Hub task/timeline mutation coverage.
-- Backend regression: 323 tests passed with one existing `pytest-asyncio` deprecation warning.
+- Frontend regression: 32 test files / 216 tests passed, including Roles workflow coverage, role-specific navigation, shared status/aging badge behavior and Work Hub task/timeline mutation coverage.
+- Backend regression: 324 tests passed with one existing `pytest-asyncio` deprecation warning.
 - ESLint, TypeScript/Vite production build, brand consistency and tracked-secret scans passed.
 - Live runtime checks passed: internal portal, careers portal, Oracle `/health` and Oracle `/ready` returned HTTP 200; readiness reported database, migrations, Redis and resume storage `ok`.
 - GitHub `truhyre-ci` run 871 and the hosted smoke run for commit `98d07b3` completed successfully.
