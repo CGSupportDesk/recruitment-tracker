@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Smart Resume completeness audit
+
+- Read-only audit covered all 5,591 live profiles across 56 pages: 5,547 extraction-complete records; 5,490 flagged for review.
+- Missing-field counts: name 877, email 543, phone 498, location 4,774, skills 2,323, experience 2,178, latest job title 4,910, previous companies 5,583, education 1,920, certifications 3,834 and keywords 224.
+- The extractor continues to leave uncertain facts blank for HR review; no resume facts were inferred, fabricated or mutated during the audit.
+
 ## 2026-12-29 — Oracle runtime capacity recheck
 
 - API, worker, Caddy and backup timer are active on Oracle.

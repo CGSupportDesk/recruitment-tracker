@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran the read-only Smart Resume completeness audit across 5,591 profiles; current missing-field counts and HR-review totals are documented without inventing or mutating candidate data.
 - Rechecked Oracle runtime capacity: API, worker, Caddy and backup timer are active; root storage has 7.8 GB free, resumes use 1.5 GB and backups use 11 GB. No data movement or deletion was performed.
 - Revalidated Oracle backups: the enabled timer produced `/srv/truhyre/backups/20261229T025601Z`, which passed checksum, dump readability, archive safety and 36-hour freshness checks.
 - Rechecked the default Smart Resume search with a read-only 20-request burst: all requests returned HTTP 200 with a 267.2 ms p95 at concurrency 4; higher-concurrency cold-start variance remains documented.
