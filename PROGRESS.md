@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — live security header audit
+
+- Internal app, careers portal and Oracle API all returned HTTP 200 over HTTPS with HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, strict referrer policy and restrictive permissions policy.
+- Both frontend origins returned the expected CSP, including private Oracle API `connect-src`, `frame-ancestors 'none'`, `base-uri 'self'` and `object-src 'none'`.
+
 ## 2026-12-29 — resume privacy and public careers boundary smoke
 
 - Unauthenticated access to the previously verified private PDF preview returned HTTP 401.
