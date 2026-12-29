@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Recorded the current Vercel deployment boundary: the tested notes-language source is pushed, but one controlled promotion was quota-rejected; the existing production alias remains healthy and unchanged.
 - Simplified embedded contact-note language in Work Hub and record details; the underlying linked audit storage is unchanged. Focused tests, lint and build pass.
 - Re-ran simplified-navigation QA: App routing, role navigation, Briefcase and embedded contact-note tests passed 22/22; standalone Communications remains redirected and hidden from navigation.
 - Re-ran Dashboard chart QA: monthly chronology, numeric summaries and labeled status/aging charts passed with shared brand colors.

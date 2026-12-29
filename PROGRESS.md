@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Vercel promotion boundary recheck
+
+- The linked-record-notes UX source is tested and pushed, but one controlled production promotion attempt was rejected by Vercel’s free-plan daily deployment quota.
+- The prior custom-domain deployment remains healthy; no paid upgrade or repeated retry was made.
+
 ## 2026-12-29 — Simplified embedded note language
 
 - Reworded Work Hub and candidate/client note surfaces from “communication timeline/history” to simple linked record notes/contact updates, while retaining the existing audit-backed storage.
