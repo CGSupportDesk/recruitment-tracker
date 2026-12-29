@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 2026-12-29 — frontend module coverage inventory
+
+- The source inventory found all 16 page modules paired with page-level tests and all 8 shared React components paired with component tests; no missing page/component test target was found.
+
 ## 2026-12-29 — Oracle runtime log recheck
 
 - Oracle API, worker, Caddy and backup timer services are active.
