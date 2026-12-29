@@ -6,6 +6,7 @@
 - Preserved intentional submit behavior for forms and verified the change with the full frontend suite: 33 files / 228 tests passed.
 - ESLint, production build and documentation artifact check also passed.
 - Current security hygiene passed: npm audit found 0 vulnerabilities, pip-audit reported no known vulnerabilities, and the tracked-secret scan passed across 271 files.
+- Live hosted continuity preflight passed: internal/careers shells 200, retired Vercel boundaries 410, protected Oracle search 401, Oracle health/readiness 200, 27 career roles, and both approved CORS origins.
 
 ## 2026-12-30 — Enterprise audit foundation and brand assets
 

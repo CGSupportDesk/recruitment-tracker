@@ -5,7 +5,9 @@
 - [x] Brand/favicons are served from `public/`.
 - [x] Environment values are kept outside tracked source.
 - [x] Frontend smoke routes verified against live deployment.
+- [x] Hosted continuity preflight passed for internal, careers and Oracle boundaries.
 - [ ] Confirm Vercel commercial-hosting eligibility.
 - [ ] Confirm Oracle private storage capacity >= 50GB.
 - [ ] Execute and evidence backup restoration.
 - [ ] Complete release-candidate browser/accessibility/performance matrix.
+- [ ] Run authenticated browser matrix after `TRUHYRE_QA_*_PASSWORD` variables are provided to the QA shell.

@@ -3,3 +3,5 @@
 Latest frontend regression: **33 test files, 228 tests passed** after the button semantics audit. The current backend regression run also passed **325 tests** with one existing pytest-asyncio deprecation warning. Production TypeScript build, ESLint, brand consistency, tracked-secret scan, documentation artifact gate and initial bundle budget passed. Brand raster dimensions were verified at 16, 32, 48, 192 and 512px. Live Oracle API contracts, role isolation, ranked resume search and protected range preview were previously verified. No new claim is made here for tests not rerun in this execution pass.
 
 Dependency hygiene: `npm audit --audit-level=high` found 0 vulnerabilities and `pip-audit -r backend/requirements-dev.txt` reported no known vulnerabilities.
+
+Current hosted continuity preflight passed: internal shell 200, careers shell 200, retired compatibility endpoints 410, protected Oracle candidate search 401, Oracle health/readiness 200, 27 public career roles, and CORS 200 for both approved origins. Authenticated browser-matrix smoke is not rerun in this shell because the three QA password environment variables are absent.
