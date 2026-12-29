@@ -31,7 +31,7 @@ For a large archive, use `python backend/scripts/import_resume_archive.py <folde
 
 Public career application and resume-upload endpoints are rate-limited through private Redis. Configure `PUBLIC_CAREER_RATE_LIMIT` and `PUBLIC_CAREER_RATE_WINDOW_SECONDS`; staff login has independent `STAFF_LOGIN_RATE_LIMIT` and `STAFF_LOGIN_RATE_WINDOW_SECONDS` controls. If Redis is unavailable, both public intake and login fail closed rather than silently bypassing abuse controls.
 
-Daily HR attendance is available at `GET/POST /api/v1/attendance`. Admins and HR Leads can mark HR team members as Present, Absent, either half-day, or Leave; Leave requires a remark. The endpoint returns an Absent default for team members without a record for the requested date.
+Daily HR attendance is available through the self-service executive calendar and HR Lead review endpoints. HR Executives submit Present, Absent, either half-day, or Leave for their own date; Leave requires a remark and submissions remain pending until approved or returned by an HR Lead. Admins retain a controlled direct-override path, while the review endpoint returns an Absent default for team members without a record for the requested date.
 
 Client master records are available at `GET/POST/PATCH/DELETE /api/v1/clients`. Admins and HR Leads can manage clients; deletion is rejected when any roles, submissions, placements, tasks or communications are linked, protecting recruitment history.
 
