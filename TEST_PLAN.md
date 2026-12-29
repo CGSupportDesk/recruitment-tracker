@@ -1,8 +1,13 @@
 # truhyre Test Plan
 
-## Current release verification — 29 December 2026 (latest recheck)
+## Current release verification — 30 December 2026 (latest local recheck)
 
-- Frontend regression: 34 test files / 231 tests passed, including Roles workflow coverage, candidate mutation failure handling, role-specific navigation, shared status/aging badge behavior, Work Hub task/timeline mutation coverage, HR Lead team-task creation, placement lifecycle failure handling, client-response failure handling and accessible destructive-confirmation dialog coverage. The repository test command uses a 15-second Vitest per-test timeout to avoid false failures from parallel jsdom startup on slower runners.
+- Frontend regression: 35 test files / 236 tests passed. The repository test command uses a 15-second Vitest per-test timeout to avoid false failures from parallel jsdom startup on slower runners.
+- Backend regression: 325 tests passed with one existing `pytest-asyncio` deprecation warning.
+- Local release checks passed: ESLint, TypeScript/Vite production build, brand consistency, tracked-secret scan, documentation artifacts, named landmarks and initial bundle budget.
+- Infrastructure safety checks passed: Python compilation, backup cleanup, resume-volume migration/capacity guards, restore rehearsal safety and OCI backup-uploader safety.
+- Hosted continuity passed, but the live alias remains on the previous verified app commit `abf9269`; documentation-only commits after that are not claimed live because Vercel reports the free-plan build-rate limit.
+- The authenticated OCI Console was not open in the available browser session, so quota/home-region capacity remains unverified in this pass. No production data or cloud resource was changed.
 - Consolidated local release gate also passed: backend 325 tests, ESLint, TypeScript/Vite production build, brand consistency, tracked-secret scan, shell syntax validation and backup/restore safety regressions.
 - Backend regression: 325 tests passed with one existing `pytest-asyncio` deprecation warning.
 - ESLint, TypeScript/Vite production build, brand consistency and tracked-secret scans passed.

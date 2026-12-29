@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Re-ran the autonomous release gate: frontend 35 files / 236 tests, backend 325 tests, documentation/landmark/brand/secret/bundle checks and infrastructure safety scripts passed. The existing pytest-asyncio deprecation warning remains non-blocking.
+- Recorded hosted continuity and current platform evidence: the production alias remains on `abf9269`, while newer documentation-only commits are held by Vercel's free-plan build-rate limit; no deployment retry or billing change was made.
+- Recorded the Oracle capacity evidence gap because no authenticated OCI Console window was available for a read-only quota/home-region check; no cloud resource was changed.
 - Added a CI `check:landmarks` gate that statically verifies every application `main` landmark has an accessible name, protecting the login/Careers regression fix.
 - Named the public Careers page `main` landmark after the same live structural audit found it unnamed; Careers, LoginPage, bootstrap and AppShell landmark coverage now pass in focused tests.
 - Named the public login page `main` landmark after a live browser check found it was present but unnamed; LoginPage, bootstrap and AppShell landmark coverage now pass in focused tests.
