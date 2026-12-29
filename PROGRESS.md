@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Role-filter frontend promotion and rendered QA
+
+- Git-connected Vercel deployment `dpl_99qyvLuVYzAcYnY34c8i7MgtKCTK` reached Ready/Production Current for commit `c4597a2`; exact local/live main-bundle parity passed.
+- Authenticated Playwright smoke on `truhyre.theclosinggap.net/resume-database` showed the populated role selector, loaded real candidate profiles, and returned `6 matching candidates loaded` after selecting `CLINICAL SCHEDULER · Virtuosoft` and submitting Search.
+
 ## 2026-12-29 — Oracle role and authorization recheck
 
 - Live role-matching recommendations returned HTTP 200 with 100 recommendations for a real role.

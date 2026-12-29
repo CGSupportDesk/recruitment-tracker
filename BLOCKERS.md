@@ -52,6 +52,7 @@
 - Status: IN PROGRESS — latest frontend is deployed and current; commercial eligibility remains tracked
 - Affected areas: hosted internal app alias and Briefcase AI assist.
 - Current source-only release (29 Dec 2026): commit `1fd1baf` adds the tested Oracle Smart Resume Database role filter and is pushed to `main`; the current alias still serves commit `540e195` and the live bundle does not contain the role-filter marker. A controlled `npx vercel deploy --prod --yes` was rejected before build with `api-deployments-free-per-day` / more than 100 deployments. No billing change or additional retry loop was made.
+- Resolution (29 Dec 2026): Git-connected deployment `dpl_99qyvLuVYzAcYnY34c8i7MgtKCTK` reached Ready/Production Current for the role-filter release; exact local/live main-bundle parity passed and rendered Admin QA confirmed the live role selector and filtered results. The prior quota note is superseded for this release.
 - Evidence: production deployment `dpl_E69XpuasFruM5TKqdbVWSRyCSjaq` is READY and aliased to `https://truhyre.theclosinggap.net` from the verified `main` branch. Live browser QA confirms the integrated Work Hub, Smart Resume Database, protected PDF preview, labeled dashboard charts, Clients module, and role-specific dashboards.
 - Security posture: neither API key is committed to Git or browser code. The Oracle private environment was configured; Vercel keys remain unset until a valid deployment credential is available.
 - Next action: keep the current production alias monitored; no billing upgrade is required or authorized.

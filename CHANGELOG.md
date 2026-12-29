@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Git-connected Vercel promotion is now live for the Smart Resume role-filter release; exact bundle parity passed and rendered Admin QA confirmed role selection and filtered candidate results.
 - Rechecked live Oracle role matching and authorization boundaries: role recommendations returned HTTP 200, and the 57-assertion Admin/HR Lead/HR Executive matrix passed.
 - Fixed the Oracle role-filter 500 caused by PostgreSQL `DISTINCT` ordering by using a correlated application-existence check; live role search now returns candidates successfully and the full backend suite passes 319 tests.
 - Improved Smart Resume role filtering to include unlinked resume profiles matching the selected role title, while retaining linked applications and preventing duplicate candidate rows. Added backend regression coverage.
