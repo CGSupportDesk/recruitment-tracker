@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Live staff registry recheck
+
+- Admin login with the requested credential succeeded, and the live registry contains the four intended accounts with the expected roles: Admin, HR Executive and two HR Leads.
+- Direct login verification succeeded for all four accounts; no account or password data was changed.
+
 ## 2026-12-29 — Vercel promotion boundary recheck
 
 - The linked-record-notes UX source is tested and pushed, but one controlled production promotion attempt was rejected by Vercel’s free-plan daily deployment quota.
