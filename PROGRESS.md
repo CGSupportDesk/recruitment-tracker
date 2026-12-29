@@ -12,6 +12,10 @@
 - Focused attendance regressions and the full backend suite passed: 306 tests, with only the existing `pytest-asyncio` deprecation warning.
 - The guarded Oracle systemd rollout fast-forwarded the production checkout to `c90c8a2`; both API and worker services restarted, local readiness passed on attempt 1, and the live HR Lead review contract returned one `hr_executive` member with zero January rows.
 
+## 2026-12-29 — read-only parity audit recheck
+
+- Installed the declared local `asyncpg` dependency and reran `backend/scripts/cutover_preflight.py` using the checked-out production environment plus Oracle service configuration. The source database value is intentionally the literal `[SENSITIVE]` placeholder, so the preflight rejected it before connecting; no credentials were exposed and no data changed.
+
 ## 2026-12-29 — endpoint authentication regression guard
 
 - Added an AST-based backend regression that requires every business route to declare a FastAPI `Depends(...)` authentication or public rate-limit dependency, while explicitly allowing health, login and public career intake routes.
