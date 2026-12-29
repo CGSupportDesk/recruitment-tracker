@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — local release gate recheck
+
+- Brand consistency passed across 66 source files, the tracked-secret scan passed across 226 tracked files, and the full frontend regression passed: 32 test files / 203 tests.
+- The only test output was the intentional ErrorBoundary failure-path logging; no test failed.
+
 ## 2026-12-29 — current Firefox/WebKit smoke
 
 - The current production alias rendered the sign-in page, accepted the Admin login and opened the integrated Work Hub in both Firefox and WebKit.
