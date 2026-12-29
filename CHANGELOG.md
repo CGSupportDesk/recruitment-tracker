@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added Work Hub client-link regression coverage for timeline notes and candidate/client mutual selection; full frontend coverage now passes 32 files / 215 tests.
 - Added Work Hub timeline mutation coverage for candidate-linked notes and failed-save draft preservation; full frontend coverage now passes 32 files / 214 tests.
 - Added Work Hub mutation regression coverage for follow-up task creation and task-service failure recovery; full frontend coverage now passes 32 files / 212 tests.
 - Re-ran the complete release gate: 32 frontend test files / 210 tests, 323 backend tests and hosted Oracle continuity all passed.

@@ -176,6 +176,60 @@ describe("BriefcasePage", () => {
     expect(screen.getByRole("textbox", { name: "Briefcase note" })).toHaveValue("Keep this draft for retry.");
   });
 
+  it("saves a client-linked note and clears a previously selected candidate", async () => {
+    api.createOracleCommunication.mockResolvedValue({ id: "communication-2" });
+    render(
+      <BriefcasePage
+        profile={profile}
+        clients={[{
+          id: "client-1",
+          client_name: "Acme Hiring",
+          onboarding_date: "2026-10-01",
+          contact_person: null,
+          contact_email: null,
+          contact_phone: null,
+          client_status: "Active",
+          notes: null,
+          created_at: "2026-10-01",
+          updated_at: "2026-10-01",
+        }]}
+        candidates={[{
+          id: "application-1",
+          candidate_entity_id: "candidate-1",
+          role_id: "role-1",
+          candidate_name: "Candidate One",
+          date_shared: "2026-10-01",
+          status: "New",
+          remarks: null,
+          created_at: "2026-10-01",
+          updated_at: "2026-10-01",
+        }]}
+      />,
+    );
+
+    fireEvent.change(screen.getByRole("textbox", { name: "Briefcase note" }), {
+      target: { value: "Client requested an updated shortlist." },
+    });
+    fireEvent.change(screen.getByRole("combobox", { name: "Link candidate" }), {
+      target: { value: "candidate-1" },
+    });
+    fireEvent.change(screen.getByRole("combobox", { name: "Link client" }), {
+      target: { value: "client-1" },
+    });
+    expect(screen.getByRole("combobox", { name: "Link candidate" })).toHaveValue("");
+    fireEvent.click(screen.getByRole("button", { name: "Save to timeline" }));
+
+    await waitFor(() =>
+      expect(api.createOracleCommunication).toHaveBeenCalledWith({
+        candidate_id: null,
+        client_id: "client-1",
+        channel: "note",
+        direction: "internal",
+        summary: "Quick note\nClient requested an updated shortlist.",
+      }),
+    );
+  });
+
   it("clears the complete candidate profile instead of only the name", () => {
     render(<BriefcasePage profile={profile} clients={[]} candidates={[]} />);
     fireEvent.click(

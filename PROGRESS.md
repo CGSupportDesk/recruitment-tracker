@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Work Hub client-link coverage
+
+- Added regression coverage for client-linked timeline notes, including the candidate/client mutual-selection rule and exact client payload.
+- Focused Briefcase coverage passes 10/10; full frontend coverage now passes 32 files / 215 tests, with ESLint and `git diff --check` passing.
+
 ## 2026-12-29 — Work Hub timeline mutation coverage
 
 - Added regression coverage for saving a candidate-linked Work Hub note to the communication timeline, including the exact candidate link payload.
