@@ -3,6 +3,7 @@
 ## 2026-12-29 — Python dependency audit limitation recheck
 
 - `python -m pip_audit -r backend/requirements.txt --progress-spinner off --timeout 15` was retried with a bounded timeout, but the local process produced no output and did not terminate; it was stopped after repeated polling.
+- The standalone `pip-audit` executable is not installed on PATH, so no alternate local scanner was available without changing the environment.
 - This is not treated as a clean security result. JavaScript dependency auditing remains clean; the Python audit remains an environment/network tooling limitation and no dependency versions were changed.
 
 ## 2026-12-29 — Security and backend regression gate
