@@ -3557,3 +3557,9 @@ Last verified in this session:
 - Re-ran role isolation for Admin, HR Lead and HR Executive: all assertions passed, including expected restrictions for team command centre and productivity reports.
 - Re-ran safe mutation-boundary probes: all Admin, HR Lead and HR Executive safeguards passed, including duplicate-username conflict, self-delete protection, restricted mutations and invalid-record handling.
 - The probes did not create, update or delete production data. Credentials were supplied only through transient environment variables and were not written to source, logs or documentation.
+
+## 2026-12-29 — Fresh hosted Chrome UI verification
+
+- Re-ran `infra/verify-live-ui.ps1 -Browser chrome` against the current hosted release.
+- Result: 11 internal routes, 3 mobile viewport checks, 2 role guards and the public Careers portal passed; zero unexpected console errors and zero page errors were reported.
+- The verifier used environment-only QA credentials and performed no production mutations.

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Re-ran the live Oracle authorization gate against the current release: 35/35 API contract checks, role isolation and mutation-boundary verification passed for Admin, HR Lead and HR Executive without production mutations.
+- Re-ran the hosted Chrome UI verifier: 11 internal routes, 3 mobile checks, 2 role guards and Careers passed with zero console/page errors.
 - Normalized button semantics across core workflows so standalone actions cannot accidentally submit a surrounding form, while login and public application actions explicitly remain `type="submit"`; frontend regression, lint and build pass.
 - Re-ran dependency and secret hygiene: npm audit found 0 vulnerabilities, Python pip-audit reported no known vulnerabilities, and tracked-secret scanning passed across 271 tracked files.
 - Re-ran live hosted continuity: internal and careers shells, Oracle health/readiness, protected route boundaries, public career roles and approved CORS origins passed; authenticated browser smoke remains environment-gated.

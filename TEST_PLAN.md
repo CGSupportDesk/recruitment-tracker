@@ -48,7 +48,7 @@ powershell -ExecutionPolicy Bypass -File infra/verify-live-ui.ps1
 
 Run `infra/verify-live-api.ps1` with the same environment variables for a read-only Oracle contract gate. It validates health/readiness, authentication/profile payloads, aggregate recruitment data, candidate search, applications, tasks, chat, notifications, command centre, attendance, productivity reports and the HR Lead team command centre without mutating production data.
 
-Latest live recheck: all 35 Oracle API contract checks passed, followed by passing role-isolation and mutation-boundary verification for Admin, HR Lead and HR Executive. No production data was mutated.
+Latest live recheck: all 35 Oracle API contract checks passed, followed by passing role-isolation and mutation-boundary verification for Admin, HR Lead and HR Executive. The hosted Chrome UI verifier also passed 11 internal routes, 3 mobile checks, 2 role guards and Careers with zero console/page errors. No production data was mutated.
 
 Hosted continuity recheck also passed with Oracle enabled: DNS, portal shells, retired legacy boundaries, protected search, provider/readiness, public career roles and CORS all returned their expected results.
 
