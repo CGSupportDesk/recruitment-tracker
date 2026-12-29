@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — live candidate assignment control smoke
+
+- Admin browser QA opened the live Candidates page and rendered 44 visible candidates.
+- Unassigned rows expose both `Auto-assign by availability` and the active HR Executive option; no candidate was submitted or modified.
+- The live page produced zero console errors or warnings.
+
 ## 2026-12-29 — candidate assignment UI regression coverage
 
 - Added a Candidates-page regression proving the HR Lead “Auto-assign by availability” control sends the `assigned_to: auto` contract and marks a new application as `Assigned`.
