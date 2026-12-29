@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Static and hosted release-gate recheck
+
+- ESLint and the production Vite build passed on the current checkout.
+- Hosted continuity passed for the Vercel internal shell, Hostinger Careers shell, Oracle readiness, retired legacy routes, protected search and both CORS preflights; Careers exposed 27 public roles.
+- Chrome hosted UI smoke passed 11 internal routes, 3 mobile routes, 2 role guards and Careers with zero console errors or page errors.
+
 ## 2026-12-29 — Live authorization recheck after Admin credential update
 
 - The requested Admin credential was verified through the live Oracle login endpoint.

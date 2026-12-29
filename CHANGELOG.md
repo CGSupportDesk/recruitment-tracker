@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran the static and hosted release gate: ESLint, production build, hosted continuity and Chrome smoke passed; the browser matrix covered 11 internal routes, 3 mobile routes, 2 role guards and Careers with zero console/page errors.
 - Re-verified the requested Admin credential through Oracle and reran the live authorization gate: 35/35 API contracts, 57/57 role-isolation assertions and 36/36 mutation-boundary assertions passed without production mutations.
 - Re-ran hosted continuity: all DNS/shell, legacy-retirement and protected-route checks passed across Vercel, Hostinger Careers and Oracle.
 - Added a repository-level pytest configuration so backend QA runs consistently from root or `backend/`; 324 tests pass in both locations.
