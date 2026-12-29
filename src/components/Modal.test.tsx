@@ -29,6 +29,17 @@ describe('Modal', () => {
     expect(save).toHaveFocus();
   });
 
+  it('returns focus to the control that opened it after closing', () => {
+    const onClose = vi.fn();
+    const { rerender } = render(<><button type="button">Open editor</button><Modal title="Edit client" open={false} onClose={onClose}>Form content</Modal></>);
+    const trigger = screen.getByRole('button', { name: 'Open editor' });
+    trigger.focus();
+    rerender(<><button type="button">Open editor</button><Modal title="Edit client" open onClose={onClose}>Form content</Modal></>);
+    expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus();
+    rerender(<><button type="button">Open editor</button><Modal title="Edit client" open={false} onClose={onClose}>Form content</Modal></>);
+    expect(trigger).toHaveFocus();
+  });
+
   it('renders nothing while closed', () => {
     render(<Modal title="Hidden" open={false} onClose={vi.fn()}>Hidden content</Modal>);
 

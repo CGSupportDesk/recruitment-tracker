@@ -19,9 +19,23 @@ export function Modal({ title, open, onClose, children, width = 'md' }: ModalPro
   const titleId = `shared-modal-title-${useId().replace(/:/g, '')}`;
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
+  const restoreFocusRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
-    if (!open) return undefined;
+    if (!open) {
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false;
+        const trigger = restoreFocusRef.current;
+        restoreFocusRef.current = null;
+        if (trigger?.isConnected) trigger.focus();
+      }
+      return undefined;
+    }
+    if (!wasOpenRef.current) {
+      restoreFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      wasOpenRef.current = true;
+    }
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') { onClose(); return; }
       if (event.key !== 'Tab') return;

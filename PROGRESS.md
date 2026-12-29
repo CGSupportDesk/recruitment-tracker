@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Restored focus after shared modal close
+
+- Updated the shared modal to return keyboard focus to the control that opened it, while retaining Escape-to-close and Tab trapping.
+- Added a regression for the open/close focus lifecycle; the focused modal suite passes 4/4.
+- Full frontend QA passes 32 files / 221 tests, ESLint passes, and the production build succeeds.
+
 ## 2026-12-29 — Admin credential verification and hosted regression
 
 - Confirmed the requested Admin credential change through a fresh live login; the returned profile is `admin` with the Admin role.

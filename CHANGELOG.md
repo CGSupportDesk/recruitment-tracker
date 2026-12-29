@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Improved the shared modal accessibility lifecycle by restoring focus to the opening control after close; focused and full frontend regression suites pass.
 - Verified the Admin credential update with a fresh live login and re-ran the hosted release checks: 35 Oracle API contract checks, 11 internal routes, 3 mobile routes, 2 role guards and Careers passed with zero browser console/page errors.
 - Extended hosted browser QA to Firefox and WebKit; both passed 11 internal routes, 3 mobile routes, 2 role guards and Careers with zero console/page errors.
 - Re-ran hosted Chrome smoke: 11 internal routes, 3 mobile routes, 2 role guards and Careers loaded with zero console/page errors.
