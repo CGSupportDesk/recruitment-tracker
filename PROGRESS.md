@@ -12,14 +12,14 @@
 - Backend regression passed: 325 tests; one existing `pytest-asyncio` deprecation warning remains.
 - Documentation, named-landmark, brand-consistency, tracked-secret and initial-bundle checks all passed.
 - Infrastructure safety checks passed: Python bytecode compilation, backup-failure cleanup, resume-volume migration/capacity guards, restore-rehearsal safety and OCI backup-uploader safety.
-- The new `npm run check:release` aggregate gate passed all 15 checks in 136.6 seconds, providing a repeatable local release-candidate command.
+- The new `npm run check:release` aggregate gate passed all 15 checks in 138.1 seconds against the current source, providing a repeatable local release-candidate command.
 - Strengthened the live UI verifier with document-language and visible heading-hierarchy checks; `node --check`, ESLint and the documentation gate pass after correcting the browser-context `window` global declaration.
 - Local `pip-audit` is now installed and callable; its isolated pinned-requirements scan completed with no known vulnerabilities. The dependency-resolution path remains CI-owned for repeatable verification.
 - The authenticated Oracle console was not open in the available Chrome windows, so OCI quota/home-region capacity was not re-verified in this pass. No OCI resource was created, resized, deleted or otherwise changed.
 
 ## 2026-12-30 — Current hosted release evidence
 
-- Internal Vercel release `262ea1e` remains live and verified.
+- Internal Vercel release `abf9269` remains live and verified; later source-only commits are not claimed live because of the documented Vercel rate limit.
 - Republished the Hostinger Careers portal from the same release archive; Hostinger extracted 38 files into `/public_html/careers`.
 - Verified `https://careers.theclosinggap.net/` returns HTTP 200 and serves `assets/index-Cs5ZToVq.js` byte-for-byte equal to the local build (53,865 bytes; matching SHA-256). The served bundle contains the `careers-heading` landmark.
 

@@ -6,7 +6,7 @@ The 30 Dec 2026 autonomous release-gate recheck reproduced the 35-file / 237-tes
 
 The same pass also ran Python bytecode compilation plus the repository's backup-failure cleanup, resume-volume migration/capacity guard, restore-rehearsal safety and OCI backup-uploader safety scripts; all passed.
 
-Added `npm run check:release`, a fixed-order fail-fast runner for the local release gate. It invokes the existing frontend, backend, pinned-requirements dependency, documentation, security and infrastructure checks without changing production state; `TRUHYRE_FULL_PY_AUDIT=1` enables the full Python dependency resolver, and hosted credential-gated checks remain separate. The first end-to-end run passed all 15 checks in 136.6 seconds.
+Added `npm run check:release`, a fixed-order fail-fast runner for the local release gate. It invokes the existing frontend, backend, pinned-requirements dependency, documentation, security and infrastructure checks without changing production state; `TRUHYRE_FULL_PY_AUDIT=1` enables the full Python dependency resolver, and hosted credential-gated checks remain separate. The latest end-to-end run passed all 15 checks in 138.1 seconds.
 
 Hosted recheck after this evidence-only commit passed continuity, but the live alias remains on `abf9269`. Vercel rejected the new documentation-only build through the free-plan build-rate limit; the current hosted application was not changed.
 
