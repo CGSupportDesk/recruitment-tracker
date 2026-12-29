@@ -9,6 +9,8 @@ The GitHub source of truth is `CGSupportDesk/recruitment-tracker`. The authorita
 - Local: Vite frontend and Vercel-compatible API routes; Oracle backend may run through Docker Compose.
 - Internal production: Vercel Hobby project mapped to `truhyre.theclosinggap.net`; the user has prohibited paid upgrades. The domain currently serves the production frontend over HTTPS, while commercial eligibility remains a separate governance check.
 - Careers production: static Vite output on Hostinger at `careers.theclosinggap.net`, configured with the Oracle API origin.
+
+Latest verified Careers publication: the current repository `dist/` was extracted with replacement into `/domains/theclosinggap.net/public_html/careers` on 2026-12-29. The corporate `/public_html` root was not modified; live HTML serves `/assets/index-DNDwYbPW.js`.
 - API production: Oracle VM with private PostgreSQL, Redis, resume volume, FastAPI and Caddy at `api.theclosinggap.net`.
 
 The frontend routes both approved hosted domains directly to `api.theclosinggap.net` even if the Vercel build variable is accidentally omitted. Localhost retains the legacy-compatible fallback for development only; production must still set `VITE_API_BASE_URL` explicitly and verify it in the release checklist. Legacy Vercel API handlers fail closed with `410 Gone` when `VERCEL_ENV=production`, unless `ALLOW_LEGACY_VERCEL_API=1` is explicitly set for an approved compatibility exception.

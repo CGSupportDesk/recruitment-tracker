@@ -3544,4 +3544,9 @@ Last verified in this session:
 
 - Installed a Chrome 159-compatible driver and ran axe-core 4.14.1 against the live internal and Careers surfaces.
 - Internal Vercel login passed with 0 WCAG 2A/2AA violations.
-- Careers returned one contrast violation because Hostinger is serving an older static archive; the source fix (`text-slate-500` → `text-slate-600`) is committed and the Vercel deployment is updated, while Hostinger republication remains outstanding.
+- Careers initially returned one contrast violation because Hostinger was serving an older static archive; the subsequent Careers republication entry below supersedes this interim finding.
+## 2026-12-29 — Republished Careers accessibility fix
+
+- Published the current `dist/` archive to the confirmed Hostinger careers directory `/domains/theclosinggap.net/public_html/careers` and extracted it with replacement; the corporate root was not touched.
+- Live Careers now serves `/assets/index-DNDwYbPW.js`; the public HTML, asset, manifest and 27-role Oracle continuity checks returned successfully.
+- Re-ran axe-core 4.14.1 with Chrome 159 against internal truhyre and Careers: 0 WCAG 2A/2AA violations on both surfaces.

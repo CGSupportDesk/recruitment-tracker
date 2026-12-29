@@ -1360,5 +1360,10 @@
 
 - Corrected Careers muted text to meet WCAG AA contrast.
 - Deployed the source fix to the Vercel project and verified the internal login with axe-core: 0 violations.
-- Identified that Hostinger Careers still serves an older static archive; republication is recorded as an outstanding deployment task.
+- Identified that Hostinger Careers still served an older static archive at that checkpoint; the later publication entry records resolution.
+
+## 2026-12-29 — Published Careers contrast fix
+
+- Republished the current Careers `dist/` output to Hostinger's dedicated careers document root and verified the new hashed bundle live.
+- Re-ran live axe-core 4.14.1 against truhyre and Careers: both pages returned 0 WCAG 2A/2AA violations.
 
