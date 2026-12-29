@@ -1350,3 +1350,9 @@
 - Confirmed the live Vercel entry bundle matches the 52,954-byte optimized source entry and does not import the chart chunk.
 - Hosted continuity and authenticated Chrome smoke passed across internal routes, role guards, mobile checks and the Careers portal with zero console/page errors.
 
+## 2026-12-29 — Verify clean mobile performance
+
+- Ran Lighthouse with a new isolated profile against the live shell.
+- Mobile Performance scored 93 with FCP 2.5s, LCP 2.7s, TBT 30ms and CLS 0.
+- Confirmed 9 requests / 111,042 bytes transferred and no dashboard chart request on the unauthenticated path.
+

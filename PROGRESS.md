@@ -3533,3 +3533,9 @@ Last verified in this session:
 - Verified the live Vercel shell serves the latest 52,954-byte entry bundle with no chart import and no chart module preload.
 - Hosted continuity passed against the live domains: internal/Careers shells, retired Vercel API paths, protected Oracle search, Oracle health/readiness, 27 public roles and both CORS preflights.
 - Authenticated Chrome smoke passed 11 Admin routes, 3 mobile route checks, 2 role-isolation checks and Careers loading with zero console errors or page errors.
+
+## 2026-12-29 — Clean-profile mobile performance gate
+
+- Ran Lighthouse against the live internal shell with a new isolated browser profile.
+- Final mobile Performance score: **93**; FCP 2.5s, LCP 2.7s, TBT 30ms, CLS 0.
+- The trace had 9 requests / 111,042 bytes transferred and no chart bundle request, proving the unauthenticated login path is isolated from dashboard charts.
