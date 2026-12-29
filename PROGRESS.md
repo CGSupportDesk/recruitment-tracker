@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — candidate assignment UI regression coverage
+
+- Added a Candidates-page regression proving the HR Lead “Auto-assign by availability” control sends the `assigned_to: auto` contract and marks a new application as `Assigned`.
+- Focused Candidates suite passed (`8 passed`); complete frontend suite passed (`32` files / `205 passed`).
+
 ## 2026-12-29 — assignment endpoint regression coverage
 
 - Added an integration-style backend regression for the HR Lead automatic assignment endpoint, verifying that a present, least-loaded HR Executive is persisted as the assignee and the application moves from `New` to `Assigned`.

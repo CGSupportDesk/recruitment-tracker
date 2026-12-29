@@ -71,6 +71,21 @@ describe('CandidatesPage search query', () => {
     });
   });
 
+  it('sends the availability-based auto-assignment choice from the HR Lead queue', async () => {
+    const updateCandidate = vi.fn().mockResolvedValue(undefined);
+    const candidate = {
+      id: 'application-auto', candidate_entity_id: 'candidate-auto', role_id: 'role-1', candidate_name: 'Auto Candidate',
+      date_shared: '2026-10-01', status: 'New' as const, remarks: null, candidate_email: 'auto@example.test',
+      candidate_phone: null, interview_comments: null, interview_date: null, created_at: '2026-10-01', updated_at: '2026-10-01',
+    };
+
+    render(<MemoryRouter><CandidatesPage candidates={[candidate]} roles={[]} role="hr_lead" updateCandidate={updateCandidate} /></MemoryRouter>);
+
+    fireEvent.change(await screen.findByLabelText('Assign Auto Candidate'), { target: { value: 'auto' } });
+
+    await waitFor(() => expect(updateCandidate).toHaveBeenCalledWith('application-auto', { assigned_to: 'auto', status: 'Assigned' }));
+  });
+
   it('keeps candidates visible and explains when the HR team cannot be loaded', async () => {
     api.fetchTeam.mockRejectedValueOnce(new Error('team service unavailable'));
     const candidate = {
