@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added semantic table-header regression assertions for the active Candidates, Clients, Roles, Reports and Settings workspaces; the full frontend suite now passes 32 files / 216 tests.
+- Re-ran the backend release suite: 323 tests passed with one existing Python 3.16 deprecation warning.
 - Re-ran the read-only Smart Resume completeness audit across 5,591 profiles; current missing-field counts and HR-review totals are documented without inventing or mutating candidate data.
 - Rechecked Oracle runtime capacity: API, worker, Caddy and backup timer are active; root storage has 7.8 GB free, resumes use 1.5 GB and backups use 11 GB. No data movement or deletion was performed.
 - Revalidated Oracle backups: the enabled timer produced `/srv/truhyre/backups/20261229T025601Z`, which passed checksum, dump readability, archive safety and 36-hour freshness checks.

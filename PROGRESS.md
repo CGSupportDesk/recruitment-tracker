@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Table accessibility regression coverage
+
+- Added regression assertions covering semantic `scope="col"` headers on the active Candidates, Clients, Roles, Reports and Settings tables.
+- Full frontend verification passed: 32 test files / 216 tests; backend verification passed: 323 tests.
+- The test-only commit `3faff7a` is pushed to `main`. The current Vercel alias remains the last verified production bundle while the free-plan deployment quota is active.
+
 ## 2026-12-29 — Accessibility release promotion
 
 - Git-connected Vercel deployment `recruitment-tracker-8kmd4ikbn-cgs-upport-desk-s-projects.vercel.app` reached Ready/Production Current automatically after the accessibility release.
