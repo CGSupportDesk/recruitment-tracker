@@ -65,7 +65,7 @@ export function CareersPage() {
           <label><span className="label">Phone</span><input className="field mt-1" value={form.candidate_phone} onChange={(event) => setForm({ ...form, candidate_phone: event.target.value })} required /></label>
           <label><span className="label">Resume</span><input ref={resumeInputRef} className="field mt-1" type="file" accept=".pdf,.docx" onChange={(event) => setResume(event.target.files?.[0] || null)} required /></label>
           {error && <div role="alert" className="rounded-md bg-brand-50 px-3 py-2 text-sm text-brand-700">{error}</div>}{message && <div role="status" className="flex gap-2 rounded-md bg-brand-50 px-3 py-2 text-sm text-brand-700"><CheckCircle2 size={17} />{message}</div>}
-          <button className="btn-primary" disabled={busy || !roles.length}><Upload size={16} />{busy ? 'Submitting...' : 'Submit application'}</button>
+          <button type="submit" className="btn-primary" disabled={busy || !roles.length}><Upload size={16} />{busy ? 'Submitting...' : 'Submit application'}</button>
         </form></section>
       </main>
     </div>

@@ -1266,7 +1266,7 @@ function ProfileTab({
             >
               <Copy size={15} /> Copy Full Profile
             </button>
-            <button className="briefcase-secondary" onClick={clearProfile}>
+            <button type="button" className="briefcase-secondary" onClick={clearProfile}>
               Clear
             </button>
           </div>

@@ -130,9 +130,9 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
                   onChange={(event) => setGlobalQuery(event.target.value)}
                 />
               </form>
-              <button className="relative rounded-xl p-2.5 text-white/80 transition hover:bg-white/10" aria-label="Team chat" aria-expanded={showChat} onClick={() => setShowChat((current) => !current)}><MessageSquare size={18} />{chatUnread > 0 && <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-brand-700">{chatUnread > 9 ? '9+' : chatUnread}</span>}</button>
+              <button type="button" className="relative rounded-xl p-2.5 text-white/80 transition hover:bg-white/10" aria-label="Team chat" aria-expanded={showChat} onClick={() => setShowChat((current) => !current)}><MessageSquare size={18} />{chatUnread > 0 && <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-brand-700">{chatUnread > 9 ? '9+' : chatUnread}</span>}</button>
               <div className="relative">
-                <button className="relative rounded-xl p-2.5 text-white/80 transition hover:bg-white/10" aria-label="Notifications" aria-expanded={showNotifications} onClick={() => setShowNotifications((current) => !current)}>
+                <button type="button" className="relative rounded-xl p-2.5 text-white/80 transition hover:bg-white/10" aria-label="Notifications" aria-expanded={showNotifications} onClick={() => setShowNotifications((current) => !current)}>
                 <Bell size={18} />
                   {notifications.length > 0 && <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-brand-700">{notifications.length > 9 ? '9+' : notifications.length}</span>}
                 </button>

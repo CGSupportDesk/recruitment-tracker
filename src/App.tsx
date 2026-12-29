@@ -40,7 +40,7 @@ export function ApiUnavailableScreen({ onRetry, retrying }: { onRetry: () => voi
       <div className="max-w-md rounded-lg bg-white p-8 text-center shadow-soft">
         <h1 className="text-xl font-semibold text-ink">truhyre is temporarily unavailable</h1>
         <p className="mt-3 text-sm leading-6 text-slate-500">The recruitment API could not be reached. Please try again shortly or contact your administrator if the issue continues.</p>
-        <button className="btn-primary mt-5" disabled={retrying} onClick={onRetry}>{retrying ? 'Retrying...' : 'Retry connection'}</button>
+        <button type="button" className="btn-primary mt-5" disabled={retrying} onClick={onRetry}>{retrying ? 'Retrying...' : 'Retry connection'}</button>
       </div>
     </div>
   );
@@ -51,7 +51,7 @@ function DataBoundary({ children, loading, error, onRetry }: { children: ReactNo
     return <div role="status" aria-live="polite" className="glass-panel p-8 text-center"><div className="mx-auto h-8 w-8 animate-pulse rounded-xl bg-brand-100" aria-hidden="true" /><p className="mt-3 text-sm font-semibold text-slate-500">Loading live recruitment data...</p></div>;
   }
   if (error) {
-    return <div className="glass-panel p-8 text-center"><p className="text-sm font-semibold text-brand-700">{error}</p>{onRetry && <button className="btn-secondary mt-4" onClick={onRetry}>Retry loading data</button>}</div>;
+    return <div className="glass-panel p-8 text-center"><p className="text-sm font-semibold text-brand-700">{error}</p>{onRetry && <button type="button" className="btn-secondary mt-4" onClick={onRetry}>Retry loading data</button>}</div>;
   }
   return children;
 }

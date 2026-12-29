@@ -119,7 +119,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
             <h2 className="text-lg font-semibold">Roles</h2>
             <p className="mt-1 text-sm text-slate-500">Manage requirements, status, aging, and shared candidates.</p>
           </div>
-          <button className="btn-primary" onClick={() => setRoleModal('new')}>
+          <button type="button" className="btn-primary" onClick={() => setRoleModal('new')}>
             <Plus size={16} />
             Add Role
           </button>
@@ -181,6 +181,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                     <td data-label="Actions" className="table-cell">
                       <div className="flex justify-end gap-2">
                         <button
+                          type="button"
                           className="rounded-md p-2 text-slate-500 hover:bg-slate-100"
                           onClick={(event) => {
                             event.stopPropagation();
@@ -191,6 +192,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                           <Edit3 size={16} />
                         </button>
                         <button
+                          type="button"
                           className="rounded-md p-2 text-brand-600 hover:bg-brand-50"
                           onClick={(event) => {
                             event.stopPropagation();
@@ -261,12 +263,12 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
               ))}
             </div>
             <div className="border-y border-slate-100 px-5 py-3">
-              <button className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600" onClick={() => setExpanded(expanded === 'jd' ? null : 'jd')}>
+              <button type="button" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600" onClick={() => setExpanded(expanded === 'jd' ? null : 'jd')}>
                 <FileText size={16} />
                 View JD
               </button>
               {expanded === 'jd' && <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-slate-600">{selectedRole.job_description || 'No JD added.'}</p>}
-              <button className="ml-5 text-sm font-semibold text-slate-600" onClick={() => setExpanded(expanded === 'notes' ? null : 'notes')}>
+              <button type="button" className="ml-5 text-sm font-semibold text-slate-600" onClick={() => setExpanded(expanded === 'notes' ? null : 'notes')}>
                 Notes
               </button>
               {expanded === 'notes' && <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-slate-600">{selectedRole.internal_notes || 'No notes added.'}</p>}
@@ -283,7 +285,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
             <div className="p-5">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <h3 className="font-semibold">Candidates Shared</h3>
-                <button className="btn-primary px-3 py-2" onClick={() => setCandidateModal(true)}>
+                <button type="button" className="btn-primary px-3 py-2" onClick={() => setCandidateModal(true)}>
                   <UserPlus size={16} />
                   Add
                 </button>
@@ -322,7 +324,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                           onChange={(event) => void applyCandidateUpdate(candidate.id, { date_shared: event.target.value })}
                         />
                       </div>
-                      <button className="rounded-md p-2 text-brand-600 hover:bg-brand-50" onClick={() => void deleteCandidate(candidate)} aria-label={`Delete ${candidate.candidate_name}`}>
+                      <button type="button" className="rounded-md p-2 text-brand-600 hover:bg-brand-50" onClick={() => void deleteCandidate(candidate)} aria-label={`Delete ${candidate.candidate_name}`}>
                         <Trash2 size={15} />
                       </button>
                     </div>

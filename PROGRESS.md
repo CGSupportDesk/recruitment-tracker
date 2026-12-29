@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-30 — Interaction semantics and accidental-submit audit
+
+- Audited production button controls for implicit browser submit behavior and normalized retry, login, career application, client, role, task, error-boundary and report controls with explicit button types.
+- Preserved intentional submit behavior for forms and verified the change with the full frontend suite: 33 files / 228 tests passed.
+- ESLint, production build and documentation artifact check also passed.
+
 ## 2026-12-30 — Enterprise audit foundation and brand assets
 
 - Added the requested application, feature, design, brand, QA, test, traceability, defect, security, performance, accessibility, compatibility, deployment and production-readiness documents.

@@ -8,6 +8,7 @@
 - Verified desktop/mobile layouts for all primary internal routes, including Attendance and Command Centre.
 - Added loading, failure, retry, empty and unavailable states to key data surfaces.
 - Added skip navigation and focus-visible treatment.
+- Audited button semantics and fixed implicit-submit hazards in retry, login, careers, client, role, task, report and error-boundary controls.
 
 ## Follow-up checks
 

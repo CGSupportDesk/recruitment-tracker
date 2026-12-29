@@ -156,7 +156,7 @@ export function ReportsPage({ clients, roles, candidates }: ReportsPageProps) {
           <p className="mt-1 text-sm text-slate-500">Filter operational reports and export CSV files.</p>
           {productivityError && <p className="mt-2 text-sm text-brand-700">{productivityError}</p>}
         </div>
-        <button aria-label="Export current report as CSV" className="btn-primary" disabled={!rows.length} onClick={() => downloadCsv(`${reportType.toLowerCase().replace(/\s+/g, '-')}.csv`, rows)}>
+        <button type="button" aria-label="Export current report as CSV" className="btn-primary" disabled={!rows.length} onClick={() => downloadCsv(`${reportType.toLowerCase().replace(/\s+/g, '-')}.csv`, rows)}>
           <Download size={16} />
           Export CSV
         </button>

@@ -76,7 +76,7 @@ export function LoginPage({ onLogin }: { onLogin: (profile: AuthProfile) => void
               <input className="field mt-1.5" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required />
             </label>
             {error && <div role="alert" className="rounded-xl border border-brand-100 bg-brand-50 px-3.5 py-3 text-sm leading-5 text-brand-700">{error}</div>}
-            <button className="btn-primary mt-1 w-full justify-between rounded-xl px-5" disabled={loading || retryAfter > 0}>
+            <button type="submit" className="btn-primary mt-1 w-full justify-between rounded-xl px-5" disabled={loading || retryAfter > 0}>
               <span className="inline-flex items-center gap-2"><LogIn size={16} />{retryAfter > 0 ? `Try again in ${retryAfter}s` : 'Sign in'}</span>
               <ArrowRight size={16} />
             </button>

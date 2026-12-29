@@ -71,7 +71,7 @@ export function ClientsPage({ clients, roles, candidates, actions }: ClientsPage
             <h2 className="text-lg font-semibold">Clients</h2>
             <p className="mt-1 text-sm text-slate-500">Search, filter, and manage client accounts.</p>
           </div>
-          <button className="btn-primary" onClick={() => setClientModal('new')}>
+          <button type="button" className="btn-primary" onClick={() => setClientModal('new')}>
             <Plus size={16} />
             Add Client
           </button>
@@ -125,6 +125,7 @@ export function ClientsPage({ clients, roles, candidates, actions }: ClientsPage
                     <td className="table-cell">
                       <div className="flex justify-end gap-2">
                         <button
+                          type="button"
                           className="rounded-md p-2 text-slate-500 hover:bg-slate-100"
                           onClick={(event) => {
                             event.stopPropagation();
@@ -135,6 +136,7 @@ export function ClientsPage({ clients, roles, candidates, actions }: ClientsPage
                           <Edit3 size={16} />
                         </button>
                         <button
+                          type="button"
                           className="rounded-md p-2 text-brand-600 hover:bg-brand-50"
                           onClick={(event) => {
                             event.stopPropagation();
@@ -186,7 +188,7 @@ export function ClientsPage({ clients, roles, candidates, actions }: ClientsPage
                 </div>
               ))}
             </div>
-            <button className="btn-primary mt-5 w-full" onClick={() => setRoleModal(activeClient)}>
+            <button type="button" className="btn-primary mt-5 w-full" onClick={() => setRoleModal(activeClient)}>
               <BriefcaseBusiness size={16} />
               Add Role
             </button>
