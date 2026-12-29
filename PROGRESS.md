@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-29 — admin credential-control UX hardening
+
+- Removed the redundant hidden username input from each Admin password-change form; the password field remains masked and uses `autocomplete=new-password`.
+- This prevents the password column from exposing an unnecessary username control in the accessibility tree while preserving Admin password updates.
+- Settings focused suite: 11/11 passed; full frontend suite: 32 test files / `204 passed`; lint and production build passed.
+- Production promotion was attempted through the linked Vercel project but was rejected before build by the free-plan daily deployment limit (`api-deployments-free-per-day`, retry in 24 hours). The live bundle is unchanged; no billing or plan change was made.
+
 ## 2026-12-29 — live authenticated route and console smoke
 
 - Admin browser smoke opened all 11 internal routes: Dashboard, My Day, Work Hub, Candidates, Resume DB, Submissions, Roles, Clients, Placements, Attendance, Reports and Settings.

@@ -482,15 +482,6 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                               }}
                             >
                               <input
-                                aria-label={`Username for password change for ${user.full_name}`}
-                                type="text"
-                                className="sr-only"
-                                tabIndex={-1}
-                                name="username"
-                                autoComplete="username"
-                                defaultValue={user.username}
-                              />
-                              <input
                                 aria-label={`New password for ${user.full_name}`}
                                 className="field max-w-52"
                                 name="password"
