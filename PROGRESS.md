@@ -10,6 +10,7 @@
 
 - HR Lead attendance review now lists only HR Executive submissions, and the API rejects an HR Lead attempting to approve another HR Lead's attendance. Admin retains full team review access.
 - Focused attendance regressions and the full backend suite passed: 306 tests, with only the existing `pytest-asyncio` deprecation warning.
+- The guarded Oracle systemd rollout fast-forwarded the production checkout to `c90c8a2`; both API and worker services restarted, local readiness passed on attempt 1, and the live HR Lead review contract returned one `hr_executive` member with zero January rows.
 
 ## 2026-12-29 — endpoint authentication regression guard
 
