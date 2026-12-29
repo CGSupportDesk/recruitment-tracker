@@ -3,7 +3,8 @@
 ## 2026-12-29 — Smart Resume role matching improvement
 
 - Improved the Oracle role filter so it includes both candidates already linked to the selected role and resume-only candidates whose structured job title, skills or keywords match the role title.
-- Added duplicate-safe SQL (`DISTINCT`) and backend regression coverage; focused search and API route tests pass before rollout.
+- Implemented the linked-application check with a correlated `EXISTS` query so PostgreSQL ordering remains valid; the first rollout's live 500 was corrected and Oracle was redeployed.
+- Live authenticated role search now returns HTTP 200 with five candidates for a real role. Full backend regression suite passes 319 tests with one existing pytest-asyncio deprecation warning.
 
 ## 2026-12-29 — Smart Resume Database role filter
 
