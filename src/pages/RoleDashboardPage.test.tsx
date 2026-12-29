@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { RoleDashboardPage } from './RoleDashboardPage';
 
 const api = vi.hoisted(() => ({
+  createOracleTask: vi.fn(),
   fetchAttendance: vi.fn(),
   fetchCommandCentre: vi.fn(),
   fetchTeam: vi.fn(),
@@ -77,6 +78,30 @@ describe('RoleDashboardPage', () => {
     const assignment = await screen.findByLabelText('Assign task: Review resume');
     fireEvent.change(assignment, { target: { value: 'exec-1' } });
     await waitFor(() => expect(api.updateOracleTask).toHaveBeenCalledWith('task-2', { assignee_id: 'exec-1' }));
+  });
+
+  it('lets an HR Lead create an assigned team task', async () => {
+    api.fetchTeam.mockResolvedValue({ users: [{ id: 'exec-1', username: 'exec', full_name: 'Executive', role: 'hr_executive' }] });
+    api.fetchAttendance.mockResolvedValue({ attendance: [] });
+    api.fetchTeamCommandCentre.mockResolvedValue({ tasks: [], workload: [], scope: 'team' });
+    api.createOracleTask.mockResolvedValue({ id: 'task-4', title: 'Confirm interview', task_type: 'follow_up', assignee_id: 'exec-1', assignee_name: 'Executive', due_at: null, status: 'Open', notes: null });
+
+    render(<RoleDashboardPage {...baseProps} profile={{ id: 'lead-1', username: 'lead', full_name: 'Lead', role: 'hr_lead' }} />);
+
+    await screen.findByText('No open team tasks.');
+    fireEvent.change(screen.getByLabelText('New task title'), { target: { value: '  Confirm interview  ' } });
+    fireEvent.change(screen.getByLabelText('New task assignee'), { target: { value: 'exec-1' } });
+    fireEvent.change(screen.getByLabelText('New task due date'), { target: { value: '2026-12-30' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Create team task' }));
+
+    await waitFor(() => expect(api.createOracleTask).toHaveBeenCalledWith({
+      title: 'Confirm interview',
+      task_type: 'follow_up',
+      assignee_id: 'exec-1',
+      due_at: new Date('2026-12-30T17:00:00').toISOString(),
+    }));
+    expect(await screen.findByText('Confirm interview')).toBeInTheDocument();
+    expect(screen.getByLabelText('New task title')).toHaveValue('');
   });
 
   it('keeps the team command centre usable when attendance is unavailable', async () => {
