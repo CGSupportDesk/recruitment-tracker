@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Hosted continuity recheck
+
+- DNS for internal, Careers and Oracle API hosts resolved correctly; internal and Careers shells returned HTTP 200.
+- Retired Vercel compatibility endpoints returned HTTP 410, protected Oracle candidate search returned HTTP 401 without credentials, and the continuity preflight passed.
+
 ## 2026-12-29 — Backend test invocation hardening
 
 - Added repository-level `pytest.ini` with the backend test path and root import path.

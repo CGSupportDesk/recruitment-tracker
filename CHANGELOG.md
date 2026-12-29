@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran hosted continuity: all DNS/shell, legacy-retirement and protected-route checks passed across Vercel, Hostinger Careers and Oracle.
 - Added a repository-level pytest configuration so backend QA runs consistently from root or `backend/`; 324 tests pass in both locations.
 - Rechecked the live staff registry and logins: all four intended accounts authenticate with the expected Admin, HR Lead and HR Executive roles; no credentials or user records were modified.
 - Recorded the current Vercel deployment boundary: the tested notes-language source is pushed, but one controlled promotion was quota-rejected; the existing production alias remains healthy and unchanged.
