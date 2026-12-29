@@ -1171,3 +1171,9 @@
 - This avoids applying multiple regular expressions to every candidate on the constrained Oracle VM while preserving the safety boundary.
 - Verification: focused search tests pass 9/9; full backend suite passes 323 tests.
 
+## 2026-12-29 — Warm the default Resume Database page
+
+- Oracle API startup now warms both the common ranked search and the no-filter first page used when HR opens Smart Resume Database.
+- Readiness is exposed only after those bounded read-only queries have materialized, reducing the chance that the first user pays the cold disk-read cost.
+- Verification: full backend suite passes 323 tests; compile, lint and diff checks pass.
+

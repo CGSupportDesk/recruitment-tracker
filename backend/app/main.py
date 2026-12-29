@@ -57,25 +57,31 @@ async def lifespan(_: FastAPI):
     try:
         async with session_factory()() as db:
             await db.execute(text('SELECT 1'))
-            await db.execute(text('SET LOCAL enable_seqscan = off'))
-            # Match the Resume Database's default page so the first real
-            # request does not immediately extend the cold result set.
-            warm_statement = candidate_search_query('engineer', None, None, None, limit=25, offset=0, text_only=True).options(
-                selectinload(Candidate.resumes),
-                load_only(
-                    Candidate.id, Candidate.full_name, Candidate.email, Candidate.phone,
-                    Candidate.location, Candidate.skills, Candidate.experience_years,
-                    Candidate.job_titles, Candidate.previous_companies, Candidate.education,
-                    Candidate.certifications, Candidate.keywords, Candidate.extraction_status,
-                    Candidate.extraction_review_required, Candidate.extraction_warnings,
-                    Candidate.availability_status, Candidate.created_at,
-                ),
-            )
-            # Materialize both the ranked page and its select-in-loaded resume
-            # relation, matching the first real Resume Database request.
-            (await db.execute(warm_statement)).scalars().all()
+            # Warm both the common ranked search and the exact no-filter page
+            # used when HR first opens Smart Resume Database. The 512 MiB VM
+            # can otherwise expose a several-second cold disk read to the
+            # first user even though the query is fast once its pages are hot.
+            for warm_query, warm_text_only in (('engineer', True), (None, False)):
+                try:
+                    await db.execute(text('SET LOCAL enable_seqscan = off'))
+                    warm_statement = candidate_search_query(warm_query, None, None, None, limit=25, offset=0, text_only=warm_text_only).options(
+                        selectinload(Candidate.resumes),
+                        load_only(
+                            Candidate.id, Candidate.full_name, Candidate.email, Candidate.phone,
+                            Candidate.location, Candidate.skills, Candidate.experience_years,
+                            Candidate.job_titles, Candidate.previous_companies, Candidate.education,
+                            Candidate.certifications, Candidate.keywords, Candidate.extraction_status,
+                            Candidate.extraction_review_required, Candidate.extraction_warnings,
+                            Candidate.availability_status, Candidate.created_at,
+                        ),
+                    )
+                    # Materialize the result and its select-in-loaded resume
+                    # relation, matching the first real Resume Database request.
+                    (await db.execute(warm_statement)).scalars().all()
+                except Exception:
+                    logger.warning('Candidate search warm-up skipped for query %r', warm_query, exc_info=True)
     except Exception:
-        logger.warning('Candidate search warm-up was skipped', exc_info=True)
+        logger.warning('Candidate search database warm-up was skipped', exc_info=True)
     yield
 
 app = FastAPI(title='truhyre Oracle API', version='1.0.0', lifespan=lifespan)
