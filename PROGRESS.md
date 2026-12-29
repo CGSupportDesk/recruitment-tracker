@@ -2746,6 +2746,8 @@ Last verified in this session:
 - Applied the improved extractor to a live Admin-approved batch of 25 review-required resumes: 25 queued, 0 skipped and 0 enqueue failures. Oracle worker logs show all submitted tasks succeeded; API and worker remained active.
 
 - Vercel quota recovered: the Smart Resume UI release is now promoted on `truhyre.theclosinggap.net`. Exact local/live bundle parity passed, hosted continuity passed, and the live Resume Database chunk contains Previous companies, Education and Certifications.
+
+- Rendered production smoke passed after promotion: Admin login succeeded, Resume DB navigation loaded real candidate cards, and Previous companies, Education and Certifications were visible in the live UI. The smoke performed no production mutations.
 - Re-ran the Python production dependency audit with `python -m pip_audit -r backend/requirements.txt --timeout 15`; it completed successfully with no known vulnerabilities. The earlier network-timeout note is superseded by this result.
 - Added `infra/migrate-resume-volume-oracle.sh` for the remaining private-volume transition. It is syntax-checked, read-only by default, requires an explicit migration confirmation to copy, refuses unmounted or out-of-scope targets, verifies file/byte totals and retains the source tree. CI and hosted smoke passed for commit `6a83e3d`.
 - Fresh read-only Oracle storage check confirms no dedicated resume volume is mounted: the 30 GB root filesystem has approximately 9.1 GB free, while `truhyre-api` and `truhyre-worker` are active. The migration helper remains staged but was not run.
