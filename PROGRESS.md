@@ -2736,6 +2736,8 @@ Last verified in this session:
 - Presence hardening completed: Admin-set Away/OOO overrides now persist across active heartbeats, while Available clears the override. Full backend regression passed 316 tests; migration 027 is applied on Oracle and API/worker are active.
 
 - Release QA recheck: frontend 32 files/207 tests, lint, production build, bundle budget and hosted health shells passed. Live role isolation and mutation-boundary verifiers passed with no production records created or changed.
+
+- Smart Resume Database result cards now expose previous companies, education and certifications without requiring the editor. Commit `f63dfd1` passes focused 15/15 and full 32-file/207-test frontend QA, lint and build. A single controlled Vercel promotion was rejected by the existing free-plan `api-deployments-free-per-day` limit; live-bundle parity is therefore not claimed until Git-connected promotion succeeds.
 - Re-ran the Python production dependency audit with `python -m pip_audit -r backend/requirements.txt --timeout 15`; it completed successfully with no known vulnerabilities. The earlier network-timeout note is superseded by this result.
 - Added `infra/migrate-resume-volume-oracle.sh` for the remaining private-volume transition. It is syntax-checked, read-only by default, requires an explicit migration confirmation to copy, refuses unmounted or out-of-scope targets, verifies file/byte totals and retains the source tree. CI and hosted smoke passed for commit `6a83e3d`.
 - Fresh read-only Oracle storage check confirms no dedicated resume volume is mounted: the 30 GB root filesystem has approximately 9.1 GB free, while `truhyre-api` and `truhyre-worker` are active. The migration helper remains staged but was not run.
