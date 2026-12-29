@@ -4,6 +4,8 @@ Latest frontend regression: **35 test files, 236 tests passed** after adding rou
 
 The 30 Dec 2026 autonomous release-gate recheck reproduced the 35-file / 236-test frontend result, the 325-test backend result, and passing documentation, landmark, brand, secret and bundle checks. The existing pytest-asyncio deprecation warning is non-blocking. OCI quota/home-region capacity was not claimed as re-verified because the authenticated Oracle Console was not open in the available browser session.
 
+The same pass also ran Python bytecode compilation plus the repository's backup-failure cleanup, resume-volume migration/capacity guard, restore-rehearsal safety and OCI backup-uploader safety scripts; all passed.
+
 Hosted recheck after this evidence-only commit passed continuity, but the live alias remains on `abf9269`. Vercel rejected the new documentation-only build through the free-plan build-rate limit; the current hosted application was not changed.
 
 Dependency hygiene: `npm audit --audit-level=high` found 0 vulnerabilities and `pip-audit -r backend/requirements-dev.txt` reported no known vulnerabilities.
