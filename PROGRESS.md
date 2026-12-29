@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — live role-isolation and release-gate audit
+
+- Admin authenticated with the current Oracle credentials and opened all eleven internal routes; the dashboard showed populated metrics, numeric chart labels, the Smart Resume Database, client details, attendance review, reports and admin user controls without a visible error state.
+- HR Executive and HR Lead authenticated successfully. HR Executive was redirected away from Settings, Clients, Roles and Reports and retained only assigned-work navigation; HR Lead received the team command centre with workload and unassigned-candidate queues.
+- Local release gates passed: frontend 32 test files / 203 tests, backend 303 tests, ESLint, TypeScript and Vite production build. The only known output is the intentional ErrorBoundary failure-path logging and one existing `pytest-asyncio` deprecation warning.
+
 ## 2026-12-29 — HR Lead team command-centre coverage
 
 - Added a backend regression for the populated HR Lead team command centre, covering assigned task display, recruiter names and workload counts alongside the existing personal command-centre coverage.
