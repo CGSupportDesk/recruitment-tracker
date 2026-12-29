@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — authenticated bootstrap payload measurement
+
+- Read-only live measurement of `/api/v1/recruitment-data`: HTTP 200, 101,933 response bytes, 259 ms from the current Oracle API.
+- The endpoint currently does not explain the reported loading concern at the present dataset size, so no speculative pagination rewrite was made.
+- Its role/application collections remain intentionally tracked as a future large-database optimization because the endpoint is not yet bounded.
+
 ## 2026-12-29 — initial bundle performance guard
 
 - Added `npm run check:bundle`, which enforces a 100 KB budget for the generated initial JavaScript bundle after a production build.
