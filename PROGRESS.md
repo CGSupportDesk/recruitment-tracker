@@ -2714,6 +2714,7 @@ Last verified in this session:
 - Live resume privacy smoke passed: an authenticated stored-PDF request returned HTTP 206 with a 1,024-byte range and `Content-Range`, while the identical unauthenticated request returned HTTP 401. No resume or candidate data was changed.
 - Oracle backup recheck passed read-only: `database.dump` checksum/readability, `resumes.tar.gz` checksum/archive safety and the latest backup verification all passed for `20261228T024933Z`; `truhyre-backup.timer` is enabled and active.
 - Fresh live role-isolation matrix passed with no mutations after the Oracle extractor rollouts: Admin, HR Lead and HR Executive assertions all passed, including expected 403 boundaries for user management, audit/retention, presence, attendance review, team command centre and productivity reports.
+- Vercel promotion resolved: deployment `dpl_Dma1s3wZXDSTwHhbgx7D1LE1nMSG` reached Ready/Production, exact local/live bundle parity passed for `assets/index-uhBQx3PW.js`, and internal, careers and API endpoint preflight returned HTTP 200. The Careers outage empty-state fix is verified in the live bundle.
 - Re-ran the production frontend build successfully; Vite emitted `assets/index-kemr035o.js`.
 - ESLint passed and `git diff --check` reported no whitespace errors.
 - The only untracked path remains the pre-existing `output/` directory; it was not modified or staged.
