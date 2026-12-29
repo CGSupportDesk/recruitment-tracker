@@ -94,6 +94,14 @@ def test_build_profile_extracts_present_designation_labels():
     assert profile.job_titles == 'Talent Acquisition Lead'
 
 
+def test_build_profile_extracts_explicit_location_variants():
+    based = build_profile('Jane Doe\nBased in: Kochi\n')
+    residing = build_profile('Jane Doe\nResiding in: Bengaluru\n')
+
+    assert based.location == 'Kochi'
+    assert residing.location == 'Bengaluru'
+
+
 def test_build_profile_infers_only_a_role_like_header_below_an_explicit_name():
     profile = build_profile('Jane Doe\nSenior Backend Engineer\njane@example.com\n+91 9999999999\nPython, FastAPI')
 
