@@ -119,6 +119,21 @@ describe('role-specific navigation', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Unable to load notifications. Try again shortly.');
   });
 
+  it('associates notification and chat triggers with their overlays and closes notifications on Escape', () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppShell profile={{ id: 'admin-1', username: 'admin', full_name: 'Admin', role: 'admin' }} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Notifications' })).toHaveAttribute('aria-controls', 'notifications-panel');
+    expect(screen.getByRole('button', { name: 'Team chat' })).toHaveAttribute('aria-controls', 'team-chat-dialog');
+    fireEvent.click(screen.getByRole('button', { name: 'Notifications' }));
+    expect(screen.getByRole('dialog', { name: 'Notifications' })).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog', { name: 'Notifications' })).not.toBeInTheDocument();
+  });
+
   it('pauses chat and notification polling in hidden tabs and refreshes on return', async () => {
     vi.useFakeTimers();
     Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
