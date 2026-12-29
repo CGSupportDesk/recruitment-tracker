@@ -48,6 +48,7 @@ jobs:
       - run: python -m pip_audit -r backend/requirements-dev.txt
       - run: python -m compileall -q backend/app backend/scripts
       - run: bash -n infra/*.sh
+      - run: bash infra/test-backup-cleanup.sh
       - run: bash infra/test-resume-volume-migration.sh
       - run: bash infra/test-restore-rehearsal-safety.sh
       - run: bash infra/test-upload-backup-oci.sh

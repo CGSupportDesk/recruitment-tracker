@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Added backup failure-cleanup regression
+
+- Added CI coverage that forces a mocked `pg_dump` failure and verifies the backup helper removes only its newly created partial timestamp directory.
+- The non-destructive cleanup test passes locally; no database or backup volume was touched.
+
 ## 2026-12-29 — Added restore-rehearsal safety regression
 
 - Added CI coverage proving the staging restore helper rejects non-staging confirmation, production-looking database targets and storage paths outside its approved restore roots before any backup or restore command runs.
