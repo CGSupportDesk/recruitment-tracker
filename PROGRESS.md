@@ -3,7 +3,7 @@
 ## 2026-12-29 — Hardened private resume-volume migration
 
 - The Oracle resume-volume migration helper now reports target free space, refuses a copy when the mounted target cannot hold the source bytes, and performs checksum-based dry-run verification after transfer while retaining the boot-disk source for rollback.
-- Shell syntax, the existing unmounted-target safety regression, and whitespace validation passed; no Oracle resource or production data was changed.
+- Shell syntax, the unmounted-target and mocked insufficient-capacity safety regressions, and whitespace validation passed; no Oracle resource or production data was changed.
 
 ## 2026-12-29 — Stabilized frontend regression timing
 
