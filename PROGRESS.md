@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Work Hub task mutation coverage
+
+- Added frontend regression coverage for creating a follow-up task from an integrated Work Hub note and for recovering cleanly when task creation fails.
+- Focused Briefcase coverage passes 7/7; full frontend coverage now passes 32 files / 212 tests, ESLint passes and the production build completes successfully.
+
 ## 2026-12-29 — Fresh release regression gate
 
 - Current checkout passed the full frontend suite: 32 test files / 210 tests.

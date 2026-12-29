@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added Work Hub mutation regression coverage for follow-up task creation and task-service failure recovery; full frontend coverage now passes 32 files / 212 tests.
 - Re-ran the complete release gate: 32 frontend test files / 210 tests, 323 backend tests and hosted Oracle continuity all passed.
 - Re-ran live role-isolation and mutation-boundary QA after the Admin credential update: 57/57 and 36/36 assertions passed without production mutations.
 - Re-applied the requested live Admin password through the protected Oracle user-management API and verified login success before and after the update; the credential value is not stored in project files or logs.

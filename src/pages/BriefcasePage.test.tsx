@@ -71,6 +71,39 @@ describe("BriefcasePage", () => {
     );
   });
 
+  it("creates a follow-up task from a Work Hub note", async () => {
+    api.createOracleTask.mockResolvedValue({ id: "task-1" });
+    render(<BriefcasePage profile={profile} clients={[]} candidates={[]} />);
+
+    fireEvent.change(screen.getByRole("textbox", { name: "Briefcase note" }), {
+      target: { value: "Confirm the interview time with the candidate." },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Make task" }));
+
+    await waitFor(() =>
+      expect(api.createOracleTask).toHaveBeenCalledWith({
+        title: "Quick note",
+        task_type: "briefcase_follow_up",
+        assignee_id: profile.id,
+        notes: "Confirm the interview time with the candidate.",
+      }),
+    );
+    expect(await screen.findByText("Created as a task in My Day.")).toBeInTheDocument();
+  });
+
+  it("keeps the Work Hub usable when task creation fails", async () => {
+    api.createOracleTask.mockRejectedValue(new Error("Task service unavailable"));
+    render(<BriefcasePage profile={profile} clients={[]} candidates={[]} />);
+
+    fireEvent.change(screen.getByRole("textbox", { name: "Briefcase note" }), {
+      target: { value: "Follow up with the client." },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Make task" }));
+
+    expect(await screen.findByText("Task service unavailable")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Make task" })).toBeEnabled();
+  });
+
   it("clears the complete candidate profile instead of only the name", () => {
     render(<BriefcasePage profile={profile} clients={[]} candidates={[]} />);
     fireEvent.click(
