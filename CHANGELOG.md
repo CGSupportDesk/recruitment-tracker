@@ -6,6 +6,7 @@
 - Strengthened hosted UI QA with direct destructive-dialog interaction checks and added a commit-bound `truhyre-release` marker so Vercel builds can be verified even when byte-level minification differs across build environments.
 - Verified production marker parity for commit `9ba020f`; hosted-smoke and full CI completed successfully, and the marker-aware bundle gate passed against `truhyre.theclosinggap.net`.
 - Refreshed dependency hygiene after the local toolchain repair: `npm audit --audit-level=high` found 0 vulnerabilities and `pip-audit` found no known Python vulnerabilities.
+- Expanded the maintained QA case repository from the original smoke seed to 57 risk-based cases across product workflows and non-functional controls; 49 are evidenced PASS, while PARTIAL, NOT EXECUTED and BLOCKED states remain explicit.
 - Re-ran the live Oracle authorization gate against the current release: 35/35 API contract checks, role isolation and mutation-boundary verification passed for Admin, HR Lead and HR Executive without production mutations.
 - Re-ran the hosted Chrome UI verifier: 11 internal routes, 3 mobile checks, 2 role guards and Careers passed with zero console/page errors.
 - Hardened CI with the initial-bundle budget gate and a conditional authenticated hosted-UI smoke step. GitHub CI and hosted-smoke both passed for `dae8ff7`.

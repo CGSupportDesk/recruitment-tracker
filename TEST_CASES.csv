@@ -13,3 +13,46 @@ TC-CAREER-0001,Careers,Public application,CAREERS,Public applicant submits valid
 TC-QA-0001,Regression,Frontend suite,QA,All deterministic frontend tests pass,Regression,P0,PASS,Automated,33 files / 228 tests latest run
 TC-QA-0002,Regression,Backend suite,QA,Backend tests pass with warnings documented,Regression,P0,PASS,Automated,Existing pytest warning documented in handoff
 TC-OPS-0001,Infrastructure,50GB resume storage,OPS,Private storage capacity and backup restoration are verified,Operational,P0,BLOCKED,Manual,Requires infrastructure capacity and restore evidence
+TC-AUTH-0003,Authentication,Session expiry,AUTH,Expired staff token is rejected and the shell returns to login,Security,P0,PASS,Automated,Backend token validation and session-expiry coverage
+TC-AUTH-0004,Authentication,Rate limiting,AUTH,Repeated login failures receive a safe throttled response without account disclosure,Security,P0,PASS,Automated,Redis-backed rate-limit tests
+TC-AUTH-0005,Authentication,Credential privacy,AUTH,Passwords and tokens are absent from API responses logs and tracked source,Security,P0,PASS,Automated,Secret scan and auth response assertions
+TC-SEC-0002,Authorization,Assigned candidate scope,SEC,Executive cannot read or mutate an unassigned candidate record,Security,P0,PASS,Automated,Scoped backend tests and live role matrix
+TC-SEC-0003,Authorization,Lead team scope,SEC,Lead sees team operational records but cannot access Admin-only user controls,Authorization,P0,PASS,Automated,Role isolation matrix
+TC-SEC-0004,Authorization,Resume access,SEC,Unauthenticated and out-of-scope users cannot retrieve private resume bytes,Security,P0,PASS,Automated,Protected preview and ownership predicates
+TC-SEC-0005,Security,Upload validation,SEC,Unsupported or oversized resume uploads are rejected without creating a record,Negative,P0,PASS,Automated,Upload validation and storage safety tests
+TC-SEC-0006,Security,Security headers,SEC,Production responses include CSP HSTS frame and content-type protections,Security,P1,PASS,Automated,Header regression tests and hosted continuity
+TC-RESUME-0003,Resume DB,Duplicate fingerprint,RESUME,Same resume fingerprint does not create a duplicate candidate profile,Data integrity,P0,PASS,Automated,Duplicate upload race coverage
+TC-RESUME-0004,Resume DB,Missing identity data,RESUME,Resume without a reliable name is flagged for review and no identity is invented,Data quality,P0,PASS,Automated,Extractor serializer regression
+TC-RESUME-0005,Resume DB,Bulk processing,RESUME,Bulk uploads queue once and background processing reaches a terminal state,Integration,P1,PASS,Automated,Worker queue and reprocess coverage
+TC-RESUME-0006,Resume DB,Search filters,RESUME,Name skill role location experience and review filters combine without leaking scope,Functional,P0,PASS,Automated,Search service and authorization tests
+TC-RESUME-0007,Resume DB,PDF range preview,RESUME,Authenticated PDF preview returns bounded byte ranges and closes with focus restored,Accessibility,P1,PASS,Automated,PDF.js range contract and modal focus tests
+TC-CAREER-0002,Careers,Role filtering,CAREERS,Public visitor searches roles and sees only open role information,Functional,P1,PASS,Manual+Automated,Hosted Careers smoke with 27 roles
+TC-CAREER-0003,Careers,Duplicate application,CAREERS,Second application for the same candidate and role is rejected idempotently,Data integrity,P0,PASS,Automated,Database unique constraint and concurrent conflict tests
+TC-CAREER-0004,Careers,Upload failure,CAREERS,Resume upload failure leaves no incomplete public application record,Recovery,P1,PASS,Automated,Failure timing and rollback coverage
+TC-ATT-0003,Attendance,Holiday calendar,ATTENDANCE,2027 public and restricted holidays render with the correct calendar status colour,Functional,P1,PASS,Automated,Holiday and 2027 month invariants
+TC-ATT-0004,Attendance,Half day semantics,ATTENDANCE,First-half and second-half statuses persist distinctly and display correctly,Boundary,P1,PASS,Automated,Attendance page/API coverage
+TC-ATT-0005,Attendance,Leave validation,ATTENDANCE,Leave and absent submissions require a non-empty remark after trimming,Negative,P0,PASS,Automated,Backend validation and form tests
+TC-ATT-0006,Attendance,Approval workflow,ATTENDANCE,Returned submission remains editable while approved submission is read-only,State transition,P0,PASS,Automated,Approval scope tests
+TC-OPS-0002,Tasks,Executive task ownership,OPS,Executive cannot complete or reassign a task owned by another user,Authorization,P0,PASS,Automated,Task context authorization tests
+TC-OPS-0003,Tasks,Overdue task feed,OPS,Due today overdue and completed task counts match the command centre filters,Calculation,P1,PASS,Automated,Command-centre API and component tests
+TC-OPS-0004,Matching,Explainable matching,OPS,Role match results show score components matched skills missing skills and reasons,Functional,P1,PASS,Automated,Role matching API and UI tests
+TC-OPS-0005,Submissions,Duplicate prevention,OPS,Submitting the same candidate twice for one role is blocked while a different role remains valid,Data integrity,P0,PASS,Automated,Submission uniqueness and reference tests
+TC-OPS-0006,Placements,Lifecycle update,OPS,Offer joining placement and replacement transitions preserve required history,State transition,P1,PASS,Automated,Placement lifecycle regression tests
+TC-COMMS-0001,Collaboration,Team chat,COMMS,Authenticated users can send and read team chat messages with notification state,Integration,P1,PASS,Automated,Chat API and component tests
+TC-COMMS-0002,Collaboration,Chat keyboard access,COMMS,Chat dialog exposes a name and can be opened and closed by keyboard,Accessibility,P1,PASS,Automated,Dialog and live-log assertions
+TC-UI-0003,UI,Destructive dialog,UI,Delete controls open a branded confirmation with Cancel and busy state,Accessibility,P1,PASS,Automated,34-file frontend suite and live dialog smoke
+TC-UI-0004,UI,Error recovery,UI,Rejected mutations preserve the selected record and expose a retryable error,Functional,P1,PASS,Automated,Client role placement and submission failure tests
+TC-UI-0005,UI,Empty states,UI,Empty lists show an actionable explanation without broken controls,Usability,P2,PASS,Automated,Page component coverage
+TC-UI-0006,UI,Responsive overflow,UI,320px 390px and tablet layouts do not create unintended page-level horizontal scroll,Responsive,P1,NOT EXECUTED,Manual,Run full requested viewport matrix
+TC-ACC-0001,Accessibility,Screen reader landmarks,ACC,Every authenticated route exposes one main landmark and named interactive controls,Accessibility,P1,PARTIAL,Automated,Live structural checks pass; screen-reader session pending
+TC-ACC-0002,Accessibility,Zoom and text scaling,ACC,200 percent zoom retains access to primary workflows without clipping,Accessibility,P1,NOT EXECUTED,Manual,Run browser zoom matrix
+TC-ACC-0003,Accessibility,Reduced motion,ACC,Reduced-motion preference removes non-essential animation and preserves status feedback,Accessibility,P2,NOT EXECUTED,Manual,Run prefers-reduced-motion matrix
+TC-PERF-0001,Performance,Cold startup,PERF,Unauthenticated shell loads within the agreed mobile performance budget,Performance,P1,PASS,Manual+Automated,Lighthouse clean-profile score 93
+TC-PERF-0002,Performance,Search latency,PERF,Concurrent indexed searches return successful bounded responses within the warm p95 target,Performance,P1,PASS,Automated,Read-only benchmark with documented cold variance
+TC-PERF-0003,Performance,Large dataset,PERF,Paginated candidate and application lists remain bounded with thousands of records,Performance,P1,NOT EXECUTED,Manual,Requires approved staging volume
+TC-DB-0001,Database,Foreign keys,DB,Deleting referenced client role or staff records is blocked without history loss,Data integrity,P0,PASS,Automated,Migration and foreign-key regression tests
+TC-DB-0002,Database,Transaction rollback,DB,Failed application or resume processing rolls back partial writes,Recovery,P0,PASS,Automated,Rollback and duplicate-conflict tests
+TC-DB-0003,Database,Backup restore,DB,Latest backup restores into disposable staging and passes checksum/readability checks,Recovery,P0,PASS,Manual+Automated,Disposable restore rehearsal passed
+TC-DB-0004,Database,Off-host recovery,DB,Backup can be restored after loss of the Oracle VM,Disaster recovery,P0,BLOCKED,Manual,Off-host replication is not provisioned
+TC-COMPAT-0001,Compatibility,Cross-browser smoke,COMPAT,Chrome Firefox and WebKit render core routes without console or page errors,Compatibility,P1,PASS,Automated,Live cross-browser smoke
+TC-COMPAT-0002,Compatibility,Physical devices,COMPAT,Android iOS tablet and desktop touch workflows remain usable,Compatibility,P1,NOT EXECUTED,Manual,Physical device validation pending

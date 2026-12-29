@@ -9,3 +9,7 @@ QA follows risk-based coverage rather than artificial duplication. Critical path
 ## Gates
 
 Build, lint, frontend regression, backend regression, authorization, secrets scan, API smoke, responsive smoke and accessibility smoke must pass for a release candidate. Storage, backup restoration and infrastructure gates remain operationally dependent.
+
+## Current case inventory
+
+`TEST_CASES.csv` contains 57 risk-based cases across authentication, authorization, security, resume intelligence, Careers, attendance, tasks, matching, submissions, placements, collaboration, UI, accessibility, performance, database recovery and compatibility. Current documented status is 49 PASS, 1 PARTIAL, 5 NOT EXECUTED and 2 BLOCKED. The unexecuted and blocked cases are intentionally visible; they are not counted as release-complete evidence.
