@@ -2,6 +2,7 @@
 
 ## 2026-12-30 — Route-change focus management
 
+- Added semantic `main` landmarks to loading, API-outage and setup-required bootstrap states; focused tests passed 11/11 and the full frontend regression passed 35 files / 236 tests.
 - Added authenticated-shell focus management so internal route changes move keyboard focus to the primary `main` landmark. This closes a concrete navigation accessibility gap without changing route permissions or business behavior.
 - AppShell focused tests passed 10/10; ESLint and the production build passed. The full frontend regression baseline remains scheduled for the release gate.
 - Commit `61871b1` was pushed and the custom domain advanced to that release. The follow-up reduced-motion commit `183f2d0` is CI-green but its direct Vercel promotion was rejected by the free-tier daily deployment quota; the live alias remains safely on `61871b1`.

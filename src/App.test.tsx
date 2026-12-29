@@ -80,6 +80,7 @@ describe('App route authorization', () => {
 
     render(<MemoryRouter initialEntries={['/settings']}><App /></MemoryRouter>);
     expect(screen.getByText('Loading truhyre')).toBeInTheDocument();
+    expect(screen.getByRole('main')).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent('Connecting securely to your recruitment workspace');
 
     resolveProfile({ profile: profile('admin') });
@@ -96,6 +97,7 @@ describe('App route authorization', () => {
 
     render(<MemoryRouter initialEntries={['/']}><App /></MemoryRouter>);
     expect(await screen.findByRole('alert')).toHaveTextContent('truhyre is temporarily unavailable');
+    expect(screen.getByRole('main')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Retry connection' }));
     expect(await screen.findByRole('button', { name: 'Sign in' })).toBeInTheDocument();
     expect(api.checkApiHealth).toHaveBeenCalledTimes(2);

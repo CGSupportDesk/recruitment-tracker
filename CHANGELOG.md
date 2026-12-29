@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added semantic `main` landmarks to loading, API-outage and setup-required screens so every bootstrap state has a consistent accessible page structure; focused tests, full frontend regression (35 files / 236 tests), lint and production build pass.
 - Marked shared data-load and API-startup failures as assertive alerts so screen readers announce recovery-required errors, while preserving the existing retry action; the full frontend regression remains 35 files / 236 tests.
 - Hardened CSV exports against spreadsheet formula injection by neutralizing formula starters in untrusted text while preserving ordinary signed numbers; added regression coverage. Full frontend regression now passes 35 files / 236 tests.
 - Added route-change focus management to the authenticated shell: keyboard and assistive-technology users now land on the main content landmark after internal navigation instead of remaining on the clicked navigation control. Added regression coverage; focused AppShell tests (11), lint and production build pass.

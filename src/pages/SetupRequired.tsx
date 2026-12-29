@@ -3,7 +3,7 @@ import { Database, Github, Rocket } from 'lucide-react';
 export function SetupRequired({ provider = 'neon' }: { provider?: 'neon' | 'oracle' }) {
   const oracle = provider === 'oracle';
   return (
-    <div className="grid min-h-screen place-items-center bg-canvas px-4">
+    <main className="grid min-h-screen place-items-center bg-canvas px-4">
       <div className="max-w-3xl rounded-lg bg-white p-8 shadow-soft">
         <div className="mb-6 flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-600 text-white">
@@ -32,6 +32,6 @@ export function SetupRequired({ provider = 'neon' }: { provider?: 'neon' | 'orac
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

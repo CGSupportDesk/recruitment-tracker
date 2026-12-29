@@ -23,26 +23,26 @@ const BriefcasePage = lazy(() => import('./pages/BriefcasePage').then(({ Briefca
 
 function LoadingScreen() {
   return (
-    <div className="grid min-h-screen place-items-center bg-canvas px-4">
+    <main className="grid min-h-screen place-items-center bg-canvas px-4">
       <div role="status" aria-live="polite" className="w-full max-w-sm rounded-2xl border border-white/80 bg-white/95 p-8 text-center shadow-soft">
         <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-brand-600 text-lg font-bold text-white shadow-lg shadow-brand-600/20 animate-pulse">t</div>
         <p className="mt-4 text-base font-semibold text-ink">Loading truhyre</p>
         <p className="mt-1 text-sm text-slate-500">Connecting securely to your recruitment workspace...</p>
         <div className="mx-auto mt-5 h-1.5 w-40 overflow-hidden rounded-full bg-brand-50" aria-hidden="true"><div className="h-full w-1/2 animate-pulse rounded-full bg-brand-500" /></div>
       </div>
-    </div>
+    </main>
   );
 }
 
 export function ApiUnavailableScreen({ onRetry, retrying }: { onRetry: () => void; retrying: boolean }) {
   return (
-    <div className="grid min-h-screen place-items-center bg-canvas px-4">
+    <main className="grid min-h-screen place-items-center bg-canvas px-4">
       <div className="max-w-md rounded-lg bg-white p-8 text-center shadow-soft" role="alert" aria-live="assertive">
         <h1 className="text-xl font-semibold text-ink">truhyre is temporarily unavailable</h1>
         <p className="mt-3 text-sm leading-6 text-slate-500">The recruitment API could not be reached. Please try again shortly or contact your administrator if the issue continues.</p>
         <button type="button" className="btn-primary mt-5" disabled={retrying} onClick={onRetry}>{retrying ? 'Retrying...' : 'Retry connection'}</button>
       </div>
-    </div>
+    </main>
   );
 }
 
