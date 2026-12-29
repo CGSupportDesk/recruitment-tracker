@@ -5,4 +5,4 @@
 3. Formal representative-user UAT/beta and physical-device validation are pending.
 4. Full Lighthouse, screen-reader, zoom, reduced-motion and external penetration testing are pending.
 5. Vercel commercial hosting eligibility requires account-level confirmation.
-6. The latest source commit `9a65a2f` is pushed and CI-green, but Vercel's free-tier deployment quota rejected production promotion; the live alias remains on verified commit `61871b1` until the quota resets. No paid upgrade or repeated retry was made.
+6. Historical Vercel free-tier deployment quota rejections delayed several source-only releases; the latest accessibility release `d9e6fed` is now live and bundle/continuity/CI verification passed. Commercial eligibility for business production remains a separate unresolved policy item.
