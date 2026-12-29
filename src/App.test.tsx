@@ -131,7 +131,7 @@ describe('App route authorization', () => {
     recruitment.useRecruitmentData.mockReturnValue({ clients: [], roles: [], candidates: [], loading: false, error: 'Recruitment data unavailable', actions: { refresh } });
 
     render(<MemoryRouter initialEntries={['/']}><App /></MemoryRouter>);
-    expect(await screen.findByText('Recruitment data unavailable')).toBeInTheDocument();
+    expect(await screen.findByRole('alert')).toHaveTextContent('Recruitment data unavailable');
     fireEvent.click(screen.getByRole('button', { name: 'Retry loading data' }));
     expect(refresh).toHaveBeenCalledTimes(1);
   });

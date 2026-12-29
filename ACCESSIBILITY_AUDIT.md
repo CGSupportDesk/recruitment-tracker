@@ -4,6 +4,8 @@ Implemented: semantic headings, labels, skip navigation, visible focus rings, li
 
 The authenticated shell now moves focus to the `main` landmark after an internal pathname change, preserving a predictable reading position for keyboard and assistive-technology users. Notification and Team Chat triggers now expose their overlay relationships through `aria-controls`; notifications close on Escape and both overlays have programmatic names. Shared modals now focus their close control only when opening, so rerenders do not interrupt active form input. These behaviors are covered by the AppShell, TeamChat and Modal regression suites. The shared stylesheet also disables non-essential animation and transitions under `prefers-reduced-motion: reduce` while retaining focus and state feedback.
 
+Shared recruitment data-load failures now use an assertive alert region, so assistive-technology users receive the failure and can reach the existing retry action without relying on visual changes.
+
 The live Lighthouse baseline identified and the source fixed a missing login `<main>` landmark and one low-contrast login helper line. A live axe-core 4.14.1 scan of the deployed Vercel internal login and the Hostinger Careers portal found **0 WCAG 2 A/AA violations** after the current Careers build was republished. Full WCAG 2.2 AA conformance is **NOT CLAIMED** until zoom/text scaling, reduced-motion and screen-reader checks are executed across the route matrix.
 
 ## Live reduced-motion spot check — 2026-12-30

@@ -51,7 +51,7 @@ function DataBoundary({ children, loading, error, onRetry }: { children: ReactNo
     return <div role="status" aria-live="polite" className="glass-panel p-8 text-center"><div className="mx-auto h-8 w-8 animate-pulse rounded-xl bg-brand-100" aria-hidden="true" /><p className="mt-3 text-sm font-semibold text-slate-500">Loading live recruitment data...</p></div>;
   }
   if (error) {
-    return <div className="glass-panel p-8 text-center"><p className="text-sm font-semibold text-brand-700">{error}</p>{onRetry && <button type="button" className="btn-secondary mt-4" onClick={onRetry}>Retry loading data</button>}</div>;
+    return <div className="glass-panel p-8 text-center" role="alert" aria-live="assertive"><p className="text-sm font-semibold text-brand-700">{error}</p>{onRetry && <button type="button" className="btn-secondary mt-4" onClick={onRetry}>Retry loading data</button>}</div>;
   }
   return children;
 }

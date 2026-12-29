@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Marked shared data-load failures as assertive alerts so screen readers announce recovery-required errors, while preserving the existing retry action; App regression coverage passes.
 - Hardened CSV exports against spreadsheet formula injection by neutralizing formula starters in untrusted text while preserving ordinary signed numbers; added regression coverage. Full frontend regression now passes 35 files / 236 tests.
 - Added route-change focus management to the authenticated shell: keyboard and assistive-technology users now land on the main content landmark after internal navigation instead of remaining on the clicked navigation control. Added regression coverage; focused AppShell tests (11), lint and production build pass.
 - Added accessible relationships for Team Chat and Notifications overlays, including `aria-controls`, dialog naming and Escape-to-close behavior for notifications. Full frontend regression now passes 34 files / 234 tests.
