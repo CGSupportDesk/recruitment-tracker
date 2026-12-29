@@ -1155,4 +1155,5 @@
 - Added common employment-history headings to section boundaries so extracted values stop at the next resume section.
 - No broad guessing or fabricated candidate facts was introduced. Extractor coverage passes 34 tests; full backend coverage passes 321 tests.
 - Oracle API/worker rollout passed readiness on attempt 1. A bounded reprocess of 25 review-required resumes completed with zero enqueue failures; the subsequent read-only audit measured two additional explicit locations and two additional explicit employers.
+- Post-release QA passed hosted continuity, role isolation (57/57), mutation boundaries (36/36), 32 frontend test files/210 tests, lint, production build, brand consistency and tracked-secret scanning. The only test output remains the intentional ErrorBoundary failure-path logging and the existing pytest-asyncio deprecation warning.
 
