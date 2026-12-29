@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 2026-12-29 — source/runtime parity recheck
+
+- Oracle checkout remains at deployed functional commit `c90c8a2`; the later Git commits through `0d07959` contain no backend, infrastructure or frontend source changes, only QA documentation. Production is therefore functionally synchronized with the latest code rollout.
+
 ## 2026-12-29 — live Smart Resume Database workflow
 
 - Authenticated Oracle skill search returned a candidate item, candidate profile retrieval returned its linked `resume_id`, and the protected resume endpoint returned HTTP 206 for a 1,024-byte request range.
