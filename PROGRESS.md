@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Oracle backup freshness recheck
+
+- The Oracle backup timer is enabled and active.
+- Latest artifact `/srv/truhyre/backups/20261229T025601Z` passed database/resume checksums, PostgreSQL dump readability, resume archive safety and the 36-hour freshness gate; it was approximately 39 minutes old during verification.
+
 ## 2026-12-29 — Resume search latency recheck
 
 - The read-only default Resume Database benchmark completed 20/20 authenticated requests at concurrency 4 with HTTP 200 throughout: minimum 224.4 ms, median 241.3 ms and p95 267.2 ms.
