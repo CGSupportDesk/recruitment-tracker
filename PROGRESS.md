@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-29 — repository release gate recheck
+
+- `npm run lint` passed.
+- `npm run build` passed; the generated initial JavaScript bundle remains 50,130 bytes.
+- `npm run check:bundle` passed against the 102,400-byte budget.
+- Brand consistency passed across 66 source files and tracked-secret scanning passed across 227 tracked files.
+
 ## 2026-12-29 — Oracle volume control-plane recheck
 
 - Oracle API, worker and Caddy services remain active; the root/resume filesystem reports 9.1 GB available.
