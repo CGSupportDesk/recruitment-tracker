@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 2026-12-29 — Mutation coverage release verification
+
+- Commit `a399d48` passed the full CI workflow and hosted smoke after adding placement and client-response failure regressions; frontend/backend jobs are green and the hosted smoke is successful.
+
 ## 2026-12-29 — Frontend mutation failure coverage
 
 - Added regressions for rejected placement lifecycle updates and rejected client-response saves; both preserve the selected record/editor and expose a retryable alert.
