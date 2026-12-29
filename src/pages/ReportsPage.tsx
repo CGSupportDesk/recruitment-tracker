@@ -189,7 +189,7 @@ export function ReportsPage({ clients, roles, candidates }: ReportsPageProps) {
           <thead className="table-head">
             <tr>
               {Object.keys(rows[0] ?? { Report: '' }).map((heading) => (
-                <th key={heading} className="px-4 py-3">
+                <th key={heading} scope="col" className="px-4 py-3">
                   {heading}
                 </th>
               ))}

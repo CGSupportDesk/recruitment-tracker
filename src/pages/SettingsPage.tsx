@@ -352,11 +352,11 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
             <table className="w-full min-w-[860px] text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-400">
-                  <th className="px-3 py-3">Full name</th>
-                  <th className="px-3 py-3">Username</th>
-                  <th className="px-3 py-3">Access level</th>
-                  <th className="px-3 py-3">Password</th>
-                  <th className="px-3 py-3">Actions</th>
+                  <th scope="col" className="px-3 py-3">Full name</th>
+                  <th scope="col" className="px-3 py-3">Username</th>
+                  <th scope="col" className="px-3 py-3">Access level</th>
+                  <th scope="col" className="px-3 py-3">Password</th>
+                  <th scope="col" className="px-3 py-3">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -610,9 +610,9 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
               <table className="w-full min-w-[620px] text-left text-sm">
                 <thead className="table-head">
                   <tr>
-                    <th className="px-4 py-3">Candidate</th>
-                    <th className="px-4 py-3">Extraction</th>
-                    <th className="px-4 py-3">Last activity</th>
+                    <th scope="col" className="px-4 py-3">Candidate</th>
+                    <th scope="col" className="px-4 py-3">Extraction</th>
+                    <th scope="col" className="px-4 py-3">Last activity</th>
                   </tr>
                 </thead>
                 <tbody>

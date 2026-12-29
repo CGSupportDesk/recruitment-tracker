@@ -9,6 +9,7 @@
 ## 2026-12-29 — Admin availability accessibility hardening
 
 - Added an accessible table name, caption, column scopes and refresh busy state to the Admin-only Team availability panel.
+- Standardized `scope="col"` on the active Candidates, Clients, Roles, Reports and Settings data-table headers; the retired HR Lead table renderer was intentionally left unchanged because the live workspace uses the semantic calendar grid.
 - Added a regression test for the accessibility contract; focused coverage passed 4/4 and the full frontend suite now passes 32 files / 216 tests.
 - ESLint and the production Vite build passed after the change; no backend or production data was changed.
 

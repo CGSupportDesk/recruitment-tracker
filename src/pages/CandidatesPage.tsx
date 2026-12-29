@@ -318,7 +318,7 @@ export function CandidatesPage({
                 "Comments",
                 "History",
               ].map((heading) => (
-                <th key={heading} className="px-4 py-3">
+                <th key={heading} scope="col" className="px-4 py-3">
                   {heading}
                 </th>
               ))}
