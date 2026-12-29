@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran the hosted Chrome functional smoke: all 11 internal routes, including Smart Resume, 3 mobile routes, 2 role guards and Careers passed with zero console/page errors.
 - Added Admin password-update failure coverage so the error is visible and the entered value remains available for retry; full frontend QA now passes 33 files / 225 tests, lint and build pass.
 - Re-ran the full regression and live authorization gates: frontend 224 tests, backend 324 tests, lint, production build, 35 Oracle API contract checks, role isolation and mutation boundaries all passed; no production data was changed.
 - Re-ran the hardened hosted UI smoke in Firefox and WebKit; both passed all internal, mobile, role-guard and Careers checks with zero console/page errors.

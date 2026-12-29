@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 2026-12-29 — Fresh hosted functional smoke
+
+- Chrome smoke passed all 11 internal routes, including Smart Resume, 3 mobile routes, 2 role guards and public Careers with zero console/page errors.
+
 ## 2026-12-29 — Added Admin password failure retry regression
 
 - Added a Settings regression proving that a failed Admin-managed password update shows the API error and preserves the entered password for retry.
