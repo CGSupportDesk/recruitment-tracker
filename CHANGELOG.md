@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran the hardened hosted UI smoke in Firefox and WebKit; both passed all internal, mobile, role-guard and Careers checks with zero console/page errors.
 - Rechecked Oracle operations and backup recovery evidence: all services are active, the latest database/resume backup passed checksums and readability, and freshness is within the 36-hour limit.
 - Hardened the hosted UI verifier against a transient session/bootstrap race on mobile route navigation by retrying one missing main landmark; the full Chrome smoke passed with zero console/page errors.
 - Added shared recruitment-data mutation tests for refresh-on-success, error propagation/data preservation and disabled loading; the full frontend suite now passes 33 files / 224 tests.

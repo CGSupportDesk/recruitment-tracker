@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 2026-12-29 — Cross-browser smoke after mobile retry hardening
+
+- Firefox and WebKit both passed the live UI verifier: 11 internal routes, 3 mobile routes, 2 role guards and Careers, with zero console/page errors.
+
 ## 2026-12-29 — Fresh Oracle backup and service recheck
 
 - Oracle API, worker, Caddy and backup timer are active.
