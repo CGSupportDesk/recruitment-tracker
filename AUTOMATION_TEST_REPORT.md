@@ -4,6 +4,8 @@ Latest frontend regression: **35 test files, 236 tests passed** after adding rou
 
 The 30 Dec 2026 autonomous release-gate recheck reproduced the 35-file / 236-test frontend result, the 325-test backend result, and passing documentation, landmark, brand, secret and bundle checks. The existing pytest-asyncio deprecation warning is non-blocking. OCI quota/home-region capacity was not claimed as re-verified because the authenticated Oracle Console was not open in the available browser session.
 
+Hosted recheck after this evidence-only commit passed continuity, but the live alias remains on `abf9269`. Vercel rejected the new documentation-only build through the free-plan build-rate limit; the current hosted application was not changed.
+
 Dependency hygiene: `npm audit --audit-level=high` found 0 vulnerabilities and `pip-audit -r backend/requirements-dev.txt` reported no known vulnerabilities.
 
 Current hosted continuity preflight passed: internal shell 200, careers shell 200, retired compatibility endpoints 410, protected Oracle candidate search 401, Oracle health/readiness 200, 27 public career roles, and CORS 200 for both approved origins. Authenticated live browser smoke then passed on Chrome, Firefox and WebKit: 11 internal routes, 3 mobile routes, 2 role checks, Careers loaded, and zero console/page errors.

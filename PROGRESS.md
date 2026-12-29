@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-30 — Hosted alias and platform-status recheck
+
+- Hosted continuity preflight passed: internal and Careers shells returned 200, protected Oracle candidate search returned 401, Oracle health/readiness remained reachable, and retired Vercel API boundaries returned 410.
+- The live internal alias remains on `abf9269`; the current `90906f3` commit contains documentation-only evidence updates and is not claimed live.
+- GitHub's Vercel status for `90906f3` is a platform build-rate-limit failure (`upgradeToPro=build-rate-limit`). No retry loop or paid upgrade was made.
+
 ## 2026-12-30 — Autonomous release-gate recheck
 
 - Frontend regression passed: 35 test files / 236 tests.

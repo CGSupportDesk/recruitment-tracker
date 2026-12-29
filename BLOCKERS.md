@@ -1,5 +1,11 @@
 # truhyre Blockers
 
+## Current hosted recheck — 30 Dec 2026
+
+- Hosted continuity remains healthy: internal shell 200, Careers shell 200, Oracle health/readiness boundaries healthy, protected candidate search 401, and retired Vercel API boundaries 410.
+- The current local documentation commit `90906f3` is not the hosted application release. `infra/verify-live-bundle.ps1` reports the custom alias at release `abf9269` while the local checkout is `90906f3`; the live bundle therefore remains the previously verified app source and no deployment promotion is claimed for the documentation-only commit.
+- GitHub's Vercel status for `90906f3` is `failure` with `upgradeToPro=build-rate-limit`. No retry loop, paid upgrade or production mutation was attempted.
+
 ## Current release evidence — 30 Dec 2026
 
 - Internal Vercel production alias is serving release `262ea1e` and hosted continuity is passing.
