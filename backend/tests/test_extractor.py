@@ -110,6 +110,19 @@ def test_build_profile_extracts_explicit_previous_company_variants():
     assert former_employer.previous_companies == 'Globex Inc'
 
 
+def test_build_profile_extracts_common_alternate_section_labels():
+    profile = build_profile(
+        'Jane Doe\n'
+        'Key Skills\nPython, SQL\n'
+        'Academic Qualifications\nB.Tech Computer Science\n'
+        'Licenses & Certifications\nAWS Certified Developer\n'
+    )
+
+    assert profile.skills == 'Python, SQL'
+    assert profile.education == 'B.Tech Computer Science'
+    assert profile.certifications == 'AWS Certified Developer'
+
+
 def test_build_profile_infers_only_a_role_like_header_below_an_explicit_name():
     profile = build_profile('Jane Doe\nSenior Backend Engineer\njane@example.com\n+91 9999999999\nPython, FastAPI')
 
