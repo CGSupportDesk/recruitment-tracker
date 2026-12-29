@@ -3007,3 +3007,8 @@ Last verified in this session:
 ## 2026-12-29 — Post-push workflow verification
 
 - GitHub Actions evidence for commit `60dda33` is green: hosted-smoke completed successfully; `truhyre-ci` completed successfully after frontend checks (216 tests, lint, build, audit/brand/secret scans) and backend checks (pip-audit, compile, shell safety and 323 tests).
+
+## 2026-12-29 — Production parity and continuity recheck
+
+- Rebuilt the frontend and verified exact local/live Vercel bundle parity for `assets/index-B7ts2rm_.js`.
+- Hosted continuity passed: internal/careers shells returned 200, retired legacy API paths returned 410, protected Oracle search returned 401, Oracle health/readiness returned 200, 27 public careers roles loaded, and both approved CORS preflights passed.

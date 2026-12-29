@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Rechecked production parity after the latest workflow changes: local/live Vercel bundle hashes match exactly (`assets/index-B7ts2rm_.js`), and hosted continuity passed DNS, portal shells, legacy API retirement, Oracle health/readiness, 27 public roles and both CORS origins.
 - Verified the post-push GitHub Actions runs for `60dda33`: hosted-smoke succeeded; `truhyre-ci` succeeded with frontend audit/brand/secret checks, 216 frontend tests, lint/build, Python dependency audit, shell checks and 323 backend tests.
 - Wired the authenticated Oracle API contract verifier into the hosted smoke workflow as a secret-safe optional step; it runs when QA credentials are configured and skips cleanly otherwise.
 - Added `infra/verify-live-api.ps1`, a read-only Oracle API contract verifier. It passed 35 checks across health/readiness and Admin, HR Lead and HR Executive authentication, profile, recruitment data, search, applications, tasks, chat, notifications, command centre, attendance, reports and team operations.
