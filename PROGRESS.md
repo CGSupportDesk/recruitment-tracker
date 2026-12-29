@@ -4,7 +4,7 @@
 
 - Read-only authenticated burst against Oracle returned 20/20 HTTP 200 for ranked `engineer` search (concurrency 4, p95 3,692.0 ms; median 311.2 ms).
 - The default no-query Resume Database path returned 20/20 HTTP 200 (p95 308.3 ms; median 207.6 ms).
-- The ranked path showed cold-start variance; no production records were uploaded or changed.
+- A warm rerun of the ranked path returned 20/20 HTTP 200 with p95 282.9 ms and median 225.7 ms, confirming the outlier was cold-start variance; no production records were uploaded or changed.
 
 ## 2026-12-29 — Backup safety regression recheck
 
