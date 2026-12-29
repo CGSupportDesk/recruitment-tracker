@@ -3023,3 +3023,8 @@ Last verified in this session:
 - The guard also asserts the staff-login and public-career rate-limit dependencies remain attached.
 - The live mutation-boundary verifier passed 36/36 safeguard assertions without changing production data.
 - The hosted Playwright smoke passed 11 Admin routes, 3 mobile checks, 2 role guards and Careers loading with zero console/page errors.
+
+## 2026-12-29 — Oracle operational recheck
+
+- Oracle API, worker, Caddy and backup timer are active; local readiness reports database, migrations, Redis and resume storage as `ok`.
+- The latest same-volume backup `/srv/truhyre/backups/20261229T025601Z` passed checksum, PostgreSQL dump, resume archive safety and freshness validation at 8,401 seconds old against a 36-hour limit.
