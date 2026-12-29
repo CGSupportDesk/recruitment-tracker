@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Bulk resume intake safety regression
+
+- Local bulk-loader, archive-import and archive-safety tests passed 12/12; the expected pytest-asyncio deprecation warning is the only warning.
+- Oracle-aware frontend API, recruitment routing and Smart Resume UI tests passed 55/55.
+- The checks exercised supported-file filtering, duplicate-safe archive scanning and bounded intake behavior without uploading production files.
+
 ## 2026-12-29 — Oracle runtime health recheck
 
 - `truhyre-api`, `truhyre-worker`, `truhyre-caddy` and `truhyre-backup.timer` are all active.
