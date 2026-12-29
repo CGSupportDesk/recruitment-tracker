@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-29 — Full regression and live parity recheck
+
+- The custom Vercel domain and Oracle readiness endpoint both returned HTTP 200; Oracle reported database, migrations, Redis and resume storage as healthy.
+- Full frontend QA passes 33 files / 228 tests and full backend QA passes 324 tests with one existing `pytest-asyncio` deprecation warning.
+- Live Oracle contract verification passes 35/35 checks; role isolation and mutation-boundary verification both pass without production data changes.
+- The current Vercel production deployment reports the latest QA commit, so the source/live deployment mismatch is cleared.
+
 ## 2026-12-29 — Attendance workflow regression recheck
 
 - Focused attendance QA passes 16/16, covering the 2027 holiday calendar, one-day executive submission, mandatory leave remarks, HR Lead approval/return and current-month navigation.

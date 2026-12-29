@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran the complete regression gate: 228 frontend tests, 324 backend tests, 35 live Oracle contract checks, role isolation and mutation-boundary checks all passed; Vercel and Oracle readiness returned HTTP 200.
 - Re-ran focused attendance QA: 16/16 tests passed for the 2027 calendar, one-day submission, leave validation, HR Lead approval/return and current-month navigation.
 - Re-ran the Oracle backup freshness gate: database dump and resume archive checks passed, and the latest backup is within the 36-hour freshness limit.
 - Re-ran production dependency security checks: JavaScript reports 0 vulnerabilities and Python requirements report no known vulnerabilities; no credentials were found in tracked source.
