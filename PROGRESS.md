@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Added restore-rehearsal safety regression
+
+- Added CI coverage proving the staging restore helper rejects non-staging confirmation, production-looking database targets and storage paths outside its approved restore roots before any backup or restore command runs.
+- The new non-destructive safety test passes locally.
+
 ## 2026-12-29 — Hardened cutover connection parsing
 
 - Fixed the read-only Neon-to-Oracle cutover preflight to normalize both `postgresql+asyncpg://` and standard `postgres://` connection URLs before validation and `asyncpg` connection.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added a CI safety regression for staging restores: production-looking database targets, invalid restore roots and missing staging confirmation are all refused before restore work begins.
 - Fixed cutover preflight parsing for standard `postgres://` legacy database URLs and added regression coverage; focused cutover tests pass 19/19.
 - Re-ran live Oracle authorization QA: 35 API contract checks and all 57 role-isolation assertions passed for Admin, HR Lead and HR Executive with no production mutations.
 - Hardened the Oracle resume-volume migration helper with free-space checks and checksum verification; the source tree remains retained for rollback and both unmounted-target and insufficient-capacity safety regressions pass.
