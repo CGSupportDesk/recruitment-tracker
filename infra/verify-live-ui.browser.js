@@ -1,0 +1,78 @@
+async page => {
+  const base = "__TRUHYRE_QA_UI_INTERNAL_HOST__";
+  const careers = "__TRUHYRE_QA_UI_CAREERS_HOST__";
+  const credentials = __TRUHYRE_QA_CREDENTIALS__;
+  const errors = [];
+  const consoleErrors = [];
+  const pageErrors = [];
+  const failedResponses = [];
+  page.on("console", message => { if (message.type() === "error") consoleErrors.push(message.text()); });
+  page.on("pageerror", error => pageErrors.push(String(error)));
+  page.on("response", response => { if (response.status() >= 400) failedResponses.push(`${response.status()} ${response.url()}`); });
+
+  async function clearSession() {
+    await page.context().clearCookies();
+    await page.goto(base, { waitUntil: "domcontentloaded", timeout: 20000 });
+    await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+    await page.reload({ waitUntil: "domcontentloaded", timeout: 20000 });
+    await page.getByRole("textbox", { name: "Username" }).waitFor({ state: "visible", timeout: 15000 });
+  }
+
+  async function login(role) {
+    await clearSession();
+    await page.getByRole("textbox", { name: "Username" }).fill(credentials[role].username);
+    await page.getByRole("textbox", { name: "Password" }).fill(credentials[role].password);
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await page.waitForTimeout(1200);
+    if (await page.getByRole("textbox", { name: "Username" }).count()) errors.push(`${role}: login form remained visible`);
+  }
+
+  await login("admin");
+  const routes = ["/command-centre", "/briefcase", "/candidates", "/resume-database", "/submissions", "/roles", "/clients", "/placements", "/attendance", "/reports", "/settings"];
+  for (const route of routes) {
+    const response = await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });
+    await page.waitForTimeout(350);
+    const body = await page.locator("body").innerText();
+    if (!response || response.status() !== 200) errors.push(`admin ${route}: HTTP ${response ? response.status() : "no response"}`);
+    if (body.includes("Sign in") || /temporarily unavailable|could not be reached|something went wrong|unexpected error/i.test(body)) errors.push(`admin ${route}: error state`);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const route of ["/attendance", "/resume-database", "/briefcase"]) {
+    await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });
+    const metrics = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth }));
+    if (metrics.scrollWidth > metrics.width + 1) errors.push(`admin ${route}: horizontal overflow at 390px`);
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+
+  await login("lead");
+  if (!/Lead today/.test(await page.locator("body").innerText())) errors.push("lead: team dashboard heading missing");
+  await page.goto(`${base}/settings`, { waitUntil: "domcontentloaded" });
+  await page.waitForTimeout(1000);
+  if (![base, `${base}/`].includes(page.url())) errors.push(`lead settings guard: ${page.url()}`);
+
+  await login("executive");
+  if (!/Good morning/.test(await page.locator("body").innerText())) errors.push("executive: personal dashboard heading missing");
+  for (const route of ["/clients", "/reports"]) {
+    await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded" });
+    await page.waitForTimeout(1000);
+    if (![base, `${base}/`].includes(page.url())) errors.push(`executive ${route} guard: ${page.url()}`);
+  }
+
+  await page.goto(careers, { waitUntil: "domcontentloaded", timeout: 20000 });
+  await page.waitForTimeout(8000);
+  const careersText = await page.locator("body").innerText();
+  const careersLoaded = /Open roles/.test(careersText) && /roles available/.test(careersText);
+  if (!careersLoaded) errors.push("careers: roles listing missing");
+  if (!(await page.getByRole("textbox", { name: "Search roles" }).count())) errors.push("careers: search control missing");
+  if (!(await page.getByRole("button", { name: "Submit application" }).count())) errors.push("careers: application form missing");
+
+  const expectedCareersProtection = careersLoaded && failedResponses.every(url => url === `403 ${careers}` || url === `403 ${careers}/`);
+  const unexpectedConsoleErrors = expectedCareersProtection
+    ? consoleErrors.filter(message => !/Failed to load resource: the server responded with a status of 403/i.test(message))
+    : consoleErrors;
+  const unexpectedFailedResponses = expectedCareersProtection ? [] : failedResponses;
+  if (errors.length || unexpectedConsoleErrors.length || pageErrors.length || unexpectedFailedResponses.length) {
+    throw new Error(JSON.stringify({ errors, consoleErrors: unexpectedConsoleErrors, pageErrors, failedResponses: unexpectedFailedResponses }));
+  }
+  return JSON.stringify({ adminRoutes: routes.length, mobileRoutes: 3, roleChecks: 2, careers: "loaded", consoleErrors: 0, pageErrors: 0 });
+}

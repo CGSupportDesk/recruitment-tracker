@@ -269,6 +269,7 @@ These checks are also defined in `.github/workflows/ci.yml` and run on pushes an
 - Public Careers smoke passed after the transient browser-protection challenge: 27 roles loaded, `network` filtering showed 9 roles, role details opened, and the application form rendered without submission.
 - Smart Resume Database smoke loaded live candidate cards, opened profile review and opened a private PDF preview without edits or downloads.
 - Live role dashboard smoke passed: HR Lead rendered the team dashboard and was redirected from Admin Settings; HR Executive rendered the personal dashboard and was redirected from Clients and Reports.
+- Added and ran `infra/verify-live-ui.ps1` with credentials supplied only through environment variables. The repeatable verifier passed all eleven Admin routes, 390px overflow checks for Attendance/Resume DB/Work Hub, HR Lead and HR Executive role guards, and the public Careers listing/form smoke; result: 11 routes, 3 mobile routes, 2 role checks, zero unexpected console/page errors. The Careers transient 403 protection challenge is explicitly tolerated only when the portal subsequently loads successfully.
 - Oracle capacity remains below the requested 50 GB private resume volume: the VM has only a 46.6 GB boot disk and approximately 7.8 GB free; no volume was created because OCI quota/home-region eligibility is not available for a safe read-only confirmation.
 
 ## Current verification snapshot — Work Hub landmark fix
