@@ -3019,3 +3019,4 @@ Last verified in this session:
 - The freshly generated JavaScript bundle remains byte-identical to the live Vercel bundle, and the hosted continuity gate passed again without production mutations.
 - The live role-isolation verifier passed 57/57 assertions for Admin, HR Lead and HR Executive; no mutation endpoints were called.
 - Added a route-surface guard test that rejects new internal API routes without staff authorization dependencies; the backend regression suite now passes 324 tests.
+- The guard also asserts the staff-login and public-career rate-limit dependencies remain attached.

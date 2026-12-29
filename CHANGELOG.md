@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Tightened the API route-surface guard to require `staff_login_rate_limit` on staff login and `public_career_rate_limit` on both public careers endpoints, preventing future removal of the public abuse controls.
 - Added a backend route-surface regression test requiring every non-public `/api` endpoint to declare `require_hr` or `require_admin`; explicitly public health/career/login boundaries remain covered by their approved controls. Backend suite now passes 324 tests.
 - Re-ran the live role-isolation matrix with the current staff credentials: all 57 Admin, HR Lead and HR Executive authorization assertions passed, including Admin-only settings/audit/presence access, Lead team/report access and Executive restrictions.
 - Re-ran the current regression and hosted release gate: 32 frontend test files / 216 tests, 323 backend tests, lint, production build, brand consistency and tracked-secret scans passed; the fresh local bundle still matches the live Vercel bundle and hosted continuity passed all checks.
