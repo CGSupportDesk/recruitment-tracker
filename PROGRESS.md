@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Smart Resume completeness audit
+
+- The read-only Oracle audit covered 5,591 candidate profiles across 56 pages.
+- It reported 5,547 extraction-complete profiles and 5,490 profiles with at least one review-required field; missing resume facts remain visibly incomplete rather than fabricated.
+- No candidate, resume or extracted field was modified by the audit.
+
 ## 2026-12-29 — GitHub release workflow confirmation
 
 - GitHub Actions `truhyre-ci` and `truhyre-hosted-smoke` both completed successfully for commit `3386c91`.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran the read-only Smart Resume completeness audit across 5,591 profiles; incomplete fields remain review-required and no missing resume facts are invented or changed.
 - Confirmed GitHub Actions `truhyre-ci` and `truhyre-hosted-smoke` completed successfully for commit `3386c91`.
 - Ran a live read-only Smart Resume benchmark: ranked and default searches returned 20/20 HTTP 200; default p95 was 282.3 ms and ranked median was 216.2 ms, with a documented cold-start outlier.
 - Hardened the live UI verifier with unique default Playwright sessions; Firefox and WebKit smoke passed the full route, mobile, role-guard and Careers matrix with zero console/page errors.
