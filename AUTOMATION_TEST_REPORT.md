@@ -14,6 +14,8 @@ Local dependency-audit follow-up: `python -m pip_audit --version` is available a
 
 The Resume Database performance refinement passed its focused regression at **20/20**: the PDF engine is not invoked on route load and is invoked only after the user opens a PDF preview. Production build, lint and entry-bundle checks also passed.
 
+Local production-preview shell preflight passed for `/`, `/roles`, `/brand/truhyre-mark.svg` and `/site.webmanifest`; all returned HTTP 200 and the static assets returned their expected content types.
+
 Dependency hygiene: `npm audit --audit-level=high` found 0 vulnerabilities and `pip-audit -r backend/requirements-dev.txt` reported no known vulnerabilities.
 
 Current hosted continuity preflight passed: internal shell 200, careers shell 200, retired compatibility endpoints 410, protected Oracle candidate search 401, Oracle health/readiness 200, 27 public career roles, and CORS 200 for both approved origins. Authenticated live browser smoke then passed on Chrome, Firefox and WebKit: 11 internal routes, 3 mobile routes, 2 role checks, Careers loaded, and zero console/page errors.

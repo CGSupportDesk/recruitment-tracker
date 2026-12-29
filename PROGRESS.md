@@ -15,6 +15,7 @@
 - The new `npm run check:release` aggregate gate passed all 15 checks in 138.1 seconds against the current source, providing a repeatable local release-candidate command.
 - Strengthened the live UI verifier with document-language and visible heading-hierarchy checks; `node --check`, ESLint and the documentation gate pass after correcting the browser-context `window` global declaration.
 - Local `pip-audit` is now installed and callable; its isolated pinned-requirements scan completed with no known vulnerabilities. The dependency-resolution path remains CI-owned for repeatable verification.
+- Local production-preview shell preflight passed: root and SPA fallback routes returned HTTP 200, the truhyre SVG mark returned `image/svg+xml`, and the web manifest returned `application/manifest+json`.
 - The authenticated Oracle console was not open in the available Chrome windows, so OCI quota/home-region capacity was not re-verified in this pass. No OCI resource was created, resized, deleted or otherwise changed.
 
 ## 2026-12-30 — Current hosted release evidence
