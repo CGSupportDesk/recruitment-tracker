@@ -10,7 +10,7 @@ TC-ATT-0001,Attendance,Executive entry,ATTENDANCE,Executive can submit daily sta
 TC-ATT-0002,Attendance,Lead approval,ATTENDANCE,Lead can approve pending executive attendance,Authorization,P0,PASS,Automated,Backend tests
 TC-CRUD-0001,Users,Admin lifecycle,ADMIN,Admin can create/edit/delete users with unique username validation,Functional,P0,PASS,Automated,API and settings coverage
 TC-CAREER-0001,Careers,Public application,CAREERS,Public applicant submits valid role application and profile is created,Integration,P0,PASS,Automated,API contracts
-TC-QA-0001,Regression,Frontend suite,QA,All deterministic frontend tests pass,Regression,P0,PASS,Automated,33 files / 228 tests latest run
+TC-QA-0001,Regression,Frontend suite,QA,All deterministic frontend tests pass,Regression,P0,PASS,Automated,34 files / 232 tests latest run
 TC-QA-0002,Regression,Backend suite,QA,Backend tests pass with warnings documented,Regression,P0,PASS,Automated,Existing pytest warning documented in handoff
 TC-OPS-0001,Infrastructure,50GB resume storage,OPS,Private storage capacity and backup restoration are verified,Operational,P0,BLOCKED,Manual,Requires infrastructure capacity and restore evidence
 TC-AUTH-0003,Authentication,Session expiry,AUTH,Expired staff token is rejected and the shell returns to login,Security,P0,PASS,Automated,Backend token validation and session-expiry coverage

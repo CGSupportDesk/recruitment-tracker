@@ -4,11 +4,11 @@
 
 - Added route-change focus management to the authenticated shell: keyboard and assistive-technology users now land on the main content landmark after internal navigation instead of remaining on the clicked navigation control. Added regression coverage; focused AppShell tests (10), lint and production build pass.
 - Added a shared reduced-motion media query that suppresses non-essential animation and transitions for users who request less motion, while preserving visible focus and state feedback.
-- Replaced native `window.confirm` deletion prompts in Clients, Roles and Admin Settings with the branded accessible `ConfirmDialog`, preserving the existing API calls and error recovery while adding focus-trap/busy-state regression coverage. Frontend now passes 34 files / 231 tests.
+- Replaced native `window.confirm` deletion prompts in Clients, Roles and Admin Settings with the branded accessible `ConfirmDialog`, preserving the existing API calls and error recovery while adding focus-trap/busy-state regression coverage. Frontend now passes 34 files / 232 tests.
 - Strengthened hosted UI QA with direct destructive-dialog interaction checks and added a commit-bound `truhyre-release` marker so Vercel builds can be verified even when byte-level minification differs across build environments.
 - Verified production marker parity for commit `9ba020f`; hosted-smoke and full CI completed successfully, and the marker-aware bundle gate passed against `truhyre.theclosinggap.net`.
 - Refreshed dependency hygiene after the local toolchain repair: `npm audit --audit-level=high` found 0 vulnerabilities and `pip-audit` found no known Python vulnerabilities.
-- Expanded the maintained QA case repository from the original smoke seed to 57 risk-based cases across product workflows and non-functional controls; 49 are evidenced PASS, while PARTIAL, NOT EXECUTED and BLOCKED states remain explicit.
+- Expanded the maintained QA case repository from the original smoke seed to 57 risk-based cases across product workflows and non-functional controls; 50 are evidenced PASS, while PARTIAL, NOT EXECUTED and BLOCKED states remain explicit.
 - Fixed responsive overflow found by the expanded live matrix in Resume DB, Clients and Settings; the hosted Chrome verifier now passes 49 route/viewport checks across 320px through 1024px with zero horizontal overflow.
 - Re-ran the live Oracle authorization gate against the current release: 35/35 API contract checks, role isolation and mutation-boundary verification passed for Admin, HR Lead and HR Executive without production mutations.
 - Re-ran the hosted Chrome UI verifier: 11 internal routes, 3 mobile checks, 2 role guards and Careers passed with zero console/page errors.
