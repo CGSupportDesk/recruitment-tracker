@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Login experience UI/UX redesign
+
+- Reworked the login screen into a responsive brand-aligned hero and authentication card with clearer hierarchy, secure-access affordances, role context and a stronger primary action.
+- Preserved username/password behavior, throttling countdown and error recovery; LoginPage tests pass 3/3, the full frontend suite passes 228 tests, ESLint passes and the production build passes.
+- The local screenshot harness could not bootstrap API data from `localhost` because production CORS intentionally allows only the hosted domains; the source-level and component regression gates remain green.
+
 ## 2026-12-29 — Backup and migration safety regression suite
 
 - OCI off-site uploader safety tests passed without creating buckets or objects.
