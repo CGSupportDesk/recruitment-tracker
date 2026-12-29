@@ -5,6 +5,7 @@ import { ResumeDatabasePage } from './ResumeDatabasePage';
 import type { OracleCandidateProfile } from '../lib/apiClient';
 
 const api = vi.hoisted(() => ({
+  fetchOracleRoles: vi.fn().mockResolvedValue({ roles: [] }),
   searchOracleCandidates: vi.fn(),
   updateOracleCandidate: vi.fn(),
   retryOracleResume: vi.fn(),
@@ -91,6 +92,19 @@ describe('ResumeDatabasePage HR review workflow', () => {
     fireEvent.submit(screen.getByRole('form', { name: 'Search resume database' }));
 
     await waitFor(() => expect(api.searchOracleCandidates).toHaveBeenLastCalledWith({ query: '', skill: '', location: 'Bengaluru', min_experience: '', page: 1, page_size: 10 }));
+  });
+
+  it('loads and serializes the Oracle role filter when searching the database', async () => {
+    api.usesOracleApi = true;
+    api.fetchOracleRoles.mockResolvedValue({ roles: [{ id: 'role-1', title: 'Backend Engineer', client_name: 'Acme' }] });
+    api.searchOracleCandidates.mockResolvedValue({ items: [], total: 0, page: 1, page_size: 10 });
+
+    render(<ResumeDatabasePage />);
+    await waitFor(() => expect(screen.getByRole('option', { name: 'Backend Engineer · Acme' })).toBeInTheDocument());
+    fireEvent.change(screen.getByRole('combobox', { name: 'Filter by role' }), { target: { value: 'role-1' } });
+    fireEvent.submit(screen.getByRole('form', { name: 'Search resume database' }));
+
+    await waitFor(() => expect(api.searchOracleCandidates).toHaveBeenLastCalledWith({ query: '', role_id: 'role-1', skill: '', min_experience: '', page: 1, page_size: 10 }));
   });
 
   it('clearly labels a profile whose extracted identity needs HR review', async () => {

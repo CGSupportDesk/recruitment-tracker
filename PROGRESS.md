@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Smart Resume Database role filter
+
+- Added a first-class Oracle role selector beside the existing location filter; role options load from the protected roles API and the selected role ID is sent to indexed candidate search.
+- Added UI regression coverage for role loading and request serialization. Full frontend suite passed 32 files / 210 tests; lint, production build and diff checks passed.
+
 ## 2026-12-29 — Admin credential reset
 
 - Reset the live Oracle `admin` account through a direct maintenance recovery because the requested credential was not accepted by the protected login endpoint.
