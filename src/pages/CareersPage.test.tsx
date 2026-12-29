@@ -144,7 +144,7 @@ describe('CareersPage', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Careers service unavailable.');
     expect(screen.getByRole('button', { name: 'Submit application' })).toBeDisabled();
-    expect(screen.getByText('There are no open roles at the moment. Please check back soon.')).toBeInTheDocument();
+    expect(screen.getByText('Open roles are temporarily unavailable. Please refresh and try again.')).toBeInTheDocument();
   });
 
   it('surfaces application submission failures after a successful resume upload', async () => {
