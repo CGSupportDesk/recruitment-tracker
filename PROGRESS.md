@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Oracle volume control-plane recheck
+
+- Oracle API, worker and Caddy services remain active; the root/resume filesystem reports 9.1 GB available.
+- No OCI CLI or OCI configuration is present locally or on the VM, so attaching an Always Free-compatible block volume cannot be performed safely from the current workspace.
+- No cloud resource, billing setting or production data was changed; B-017 remains the only capacity blocker.
+
 ## 2026-12-29 — live candidate assignment control smoke
 
 - Admin browser QA opened the live Candidates page and rendered 44 visible candidates.
