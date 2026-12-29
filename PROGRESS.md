@@ -2983,3 +2983,7 @@ Last verified in this session:
 ## 2026-12-29 — Direct Oracle live API continuity recheck
 
 - Read-only authenticated API smoke passed against `https://api.theclosinggap.net`: Admin login returned a token, `/api/auth/me` returned the Admin profile, recruitment data returned 7 clients, 28 roles and 44 candidates, candidate search returned HTTP 200 with a result, `/ready` returned `ready`, and `/api/health` reported provider `oracle`. The token was not printed or stored, and no production data was changed.
+
+## 2026-12-29 — Resume-volume migration safety recheck
+
+- Ran `infra/test-resume-volume-migration.sh`; it passed by refusing to copy when the target is not a mounted volume. Bash syntax validation also passed for all `infra/*.sh` scripts. The guarded migration helper is ready for a future Always Free-eligible volume and keeps the source data intact until verification succeeds.
