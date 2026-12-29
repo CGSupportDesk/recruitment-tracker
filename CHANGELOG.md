@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Improved Smart Resume role filtering to include unlinked resume profiles matching the selected role title, while retaining linked applications and preventing duplicate candidate rows. Added backend regression coverage.
 - Added a Smart Resume Database role selector backed by Oracle roles, with request serialization and regression coverage. Full frontend suite passes 32 files / 210 tests; lint and production build pass.
 - Reset the live Oracle Admin password to the user-requested credential through the maintenance recovery path, revoked prior Admin sessions, recorded the audit event, and verified fresh login success. No password value is stored in source or documentation.
 - Added Careers-page regression coverage for open-role loading failures, disabled submission when roles are unavailable, and application API failures after a successful resume upload. Focused coverage passes 9/9; full frontend suite passes 32 files / 207 tests.

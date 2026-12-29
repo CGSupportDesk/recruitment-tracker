@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Smart Resume role matching improvement
+
+- Improved the Oracle role filter so it includes both candidates already linked to the selected role and resume-only candidates whose structured job title, skills or keywords match the role title.
+- Added duplicate-safe SQL (`DISTINCT`) and backend regression coverage; focused search and API route tests pass before rollout.
+
 ## 2026-12-29 — Smart Resume Database role filter
 
 - Added a first-class Oracle role selector beside the existing location filter; role options load from the protected roles API and the selected role ID is sent to indexed candidate search.

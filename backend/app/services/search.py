@@ -2,7 +2,7 @@ from uuid import UUID
 
 from sqlalchemy import Select, String, and_, case, func, or_, select, text
 
-from ..models import Application, Candidate
+from ..models import Application, Candidate, Role
 
 
 def candidate_search_query(query: str | None, role_id: UUID | str | None, skill: str | None, min_experience: int | None, limit: int | None = 100, offset: int = 0, text_only: bool = False, review_required: bool | None = None, location: str | None = None) -> Select:
@@ -35,7 +35,20 @@ def candidate_search_query(query: str | None, role_id: UUID | str | None, skill:
     if min_experience is not None:
         statement = statement.where(Candidate.experience_years >= min_experience)
     if role_id:
-        statement = statement.join(Application, Application.candidate_id == Candidate.id).where(Application.role_id == role_id)
+        # Include resume-only candidates who have not been submitted or
+        # applied yet, while retaining candidates already linked to the role.
+        role_pattern = func.concat('%', Role.title, '%')
+        statement = (
+            statement.outerjoin(Application, Application.candidate_id == Candidate.id)
+            .join(Role, Role.id == role_id)
+            .where(or_(
+                Application.role_id == role_id,
+                Candidate.job_titles.ilike(role_pattern),
+                Candidate.skills.ilike(role_pattern),
+                Candidate.keywords.ilike(role_pattern),
+            ))
+            .distinct()
+        )
     # Keep legacy extraction artifacts out of the first page. The API serializer
     # hides these values, so allowing them to rank ahead of real names makes the
     # database look blank even though usable profiles exist. This SQL predicate
