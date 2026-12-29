@@ -6,6 +6,11 @@
 - Exact local/live bundle parity passed for `assets/index-Cob-3Yva.js`; hosted continuity also passed with internal/careers shells 200, retired internal API routes 410 and protected Oracle search 401.
 - The Admin availability table accessibility fix is now live without a billing change or manual deployment retry.
 
+## 2026-12-29 — Semantic table-header release queued
+
+- Commit `8bed68a` adds `scope="col"` to active Candidates, Clients, Roles, Reports and Settings tables; focused coverage passed 48/48 and the full frontend suite remains 32 files / 216 tests.
+- The Git-connected Vercel project still points to the correct repository and `main`, but the one controlled promotion attempt was rejected by the free-plan daily deployment limit. The source is pushed; the existing verified production bundle remains unchanged.
+
 ## 2026-12-29 — Admin availability accessibility hardening
 
 - Added an accessible table name, caption, column scopes and refresh busy state to the Admin-only Team availability panel.
