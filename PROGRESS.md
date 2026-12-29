@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — current Firefox/WebKit smoke
+
+- The current production alias rendered the sign-in page, accepted the Admin login and opened the integrated Work Hub in both Firefox and WebKit.
+- Both browsers reported one `main` landmark, zero visible alert errors and no horizontal overflow at their default viewport.
+
 ## 2026-12-29 — live role-isolation matrix recheck
 
 - The read-only production verifier passed all 57 Admin, HR Lead and HR Executive assertions across authentication, users, audit/retention, attendance, candidates, presence, clients, roles, applications, submissions, placements, tasks, communications, notifications, chat, command centres and productivity reports.
