@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Live Smart Resume search benchmark
+
+- Read-only authenticated burst against Oracle returned 20/20 HTTP 200 for ranked `engineer` search (concurrency 4, p95 3,692.0 ms; median 311.2 ms).
+- The default no-query Resume Database path returned 20/20 HTTP 200 (p95 308.3 ms; median 207.6 ms).
+- The ranked path showed cold-start variance; no production records were uploaded or changed.
+
 ## 2026-12-29 — Backup safety regression recheck
 
 - Local backup-cleanup, restore-rehearsal-safety and OCI-uploader safety tests all passed.
