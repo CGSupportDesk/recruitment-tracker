@@ -1183,3 +1183,8 @@
 - Added migration `028_candidate_default_search_order.sql` for the matching composite index.
 - This removes the remaining computed-name ordering from the default cold path while retaining review safeguards in API serialization and review-complete filtering.
 
+## 2026-12-29 — Make search benchmark default-path explicit
+
+- Added `--no-query` to the read-only search benchmark so the default Resume Database request is measured without a query parameter.
+- This avoids ambiguous empty-string/shell-escaping probes in future latency QA.
+

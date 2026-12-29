@@ -32,6 +32,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description='Benchmark the read-only candidate search endpoint.')
     parser.add_argument('--base-url', default=os.environ.get('TRUHYRE_QA_BASE_URL', 'https://api.theclosinggap.net'))
     parser.add_argument('--query', default='engineer')
+    parser.add_argument('--no-query', action='store_true', help='Omit the query parameter and measure the default Resume Database page.')
     parser.add_argument('--requests', type=int, default=20)
     parser.add_argument('--concurrency', type=int, default=10)
     parser.add_argument('--page-size', type=int, default=10)
@@ -53,7 +54,10 @@ def main() -> int:
     if status != 200 or not login.get('token'):
         raise SystemExit(f'Login failed with HTTP {status}.')
     token = login['token']
-    query = urllib.parse.urlencode({'page': 1, 'page_size': args.page_size, 'query': args.query})
+    query_params = {'page': 1, 'page_size': args.page_size}
+    if not args.no_query:
+        query_params['query'] = args.query
+    query = urllib.parse.urlencode(query_params)
 
     def one(_: int) -> tuple[int, float]:
         started = time.perf_counter()
