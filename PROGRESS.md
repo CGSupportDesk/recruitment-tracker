@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Work Hub brand consistency
+
+- Replaced the remaining visible “Closing Gap” labels inside the integrated Work Hub with the active `truhyre` brand, including its header, guidebook fallback and generated-output helper text.
+- Preserved all Work Hub tools, note workflows and generated content behavior; this was a presentation-only correction.
+
 ## 2026-12-29 — Responsive operational tables
 
 - Converted the dense Roles and Candidates tables into labeled, readable cards below phone widths while retaining the desktop table layout and all existing inline controls.

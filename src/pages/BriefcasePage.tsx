@@ -504,7 +504,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
           <div className="briefcase-mark">
             <NotebookPen size={18} />
           </div>
-          <span>Closing Gap</span>
+          <span>truhyre</span>
         </div>
         <span className="briefcase-badge">HR Briefcase · AI-powered</span>
       </header>
@@ -598,7 +598,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
                 <div>
                   <div className="briefcase-role">{guide.role}</div>
                   <div className="briefcase-role-sub">
-                    {[guide.domain, guide.industry].filter(Boolean).join(" · ") || "Closing Gap · Recruiter guidebook"}
+                    {[guide.domain, guide.industry].filter(Boolean).join(" · ") || "truhyre · Recruiter guidebook"}
                   </div>
                   <div className="briefcase-chip-row">
                     {guide.roleLevel && <span className="briefcase-chip">{guide.roleLevel}</span>}
@@ -839,7 +839,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
           <section className="briefcase-card">
             <h2><Linkedin size={17} /> LinkedIn hiring post</h2>
             <p className="briefcase-help">
-              Generated in Closing Gap’s format. Edit before copying.
+              Generated in truhyre’s format. Edit before copying.
             </p>
             <textarea
               aria-label="LinkedIn post"
