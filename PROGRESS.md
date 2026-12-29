@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Embedded communication workflow recheck
+
+- Confirmed the standalone `/communications` route redirects to Candidates rather than exposing a separate platform section.
+- Confirmed client and candidate detail views use the shared communication-notes workflow; focused App, CommunicationNotes, Clients and Candidates coverage passed 24/24 tests.
+
 ## 2026-12-29 — Python dependency audit limitation recheck
 
 - `python -m pip_audit -r backend/requirements.txt --progress-spinner off --timeout 15` was retried with a bounded timeout, but the local process produced no output and did not terminate; it was stopped after repeated polling.
