@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-29 — Oracle Always Free storage path recheck
+
+- Oracle’s official Always Free resource guidance confirms 200 GB total combined boot/block-volume storage and supports attaching block volumes to expand a compute instance.
+- The free allocation applies in the tenancy home region; volumes created outside it can incur regular block-volume costs.
+- No OCI resource was created or modified. B-017 remains open pending a console check of the tenancy home region and unused Always Free volume quota, followed by a guarded 50 GB+ private-volume mount and migration.
+- Reference: https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm
+
 ## 2026-12-29 — mobile Admin settings workflow recheck
 
 - Authenticated Settings QA at 390×844 rendered the main content landmark and all four user password controls without horizontal overflow (`scrollWidth=380`, viewport `390`).
