@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-29 — Security and backend regression gate
+
+- Brand consistency passed across 66 source files.
+- Tracked-secret scanning passed across 229 tracked files.
+- Production JavaScript dependency audit reported 0 vulnerabilities.
+- Backend regression passed 323 tests; the only warning is the existing `pytest-asyncio` deprecation notice.
+
 ## 2026-12-29 — Work Hub client-link coverage
 
 - Added regression coverage for client-linked timeline notes, including the candidate/client mutual-selection rule and exact client payload.

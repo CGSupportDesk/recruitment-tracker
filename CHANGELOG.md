@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran security and backend release gates: brand consistency, tracked-secret scanning and JavaScript dependency audit passed; backend suite passed 323 tests.
 - Added Work Hub client-link regression coverage for timeline notes and candidate/client mutual selection; full frontend coverage now passes 32 files / 215 tests.
 - Added Work Hub timeline mutation coverage for candidate-linked notes and failed-save draft preservation; full frontend coverage now passes 32 files / 214 tests.
 - Added Work Hub mutation regression coverage for follow-up task creation and task-service failure recovery; full frontend coverage now passes 32 files / 212 tests.
