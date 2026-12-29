@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — live staff authentication regression
+
+- Verified live Oracle login for all four staff accounts with the current admin-managed password set: `admin` returned Admin, `kris` returned HR Executive, and `sach`/`sarath` returned HR Lead.
+- All four login requests returned HTTP 200; no account or role data was changed.
+
 ## 2026-12-29 — Oracle backup and storage readiness recheck
 
 - `truhyre-backup.timer` is enabled and active on Oracle.
