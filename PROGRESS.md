@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — OCI credential availability recheck
+
+- No OCI API configuration, Terraform credentials or OCI CLI profile is present in the workspace.
+- The available PEM is the Oracle VM SSH key, not an OCI control-plane signing key, so it cannot safely provision block volumes or Object Storage.
+- No credentials were altered or exposed; the documented manual Console path remains the next safe action for B-017.
+
 ## 2026-12-29 — Oracle tooling syntax gate
 
 - Bash syntax validation passed for all 11 Oracle deployment, backup, restore and resume-volume scripts.
