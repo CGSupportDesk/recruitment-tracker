@@ -3012,3 +3012,8 @@ Last verified in this session:
 
 - Rebuilt the frontend and verified exact local/live Vercel bundle parity for `assets/index-B7ts2rm_.js`.
 - Hosted continuity passed: internal/careers shells returned 200, retired legacy API paths returned 410, protected Oracle search returned 401, Oracle health/readiness returned 200, 27 public careers roles loaded, and both approved CORS preflights passed.
+
+## 2026-12-29 — Regression gate recheck
+
+- Current source verification passed: 32 frontend test files / 216 tests, 323 backend tests, lint, production build, brand consistency and tracked-secret scan.
+- The freshly generated JavaScript bundle remains byte-identical to the live Vercel bundle, and the hosted continuity gate passed again without production mutations.
