@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran hosted continuity: all three DNS targets, Vercel/Hostinger shells, legacy 410 boundaries, Oracle readiness, protected search, 27 public roles and both CORS preflights passed.
 - Added Smart Resume upload failure coverage so rejected uploads preserve the loaded results and expose a retryable error; full frontend QA now passes 33 files / 226 tests, lint and build pass.
 - Re-ran the read-only Smart Resume completeness audit across 5,591 profiles with no page errors; incomplete fields remain review-required rather than being fabricated.
 - Verified the Smart Resume production path directly: authenticated search returned a result and its linked private resume preview returned HTTP 206 for a bounded byte-range request.

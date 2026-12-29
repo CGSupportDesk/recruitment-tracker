@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Hosted continuity preflight after latest push
+
+- DNS, Vercel internal shell, Hostinger Careers shell, retired legacy routes, Oracle health/readiness, protected-route authentication boundary and both CORS origins passed.
+- Oracle public Careers returned 27 roles; no production data was changed.
+
 ## 2026-12-29 — Added Smart Resume upload failure regression
 
 - Added coverage proving a rejected resume upload announces the error and keeps already-loaded candidate profiles visible.
