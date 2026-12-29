@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Smart Resume completeness audit
+
+- Read-only audit traversed all 5,591 Oracle profiles across 56 pages with no API errors: 5,547 extraction-complete and 5,490 marked for HR review.
+- Missing structured fields remain explicitly reported (location 4,774; latest designation 4,910; previous companies 5,583); no unsupported values were generated.
+
 ## 2026-12-29 — Direct Smart Resume API and preview check
 
 - Authenticated Oracle search returned a candidate result for a role query and the linked private resume content endpoint returned HTTP 206 for a byte-range request.
