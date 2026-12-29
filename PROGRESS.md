@@ -2720,6 +2720,7 @@ Last verified in this session:
 - Live Smart Resume search benchmark passed read-only: 20/20 concurrent authenticated requests returned HTTP 200; minimum 240.1 ms, median 639.9 ms, p95 751.5 ms and maximum 755.1 ms for the `engineer` query.
 - Live mutation-boundary verification passed with no production mutations: 36/36 Admin, HR Lead and HR Executive checks returned the expected validation, not-found, conflict or authorization responses, including duplicate-username and self-delete safeguards.
 - Live daily-operations read smoke passed as Admin: Command Centre returned its date, task/overdue/interview/call/performance/scope contract; Team Command Centre returned tasks/workload/scope; notifications and team chat read endpoints returned valid response objects. No messages, tasks or attendance were created.
+- Live attendance calendar contract passed read-only for January 2027: HR Executive self-attendance returned a valid empty calendar, HR Lead review returned the expected team-member list and empty row set, and the 2027 holiday map contains the supplied holiday/restricted-holiday dates in the frontend.
 - Re-ran the production frontend build successfully; Vite emitted `assets/index-kemr035o.js`.
 - ESLint passed and `git diff --check` reported no whitespace errors.
 - The only untracked path remains the pre-existing `output/` directory; it was not modified or staged.
