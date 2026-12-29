@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-29 — live Playwright responsive smoke
+
+- Admin login with the current credential succeeded on `truhyre.theclosinggap.net`.
+- The live dashboard rendered numeric chart labels and totals for Monthly Recruitment Activity, Candidates by Status, Roles by Status and Role Aging Distribution.
+- The Attendance approvals page rendered at 390×844 with a main landmark, year/month controls, accessible calendar labels, `scrollWidth=390` against a 390px viewport, and zero console errors or warnings.
+- An automated Playwright request to `careers.theclosinggap.net` received the host's Cloudflare browser-check HTTP 403; this is recorded as an automation limitation, not treated as evidence of an application routing failure.
+
 ## 2026-12-29 — live authorization and continuity gate recheck
 
 - `infra/verify-hosted-continuity.ps1 -CheckOracle` passed: internal and careers shells returned HTTP 200, retired legacy routes returned HTTP 410, Oracle readiness returned HTTP 200, public careers returned 27 roles, protected search returned HTTP 401, and both CORS preflights passed.
