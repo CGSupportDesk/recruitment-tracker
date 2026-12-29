@@ -3,14 +3,14 @@ import { Database, Github, Rocket } from 'lucide-react';
 export function SetupRequired({ provider = 'neon' }: { provider?: 'neon' | 'oracle' }) {
   const oracle = provider === 'oracle';
   return (
-    <main className="grid min-h-screen place-items-center bg-canvas px-4">
+    <main className="grid min-h-screen place-items-center bg-canvas px-4" aria-labelledby="setup-required-heading">
       <div className="max-w-3xl rounded-lg bg-white p-8 shadow-soft">
         <div className="mb-6 flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-600 text-white">
             <Database size={20} />
           </div>
           <div>
-            <h1 className="text-xl font-semibold text-ink">Connect {oracle ? 'Oracle API' : 'database'} to continue</h1>
+            <h1 id="setup-required-heading" className="text-xl font-semibold text-ink">Connect {oracle ? 'Oracle API' : 'database'} to continue</h1>
             <p className="text-sm text-slate-500">The tracker is built for live database-backed operations.</p>
           </div>
         </div>

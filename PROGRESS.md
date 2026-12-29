@@ -2,6 +2,7 @@
 
 ## 2026-12-30 — Route-change focus management
 
+- Named the primary `main` landmarks in the authenticated shell and all bootstrap states; focused accessibility/AppShell tests passed 22/22, with lint and production build green.
 - Added semantic `main` landmarks to loading, API-outage and setup-required bootstrap states; focused tests passed 11/11 and the full frontend regression passed 35 files / 236 tests.
 - Added authenticated-shell focus management so internal route changes move keyboard focus to the primary `main` landmark. This closes a concrete navigation accessibility gap without changing route permissions or business behavior.
 - AppShell focused tests passed 10/10; ESLint and the production build passed. The full frontend regression baseline remains scheduled for the release gate.

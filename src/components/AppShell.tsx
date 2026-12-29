@@ -183,7 +183,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
             ))}
           </nav>
 
-          <main ref={mainRef} id="main-content" tabIndex={-1} className="outline-none focus:ring-4 focus:ring-brand-100"><Outlet /></main>
+          <main ref={mainRef} id="main-content" aria-label="Main content" tabIndex={-1} className="outline-none focus:ring-4 focus:ring-brand-100"><Outlet /></main>
           {profile && <TeamChat profile={profile} open={showChat} onClose={() => setShowChat(false)} onRead={() => setChatUnread(0)} />}
         </div>
       </div>
