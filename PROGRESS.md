@@ -2999,3 +2999,7 @@ Last verified in this session:
 ## 2026-12-29 — Live Oracle API contract gate
 
 - Added `infra/verify-live-api.ps1` and ran it read-only against production. Thirty-five contract checks passed across provider health, readiness, all three role logins/profiles, aggregate recruitment data, candidate search, applications, tasks, chat, notifications, command centre, role-appropriate attendance, reports and HR Lead team operations. No token was printed or stored and no mutation endpoint was called.
+
+## 2026-12-29 — Hosted workflow API gate integration
+
+- Added an optional authenticated API-contract step to `.github/workflows/hosted-smoke.yml`. It uses environment-mapped GitHub secrets only when all three QA passwords exist, skips safely when they are absent, and never prints credential values.

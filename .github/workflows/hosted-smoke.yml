@@ -26,3 +26,19 @@ jobs:
             $params.CheckOracle = $true
           }
           ./infra/verify-hosted-continuity.ps1 @params
+      - name: Verify authenticated Oracle API contracts when QA secrets are configured
+        shell: pwsh
+        env:
+          TRUHYRE_QA_ADMIN_PASSWORD: ${{ secrets.TRUHYRE_QA_ADMIN_PASSWORD }}
+          TRUHYRE_QA_LEAD_PASSWORD: ${{ secrets.TRUHYRE_QA_LEAD_PASSWORD }}
+          TRUHYRE_QA_EXECUTIVE_PASSWORD: ${{ secrets.TRUHYRE_QA_EXECUTIVE_PASSWORD }}
+          TRUHYRE_QA_ADMIN_USERNAME: ${{ secrets.TRUHYRE_QA_ADMIN_USERNAME }}
+          TRUHYRE_QA_LEAD_USERNAME: ${{ secrets.TRUHYRE_QA_LEAD_USERNAME }}
+          TRUHYRE_QA_EXECUTIVE_USERNAME: ${{ secrets.TRUHYRE_QA_EXECUTIVE_USERNAME }}
+        run: |
+          $missing = @('TRUHYRE_QA_ADMIN_PASSWORD', 'TRUHYRE_QA_LEAD_PASSWORD', 'TRUHYRE_QA_EXECUTIVE_PASSWORD') | Where-Object { [string]::IsNullOrWhiteSpace((Get-Item "env:$($_)").Value) }
+          if ($missing.Count -gt 0) {
+            Write-Host 'Skipped authenticated API contract gate: QA password secrets are not configured.'
+            exit 0
+          }
+          ./infra/verify-live-api.ps1
