@@ -34,6 +34,43 @@ It validates public DNS, TCP 443 and HTTPS responses for the API, careers portal
 
 The internal frontend keeps the staff bearer token in browser `sessionStorage`, so closing the browser clears the client-side session. Persistent `localStorage` tokens are intentionally ignored; server-side JWT expiry and session-version checks remain authoritative.
 
+## Oracle Always Free private resume volume
+
+The current VM still uses its boot disk for private resumes. To meet the 50 GB+ capacity target without creating a billable resource, attach a block volume only in the tenancy home region and only when the OCI Console marks it **Always Free-eligible** and the cost estimate remains zero. Oracle documents 200 GB of combined Always Free boot/block-volume storage in the home region, including the boot volume; the official limits and region requirement are documented at <https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm>.
+
+Use this guarded sequence during an approved maintenance window:
+
+1. In OCI Console, open **Storage → Block Storage → Block Volumes**, choose the VM's home region, and create a 50 GiB or larger block volume in the same compartment. Stop if the volume is not labelled Always Free-eligible or the estimate is non-zero. Attach it to the existing VM using the default Linux/paravirtualized attachment.
+2. SSH to the VM and identify the new device; never assume its device name:
+
+   ```bash
+   lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINT
+   sudo wipefs -n /dev/<new-device>
+   ```
+
+   Continue only when the device is the newly attached, empty volume. Do not run `mkfs` against an existing disk.
+3. Format and mount the empty volume, then persist the mount by UUID:
+
+   ```bash
+   sudo mkfs.xfs /dev/<new-device>
+   sudo install -d -o truhyre -g truhyre -m 0750 /var/lib/truhyre/resume-volume
+   sudo mount /dev/<new-device> /var/lib/truhyre/resume-volume
+   sudo blkid /dev/<new-device>
+   # Add `UUID=<reported-uuid> /var/lib/truhyre/resume-volume xfs defaults,nofail 0 2`
+   # to /etc/fstab, then verify with:
+   sudo mount -a
+   findmnt /var/lib/truhyre/resume-volume
+   ```
+4. Point the API and worker `RESUME_STORAGE_ROOT` at `/var/lib/truhyre/resume-volume/resumes`, restart only after the mount is visible, and run the migration helper in preflight mode. The helper refuses an unmounted target, symlinks, broad paths and source/target collisions:
+
+   ```bash
+   sudo install -d -o truhyre -g truhyre -m 0750 /var/lib/truhyre/resume-volume/resumes
+   TARGET_RESUME_ROOT=/var/lib/truhyre/resume-volume/resumes \
+   bash /srv/truhyre/repository/infra/migrate-resume-volume-oracle.sh
+   ```
+
+5. After reviewing matching source/target file counts, run the copy only with the explicit confirmation required by the helper. Keep the source tree until the API, worker, `/ready`, PDF preview, backup checksum and restore rehearsal all pass. Never delete the source as part of the first migration.
+
 ## Safe release sequence
 
 1. Run `python backend/scripts/apply_migrations.py --dry-run`, then apply and verify database migrations 001–021 in a backup-backed environment.
