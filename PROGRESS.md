@@ -85,6 +85,7 @@
 
 - The read-only default Resume Database benchmark completed 20/20 authenticated requests at concurrency 4 with HTTP 200 throughout: minimum 224.4 ms, median 241.3 ms and p95 267.2 ms.
 - The sample is below the 500 ms target, while the documented higher-concurrency cold-start variance remains open and no production tuning or data was changed.
+- A fresh paired no-query/ranked-search run also returned 20/20 HTTP 200 in both cases; the first burst reached p95 1,769.9/1,824.8 ms, while the immediate warm repeat reached 336.4/325.5 ms. This confirms correctness and preserves the cold-start blocker without an unsafe tuning change.
 
 ## 2026-12-29 — Dashboard chart label recheck
 
