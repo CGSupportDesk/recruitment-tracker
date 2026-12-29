@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — GitHub release workflow confirmation
+
+- GitHub Actions `truhyre-ci` and `truhyre-hosted-smoke` both completed successfully for commit `3386c91`.
+- The pushed source therefore passed the repository CI gate and the hosted smoke workflow after the live benchmark documentation update.
+
 ## 2026-12-29 — Live Smart Resume search benchmark
 
 - Read-only Oracle burst with concurrency 4 returned 20/20 HTTP 200 for ranked `engineer` search; median latency was 216.2 ms and p95 was 1,912.4 ms because of a cold-start outlier.
