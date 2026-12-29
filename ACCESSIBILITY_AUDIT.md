@@ -6,6 +6,11 @@ The authenticated shell now moves focus to the `main` landmark after an internal
 
 The live Lighthouse baseline identified and the source fixed a missing login `<main>` landmark and one low-contrast login helper line. A live axe-core 4.14.1 scan of the deployed Vercel internal login and the Hostinger Careers portal found **0 WCAG 2 A/AA violations** after the current Careers build was republished. Full WCAG 2.2 AA conformance is **NOT CLAIMED** until zoom/text scaling, reduced-motion and screen-reader checks are executed across the route matrix.
 
+## Live reduced-motion spot check — 2026-12-30
+
+- Public internal login shell in Playwright: `prefers-reduced-motion: reduce` matched, computed button transition/animation durations were `1e-05s`, one `main` landmark remained present, and no horizontal overflow was detected.
+- This is a public-shell spot check only; the full authenticated route matrix remains open. Browser zoom could not be changed by the headless Ctrl+Plus shortcut, so 200% zoom remains **NOT EXECUTED**.
+
 ## Live axe evidence — 2026-12-29
 
 - Vercel internal login: PASS, 0 violations.
