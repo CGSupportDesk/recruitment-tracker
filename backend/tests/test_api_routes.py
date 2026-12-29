@@ -58,7 +58,12 @@ def test_api_route_surface_requires_authentication_or_explicit_public_boundary()
             for dependency in getattr(route, 'dependant', None).dependencies
         }
         if path in public_paths:
-            assert path == '/api/auth/login' or 'public_career_rate_limit' in dependency_names or path == '/api/health'
+            if path == '/api/auth/login':
+                assert 'staff_login_rate_limit' in dependency_names
+            elif path in {'/api/careers', '/api/careers/upload'}:
+                assert 'public_career_rate_limit' in dependency_names
+            else:
+                assert path == '/api/health'
             continue
         internal_routes.append(path)
         assert {'require_hr', 'require_admin'} & dependency_names, (
