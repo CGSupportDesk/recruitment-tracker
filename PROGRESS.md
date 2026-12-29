@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Consolidated release gate
+
+- Current checkout passed frontend 32 files / 220 tests, backend 324 tests, ESLint, TypeScript/Vite production build, brand consistency across 66 source files, tracked-secret scan across 235 tracked files, shell syntax validation and all four non-destructive backup/restore safety regressions.
+- The only test output is the intentional ErrorBoundary failure-path logging and the existing pytest-asyncio deprecation warning.
+
 ## 2026-12-29 — Added backup failure-cleanup regression
 
 - Added CI coverage that forces a mocked `pg_dump` failure and verifies the backup helper removes only its newly created partial timestamp directory.
