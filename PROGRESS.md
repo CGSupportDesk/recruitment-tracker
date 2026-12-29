@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Backup safety regression recheck
+
+- Local backup-cleanup, restore-rehearsal-safety and OCI-uploader safety tests all passed.
+- On the live Oracle host, `truhyre-backup.timer` is enabled and active; the latest verified backup `/srv/truhyre/backups/20261229T025601Z` passed database-dump, resume-archive and checksum verification.
+- No storage, database or backup contents were changed; off-host replication and the 50 GB private-volume requirement remain open infrastructure items.
+
 ## 2026-12-29 — Oracle mutation-routing audit
 
 - Audited the active frontend mutation entry points for clients, roles, applications, assignments, submissions, placements, tasks, attendance, chat, presence and user management.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran backup safety tests and verified the live Oracle backup timer plus the latest database/resume backup; all checks passed without modifying production data.
 - Audited frontend mutation routing across the active recruitment modules; hosted domains resolve to Oracle and no active page bypasses the Oracle API layer.
 - Re-ran the complete regression gate: 228 frontend tests, 324 backend tests, 35 live Oracle contract checks, role isolation and mutation-boundary checks all passed; Vercel and Oracle readiness returned HTTP 200. Rendered Chrome smoke also passed 11 internal routes, 3 mobile routes, 2 role guards and Careers with zero console/page errors.
 - Re-ran focused attendance QA: 16/16 tests passed for the 2027 calendar, one-day submission, leave validation, HR Lead approval/return and current-month navigation.
