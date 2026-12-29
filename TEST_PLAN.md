@@ -259,6 +259,17 @@ These checks are also defined in `.github/workflows/ci.yml` and run on pushes an
 - Live Settings responsive check at 390×844 reported document width equal to viewport width (390px), with no horizontal overflow; the page had one main landmark and no unnamed buttons, links, inputs or images.
 - The password value is not recorded in repository documentation or test artifacts.
 
+## Current verification snapshot — latest continuation QA
+
+- Frontend regression: 32 test files / 216 tests passed; backend regression: 323 tests passed with one existing Python 3.16 deprecation warning.
+- Vercel production is Ready/Current and exact local/live bundle parity passed for `assets/index-B7ts2rm_.js`.
+- Hosted continuity passed for the internal shell, Careers shell, retired legacy routes, protected Oracle search and DNS boundaries.
+- Live Admin role isolation passed 57/57 and safe mutation-boundary verification passed 36/36 without production mutations.
+- Authenticated live smoke passed all eleven internal routes with HTTP 200, expected content and zero console/page errors. Attendance, Resume DB and Work Hub passed 390×844 horizontal-overflow checks.
+- Public Careers smoke passed after the transient browser-protection challenge: 27 roles loaded, `network` filtering showed 9 roles, role details opened, and the application form rendered without submission.
+- Smart Resume Database smoke loaded live candidate cards, opened profile review and opened a private PDF preview without edits or downloads.
+- Oracle capacity remains below the requested 50 GB private resume volume: the VM has only a 46.6 GB boot disk and approximately 7.8 GB free; no volume was created because OCI quota/home-region eligibility is not available for a safe read-only confirmation.
+
 ## Current verification snapshot — Work Hub landmark fix
 
 - `BriefcasePage` now renders a labeled workspace section instead of a nested `main` landmark inside `AppShell`.
