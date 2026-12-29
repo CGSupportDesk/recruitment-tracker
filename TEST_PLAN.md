@@ -45,6 +45,8 @@ $env:TRUHYRE_QA_EXECUTIVE_PASSWORD = '<executive-password>'
 powershell -ExecutionPolicy Bypass -File infra/verify-live-ui.ps1
 ```
 
+Run `infra/verify-live-api.ps1` with the same environment variables for a read-only Oracle contract gate. It validates health/readiness, authentication/profile payloads, aggregate recruitment data, candidate search, applications, tasks, chat, notifications, command centre, attendance, productivity reports and the HR Lead team command centre without mutating production data.
+
 Latest live recheck: all 57 Admin, HR Lead and HR Executive assertions passed against Oracle across 19 endpoint checks per role.
 
 Hosted continuity recheck also passed with Oracle enabled: DNS, portal shells, retired legacy boundaries, protected search, provider/readiness, public career roles and CORS all returned their expected results.

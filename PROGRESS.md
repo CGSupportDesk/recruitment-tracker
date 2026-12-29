@@ -2995,3 +2995,7 @@ Last verified in this session:
 ## 2026-12-29 — Live verifier timing hardening
 
 - A continuation smoke run exposed a false negative caused by the verifier checking role login after a fixed 1.2-second delay. Direct API checks showed all four active users authenticating with HTTP 200. The verifier now waits for the login form to detach and the role dashboard heading to appear; the rerun passed 11 Admin routes, 3 mobile routes, 2 role checks and Careers with zero console/page errors.
+
+## 2026-12-29 — Live Oracle API contract gate
+
+- Added `infra/verify-live-api.ps1` and ran it read-only against production. Thirty-five contract checks passed across provider health, readiness, all three role logins/profiles, aggregate recruitment data, candidate search, applications, tasks, chat, notifications, command centre, role-appropriate attendance, reports and HR Lead team operations. No token was printed or stored and no mutation endpoint was called.
