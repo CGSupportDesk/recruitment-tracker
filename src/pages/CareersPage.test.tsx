@@ -137,4 +137,30 @@ describe('CareersPage', () => {
     expect(screen.getByRole('link', { name: 'Skip to application' })).toHaveAttribute('href', '#career-application');
     expect(document.getElementById('career-application')).toHaveAttribute('tabindex', '-1');
   });
+
+  it('keeps the application disabled and explains when open roles cannot be loaded', async () => {
+    mocks.fetchCareerRoles.mockRejectedValue(new Error('Careers service unavailable.'));
+    render(<CareersPage />);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Careers service unavailable.');
+    expect(screen.getByRole('button', { name: 'Submit application' })).toBeDisabled();
+    expect(screen.getByText('There are no open roles at the moment. Please check back soon.')).toBeInTheDocument();
+  });
+
+  it('surfaces application submission failures after a successful resume upload', async () => {
+    mocks.fetchCareerRoles.mockResolvedValue({ roles: [role] });
+    mocks.uploadResume.mockResolvedValue({ url: '/private/resume-1', application_token: 'token-1' });
+    mocks.submitCareerApplication.mockRejectedValue(new Error('Duplicate application.'));
+    render(<CareersPage />);
+
+    await screen.findByText('Recruiter');
+    fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Candidate One' } });
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'candidate@example.test' } });
+    fireEvent.change(screen.getByLabelText('Phone'), { target: { value: '+1 555 0100' } });
+    fireEvent.change(screen.getByLabelText('Resume'), { target: { files: [new File(['%PDF-1.7'], 'resume.pdf', { type: 'application/pdf' })] } });
+    fireEvent.submit(screen.getByRole('button', { name: 'Submit application' }).closest('form')!);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Duplicate application.');
+    expect(screen.getByRole('button', { name: 'Submit application' })).not.toBeDisabled();
+  });
 });
