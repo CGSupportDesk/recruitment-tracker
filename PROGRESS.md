@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Fresh live authorization and scope QA
+
+- Role-isolation and mutation-boundary verifiers passed for Admin, HR Lead and HR Executive, including the Admin duplicate-username, self-delete and attendance safeguards.
+- Assigned-record scope verification passed for the Executive account. The account currently has no assigned production records, so populated-record filtering remains unexercised without creating synthetic data.
+
 ## 2026-12-29 — Promoted modal accessibility fix to Vercel
 
 - Manual production deployment `dpl_CNUXDuLztqR3PoWVf5ehyL5utaAr` reached `READY` and was aliased to `truhyre.theclosinggap.net`.

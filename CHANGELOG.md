@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran live role-isolation and mutation-boundary QA successfully for all three roles; assigned-scope verification passed but reported no populated Executive relationships, so no synthetic production records were created.
 - Promoted the modal accessibility fix to the Vercel production alias; hosted Chrome smoke passed with zero console/page errors. Exact generated-entry parity remains pending because a forced clean rebuild was refused by Vercel’s free-plan daily deployment limit.
 - Improved the shared modal accessibility lifecycle by restoring focus to the opening control after close; focused and full frontend regression suites pass.
 - Verified the Admin credential update with a fresh live login and re-ran the hosted release checks: 35 Oracle API contract checks, 11 internal routes, 3 mobile routes, 2 role guards and Careers passed with zero browser console/page errors.
