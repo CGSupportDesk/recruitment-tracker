@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Reconciled the remote release gate: GitHub now reports `main` at `5223671`, with both `truhyre-ci` and `truhyre-hosted-smoke` completed successfully for that exact commit.
 - GitHub Actions verified commit `18d6c31`: both `truhyre-ci` and `truhyre-hosted-smoke` completed successfully, including the new mock-OCI backup safety regression.
 - Added `infra/test-upload-backup-oci.sh`, a mock-OCI safety regression proving the optional off-host uploader rejects public buckets, projected usage over 20 GiB and missing confirmation, while allowing only the explicitly confirmed mocked upload; CI now runs it without contacting OCI.
 - Audited the Admin-only presence workflow: browser heartbeats count platform activity, visible-but-idle tabs stop adding minutes, manual Available/Away/OOO controls remain protected, and the effective status resolves to Away after five minutes without a heartbeat.
