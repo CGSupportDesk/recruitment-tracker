@@ -3003,3 +3003,7 @@ Last verified in this session:
 ## 2026-12-29 — Hosted workflow API gate integration
 
 - Added an optional authenticated API-contract step to `.github/workflows/hosted-smoke.yml`. It uses environment-mapped GitHub secrets only when all three QA passwords exist, skips safely when they are absent, and never prints credential values.
+
+## 2026-12-29 — Post-push workflow verification
+
+- GitHub Actions evidence for commit `60dda33` is green: hosted-smoke completed successfully; `truhyre-ci` completed successfully after frontend checks (216 tests, lint, build, audit/brand/secret scans) and backend checks (pip-audit, compile, shell safety and 323 tests).

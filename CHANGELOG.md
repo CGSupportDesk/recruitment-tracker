@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Verified the post-push GitHub Actions runs for `60dda33`: hosted-smoke succeeded; `truhyre-ci` succeeded with frontend audit/brand/secret checks, 216 frontend tests, lint/build, Python dependency audit, shell checks and 323 backend tests.
 - Wired the authenticated Oracle API contract verifier into the hosted smoke workflow as a secret-safe optional step; it runs when QA credentials are configured and skips cleanly otherwise.
 - Added `infra/verify-live-api.ps1`, a read-only Oracle API contract verifier. It passed 35 checks across health/readiness and Admin, HR Lead and HR Executive authentication, profile, recruitment data, search, applications, tasks, chat, notifications, command centre, attendance, reports and team operations.
 - Hardened the live UI verifier to wait for the login form to detach and role-specific dashboard content to render instead of relying on a fixed 1.2-second delay. The rerun passed 11 Admin routes, 3 mobile routes, 2 role checks and Careers with zero console/page errors; direct API login for all four active users also returned HTTP 200.
