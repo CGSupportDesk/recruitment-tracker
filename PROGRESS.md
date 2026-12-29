@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Smart Resume Database UI/UX refinement
+
+- Reordered the Resume DB workspace so its title, purpose and primary upload action lead the page; role/location controls now sit in a visually grouped filter strip instead of preceding the page context.
+- Improved responsive candidate cards with safer text wrapping and a dedicated action area, preserving review, reprocess, preview/download and pagination behavior.
+- Focused ResumeDatabasePage tests pass 19/19; the full frontend suite passes 228 tests, ESLint passes and the production build passes.
+
 ## 2026-12-29 — Login experience UI/UX redesign
 
 - Reworked the login screen into a responsive brand-aligned hero and authentication card with clearer hierarchy, secure-access affordances, role context and a stronger primary action.
