@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Rechecked the live Oracle services and disk headroom: API, worker, Caddy and backup timer are active, no recent warning-level service logs were found, and the current root volume remains below the planned 50GB+ resume-capacity requirement.
 - Re-ran hosted UI smoke in Firefox and WebKit; both passed internal, mobile, role-guard and Careers checks with zero console/page errors.
 - Ran the live read-only Smart Resume benchmark: ranked and default searches both returned 20/20 HTTP 200; initial p95 was 3,692.0ms and 308.3ms, while a warm ranked rerun reached 282.9ms p95, confirming cold-start variance without changing production data.
 - Re-ran backup safety tests and verified the live Oracle backup timer plus the latest database/resume backup; all checks passed without modifying production data.

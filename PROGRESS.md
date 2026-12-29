@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Oracle runtime health recheck
+
+- `truhyre-api`, `truhyre-worker`, `truhyre-caddy` and `truhyre-backup.timer` are all active.
+- The API root volume has 7.8 GB free (74% used), `/var/oled` has approximately 15 GB free, and the last two hours of API/worker logs contain no warning-or-higher entries.
+- Capacity remains healthy for the current safety floor but does not satisfy the planned 50 GB+ private resume-volume requirement.
+
 ## 2026-12-29 — Firefox and WebKit hosted smoke
 
 - Live Firefox and WebKit verification each passed 11 internal routes, 3 mobile routes, 2 role guards and public Careers.
