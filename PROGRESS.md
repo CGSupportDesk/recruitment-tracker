@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Careers retry source release awaiting Vercel quota
+
+- The in-page Careers role retry is pushed as `d835d8e` and passes 227 frontend tests, lint and build.
+- Exact live-bundle verification shows the custom domain remains on the prior deployment; Vercel rejected one controlled production promotion with its free-plan daily deployment limit. No billing change or retry loop was made.
+
 ## 2026-12-29 — Added in-place Careers role retry
 
 - Added a branded Retry loading roles action when the public Careers role request fails; retry clears the transient error and reloads the roles without a browser refresh.

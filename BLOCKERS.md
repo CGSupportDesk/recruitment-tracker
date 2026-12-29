@@ -54,6 +54,7 @@
 
 - Severity: Medium
 - Status: IN PROGRESS — latest frontend is deployed and current; commercial eligibility remains tracked
+- Latest source-only release (29 Dec 2026): Careers in-page role retry is committed as `d835d8e`, passes local frontend QA (227 tests), lint and build, but the current custom domain still serves the previous Git-connected deployment (`31ac1a0`). A controlled `npx vercel --prod --yes` attempt was rejected before build with `api-deployments-free-per-day` / more than 100 deployments and a 24-hour retry window. No billing change or repeated retry was made; the retry feature is not claimed live.
 - Current live recheck (29 Dec 2026): Git-connected deployment `recruitment-tracker-jbrzj60yz-cgs-upport-desk-s-projects.vercel.app` is Ready/Production Current, and `infra/verify-live-bundle.ps1` confirms exact local/live parity for `assets/index-B7ts2rm_.js`. The semantic table-header release is live; no billing change was made.
 - Affected areas: hosted internal app alias and Briefcase AI assist.
 - Current source-only release (29 Dec 2026): commit `1fd1baf` adds the tested Oracle Smart Resume Database role filter and is pushed to `main`; the current alias still serves commit `540e195` and the live bundle does not contain the role-filter marker. A controlled `npx vercel deploy --prod --yes` was rejected before build with `api-deployments-free-per-day` / more than 100 deployments. No billing change or additional retry loop was made.
