@@ -9,6 +9,7 @@
 - Used a Lighthouse baseline to fix the login main landmark, low-contrast helper text and missing `robots.txt`; the live score recheck is scheduled after deployment.
 - Improved startup hygiene by preventing the chart vendor chunk from being module-preloaded before an authenticated dashboard route is opened; dashboard chart loading remains lazy and route-scoped. Mobile Lighthouse remains under target and is documented as open rather than overstated.
 - Added an Oracle-hosted login fast path that renders unauthenticated access immediately while readiness refreshes in the background; added regression coverage for the pending-readiness state.
+- Nested-lazy-loaded the Admin chart dashboard so Recharts stays out of the initial login and non-Admin dashboard graph.
 - Added an enterprise audit and QA documentation set covering application inventory, design system, brand guidelines, test strategy/cases, traceability, defect register, security, performance, accessibility, browser/device compatibility, deployment and production readiness.
 - Added original truhyre SVG logo variants, favicon/manifest wiring and replaced the sidebar placeholder mark with the branded logo asset; local runtime asset checks return HTTP 200.
 - Validated the change with production build, ESLint, brand consistency, tracked-secret scan and 33 frontend test files / 228 passing tests.

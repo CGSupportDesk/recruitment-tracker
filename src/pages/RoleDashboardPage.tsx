@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, useEffect, useMemo, useState } from "react";
 import {
   CalendarCheck,
   CheckCircle2,
@@ -8,7 +8,7 @@ import {
   Users,
   UserRound,
 } from "lucide-react";
-import { DashboardPage } from "./DashboardPage";
+const DashboardPage = lazy(() => import("./DashboardPage").then(({ DashboardPage: page }) => ({ default: page })));
 import {
   createOracleTask,
   fetchAttendance,
