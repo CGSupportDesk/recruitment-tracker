@@ -2,6 +2,7 @@ param(
     [string]$ApiBaseUrl = 'https://api.theclosinggap.net',
     [string]$ExecutiveUsername = $(if ($env:TRUHYRE_QA_EXECUTIVE_USERNAME) { $env:TRUHYRE_QA_EXECUTIVE_USERNAME } else { 'kris' }),
     [string]$ExecutivePassword = $env:TRUHYRE_QA_EXECUTIVE_PASSWORD,
+    [switch]$RequirePopulatedScope,
     [int]$TimeoutSeconds = 20
 )
 
@@ -52,7 +53,11 @@ if (@($placements | Where-Object { $applicationCandidateIds -notcontains [string
 
 Write-Output "Executive $ExecutiveUsername scoped counts: candidates=$candidateCount applications=$(@($applications).Count) tasks=$(@($tasks).Count) roles=$(@($roles).Count) clients=$(@($clients).Count) submissions=$(@($submissions).Count) placements=$(@($placements).Count)"
 if (@($applications).Count -eq 0 -and @($tasks).Count -eq 0) {
-    Write-Warning 'No assigned applications or recruiter tasks were returned; scope relationships were not exercised against populated executive work.'
+    $message = 'No assigned applications or recruiter tasks were returned; scope relationships were not exercised against populated executive work.'
+    if ($RequirePopulatedScope) {
+        throw $message
+    }
+    Write-Warning $message
 }
 if ($violations.Count -gt 0) {
     throw ("Assigned-record scope verification failed:`n" + ($violations -join "`n"))
