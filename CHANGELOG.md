@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Rechecked Oracle operations over SSH: API, worker, Caddy and the backup timer are active; the latest database/resume backup passed verification and freshness remains within the 36-hour limit.
 - Re-ran dependency and secret hygiene checks: JavaScript production dependencies have 0 reported vulnerabilities, Python requirements have no known vulnerabilities, and the tracked-secret scan passed across 237 files.
 - Re-ran the static and hosted release gate: ESLint, production build, hosted continuity and Chrome smoke passed; the browser matrix covered 11 internal routes, 3 mobile routes, 2 role guards and Careers with zero console/page errors.
 - Re-verified the requested Admin credential through Oracle and reran the live authorization gate: 35/35 API contracts, 57/57 role-isolation assertions and 36/36 mutation-boundary assertions passed without production mutations.

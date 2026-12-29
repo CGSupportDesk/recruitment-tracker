@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Oracle backup and service recheck
+
+- `truhyre-api`, `truhyre-worker`, `truhyre-caddy` and `truhyre-backup.timer` are active on the Oracle host.
+- The latest verified backup `/srv/truhyre/backups/20261229T025601Z` passed database-dump, resume-archive and checksum validation.
+- Backup freshness passed at approximately 6.4 hours old against the 36-hour limit; no production data or infrastructure settings were changed.
+
 ## 2026-12-29 — Dependency and secret hygiene recheck
 
 - `npm audit --omit=dev --audit-level=moderate` reported 0 vulnerabilities.
