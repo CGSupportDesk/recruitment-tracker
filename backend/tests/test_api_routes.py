@@ -1422,7 +1422,7 @@ def test_attendance_batch_rejects_duplicate_team_member_records_before_database_
     try:
         response = TestClient(app).post(
             '/api/v1/attendance/batch',
-            headers={'Authorization': f'Bearer {token("hr_lead")}'},
+                headers={'Authorization': f'Bearer {token("admin")}'},
             json={'records': [
                 {'user_id': str(duplicate_id), 'attendance_date': date.today().isoformat(), 'status': 'Present'},
                 {'user_id': str(duplicate_id), 'attendance_date': date.today().isoformat(), 'status': 'Absent'},
@@ -1579,7 +1579,8 @@ def test_candidate_search_rejects_unbounded_filter_input_at_api_boundary():
         ('patch', '/api/v1/presence/00000000-0000-0000-0000-000000000002', 'hr_lead', {'status': 'ooo'}, 'Admin access required.'),
         ('get', '/api/v1/presence', 'hr_executive', None, 'Admin access required.'),
         ('get', '/api/v1/attendance', 'hr_executive', None, 'HR Lead access required.'),
-        ('post', '/api/v1/attendance', 'hr_executive', {'user_id': '00000000-0000-0000-0000-000000000002', 'attendance_date': '2026-12-20', 'status': 'Present'}, 'HR Lead access required.'),
+        ('post', '/api/v1/attendance', 'hr_executive', {'user_id': '00000000-0000-0000-0000-000000000002', 'attendance_date': '2026-12-20', 'status': 'Present'}, 'Only Admin may use direct attendance overrides; HR Executives self-submit and HR Leads approve.'),
+        ('post', '/api/v1/attendance', 'hr_lead', {'user_id': '00000000-0000-0000-0000-000000000002', 'attendance_date': '2026-12-20', 'status': 'Present'}, 'Only Admin may use direct attendance overrides; HR Executives self-submit and HR Leads approve.'),
         ('get', '/api/v1/team-command-centre', 'hr_executive', None, 'HR Lead access required.'),
         ('get', '/api/v1/reports/productivity', 'hr_executive', None, 'HR Lead access required.'),
         ('post', '/api/v1/roles', 'hr_executive', {'title': 'Recruiter'}, 'HR Lead access required.'),

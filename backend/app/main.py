@@ -816,8 +816,8 @@ async def list_attendance(attendance_date: date | None = Query(default=None, ali
 
 @app.post('/api/v1/attendance')
 async def upsert_attendance(payload: AttendanceUpsert, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
-    if claims.get('role') == 'hr_executive':
-        raise HTTPException(status_code=403, detail='HR Lead access required.')
+    if claims.get('role') != 'admin':
+        raise HTTPException(status_code=403, detail='Only Admin may use direct attendance overrides; HR Executives self-submit and HR Leads approve.')
     if payload.status == 'Leave' and not (payload.remark or '').strip():
         raise HTTPException(status_code=400, detail='A leave remark is required.')
     member = await db.scalar(select(StaffUser).where(StaffUser.id == payload.user_id, StaffUser.role.in_(['hr_lead', 'hr_executive'])))
@@ -843,8 +843,8 @@ async def upsert_attendance(payload: AttendanceUpsert, claims: dict = Depends(re
 
 @app.post('/api/v1/attendance/batch')
 async def upsert_attendance_batch(payload: AttendanceBatch, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
-    if claims.get('role') == 'hr_executive':
-        raise HTTPException(status_code=403, detail='HR Lead access required.')
+    if claims.get('role') != 'admin':
+        raise HTTPException(status_code=403, detail='Only Admin may use direct attendance overrides; HR Executives self-submit and HR Leads approve.')
     user_ids = [item.user_id for item in payload.records]
     if len(user_ids) != len(set(user_ids)):
         raise HTTPException(status_code=400, detail='Attendance records must contain each team member only once.')

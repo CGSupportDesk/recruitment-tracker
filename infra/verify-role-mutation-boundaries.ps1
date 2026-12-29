@@ -28,8 +28,8 @@ $assignment = @{ auto_assign = $false; assigned_to = $null } | ConvertTo-Json -C
 $duplicateUser = @{ username = $AdminUsername.ToUpperInvariant(); full_name = 'Duplicate QA Probe'; password = 'qa-probe-password'; role = 'hr_executive' } | ConvertTo-Json -Compress
 
 $checks = @(
-    @{ Name = 'create attendance'; Method = 'Post'; Path = '/api/v1/attendance'; Body = $attendance; Admin = 400; Lead = 400; Executive = 403 },
-    @{ Name = 'batch attendance'; Method = 'Post'; Path = '/api/v1/attendance/batch'; Body = $invalidBatch; Admin = 400; Lead = 400; Executive = 403 },
+    @{ Name = 'create attendance'; Method = 'Post'; Path = '/api/v1/attendance'; Body = $attendance; Admin = 400; Lead = 403; Executive = 403 },
+    @{ Name = 'batch attendance'; Method = 'Post'; Path = '/api/v1/attendance/batch'; Body = $invalidBatch; Admin = 400; Lead = 403; Executive = 403 },
     @{ Name = 'approve attendance batch'; Method = 'Post'; Path = '/api/v1/attendance/approve-batch'; Body = $invalidApprovalBatch; Admin = 404; Lead = 404; Executive = 403 },
     @{ Name = 'assign application'; Method = 'Post'; Path = "/api/v1/applications/$missingId/assign"; Body = $assignment; Admin = 404; Lead = 404; Executive = 403 },
     @{ Name = 'update client'; Method = 'Patch'; Path = "/api/v1/clients/$missingId"; Body = '{}'; Admin = 404; Lead = 404; Executive = 403 },
