@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Firefox and WebKit live smoke
+
+- Firefox and WebKit both opened the live internal app and authenticated Admin successfully.
+- Both engines rendered the dashboard main landmark at 1280px with no horizontal overflow and zero console errors or warnings.
+
 ## 2026-12-29 — hosted endpoint preflight recheck
 
 - `api.theclosinggap.net/health`, `careers.theclosinggap.net/` and `truhyre.theclosinggap.net/` all resolved successfully and returned HTTP 200 over HTTPS.
