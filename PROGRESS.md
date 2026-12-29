@@ -3,8 +3,8 @@
 ## 2026-12-30 — Hosted alias and platform-status recheck
 
 - Hosted continuity preflight passed: internal and Careers shells returned 200, protected Oracle candidate search returned 401, Oracle health/readiness remained reachable, and retired Vercel API boundaries returned 410.
-- The live internal alias remains on `abf9269`; newer source and documentation commits are not claimed live because Vercel reports the free-plan build-rate limit.
-- No retry loop, paid upgrade or production mutation was made.
+- The live internal alias now serves `c318e43`; `infra/verify-live-bundle.ps1` confirms release-marker parity and content-hash parity. The later documentation-only commit is not separately claimed as a runtime release.
+- The Vercel free-plan build-rate limit cleared without a paid upgrade or production mutation.
 
 ## 2026-12-30 — Structured QA repository and hosted route audit
 
@@ -27,7 +27,7 @@
 
 ## 2026-12-30 — Current hosted release evidence
 
-- Internal Vercel release `abf9269` remains live and verified; later source-only commits are not claimed live because of the documented Vercel rate limit.
+- Internal Vercel release `c318e43` is live and verified; the latest source/runtime bundle is promoted and hosted continuity passes.
 - Republished the Hostinger Careers portal from the same release archive; Hostinger extracted 38 files into `/public_html/careers`.
 - Verified `https://careers.theclosinggap.net/` returns HTTP 200 and serves `assets/index-Cs5ZToVq.js` byte-for-byte equal to the local build (53,865 bytes; matching SHA-256). The served bundle contains the `careers-heading` landmark.
 
