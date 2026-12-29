@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Promoted the modal accessibility fix to the Vercel production alias; hosted Chrome smoke passed with zero console/page errors. Exact generated-entry parity remains pending because a forced clean rebuild was refused by Vercel’s free-plan daily deployment limit.
 - Improved the shared modal accessibility lifecycle by restoring focus to the opening control after close; focused and full frontend regression suites pass.
 - Verified the Admin credential update with a fresh live login and re-ran the hosted release checks: 35 Oracle API contract checks, 11 internal routes, 3 mobile routes, 2 role guards and Careers passed with zero browser console/page errors.
 - Extended hosted browser QA to Firefox and WebKit; both passed 11 internal routes, 3 mobile routes, 2 role guards and Careers with zero console/page errors.

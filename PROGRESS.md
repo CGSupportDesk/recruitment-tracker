@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-29 — Promoted modal accessibility fix to Vercel
+
+- Manual production deployment `dpl_CNUXDuLztqR3PoWVf5ehyL5utaAr` reached `READY` and was aliased to `truhyre.theclosinggap.net`.
+- Hosted Chrome smoke passed 11 internal routes, 3 mobile routes, 2 role guards and Careers with zero console/page errors; Admin login remained valid.
+- The runtime modal chunk is byte-for-byte identical to the tested local chunk. The strict entry-bundle verifier still reports a generated-entry/lazy-chunk mismatch, so exact artifact parity is not claimed.
+- One forced clean rebuild was refused by Vercel’s free-plan daily deployment limit; no further retry or billing change was made. Recheck after the quota resets.
+
 ## 2026-12-29 — Restored focus after shared modal close
 
 - Updated the shared modal to return keyboard focus to the control that opened it, while retaining Escape-to-close and Tab trapping.
