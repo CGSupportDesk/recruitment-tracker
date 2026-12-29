@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-29 — Admin credential verification and hosted regression
+
+- Confirmed the requested Admin credential change through a fresh live login; the returned profile is `admin` with the Admin role.
+- Re-ran the live Oracle API contract verifier: 35 checks passed across health/readiness and all three staff roles.
+- Re-ran the hosted Chrome UI verifier: 11 internal routes, 3 mobile routes, 2 role guards and public Careers passed with zero console/page errors.
+- Local regression gates remain green: frontend 32 files / 220 tests and backend 324 tests; no production data was mutated.
+
 ## 2026-12-29 — Cross-browser hosted smoke
 
 - Firefox and WebKit both passed the live UI verifier: 11 Admin routes, 3 mobile routes, 2 role guards and Careers loaded with zero console errors and zero page errors.

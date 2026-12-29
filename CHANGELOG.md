@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Verified the Admin credential update with a fresh live login and re-ran the hosted release checks: 35 Oracle API contract checks, 11 internal routes, 3 mobile routes, 2 role guards and Careers passed with zero browser console/page errors.
 - Extended hosted browser QA to Firefox and WebKit; both passed 11 internal routes, 3 mobile routes, 2 role guards and Careers with zero console/page errors.
 - Re-ran hosted Chrome smoke: 11 internal routes, 3 mobile routes, 2 role guards and Careers loaded with zero console/page errors.
 - Re-ran the consolidated release gate: frontend 220 tests, backend 324 tests, lint, production build, brand/secret scans and all backup/restore safety tests passed.
