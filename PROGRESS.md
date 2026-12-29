@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — assignment endpoint regression coverage
+
+- Added an integration-style backend regression for the HR Lead automatic assignment endpoint, verifying that a present, least-loaded HR Executive is persisted as the assignee and the application moves from `New` to `Assigned`.
+- Targeted API suite passed (`158 passed`); complete backend suite passed (`308 passed`, one existing pytest-asyncio deprecation warning).
+
 ## 2026-12-29 — live staff authentication regression
 
 - Verified live Oracle login for all four staff accounts with the current admin-managed password set: `admin` returned Admin, `kris` returned HR Executive, and `sach`/`sarath` returned HR Lead.

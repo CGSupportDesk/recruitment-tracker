@@ -2470,6 +2470,79 @@ def test_auto_assignment_chooses_present_executive_with_lowest_active_load():
     assert selected.id == available_id
 
 
+def test_application_auto_assignment_updates_assignee_and_status(monkeypatch):
+    from backend.app.main import assign_application
+    from backend.app.models import Application, Candidate, Role, StaffAttendance, StaffUser
+    from backend.app.schemas import ApplicationAssignment
+
+    application_id = UUID('00000000-0000-0000-0000-000000000072')
+    candidate_id = UUID('00000000-0000-0000-0000-000000000073')
+    role_id = UUID('00000000-0000-0000-0000-000000000074')
+    executive_id = UUID('00000000-0000-0000-0000-000000000075')
+    application = Application(id=application_id, candidate_id=candidate_id, role_id=role_id, status='New')
+    candidate = Candidate(id=candidate_id, full_name='Candidate', resume_fingerprint='6' * 64)
+    candidate.resumes = []
+    role = Role(id=role_id, title='Recruiter')
+    executive = StaffUser(id=executive_id, username='available.exec', full_name='Available Executive', password_hash='hash', role='hr_executive')
+    today = datetime.now(timezone.utc).date()
+
+    class ScalarResult:
+        def __init__(self, items):
+            self.items = items
+
+        def scalars(self):
+            return self
+
+        def all(self):
+            return self.items
+
+    class RowResult:
+        def all(self):
+            return []
+
+    class FakeSession:
+        def __init__(self):
+            self.execute_calls = 0
+
+        async def get(self, model, entity_id):
+            return {
+                Application: application,
+                Candidate: candidate,
+                Role: role,
+            }.get(model)
+
+        async def execute(self, _statement):
+            self.execute_calls += 1
+            if self.execute_calls == 1:
+                return ScalarResult([executive])
+            if self.execute_calls == 2:
+                return ScalarResult([StaffAttendance(user_id=executive_id, attendance_date=today, status='Present')])
+            return RowResult()
+
+        async def commit(self):
+            return None
+
+        async def refresh(self, _item):
+            return None
+
+    async def no_event(*_args, **_kwargs):
+        return None
+
+    monkeypatch.setattr('backend.app.main.record_candidate_event', no_event)
+    monkeypatch.setattr('backend.app.main.write_audit', no_event)
+
+    result = asyncio.run(assign_application(
+        application_id,
+        ApplicationAssignment(auto_assign=True),
+        {'id': '00000000-0000-0000-0000-000000000001', 'role': 'hr_lead'},
+        FakeSession(),
+    ))
+
+    assert application.assigned_to == executive_id
+    assert application.status == 'Assigned'
+    assert result['application']['assigned_name'] == 'Available Executive'
+
+
 def test_executive_task_update_rejects_out_of_scope_linked_context(monkeypatch):
     from fastapi import HTTPException
     from backend.app.main import update_task
