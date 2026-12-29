@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Oracle storage and service recheck
+
+- Read-only SSH verification confirms the Oracle VM still has only the 46.6 GB boot disk: 30 GB root, 15 GB `/var/oled`, and no attached private resume volume.
+- Root storage currently has approximately 7.8 GB free; the API, worker, Caddy and backup timer are all active.
+- No OCI CLI/configuration or exposed Oracle Console session is available locally, so no volume mutation was attempted.
+
 ## 2026-12-29 — Latest production promotion and live authorization gate
 
 - Git-connected Vercel deployment `recruitment-tracker-jbrzj60yz-cgs-upport-desk-s-projects.vercel.app` is Ready and Production Current.
