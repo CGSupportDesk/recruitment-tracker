@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 2026-12-29 — Firefox and WebKit hosted smoke
+
+- Firefox and WebKit each passed 11 internal routes, 3 mobile routes, 2 role guards and public Careers with zero console errors or page errors.
+
 ## 2026-12-29 — Strengthened Careers retry-state regression
 
 - Careers submission failure coverage now verifies candidate identity fields and the selected resume remain intact after a duplicate/application error, allowing retry without re-entry.

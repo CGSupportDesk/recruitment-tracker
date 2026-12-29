@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Extended the current hosted UI smoke across Firefox and WebKit; both browsers passed all internal, mobile, role-guard and Careers checks with zero console/page errors.
 - Strengthened the Careers failure-state regression to verify submitted candidate details and the selected resume remain available for retry after an application error.
 - Re-ran hosted continuity: all three DNS targets, Vercel/Hostinger shells, legacy 410 boundaries, Oracle readiness, protected search, 27 public roles and both CORS preflights passed.
 - Added Smart Resume upload failure coverage so rejected uploads preserve the loaded results and expose a retryable error; full frontend QA now passes 33 files / 226 tests, lint and build pass.
