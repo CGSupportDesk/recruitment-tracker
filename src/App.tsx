@@ -75,11 +75,27 @@ export default function App() {
     setRetrying(true);
     setStartupError(false);
     setBooting(true);
+    const storedToken = getStoredToken();
+    // The hosted Oracle origin is fixed at build time. Do not make an
+    // unauthenticated visitor wait for a readiness round-trip before showing
+    // the login form; readiness still refreshes configuration in the
+    // background, while authentication reports any real API outage.
+    if (usesOracleApi && !storedToken) {
+      setIsConfigured(true);
+      setProvider('oracle');
+      setBooting(false);
+      setRetrying(false);
+      void checkApiHealth().then((health) => {
+        setIsConfigured(health.configured);
+        setProvider(health.provider);
+      }).catch(() => undefined);
+      return;
+    }
     try {
       const health = await checkApiHealth();
         setIsConfigured(health.configured);
         setProvider(health.provider);
-        if (health.configured && getStoredToken()) {
+        if (health.configured && storedToken) {
           const { profile: currentProfile } = await getCurrentProfile();
           setProfile(currentProfile);
           setIsAuthenticated(true);

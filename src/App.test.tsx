@@ -112,6 +112,17 @@ describe('App route authorization', () => {
     expect(screen.queryByText('truhyre is temporarily unavailable')).not.toBeInTheDocument();
   });
 
+  it('renders the Oracle login without waiting for readiness', async () => {
+    api.getStoredToken.mockReturnValue(undefined);
+    api.checkApiHealth.mockReturnValue(new Promise(() => undefined));
+    recruitment.useRecruitmentData.mockReturnValue({ clients: [], roles: [], candidates: [], loading: false, error: null, actions: {} });
+
+    render(<MemoryRouter initialEntries={['/']}><App /></MemoryRouter>);
+
+    expect(await screen.findByRole('button', { name: 'Sign in' })).toBeInTheDocument();
+    expect(screen.queryByText('Loading truhyre')).not.toBeInTheDocument();
+  });
+
   it('keeps a data error recoverable with a scoped retry action', async () => {
     api.getStoredToken.mockReturnValue('session-token');
     api.checkApiHealth.mockResolvedValue({ configured: true, provider: 'oracle' });
