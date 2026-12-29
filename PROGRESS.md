@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Added Admin password failure retry regression
+
+- Added a Settings regression proving that a failed Admin-managed password update shows the API error and preserves the entered password for retry.
+- Focused Settings QA passes 12/12; full frontend QA passes 33 files / 225 tests, ESLint passes and the production build succeeds.
+
 ## 2026-12-29 — Current full regression and live role recheck
 
 - Frontend regression passes 33 files / 224 tests; backend regression passes 324 tests with one existing `pytest-asyncio` deprecation warning.

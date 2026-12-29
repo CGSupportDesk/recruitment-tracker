@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added Admin password-update failure coverage so the error is visible and the entered value remains available for retry; full frontend QA now passes 33 files / 225 tests, lint and build pass.
 - Re-ran the full regression and live authorization gates: frontend 224 tests, backend 324 tests, lint, production build, 35 Oracle API contract checks, role isolation and mutation boundaries all passed; no production data was changed.
 - Re-ran the hardened hosted UI smoke in Firefox and WebKit; both passed all internal, mobile, role-guard and Careers checks with zero console/page errors.
 - Rechecked Oracle operations and backup recovery evidence: all services are active, the latest database/resume backup passed checksums and readability, and freshness is within the 36-hour limit.

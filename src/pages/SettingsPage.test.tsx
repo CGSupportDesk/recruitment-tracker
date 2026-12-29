@@ -65,6 +65,21 @@ describe('SettingsPage admin controls', () => {
     expect(await screen.findByText('Password updated for recruiter.')).toBeInTheDocument();
   });
 
+  it('keeps the entered password available when the password update fails', async () => {
+    mocks.fetchUsers.mockResolvedValue({ users });
+    mocks.fetchRetentionAudit.mockResolvedValue({ retention_days: 730, cutoff_at: '2024-10-01T00:00:00Z', candidate_count: 12, stale_candidate_count: 0, resume_bytes: 5242880, action: 'review_only', deletion_enabled: false });
+    mocks.updateUserPassword.mockRejectedValue(new Error('Password update failed.'));
+    render(<SettingsPage profile={admin} onLogout={vi.fn()} />);
+
+    expect(await screen.findByText('Recruiter User')).toBeInTheDocument();
+    const password = screen.getByLabelText('New password for Recruiter User');
+    fireEvent.change(password, { target: { value: 'retry-password' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save password for Recruiter User' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Password update failed.');
+    expect(screen.getByLabelText('New password for Recruiter User')).toHaveValue('retry-password');
+  });
+
   it('renders the bounded stale-candidate review list for admins', async () => {
     mocks.fetchUsers.mockResolvedValue({ users });
     mocks.fetchRetentionAudit.mockResolvedValue({
