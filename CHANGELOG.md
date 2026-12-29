@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran hosted continuity on the current domains: internal and Careers shells returned 200, retired legacy paths returned 410, protected Oracle search returned 401, Oracle health/readiness and 27 public roles returned 200, and both approved CORS origins passed.
 - Reconciled the remote release gate: GitHub now reports `main` at `5223671`, with both `truhyre-ci` and `truhyre-hosted-smoke` completed successfully for that exact commit.
 - GitHub Actions verified commit `18d6c31`: both `truhyre-ci` and `truhyre-hosted-smoke` completed successfully, including the new mock-OCI backup safety regression.
 - Added `infra/test-upload-backup-oci.sh`, a mock-OCI safety regression proving the optional off-host uploader rejects public buckets, projected usage over 20 GiB and missing confirmation, while allowing only the explicitly confirmed mocked upload; CI now runs it without contacting OCI.

@@ -3039,3 +3039,7 @@ Last verified in this session:
 - Wired the test into `.github/workflows/ci.yml`; shell syntax and the existing resume-volume migration safety test also pass.
 - GitHub Actions for `18d6c31` passed: `truhyre-ci` and `truhyre-hosted-smoke` both completed successfully.
 - GitHub remote branch and Actions reconciled: `main` is `5223671`, and both workflows are green for that exact commit.
+
+## 2026-12-29 — Hosted continuity recheck
+
+- Current DNS, internal/Careers shells, legacy API retirement, protected Oracle route, Oracle readiness, 27 public roles and both CORS preflights passed.
