@@ -13,6 +13,7 @@
     "check:landmarks": "node scripts/check-main-landmarks.mjs",
     "check:docs": "node scripts/check-project-docs.mjs",
     "check:secrets": "node scripts/check-tracked-secrets.mjs",
+    "check:release": "node scripts/check-release.mjs",
     "test:backend": "python -m pytest -q backend/tests",
     "test": "vitest run --environment jsdom --testTimeout=15000"
   },

@@ -1,5 +1,7 @@
 # QA Master Plan
 
+The complete local release gate is available as `npm run check:release`. It runs the existing brand, landmark, documentation, secret, frontend, lint, build, bundle, Python compilation, pinned-requirements dependency-audit, backend and infrastructure-safety checks in a fixed fail-fast order. Set `TRUHYRE_FULL_PY_AUDIT=1` to opt into the full Python dependency resolver; CI runs that full audit independently. Hosted checks requiring credentials or live cloud state remain separate and are never silently substituted by this local command.
+
 QA follows risk-based coverage rather than artificial duplication. Critical paths are authentication, role isolation, candidate/resume access, attendance approvals, submissions, user management and public applications. Tests must use synthetic or isolated data and never mutate production data during security or load testing.
 
 ## Status vocabulary
