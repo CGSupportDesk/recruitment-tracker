@@ -168,6 +168,7 @@
 - Latest deployment evidence (25 Dec 2026): the guarded systemd rollout fast-forwarded Oracle to `c9bd953`; migrations were already current, both services restarted successfully, public `/api/health` returned `provider: oracle`, and the hosted continuity preflight passed with Oracle readiness enabled.
 - Current recheck (29 Dec 2026): SSH access is responsive, `truhyre-api` and `truhyre-worker` are active, `/ready` reports database, migrations, Redis and resume storage `ok`, and the guarded rate-limit rollout completed successfully. Earlier guest-freeze and `Stopping` entries above are historical recovery notes.
 - Capacity safeguard (29 Dec 2026): `REQUIRE_RESUME_STORAGE_READY=true` and `MIN_RESUME_FREE_BYTES=2147483648` are now active on the Oracle service environment. This is a safety floor only; it does not resolve the separate 50 GB private-volume requirement.
+- Fresh runtime capacity recheck (29 December 2026): `truhyre-api`, `truhyre-worker`, `truhyre-caddy` and `truhyre-backup.timer` are all active. The root volume is 30 GB with 7.8 GB free, private resumes use 1.5 GB and local backups use 11 GB; no cleanup or data movement was performed.
 
 ### B-004 — Oracle identity migration is complete
 

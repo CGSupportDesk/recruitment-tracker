@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Oracle runtime capacity recheck
+
+- API, worker, Caddy and backup timer are active on Oracle.
+- The current 30 GB root volume has 7.8 GB free; private resumes use 1.5 GB and local backup artifacts use 11 GB. The 50 GB+ private-volume requirement remains open, and no candidate data was deleted or moved.
+
 ## 2026-12-29 — Oracle backup freshness recheck
 
 - The Oracle backup timer is enabled and active.
