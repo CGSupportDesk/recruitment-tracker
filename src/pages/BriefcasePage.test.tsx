@@ -104,6 +104,78 @@ describe("BriefcasePage", () => {
     expect(screen.getByRole("button", { name: "Make task" })).toBeEnabled();
   });
 
+  it("saves a linked candidate note to the communication timeline", async () => {
+    api.createOracleCommunication.mockResolvedValue({ id: "communication-1" });
+    render(
+      <BriefcasePage
+        profile={profile}
+        clients={[]}
+        candidates={[{
+          id: "application-1",
+          candidate_entity_id: "candidate-1",
+          role_id: "role-1",
+          candidate_name: "Candidate One",
+          date_shared: "2026-10-01",
+          status: "New",
+          remarks: null,
+          created_at: "2026-10-01",
+          updated_at: "2026-10-01",
+        }]}
+      />,
+    );
+
+    fireEvent.change(screen.getByRole("textbox", { name: "Briefcase note" }), {
+      target: { value: "Candidate confirmed availability." },
+    });
+    fireEvent.change(screen.getByRole("combobox", { name: "Link candidate" }), {
+      target: { value: "candidate-1" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Save to timeline" }));
+
+    await waitFor(() =>
+      expect(api.createOracleCommunication).toHaveBeenCalledWith({
+        candidate_id: "candidate-1",
+        client_id: null,
+        channel: "note",
+        direction: "internal",
+        summary: "Quick note\nCandidate confirmed availability.",
+      }),
+    );
+    expect(await screen.findByText("Saved to the linked communication timeline.")).toBeInTheDocument();
+  });
+
+  it("keeps the note draft when the communication timeline rejects a save", async () => {
+    api.createOracleCommunication.mockRejectedValue(new Error("Timeline service unavailable"));
+    render(
+      <BriefcasePage
+        profile={profile}
+        clients={[]}
+        candidates={[{
+          id: "application-1",
+          candidate_entity_id: "candidate-1",
+          role_id: "role-1",
+          candidate_name: "Candidate One",
+          date_shared: "2026-10-01",
+          status: "New",
+          remarks: null,
+          created_at: "2026-10-01",
+          updated_at: "2026-10-01",
+        }]}
+      />,
+    );
+
+    fireEvent.change(screen.getByRole("textbox", { name: "Briefcase note" }), {
+      target: { value: "Keep this draft for retry." },
+    });
+    fireEvent.change(screen.getByRole("combobox", { name: "Link candidate" }), {
+      target: { value: "candidate-1" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Save to timeline" }));
+
+    expect(await screen.findByText("Timeline service unavailable")).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Briefcase note" })).toHaveValue("Keep this draft for retry.");
+  });
+
   it("clears the complete candidate profile instead of only the name", () => {
     render(<BriefcasePage profile={profile} clients={[]} candidates={[]} />);
     fireEvent.click(

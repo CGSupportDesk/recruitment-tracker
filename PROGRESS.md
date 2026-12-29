@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Work Hub timeline mutation coverage
+
+- Added regression coverage for saving a candidate-linked Work Hub note to the communication timeline, including the exact candidate link payload.
+- Added recovery coverage that preserves the note draft when the timeline API rejects the save.
+- Focused Briefcase coverage passes 9/9; full frontend coverage now passes 32 files / 214 tests, ESLint, TypeScript and the production build pass.
+
 ## 2026-12-29 — Work Hub task mutation coverage
 
 - Added frontend regression coverage for creating a follow-up task from an integrated Work Hub note and for recovering cleanly when task creation fails.
