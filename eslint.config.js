@@ -5,7 +5,9 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import tseslint from 'typescript-eslint';
 
 export default [
-  { ignores: ['dist'] },
+  // `tsc -b` emits the tracked JavaScript Vite config beside its TypeScript
+  // source. Lint the source of truth, not compiler-generated helper variables.
+  { ignores: ['dist', 'vite.config.js'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
