@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Admin credential recheck
+
+- Re-applied the requested Admin password through the protected Oracle user-management endpoint; no password value was written to source, documentation or logs.
+- Verified the live Oracle login before and after the update, and confirmed the returned profile is the `admin` account with the Admin role.
+- Frontend regression suite remains green at 32 files / 210 tests; backend suite remains green at 323 tests with one existing pytest-asyncio deprecation warning.
+
 ## 2026-12-29 — Role-filter frontend promotion and rendered QA
 
 - Git-connected Vercel deployment `dpl_99qyvLuVYzAcYnY34c8i7MgtKCTK` reached Ready/Production Current for commit `c4597a2`; exact local/live main-bundle parity passed.
