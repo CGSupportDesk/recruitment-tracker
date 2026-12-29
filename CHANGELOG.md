@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added a current Edge run to the hosted browser matrix; all internal, mobile, role-guard and Careers checks passed with zero console/page errors.
 - Extended the current hosted UI smoke across Firefox and WebKit; both browsers passed all internal, mobile, role-guard and Careers checks with zero console/page errors.
 - Strengthened the Careers failure-state regression to verify submitted candidate details and the selected resume remain available for retry after an application error.
 - Re-ran hosted continuity: all three DNS targets, Vercel/Hostinger shells, legacy 410 boundaries, Oracle readiness, protected search, 27 public roles and both CORS preflights passed.
