@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Resume search latency recheck
+
+- The read-only default Resume Database benchmark completed 20/20 authenticated requests at concurrency 4 with HTTP 200 throughout: minimum 224.4 ms, median 241.3 ms and p95 267.2 ms.
+- The sample is below the 500 ms target, while the documented higher-concurrency cold-start variance remains open and no production tuning or data was changed.
+
 ## 2026-12-29 — Dashboard chart label recheck
 
 - Audited all Dashboard Recharts surfaces: monthly activity, candidate status, role status and role aging each expose numeric labels or a visible numeric summary, with explicit empty states when no data exists.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Rechecked the default Smart Resume search with a read-only 20-request burst: all requests returned HTTP 200 with a 267.2 ms p95 at concurrency 4; higher-concurrency cold-start variance remains documented.
 - Rechecked all Dashboard charts for visible labels and numeric context; the chart regression passed 1/1 with empty-state handling intact.
 - Revalidated the embedded communication workflow: the retired standalone route redirects correctly and candidate/client note integration passed 24 focused tests.
 - Rechecked the Python dependency audit with the repository requirements and a bounded timeout; the local tool remained silent/hung, so no clean Python-audit result is claimed and no dependencies were changed.
