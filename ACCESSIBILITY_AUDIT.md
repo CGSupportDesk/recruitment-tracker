@@ -9,7 +9,7 @@ The live Lighthouse baseline identified and the source fixed a missing login `<m
 ## Live reduced-motion spot check — 2026-12-30
 
 - Public internal login shell in Playwright: `prefers-reduced-motion: reduce` matched, computed button transition/animation durations were `1e-05s`, one `main` landmark remained present, and no horizontal overflow was detected.
-- This is a public-shell spot check only; the full authenticated route matrix remains open. Browser zoom could not be changed by the headless Ctrl+Plus shortcut, so 200% zoom remains **NOT EXECUTED**.
+- Chromium page-scale spot check at `scale: 2` retained one `main` landmark, all three login controls and no horizontal overflow. This is a public-shell spot check only; the full authenticated route matrix remains open, so 200% zoom is still **NOT EXECUTED** as a complete release case.
 
 ## Live axe evidence — 2026-12-29
 
