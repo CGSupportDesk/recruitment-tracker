@@ -3037,3 +3037,4 @@ Last verified in this session:
 
 - Added and ran `infra/test-upload-backup-oci.sh`; the mock-OCI test passed public-bucket, 20GiB ceiling, confirmation-gate and successful three-object upload scenarios without contacting OCI.
 - Wired the test into `.github/workflows/ci.yml`; shell syntax and the existing resume-volume migration safety test also pass.
+- GitHub Actions for `18d6c31` passed: `truhyre-ci` and `truhyre-hosted-smoke` both completed successfully.
