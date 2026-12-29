@@ -3032,3 +3032,8 @@ Last verified in this session:
 - Focused assigned-record code audit found no new HR Executive scope bypass across candidate, application, role, client, submission, placement, task or communication-note handlers.
 - The read-only Oracle API contract verifier passed all 35 checks across health/readiness and the three live roles.
 - Presence workflow audit confirmed the five-minute inactivity rule, platform-minute accounting and Admin-only status controls; existing unit/live authorization coverage remains green.
+
+## 2026-12-29 — Off-host backup safety regression
+
+- Added and ran `infra/test-upload-backup-oci.sh`; the mock-OCI test passed public-bucket, 20GiB ceiling, confirmation-gate and successful three-object upload scenarios without contacting OCI.
+- Wired the test into `.github/workflows/ci.yml`; shell syntax and the existing resume-volume migration safety test also pass.
