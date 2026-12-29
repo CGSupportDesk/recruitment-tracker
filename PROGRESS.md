@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — dependency security recheck
+
+- JavaScript production dependencies: `npm audit --omit=dev --audit-level=high` found 0 vulnerabilities.
+- Python backend requirements: `pip-audit` found no known vulnerabilities.
+
 ## 2026-12-29 — Oracle backup freshness recheck
 
 - The live backup verifier passed: PostgreSQL `database.dump` and private `resumes.tar.gz` both validated, the backup timer is active, and the latest archive is within the 36-hour freshness limit.
