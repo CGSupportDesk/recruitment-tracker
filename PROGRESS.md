@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Stabilized frontend regression timing
+
+- The default frontend test command now uses a 15-second per-test timeout so UI suites remain deterministic on slower CI/workstation runs instead of failing at the previous 5-second threshold under parallel jsdom load.
+- Verified the full frontend suite after the change: 32 test files / 220 tests passed; ESLint and the production Vite build also passed.
+
 ## 2026-12-29 — Live authorization and search benchmark recheck
 
 - The read-only role mutation boundary verifier passed 36/36 assertions across Admin, HR Lead and HR Executive.
