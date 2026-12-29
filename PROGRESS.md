@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — mobile device smoke
+
+- Emulated mobile QA at 360px opened and authenticated the live internal app successfully.
+- Dashboard, Attendance and Settings rendered a main landmark with `scrollWidth` equal to the viewport on each route.
+- Attendance exposed its year/month controls; Settings exposed the password controls; no console errors were reported (only expected informational/warning messages).
+
 ## 2026-12-29 — Firefox and WebKit live smoke
 
 - Firefox and WebKit both opened the live internal app and authenticated Admin successfully.
