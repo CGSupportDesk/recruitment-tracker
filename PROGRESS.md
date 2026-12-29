@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 2026-12-29 — Dashboard chart-label regression
+
+- Dashboard chart coverage passes 1/1; monthly labels remain chronological, numeric totals are visible, and status/aging charts expose data labels and summary values using the shared brand palette.
+
 ## 2026-12-29 — Live retention and storage audit
 
 - Admin-only retention audit returned 5,591 candidates, zero stale candidates and approximately 1.53 GB of resume files.

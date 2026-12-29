@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran Dashboard chart QA: monthly chronology, numeric summaries and labeled status/aging charts passed with shared brand colors.
 - Rechecked the live Admin retention audit: 5,591 candidates, zero stale candidates, approximately 1.53GB of resumes and 7.78GB free; deletion remains disabled and review-only.
 - Re-ran the release static gate: lint, production build, npm audit, pip-audit and the tracked-secret scan all passed.
 - Re-ran login throttling coverage: backend rate-limit tests passed 8/8 and Login UI tests passed 3/3, including retry guidance and successful-login counter clearing.
