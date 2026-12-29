@@ -10,6 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { AdminPresencePanel } from "../components/AdminPresencePanel";
+import { ConfirmDialog } from "../components/ConfirmDialog";
 import {
   createUser,
   deleteUser,
@@ -72,6 +73,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
   const [retentionAudit, setRetentionAudit] = useState<RetentionAudit | null>(
     null,
   );
+  const [pendingDelete, setPendingDelete] = useState<ManagedUser | null>(null);
 
   useEffect(() => {
     if (profile?.role !== "admin") return;
@@ -150,16 +152,16 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
     }
   }
 
-  async function removeUser(user: ManagedUser) {
-    if (!window.confirm(`Delete user ${user.username}? This cannot be undone.`))
-      return;
-    setBusyUserId(user.id);
+  async function removeUser() {
+    if (!pendingDelete) return;
+    setBusyUserId(pendingDelete.id);
     setError(null);
     setMessage(null);
     try {
-      await deleteUser(user.id);
-      setUsers((current) => current.filter((item) => item.id !== user.id));
-      setMessage(`User ${user.username} deleted.`);
+      await deleteUser(pendingDelete.id);
+      setUsers((current) => current.filter((item) => item.id !== pendingDelete.id));
+      setMessage(`User ${pendingDelete.username} deleted.`);
+      setPendingDelete(null);
     } catch (reason) {
       setError(
         reason instanceof Error ? reason.message : "Unable to delete user.",
@@ -527,7 +529,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                                   busyUserId === user.id ||
                                   user.id === profile?.id
                                 }
-                                onClick={() => void removeUser(user)}
+                                onClick={() => setPendingDelete(user)}
                                 title={
                                   user.id === profile?.id
                                     ? "You cannot delete your current account"
@@ -654,6 +656,14 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
         </section>
       )}
       {profile?.role === "admin" && <AdminPresencePanel />}
+      <ConfirmDialog
+        open={Boolean(pendingDelete)}
+        title="Delete user?"
+        message={pendingDelete ? `Delete user ${pendingDelete.username}? This cannot be undone.` : ""}
+        busy={Boolean(pendingDelete && busyUserId === pendingDelete.id)}
+        onClose={() => setPendingDelete(null)}
+        onConfirm={() => void removeUser()}
+      />
       <section className="glass-panel min-w-0 p-6">
         <h2 className="font-semibold">Deployment</h2>
         <div className="mt-4 space-y-4 text-sm leading-6 text-slate-600">

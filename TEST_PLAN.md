@@ -2,7 +2,7 @@
 
 ## Current release verification — 29 December 2026 (latest recheck)
 
-- Frontend regression: 33 test files / 229 tests passed, including Roles workflow coverage, candidate mutation failure handling, role-specific navigation, shared status/aging badge behavior, Work Hub task/timeline mutation coverage, HR Lead team-task creation, placement lifecycle failure handling and client-response failure handling. The repository test command uses a 15-second Vitest per-test timeout to avoid false failures from parallel jsdom startup on slower runners.
+- Frontend regression: 34 test files / 231 tests passed, including Roles workflow coverage, candidate mutation failure handling, role-specific navigation, shared status/aging badge behavior, Work Hub task/timeline mutation coverage, HR Lead team-task creation, placement lifecycle failure handling, client-response failure handling and accessible destructive-confirmation dialog coverage. The repository test command uses a 15-second Vitest per-test timeout to avoid false failures from parallel jsdom startup on slower runners.
 - Consolidated local release gate also passed: backend 325 tests, ESLint, TypeScript/Vite production build, brand consistency, tracked-secret scan, shell syntax validation and backup/restore safety regressions.
 - Backend regression: 325 tests passed with one existing `pytest-asyncio` deprecation warning.
 - ESLint, TypeScript/Vite production build, brand consistency and tracked-secret scans passed.
@@ -142,7 +142,7 @@ Use `infra/verify-live-bundle.ps1` after `npm run build` to compare the local pr
 
 ## Current checks
 
-- Current regression baseline: 325 backend tests and 229 frontend tests pass. The shared brand guard, ESLint, TypeScript/Vite production build, tracked-secret scan and hosted Oracle continuity preflight also pass.
+- Current regression baseline: 325 backend tests and 231 frontend tests pass across 34 frontend files. The shared brand guard, ESLint, TypeScript/Vite production build, tracked-secret scan and hosted Oracle continuity preflight also pass.
 - Current authenticated route QA: all 11 verified internal Admin routes pass at desktop and 390×844 mobile widths with no horizontal overflow, API-unavailable state or console/page errors. Firefox and WebKit route smoke also pass; remaining cross-browser work is the broader keyboard/accessibility matrix.
 
 - Latest live browser sweep: Admin login, dashboard KPI/chart labels, Smart Resume Database records, protected PDF preview dialog, Clients table/detail route and 390×844 responsive layout all passed in Chromium. The mobile navigation is intentionally horizontally scrollable to retain access to every module.

@@ -166,13 +166,12 @@ describe('SettingsPage admin controls', () => {
     mocks.fetchUsers.mockResolvedValue({ users });
     mocks.fetchRetentionAudit.mockResolvedValue({ retention_days: 730, cutoff_at: '2024-10-01T00:00:00Z', candidate_count: 12, stale_candidate_count: 0, resume_bytes: 5242880, action: 'review_only', deletion_enabled: false });
     mocks.deleteUser.mockRejectedValue(new Error('Cannot delete a user with attendance history.'));
-    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
     render(<SettingsPage profile={admin} onLogout={vi.fn()} />);
 
     expect(await screen.findByText('Recruiter User')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Delete Recruiter User' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Delete$/ }));
 
-    expect(confirm).toHaveBeenCalledWith('Delete user recruiter? This cannot be undone.');
     expect(await screen.findByRole('alert')).toHaveTextContent('Cannot delete a user with attendance history.');
     expect(screen.getByText('Recruiter User')).toBeInTheDocument();
   });

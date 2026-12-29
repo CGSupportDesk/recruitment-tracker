@@ -120,27 +120,25 @@ describe('RolesPage', () => {
 
   it('confirms role deletion and surfaces recoverable action errors', async () => {
     const actions = renderPage({ deleteRole: vi.fn().mockRejectedValue(new Error('Role has linked history')) });
-    vi.spyOn(window, 'confirm').mockReturnValue(true);
 
     fireEvent.click(screen.getByRole('button', { name: 'Delete Senior Recruiter' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Delete$/ }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Role has linked history');
     expect(actions.deleteRole).toHaveBeenCalledWith('role-1');
-    expect(window.confirm).toHaveBeenCalledWith('Delete Senior Recruiter?');
   });
 
   it('updates a shared candidate and preserves the row when deletion is rejected', async () => {
     const actions = renderPage({ deleteCandidate: vi.fn().mockRejectedValue(new Error('Candidate has linked history')) });
-    vi.spyOn(window, 'confirm').mockReturnValue(true);
 
     fireEvent.change(screen.getByLabelText('Update Candidate One status'), { target: { value: 'Selected' } });
     expect(actions.updateCandidate).toHaveBeenCalledWith('submission-1', { status: 'Selected' });
 
     fireEvent.click(screen.getByRole('button', { name: 'Delete Candidate One' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Delete$/ }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Candidate has linked history');
     expect(actions.deleteCandidate).toHaveBeenCalledWith('submission-1');
     expect(screen.getByDisplayValue('Candidate One')).toBeInTheDocument();
-    expect(window.confirm).toHaveBeenCalledWith('Delete Candidate One?');
   });
 });

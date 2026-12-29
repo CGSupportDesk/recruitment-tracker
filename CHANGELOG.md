@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Replaced native `window.confirm` deletion prompts in Clients, Roles and Admin Settings with the branded accessible `ConfirmDialog`, preserving the existing API calls and error recovery while adding focus-trap/busy-state regression coverage. Frontend now passes 34 files / 231 tests.
 - Re-ran the live Oracle authorization gate against the current release: 35/35 API contract checks, role isolation and mutation-boundary verification passed for Admin, HR Lead and HR Executive without production mutations.
 - Re-ran the hosted Chrome UI verifier: 11 internal routes, 3 mobile checks, 2 role guards and Careers passed with zero console/page errors.
 - Hardened CI with the initial-bundle budget gate and a conditional authenticated hosted-UI smoke step. GitHub CI and hosted-smoke both passed for `dae8ff7`.

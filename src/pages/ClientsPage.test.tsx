@@ -107,17 +107,17 @@ describe('ClientsPage', () => {
 
   it('confirms and delegates client deletion', async () => {
     const actions = renderPage();
-    vi.spyOn(window, 'confirm').mockReturnValue(true);
     fireEvent.click(screen.getByRole('button', { name: 'Delete Acme Hiring' }));
+    expect(screen.getByRole('dialog', { name: 'Delete client?' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /^Delete$/ }));
 
     await waitFor(() => expect(actions.deleteClient).toHaveBeenCalledWith('client-1'));
-    expect(window.confirm).toHaveBeenCalledWith('Delete Acme Hiring and its roles?');
   });
 
   it('shows a recoverable error when client deletion is rejected', async () => {
     renderPage({ deleteClient: vi.fn().mockRejectedValue(new Error('Client has linked recruitment history')) });
-    vi.spyOn(window, 'confirm').mockReturnValue(true);
     fireEvent.click(screen.getByRole('button', { name: 'Delete Acme Hiring' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Delete$/ }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Client has linked recruitment history');
   });

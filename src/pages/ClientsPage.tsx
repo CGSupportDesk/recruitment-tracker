@@ -3,6 +3,7 @@ import { BriefcaseBusiness, Edit3, Plus, Search, Trash2 } from 'lucide-react';
 import { Badge } from '../components/Badge';
 import { ClientForm, RoleForm } from '../components/Forms';
 import { Modal } from '../components/Modal';
+import { ConfirmDialog } from '../components/ConfirmDialog';
 import { CommunicationNotes } from '../components/CommunicationNotes';
 import { formatDate, statsForClient } from '../lib/domain';
 import type { CandidateSubmission, Client, Role } from '../types/recruitment';
@@ -26,6 +27,8 @@ export function ClientsPage({ clients, roles, candidates, actions }: ClientsPage
   const [clientModal, setClientModal] = useState<Client | null | 'new'>(null);
   const [roleModal, setRoleModal] = useState<Client | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<Client | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     setSelectedClient((current) => {
@@ -50,15 +53,18 @@ export function ClientsPage({ clients, roles, candidates, actions }: ClientsPage
   const activeClient = selectedClient && clients.find((client) => client.id === selectedClient.id);
   const clientRoles = activeClient ? roles.filter((role) => role.client_id === activeClient.id) : [];
 
-  async function deleteClient(client: Client) {
-    if (window.confirm(`Delete ${client.client_name} and its roles?`)) {
-      setActionError(null);
-      try {
-        await actions.deleteClient(client.id);
-        setSelectedClient(null);
-      } catch (reason) {
-        setActionError(reason instanceof Error ? reason.message : 'Unable to delete client.');
-      }
+  async function deleteClient() {
+    if (!pendingDelete) return;
+    setDeleting(true);
+    setActionError(null);
+    try {
+      await actions.deleteClient(pendingDelete.id);
+      setSelectedClient(null);
+      setPendingDelete(null);
+    } catch (reason) {
+      setActionError(reason instanceof Error ? reason.message : 'Unable to delete client.');
+    } finally {
+      setDeleting(false);
     }
   }
 
@@ -140,7 +146,7 @@ export function ClientsPage({ clients, roles, candidates, actions }: ClientsPage
                           className="rounded-md p-2 text-brand-600 hover:bg-brand-50"
                           onClick={(event) => {
                             event.stopPropagation();
-                            void deleteClient(client);
+                            setPendingDelete(client);
                           }}
                           aria-label={`Delete ${client.client_name}`}
                         >
@@ -225,6 +231,14 @@ export function ClientsPage({ clients, roles, candidates, actions }: ClientsPage
       <Modal title="Add Role" open={Boolean(roleModal)} onClose={() => setRoleModal(null)} width="lg">
         <RoleForm clients={clients} defaultClientId={roleModal?.id} onSubmit={actions.createRole} onDone={() => setRoleModal(null)} />
       </Modal>
+      <ConfirmDialog
+        open={Boolean(pendingDelete)}
+        title="Delete client?"
+        message={pendingDelete ? `Delete ${pendingDelete.client_name} and its roles? This cannot be undone.` : ''}
+        busy={deleting}
+        onClose={() => setPendingDelete(null)}
+        onConfirm={() => void deleteClient()}
+      />
     </div>
   );
 }

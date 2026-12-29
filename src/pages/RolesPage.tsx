@@ -3,6 +3,7 @@ import { Edit3, FileText, Plus, Search, Sparkles, Trash2, UserPlus } from 'lucid
 import { AgingBadge, Badge } from '../components/Badge';
 import { CandidateForm, RoleForm } from '../components/Forms';
 import { Modal } from '../components/Modal';
+import { ConfirmDialog } from '../components/ConfirmDialog';
 import { candidateStatuses, clientName, countsForRole, formatDate, roleAging, roleStatuses, toDateInputValue } from '../lib/domain';
 import type { CandidateStatus, CandidateSubmission, Client, Role, RoleStatus } from '../types/recruitment';
 import { fetchOracleRoleMatches, type OracleMatchExplanation } from '../lib/apiClient';
@@ -35,6 +36,8 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
   const [matchesBusy, setMatchesBusy] = useState(false);
   const [matchesError, setMatchesError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<{ kind: 'role' | 'candidate'; role?: Role; candidate?: CandidateSubmission } | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const applyRoleUpdate = useCallback(async (id: string, payload: RolePatch) => {
     setActionError(null);
@@ -87,26 +90,32 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
     }
   }
 
-  async function deleteRole(role: Role) {
-    if (window.confirm(`Delete ${role.job_title}?`)) {
-      setActionError(null);
-      try {
-        await actions.deleteRole(role.id);
-        setSelectedRoleId(null);
-      } catch (reason) {
-        setActionError(reason instanceof Error ? reason.message : 'Unable to delete role.');
-      }
+  async function deleteRole() {
+    if (!pendingDelete?.role) return;
+    setDeleting(true);
+    setActionError(null);
+    try {
+      await actions.deleteRole(pendingDelete.role.id);
+      setSelectedRoleId(null);
+      setPendingDelete(null);
+    } catch (reason) {
+      setActionError(reason instanceof Error ? reason.message : 'Unable to delete role.');
+    } finally {
+      setDeleting(false);
     }
   }
 
-  async function deleteCandidate(candidate: CandidateSubmission) {
-    if (window.confirm(`Delete ${candidate.candidate_name}?`)) {
-      setActionError(null);
-      try {
-        await actions.deleteCandidate(candidate.id);
-      } catch (reason) {
-        setActionError(reason instanceof Error ? reason.message : 'Unable to delete candidate.');
-      }
+  async function deleteCandidate() {
+    if (!pendingDelete?.candidate) return;
+    setDeleting(true);
+    setActionError(null);
+    try {
+      await actions.deleteCandidate(pendingDelete.candidate.id);
+      setPendingDelete(null);
+    } catch (reason) {
+      setActionError(reason instanceof Error ? reason.message : 'Unable to delete candidate.');
+    } finally {
+      setDeleting(false);
     }
   }
 
@@ -196,7 +205,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                           className="rounded-md p-2 text-brand-600 hover:bg-brand-50"
                           onClick={(event) => {
                             event.stopPropagation();
-                            void deleteRole(role);
+                            setPendingDelete({ kind: 'role', role });
                           }}
                           aria-label={`Delete ${role.job_title}`}
                         >
@@ -324,7 +333,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                           onChange={(event) => void applyCandidateUpdate(candidate.id, { date_shared: event.target.value })}
                         />
                       </div>
-                      <button type="button" className="rounded-md p-2 text-brand-600 hover:bg-brand-50" onClick={() => void deleteCandidate(candidate)} aria-label={`Delete ${candidate.candidate_name}`}>
+                      <button type="button" className="rounded-md p-2 text-brand-600 hover:bg-brand-50" onClick={() => setPendingDelete({ kind: 'candidate', candidate })} aria-label={`Delete ${candidate.candidate_name}`}>
                         <Trash2 size={15} />
                       </button>
                     </div>
@@ -368,6 +377,14 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
       <Modal title="Add Candidate" open={candidateModal} onClose={() => setCandidateModal(false)}>
         {selectedRole && <CandidateForm roleId={selectedRole.id} onSubmit={actions.createCandidate} onDone={() => setCandidateModal(false)} />}
       </Modal>
+      <ConfirmDialog
+        open={Boolean(pendingDelete)}
+        title={pendingDelete?.kind === 'role' ? 'Delete role?' : 'Delete candidate?'}
+        message={pendingDelete?.kind === 'role' ? `Delete ${pendingDelete.role?.job_title ?? 'this role'}? This cannot be undone.` : `Delete ${pendingDelete?.candidate?.candidate_name ?? 'this candidate'}? This cannot be undone.`}
+        busy={deleting}
+        onClose={() => setPendingDelete(null)}
+        onConfirm={() => void (pendingDelete?.kind === 'role' ? deleteRole() : deleteCandidate())}
+      />
     </div>
   );
 }

@@ -145,8 +145,8 @@ describe('client and role table keyboard interactions', () => {
   it('shows a recoverable error when role deletion is rejected', async () => {
     const actions = { ...roleActions, deleteRole: vi.fn().mockRejectedValue(new Error('Role has linked applications')) };
     render(<RolesPage clients={clients} roles={roles} candidates={candidates} actions={actions} />);
-    vi.spyOn(window, 'confirm').mockReturnValue(true);
     fireEvent.click(screen.getByRole('button', { name: 'Delete Recruiter' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Delete$/ }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Role has linked applications');
   });
