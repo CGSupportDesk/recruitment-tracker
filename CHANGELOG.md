@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Ran the read-only Smart Resume benchmark: ranked and no-query searches both returned 20/20 HTTP 200; p95 was 1,754.2ms and 228.0ms respectively, with cold-start variance retained as an open infrastructure observation.
 - Added a current Edge run to the hosted browser matrix; all internal, mobile, role-guard and Careers checks passed with zero console/page errors.
 - Extended the current hosted UI smoke across Firefox and WebKit; both browsers passed all internal, mobile, role-guard and Careers checks with zero console/page errors.
 - Strengthened the Careers failure-state regression to verify submitted candidate details and the selected resume remain available for retry after an application error.

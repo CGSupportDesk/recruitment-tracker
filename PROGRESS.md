@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Read-only Smart Resume performance sample
+
+- Authenticated search benchmark returned 20/20 HTTP 200 for both ranked `engineer` and default no-query searches at concurrency 4.
+- The sample measured p95 1,754.2 ms for the ranked cold/warm mix and 228.0 ms for the default page; query variance remains tracked as an Oracle Always Free edge/cold-start limitation, with no data or capacity changes made.
+
 ## 2026-12-29 — Edge hosted smoke
 
 - Edge passed 11 internal routes, 3 mobile routes, 2 role guards and public Careers with zero console errors or page errors.
