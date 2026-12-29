@@ -17,6 +17,7 @@
 - Vercel automatically promoted the queued Careers release; the custom domain now serves the exact current bundle and hosted endpoint preflight passes.
 - Re-ran full hosted continuity after promotion; DNS, Oracle readiness, protected authentication, legacy-route retirement, careers roles and CORS boundaries all passed.
 - Rechecked the live Admin UI with a rendered browser smoke; navigation, dashboard metrics and labelled chart numbers rendered correctly. The known Hostinger Cloudflare automation challenge remains separate from the passing public shell/API checks.
+- Re-ran the authenticated Smart Resume search burst: 20/20 requests returned HTTP 200 with p95 latency of 751.5 ms.
 - Added shared-component regression coverage for role-specific navigation and status/aging badges; frontend verification now passes 32 files / 203 tests.
 - Added RolesPage regression coverage for role filtering/status changes, candidate creation, explainable matching, and deletion error recovery; frontend verification now passes 30 files / 195 tests.
 - Added a configured free-space guard to resume writes; uploads now fail safely with HTTP 503 and rollback when the private volume is below its safety threshold.

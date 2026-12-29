@@ -2717,6 +2717,7 @@ Last verified in this session:
 - Vercel promotion resolved: deployment `dpl_Dma1s3wZXDSTwHhbgx7D1LE1nMSG` reached Ready/Production, exact local/live bundle parity passed for `assets/index-uhBQx3PW.js`, and internal, careers and API endpoint preflight returned HTTP 200. The Careers outage empty-state fix is verified in the live bundle.
 - Consolidated hosted continuity passed after promotion: internal and careers shells returned 200, retired Vercel routes returned 410, protected Oracle search returned 401 without a token, Oracle health/readiness and careers returned 200 with provider `oracle` and 27 roles, and both approved CORS origins passed.
 - Rendered live Admin smoke passed with Playwright CLI: login succeeded, the authenticated navigation shell and main landmark rendered, all Admin modules were present, dashboard metrics loaded, and chart labels/numeric values were visible. Hostinger headless Careers automation still receives its Cloudflare browser-check 403; direct shell/API continuity remains HTTP 200.
+- Live Smart Resume search benchmark passed read-only: 20/20 concurrent authenticated requests returned HTTP 200; minimum 240.1 ms, median 639.9 ms, p95 751.5 ms and maximum 755.1 ms for the `engineer` query.
 - Re-ran the production frontend build successfully; Vite emitted `assets/index-kemr035o.js`.
 - ESLint passed and `git diff --check` reported no whitespace errors.
 - The only untracked path remains the pre-existing `output/` directory; it was not modified or staged.
