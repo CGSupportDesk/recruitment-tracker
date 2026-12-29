@@ -2707,6 +2707,7 @@ Last verified in this session:
 - Static release gates rechecked: brand consistency passed across 66 source files, tracked-secret scanning passed across 227 files, initial bundle budget passed at 50,130 bytes against 102,400, `npm audit --omit=dev --audit-level=high` found 0 vulnerabilities, and `pip-audit` found no known Python vulnerabilities.
 - Corrected the public Careers empty state so a role-service outage says roles are temporarily unavailable instead of implying there are no jobs. Focused Careers coverage passes 9/9; full frontend regression remains 32 files / 207 tests, lint and production build pass.
 - Resume extraction improvement: explicitly-labelled `Current Designation`, `Present Designation`, `Current Role` and `Present Role` values are now accepted as latest designation evidence; ambiguous prose remains excluded. Extractor tests pass 28/28 and full backend regression passes 309 tests.
+- Guarded Oracle rollout completed for commit `4547727`: migrations were already current, API and worker restarted successfully, local readiness passed on attempt 1, and public `/ready` plus Admin login both returned HTTP 200. Oracle services report active.
 - Re-ran the production frontend build successfully; Vite emitted `assets/index-kemr035o.js`.
 - ESLint passed and `git diff --check` reported no whitespace errors.
 - The only untracked path remains the pre-existing `output/` directory; it was not modified or staged.
