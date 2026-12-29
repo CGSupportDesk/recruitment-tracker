@@ -1,6 +1,6 @@
 # truhyre Test Plan
 
-## Current release verification — 29 December 2026
+## Current release verification — 29 December 2026 (latest recheck)
 
 - Frontend regression: 33 test files / 229 tests passed, including Roles workflow coverage, candidate mutation failure handling, role-specific navigation, shared status/aging badge behavior, Work Hub task/timeline mutation coverage, HR Lead team-task creation, placement lifecycle failure handling and client-response failure handling. The repository test command uses a 15-second Vitest per-test timeout to avoid false failures from parallel jsdom startup on slower runners.
 - Consolidated local release gate also passed: backend 325 tests, ESLint, TypeScript/Vite production build, brand consistency, tracked-secret scan, shell syntax validation and backup/restore safety regressions.
