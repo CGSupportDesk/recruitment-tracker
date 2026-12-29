@@ -1,12 +1,19 @@
 param(
     [string]$InternalHost = 'https://truhyre.theclosinggap.net',
     [string]$CareersHost = 'https://careers.theclosinggap.net',
-    [string]$SessionName = 'truhyre-live-ui-qa',
+    [string]$SessionName = '',
     [ValidateSet('chrome', 'firefox', 'webkit', 'msedge')]
     [string]$Browser = 'chrome'
 )
 
 $ErrorActionPreference = 'Stop'
+
+# A unique default prevents parallel browser-matrix jobs and stale local
+# daemons from colliding. Callers can still provide a stable name when they
+# explicitly need to attach to a named session.
+if ([string]::IsNullOrWhiteSpace($SessionName)) {
+    $SessionName = "truhyre-live-ui-qa-$([guid]::NewGuid().ToString('N'))"
+}
 
 if ([string]::IsNullOrWhiteSpace($env:TRUHYRE_QA_ADMIN_PASSWORD) -or
     [string]::IsNullOrWhiteSpace($env:TRUHYRE_QA_LEAD_PASSWORD) -or

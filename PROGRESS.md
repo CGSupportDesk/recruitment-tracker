@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Cross-browser verifier hardening
+
+- Hardened `infra/verify-live-ui.ps1` to generate a unique Playwright session name by default, preventing stale or parallel runs from failing with `EADDRINUSE`.
+- Firefox and WebKit hosted smoke each passed 11 internal routes, 3 mobile routes, 2 role guards and Careers with zero console/page errors after the fix.
+
 ## 2026-12-29 — Oracle backup and service recheck
 
 - `truhyre-api`, `truhyre-worker`, `truhyre-caddy` and `truhyre-backup.timer` are active on the Oracle host.
