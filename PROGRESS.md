@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Fresh Oracle backup and service recheck
+
+- Oracle API, worker, Caddy and backup timer are active.
+- Backup `20261229T025601Z` passed database-dump and resume-archive checksums, archive/readability verification and freshness at approximately five hours old against the 36-hour limit.
+- The recheck was read-only; no backup, resume or database data was changed.
+
 ## 2026-12-29 — Hardened mobile landmark smoke against bootstrap races
 
 - A fresh Chrome run exposed one transient `/briefcase` mobile landmark miss with no console, page or network errors; an immediate repeat passed.
