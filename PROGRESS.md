@@ -2991,3 +2991,7 @@ Last verified in this session:
 ## 2026-12-29 — Release gate after QA harness integration
 
 - ESLint initially caught the standalone browser verifier’s intentional runtime/browser globals; the file was corrected without changing application behavior. The release gate now passes: lint, production build, 32 frontend test files / 216 tests, and 323 backend tests. The only backend output is the existing Python 3.16 deprecation warning.
+
+## 2026-12-29 — Live verifier timing hardening
+
+- A continuation smoke run exposed a false negative caused by the verifier checking role login after a fixed 1.2-second delay. Direct API checks showed all four active users authenticating with HTTP 200. The verifier now waits for the login form to detach and the role dashboard heading to appear; the rerun passed 11 Admin routes, 3 mobile routes, 2 role checks and Careers with zero console/page errors.

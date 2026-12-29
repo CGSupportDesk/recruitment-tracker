@@ -26,8 +26,11 @@ async page => {
     await page.getByRole("textbox", { name: "Username" }).fill(credentials[role].username);
     await page.getByRole("textbox", { name: "Password" }).fill(credentials[role].password);
     await page.getByRole("button", { name: "Sign in" }).click();
-    await page.waitForTimeout(1200);
-    if (await page.getByRole("textbox", { name: "Username" }).count()) errors.push(`${role}: login form remained visible`);
+    try {
+      await page.getByRole("textbox", { name: "Username" }).waitFor({ state: "detached", timeout: 15000 });
+    } catch {
+      errors.push(`${role}: login form remained visible`);
+    }
   }
 
   await login("admin");
@@ -48,12 +51,14 @@ async page => {
   await page.setViewportSize({ width: 1280, height: 900 });
 
   await login("lead");
+  await page.getByText("Lead today", { exact: false }).waitFor({ state: "visible", timeout: 15000 }).catch(() => undefined);
   if (!/Lead today/.test(await page.locator("body").innerText())) errors.push("lead: team dashboard heading missing");
   await page.goto(`${base}/settings`, { waitUntil: "domcontentloaded" });
   await page.waitForTimeout(1000);
   if (![base, `${base}/`].includes(page.url())) errors.push(`lead settings guard: ${page.url()}`);
 
   await login("executive");
+  await page.getByText("Good morning", { exact: false }).waitFor({ state: "visible", timeout: 15000 }).catch(() => undefined);
   if (!/Good morning/.test(await page.locator("body").innerText())) errors.push("executive: personal dashboard heading missing");
   for (const route of ["/clients", "/reports"]) {
     await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded" });

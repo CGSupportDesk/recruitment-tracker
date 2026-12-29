@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Hardened the live UI verifier to wait for the login form to detach and role-specific dashboard content to render instead of relying on a fixed 1.2-second delay. The rerun passed 11 Admin routes, 3 mobile routes, 2 role checks and Careers with zero console/page errors; direct API login for all four active users also returned HTTP 200.
 - Fixed lint integration for the standalone Playwright browser verifier by declaring its intentional runtime/browser globals; lint, production build, frontend tests (216) and backend tests (323) now pass together.
 - Revalidated the private resume-volume preparation path: the migration safety test refuses an unmounted target, all infrastructure shell scripts pass syntax validation, and no production storage was changed.
 - Rechecked the live Oracle API without mutations: Admin authentication/profile, recruitment data (7 clients, 28 roles, 44 candidates), indexed candidate search, readiness and provider health all returned expected results.
