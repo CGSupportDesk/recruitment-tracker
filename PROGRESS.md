@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 2026-12-29 — Release static gate recheck
+
+- ESLint passed, the production Vite build passed, JavaScript production dependencies report 0 vulnerabilities, Python requirements report no known vulnerabilities, and the tracked-secret scan passed across 236 tracked files.
+
 ## 2026-12-29 — Login throttling regression recheck
 
 - Backend rate-limit coverage passes 8/8, including Redis-unavailable fail-closed behavior, username-scoped failed attempts, Retry-After calculation and successful-login clearing.

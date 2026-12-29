@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran the release static gate: lint, production build, npm audit, pip-audit and the tracked-secret scan all passed.
 - Re-ran login throttling coverage: backend rate-limit tests passed 8/8 and Login UI tests passed 3/3, including retry guidance and successful-login counter clearing.
 - Re-ran bulk resume intake safety coverage: backend archive/import tests passed 12/12 and Oracle-aware frontend/API/Smart Resume tests passed 55/55 without production uploads.
 - Rechecked the live Oracle services and disk headroom: API, worker, Caddy and backup timer are active, no recent warning-level service logs were found, and the current root volume remains below the planned 50GB+ resume-capacity requirement.
