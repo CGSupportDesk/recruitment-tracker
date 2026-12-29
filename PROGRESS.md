@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Oracle role and authorization recheck
+
+- Live role-matching recommendations returned HTTP 200 with 100 recommendations for a real role.
+- The Admin/HR Lead/HR Executive authorization matrix passed all 57 assertions against Oracle, including expected denials for Admin-only, HR Lead-only and team-presence surfaces.
+
 ## 2026-12-29 — Smart Resume role matching improvement
 
 - Improved the Oracle role filter so it includes both candidates already linked to the selected role and resume-only candidates whose structured job title, skills or keywords match the role title.

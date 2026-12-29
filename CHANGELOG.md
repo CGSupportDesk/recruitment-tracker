@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Rechecked live Oracle role matching and authorization boundaries: role recommendations returned HTTP 200, and the 57-assertion Admin/HR Lead/HR Executive matrix passed.
 - Fixed the Oracle role-filter 500 caused by PostgreSQL `DISTINCT` ordering by using a correlated application-existence check; live role search now returns candidates successfully and the full backend suite passes 319 tests.
 - Improved Smart Resume role filtering to include unlinked resume profiles matching the selected role title, while retaining linked applications and preventing duplicate candidate rows. Added backend regression coverage.
 - Added a Smart Resume Database role selector backed by Oracle roles, with request serialization and regression coverage. Full frontend suite passes 32 files / 210 tests; lint and production build pass.
