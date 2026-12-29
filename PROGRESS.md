@@ -3563,3 +3563,9 @@ Last verified in this session:
 - Re-ran `infra/verify-live-ui.ps1 -Browser chrome` against the current hosted release.
 - Result: 11 internal routes, 3 mobile viewport checks, 2 role guards and the public Careers portal passed; zero unexpected console errors and zero page errors were reported.
 - The verifier used environment-only QA credentials and performed no production mutations.
+
+## 2026-12-29 — CI QA gate hardening
+
+- Added the initial-bundle budget check to the frontend CI job after the production build.
+- Added a conditional authenticated hosted-UI smoke step to the hosted workflow; it runs when the three QA password secrets are configured and skips without failure when they are absent.
+- GitHub hosted-smoke run `52604149880` and CI run `52604149916` for commit `dae8ff7` both completed successfully.
