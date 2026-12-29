@@ -8,6 +8,7 @@
 - Shared modal focus was corrected so rerenders preserve the active field instead of refocusing the close button. Full frontend regression passed 34 files / 234 tests; the source-only follow-up remains queued behind the documented Vercel quota.
 - Public live Playwright spot check confirmed reduced-motion behavior on the login shell: media query matched, transitions/animations computed to `1e-05s`, one main landmark remained and no horizontal overflow was present. 200% zoom remains explicitly unexecuted because headless browser zoom did not change the viewport.
 - Chromium DevTools page-scale spot check at `scale: 2` preserved the login shell's main landmark and all three controls without horizontal overflow. This is recorded as partial evidence only; full authenticated zoom coverage remains open.
+- Hardened CSV report exports against spreadsheet formula injection and added two regression cases. Full frontend regression passed 35 files / 236 tests; lint and production build passed.
 
 ## 2026-12-30 — Interaction semantics and accidental-submit audit
 

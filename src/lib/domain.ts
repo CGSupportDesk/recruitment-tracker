@@ -104,7 +104,12 @@ export function clientName(clientId: string, clients: Client[]) {
 }
 
 export function csvEscape(value: unknown) {
-  const text = value == null ? '' : String(value);
+  const rawText = value == null ? '' : String(value);
+  // CSV is also commonly opened in spreadsheet applications. Prefix formula
+  // starters so imported candidate/client text cannot execute as a formula.
+  // Keep ordinary signed numbers numeric-looking for reporting consumers.
+  const isSignedNumber = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(rawText);
+  const text = !isSignedNumber && /^[=+\-@\t\r]/.test(rawText) ? `'${rawText}` : rawText;
   return `"${text.replace(/"/g, '""')}"`;
 }
 
