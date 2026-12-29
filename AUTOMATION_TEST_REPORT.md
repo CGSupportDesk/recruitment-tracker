@@ -8,6 +8,8 @@ The same pass also ran Python bytecode compilation plus the repository's backup-
 
 Hosted recheck after this evidence-only commit passed continuity, but the live alias remains on `abf9269`. Vercel rejected the new documentation-only build through the free-plan build-rate limit; the current hosted application was not changed.
 
+Local dependency-audit follow-up: `python -m pip_audit --version` is available at version 2.10.1 after installing the same tool used by CI. The full requirements scan produced no result during repeated waits and was stopped; no local vulnerability result is claimed. GitHub CI remains configured to install and run `pip-audit` on the backend requirements.
+
 Dependency hygiene: `npm audit --audit-level=high` found 0 vulnerabilities and `pip-audit -r backend/requirements-dev.txt` reported no known vulnerabilities.
 
 Current hosted continuity preflight passed: internal shell 200, careers shell 200, retired compatibility endpoints 410, protected Oracle candidate search 401, Oracle health/readiness 200, 27 public career roles, and CORS 200 for both approved origins. Authenticated live browser smoke then passed on Chrome, Firefox and WebKit: 11 internal routes, 3 mobile routes, 2 role checks, Careers loaded, and zero console/page errors.
