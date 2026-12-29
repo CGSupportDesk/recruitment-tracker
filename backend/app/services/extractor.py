@@ -293,7 +293,7 @@ def build_profile(text: str, source_filename: str | None = None) -> ExtractedPro
     experience = _first_match(r'(\d{1,2})\s*\+?\s*(?:years?|yrs?)\s*(?:of)?\s*(?:experience)?', text)
     location = _label_match(r'location|city|current location|address', text) or _inline_label_match(r'location|city|current location|address', text) or _section_match(r'location|city|current location|address', lines)
     skills = _label_match(r'skills|technical skills|core competencies|technologies', text) or _section_match(r'skills|technical skills|core competencies|technologies', lines)
-    job_titles = _label_match(r'job titles?|current title|latest designation|designation|role|position', text) or _inline_label_match(r'job titles?|current title|latest designation|designation|role|position', text) or _section_match(r'job titles?|current title|latest designation|designation|role|position', lines)
+    job_titles = _label_match(r'job titles?|current title|current designation|present designation|latest designation|designation|current role|present role|role|position', text) or _inline_label_match(r'job titles?|current title|current designation|present designation|latest designation|designation|current role|present role|role|position', text) or _section_match(r'job titles?|current title|current designation|present designation|latest designation|designation|current role|present role|role|position', lines)
     inferred_job_title = False
     if not job_titles and (name_from_first_line or inferred_name_from_text):
         job_titles = _infer_header_job_title(lines, name)

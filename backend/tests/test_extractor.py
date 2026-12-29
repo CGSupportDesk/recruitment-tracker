@@ -88,6 +88,12 @@ def test_build_profile_extracts_inline_contact_location_and_position():
     assert profile.job_titles == 'Senior Test Engineer'
 
 
+def test_build_profile_extracts_present_designation_labels():
+    profile = build_profile('Jane Doe\nCurrent Designation: Talent Acquisition Lead\nPresent Role: HR Manager\n')
+
+    assert profile.job_titles == 'Talent Acquisition Lead'
+
+
 def test_build_profile_infers_only_a_role_like_header_below_an_explicit_name():
     profile = build_profile('Jane Doe\nSenior Backend Engineer\njane@example.com\n+91 9999999999\nPython, FastAPI')
 

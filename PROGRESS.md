@@ -2706,6 +2706,7 @@ Last verified in this session:
 - Hosted release gate subsequently verified: local/live bundle `assets/index-DTlUTdLJ.js` matches exactly; internal and careers shells return 200, Oracle `/health` and `/ready` return 200, public careers returns 27 roles, legacy Vercel routes return 410, unauthenticated candidate search returns 401, and both approved CORS origins pass.
 - Static release gates rechecked: brand consistency passed across 66 source files, tracked-secret scanning passed across 227 files, initial bundle budget passed at 50,130 bytes against 102,400, `npm audit --omit=dev --audit-level=high` found 0 vulnerabilities, and `pip-audit` found no known Python vulnerabilities.
 - Corrected the public Careers empty state so a role-service outage says roles are temporarily unavailable instead of implying there are no jobs. Focused Careers coverage passes 9/9; full frontend regression remains 32 files / 207 tests, lint and production build pass.
+- Resume extraction improvement: explicitly-labelled `Current Designation`, `Present Designation`, `Current Role` and `Present Role` values are now accepted as latest designation evidence; ambiguous prose remains excluded. Extractor tests pass 28/28 and full backend regression passes 309 tests.
 - Re-ran the production frontend build successfully; Vite emitted `assets/index-kemr035o.js`.
 - ESLint passed and `git diff --check` reported no whitespace errors.
 - The only untracked path remains the pre-existing `output/` directory; it was not modified or staged.
