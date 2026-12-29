@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Hardened mobile landmark smoke against bootstrap races
+
+- A fresh Chrome run exposed one transient `/briefcase` mobile landmark miss with no console, page or network errors; an immediate repeat passed.
+- Updated the live UI verifier to reload once after a missing `<main>` landmark before failing the route. The hardened verifier passed 11 internal routes, 3 mobile routes, 2 role guards and Careers with zero console/page errors.
+
 ## 2026-12-29 — Added shared recruitment mutation coverage
 
 - Added regression coverage for the shared recruitment-data hook: successful client mutations refresh the data, rejected mutations preserve loaded records and propagate errors, and disabled loading performs no request.

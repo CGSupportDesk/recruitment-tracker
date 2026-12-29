@@ -82,6 +82,21 @@ async page => {
     }
   }
 
+  async function waitForMain(route, label = route) {
+    const main = page.locator("main");
+    try {
+      await main.waitFor({ state: "attached", timeout: 10000 });
+      return;
+    } catch {
+      // A full navigation can briefly race the profile bootstrap/session read
+      // on a constrained browser run. Reload once before treating the route as
+      // a real missing-landmark failure; persistent absence still fails QA.
+      await page.reload({ waitUntil: "domcontentloaded", timeout: 15000 }).catch(() => undefined);
+      await page.waitForTimeout(1000);
+      await main.waitFor({ state: "attached", timeout: 10000 }).catch(() => errors.push(`${label}: main landmark did not render`));
+    }
+  }
+
   await login("admin");
   await auditKeyboardEntry();
   const routes = ["/command-centre", "/briefcase", "/candidates", "/resume-database", "/submissions", "/roles", "/clients", "/placements", "/attendance", "/reports", "/settings"];
@@ -91,7 +106,7 @@ async page => {
     // allow the route to settle before the next navigation so the smoke does not
     // turn an in-flight import into a false ErrorBoundary failure.
     await page.waitForTimeout(1000);
-    await page.locator("main").waitFor({ state: "attached", timeout: 10000 }).catch(() => errors.push(`${route}: main landmark did not render`));
+    await waitForMain(route);
     const body = await page.locator("body").innerText();
     if (!response || response.status() !== 200) errors.push(`admin ${route}: HTTP ${response ? response.status() : "no response"}`);
     if (body.includes("Sign in") || /temporarily unavailable|could not be reached|something went wrong|unexpected error/i.test(body)) errors.push(`admin ${route}: error state`);
@@ -101,7 +116,7 @@ async page => {
   for (const route of ["/attendance", "/resume-database", "/briefcase"]) {
     await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });
     await page.waitForTimeout(1000);
-    await page.locator("main").waitFor({ state: "attached", timeout: 10000 }).catch(() => errors.push(`${route}: main landmark did not render at mobile width`));
+    await waitForMain(route, `${route}: mobile main landmark`);
     const metrics = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth }));
     if (metrics.scrollWidth > metrics.width + 1) errors.push(`admin ${route}: horizontal overflow at 390px`);
   }

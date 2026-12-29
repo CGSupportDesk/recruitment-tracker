@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Hardened the hosted UI verifier against a transient session/bootstrap race on mobile route navigation by retrying one missing main landmark; the full Chrome smoke passed with zero console/page errors.
 - Added shared recruitment-data mutation tests for refresh-on-success, error propagation/data preservation and disabled loading; the full frontend suite now passes 33 files / 224 tests.
 - Re-ran live role-isolation and mutation-boundary QA successfully for all three roles; assigned-scope verification passed but reported no populated Executive relationships, so no synthetic production records were created.
 - Promoted the modal accessibility fix to the Vercel production alias; hosted Chrome smoke passed with zero console/page errors. Exact generated-entry parity remains pending because a forced clean rebuild was refused by Vercel’s free-plan daily deployment limit.
