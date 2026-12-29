@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Vercel promotion recheck after performance commit
+
+- Read-only `vercel ls` still reports the earlier Ready deployment as Production/Current; the lazy-loading commit is not live yet.
+- No deployment was retried, so the free-plan daily quota was not consumed again and the current live site remains unchanged.
+
 ## 2026-12-29 — route-level lazy loading performance improvement
 
 - Replaced eager imports for authenticated pages with React route-level lazy loading and a branded Suspense loading state.
