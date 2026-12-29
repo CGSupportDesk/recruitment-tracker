@@ -4,6 +4,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ClientsPage } from './ClientsPage';
 import type { CandidateSubmission, Client, Role } from '../types/recruitment';
 
+const notesApi = vi.hoisted(() => ({
+  fetchOracleCommunications: vi.fn().mockResolvedValue([]),
+  createOracleCommunication: vi.fn().mockResolvedValue({}),
+}));
+
+vi.mock('../lib/apiClient', () => notesApi);
+
 const client: Client = {
   id: 'client-1',
   client_name: 'Acme Hiring',
@@ -64,6 +71,7 @@ describe('ClientsPage', () => {
   afterEach(() => {
     cleanup();
     vi.restoreAllMocks();
+    vi.clearAllMocks();
   });
 
   it('opens with the first client selected and shows role and candidate totals', () => {
@@ -122,6 +130,28 @@ describe('ClientsPage', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Client already exists');
     expect(actions.createClient).toHaveBeenCalled();
     expect(screen.getByRole('heading', { name: 'Add Client' })).toBeInTheDocument();
+  });
+
+  it('keeps client contact notes inside the selected client detail', async () => {
+    notesApi.fetchOracleCommunications.mockResolvedValue([
+      { id: 'note-1', channel: 'call', summary: 'Client confirmed the interview panel.', contact_at: null },
+    ]);
+    notesApi.createOracleCommunication.mockResolvedValue({
+      id: 'note-2', channel: 'whatsapp', summary: 'Shared the updated shortlist.', contact_at: null,
+    });
+
+    renderPage();
+
+    expect(await screen.findByText('Client confirmed the interview panel.')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Contact note'), { target: { value: 'Shared the updated shortlist.' } });
+    fireEvent.change(screen.getByLabelText('Note channel'), { target: { value: 'whatsapp' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save contact note' }));
+
+    await waitFor(() => expect(notesApi.createOracleCommunication).toHaveBeenCalledWith(expect.objectContaining({
+      client_id: 'client-1', candidate_id: null, channel: 'whatsapp', direction: 'outbound', summary: 'Shared the updated shortlist.',
+    })));
+    expect(await screen.findByText('Note saved.')).toBeInTheDocument();
+    expect(screen.getByText('Shared the updated shortlist.')).toBeInTheDocument();
   });
 
   it('explains an empty client database and offers a first-client action', () => {

@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-29 — client detail notes integration coverage
+
+- Added a page-level regression for the simplified client workflow: existing contact notes render inside the selected client detail, and a new note persists with the selected client ID and chosen channel.
+- Focused client suite: 7/7 passed.
+- Full frontend suite: 32 test files / `204 passed`; lint and production build also passed.
+- This is a test-coverage improvement only; no production deployment was needed.
+
 ## 2026-12-29 — live resume-search performance and Oracle health recheck
 
 - Read-only authenticated search burst: 20/20 HTTP 200 responses; minimum 191.5 ms, median 1,460.1 ms, p95 2,435.4 ms, maximum 2,440.3 ms.
