@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Live retention and storage audit
+
+- Admin-only retention audit returned 5,591 candidates, zero stale candidates and approximately 1.53 GB of resume files.
+- The API reported approximately 7.78 GB free on the current 30 GB storage volume; `action=review_only` and `deletion_enabled=false` remain enforced.
+
 ## 2026-12-29 — Release static gate recheck
 
 - ESLint passed, the production Vite build passed, JavaScript production dependencies report 0 vulnerabilities, Python requirements report no known vulnerabilities, and the tracked-secret scan passed across 236 tracked files.
