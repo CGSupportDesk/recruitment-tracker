@@ -232,6 +232,23 @@ summary:focus-visible {
   .btn-primary, .btn-secondary, .btn-outline, .btn-danger { min-height: 2.625rem; }
 }
 
+/* Dense operational tables become readable cards on phones. The data-label
+   attributes keep every value self-describing without duplicating content or
+   changing the desktop table interaction. */
+@media (max-width: 767px) {
+  .responsive-table { display: block; min-width: 0 !important; }
+  .responsive-table thead { display: none; }
+  .responsive-table tbody { display: grid; gap: 0.75rem; padding: 0.75rem; }
+  .responsive-table tr { display: block; border: 1px solid #e8ebf0; border-radius: 0.9rem; background: #fff; padding: 0.7rem 0.85rem; box-shadow: 0 8px 20px rgba(22, 25, 35, 0.045); }
+  .responsive-table td { display: grid; grid-template-columns: minmax(6.75rem, 34%) minmax(0, 1fr); gap: 0.75rem; align-items: start; width: 100%; border: 0; padding: 0.55rem 0; overflow-wrap: anywhere; }
+  .responsive-table td::before { content: attr(data-label); color: #7b8492; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1.35; text-transform: uppercase; }
+  .responsive-table td[data-label="Actions"] { display: flex; justify-content: flex-end; border-top: 1px solid #eef1f6; margin-top: 0.25rem; padding-bottom: 0.1rem; }
+  .responsive-table td[data-label="Actions"]::before { content: none; }
+  .responsive-table td select,
+  .responsive-table td input,
+  .responsive-table td textarea { max-width: 100%; min-width: 0; }
+}
+
 /* HR Briefcase: the supplied standalone Briefcase visual language, integrated into truhyre. */
 .briefcase-shell { --bg:var(--color-surface-soft); --sf:var(--color-panel); --ink:var(--color-ink); --muted:var(--color-muted-strong); --faint:var(--color-muted-faint); --accent:var(--color-brand-600); --accent-dark:var(--color-brand-700); --accent-soft:var(--color-brand-50); --accent-bright:var(--color-brand-500); --accent-deep:var(--color-brand-800); --green:var(--accent); --green-dark:var(--accent-dark); --green-light:var(--accent-soft); --line:var(--color-border-soft); --surface-muted:var(--color-surface-muted); min-height:calc(100vh - 1rem); background:var(--bg); color:var(--ink); font-family:var(--font-sans); }
 .briefcase-header { height:58px; display:flex; align-items:center; justify-content:space-between; padding:0 28px; background:var(--sf); border-bottom:1px solid rgba(0,0,0,.08); position:sticky; top:0; z-index:20; }

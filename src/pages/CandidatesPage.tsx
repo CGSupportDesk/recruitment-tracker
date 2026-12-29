@@ -304,7 +304,7 @@ export function CandidatesPage({
         </p>
       )}
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[1160px]">
+        <table className="responsive-table w-full min-w-[1160px]">
           <thead className="table-head">
             <tr>
               {[
@@ -330,7 +330,7 @@ export function CandidatesPage({
                 key={candidate.id}
                 className="border-b border-slate-50 align-top"
               >
-                <td className="table-cell">
+                <td data-label="Candidate" className="table-cell">
                   <div className="font-semibold">
                     {candidate.candidate_name}
                   </div>
@@ -342,11 +342,11 @@ export function CandidatesPage({
                     Added {formatDate(candidate.date_shared)}
                   </div>
                 </td>
-                <td className="table-cell">{jobTitle(candidate.role_id)}</td>
-                <td className="table-cell capitalize">
+                <td data-label="Role" className="table-cell">{jobTitle(candidate.role_id)}</td>
+                <td data-label="Source" className="table-cell capitalize">
                   {candidate.source?.replace("_", " ") || "Role submission"}
                 </td>
-                <td className="table-cell">
+                <td data-label="Owner" className="table-cell">
                   {role === "hr_executive" ? (
                     candidate.assigned_name || "You"
                   ) : (
@@ -376,7 +376,7 @@ export function CandidatesPage({
                     </select>
                   )}
                 </td>
-                <td className="table-cell">
+                <td data-label="Status" className="table-cell">
                   <select
                     className="rounded-md border border-slate-200 px-2 py-1 text-xs"
                     aria-label={`Update ${candidate.candidate_name} status`}
@@ -392,7 +392,7 @@ export function CandidatesPage({
                     ))}
                   </select>
                 </td>
-                <td className="table-cell">
+                <td data-label="Interview date" className="table-cell">
                   <input
                     className="rounded-md border border-slate-200 px-2 py-1 text-xs"
                     aria-label={`Interview date for ${candidate.candidate_name}`}
@@ -405,7 +405,7 @@ export function CandidatesPage({
                     }
                   />
                 </td>
-                <td className="table-cell">
+                <td data-label="Resume" className="table-cell">
                 {candidate.resume_id ? (
                   <button
                     className="btn-secondary px-3 py-2 text-xs"
@@ -429,7 +429,7 @@ export function CandidatesPage({
                     "—"
                   )}
                 </td>
-                <td className="table-cell">
+                <td data-label="Comments" className="table-cell">
                   <textarea
                     className="min-h-16 w-56 rounded-md border border-slate-200 px-2 py-1 text-xs"
                     aria-label={`Interview comments for ${candidate.candidate_name}`}
@@ -446,7 +446,7 @@ export function CandidatesPage({
                     }}
                   />
                 </td>
-                <td className="table-cell">
+                <td data-label="History" className="table-cell">
                   <button
                     className="btn-secondary px-3 py-2 text-xs"
                     aria-label={`View history for ${candidate.candidate_name}`}

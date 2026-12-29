@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Responsive operational tables
+
+- Converted the dense Roles and Candidates tables into labeled, readable cards below phone widths while retaining the desktop table layout and all existing inline controls.
+- Added self-describing mobile field labels for client, role, owner, status, interview, resume and action values, preventing the previous horizontal clipping of critical controls.
+- Focused Roles/Candidates tests pass 12/12; ESLint and the production build pass.
+
 ## 2026-12-29 — Smart Resume Database UI/UX refinement
 
 - Reordered the Resume DB workspace so its title, purpose and primary upload action lead the page; role/location controls now sit in a visually grouped filter strip instead of preceding the page context.

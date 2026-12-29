@@ -136,7 +136,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
           </select>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[1120px]">
+          <table className="responsive-table w-full min-w-[1120px]">
             <thead className="table-head">
               <tr>
                 {['Client', 'Role', 'Received', 'Aging', 'Budget', 'Openings', 'Shared', 'Selected', 'Pending', 'Rejected', 'Status', ''].map(
@@ -153,19 +153,19 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                 const roleCounts = countsForRole(role.id, candidates);
                 return (
                   <tr key={role.id} className="cursor-pointer hover:bg-slate-50" tabIndex={0} onClick={() => setSelectedRoleId(role.id)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setSelectedRoleId(role.id); } }}>
-                    <td className="table-cell">{clientName(role.client_id, clients)}</td>
-                    <td className="table-cell font-semibold">{role.job_title}</td>
-                    <td className="table-cell">{formatDate(role.role_received_date)}</td>
-                    <td className="table-cell">
+                    <td data-label="Client" className="table-cell">{clientName(role.client_id, clients)}</td>
+                    <td data-label="Role" className="table-cell font-semibold">{role.job_title}</td>
+                    <td data-label="Received" className="table-cell">{formatDate(role.role_received_date)}</td>
+                    <td data-label="Aging" className="table-cell">
                       <AgingBadge days={roleAging(role)} />
                     </td>
-                    <td className="table-cell">{role.budget || '-'}</td>
-                    <td className="table-cell">{role.openings}</td>
-                    <td className="table-cell">{roleCounts.total}</td>
-                    <td className="table-cell">{roleCounts.selected}</td>
-                    <td className="table-cell">{roleCounts.pending}</td>
-                    <td className="table-cell">{roleCounts.rejected}</td>
-                    <td className="table-cell">
+                    <td data-label="Budget" className="table-cell">{role.budget || '-'}</td>
+                    <td data-label="Openings" className="table-cell">{role.openings}</td>
+                    <td data-label="Shared" className="table-cell">{roleCounts.total}</td>
+                    <td data-label="Selected" className="table-cell">{roleCounts.selected}</td>
+                    <td data-label="Pending" className="table-cell">{roleCounts.pending}</td>
+                    <td data-label="Rejected" className="table-cell">{roleCounts.rejected}</td>
+                    <td data-label="Status" className="table-cell">
                       <select
                         aria-label={`Update ${role.job_title} status`}
                         className="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs"
@@ -178,7 +178,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                         ))}
                       </select>
                     </td>
-                    <td className="table-cell">
+                    <td data-label="Actions" className="table-cell">
                       <div className="flex justify-end gap-2">
                         <button
                           className="rounded-md p-2 text-slate-500 hover:bg-slate-100"

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Made Roles and Candidates responsive at phone widths: dense tables now become labeled cards so status, assignments, resume actions and history remain visible without horizontal clipping; focused tests, lint and build pass.
 - Refined the Smart Resume Database hierarchy and responsive candidate cards: page context now leads the workspace, operational filters are grouped below it, and long profile content/actions wrap safely without changing behavior; full frontend tests, lint and build pass.
 - Redesigned the login experience with a premium responsive hero/card layout, stronger hierarchy and branded security cues while preserving authentication and throttling behavior; full frontend tests, lint and build pass.
 - Re-ran backup and migration safety regressions: OCI uploader, failed-backup cleanup, restore-rehearsal guards and resume-volume capacity guards all passed without cloud or production-data mutations.
