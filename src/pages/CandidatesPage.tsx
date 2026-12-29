@@ -408,6 +408,7 @@ export function CandidatesPage({
                 <td data-label="Resume" className="table-cell">
                 {candidate.resume_id ? (
                   <button
+                    type="button"
                     className="btn-secondary px-3 py-2 text-xs"
                     aria-label={`Download resume for ${candidate.candidate_name}`}
                     disabled={resumeBusy === candidate.id}
@@ -448,6 +449,7 @@ export function CandidatesPage({
                 </td>
                 <td data-label="History" className="table-cell">
                   <button
+                    type="button"
                     className="btn-secondary px-3 py-2 text-xs"
                     aria-label={`View history for ${candidate.candidate_name}`}
                     onClick={() => void openHistory(candidate)}
@@ -473,6 +475,7 @@ export function CandidatesPage({
         {usesOracleApi && totalCandidates > APPLICATION_PAGE_SIZE && (
           <div className="flex items-center justify-between border-t border-slate-100 p-4">
             <button
+              type="button"
               className="btn-secondary px-3 py-2"
               aria-label="Previous candidate page"
               disabled={pageLoading || page === 1}
@@ -486,6 +489,7 @@ export function CandidatesPage({
               {Math.ceil(totalCandidates / APPLICATION_PAGE_SIZE)}
             </span>
             <button
+              type="button"
               className="btn-secondary px-3 py-2"
               aria-label="Next candidate page"
               disabled={

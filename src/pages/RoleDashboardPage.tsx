@@ -199,6 +199,7 @@ function ExecutiveDashboard({ profile, roles, candidates }: Props) {
                   </div>
                 </div>
                 <button
+                  type="button"
                   aria-label={`Complete task: ${task.title}`}
                   className="btn-secondary px-2 py-1 text-xs"
                   disabled={busyTaskId === task.id}
@@ -559,6 +560,7 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
               onChange={(event) => setNewTaskDue(event.target.value)}
             />
             <button
+              type="button"
               className="btn-primary"
               aria-label="Create team task"
               disabled={creatingTask}

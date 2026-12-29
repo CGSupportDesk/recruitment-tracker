@@ -510,7 +510,8 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
       </header>
       <nav className="briefcase-tabs" aria-label="HR Briefcase tools">
         {tabs.map((tab) => (
-          <button
+            <button
+              type="button"
             key={tab.id}
             className={
               tool === tab.id ? "briefcase-tab active" : "briefcase-tab"
@@ -545,6 +546,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
               />
               <div className="briefcase-actions">
                 <button
+                  type="button"
                   className="briefcase-primary"
                   disabled={busy}
                   onClick={() => void generate()}
@@ -552,6 +554,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
                   <Sparkles size={15} /> Generate HR Briefcase
                 </button>
                 <button
+                  type="button"
                   className="briefcase-secondary"
                   onClick={() => {
                     setJd("");
@@ -698,6 +701,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
                 placeholder="Paste the full CV or resume text here..."
               />
               <button
+                type="button"
                 className="briefcase-primary"
                 disabled={busy || !jd}
                 onClick={() => void match()}
@@ -826,6 +830,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
                 placeholder="e.g. How do I screen for this role?"
               />
               <button
+                type="button"
                 className="briefcase-primary"
                 disabled={busy || !jd}
                 onClick={() => void ask()}
@@ -852,12 +857,14 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
             />
             <div className="briefcase-actions">
               <button
+                type="button"
                 className="briefcase-primary"
                 onClick={() => void copy(linkedin)}
               >
                 <Copy size={15} /> Copy Post
               </button>
               <button
+                type="button"
                 className="briefcase-secondary"
                 disabled={busy || !jd}
                 onClick={() =>
@@ -882,6 +889,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
                   <strong>{q}</strong>
                   <div className="quiz-options">
                     <button
+                      type="button"
                       onClick={() =>
                         flash(
                           "Answer recorded — review the JD evidence before deciding.",
@@ -891,6 +899,7 @@ export function BriefcasePage({ profile, clients, candidates }: Props) {
                       I know this
                     </button>
                     <button
+                      type="button"
                       onClick={() =>
                         flash("Mark this for review with the hiring manager.")
                       }
@@ -955,6 +964,7 @@ function GuideList({
                   <span className="score-picks">
                     {[1, 2, 3, 4, 5].map((n) => (
                       <button
+                        type="button"
                         key={n}
                         onClick={(e) =>
                           e.currentTarget.classList.toggle("selected")
@@ -970,6 +980,7 @@ function GuideList({
               )}
               {copyItems && (
                 <button
+                  type="button"
                   className="mini-copy"
                   onClick={() => void navigator.clipboard?.writeText(item)}
                 >
@@ -1044,6 +1055,7 @@ function NotesPanel({
           />
           <div className="briefcase-actions">
             <button
+              type="button"
               className="briefcase-secondary"
               disabled={busy}
               onClick={() => void saveLocal()}
@@ -1051,6 +1063,7 @@ function NotesPanel({
               <Save size={15} /> Save note
             </button>
             <button
+              type="button"
               className="briefcase-primary"
               disabled={busy}
               onClick={() => void saveTimeline()}
@@ -1058,6 +1071,7 @@ function NotesPanel({
               <BookOpen size={15} /> Save to timeline
             </button>
             <button
+              type="button"
               className="briefcase-secondary"
               disabled={busy}
               onClick={() => void task()}
@@ -1065,6 +1079,7 @@ function NotesPanel({
               <ListTodo size={15} /> Make task
             </button>
             <button
+              type="button"
               className="briefcase-secondary"
               disabled={busy}
               onClick={() => void polish()}
@@ -1114,6 +1129,7 @@ function NotesPanel({
           <h3>Fast templates</h3>
           {templates.map(([title, body]) => (
             <button
+              type="button"
               key={title}
               onClick={() => {
                 setNoteTitle(title);
@@ -1166,6 +1182,7 @@ function ProfileTab({
         <div className="briefcase-card">
           <h2><UserRound size={17} /> Candidate details</h2>
           <button
+            type="button"
             className={`briefcase-toggle ${p.ust ? "on" : ""}`}
             onClick={() => setProfile("ust", !p.ust)}
           >
@@ -1260,7 +1277,8 @@ function ProfileTab({
           <h2><FileText size={17} /> Profile preview</h2>
           <pre className="profile-preview">{profilePreview}</pre>
           <div className="briefcase-actions">
-            <button
+          <button
+            type="button"
               className="briefcase-primary"
               onClick={() => void copy(profilePreview)}
             >
@@ -1366,6 +1384,7 @@ function Toggle({
 }) {
   return (
     <button
+      type="button"
       className={`briefcase-toggle ${value ? "on" : ""}`}
       onClick={onClick}
     >
