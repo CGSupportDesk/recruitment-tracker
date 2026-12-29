@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Ran a read-only Careers smoke: 27 roles loaded, `network` filtering narrowed the list to 9 roles, role details opened, and the application form rendered without submitting candidate data.
 - Ran an authenticated live Admin route smoke across all eleven internal workspaces: HTTP 200 responses, expected content, no outage/error-boundary states, and zero console/page errors.
 - Rechecked mobile layout at 390×844 for Attendance, Resume DB and Work Hub; all three pages passed the horizontal-overflow gate.
 - Added semantic table-header regression assertions for the active Candidates, Clients, Roles, Reports and Settings workspaces; the full frontend suite now passes 32 files / 216 tests.

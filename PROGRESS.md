@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Public Careers live smoke
+
+- Public Careers loaded 27 live roles after the Hostinger edge check completed; the visible role list and application form rendered successfully.
+- Searching `network` narrowed the visible list to 9 of 27 roles, and opening a role detail displayed the role-specific application prompt without submitting data.
+
 ## 2026-12-29 — Live Admin route and mobile smoke
 
 - Authenticated Playwright smoke passed all eleven internal Admin routes (`/command-centre`, `/briefcase`, `/candidates`, `/resume-database`, `/submissions`, `/roles`, `/clients`, `/placements`, `/attendance`, `/reports` and `/settings`): every route returned HTTP 200, rendered its expected content, and showed no outage or error-boundary state.
