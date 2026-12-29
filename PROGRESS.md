@@ -5,6 +5,7 @@
 - Added authenticated-shell focus management so internal route changes move keyboard focus to the primary `main` landmark. This closes a concrete navigation accessibility gap without changing route permissions or business behavior.
 - AppShell focused tests passed 10/10; ESLint and the production build passed. The full frontend regression baseline remains scheduled for the release gate.
 - Commit `61871b1` was pushed and the custom domain advanced to that release. The follow-up reduced-motion commit `183f2d0` is CI-green but its direct Vercel promotion was rejected by the free-tier daily deployment quota; the live alias remains safely on `61871b1`.
+- Shared modal focus was corrected so rerenders preserve the active field instead of refocusing the close button. Full frontend regression passed 34 files / 234 tests; the source-only follow-up remains queued behind the documented Vercel quota.
 
 ## 2026-12-30 — Interaction semantics and accidental-submit audit
 

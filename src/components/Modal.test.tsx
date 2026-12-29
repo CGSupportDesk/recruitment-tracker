@@ -40,6 +40,16 @@ describe('Modal', () => {
     expect(trigger).toHaveFocus();
   });
 
+  it('does not steal focus when an open dialog rerenders', () => {
+    const { rerender } = render(<Modal title="Edit client" open onClose={() => undefined}><label>Client name<input aria-label="Client name" /></label></Modal>);
+    const input = screen.getByRole('textbox', { name: 'Client name' });
+    input.focus();
+
+    rerender(<Modal title="Edit client" open onClose={() => undefined}><label>Client name<input aria-label="Client name" /></label></Modal>);
+
+    expect(input).toHaveFocus();
+  });
+
   it('renders nothing while closed', () => {
     render(<Modal title="Hidden" open={false} onClose={vi.fn()}>Hidden content</Modal>);
 

@@ -32,7 +32,8 @@ export function Modal({ title, open, onClose, children, width = 'md' }: ModalPro
       }
       return undefined;
     }
-    if (!wasOpenRef.current) {
+    const justOpened = !wasOpenRef.current;
+    if (justOpened) {
       restoreFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       wasOpenRef.current = true;
     }
@@ -47,7 +48,7 @@ export function Modal({ title, open, onClose, children, width = 'md' }: ModalPro
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     };
     window.addEventListener('keydown', handleKeyDown);
-    closeButtonRef.current?.focus();
+    if (justOpened) closeButtonRef.current?.focus();
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose, open]);
 
