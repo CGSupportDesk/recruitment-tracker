@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Smart Resume bulk-upload status now identifies failed filenames for partial-success recovery; full frontend QA now passes 33 files / 228 tests, lint and build pass.
 - Recorded the Careers retry source release and deployment boundary: source is tested and pushed, but Vercel's free-plan daily deployment quota currently prevents promotion; the visitor-facing change is not claimed live.
 - Added an in-page Careers role retry action for transient role-loading failures, with regression coverage proving recovery without losing page context; full frontend QA now passes 33 files / 227 tests.
 - Ran the read-only Smart Resume benchmark: ranked and no-query searches both returned 20/20 HTTP 200; p95 was 1,754.2ms and 228.0ms respectively, with cold-start variance retained as an open infrastructure observation.

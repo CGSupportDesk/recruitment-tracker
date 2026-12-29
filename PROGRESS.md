@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-29 — Added bulk upload failure identification
+
+- Smart Resume bulk uploads now identify up to five failed filenames in the status message, with an “and more” suffix for larger failure batches.
+- Added partial-success regression coverage; full frontend QA passes 33 files / 228 tests, ESLint and the production build pass.
+
 ## 2026-12-29 — Careers retry source release awaiting Vercel quota
 
 - The in-page Careers role retry is pushed as `d835d8e` and passes 227 frontend tests, lint and build.

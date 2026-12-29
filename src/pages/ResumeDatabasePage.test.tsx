@@ -304,6 +304,20 @@ describe('ResumeDatabasePage HR review workflow', () => {
     expect(api.searchOracleCandidates).toHaveBeenCalledTimes(1);
   });
 
+  it('identifies failed files when a bulk upload partially succeeds', async () => {
+    api.searchOracleCandidates.mockResolvedValue({ items: [], total: 0, page: 1, page_size: 10 });
+    api.uploadOracleResumes.mockResolvedValue({ results: [{ filename: 'accepted.pdf' }, { filename: 'rejected.docx', error: 'Unsupported document' }] });
+
+    render(<ResumeDatabasePage />);
+    const files = [
+      new File(['%PDF-1.7'], 'accepted.pdf', { type: 'application/pdf' }),
+      new File(['bad'], 'rejected.docx', { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }),
+    ];
+    fireEvent.change(screen.getByLabelText('Upload PDF or DOCX resumes'), { target: { files } });
+
+    expect(await screen.findByRole('status')).toHaveTextContent('1 resume(s) queued, 1 failed. Failed files: rejected.docx.');
+  });
+
   it('exposes the bounded review reprocess action only to HR Leads', async () => {
     api.searchOracleCandidates.mockResolvedValue({ items: [], total: 0, page: 1, page_size: 10 });
     api.reprocessOracleReviewBatch.mockResolvedValue({ requested: 25, queued: 25, skipped: 0, enqueue_failures: 0 });
