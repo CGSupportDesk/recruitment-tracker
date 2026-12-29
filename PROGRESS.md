@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Live Admin route and mobile smoke
+
+- Authenticated Playwright smoke passed all eleven internal Admin routes (`/command-centre`, `/briefcase`, `/candidates`, `/resume-database`, `/submissions`, `/roles`, `/clients`, `/placements`, `/attendance`, `/reports` and `/settings`): every route returned HTTP 200, rendered its expected content, and showed no outage or error-boundary state.
+- The browser recorded zero console errors and zero page errors during the route pass.
+- Mobile overflow checks at 390×844 passed for Attendance, Resume DB and Work Hub; each page remained at a 390 px document width with no horizontal overflow.
+
 ## 2026-12-29 — Oracle storage and service recheck
 
 - Read-only SSH verification confirms the Oracle VM still has only the 46.6 GB boot disk: 30 GB root, 15 GB `/var/oled`, and no attached private resume volume.
