@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-29 — Fresh release regression gate
+
+- Current checkout passed the full frontend suite: 32 test files / 210 tests.
+- Current checkout passed the full backend suite: 323 tests; the only warning is the existing `pytest-asyncio` deprecation notice.
+- Hosted continuity passed with Oracle enabled: internal and careers shells returned HTTP 200, retired internal API routes returned HTTP 410, protected Oracle search returned HTTP 401 unauthenticated, Oracle `/ready` returned HTTP 200, 27 public roles were available, and both CORS preflights passed.
+- The ErrorBoundary console messages are intentional failure-path test output; no test failed and no production data was mutated.
+
 ## 2026-12-29 — Post-reset authorization QA
 
 - Re-ran the live Admin, HR Lead and HR Executive read-scope matrix after the Admin credential update: 57/57 assertions passed.
