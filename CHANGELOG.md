@@ -1356,3 +1356,9 @@
 - Mobile Performance scored 93 with FCP 2.5s, LCP 2.7s, TBT 30ms and CLS 0.
 - Confirmed 9 requests / 111,042 bytes transferred and no dashboard chart request on the unauthenticated path.
 
+## 2026-12-29 — Accessibility scan and Careers contrast fix
+
+- Corrected Careers muted text to meet WCAG AA contrast.
+- Deployed the source fix to the Vercel project and verified the internal login with axe-core: 0 violations.
+- Identified that Hostinger Careers still serves an older static archive; republication is recorded as an outstanding deployment task.
+

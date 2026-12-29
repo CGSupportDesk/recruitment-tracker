@@ -3539,3 +3539,9 @@ Last verified in this session:
 - Ran Lighthouse against the live internal shell with a new isolated browser profile.
 - Final mobile Performance score: **93**; FCP 2.5s, LCP 2.7s, TBT 30ms, CLS 0.
 - The trace had 9 requests / 111,042 bytes transferred and no chart bundle request, proving the unauthenticated login path is isolated from dashboard charts.
+
+## 2026-12-29 — Live axe accessibility scan
+
+- Installed a Chrome 159-compatible driver and ran axe-core 4.14.1 against the live internal and Careers surfaces.
+- Internal Vercel login passed with 0 WCAG 2A/2AA violations.
+- Careers returned one contrast violation because Hostinger is serving an older static archive; the source fix (`text-slate-500` → `text-slate-600`) is committed and the Vercel deployment is updated, while Hostinger republication remains outstanding.

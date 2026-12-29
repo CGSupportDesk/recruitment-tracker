@@ -12,3 +12,4 @@
 - [ ] Execute and evidence backup restoration.
 - [ ] Complete release-candidate browser/accessibility/performance matrix.
 - [x] Run authenticated browser matrix on Chrome, Firefox and WebKit with isolated QA credentials.
+- [ ] Republish the current `dist/` output to Hostinger Careers; the live copy is older than the current repository build.
