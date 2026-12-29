@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Live Smart Resume search benchmark
+
+- Read-only Oracle burst with concurrency 4 returned 20/20 HTTP 200 for ranked `engineer` search; median latency was 216.2 ms and p95 was 1,912.4 ms because of a cold-start outlier.
+- The default no-query Resume Database path returned 20/20 HTTP 200 with 207.9 ms median and 282.3 ms p95 latency.
+- No candidates, resumes or search data were changed.
+
 ## 2026-12-29 — Cross-browser verifier hardening
 
 - Hardened `infra/verify-live-ui.ps1` to generate a unique Playwright session name by default, preventing stale or parallel runs from failing with `EADDRINUSE`.

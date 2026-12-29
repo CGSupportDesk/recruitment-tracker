@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Ran a live read-only Smart Resume benchmark: ranked and default searches returned 20/20 HTTP 200; default p95 was 282.3 ms and ranked median was 216.2 ms, with a documented cold-start outlier.
 - Hardened the live UI verifier with unique default Playwright sessions; Firefox and WebKit smoke passed the full route, mobile, role-guard and Careers matrix with zero console/page errors.
 - Rechecked Oracle operations over SSH: API, worker, Caddy and the backup timer are active; the latest database/resume backup passed verification and freshness remains within the 36-hour limit.
 - Re-ran dependency and secret hygiene checks: JavaScript production dependencies have 0 reported vulnerabilities, Python requirements have no known vulnerabilities, and the tracked-secret scan passed across 237 files.
