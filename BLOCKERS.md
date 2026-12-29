@@ -7,6 +7,7 @@
 - Severity: High for the planned 50 GB+ resume library.
 - Status: IN PROGRESS — current VM is healthy, but the required capacity is not provisioned.
 - Evidence (read-only recheck, 29 Dec 2026): `lsblk` still shows only the 46.6 GB boot disk, with a 29.5 GB root logical volume and a separate 15 GB `/var/oled` logical volume; no additional resume block volume is mounted. The root filesystem has approximately 9.1 GB free and `/var/lib/truhyre/resumes` uses approximately 1.5 GB. Oracle API and worker services remain active.
+- Fresh read-only instance metadata confirms the VM is in `ap-hyderabad-1` on the `VM.Standard.E2.1.Micro` shape. The VM has no OCI CLI/configuration available, so quota and Always Free eligibility still require a read-only check in the authenticated OCI Console before any volume creation is considered.
 - Risk: the current setup can continue serving the imported library, but it cannot safely meet the stated 50 GB minimum or future 10 GB growth requirement with the current root volume and same-volume backups.
 - Constraint: no paid resource, billing change or unapproved cloud mutation will be created automatically.
 - Next action: provision or attach an approved Always Free-compatible private volume of at least 50 GB, mount it as the resume storage root, migrate/verify the existing private files and re-run readiness plus backup/restore checks.

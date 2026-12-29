@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-29 — Live authorization and Oracle storage recheck
+
+- The live role-isolation verifier passed for Admin, HR Lead and HR Executive after the Admin credential update; all 57 expected status checks passed and no production records were mutated.
+- Oracle instance metadata confirms `ap-hyderabad-1` on `VM.Standard.E2.1.Micro`. The VM still has only the 46.6 GB boot disk; resumes use 1.5 GB and local backups use 11 GB. No additional volume was created.
+- The 50 GB+ private resume-volume requirement remains open pending a read-only OCI Console quota/Always Free eligibility check.
+
 ## 2026-12-29 — Smart Resume completeness audit
 
 - Read-only audit covered all 5,591 live profiles across 56 pages: 5,547 extraction-complete records; 5,490 flagged for review.
