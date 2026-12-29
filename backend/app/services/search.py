@@ -5,6 +5,22 @@ from sqlalchemy import Select, String, and_, case, func, or_, select, text
 from ..models import Application, Candidate, Role
 
 
+def _search_order_invalid_name(candidate: type[Candidate]):
+    """Return a cheap ordering predicate for the first search page.
+
+    The API response still applies the full defensive displayability checks,
+    and the review-complete filter retains the full predicate below. The
+    default ordering only needs to keep explicitly reviewed, null and blank
+    names after usable rows; running several regexes across thousands of rows
+    made a cold first page disproportionately slow on the Always Free VM.
+    """
+    return or_(
+        candidate.extraction_review_required.is_(True),
+        candidate.full_name.is_(None),
+        func.btrim(candidate.full_name) == '',
+    )
+
+
 def candidate_search_query(query: str | None, role_id: UUID | str | None, skill: str | None, min_experience: int | None, limit: int | None = 100, offset: int = 0, text_only: bool = False, review_required: bool | None = None, location: str | None = None) -> Select:
     statement = select(Candidate)
     ranked = False
@@ -104,7 +120,7 @@ def candidate_search_query(query: str | None, role_id: UUID | str | None, skill:
                 + case((Candidate.previous_companies.ilike(pattern), 0.10), else_=0.0)
             )
         statement = statement.order_by(
-            invalid_name.asc(),
+            _search_order_invalid_name(Candidate).asc(),
             weighted_rank.desc(),
             func.coalesce(Candidate.full_name, '').asc(),
         ).params(search_query=normalized_query)
@@ -114,7 +130,7 @@ def candidate_search_query(query: str | None, role_id: UUID | str | None, skill:
         # first made the Smart Resume Database look empty. Review-required and
         # legacy-artifact rows remain available after usable profiles.
         statement = statement.order_by(
-            invalid_name.asc(),
+            _search_order_invalid_name(Candidate).asc(),
             func.coalesce(Candidate.full_name, '').asc(),
             Candidate.created_at.desc(),
         )

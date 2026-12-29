@@ -18,6 +18,7 @@ def test_broad_search_prioritizes_named_profiles_before_review_required_rows():
     assert 'trim(candidates.full_name)' in sql
     assert 'candidates.extraction_review_required' in sql
     assert 'candidates.created_at desc' in sql
+    assert ' ~ ' not in sql
 
 
 def test_keyword_search_keeps_full_text_filter_and_rank_ordering():

@@ -1164,3 +1164,10 @@
 - Extractor coverage passes 36 tests and the full backend suite passes 323 tests.
 - Oracle readiness passed after rollout; a bounded 50-resume review reprocess completed with zero enqueue failures. The live audit measured additional explicit location, skills, title, employer and education values without fabricating missing facts.
 
+## 2026-12-29 — Reduce cold Smart Resume ordering cost
+
+- Simplified first-page search ordering to use the persisted review flag and null/blank name checks.
+- Retained full legacy-name validation for review-complete filtering and response serialization.
+- This avoids applying multiple regular expressions to every candidate on the constrained Oracle VM while preserving the safety boundary.
+- Verification: focused search tests pass 9/9; full backend suite passes 323 tests.
+
