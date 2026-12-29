@@ -6,6 +6,7 @@
 - Full frontend QA passes 33 files / 228 tests and full backend QA passes 324 tests with one existing `pytest-asyncio` deprecation warning.
 - Live Oracle contract verification passes 35/35 checks; role isolation and mutation-boundary verification both pass without production data changes.
 - The current Vercel production deployment reports the latest QA commit, so the source/live deployment mismatch is cleared.
+- Rendered Chrome smoke passes 11 internal routes, 3 mobile routes, 2 role guards and public Careers with zero console or page errors.
 
 ## 2026-12-29 — Attendance workflow regression recheck
 
