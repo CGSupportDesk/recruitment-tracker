@@ -112,7 +112,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
         <div className="absolute left-[34%] top-20 h-52 w-52 rounded-full bg-brand-100/10 blur-3xl" />
         <div className="absolute bottom-[-5rem] left-[52%] h-64 w-64 rounded-full bg-brand-200/10 blur-3xl" />
       </div>
-       <div className="relative mx-auto flex min-h-screen w-full max-w-[1680px] flex-wrap gap-5 px-4 py-6 sm:px-6 lg:gap-6 lg:px-8 2xl:px-10">
+       <div className="relative mx-auto flex min-h-screen w-full max-w-[1840px] flex-wrap gap-5 px-4 py-6 sm:px-6 lg:gap-6 lg:px-8 2xl:px-8">
         <aside className="hidden w-[148px] shrink-0 lg:block">
           <div className="sticky top-7 rounded-3xl border border-white/80 bg-white/95 px-3 py-5 shadow-soft backdrop-blur">
             <div className="mx-auto mb-5 h-11 w-11 overflow-hidden rounded-2xl shadow-lg shadow-brand-600/25">
