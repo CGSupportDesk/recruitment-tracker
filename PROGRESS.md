@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-30 — Storage safety and artifact-gate recheck
+
+- Re-ran the private resume storage safety tests: 4/4 passed, including oversized-upload cleanup, interrupted-stream cleanup, low-free-space refusal and path traversal protection.
+- Re-ran the project artifact gate: 35 required documents, 57 structured test cases and 11 traceability rows passed validation.
+- Oracle quota/home-region capacity remains unverified because no authenticated Oracle Console tab was available; no OCI resource or billing state was changed.
+
 ## 2026-12-30 — Hosted alias and platform-status recheck
 
 - Hosted continuity preflight passed: internal and Careers shells returned 200, protected Oracle candidate search returned 401, Oracle health/readiness remained reachable, and retired Vercel API boundaries returned 410.
