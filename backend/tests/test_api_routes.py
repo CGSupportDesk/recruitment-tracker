@@ -2068,6 +2068,8 @@ def test_client_submission_rejects_unknown_role_before_insert():
                 'candidate_id': str(candidate_id),
                 'role_id': '00000000-0000-0000-0000-000000000031',
                 'candidate_summary': 'Strong recruiter profile',
+                'jd_shared': True,
+                'interview_tips_shared': True,
             },
         )
     finally:
@@ -2075,6 +2077,33 @@ def test_client_submission_rejects_unknown_role_before_insert():
 
     assert response.status_code == 400
     assert response.json()['detail'] == 'Role not found.'
+
+
+def test_client_submission_requires_both_client_sharing_confirmations():
+    from backend.app.models import Candidate
+
+    candidate_id = UUID('00000000-0000-0000-0000-000000000036')
+    candidate = Candidate(id=candidate_id, resume_fingerprint='f' * 64)
+
+    class FakeSession:
+        async def scalar(self, _statement):
+            return candidate
+
+    async def submission_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = submission_database
+    try:
+        response = TestClient(app).post(
+            '/api/v1/client-submissions',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            json={'candidate_id': str(candidate_id), 'role_id': str(UUID('00000000-0000-0000-0000-000000000037')), 'candidate_summary': 'Candidate summary', 'jd_shared': True},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 400
+    assert response.json()['detail'] == 'Confirm that the JD and interview tips were shared before submitting the candidate.'
 
 
 def test_client_submission_rejects_resume_from_another_candidate():
@@ -2106,7 +2135,7 @@ def test_client_submission_rejects_resume_from_another_candidate():
         response = TestClient(app).post(
             '/api/v1/client-submissions',
             headers={'Authorization': f'Bearer {token("admin")}'},
-            json={'candidate_id': str(candidate_id), 'role_id': str(role_id), 'resume_id': str(resume_id), 'candidate_summary': 'Strong recruiter profile'},
+            json={'candidate_id': str(candidate_id), 'role_id': str(role_id), 'resume_id': str(resume_id), 'candidate_summary': 'Strong recruiter profile', 'jd_shared': True, 'interview_tips_shared': True},
         )
     finally:
         app.dependency_overrides[get_db] = no_database
@@ -2309,7 +2338,7 @@ def test_hr_executive_cannot_submit_visible_candidate_to_unassigned_role():
         response = TestClient(app).post(
             '/api/v1/client-submissions',
             headers={'Authorization': f'Bearer {token("hr_executive")}'},
-            json={'candidate_id': str(candidate_id), 'role_id': str(role_id), 'candidate_summary': 'Candidate summary'},
+            json={'candidate_id': str(candidate_id), 'role_id': str(role_id), 'candidate_summary': 'Candidate summary', 'jd_shared': True, 'interview_tips_shared': True},
         )
     finally:
         app.dependency_overrides[get_db] = no_database
@@ -2388,7 +2417,7 @@ def test_submission_inherits_role_client_when_client_is_omitted():
         response = TestClient(app).post(
             '/api/v1/client-submissions',
             headers={'Authorization': f'Bearer {token("admin")}'},
-            json={'candidate_id': str(candidate_id), 'role_id': str(role_id), 'candidate_summary': 'Candidate summary'},
+            json={'candidate_id': str(candidate_id), 'role_id': str(role_id), 'candidate_summary': 'Candidate summary', 'jd_shared': True, 'interview_tips_shared': True},
         )
     finally:
         app.dependency_overrides[get_db] = no_database

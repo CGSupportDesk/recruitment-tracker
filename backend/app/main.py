@@ -1724,6 +1724,8 @@ async def role_matches(role_id: UUID, claims: dict = Depends(require_hr), db: As
 
 @app.post('/api/v1/client-submissions')
 async def create_client_submission(payload: ClientSubmissionCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict:
+    if not payload.jd_shared or not payload.interview_tips_shared:
+        raise HTTPException(status_code=400, detail='Confirm that the JD and interview tips were shared before submitting the candidate.')
     if await get_visible_candidate(payload.candidate_id, claims, db) is None:
         raise HTTPException(status_code=403, detail='You do not have access to this candidate.')
     role = await db.get(Role, payload.role_id)
@@ -1782,7 +1784,7 @@ async def list_client_submissions(candidate_id: UUID | None = None, role_id: UUI
         total = None
         statement = statement.limit(limit)
     items = [
-        {'id': item.id, 'candidate_id': item.candidate_id, 'role_id': item.role_id, 'client_id': item.client_id, 'submitted_by': item.submitted_by, 'submitted_at': item.submitted_at, 'candidate_summary': item.candidate_summary, 'client_response': item.client_response, 'response_status': item.response_status}
+        {'id': item.id, 'candidate_id': item.candidate_id, 'role_id': item.role_id, 'client_id': item.client_id, 'submitted_by': item.submitted_by, 'submitted_at': item.submitted_at, 'candidate_summary': item.candidate_summary, 'resume_id': item.resume_id, 'jd_shared': item.jd_shared, 'interview_tips_shared': item.interview_tips_shared, 'client_response': item.client_response, 'response_status': item.response_status}
         for item in (await db.execute(statement)).scalars().all()
     ]
     if pagination_requested:
@@ -1811,7 +1813,7 @@ async def update_client_submission(submission_id: UUID, payload: ClientSubmissio
     await write_audit(db, claims, 'client_submission.updated', 'client_submission', submission.id, {'fields': sorted(fields)})
     await db.commit()
     await db.refresh(submission)
-    return {'submission': {'id': submission.id, 'candidate_id': submission.candidate_id, 'role_id': submission.role_id, 'client_id': submission.client_id, 'candidate_summary': submission.candidate_summary, 'client_response': submission.client_response, 'response_status': submission.response_status, 'response_at': submission.response_at}}
+    return {'submission': {'id': submission.id, 'candidate_id': submission.candidate_id, 'role_id': submission.role_id, 'client_id': submission.client_id, 'candidate_summary': submission.candidate_summary, 'resume_id': submission.resume_id, 'jd_shared': submission.jd_shared, 'interview_tips_shared': submission.interview_tips_shared, 'client_response': submission.client_response, 'response_status': submission.response_status, 'response_at': submission.response_at}}
 
 
 def serialize_placement(placement: Placement) -> dict[str, object]:

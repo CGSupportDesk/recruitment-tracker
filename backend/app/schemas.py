@@ -143,6 +143,8 @@ class ClientSubmissionCreate(BaseModel):
     client_id: UUID | None = None
     candidate_summary: str = Field(min_length=1)
     resume_id: UUID | None = None
+    jd_shared: bool = False
+    interview_tips_shared: bool = False
 
 
 class ClientSubmissionUpdate(BaseModel):

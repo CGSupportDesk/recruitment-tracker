@@ -45,12 +45,29 @@ describe('SubmissionsPage', () => {
     fireEvent.change(screen.getByLabelText('Candidate to submit'), { target: { value: 'candidate-1' } });
     fireEvent.change(screen.getByLabelText('Role for client submission'), { target: { value: 'role-1' } });
     fireEvent.change(screen.getByLabelText('Candidate summary'), { target: { value: 'Strong sourcing background.' } });
+    fireEvent.click(screen.getByLabelText('JD shared with client'));
+    fireEvent.click(screen.getByLabelText('Interview tips shared with client'));
     fireEvent.submit(screen.getByRole('button', { name: 'Submit candidate to client' }).closest('form')!);
 
     await waitFor(() => expect(api.createOracleClientSubmission).toHaveBeenCalledWith({
-      candidate_id: 'candidate-1', role_id: 'role-1', client_id: 'client-1', candidate_summary: 'Strong sourcing background.',
+      candidate_id: 'candidate-1', role_id: 'role-1', client_id: 'client-1', candidate_summary: 'Strong sourcing background.', jd_shared: true, interview_tips_shared: true,
     }));
     expect(await screen.findByText('Candidate submitted to the client.')).toBeInTheDocument();
+  });
+
+  it('does not allow submission until both sharing confirmations are checked', async () => {
+    api.fetchOracleClientSubmissions.mockResolvedValue([]);
+    render(<SubmissionsPage {...props} />);
+
+    fireEvent.change(screen.getByLabelText('Candidate to submit'), { target: { value: 'candidate-1' } });
+    fireEvent.change(screen.getByLabelText('Role for client submission'), { target: { value: 'role-1' } });
+    fireEvent.change(screen.getByLabelText('Candidate summary'), { target: { value: 'Prepared candidate.' } });
+
+    expect(screen.getByRole('button', { name: 'Submit candidate to client' })).toBeDisabled();
+    fireEvent.submit(screen.getByRole('button', { name: 'Submit candidate to client' }).closest('form')!);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Confirm that the JD and interview tips were shared');
+    expect(api.createOracleClientSubmission).not.toHaveBeenCalled();
   });
 
   it('blocks a duplicate candidate and role before calling the API', async () => {
@@ -61,6 +78,8 @@ describe('SubmissionsPage', () => {
     fireEvent.change(screen.getByLabelText('Candidate to submit'), { target: { value: 'candidate-1' } });
     fireEvent.change(screen.getByLabelText('Role for client submission'), { target: { value: 'role-1' } });
     fireEvent.change(screen.getByLabelText('Candidate summary'), { target: { value: 'Duplicate attempt' } });
+    fireEvent.click(screen.getByLabelText('JD shared with client'));
+    fireEvent.click(screen.getByLabelText('Interview tips shared with client'));
     fireEvent.submit(screen.getByRole('button', { name: 'Submit candidate to client' }).closest('form')!);
 
     expect(await screen.findByText('This candidate has already been submitted for this role.')).toBeInTheDocument();
@@ -120,6 +139,8 @@ describe('SubmissionsPage', () => {
     fireEvent.change(screen.getByLabelText('Candidate to submit'), { target: { value: 'candidate-1' } });
     fireEvent.change(screen.getByLabelText('Role for client submission'), { target: { value: 'role-1' } });
     fireEvent.change(screen.getByLabelText('Candidate summary'), { target: { value: 'Strong candidate.' } });
+    fireEvent.click(screen.getByLabelText('JD shared with client'));
+    fireEvent.click(screen.getByLabelText('Interview tips shared with client'));
     fireEvent.submit(screen.getByRole('button', { name: 'Submit candidate to client' }).closest('form')!);
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Submission service unavailable');

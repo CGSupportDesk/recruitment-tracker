@@ -53,11 +53,16 @@ export async function ensureContinuityTables() {
       submitted_by uuid,
       submitted_at timestamptz not null default now(),
       candidate_summary text not null,
+      jd_shared boolean not null default false,
+      interview_tips_shared boolean not null default false,
       client_response text,
       response_status text not null default 'Awaiting response',
       response_at timestamptz,
       unique (candidate_id, role_id)
     )`);
+  await sql.query(`alter table public.client_submissions
+    add column if not exists jd_shared boolean not null default false,
+    add column if not exists interview_tips_shared boolean not null default false`);
   await sql.query(`create table if not exists public.continuity_communications (
       id uuid primary key,
       candidate_id uuid,

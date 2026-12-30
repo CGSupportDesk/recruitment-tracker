@@ -71,7 +71,7 @@ The migration creates a generated PostgreSQL `tsvector`, a GIN full-text index, 
 
 - `POST /api/v1/roles` creates a role and returns up to 50 explainable recommendations. Each result includes a score broken into skills, experience, job title, location, and qualifications, plus matched skills, missing skills, availability, and review warnings. It never submits a candidate automatically.
 - `GET /api/v1/roles/{role_id}/matches` recomputes ranked recommendations for a role.
-- `POST /api/v1/client-submissions` records the candidate, role, client, recruiter, summary, and resume. A database unique constraint returns `409` for a repeated candidate-role submission.
+- `POST /api/v1/client-submissions` records the candidate, role, client, recruiter, summary, resume and the required `jd_shared`/`interview_tips_shared` confirmations. The API rejects a submission unless both are `true`; a database unique constraint returns `409` for a repeated candidate-role submission. Existing records default to false until HR verifies their history.
 - `GET/POST/PATCH /api/v1/tasks` supports daily recruiter task lists, due dates, status, and HR Lead reassignment.
 - `GET/POST /api/v1/communications` stores call, WhatsApp, email, meeting, and internal note history with direction, summary, and last-contact timestamps.
 - `GET /api/v1/reports/productivity` returns role-protected team productivity metrics for a selected date range, including completed/open/overdue tasks, active candidates and client submissions.

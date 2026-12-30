@@ -62,13 +62,14 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         if (req.method === 'POST') {
           const body = readBody<Record<string, unknown>>(req);
           if (!body.candidate_id || !body.role_id || !body.candidate_summary) return send(res, 400, { error: 'Candidate, role and summary are required.' });
+          if (body.jd_shared !== true || body.interview_tips_shared !== true) return send(res, 400, { error: 'Confirm that the JD and interview tips were shared before submitting the candidate.' });
           if (profile.role === 'hr_executive') {
             const visible = await sql.query('select id from public.candidate_submissions where id = $1 and assigned_to = $2 limit 1', [body.candidate_id, profile.id]);
             if (!visible.length) return send(res, 403, { error: 'You can only submit candidates assigned to you.' });
           }
           const duplicate = await continuitySql.query('select id from public.client_submissions where candidate_id = $1 and role_id = $2 limit 1', [body.candidate_id, body.role_id]);
           if (duplicate.length) return send(res, 409, { error: 'This candidate has already been submitted for this role.' });
-          const rows = await continuitySql.query('insert into public.client_submissions (id,candidate_id,role_id,client_id,submitted_by,candidate_summary) values ($1,$2,$3,$4,$5,$6) returning *', [continuityId(), body.candidate_id, body.role_id, body.client_id ?? null, profile.id, String(body.candidate_summary).trim()]);
+          const rows = await continuitySql.query('insert into public.client_submissions (id,candidate_id,role_id,client_id,submitted_by,candidate_summary,jd_shared,interview_tips_shared) values ($1,$2,$3,$4,$5,$6,$7,$8) returning *', [continuityId(), body.candidate_id, body.role_id, body.client_id ?? null, profile.id, String(body.candidate_summary).trim(), true, true]);
           return send(res, 201, rows[0]);
         }
         if (req.method === 'PATCH') {

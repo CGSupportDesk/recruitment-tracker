@@ -276,6 +276,9 @@ export interface OracleClientSubmission {
   submitted_by: string | null;
   submitted_at: string;
   candidate_summary: string | null;
+  resume_id?: string | null;
+  jd_shared: boolean;
+  interview_tips_shared: boolean;
   client_response: string | null;
   response_status: string;
 }
@@ -288,7 +291,7 @@ export async function fetchOracleClientSubmissions(pagination?: { page?: number;
   return apiFetch<OracleClientSubmission[] | { submissions: OracleClientSubmission[]; total: number; page: number; page_size: number }>(appendQuery(path, query));
 }
 
-export async function createOracleClientSubmission(payload: { candidate_id: string; role_id: string; client_id?: string | null; candidate_summary: string; resume_id?: string | null }) {
+export async function createOracleClientSubmission(payload: { candidate_id: string; role_id: string; client_id?: string | null; candidate_summary: string; resume_id?: string | null; jd_shared: boolean; interview_tips_shared: boolean }) {
   return apiFetch<{ id: string; status: string }>(usesOracleApi ? '/api/v1/client-submissions' : '/api/data?resource=client-submissions', { method: 'POST', body: JSON.stringify(payload) });
 }
 

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added a mandatory client-sharing checklist to client submissions: HR must confirm both “JD shared” and “Interview tips shared” before the UI enables submission, and the Oracle/legacy API rejects any bypass. Existing history remains readable with false/unverified defaults; new migration `029_client_submission_sharing_checklist.sql` adds the fields.
 - Hardened the Neon-to-Oracle cutover preflight so the explicit staff-migration write guard canonicalizes PostgreSQL schemes, default ports and trailing slashes, and rejects URLs without a database name; added regression coverage and re-ran the 16-check release gate (337 backend tests passed).
 - Hardened live bundle verification to inspect referenced lazy route chunks and to fail when frontend runtime source changed after the live release marker. Local/Vercel chunk hashes may differ by build environment, but missing chunks and source/live release drift are now blocking signals.
 - Verified the Git-connected Vercel promotion of `c840e3a`: lazy-bundle/source-drift verification, hosted continuity and the authenticated Chrome UI matrix all passed; the Reports heading fix is confirmed live with zero console/page errors.
