@@ -1482,6 +1482,44 @@ def test_admin_retention_audit_reports_stale_candidates_and_storage(monkeypatch)
     assert response.json()['deletion_enabled'] is False
 
 
+def test_admin_retention_audit_fails_closed_when_storage_capacity_cannot_be_measured(monkeypatch):
+    from backend.app import main
+    from types import SimpleNamespace
+
+    class Result:
+        def one(self):
+            return SimpleNamespace(candidate_count=0, stale_candidate_count=0)
+
+        def all(self):
+            return []
+
+    class FakeSession:
+        async def execute(self, _statement):
+            return Result()
+
+        async def scalar(self, _statement):
+            return 0
+
+    async def retention_database():
+        yield FakeSession()
+
+    def unavailable_storage(_root):
+        raise OSError('resume volume unavailable')
+
+    monkeypatch.setattr(main.shutil, 'disk_usage', unavailable_storage)
+    app.dependency_overrides[get_db] = retention_database
+    try:
+        response = TestClient(app).get('/api/v1/retention/audit', headers={'Authorization': f'Bearer {token("admin")}'})
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 200
+    assert response.json()['storage_total_bytes'] is None
+    assert response.json()['storage_free_bytes'] is None
+    assert response.json()['storage_capacity_required_bytes'] == 50 * 1024 * 1024 * 1024
+    assert response.json()['storage_capacity_compliant'] is False
+
+
 def test_admin_cannot_delete_current_account():
     response = TestClient(app).delete(
         '/api/users/00000000-0000-0000-0000-000000000001',

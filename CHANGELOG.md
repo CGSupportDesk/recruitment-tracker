@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added backend regression coverage for unavailable resume-storage capacity telemetry; retention audit responses now remain explicitly non-compliant when the disk cannot be measured.
 - Corrected the Admin Settings storage card so missing capacity telemetry is shown as `Not verified` rather than falsely marked `Met`; added a regression test and an accessible status notice explaining that the 50 GB requirement remains unproven until the private volume is measured.
 - Added a shared route-aware page heading inside the main landmark and a regression contract requiring exactly one visible page `h1`; live Edge QA now passes the full browser verifier with zero console/page errors.
 - Hardened `infra/verify-live-bundle.ps1` so test/spec-only commits after a live runtime release do not create false promotion failures; commit-bound bundle verification now passes against the promoted `19986d8` runtime.

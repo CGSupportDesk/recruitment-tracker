@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-30 — Storage capacity failure-path coverage
+
+- Added a backend retention-audit regression proving that unavailable disk telemetry returns null total/free capacity and `storage_capacity_compliant: false`.
+- Focused retention tests passed 4/4; the full backend count is now 332 tests after this coverage addition.
+
 ## 2026-12-30 — Storage readiness display corrected
 
 - Admin Settings no longer treats a legacy or incomplete retention-audit response as proof that the 50 GB resume-capacity gate is met.
