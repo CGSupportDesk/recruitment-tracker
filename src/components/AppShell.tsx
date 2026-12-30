@@ -112,7 +112,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
         <div className="absolute left-[34%] top-20 h-52 w-52 rounded-full bg-brand-100/10 blur-3xl" />
         <div className="absolute bottom-[-5rem] left-[52%] h-64 w-64 rounded-full bg-brand-200/10 blur-3xl" />
       </div>
-       <div className="relative mx-auto flex min-h-screen w-full max-w-[1840px] flex-wrap gap-5 px-4 py-6 sm:px-6 lg:gap-6 lg:px-8 2xl:px-8">
+       <div className="relative mx-auto flex min-h-screen w-full max-w-[2200px] flex-wrap gap-4 px-4 py-5 sm:px-5 lg:gap-5 lg:px-6 2xl:px-7">
         <aside className="hidden w-[148px] shrink-0 lg:block">
           <div className="sticky top-7 rounded-3xl border border-white/80 bg-white/95 px-3 py-5 shadow-soft backdrop-blur">
             <div className="mx-auto mb-5 h-11 w-11 overflow-hidden rounded-2xl shadow-lg shadow-brand-600/25">
@@ -190,7 +190,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
             ))}
           </nav>
 
-          <div className="grid min-w-0 grid-cols-1 items-stretch gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(280px,320px)] xl:items-start" data-layout="workspace-with-chat">
+          <div className="grid min-w-0 grid-cols-1 items-stretch gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(280px,304px)] xl:items-start" data-layout="workspace-with-chat">
             <main ref={mainRef} id="main-content" aria-label="Main content" tabIndex={-1} className="min-w-0 flex-1 outline-none"><h1 className="sr-only">{pageTitle}</h1><Outlet /></main>
             {profile && <TeamChat profile={profile} />}
           </div>
