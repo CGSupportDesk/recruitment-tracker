@@ -1,15 +1,21 @@
 # truhyre Blockers
 
+## Current source/live parity recheck — 30 Dec 2026
+
+- The current local source is `0423a5f`; its full 16-check release gate passes, including the Admin storage-capacity correction.
+- The custom production alias remains on runtime release `d93152a`. `infra/verify-live-bundle.ps1` correctly detects that the newer frontend runtime has not yet been promoted; no forced Vercel deployment or paid upgrade was attempted.
+- The live release remains operationally healthy under the previously recorded Chrome, Firefox, WebKit and Edge checks. The new Settings capacity-status correction is therefore source-verified but not claimed live until bundle parity passes.
+
 ## Current hosted recheck — 30 Dec 2026
 
 - Hosted continuity remains healthy: internal shell 200, Careers shell 200, Oracle health/readiness boundaries healthy, protected candidate search 401, and retired Vercel API boundaries 410.
-- The current production alias is healthy and now serves runtime release `ef861bc`; `infra/verify-live-bundle.ps1` confirms the release marker and content hash. The latest frontend runtime includes the server-driven Admin resume-capacity status and the lazy-loaded Settings bundle optimization.
+- The current production alias is healthy and serves runtime release `d93152a`; `infra/verify-live-bundle.ps1` confirms the release marker and content hash for that deployed release. The newer Admin storage-capacity correction is pushed but pending promotion.
 - The free-plan deployment quota recovered without a paid upgrade. The controlled production deployment reached Ready and was aliased to `truhyre.theclosinggap.net`.
 - The live Chrome, Firefox and WebKit verifiers pass the five affected table-caption checks, all 11 authenticated routes, 3 mobile routes, 49 responsive checks, role guards and destructive-dialog checks with zero console/page errors.
 
 ## Current release evidence — 30 Dec 2026
 
-- Internal Vercel production alias is serving runtime release `ef861bc`, including the multipart upload client, cross-browser route-loading fix, server-driven Admin resume-capacity status and lazy-loaded Settings route; hosted continuity is passing. The Oracle multipart backend route is deployed and returns the expected validation response for a missing file; no candidate data was created during verification.
+- Internal Vercel production alias is serving runtime release `d93152a`, including the multipart upload client, cross-browser route-loading fix, server-driven Admin resume-capacity status and lazy-loaded Settings route; hosted continuity is passing. The Oracle multipart backend route is deployed and returns the expected validation response for a missing file; no candidate data was created during verification.
 - Backend source commit `9bfb26a` adds explicit CORS support for PDF.js range headers. The guarded systemd rollout was completed from `52eba06` after confirming the existing restricted environment at `/etc/truhyre/backend.env`; the public verifier now returns HTTP 200 for an Oracle preflight requesting `Authorization,Content-Type,Range`, with `Range` allowed. No candidate data, DNS or billing settings were changed.
 - Hostinger Careers was republished from the same verified `dist/` output. The served `assets/index-Cs5ZToVq.js` is byte-for-byte identical to the local release asset and includes the named `careers-heading` landmark.
 - No production data, DNS, corporate root site or paid cloud resource was changed during this publication.
