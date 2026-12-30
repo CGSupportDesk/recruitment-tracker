@@ -174,33 +174,28 @@ async page => {
       errors.push(`${label}: Team Chat popup did not open from the bubble`);
       return;
     }
-    if (label.includes("desktop")) {
-      await page.waitForFunction(
-        () => document.querySelector("main")?.parentElement?.className.includes("grid-cols-[minmax(0,1fr)_minmax(320px,380px)]") === true,
-        undefined,
-        { timeout: 5000 },
-      ).catch(() => errors.push(`${label}: desktop Team Chat side rail did not settle before geometry measurement`));
-    }
     if (await page.getByRole("button", { name: "Close team chat" }).count()) errors.push(`${label}: Team Chat exposes a separate close control`);
     const openGeometry = await page.evaluate(() => {
       const main = document.querySelector("main");
       const teamChat = document.getElementById("team-chat-dialog");
       const mainParent = main?.parentElement;
+      const bubble = document.querySelector('button[aria-controls="team-chat-dialog"]');
+      const popupRect = teamChat?.getBoundingClientRect();
+      const bubbleRect = bubble?.getBoundingClientRect();
+      const viewportWidth = document.documentElement.clientWidth;
+      const viewportHeight = document.documentElement.clientHeight;
       return {
-        popupParticipatesInLayout: teamChat ? getComputedStyle(teamChat).position !== "fixed" : false,
+        popupIsFixed: teamChat ? getComputedStyle(teamChat).position === "fixed" : false,
         pageFits: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
         layoutHasChatColumn: Boolean(mainParent?.className.includes("grid-cols-[minmax(0,1fr)_minmax(320px,380px)]")),
-        sectionsSeparated: Boolean(main && teamChat && (
-          main.getBoundingClientRect().right <= teamChat.getBoundingClientRect().left + 1 ||
-          teamChat.getBoundingClientRect().right <= main.getBoundingClientRect().left + 1 ||
-          main.getBoundingClientRect().bottom <= teamChat.getBoundingClientRect().top + 1 ||
-          teamChat.getBoundingClientRect().bottom <= main.getBoundingClientRect().top + 1
-        )),
+        popupInViewport: Boolean(popupRect && popupRect.left >= 0 && popupRect.top >= 0 && popupRect.right <= viewportWidth + 1 && popupRect.bottom <= viewportHeight + 1),
+        bubbleVisible: Boolean(bubbleRect && bubbleRect.left >= 0 && bubbleRect.top >= 0 && bubbleRect.right <= viewportWidth + 1 && bubbleRect.bottom <= viewportHeight + 1),
       };
     });
-    if (!openGeometry.popupParticipatesInLayout) errors.push(`${label}: open Team Chat still overlays the page instead of participating in layout`);
-    if (!openGeometry.layoutHasChatColumn && label.includes("desktop")) errors.push(`${label}: open Team Chat did not reserve its desktop side rail`);
-    if (!openGeometry.sectionsSeparated) errors.push(`${label}: open Team Chat overlaps the main content`);
+    if (!openGeometry.popupIsFixed) errors.push(`${label}: open Team Chat popup is not fixed to the viewport`);
+    if (openGeometry.layoutHasChatColumn) errors.push(`${label}: open Team Chat still reserves a layout column`);
+    if (!openGeometry.popupInViewport) errors.push(`${label}: open Team Chat popup is clipped outside the viewport`);
+    if (!openGeometry.bubbleVisible) errors.push(`${label}: Team Chat bubble is not visible within the viewport`);
     if (!openGeometry.pageFits) errors.push(`${label}: Team Chat popup causes horizontal overflow`);
     await page.getByRole("button", { name: "Hide team chat" }).click();
     await chat.waitFor({ state: "detached", timeout: 5000 }).catch(() => errors.push(`${label}: Team Chat popup did not close from the bubble`));

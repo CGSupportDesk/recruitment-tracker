@@ -1,6 +1,7 @@
 # truhyre Test Plan
 
 - Latest Team Chat popup correction: focused AppShell/TeamChat QA passes 29/29, including fixed popup geometry and the invariant that opening chat does not add a layout grid column. The full release gate passes all 19 checks in 180.4 seconds with 279 frontend and 355 backend tests. Live bundle verification now confirms the hosted release marker is `1d292e9` with matching content hash.
+- Hosted UI verifier contract is synchronized with the fixed popup release: syntax passes and the geometry assertions now require viewport-contained fixed positioning, a visible bubble, no reserved chat column and no horizontal overflow.
 - Latest full release gate passed all 19 checks in 181.2 seconds: 279 frontend tests across 35 files and 355 backend tests, with lint, production build, API typing, bundle/security checks, dependency audit and backup/restore/OCI safety checks passing. Only intentional ErrorBoundary failure-path logging and the existing pytest-asyncio deprecation warning remain non-blocking.
 - CI parity: the GitHub frontend job now runs the legacy build-dependency and legacy presence-heartbeat invariant checks in addition to the local release-gate coverage.
 - Hosted continuity recheck passed: internal/careers shells 200, retired Vercel API routes 410 and unauthenticated Oracle candidate search 401, with only the approved resume-capacity readiness exception.
