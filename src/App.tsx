@@ -169,7 +169,7 @@ export default function App() {
           element={
             profile?.role === 'admin' || profile?.role === 'hr_lead' ? (
               <DataBoundary loading={data.loading} error={data.error} onRetry={data.actions.refresh}>
-                <ClientsPage clients={data.clients} roles={data.roles} candidates={data.candidates} actions={data.actions} />
+                <ClientsPage clients={data.clients} roles={data.roles} candidates={data.candidates} clientStats={data.clientStats} actions={data.actions} />
               </DataBoundary>
             ) : <Navigate to="/" replace />
           }

@@ -1085,6 +1085,36 @@ def test_primary_list_reads_apply_bounded_limits():
         assert all('LIMIT :param_' in statement for statement in session.statements)
 
 
+def test_recruitment_bootstrap_bounds_compatibility_rows_and_returns_client_rollups():
+    from backend.app.main import recruitment_data
+
+    class EmptyResult:
+        def all(self):
+            return []
+
+        def scalars(self):
+            return self
+
+    class ListSession:
+        def __init__(self):
+            self.statements = []
+
+        async def execute(self, statement):
+            self.statements.append(str(statement))
+            return EmptyResult()
+
+    session = ListSession()
+    result = asyncio.run(recruitment_data(limit=7, claims={'role': 'admin'}, db=session))
+
+    assert result['clients'] == []
+    assert result['roles'] == []
+    assert result['candidates'] == []
+    assert result['client_stats'] == {}
+    assert result['limit'] == 7
+    assert len(session.statements) == 5
+    assert all('LIMIT :param_' in statement for statement in session.statements[:3])
+
+
 def test_matching_stream_keeps_only_top_recommendations():
     from types import SimpleNamespace
     from backend.app.main import collect_match_recommendations

@@ -11,12 +11,13 @@ import {
   updateClientRecord,
   updateRoleRecord,
 } from './recruitmentApi';
-import type { CandidateSubmission, Client, Role } from '../types/recruitment';
+import type { CandidateSubmission, Client, ClientStats, Role } from '../types/recruitment';
 
 export function useRecruitmentData(enabled: boolean) {
   const [clients, setClients] = useState<Client[]>([]);
   const [roles, setRoles] = useState<Role[]>([]);
   const [candidates, setCandidates] = useState<CandidateSubmission[]>([]);
+  const [clientStats, setClientStats] = useState<Record<string, ClientStats>>({});
   const [loading, setLoading] = useState(enabled);
   const [error, setError] = useState<string | null>(null);
 
@@ -29,6 +30,7 @@ export function useRecruitmentData(enabled: boolean) {
       setClients(data.clients);
       setRoles(data.roles);
       setCandidates(data.candidates);
+      setClientStats(data.client_stats ?? {});
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'Unable to load recruitment data.');
     } finally {
@@ -86,5 +88,5 @@ export function useRecruitmentData(enabled: boolean) {
     [refresh],
   );
 
-  return { clients, roles, candidates, loading, error, actions };
+  return { clients, roles, candidates, clientStats, loading, error, actions };
 }

@@ -85,6 +85,21 @@ describe('ClientsPage', () => {
     expect(screen.getAllByRole('columnheader').every((header) => header.getAttribute('scope') === 'col')).toBe(true);
   });
 
+  it('uses exact server rollups when the bounded bootstrap payload is sliced', () => {
+    const actions = {
+      createClient: vi.fn().mockResolvedValue(undefined),
+      updateClient: vi.fn().mockResolvedValue(undefined),
+      deleteClient: vi.fn().mockResolvedValue(undefined),
+      createRole: vi.fn().mockResolvedValue(undefined),
+    };
+    render(<ClientsPage clients={[client]} roles={[]} candidates={[]} clientStats={{ 'client-1': { totalRoles: 12, activeRoles: 8, candidatesShared: 47 } }} actions={actions} />);
+
+    const clientRow = screen.getByRole('row', { name: /Acme Hiring/ });
+    expect(clientRow).toHaveTextContent('8');
+    expect(clientRow).toHaveTextContent('12');
+    expect(clientRow).toHaveTextContent('47');
+  });
+
   it('filters clients and submits the add-client form', async () => {
     const actions = renderPage();
     fireEvent.change(screen.getByLabelText('Search clients'), { target: { value: 'missing' } });

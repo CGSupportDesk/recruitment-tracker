@@ -1003,18 +1003,46 @@ async def list_clients(limit: int = Query(default=500, ge=1, le=1000), claims: d
 
 
 @app.get('/api/v1/recruitment-data')
-async def recruitment_data(claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, list[dict[str, object]]]:
-    client_statement = restrict_client_scope(select(Client).order_by(Client.onboarding_date.desc(), Client.client_name.asc()), claims)
+async def recruitment_data(limit: int = Query(default=500, ge=1, le=1000), claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    """Load bounded compatibility data plus exact client roll-up counts.
+
+    The high-volume Candidates screen uses its own paginated endpoint. Keep this
+    bootstrap payload bounded for the legacy shared workspace contract, while
+    calculating client totals with grouped database counts so the Clients page
+    never displays totals based only on the latest payload slice.
+    """
+    client_statement = restrict_client_scope(select(Client).order_by(Client.onboarding_date.desc(), Client.client_name.asc()).limit(limit), claims)
     clients = list((await db.execute(client_statement)).scalars().all())
-    role_statement = restrict_role_scope(select(Role, Client.client_name).outerjoin(Client, Client.id == Role.client_id).order_by(Role.received_date.desc(), Role.created_at.desc()), claims)
+    role_statement = restrict_role_scope(select(Role, Client.client_name).outerjoin(Client, Client.id == Role.client_id).order_by(Role.received_date.desc(), Role.created_at.desc()).limit(limit), claims)
     role_rows = (await db.execute(role_statement)).all()
-    application_statement = select(Application, Candidate, Role, StaffUser).join(Candidate, Candidate.id == Application.candidate_id).outerjoin(Role, Role.id == Application.role_id).outerjoin(StaffUser, StaffUser.id == Application.assigned_to).order_by(Application.created_at.desc())
+    application_statement = select(Application, Candidate, Role, StaffUser).join(Candidate, Candidate.id == Application.candidate_id).outerjoin(Role, Role.id == Application.role_id).outerjoin(StaffUser, StaffUser.id == Application.assigned_to).order_by(Application.created_at.desc()).limit(limit)
     if claims.get('role') == 'hr_executive':
         application_statement = application_statement.where(Application.assigned_to == UUID(claims['id']))
     applications = (await db.execute(application_statement)).all()
+    role_counts_statement = restrict_role_scope(
+        select(
+            Role.client_id,
+            func.count(Role.id).label('total_roles'),
+            func.count(Role.id).filter(Role.status.in_(['Open', 'In Progress', 'On Hold'])).label('active_roles'),
+        ).group_by(Role.client_id),
+        claims,
+    )
+    role_counts = (await db.execute(role_counts_statement)).all()
+    candidate_counts_statement = select(Role.client_id, func.count(Application.id).label('candidates_shared')).join(Application, Application.role_id == Role.id).group_by(Role.client_id)
+    if claims.get('role') == 'hr_executive':
+        candidate_counts_statement = candidate_counts_statement.where(Application.assigned_to == UUID(claims['id']))
+    candidate_counts = (await db.execute(candidate_counts_statement)).all()
+    client_stats: dict[str, dict[str, int]] = {
+        str(client_id): {'total_roles': int(total_roles or 0), 'active_roles': int(active_roles or 0), 'candidates_shared': 0}
+        for client_id, total_roles, active_roles in role_counts
+        if client_id
+    }
+    for client_id, candidates_shared in candidate_counts:
+        if client_id:
+            client_stats.setdefault(str(client_id), {'total_roles': 0, 'active_roles': 0, 'candidates_shared': 0})['candidates_shared'] = int(candidates_shared or 0)
     roles = [{'id': role.id, 'client_id': role.client_id, 'job_title': role.title, 'role_received_date': role.received_date, 'budget': role.budget, 'openings': role.openings, 'experience_required': f'{role.min_experience_years}+ years' if role.min_experience_years is not None else None, 'required_skills': role.required_skills, 'job_location': role.location, 'priority': role.priority, 'role_status': role.status, 'qualifications': role.qualifications, 'job_description': role.description, 'internal_notes': role.internal_notes if claims.get('role') != 'hr_executive' else None, 'completion_date': role.completion_date, 'client_name': client_name, 'created_at': role.created_at, 'updated_at': role.created_at} for role, client_name in role_rows]
     candidates = [{'id': application.id, 'candidate_entity_id': candidate.id, 'role_id': application.role_id, 'candidate_name': (candidate.full_name if is_displayable_candidate_name(candidate.full_name) else None) or 'Name needs review', 'date_shared': application.shared_date, 'status': application.status, 'remarks': application.interview_comments, 'candidate_email': candidate.email, 'candidate_phone': candidate.phone, 'resume_url': None, 'source': application.source, 'assigned_to': application.assigned_to, 'assigned_name': assignee.full_name if assignee else None, 'interview_comments': application.interview_comments, 'interview_date': application.interview_date, 'created_at': application.created_at, 'updated_at': application.updated_at} for application, candidate, role, assignee in applications]
-    return {'clients': [serialize_client(client, claims.get('role') != 'hr_executive') for client in clients], 'roles': roles, 'candidates': candidates}
+    return {'clients': [serialize_client(client, claims.get('role') != 'hr_executive') for client in clients], 'roles': roles, 'candidates': candidates, 'client_stats': client_stats, 'limit': limit}
 
 
 @app.post('/api/v1/import/candidates')

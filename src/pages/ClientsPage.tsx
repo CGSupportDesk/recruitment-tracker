@@ -6,12 +6,13 @@ import { Modal } from '../components/Modal';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { CommunicationNotes } from '../components/CommunicationNotes';
 import { formatDate, statsForClient } from '../lib/domain';
-import type { CandidateSubmission, Client, Role } from '../types/recruitment';
+import type { CandidateSubmission, Client, ClientStats, Role } from '../types/recruitment';
 
 interface ClientsPageProps {
   clients: Client[];
   roles: Role[];
   candidates: CandidateSubmission[];
+  clientStats?: Record<string, ClientStats>;
   actions: {
     createClient: (payload: Omit<Client, 'id' | 'created_at' | 'updated_at'>) => Promise<void>;
     updateClient: (id: string, payload: Partial<Omit<Client, 'id' | 'created_at' | 'updated_at'>>) => Promise<void>;
@@ -20,7 +21,7 @@ interface ClientsPageProps {
   };
 }
 
-export function ClientsPage({ clients, roles, candidates, actions }: ClientsPageProps) {
+export function ClientsPage({ clients, roles, candidates, clientStats, actions }: ClientsPageProps) {
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState('All');
   const [selectedClient, setSelectedClient] = useState<Client | null>(clients[0] ?? null);
@@ -52,6 +53,7 @@ export function ClientsPage({ clients, roles, candidates, actions }: ClientsPage
 
   const activeClient = selectedClient && clients.find((client) => client.id === selectedClient.id);
   const clientRoles = activeClient ? roles.filter((role) => role.client_id === activeClient.id) : [];
+  const statsForView = (clientId: string) => clientStats?.[clientId] ?? statsForClient(clientId, roles, candidates);
 
   async function deleteClient() {
     if (!pendingDelete) return;
@@ -106,7 +108,7 @@ export function ClientsPage({ clients, roles, candidates, actions }: ClientsPage
             </thead>
             <tbody>
               {filtered.map((client) => {
-                const stats = statsForClient(client.id, roles, candidates);
+                const stats = statsForView(client.id);
                 return (
                   <tr
                     key={client.id}
@@ -184,9 +186,9 @@ export function ClientsPage({ clients, roles, candidates, actions }: ClientsPage
             </div>
             <div className="mt-5 grid grid-cols-3 gap-3">
               {[
-                ['Roles', clientRoles.length],
-                ['Active', clientRoles.filter((role) => ['Open', 'In Progress', 'On Hold'].includes(role.role_status)).length],
-                ['Shared', statsForClient(activeClient.id, roles, candidates).candidatesShared],
+                ['Roles', statsForView(activeClient.id).totalRoles],
+                ['Active', statsForView(activeClient.id).activeRoles],
+                ['Shared', statsForView(activeClient.id).candidatesShared],
               ].map(([label, value]) => (
                 <div key={label} className="rounded-xl border border-slate-100 bg-gradient-to-br from-white to-brand-50/60 p-3">
                   <div className="text-lg font-semibold">{value}</div>

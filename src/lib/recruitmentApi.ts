@@ -1,11 +1,12 @@
 import { apiFetch, fetchOracleApplication, usesOracleApi } from './apiClient';
-import type { CandidateSubmission, Client, Role } from '../types/recruitment';
+import type { CandidateSubmission, Client, ClientStats, Role } from '../types/recruitment';
 
 export async function fetchRecruitmentData() {
   return apiFetch<{
     clients: Client[];
     roles: Role[];
     candidates: CandidateSubmission[];
+    client_stats?: Record<string, ClientStats>;
   }>(usesOracleApi ? '/api/v1/recruitment-data' : '/api/data');
 }
 
