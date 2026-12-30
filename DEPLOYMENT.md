@@ -2,6 +2,7 @@
 
 ## Current publication note
 
+- Source commit `ce130d7` is pushed to `main` and contains the corrected Team Chat side rail that prevents the opened panel from covering page content. Local QA passes 27/27 focused and 274/274 frontend tests, TypeScript, lint and production build. The controlled production promotion was rejected by Vercel's free-tier daily deployment quota (`api-deployments-free-per-day`); the new source is not claimed live until a Ready/Production deployment is accepted and bundle-verified.
 - Current GitHub `main` source is `55c9fac` and includes the `1178e75` Team Chat polling-stability patch plus the corrected live UI verifier. Vercel deployment `dpl_J5gsycmsGgXWdCsMYDaYzmzwyDm7` is `READY`, `Production (Current)`, and aliased to `https://truhyre.theclosinggap.net`; live bundle verification passes with no runtime drift. Focused TeamChat/AppShell QA passes 27/27, the full frontend suite passes 274 tests across 35 files, and lint/build/docs checks pass.
 - A prior controlled `vercel deploy --prod` attempt was rejected by the daily deployment limit, but the connected Git deployment subsequently completed successfully without a paid upgrade or billing change.
 - Latest source adds existing Smart Resume profile reuse in role intake. The local release gate is green (19/19; 270 frontend and 354 backend tests). This source change is pushed to GitHub below; Vercel production status must be checked separately before treating the feature as live.

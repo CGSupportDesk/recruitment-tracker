@@ -2,6 +2,7 @@
 
 ## Current repository recheck
 
+- Source commit `ce130d7` adds the no-overlap Team Chat side-rail behavior and is pushed to `main`. Local focused/full frontend QA, TypeScript, lint and production build pass. A controlled Vercel production promotion was rejected before build with `api-deployments-free-per-day` / “more than 100, try again in 1 day”; the previously verified production deployment remains current. No paid upgrade, retry loop or production-data change was made.
 - Git `main` is clean and synchronized at source commit `55c9fac`, including the `1178e75` polling-stability patch and the corrected live UI verifier. Vercel deployment `dpl_J5gsycmsGgXWdCsMYDaYzmzwyDm7` is Ready/Production Current and aliased to `truhyre.theclosinggap.net`; live bundle verification passes with no runtime drift. Focused TeamChat/AppShell QA is 27/27, the full frontend suite is 274/274 across 35 files, lint/build and documentation checks pass.
 - The previously verified production alias and the Oracle capacity exception remain as documented below. No production data, credentials, billing state or infrastructure settings were changed.
 - One controlled promotion attempt for the current checkout was rejected before build with Vercel `api-deployments-free-per-day` / “more than 100, try again in 24 hours.” No retry loop or paid upgrade was made; BUG-042 remains open until a connected deployment is accepted and re-verified.
