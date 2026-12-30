@@ -2,6 +2,7 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+- Improved always-open Team Chat scrolling so refreshes follow the latest message only when the user is already near the bottom; the focused suite and full 16-check release gate pass. Runtime commit `c7200f7` is pushed to GitHub but has not been promoted to production.
 - Added a multipart Oracle endpoint and frontend role form so adding a candidate to a role requires a PDF/DOCX resume, stores it privately, queues background extraction, deduplicates known resume identities and creates the role application link.
 - Candidate profiles remain in the Smart Resume Database for future reuse even when their current role status is Pending or Rejected; the role UI now describes this as a candidate pool rather than an automatic selection.
 - Added explicit success feedback across Command Centre, role-specific dashboards, Clients and Roles for task, client, role and candidate mutations; attendance now visually distinguishes regular and restricted holidays. Team Chat is now an always-open sibling dock: desktop uses a reserved right column, while smaller screens stack it below the workspace without a close control or overlay. Added in-panel retry recovery for candidate-page, Command Centre, role dashboards, Attendance, Notifications, Team Chat and Admin Settings loading failures while preserving send drafts.
