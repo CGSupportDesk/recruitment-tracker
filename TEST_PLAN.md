@@ -3,13 +3,13 @@
 ## Current release verification — 30 December 2026 (latest local recheck)
 
 - Frontend regression: 35 test files / 239 tests passed. The repository test command uses a 15-second Vitest per-test timeout to avoid false failures from parallel jsdom startup on slower runners.
-- Backend regression: 328 tests passed with one existing `pytest-asyncio` deprecation warning.
+- Backend regression: 329 tests passed with one existing `pytest-asyncio` deprecation warning. The latest test adds explicit Smart Resume cache-invalidation coverage.
 - Local release checks passed: ESLint, TypeScript/Vite production build, brand consistency, tracked-secret scan, documentation artifacts, named landmarks and initial bundle budget.
 - Infrastructure safety checks passed: Python compilation, backup cleanup, resume-volume migration/capacity guards, restore rehearsal safety and OCI backup-uploader safety.
 - Hosted continuity passed and the live alias serves the latest verified source release; `infra/verify-live-bundle.ps1` confirms release-marker and content-hash parity. Hosted Clients QA confirms the bounded-bootstrap rollups render correctly at 390×844.
 - The authenticated OCI Console was not open in the available browser session, so quota/home-region capacity remains unverified in this pass. No production data or cloud resource was changed.
-- Consolidated local release gate also passed: backend 328 tests, ESLint, TypeScript/Vite production build, brand consistency, tracked-secret scan, shell syntax validation and backup/restore safety regressions.
-- Backend regression: 328 tests passed with one existing `pytest-asyncio` deprecation warning.
+- Consolidated local release gate also passed before the latest backend-only cache test: backend 328 tests, ESLint, TypeScript/Vite production build, brand consistency, tracked-secret scan, shell syntax validation and backup/restore safety regressions.
+- Latest backend regression: 329 tests passed with one existing `pytest-asyncio` deprecation warning.
 - ESLint, TypeScript/Vite production build, brand consistency and tracked-secret scans passed.
 - Live runtime checks passed: internal portal, careers portal, Oracle `/health` and Oracle `/ready` returned HTTP 200; readiness reported database, migrations, Redis and resume storage `ok`.
 - GitHub CI and hosted smoke completed successfully for the current application release `3625652`; the latest documentation synchronization is tracked in commit `39fe950`.

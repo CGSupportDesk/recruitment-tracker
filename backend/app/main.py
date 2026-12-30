@@ -95,6 +95,11 @@ _candidate_search_locks: dict[tuple[object, ...], asyncio.Lock] = {}
 _candidate_search_cache_ttl_seconds = 3.0
 
 
+def invalidate_candidate_search_cache() -> None:
+    """Drop cached search pages after a committed candidate-data change."""
+    _candidate_search_cache.clear()
+
+
 def current_claims(credentials: HTTPAuthorizationCredentials | None = Depends(bearer)) -> dict:
     if credentials is None:
         raise HTTPException(status_code=401, detail='Authentication required.')
@@ -719,6 +724,7 @@ async def create_manual_application(payload: ManualApplicationCreate, claims: di
         await record_candidate_event(db, candidate.id, 'application.created', {'application_id': application.id, 'role_id': role.id, 'source': 'hr_lead'}, claims)
         await write_audit(db, claims, 'application.created', 'application', application.id, {'source': 'hr_lead', 'role_id': str(role.id)})
         await db.commit()
+        invalidate_candidate_search_cache()
     except IntegrityError as exc:
         await db.rollback()
         raise HTTPException(status_code=409, detail='This candidate has already been added for this role.') from exc
@@ -1081,6 +1087,8 @@ async def import_candidates(file: UploadFile = File(...), dry_run: bool = Query(
         await db.flush()
         await write_audit(db, claims, 'candidate.csv_imported', 'candidate', None, {'created': created, 'duplicates': duplicates, 'errors': len(errors)})
         await db.commit()
+        if created:
+            invalidate_candidate_search_cache()
     return {'dry_run': dry_run, 'considered': len(rows), 'created': created, 'duplicates': duplicates, 'errors': errors, 'preview': preview}
 
 
@@ -1277,6 +1285,7 @@ async def _persist_public_resume(filename: str, content_type: str, raw: bytes, d
             await rollback()
         remove_saved_resume(storage_key)
         raise
+    invalidate_candidate_search_cache()
     await enqueue_resume_processing(db, candidate, storage_key)
     return {'url': f'{settings.api_public_url}/api/v1/candidates/{candidate.id}', 'candidate_id': candidate.id, 'application_token': career_application_token(candidate), 'duplicate': False}
 
@@ -1402,6 +1411,7 @@ async def update_candidate(candidate_id: UUID, payload: CandidateUpdate, claims:
     await record_candidate_event(db, candidate.id, 'profile.updated', {'fields': sorted(values.keys())}, claims)
     await write_audit(db, claims, 'candidate.updated', 'candidate', candidate.id, {'fields': sorted(values.keys())})
     await db.commit()
+    invalidate_candidate_search_cache()
     await db.refresh(candidate)
     return profile_response(candidate)
 
@@ -1458,6 +1468,7 @@ async def upload_resume(upload: UploadFile = File(...), claims: dict = Depends(r
             await rollback()
         remove_saved_resume(storage_key)
         raise
+    invalidate_candidate_search_cache()
     await enqueue_resume_processing(db, candidate, storage_key, claims)
     return {'candidate_id': str(candidate.id), 'status': 'queued', 'duplicate': False}
 
@@ -1539,6 +1550,8 @@ async def reprocess_review_resumes(limit: int = Query(default=25, ge=1, le=100),
         queued.append(resume)
         await write_audit(db, claims, 'resume.bulk_reprocess_requested', 'resume', resume.id)
     await db.commit()
+    if queued:
+        invalidate_candidate_search_cache()
     enqueue_failures = 0
     for resume in queued:
         try:

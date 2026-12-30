@@ -18,7 +18,7 @@ from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.db import get_db
-from backend.app.main import app, display_extraction_warnings, missing_core_resume_fields, profile_response
+from backend.app.main import app, display_extraction_warnings, invalidate_candidate_search_cache, missing_core_resume_fields, profile_response
 from backend.app.models import Candidate
 from backend.app.services.rate_limit import public_career_rate_limit, staff_login_rate_limit
 
@@ -44,6 +44,20 @@ def token(role: str) -> str:
         'test-secret-with-at-least-32-characters',
         algorithm='HS256',
     )
+
+
+def test_candidate_search_cache_invalidation_drops_stale_pages_without_touching_locks():
+    from backend.app import main
+
+    cache_key = ('admin', 'user', '', '', '', '', None, None, 1, 10)
+    main._candidate_search_cache[cache_key] = (0.0, object())
+    lock = asyncio.Lock()
+    main._candidate_search_locks[cache_key] = lock
+
+    invalidate_candidate_search_cache()
+
+    assert main._candidate_search_cache == {}
+    assert main._candidate_search_locks[cache_key] is lock
 
 
 def test_api_route_surface_requires_authentication_or_explicit_public_boundary():

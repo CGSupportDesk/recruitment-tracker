@@ -4,7 +4,7 @@ This is an interim engineering release report, not a production approval. The ap
 
 ## Current engineering gate — 30 December 2026
 
-- Frontend: 35 test files / 239 tests passed; backend: 328 tests passed with one known `pytest-asyncio` deprecation warning.
+- Frontend: 35 test files / 239 tests passed; latest backend regression: 329 tests passed with one known `pytest-asyncio` deprecation warning.
 - Release gate: all 15 automated checks passed, including build, lint, brand consistency, landmarks, tracked-secret scan, bundle budget, Python compilation and backup/restore safety.
 - Hosted UI: Chrome, Firefox and WebKit passed 11 internal routes, 3 mobile checks, 49 responsive checks, 2 role guards and Careers loading with zero console/page errors.
 - This evidence supports a verified engineering release, not approval to waive the active operational blockers.
