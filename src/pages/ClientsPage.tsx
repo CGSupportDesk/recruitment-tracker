@@ -28,6 +28,7 @@ export function ClientsPage({ clients, roles, candidates, clientStats, actions }
   const [clientModal, setClientModal] = useState<Client | null | 'new'>(null);
   const [roleModal, setRoleModal] = useState<Client | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [actionMessage, setActionMessage] = useState<string | null>(null);
   const [pendingDelete, setPendingDelete] = useState<Client | null>(null);
   const [deleting, setDeleting] = useState(false);
 
@@ -59,9 +60,11 @@ export function ClientsPage({ clients, roles, candidates, clientStats, actions }
     if (!pendingDelete) return;
     setDeleting(true);
     setActionError(null);
+    setActionMessage(null);
     try {
       await actions.deleteClient(pendingDelete.id);
       setSelectedClient(null);
+      setActionMessage(`Client ${pendingDelete.client_name} deleted.`);
       setPendingDelete(null);
     } catch (reason) {
       setActionError(reason instanceof Error ? reason.message : 'Unable to delete client.');
@@ -73,6 +76,7 @@ export function ClientsPage({ clients, roles, candidates, clientStats, actions }
   return (
     <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
       {actionError && <div role="alert" className="xl:col-span-2 rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-800">{actionError}</div>}
+      {actionMessage && <div role="status" className="xl:col-span-2 rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-800">{actionMessage}</div>}
       <section className="glass-panel min-w-0 overflow-hidden">
         <div className="flex flex-col gap-4 border-b border-slate-100 p-5 md:flex-row md:items-center md:justify-between">
           <div>
@@ -224,15 +228,33 @@ export function ClientsPage({ clients, roles, candidates, clientStats, actions }
       <Modal title={clientModal === 'new' ? 'Add Client' : 'Edit Client'} open={Boolean(clientModal)} onClose={() => setClientModal(null)} width="lg">
         <ClientForm
           client={clientModal === 'new' ? null : clientModal}
-          onSubmit={(payload) =>
-            clientModal && clientModal !== 'new' ? actions.updateClient(clientModal.id, payload) : actions.createClient(payload)
-          }
+          onSubmit={async (payload) => {
+            setActionError(null);
+            setActionMessage(null);
+            if (clientModal && clientModal !== 'new') {
+              await actions.updateClient(clientModal.id, payload);
+              setActionMessage(`Client ${payload.client_name} updated.`);
+            } else {
+              await actions.createClient(payload);
+              setActionMessage(`Client ${payload.client_name} created.`);
+            }
+          }}
           onDone={() => setClientModal(null)}
         />
       </Modal>
 
       <Modal title="Add Role" open={Boolean(roleModal)} onClose={() => setRoleModal(null)} width="lg">
-        <RoleForm clients={clients} defaultClientId={roleModal?.id} onSubmit={actions.createRole} onDone={() => setRoleModal(null)} />
+        <RoleForm
+          clients={clients}
+          defaultClientId={roleModal?.id}
+          onSubmit={async (payload) => {
+            setActionError(null);
+            setActionMessage(null);
+            await actions.createRole(payload);
+            setActionMessage(`Role ${payload.job_title} created.`);
+          }}
+          onDone={() => setRoleModal(null)}
+        />
       </Modal>
       <ConfirmDialog
         open={Boolean(pendingDelete)}

@@ -119,6 +119,7 @@ describe('ClientsPage', () => {
       client_status: 'Active',
     })));
     expect(screen.queryByRole('heading', { name: 'Add Client' })).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Client New Client created.');
   });
 
   it('confirms and delegates client deletion', async () => {
@@ -128,6 +129,21 @@ describe('ClientsPage', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Delete$/ }));
 
     await waitFor(() => expect(actions.deleteClient).toHaveBeenCalledWith('client-1'));
+    expect(screen.getByRole('status')).toHaveTextContent('Client Acme Hiring deleted.');
+  });
+
+  it('confirms role creation from the selected client detail', async () => {
+    const actions = renderPage();
+    fireEvent.click(screen.getByRole('button', { name: 'Add Role' }));
+    fireEvent.change(screen.getByLabelText('Job title'), { target: { value: 'Talent Partner' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save role' }));
+
+    await waitFor(() => expect(actions.createRole).toHaveBeenCalledWith(expect.objectContaining({
+      client_id: 'client-1',
+      job_title: 'Talent Partner',
+    })));
+    expect(screen.queryByRole('heading', { name: 'Add Role' })).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Role Talent Partner created.');
   });
 
   it('shows a recoverable error when client deletion is rejected', async () => {
