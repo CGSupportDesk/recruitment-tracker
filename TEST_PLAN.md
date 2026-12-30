@@ -10,6 +10,7 @@
 - The authenticated OCI Console was not open in the available browser session, so quota/home-region capacity remains unverified in this pass. No production data or cloud resource was changed.
 - Fresh post-release live QA: Oracle API contracts passed 35/35, role isolation passed 57/57 and mutation-boundary checks passed 36/36 with no production mutations.
 - Live Chrome Team Chat check: Admin dashboard rendered the always-open chat with no close button; measured main/chat rectangle overlap was 0 at the default stacked viewport and at 1440×900 desktop layout.
+- Live Chrome Attendance check: HR Executive calendar selected today’s day and “Present” without the former rectangular ring utility classes; no attendance submission was made.
 - Fresh read-only performance sample: ranked `engineer` search returned 20/20 HTTP 200 at concurrency 4 with 244.2ms median and 6,379.0ms p95 due to one cold/concurrent outlier; default no-query search returned 20/20 with 223.3ms median and 259.4ms p95. B-010 remains open conservatively.
 - Server-Timing isolation sample: the next 20 ranked requests completed in 212.8–331.9ms wall time while API application timings were 3.6–51.3ms, supporting an edge/network variance diagnosis rather than a database/query regression.
 - Consolidated local release gate passed all 16 checks: frontend 260 tests, backend 341 tests, ESLint, TypeScript/Vite production build, brand consistency, tracked-secret scan, documentation/landmark checks, dependency audit and backup/restore safety regressions.
