@@ -123,6 +123,36 @@ describe('ClientsPage', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Client New Client created.');
   });
 
+  it('edits a client and closes the form after the update succeeds', async () => {
+    const actions = renderPage();
+    fireEvent.click(screen.getByRole('button', { name: 'Edit Acme Hiring' }));
+    fireEvent.change(screen.getByLabelText('Client name'), { target: { value: 'Acme Hiring India' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save client' }));
+
+    await waitFor(() => expect(actions.updateClient).toHaveBeenCalledWith('client-1', expect.objectContaining({
+      client_name: 'Acme Hiring India',
+    })));
+    expect(screen.queryByRole('heading', { name: 'Edit Client' })).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Client Acme Hiring India updated.');
+  });
+
+  it('selects a client row from the keyboard without activating its action controls', () => {
+    const secondClient: Client = { ...client, id: 'client-2', client_name: 'Second Client', contact_person: 'Asha' };
+    const actions = {
+      createClient: vi.fn().mockResolvedValue(undefined),
+      updateClient: vi.fn().mockResolvedValue(undefined),
+      deleteClient: vi.fn().mockResolvedValue(undefined),
+      createRole: vi.fn().mockResolvedValue(undefined),
+    };
+    render(<ClientsPage clients={[client, secondClient]} roles={[]} candidates={[]} actions={actions} />);
+
+    const secondRow = screen.getByRole('row', { name: /Second Client/ });
+    fireEvent.keyDown(secondRow, { key: 'Enter' });
+
+    expect(screen.getByRole('heading', { name: 'Second Client' })).toBeInTheDocument();
+    expect(actions.updateClient).not.toHaveBeenCalled();
+  });
+
   it('confirms and delegates client deletion', async () => {
     const actions = renderPage();
     fireEvent.click(screen.getByRole('button', { name: 'Delete Acme Hiring' }));
