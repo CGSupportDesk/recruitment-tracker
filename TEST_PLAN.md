@@ -2,13 +2,13 @@
 
 ## Current release verification — 30 December 2026 (latest local recheck)
 
-- Frontend regression: 35 test files / 239 tests passed. The repository test command uses a 15-second Vitest per-test timeout to avoid false failures from parallel jsdom startup on slower runners.
+- Frontend regression: 35 test files / 240 tests passed. The repository test command uses a 15-second Vitest per-test timeout to avoid false failures from parallel jsdom startup on slower runners.
 - Backend regression: 331 tests passed with one existing `pytest-asyncio` deprecation warning. The latest tests cover Smart Resume cache invalidation and separate resume-capacity readiness reporting.
 - Local release checks passed: ESLint, TypeScript/Vite production build, brand consistency, tracked-secret scan, documentation artifacts, named landmarks and initial bundle budget.
 - Infrastructure safety checks passed: Python compilation, backup cleanup, resume-volume migration/capacity guards, restore rehearsal safety and OCI backup-uploader safety.
 - Hosted continuity passed and the live alias serves the latest verified source release; `infra/verify-live-bundle.ps1` confirms release-marker and content-hash parity. Hosted Clients QA confirms the bounded-bootstrap rollups render correctly at 390×844.
 - The authenticated OCI Console was not open in the available browser session, so quota/home-region capacity remains unverified in this pass. No production data or cloud resource was changed.
-- Consolidated local release gate passed all 16 checks: frontend 239 tests, backend 331 tests, ESLint, TypeScript/Vite production build, brand consistency, tracked-secret scan, documentation/landmark checks, dependency audit and backup/restore safety regressions.
+- Consolidated local release gate passed all 16 checks: frontend 240 tests, backend 331 tests, ESLint, TypeScript/Vite production build, brand consistency, tracked-secret scan, documentation/landmark checks, dependency audit and backup/restore safety regressions.
 - Latest backend regression: 331 tests passed with one existing `pytest-asyncio` deprecation warning.
 - ESLint, TypeScript/Vite production build, brand consistency and tracked-secret scans passed.
 - Live runtime checks passed: internal portal, careers portal, Oracle `/health` and Oracle `/ready` returned HTTP 200; readiness reported database, migrations, Redis and resume storage `ok`.
