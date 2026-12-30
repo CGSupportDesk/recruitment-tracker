@@ -49,7 +49,7 @@ describe('SettingsPage admin controls', () => {
     mocks.updateUserPassword.mockResolvedValue({ user: users[1] });
     render(<SettingsPage profile={admin} onLogout={vi.fn()} />);
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Access' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Access' })).toBeInTheDocument();
     expect(await screen.findByText('Recruiter User')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Data retention audit' })).toBeInTheDocument();
     expect(screen.getByText('Potentially stale')).toBeInTheDocument();

@@ -21,7 +21,7 @@ describe('Attendance calendar workflow', () => {
     api.fetchSelfAttendance.mockResolvedValue({ attendance: [] });
     render(<AttendancePage role="hr_executive" />);
     expect(screen.getByText('My attendance')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1, name: 'My attendance' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'My attendance' })).toBeInTheDocument();
     expect(screen.getByRole('grid', { name: 'Your attendance' })).toHaveAttribute('aria-labelledby', 'my-calendar-heading');
     expect(screen.getByRole('heading', { name: 'Your attendance' })).toHaveAttribute('id', 'my-calendar-heading');
     fireEvent.click(screen.getAllByRole('button', { name: /Not marked/i })[0]);
@@ -39,7 +39,7 @@ describe('Attendance calendar workflow', () => {
   it('announces the HR Lead calendar loading state', () => {
     api.fetchAttendanceReview.mockReturnValue(new Promise(() => undefined));
     render(<AttendancePage role="hr_lead" />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Attendance approvals' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Attendance approvals' })).toBeInTheDocument();
     expect(screen.getByRole('status', { name: 'Loading attendance calendar' })).toBeInTheDocument();
     expect(screen.getByRole('grid', { name: 'Select a team member' })).toBeInTheDocument();
   });
