@@ -4,6 +4,7 @@
 
 ### Latest — existing resume profiles can be reused for roles
 
+- Stabilized Team Chat polling by memoizing the AppShell incoming-message handler, preventing every alert-render from tearing down and recreating the 15-second polling effect. Added a regression proving an incoming alert causes only the expected refresh; focused TeamChat/AppShell QA passes 27/27, full frontend regression passes 274 tests across 35 files, lint/build and documentation checks pass.
 - Added a role-intake path to search the Smart Resume Database and attach an existing resume-backed candidate to the selected role without uploading the file again. The API records the link as `hr_database`, preserves the existing resume, applies role/candidate scope checks, rejects profiles without resumes, and prevents duplicate candidate-role links.
 - Added user-facing search, profile summary, existing-link disablement, loading/error states and success feedback in the Roles workspace. Focused Roles QA passes 9/9; the complete release gate passes all 19 checks with 270 frontend tests and 354 backend tests. The only non-blocking output remains intentional ErrorBoundary test logging and the existing pytest-asyncio deprecation warning.
 - Corrected the live UI verifier's Team Chat accessibility contract to expect the implemented named `dialog` popup rather than the stale `complementary` role; JavaScript syntax, lint and the six TeamChat unit tests pass.

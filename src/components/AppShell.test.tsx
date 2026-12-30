@@ -241,6 +241,28 @@ describe('role-specific navigation', () => {
     expect(screen.getAllByRole('status')).toHaveLength(2);
   });
 
+  it('does not restart Team Chat polling when an incoming alert updates the shell', async () => {
+    vi.mocked(fetchChat)
+      .mockResolvedValueOnce({ messages: [], unread_count: 0 })
+      .mockResolvedValueOnce({
+        messages: [{ id: 'chat-stable-callback', sender_id: 'lead-1', sender_name: 'HR Lead', body: 'Keep the polling cadence.', created_at: '2026-12-31T09:00:00Z' }],
+        unread_count: 1,
+      });
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppShell profile={{ id: 'admin-1', username: 'admin', full_name: 'Admin', role: 'admin' }} />
+      </MemoryRouter>,
+    );
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    const callsAfterInitialLoad = vi.mocked(fetchChat).mock.calls.length;
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+    act(() => { document.dispatchEvent(new Event('visibilitychange')); });
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+
+    expect(vi.mocked(fetchChat).mock.calls.length).toBe(callsAfterInitialLoad + 1);
+    expect(screen.getByText('Keep the polling cadence.')).toBeInTheDocument();
+  });
+
   it('summarizes older alerts instead of silently dropping them', async () => {
     const messages = Array.from({ length: 5 }, (_, index) => ({ id: `chat-${index}`, sender_id: `user-${index}`, sender_name: `Team member ${index}`, body: `Message ${index}`, created_at: `2026-12-31T09:0${index}:00Z` }));
     vi.mocked(fetchChat).mockResolvedValueOnce({ messages: [], unread_count: 0 }).mockResolvedValueOnce({ messages, unread_count: 5 });
@@ -273,7 +295,8 @@ describe('role-specific navigation', () => {
     act(() => { vi.advanceTimersByTime(30_000); });
     expect(screen.getByText('Do not miss this update.')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Open team chat for message from HR Lead' }));
-    expect(screen.queryByText('Do not miss this update.')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Open team chat for message from HR Lead' })).not.toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Team chat' })).toHaveTextContent('Do not miss this update.');
   });
 
   it('pauses chat and notification polling in hidden tabs and refreshes on return', async () => {

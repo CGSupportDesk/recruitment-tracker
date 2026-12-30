@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Performance: memoized the AppShell Team Chat incoming-message handler so alert renders do not restart the 15-second polling effect; added regression coverage for refresh stability. Focused TeamChat/AppShell QA passes 27/27 and the full frontend suite passes 274 tests across 35 files.
 - Added “Use existing profile” to role intake. Recruiters can search the Smart Resume Database and link a stored resume-backed profile to a role without re-uploading the resume. The backend records the source, enforces HR Executive scope, rejects resume-less profiles and duplicate role links, and returns a clear existing-resume status. Roles QA passes 9/9; the complete release gate passes 19/19 with 270 frontend and 354 backend tests.
 - QA: aligned the hosted Team Chat verifier with the named dialog contract used by the component and unit tests; it no longer expects the retired complementary-region role.
 - UI: removed the obsolete 1024–2200px table-card override tied to the retired permanent chat dock, restoring full desktop table headers and workspace usage while retaining responsive cards for narrow containers and phones.

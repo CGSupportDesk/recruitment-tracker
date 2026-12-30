@@ -106,9 +106,9 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
     return () => { active = false; activityEvents.forEach((eventName) => window.removeEventListener(eventName, markUserActivity)); document.removeEventListener('visibilitychange', refreshOnVisibility); window.clearInterval(interval); window.clearInterval(heartbeatInterval); };
   }, [profile, notificationRetry]);
 
-  const handleIncomingChatMessage = (message: ChatMessage) => {
+  const handleIncomingChatMessage = useCallback((message: ChatMessage) => {
     setChatToasts((current) => [...current.filter((item) => item.id !== message.id), message]);
-  };
+  }, []);
   const clearChatToasts = useCallback(() => setChatToasts([]), []);
 
   const openChatFromToast = (messageId?: string) => {
