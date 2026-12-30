@@ -2,7 +2,9 @@
 
 ## Current repository recheck
 
-- Current source release gate is green: 19/19 checks, 275 frontend tests and 354 backend tests in 180.4 seconds. The deployment quota remains external; no source or infrastructure failure is blocking the local release.
+- Current source release gate is green: 19/19 checks, 276 frontend tests and 355 backend tests in 179.8 seconds. The current live alias is verified separately below.
+- Live bundle verification passes with matching local/live runtime release `7d02ee6`; production serves the floating Team Chat bubble, unread counts and cold-load incoming-message alerts.
+- Fresh hosted endpoint preflight passes: API health 200, careers HTTPS 200 and internal Vercel HTTPS 200. Oracle `/ready` remains 503 only for the documented `resume_storage_capacity: unavailable` check; database, migrations, Redis and resume storage are healthy.
 - Source commit `b778f9e` removes the Team Chat open-state/layout race and passes focused tests, TypeScript, lint and build. Vercel rejected the controlled promotion again with `api-deployments-free-per-day` / “more than 100, try again in 24 hours”; the live alias remains on the prior accepted deployment until the quota resets.
 - The complete 19-check release gate passed in 181.0 seconds after the bubble-layering fix: 274 frontend tests, 354 backend tests, lint/build, API typing, bundle/security checks and recovery-safety checks. No production data or infrastructure was changed.
 - Source commit `54631b5` fixes the opened-rail layering defect by keeping the floating bubble above the chat panel; focused QA/build checks pass. Vercel again rejected the controlled promotion with `api-deployments-free-per-day` / “more than 100, try again in 24 hours.” The live alias remains on `ce130d7` until the quota resets; no paid upgrade, retry loop or production-data change was made.
