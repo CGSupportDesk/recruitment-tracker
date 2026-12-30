@@ -143,6 +143,22 @@ describe('RolesPage', () => {
     expect(actions.createCandidateWithResume).not.toHaveBeenCalled();
   });
 
+  it('keeps role intake open and preserves the resume when the upload API rejects it', async () => {
+    const actions = renderPage({ createCandidateWithResume: vi.fn().mockRejectedValue(new Error('Resume service unavailable')) });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Add candidate' }));
+    fireEvent.change(screen.getByLabelText('Candidate name'), { target: { value: 'Upload Retry Candidate' } });
+    const file = new File(['resume'], 'retry-candidate.pdf', { type: 'application/pdf' });
+    fireEvent.change(screen.getByLabelText('Resume file'), { target: { files: [file] } });
+    fireEvent.submit(screen.getByLabelText('Resume file').closest('form')!);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Resume service unavailable');
+    expect(actions.createCandidateWithResume).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('heading', { name: 'Add Candidate' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Candidate name')).toHaveValue('Upload Retry Candidate');
+    expect(screen.getByLabelText('Resume file')).toBeInTheDocument();
+  });
+
   it('confirms role deletion and surfaces recoverable action errors', async () => {
     const actions = renderPage({ deleteRole: vi.fn().mockRejectedValue(new Error('Role has linked history')) });
 
