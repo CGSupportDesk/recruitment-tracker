@@ -3,12 +3,12 @@
 ## Current hosted recheck — 30 Dec 2026
 
 - Hosted continuity remains healthy: internal shell 200, Careers shell 200, Oracle health/readiness boundaries healthy, protected candidate search 401, and retired Vercel API boundaries 410.
-- The current production alias now serves release `c318e43`; `infra/verify-live-bundle.ps1` confirms release-marker parity and content-hash parity with the local production build. The later documentation-only commit is not separately claimed as a runtime release.
+- The current production alias is serving the latest verified source release; `infra/verify-live-bundle.ps1` confirms release-marker parity and content-hash parity with the local production build.
 - The Vercel free-plan build-rate limit has cleared for the current release. No paid upgrade, retry loop or production mutation was used.
 
 ## Current release evidence — 30 Dec 2026
 
-- Internal Vercel production alias is serving release `c318e43` and hosted continuity is passing.
+- Internal Vercel production alias is serving the latest verified source release and hosted continuity is passing.
 - Hostinger Careers was republished from the same verified `dist/` output. The served `assets/index-Cs5ZToVq.js` is byte-for-byte identical to the local release asset and includes the named `careers-heading` landmark.
 - No production data, DNS, corporate root site or paid cloud resource was changed during this publication.
 

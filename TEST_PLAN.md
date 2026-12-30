@@ -6,7 +6,7 @@
 - Backend regression: 326 tests passed with one existing `pytest-asyncio` deprecation warning.
 - Local release checks passed: ESLint, TypeScript/Vite production build, brand consistency, tracked-secret scan, documentation artifacts, named landmarks and initial bundle budget.
 - Infrastructure safety checks passed: Python compilation, backup cleanup, resume-volume migration/capacity guards, restore rehearsal safety and OCI backup-uploader safety.
-- Hosted continuity passed and the live alias now serves release `c318e43`; `infra/verify-live-bundle.ps1` confirms release-marker and content-hash parity. The latest documentation-only commit is not separately claimed as a runtime release.
+- Hosted continuity passed and the live alias serves the latest verified source release; `infra/verify-live-bundle.ps1` confirms release-marker and content-hash parity. Hosted Clients QA confirms the bounded-bootstrap rollups render correctly at 390×844.
 - The authenticated OCI Console was not open in the available browser session, so quota/home-region capacity remains unverified in this pass. No production data or cloud resource was changed.
 - Consolidated local release gate also passed: backend 326 tests, ESLint, TypeScript/Vite production build, brand consistency, tracked-secret scan, shell syntax validation and backup/restore safety regressions.
 - Backend regression: 326 tests passed with one existing `pytest-asyncio` deprecation warning.

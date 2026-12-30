@@ -11,7 +11,7 @@
 - Split PDF rendering out of the shared vendor chunk and added a bundle-gate assertion that PDF, document-conversion and chart route chunks are not preloaded on the login entry path; the shared vendor chunk fell from 820KB to 376KB while the initial entry stayed within budget.
 - Deferred the PDF.js import until a Resume Database preview is opened; added a regression contract proving the engine is not loaded on route entry and that preview loading remains authenticated.
 - Re-ran the full frontend regression after the deferred preview change: 35 files / 237 tests passed, with lint and production build green.
-- Recorded hosted continuity and current platform evidence: the Vercel free-plan build-rate window later cleared and the current production alias now serves `c318e43` with verified release-marker/content-hash parity; no paid upgrade was made.
+- Recorded hosted continuity and current platform evidence: the Vercel free-plan build-rate window later cleared and the current production alias now serves `8dfe723` with verified release-marker/content-hash parity; no paid upgrade was made.
 - Recorded the Oracle capacity evidence gap because no authenticated OCI Console window was available for a read-only quota/home-region check; no cloud resource was changed.
 - Added a CI `check:landmarks` gate that statically verifies every application `main` landmark has an accessible name, protecting the login/Careers regression fix.
 - Named the public Careers page `main` landmark after the same live structural audit found it unnamed; Careers, LoginPage, bootstrap and AppShell landmark coverage now pass in focused tests.

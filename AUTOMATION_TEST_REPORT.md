@@ -10,7 +10,7 @@ The same pass also ran Python bytecode compilation plus the repository's backup-
 
 Added `npm run check:release`, a fixed-order fail-fast runner for the local release gate. It invokes the existing frontend, backend, pinned-requirements dependency, documentation, security and infrastructure checks without changing production state; `TRUHYRE_FULL_PY_AUDIT=1` enables the full Python dependency resolver, and hosted credential-gated checks remain separate. The latest end-to-end run passed all 15 checks in 137.8 seconds.
 
-Hosted recheck passed continuity and the live alias now serves `c318e43`; `infra/verify-live-bundle.ps1` confirms release-marker parity and content-hash parity. The later documentation-only commit is not separately claimed as a runtime release.
+Hosted recheck passed continuity and the live alias serves the latest verified source release; `infra/verify-live-bundle.ps1` confirms release-marker parity and content-hash parity. Read-only Clients QA at 390×844 rendered the exact server rollups with no page overflow or console errors.
 
 Local dependency-audit follow-up: `python -m pip_audit --version` is available at version 2.10.1, and the isolated pinned-requirements scan (`--no-deps --disable-pip`) completed with **No known vulnerabilities found** for `backend/requirements-dev.txt`. The dependency-resolution path was not used for this local result; GitHub CI remains configured to run the full `pip-audit` command.
 
