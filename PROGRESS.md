@@ -3893,3 +3893,4 @@ Last verified in this session:
 # Current hosted verification — 30 December 2026
 
 - Guarded Vercel production deployment `dpl_9jcprPGbBqUxUrEPHvV9u2kFqmq5` reached Ready and was aliased to `truhyre.theclosinggap.net`. The live bundle verifier confirms frontend release `29383e4` and content-hash parity. Chrome live UI QA passed 11 internal routes, 3 mobile routes, 49 responsive checks, 2 role guards, 3 destructive-dialog checks, storage-capacity state and Careers loading with zero console/page errors.
+- Fresh read-only hosted recheck passed the Oracle API contract suite (35 checks) and the full role-isolation matrix. The Oracle VM reports one 46.6 GB boot disk with a 30 GB root filesystem and 6.5 GB free; API, worker and backup timer are active. Local backup checksum/archive verification and 36-hour freshness passed for `/srv/truhyre/backups/20261230T024940Z`; no volume or data change was made.

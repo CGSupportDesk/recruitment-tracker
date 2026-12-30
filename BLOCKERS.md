@@ -7,7 +7,8 @@
 - Vercel’s connected project is healthy and the production alias serves frontend release `29383e4`; the live bundle verifier passes. The Oracle API/worker services remain active on release `7b028a1`. No Vercel project setting, domain, secret or billing state was changed.
 - These latest commits have been pushed to GitHub. They are not claimed as production-promoted until the hosted release marker and bundle parity are rechecked; no production data, DNS, billing or infrastructure state was changed in this work.
 - The last recorded hosted runtime remains the historical marker documented below. This distinction is intentional so source QA is not presented as live-runtime evidence.
-- Current source follow-up: commit `27dcfbd` reserves a dedicated desktop grid column for the always-open Team Chat and stacks it below content at smaller widths. Focused chat/shell tests (25/25), lint and production build pass. The hosted alias has not been rechecked for this source-only layout change, so it is not claimed live here.
+- Current source follow-up: commit `27dcfbd` reserves a dedicated desktop grid column for the always-open Team Chat and stacks it below content at smaller widths. Focused chat/shell tests (25/25), lint and production build pass. This source was included in the promoted frontend release `29383e4` and live bundle/UI verification now passes.
+- Fresh post-promotion recheck: frontend release `29383e4` is live and the read-only Oracle API/role verifiers pass (35 contract checks; all role-isolation assertions). The Oracle host still exposes only the 46.6 GB boot disk with 6.5 GB free on the 30 GB root filesystem; services and local backup freshness are healthy, but the 50 GB+ dedicated resume-volume requirement remains unmet.
 
 ## Historical source/live read-only recheck
 
