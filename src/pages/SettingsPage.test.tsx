@@ -61,6 +61,7 @@ describe('SettingsPage admin controls', () => {
     expect(screen.getByRole('table', { name: 'Managed staff users' }).parentElement).toHaveClass('responsive-table-container');
     expect(screen.getByRole('button', { name: 'Delete Admin User' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Delete Recruiter User' })).toBeEnabled();
+    expect(screen.getByLabelText('Username for Recruiter User')).toHaveValue('recruiter');
     expect(screen.getByLabelText('New password for Recruiter User')).toHaveAttribute('autocomplete', 'new-password');
 
     fireEvent.change(screen.getByLabelText('New password for Recruiter User'), { target: { value: 'admin-set-password' } });

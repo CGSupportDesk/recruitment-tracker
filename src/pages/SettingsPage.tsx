@@ -529,6 +529,14 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                               }}
                             >
                               <input
+                                className="sr-only"
+                                aria-label={`Username for ${user.full_name}`}
+                                name="username"
+                                autoComplete="username"
+                                value={user.username}
+                                readOnly
+                              />
+                              <input
                                 aria-label={`New password for ${user.full_name}`}
                                 className="field max-w-52"
                                 name="password"
