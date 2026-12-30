@@ -3837,3 +3837,10 @@ Last verified in this session:
 - Extended `infra/verify-live-bundle.ps1` to enumerate referenced lazy route/vendor chunks and fail on missing live chunks; build-environment-only hash differences are reported as warnings.
 - Added source/live release comparison for runtime paths so a later lazy-route change cannot pass merely because the initial shell release marker is unchanged. The current check correctly identifies `src/pages/ReportsPage.tsx` as newer than live release `f2739d0`.
 - Confirmed through the authenticated Support Vercel project that the custom-domain Production alias remains on `f2739d0` after refresh; GitHub `main` is `d960418`, but no Ready deployment for the newer commits is currently listed. No older deployment was promoted.
+
+## 2026-12-30 — Reports fix promoted and live UI reverified
+
+- Vercel automatically built and promoted `c840e3a` from GitHub `main` to `truhyre.theclosinggap.net` after the Support Chrome session refreshed the project.
+- `infra/verify-live-bundle.ps1` passed with the local/live release marker at `c840e3a`; lazy route hash differences are reported as build-environment warnings, while missing chunks and runtime source drift remain hard failures.
+- Hosted continuity passed with internal and Careers shells 200, retired legacy routes 410, protected Oracle search 401, Oracle readiness/careers 200, 27 roles and both approved CORS origins.
+- Authenticated Chrome UI QA passed 11 Admin routes, 3 mobile checks, 49 responsive checks, 2 role guards, 3 destructive-dialog checks and 1 storage-capacity check with zero console/page errors. The Reports route no longer has the duplicate `h1` failure.
