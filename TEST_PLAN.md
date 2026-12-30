@@ -1,5 +1,6 @@
 # truhyre Test Plan
 
+- Current source UX improvement: shared workflow badges now use the truhyre semantic palette—sky for active/in-progress states, amber for pending/hold, teal for completed/selected, violet for screening/interview scheduling and rose for rejected/cancelled. Focused Badge QA passes 9/9; full frontend regression passes 283 tests across 35 files and the production build passes. Commit `b5d15bd` is pushed, but the custom domain still serves `bdc6aa1` until connected Vercel promotion observes the new source.
 - Current release-gate evidence: `npm run check:release` passed all 19 checks in 155.4 seconds. Frontend regression passed 279 tests across 35 files; backend regression passed 357 tests. Lint, production build, API typing, bundle/security checks, dependency audit and backup/restore/OCI safety checks all passed. Intentional ErrorBoundary failure-path logging and the existing `pytest-asyncio` deprecation warning remain non-blocking.
 - Current live-bundle evidence: `infra/verify-live-bundle.ps1 -BaseUrl https://truhyre.theclosinggap.net` passed. The hosted shell is commit-bound to `bdc6aa1`; Vercel's hashed asset differs by build environment, but its content hash matches the locally verified runtime. The live runtime includes the floating Team Chat bubble, unread badge and persistent incoming-message alerts.
 

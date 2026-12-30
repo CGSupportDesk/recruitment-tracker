@@ -2,6 +2,12 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+### 2026-12-31 — Semantic workflow badge colors
+
+- Updated the shared `Badge` component so workflow states communicate meaning through the existing truhyre palette: sky for active/in-progress, amber for pending/on-hold, teal for completed/selected, violet for screening/interview scheduling and rose for rejected/cancelled.
+- Added four semantic color regression cases plus the updated interview-scheduled contract. Focused Badge QA passes 9/9; full frontend regression passes 283 tests across 35 files, brand consistency, lint and production build pass.
+- Commit `b5d15bd` is pushed to `main`. The connected Vercel project has not yet promoted this commit; the custom domain remains verified at `bdc6aa1`, so the UI change is not claimed live.
+
 ### 2026-12-31 — Team Chat popup layout correction
 
 - Removed the opened-chat side-column layout coupling. Team Chat now remains a floating bubble when closed and opens as a fixed popup above the bubble, so it does not reserve width or squeeze candidate tables and other pages.

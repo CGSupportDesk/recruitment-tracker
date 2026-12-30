@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- UI: workflow status badges now use semantic truhyre accents instead of rendering nearly every state in the same red treatment. Focused Badge QA passes 9/9 and the full frontend suite passes 283 tests; pushed as `b5d15bd`, pending connected Vercel promotion.
 - Release QA: reran the complete 19-check gate; 279 frontend tests across 35 files and 357 backend tests passed in 155.4 seconds. Live bundle verification passed for `truhyre.theclosinggap.net`, including the floating Team Chat bubble, unread count and persistent message alerts. No production data or infrastructure was changed.
 
 - QA: corrected the hosted Team Chat geometry verifier so intentional DOM sibling placement beside `<main>` is not mistaken for a layout column; fixed-position, no-column and overflow checks remain. Corrected live UI verification passes 12 routes, 3 mobile routes, 49 responsive checks, 2 role guards, 3 destructive-dialog checks and Careers loading with zero internal console/page errors.
