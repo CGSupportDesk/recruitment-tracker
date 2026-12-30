@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed live dashboard chart clipping beside the always-open Team Chat: chart cards now allow grid shrinking, the status donut uses a responsive radius with no overflowing external labels, and numeric status summaries remain visible. Focused Dashboard QA, lint and production build pass.
 - Corrected the Oracle backend README to reference the current migration inventory through `029`.
 - Added the legacy-API guard invariant to the GitHub CI frontend job so every push and pull request checks all Vercel handlers, not only local release-gate runs.
 - Strengthened the backend route-authentication contract so it requires an actual `require_hr`, `require_admin` or `current_claims` dependency instead of accepting an unrelated database dependency; explicitly allowlisted the multipart public-career upload and re-ran all 346 backend tests.

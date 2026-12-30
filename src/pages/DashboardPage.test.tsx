@@ -53,6 +53,9 @@ describe('DashboardPage charts', () => {
     expect(screen.getByText('Candidates by Status')).toBeInTheDocument();
     expect(screen.getByText('Roles by Status')).toBeInTheDocument();
     expect(screen.getByText('Role Aging Distribution')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Candidates by Status' }).parentElement).toHaveClass('min-w-0');
+    expect(screen.getByRole('heading', { name: 'Roles by Status' }).parentElement).toHaveClass('min-w-0');
+    expect(screen.getByRole('heading', { name: 'Role Aging Distribution' }).parentElement).toHaveClass('min-w-0');
     expect(screen.getAllByText(/value$/)).toHaveLength(6);
     expect(screen.getByLabelText('Pending: 1')).toBeInTheDocument();
     expect(screen.getByLabelText('New: 0')).toBeInTheDocument();

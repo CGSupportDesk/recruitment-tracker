@@ -161,7 +161,7 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
       </section>
 
       <section className="grid gap-6 xl:grid-cols-3">
-        <div className="glass-panel p-5 xl:col-span-2">
+        <div className="glass-panel min-w-0 p-5 xl:col-span-2">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-semibold">Monthly Recruitment Activity</h2>
           </div>
@@ -188,12 +188,12 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
           <ChartValueSummary items={monthlyTotals} />
         </div>
 
-        <div className="glass-panel p-5">
+        <div className="glass-panel min-w-0 p-5">
           <h2 className="mb-4 font-semibold">Candidates by Status</h2>
           <div className="h-72">
             {candidatesByStatus.some((entry) => entry.value > 0) ? <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie data={candidatesByStatus} dataKey="value" nameKey="name" innerRadius={64} outerRadius={92} paddingAngle={3} label={({ name, value }) => value ? `${name}: ${value}` : ''} labelLine>
+              <PieChart margin={{ top: 8, right: 8, bottom: 8, left: 8 }}>
+                <Pie data={candidatesByStatus} dataKey="value" nameKey="name" innerRadius="42%" outerRadius="62%" paddingAngle={3} label={false} labelLine={false}>
                   {candidatesByStatus.map((entry) => (
                     <Cell key={entry.name} fill={entry.color} />
                   ))}
@@ -208,7 +208,7 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
       </section>
 
       <section className="grid gap-6 xl:grid-cols-2">
-        <div className="glass-panel p-5">
+        <div className="glass-panel min-w-0 p-5">
           <h2 className="mb-4 font-semibold">Roles by Status</h2>
           <div className="h-64">
             {rolesByStatus.some((entry) => entry.value > 0) ? <ResponsiveContainer width="100%" height="100%">
@@ -226,7 +226,7 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
           </div>
           <ChartValueSummary items={rolesByStatusWithColor} />
         </div>
-        <div className="glass-panel p-5">
+        <div className="glass-panel min-w-0 p-5">
           <h2 className="mb-4 font-semibold">Role Aging Distribution</h2>
           <div className="h-64">
             {agingDistribution.some((entry) => entry.value > 0) ? <ResponsiveContainer width="100%" height="100%">
