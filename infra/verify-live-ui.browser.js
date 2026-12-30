@@ -174,6 +174,13 @@ async page => {
       errors.push(`${label}: Team Chat popup did not open from the bubble`);
       return;
     }
+    if (label.includes("desktop")) {
+      await page.waitForFunction(
+        () => document.querySelector("main")?.parentElement?.className.includes("grid-cols-[minmax(0,1fr)_minmax(320px,380px)]") === true,
+        undefined,
+        { timeout: 5000 },
+      ).catch(() => errors.push(`${label}: desktop Team Chat side rail did not settle before geometry measurement`));
+    }
     if (await page.getByRole("button", { name: "Close team chat" }).count()) errors.push(`${label}: Team Chat exposes a separate close control`);
     const openGeometry = await page.evaluate(() => {
       const main = document.querySelector("main");
