@@ -1,6 +1,7 @@
 # truhyre Test Plan
 
 - Latest full release gate passed all 19 checks in 181.2 seconds: 279 frontend tests across 35 files and 355 backend tests, with lint, production build, API typing, bundle/security checks, dependency audit and backup/restore/OCI safety checks passing. Only intentional ErrorBoundary failure-path logging and the existing pytest-asyncio deprecation warning remain non-blocking.
+- CI parity: the GitHub frontend job now runs the legacy build-dependency and legacy presence-heartbeat invariant checks in addition to the local release-gate coverage.
 
 ## Current continuation recheck — 30 December 2026
 

@@ -24,6 +24,8 @@ jobs:
       - run: npm run check:docs
       - run: npm run check:secrets
       - run: npm run check:legacy-api
+      - run: npm run check:legacy-build
+      - run: npm run check:legacy-presence
       - name: Check hosted UI verifier syntax
         run: node --check infra/verify-live-ui.browser.js
       - name: Check committed diff whitespace
