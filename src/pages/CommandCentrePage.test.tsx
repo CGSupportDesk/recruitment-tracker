@@ -47,6 +47,7 @@ describe('CommandCentrePage', () => {
     expect(screen.queryByText('Call Candidate One')).not.toBeInTheDocument();
     expect(screen.getByText('No open tasks for today.')).toBeInTheDocument();
     expect(screen.getByText('Completed today')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Task marked complete.');
   });
 
   it('shows a recoverable loading error', async () => {

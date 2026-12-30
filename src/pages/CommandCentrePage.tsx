@@ -9,11 +9,12 @@ function label(value: string) { return value.replace(/_/g, ' '); }
 export function CommandCentrePage() {
   const [centre, setCentre] = useState<Centre | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [actionMessage, setActionMessage] = useState<string | null>(null);
   const [busyTaskId, setBusyTaskId] = useState<string | null>(null);
   useEffect(() => { void fetchCommandCentre().then(setCentre).catch((reason) => setError(reason instanceof Error ? reason.message : 'Unable to load command centre.')); }, []);
   async function completeTask(taskId: string) {
-    setBusyTaskId(taskId); setError(null);
-    try { await updateOracleTask(taskId, { status: 'Completed' }); setCentre((current) => current ? { ...current, tasks: current.tasks.filter((task) => task.id !== taskId), performance: { ...current.performance, open_tasks: Math.max(0, current.performance.open_tasks - 1), completed_tasks_today: current.performance.completed_tasks_today + 1 } } : current); }
+    setBusyTaskId(taskId); setError(null); setActionMessage(null);
+    try { await updateOracleTask(taskId, { status: 'Completed' }); setCentre((current) => current ? { ...current, tasks: current.tasks.filter((task) => task.id !== taskId), performance: { ...current.performance, open_tasks: Math.max(0, current.performance.open_tasks - 1), completed_tasks_today: current.performance.completed_tasks_today + 1 } } : current); setActionMessage('Task marked complete.'); }
     catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to complete this task.'); }
     finally { setBusyTaskId(null); }
   }
@@ -27,6 +28,7 @@ export function CommandCentrePage() {
         <div className="rounded-xl bg-gradient-to-r from-brand-50 to-brand-100 px-3 py-2 text-sm font-semibold text-brand-700">{centre.date}</div>
       </div>
       {error && <div role="alert" className="mt-4 rounded-md bg-brand-50 px-3 py-2 text-sm text-brand-700">{error}</div>}
+      {actionMessage && <div role="status" className="mt-4 rounded-md bg-brand-50 px-3 py-2 text-sm text-brand-700">{actionMessage}</div>}
       <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map(([title, value, Icon]) => <div key={title} className="brand-surface-gradient rounded-2xl border border-brand-100 p-4 shadow-sm"><div className="brand-icon-tile p-2"><Icon size={18} /></div><div className="mt-3 text-2xl font-semibold">{value}</div><div className="mt-1 text-xs uppercase tracking-wide text-slate-500">{title}</div></div>)}
       </div>
