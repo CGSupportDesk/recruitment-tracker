@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added the legacy-API guard invariant to the GitHub CI frontend job so every push and pull request checks all Vercel handlers, not only local release-gate runs.
 - Strengthened the backend route-authentication contract so it requires an actual `require_hr`, `require_admin` or `current_claims` dependency instead of accepting an unrelated database dependency; explicitly allowlisted the multipart public-career upload and re-ran all 346 backend tests.
 - Extended the responsive table fallback to Admin presence, Settings user management and retention review, with labelled cells and regression coverage so fixed-width operational sections do not clip beside the always-open Team Chat.
 - Added a release-gate invariant that every Vercel API handler must call the fail-closed legacy API guard; the check covers all 12 handlers.

@@ -23,6 +23,7 @@ jobs:
       - run: npm run check:landmarks
       - run: npm run check:docs
       - run: npm run check:secrets
+      - run: npm run check:legacy-api
       - name: Check committed diff whitespace
         shell: bash
         env:
