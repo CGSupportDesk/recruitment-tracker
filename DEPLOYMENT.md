@@ -8,6 +8,8 @@ The latest frontend runtime release is commit `629fdd2`, deployed as `dpl_AELmCF
 
 The hosted frontend runtime is commit `629fdd2`; Vercel inspection confirms deployment `dpl_AELmCF8UF4EJcJqVDCNBSAfghPA4` is Ready with the custom domain alias. The Oracle API/worker remains on the separately verified guarded release `7b028a1`.
 
+The latest source-only candidate-table margin correction is commit `89c7f89`. It is verified locally but not yet claimed live: the one controlled production promotion attempt was rejected before build by Vercel's free-plan daily deployment quota. Do not retry or change billing; wait for the connected deployment/quota window and then run the hosted bundle/UI verification before updating the live runtime marker.
+
 Latest verified Oracle API/worker release: `7b028a1`; migration `029_client_submission_sharing_checklist.sql` is current, the API and worker are active, and local readiness plus configured-origin Range-CORS verification pass. The live API contract passed 35/35 checks and role isolation passed immediately afterward.
 
 ## Environments
