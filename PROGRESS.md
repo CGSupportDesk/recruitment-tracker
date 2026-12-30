@@ -3,8 +3,8 @@
 ## 2026-12-30 — Edge heading audit and source fix pending promotion
 
 - Added Microsoft Edge to the live browser matrix. The first Edge run exposed heading defects on Attendance, Reports and Settings that the earlier Chrome/Firefox/WebKit run did not surface.
-- Corrected the source hierarchy so the shell owns the single `h1` and those page titles use `h2`; focused page tests now pass 31/31 and lint passes. Source commit `d3ba673` is pushed to `main`.
-- The controlled Vercel promotion was rejected by the free-plan `api-deployments-free-per-day` limit (more than 100 deployments; retry in 24 hours). The live alias remains on `1f324b8`, so the Edge fix is not claimed live until bundle parity is re-established.
+- Corrected the source hierarchy with a shared route-aware `h1` inside the main landmark; module titles remain `h2`, and focused page tests now pass 42/42 with lint and landmark checks passing. Source commit `19986d8` is pushed to `main`.
+- The controlled Vercel promotion of the source fix was rejected by the free-plan `api-deployments-free-per-day` limit (more than 100 deployments; retry in 24 hours). The live alias remains on `1f324b8`, so the Edge fix is not claimed live until bundle parity is re-established.
 
 ## Current engineering update — Smart Resume cache consistency
 
