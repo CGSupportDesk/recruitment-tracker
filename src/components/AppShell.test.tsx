@@ -195,6 +195,19 @@ describe('role-specific navigation', () => {
     expect(screen.queryByRole('dialog', { name: 'Team chat' })).not.toBeInTheDocument();
   });
 
+  it('reserves the desktop side rail in the same render that opens Team Chat', async () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppShell profile={{ id: 'admin-1', username: 'admin', full_name: 'Admin', role: 'admin' }} />
+      </MemoryRouter>,
+    );
+
+    const main = screen.getByRole('main', { name: 'Main content' });
+    fireEvent.click(await screen.findByRole('button', { name: 'Open team chat' }));
+    expect(await screen.findByRole('dialog', { name: 'Team chat' })).toBeInTheDocument();
+    expect(main.parentElement).toHaveClass('lg:grid', 'lg:grid-cols-[minmax(0,1fr)_minmax(320px,380px)]');
+  });
+
   it('shows an in-app toast when Team Chat receives a new incoming message', async () => {
     vi.mocked(fetchChat)
       .mockResolvedValueOnce({ messages: [], unread_count: 0 })
