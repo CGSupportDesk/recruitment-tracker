@@ -99,8 +99,8 @@ export function ClientsPage({ clients, roles, candidates, clientStats, actions }
             ))}
           </select>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[860px]">
+        <div className="responsive-table-container overflow-x-auto">
+          <table className="responsive-table w-full min-w-[860px]">
             <caption className="sr-only">Client recruitment overview</caption>
             <thead className="table-head">
               <tr>
@@ -127,15 +127,15 @@ export function ClientsPage({ clients, roles, candidates, clientStats, actions }
                       }
                     }}
                   >
-                    <td className="table-cell font-semibold">{client.client_name}</td>
-                    <td className="table-cell">{formatDate(client.onboarding_date)}</td>
-                    <td className="table-cell">{stats.activeRoles}</td>
-                    <td className="table-cell">{stats.totalRoles}</td>
-                    <td className="table-cell">{stats.candidatesShared}</td>
-                    <td className="table-cell">
+                    <td data-label="Client" className="table-cell font-semibold">{client.client_name}</td>
+                    <td data-label="Onboarded" className="table-cell">{formatDate(client.onboarding_date)}</td>
+                    <td data-label="Active roles" className="table-cell">{stats.activeRoles}</td>
+                    <td data-label="Total roles" className="table-cell">{stats.totalRoles}</td>
+                    <td data-label="Candidates shared" className="table-cell">{stats.candidatesShared}</td>
+                    <td data-label="Status" className="table-cell">
                       <Badge label={client.client_status} />
                     </td>
-                    <td className="table-cell">
+                    <td data-label="Actions" className="table-cell">
                       <div className="flex justify-end gap-2">
                         <button
                           type="button"

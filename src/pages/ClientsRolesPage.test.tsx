@@ -71,6 +71,7 @@ describe('client and role table keyboard interactions', () => {
   it('selects a client row with Enter and keeps record-specific actions labeled', () => {
     render(<ClientsPage clients={clients} roles={roles} candidates={candidates} actions={clientActions} />);
 
+    expect(screen.getByRole('table').parentElement).toHaveClass('responsive-table-container');
     const betaRow = screen.getByRole('row', { name: /Beta/ });
     fireEvent.keyDown(betaRow, { key: 'Enter' });
 
