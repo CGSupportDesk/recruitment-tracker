@@ -2,6 +2,7 @@
 
 ## Current continuation recheck — 30 December 2026
 
+- Hardened the Team Chat API boundary so leading/trailing whitespace is normalized and whitespace-only messages are rejected before persistence. Focused chat schema/API tests and the complete backend regression pass; no production message was created.
 - Added `infra/benchmark-bulk-upload.py`, a synthetic multipart load harness for the bulk resume endpoint. It requires `--allow-staging`, rejects the live Oracle, Vercel and Careers hostnames, reads the QA password only from the environment, and reports HTTP success, files accepted and latency percentiles. No staging or production data was created during this implementation check; Python compilation and the production-host safety refusal both passed.
 - The current local release gate remains 18/18 with 270 frontend tests and 348 backend tests. The current Vercel deployment remains Ready/Production Current, and bundle verification reports no runtime drift from the verified functional release.
 

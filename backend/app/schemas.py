@@ -2,11 +2,19 @@ from datetime import date, datetime
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
 
 
 class ChatMessageCreate(BaseModel):
     message: str = Field(min_length=1, max_length=2000)
+
+    @field_validator('message')
+    @classmethod
+    def message_must_contain_text(cls, value: str) -> str:
+        normalized = value.strip()
+        if not normalized:
+            raise ValueError('Message must contain non-whitespace text.')
+        return normalized
 
 
 class AIAssistRequest(BaseModel):
