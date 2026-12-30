@@ -2,6 +2,11 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+### Latest — existing resume profiles can be reused for roles
+
+- Added a role-intake path to search the Smart Resume Database and attach an existing resume-backed candidate to the selected role without uploading the file again. The API records the link as `hr_database`, preserves the existing resume, applies role/candidate scope checks, rejects profiles without resumes, and prevents duplicate candidate-role links.
+- Added user-facing search, profile summary, existing-link disablement, loading/error states and success feedback in the Roles workspace. Focused Roles QA passes 9/9; the complete release gate passes all 19 checks with 270 frontend tests and 354 backend tests. The only non-blocking output remains intentional ErrorBoundary test logging and the existing pytest-asyncio deprecation warning.
+
 ### 2026-12-31 — complete local release gate restored
 
 - Added keyboard-safe Team Chat popup behavior: the composer receives focus on open, Escape closes and restores focus to the bubble, and the initial shell mount preserves the user's existing focus. Focused TeamChat/AppShell QA passes 23/23; the complete release gate passes all 19 checks in 99.9 seconds with 269 frontend tests and 353 backend tests.

@@ -61,6 +61,12 @@ vi.mock('../lib/apiClient', () => ({
       reasons: ['Strong skills alignment.'],
     },
   ]),
+  searchOracleCandidates: vi.fn().mockResolvedValue({
+    items: [{ id: 'candidate-2', full_name: 'Database Candidate', email: 'database@example.com', phone: null, location: 'Mumbai', skills: 'Recruitment', experience_years: 4, job_titles: 'Recruiter', previous_companies: null, education: null, certifications: null, keywords: null, extraction_status: 'complete', extraction_review_required: false, extraction_warnings: null, resume_id: 'resume-2', resume_filename: 'database-candidate.pdf', resume_mime_type: 'application/pdf', created_at: '2026-01-13T00:00:00Z' }],
+    total: 1,
+    page: 1,
+    page_size: 12,
+  }),
 }));
 
 function renderPage(overrides: Partial<Parameters<typeof RolesPage>[0]['actions']> = {}) {
@@ -72,6 +78,7 @@ function renderPage(overrides: Partial<Parameters<typeof RolesPage>[0]['actions'
     updateCandidate: vi.fn().mockResolvedValue(undefined),
     deleteCandidate: vi.fn().mockResolvedValue(undefined),
     createCandidateWithResume: vi.fn().mockResolvedValue(undefined),
+    createCandidateFromProfile: vi.fn().mockResolvedValue(undefined),
     ...overrides,
   };
   render(<RolesPage clients={[client]} roles={[role]} candidates={[candidate]} actions={actions} />);
@@ -132,6 +139,17 @@ describe('RolesPage', () => {
 
     await waitFor(() => expect(actions.createRole).toHaveBeenCalledWith(expect.objectContaining({ job_title: 'Talent Partner' })));
     expect(screen.getByRole('status')).toHaveTextContent('Role Talent Partner created.');
+  });
+
+  it('adds an existing resume profile to the selected role without an upload', async () => {
+    const actions = renderPage();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Use existing profile' }));
+    expect(await screen.findByText('Database Candidate')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Add to role' }));
+
+    await waitFor(() => expect(actions.createCandidateFromProfile).toHaveBeenCalledWith({ role_id: 'role-1', candidate_id: 'candidate-2', status: 'New' }));
+    expect(screen.getByRole('status')).toHaveTextContent('The existing resume was reused.');
   });
 
   it('explains unsupported resume files before submitting role intake', () => {

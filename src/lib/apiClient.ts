@@ -616,6 +616,10 @@ export async function createOracleApplicationWithResume(payload: { role_id: stri
   return apiFetch<{ application_id: string; candidate_id: string; status: string; resume_status: string }>('/api/v1/applications/with-resume', { method: 'POST', body: form });
 }
 
+export async function createOracleApplicationFromProfile(payload: { role_id: string; candidate_id: string; status?: string; interview_comments?: string; date_shared?: string }) {
+  return apiFetch<{ application_id: string; candidate_id: string; status: string; resume_status: string }>('/api/v1/applications/from-profile', { method: 'POST', body: JSON.stringify(payload) });
+}
+
 export async function retryOracleResume(resumeId: string, reprocessReview = false) {
   if (!usesOracleApi) return apiFetch<Record<string, unknown>>(`/api/data?resource=resume-retry&id=${encodeURIComponent(resumeId)}`, { method: 'POST' });
   const suffix = reprocessReview ? '?reprocess_review=true' : '';

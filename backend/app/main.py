@@ -31,7 +31,7 @@ from .config import get_settings
 from .db import get_db, session_factory
 from .middleware import JsonCompressionMiddleware
 from .models import Application, AuditEvent, Candidate, CandidateEvent, ChatMessage, ChatRead, Client, ClientSubmission, Communication, Placement, RecruiterTask, Resume, Role, StaffAttendance, StaffPresence, StaffUser
-from .schemas import AIAssistRequest, ApplicationAssignment, ApplicationUpdate, AttendanceApprovalBatch, AttendanceBatch, AttendanceSelfUpsert, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ChatMessageCreate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, ManualApplicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffUserCreate, StaffUserUpdate, TaskCreate, TaskUpdate
+from .schemas import AIAssistRequest, ApplicationAssignment, ApplicationUpdate, AttendanceApprovalBatch, AttendanceBatch, AttendanceSelfUpsert, AttendanceUpsert, CandidateProfileResponse, CandidateUpdate, ChatMessageCreate, ClientCreate, ClientSubmissionCreate, ClientSubmissionUpdate, ClientUpdate, CommunicationCreate, ExistingProfileApplicationCreate, ManualApplicationCreate, MatchExplanation, PlacementCreate, PlacementUpdate, PublicApplicationCreate, PublicResumeUpload, RoleCreate, RoleUpdate, SearchResponse, StaffLogin, StaffUserCreate, StaffUserUpdate, TaskCreate, TaskUpdate
 from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_communication_scope, restrict_role_scope, restrict_task_scope
 from .services.csv_import import parse_candidate_csv
 from .services.matching import explain_match
@@ -802,6 +802,47 @@ async def create_manual_application(payload: ManualApplicationCreate, claims: di
         await db.rollback()
         raise HTTPException(status_code=409, detail='This candidate has already been added for this role.') from exc
     return {'application_id': application.id, 'candidate_id': candidate.id, 'status': application.status}
+
+
+@app.post('/api/v1/applications/from-profile')
+async def create_application_from_profile(payload: ExistingProfileApplicationCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    """Attach a searchable resume profile to a role without duplicating its file."""
+    role = await db.get(Role, payload.role_id)
+    if role is None:
+        raise HTTPException(status_code=400, detail='Role not found.')
+    if claims.get('role') == 'hr_executive' and await db.scalar(restrict_role_scope(select(Role).where(Role.id == payload.role_id), claims)) is None:
+        raise HTTPException(status_code=403, detail='You do not have access to this role.')
+
+    candidate = await db.scalar(select(Candidate).options(selectinload(Candidate.resumes)).where(Candidate.id == payload.candidate_id))
+    if candidate is None:
+        raise HTTPException(status_code=404, detail='Candidate profile not found.')
+    if not candidate.resumes:
+        raise HTTPException(status_code=409, detail='This candidate has no resume attached. Upload a resume to create the profile first.')
+    if claims.get('role') == 'hr_executive' and await get_visible_candidate(candidate.id, claims, db) is None:
+        raise HTTPException(status_code=403, detail='This candidate is assigned to another HR Executive.')
+    if await db.scalar(select(Application).where(Application.candidate_id == candidate.id, Application.role_id == payload.role_id)) is not None:
+        raise HTTPException(status_code=409, detail='This candidate has already been added for this role.')
+
+    application = Application(
+        candidate_id=candidate.id,
+        role_id=role.id,
+        source='hr_database',
+        status=payload.status,
+        assigned_to=UUID(claims['id']) if claims.get('role') == 'hr_executive' else None,
+        interview_comments=payload.interview_comments.strip() if payload.interview_comments and payload.interview_comments.strip() else None,
+        shared_date=payload.date_shared or datetime.now(timezone.utc).date(),
+    )
+    try:
+        db.add(application)
+        await db.flush()
+        await record_candidate_event(db, candidate.id, 'application.created', {'application_id': application.id, 'role_id': role.id, 'source': 'hr_database', 'resume_reused': True}, claims)
+        await write_audit(db, claims, 'application.created', 'application', application.id, {'source': 'hr_database', 'role_id': str(role.id), 'resume_reused': True})
+        await db.commit()
+        invalidate_candidate_search_cache()
+    except IntegrityError as exc:
+        await db.rollback()
+        raise HTTPException(status_code=409, detail='This candidate has already been added for this role.') from exc
+    return {'application_id': application.id, 'candidate_id': candidate.id, 'status': application.status, 'resume_status': 'existing'}
 
 
 @app.patch('/api/v1/applications/{application_id}')

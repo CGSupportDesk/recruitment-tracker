@@ -90,6 +90,15 @@ class ManualApplicationCreate(BaseModel):
     date_shared: date | None = None
 
 
+class ExistingProfileApplicationCreate(BaseModel):
+    """Link an already-ingested resume profile to a role without re-uploading it."""
+    role_id: UUID
+    candidate_id: UUID
+    status: CandidateApplicationStatus = 'New'
+    interview_comments: str | None = None
+    date_shared: date | None = None
+
+
 class SearchResponse(BaseModel):
     items: list[CandidateProfileResponse]
     # Oracle search is optimized for fast page retrieval and reports whether a

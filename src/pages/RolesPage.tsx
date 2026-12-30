@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Edit3, FileText, Plus, Search, Sparkles, Trash2, UserPlus } from 'lucide-react';
+import { Edit3, FileText, Plus, Search, Sparkles, Trash2, UserPlus, UserRoundSearch } from 'lucide-react';
 import { AgingBadge, Badge } from '../components/Badge';
 import { CandidateForm, RoleForm } from '../components/Forms';
 import { Modal } from '../components/Modal';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { candidateStatuses, clientName, countsForRole, formatDate, roleAging, roleStatuses, toDateInputValue } from '../lib/domain';
 import type { CandidateStatus, CandidateSubmission, Client, Role, RoleStatus } from '../types/recruitment';
-import { fetchOracleRoleMatches, type OracleMatchExplanation } from '../lib/apiClient';
+import { fetchOracleRoleMatches, searchOracleCandidates, type OracleCandidateProfile, type OracleMatchExplanation } from '../lib/apiClient';
 
 interface RolesPageProps {
   clients: Client[];
@@ -18,6 +18,7 @@ interface RolesPageProps {
     deleteRole: (id: string) => Promise<void>;
     createCandidate: (payload: Omit<CandidateSubmission, 'id' | 'created_at' | 'updated_at'>) => Promise<void>;
     createCandidateWithResume: (payload: { role_id: string; file: File; candidate_name?: string; candidate_email?: string; candidate_phone?: string; status?: string; interview_comments?: string; date_shared?: string }) => Promise<void>;
+    createCandidateFromProfile: (payload: { role_id: string; candidate_id: string; status?: string; interview_comments?: string; date_shared?: string }) => Promise<void>;
     updateCandidate: (id: string, payload: Partial<Omit<CandidateSubmission, 'id' | 'created_at' | 'updated_at'>>) => Promise<void>;
     deleteCandidate: (id: string) => Promise<void>;
   };
@@ -32,6 +33,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
   const [selectedRoleId, setSelectedRoleId] = useState<string | null>(roles[0]?.id ?? null);
   const [roleModal, setRoleModal] = useState<Role | null | 'new'>(null);
   const [candidateModal, setCandidateModal] = useState(false);
+  const [profilePickerOpen, setProfilePickerOpen] = useState(false);
   const [expanded, setExpanded] = useState<'jd' | 'notes' | null>(null);
   const [matches, setMatches] = useState<OracleMatchExplanation[]>([]);
   const [matchesBusy, setMatchesBusy] = useState(false);
@@ -309,10 +311,16 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                   <h3 className="font-semibold">Candidates for this role</h3>
                   <p className="mt-1 text-xs text-slate-500">Resume-backed profiles stay in the database for future roles, even before selection.</p>
                 </div>
-                <button type="button" className="btn-primary px-3 py-2" onClick={() => setCandidateModal(true)}>
-                  <UserPlus size={16} />
-                  Add candidate
-                </button>
+                <div className="flex flex-wrap justify-end gap-2">
+                  <button type="button" className="btn-secondary px-3 py-2" onClick={() => setProfilePickerOpen(true)}>
+                    <UserRoundSearch size={16} />
+                    Use existing profile
+                  </button>
+                  <button type="button" className="btn-primary px-3 py-2" onClick={() => setCandidateModal(true)}>
+                    <UserPlus size={16} />
+                    Add candidate
+                  </button>
+                </div>
               </div>
               <div className="mb-4 grid grid-cols-4 gap-2">
                 {[
@@ -417,6 +425,19 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
           onDone={() => setCandidateModal(false)}
         />}
       </Modal>
+      <Modal title="Use existing resume profile" open={profilePickerOpen} onClose={() => setProfilePickerOpen(false)} width="lg">
+        {selectedRole && <ResumeProfilePicker
+          role={selectedRole}
+          existingCandidateIds={new Set(roleCandidates.map((candidate) => candidate.candidate_entity_id).filter(Boolean) as string[])}
+          onAdd={async (candidate) => {
+            setActionError(null);
+            setActionMessage(null);
+            await actions.createCandidateFromProfile({ role_id: selectedRole.id, candidate_id: candidate.id, status: 'New' });
+            setProfilePickerOpen(false);
+            setActionMessage(`${candidate.full_name || 'Candidate profile'} added to ${selectedRole.job_title}. The existing resume was reused.`);
+          }}
+        />}
+      </Modal>
       <ConfirmDialog
         open={Boolean(pendingDelete)}
         title={pendingDelete?.kind === 'role' ? 'Delete role?' : 'Delete candidate?'}
@@ -425,6 +446,83 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
         onClose={() => setPendingDelete(null)}
         onConfirm={() => void (pendingDelete?.kind === 'role' ? deleteRole() : deleteCandidate())}
       />
+    </div>
+  );
+}
+
+function ResumeProfilePicker({
+  role,
+  existingCandidateIds,
+  onAdd,
+}: {
+  role: Role;
+  existingCandidateIds: Set<string>;
+  onAdd: (candidate: OracleCandidateProfile) => Promise<void>;
+}) {
+  const [query, setQuery] = useState('');
+  const [profiles, setProfiles] = useState<OracleCandidateProfile[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const searchProfiles = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const result = await searchOracleCandidates({ query: query.trim(), role_id: role.id, page: 1, page_size: 12 });
+      setProfiles(result.items);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Unable to search the resume database.');
+    } finally {
+      setLoading(false);
+    }
+  }, [query, role.id]);
+
+  useEffect(() => { void searchProfiles(); }, [searchProfiles]);
+
+  async function addProfile(candidate: OracleCandidateProfile) {
+    setBusyId(candidate.id);
+    setError(null);
+    try {
+      await onAdd(candidate);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Unable to add this profile to the role.');
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="rounded-xl border border-accent-teal/20 bg-accent-teal-soft px-4 py-3 text-sm text-slate-700">
+        Search the Smart Resume Database and attach an existing profile to <span className="font-semibold">{role.job_title}</span>. The stored resume is reused; no re-upload is needed.
+      </div>
+      <form className="flex gap-2" onSubmit={(event) => { event.preventDefault(); void searchProfiles(); }}>
+        <label className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
+          <input aria-label="Search resume profiles" className="field pl-9" placeholder="Search name, skill, role, location..." value={query} onChange={(event) => setQuery(event.target.value)} />
+        </label>
+        <button type="submit" className="btn-secondary" disabled={loading}>{loading ? 'Searching...' : 'Search'}</button>
+      </form>
+      {error && <div role="alert" className="rounded-lg border border-brand-200 bg-brand-50 px-3 py-2 text-sm text-brand-800">{error}</div>}
+      <div className="max-h-[46vh] space-y-2 overflow-y-auto pr-1">
+        {!loading && profiles.length === 0 && <div className="rounded-xl border border-dashed border-slate-200 p-8 text-center text-sm text-slate-500">No resume profiles matched. Upload a new resume to build the database.</div>}
+        {profiles.map((candidate) => {
+          const alreadyAdded = existingCandidateIds.has(candidate.id);
+          return (
+            <article key={candidate.id} className="flex items-center justify-between gap-4 rounded-xl border border-slate-100 bg-white p-4 shadow-sm">
+              <div className="min-w-0">
+                <p className="font-semibold text-ink">{candidate.full_name || 'Name needs review'}</p>
+                <p className="mt-1 truncate text-xs text-slate-500">{[candidate.job_titles, candidate.location, candidate.experience_years ? `${candidate.experience_years} years` : null].filter(Boolean).join(' · ') || 'Profile details need review'}</p>
+                <p className="mt-1 truncate text-xs text-slate-400">{candidate.resume_filename || 'Resume attached'}{candidate.email ? ` · ${candidate.email}` : ''}</p>
+              </div>
+              <button type="button" className="btn-primary shrink-0 px-3 py-2 text-xs" disabled={alreadyAdded || busyId === candidate.id} onClick={() => void addProfile(candidate)}>
+                {alreadyAdded ? 'Already added' : busyId === candidate.id ? 'Adding...' : 'Add to role'}
+              </button>
+            </article>
+          );
+        })}
+      </div>
     </div>
   );
 }

@@ -58,6 +58,7 @@ const roleActions = {
   deleteRole: vi.fn().mockResolvedValue(undefined),
   createCandidate: vi.fn().mockResolvedValue(undefined),
   createCandidateWithResume: vi.fn().mockResolvedValue(undefined),
+  createCandidateFromProfile: vi.fn().mockResolvedValue(undefined),
   updateCandidate: vi.fn().mockResolvedValue(undefined),
   deleteCandidate: vi.fn().mockResolvedValue(undefined),
 };

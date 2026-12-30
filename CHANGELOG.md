@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added “Use existing profile” to role intake. Recruiters can search the Smart Resume Database and link a stored resume-backed profile to a role without re-uploading the resume. The backend records the source, enforces HR Executive scope, rejects resume-less profiles and duplicate role links, and returns a clear existing-resume status. Roles QA passes 9/9; the complete release gate passes 19/19 with 270 frontend and 354 backend tests.
+
 - Improved Team Chat popup accessibility without changing its floating-bubble layout: opening moves focus to the composer, Escape closes the popup and returns focus to the bubble, and initial page load no longer steals focus. Focused TeamChat/AppShell QA passes 23/23; the full frontend suite passes 269 tests across 35 files.
 - Added baseline API security response headers (`nosniff`, frame denial, strict referrer policy and a restrictive permissions policy) with regression coverage. The complete local release gate passes all 19 checks in 97.9 seconds with 268 frontend tests and 353 backend tests; the latest source is not yet live because Vercel's free-tier daily deployment quota remains exhausted.
 - Added a direct “Open team chat” action and an explicit “more new messages” summary when several alerts arrive. Local focused QA/build checks pass (22 focused, 269 full frontend tests); Vercel promotion remains pending the free-tier daily deployment quota and is not claimed live.

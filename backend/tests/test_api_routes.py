@@ -2183,6 +2183,54 @@ def test_manual_application_blocks_same_name_and_role_when_contacts_are_missing(
     assert response.json()['detail'] == 'This candidate has already been added for this role.'
 
 
+def test_existing_resume_profile_can_be_linked_to_a_role_without_reuploading():
+    from datetime import date
+    from backend.app.models import Candidate, Resume, Role
+
+    role_id = UUID('00000000-0000-0000-0000-000000000024')
+    candidate_id = UUID('00000000-0000-0000-0000-000000000025')
+    role = Role(id=role_id, title='Recruiter', received_date=date.today())
+    candidate = Candidate(id=candidate_id, full_name='Resume Database Candidate', resume_fingerprint='d' * 64)
+    candidate.resumes = [Resume(candidate_id=candidate_id, original_filename='candidate.pdf', storage_key='resumes/candidate.pdf', mime_type='application/pdf', size_bytes=10, fingerprint='e' * 64)]
+
+    class FakeSession:
+        def __init__(self):
+            self.scalar_calls = 0
+
+        async def get(self, model, _id):
+            return role if model is Role else None
+
+        async def scalar(self, _statement):
+            self.scalar_calls += 1
+            return candidate if self.scalar_calls == 1 else None
+
+        def add(self, _item):
+            return None
+
+        async def flush(self):
+            return None
+
+        async def commit(self):
+            return None
+
+    async def profile_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = profile_database
+    try:
+        response = TestClient(app).post(
+            '/api/v1/applications/from-profile',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            json={'role_id': str(role_id), 'candidate_id': str(candidate_id), 'status': 'New'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 200
+    assert response.json()['candidate_id'] == str(candidate_id)
+    assert response.json()['resume_status'] == 'existing'
+
+
 def test_client_submission_rejects_unknown_role_before_insert():
     from backend.app.models import Candidate, Role
 

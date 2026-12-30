@@ -2,6 +2,8 @@
 
 ## Current publication note
 
+- Latest source adds existing Smart Resume profile reuse in role intake. The local release gate is green (19/19; 270 frontend and 354 backend tests). This source change is pushed to GitHub below; Vercel production status must be checked separately before treating the feature as live.
+
 - Source commit `ce258df` adds baseline API security response headers and passes the complete local release gate (19/19; 268 frontend and 353 backend tests). It is not yet promoted: Vercel's free-tier daily deployment limit rejected the controlled promotion, so the verified live runtime remains unchanged and no paid upgrade or retry loop was used.
 Current verified publication (30 December 2026): source commit `dc4c932` is pushed to `main` and promoted as Vercel deployment `dpl_H51jZz6ntDQRPULAM9GVjTwdcfTb`, READY/Production and aliased to `https://truhyre.theclosinggap.net`. `infra/verify-live-bundle.ps1` passed release-marker binding and content verification; hosted continuity passed with the documented capacity-only readiness exception. The release contains the queued multi-message Team Chat alerts and the emitted-bundle sensitive-marker guard. No billing, DNS, production-data or infrastructure change was made.
 

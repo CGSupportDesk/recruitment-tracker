@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   createCandidateRecord,
+  createCandidateFromProfileRecord,
   createCandidateWithResumeRecord,
   createClientRecord,
   createRoleRecord,
@@ -75,6 +76,10 @@ export function useRecruitmentData(enabled: boolean) {
       },
       async createCandidateWithResume(payload: { role_id: string; file: File; candidate_name?: string; candidate_email?: string; candidate_phone?: string; status?: string; interview_comments?: string; date_shared?: string }) {
         await createCandidateWithResumeRecord(payload);
+        await refresh();
+      },
+      async createCandidateFromProfile(payload: { role_id: string; candidate_id: string; status?: string; interview_comments?: string; date_shared?: string }) {
+        await createCandidateFromProfileRecord(payload);
         await refresh();
       },
       async updateCandidate(
