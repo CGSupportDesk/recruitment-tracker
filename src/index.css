@@ -244,6 +244,12 @@ summary:focus-visible {
   .btn-primary, .btn-secondary, .btn-outline, .btn-danger { min-height: 2.625rem; }
 }
 
+/* Keep the standalone briefcase aligned with the wider application canvas. */
+.briefcase-main { width: min(1280px, calc(100% - 32px)); }
+@media (max-width: 760px) {
+  .briefcase-main { width: min(100% - 20px, 1280px); }
+}
+
 /* Dense operational tables become readable cards on phones. The data-label
    attributes keep every value self-describing without duplicating content or
    changing the desktop table interaction. */

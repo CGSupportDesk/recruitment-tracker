@@ -37,7 +37,7 @@ export function LoginPage({ onLogin }: { onLogin: (profile: AuthProfile) => void
     <main className="relative min-h-screen overflow-hidden bg-gradient-to-br from-brand-900 via-brand-700 to-brand-500 px-4 py-6 sm:px-8 lg:px-12" aria-labelledby="login-heading">
       <div className="pointer-events-none absolute -right-28 -top-32 h-[28rem] w-[28rem] rounded-full bg-brand-200/15 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-40 -left-24 h-[30rem] w-[30rem] rounded-full bg-brand-100/10 blur-3xl" />
-      <div className="relative mx-auto grid min-h-[calc(100vh-3rem)] w-full max-w-6xl items-center gap-8 lg:grid-cols-[1.08fr_.92fr] lg:gap-16">
+      <div className="relative mx-auto grid min-h-[calc(100vh-3rem)] w-full max-w-[1440px] items-center gap-8 lg:grid-cols-[1.08fr_.92fr] lg:gap-16">
         <section className="hidden text-white lg:block" aria-labelledby="welcome-heading">
           <div className="mb-8 flex items-center gap-3 text-sm font-bold uppercase tracking-[0.2em] text-white/70">
             <span className="grid h-11 w-11 place-items-center rounded-2xl border border-white/20 bg-white/10 shadow-lg backdrop-blur"><ShieldCheck size={21} /></span>
