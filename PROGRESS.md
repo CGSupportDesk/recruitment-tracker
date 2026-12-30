@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-31 — Keyboard-only attendance focus elevation
+
+- Narrowed the legacy attendance team-selector `:focus-within` styling to `:has(:focus-visible)`, removing section-wide highlight rectangles from mouse clicks while preserving a clear keyboard focus state.
+- Attendance/AppShell focused QA passes 44/44, lint passes and the production build completes successfully.
+
 ## 2026-12-31 — Auditable Admin presence overrides
 
 - Added an audit event whenever an Admin changes a staff member's Available/Away/OOO override. The persisted status and manual override remain unchanged; the action is now traceable with actor, target user and selected status.

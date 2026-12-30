@@ -2,6 +2,10 @@
 
 ## 2026-12-31
 
+- UX: narrowed the attendance team-selector focus treatment to keyboard-visible focus only, preventing mouse clicks from adding a full section highlight while preserving keyboard accessibility.
+
+## 2026-12-31
+
 - Security/audit: Admin team-presence overrides now create a `presence.updated` audit event containing the actor, target staff member and selected status. Added regression coverage for the persisted response and audit record.
 
 ## Unreleased
