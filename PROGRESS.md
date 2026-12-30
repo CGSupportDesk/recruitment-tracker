@@ -8,6 +8,7 @@
 - Added user-facing search, profile summary, existing-link disablement, loading/error states and success feedback in the Roles workspace. Focused Roles QA passes 9/9; the complete release gate passes all 19 checks with 270 frontend tests and 354 backend tests. The only non-blocking output remains intentional ErrorBoundary test logging and the existing pytest-asyncio deprecation warning.
 - Corrected the live UI verifier's Team Chat accessibility contract to expect the implemented named `dialog` popup rather than the stale `complementary` role; JavaScript syntax, lint and the six TeamChat unit tests pass.
 - Removed the obsolete desktop-wide table-card rule that was introduced for the retired permanent chat dock. Wide operational tables now keep their headers and use the full workspace; narrow-container and mobile card behavior remains. Candidates, Clients, Roles and AppShell QA passes 44/44; production build and lint pass.
+- Verified the latest UI source is live: Vercel deployment `dpl_FNiDDLcMzAhFzjfsZ4WdsoBCC7Ka` is Ready/Production Current, aliased to `truhyre.theclosinggap.net`, and source-bound to `2421338`.
 - Verified the source is live: Vercel deployment `dpl_AR9Hh3SJ73LNHs5VBUBwbWDxXqk5` is Ready/Production Current and aliased to `truhyre.theclosinggap.net`, with commit `7d8a8cc` visible in the deployment source. Hard-reloaded browser QA confirmed the requested Team Chat bubble/popup behavior in production.
 
 ### 2026-12-31 — complete local release gate restored

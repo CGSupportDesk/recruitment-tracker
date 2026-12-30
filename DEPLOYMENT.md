@@ -3,6 +3,7 @@
 ## Current publication note
 
 - Latest source adds existing Smart Resume profile reuse in role intake. The local release gate is green (19/19; 270 frontend and 354 backend tests). This source change is pushed to GitHub below; Vercel production status must be checked separately before treating the feature as live.
+- Latest verified source is `2421338` (`ux: restore full-width desktop tables`). Vercel deployment `dpl_FNiDDLcMzAhFzjfsZ4WdsoBCC7Ka` is `READY`, `Production`, `Current`, aliased to `https://truhyre.theclosinggap.net`, and source-bound to that commit. Focused UI QA passed 44/44; production build and lint passed.
 - Live verification after the source push: Vercel deployment `dpl_AR9Hh3SJ73LNHs5VBUBwbWDxXqk5` is `READY`, `Production`, `Current`, aliased to `https://truhyre.theclosinggap.net`, and source-bound to commit `7d8a8cc`. A hard-reloaded Chrome session confirmed the live shell now renders the non-overlapping Team Chat bubble; opening it produces the popup with no persistent chat column.
 
 - Source commit `ce258df` adds baseline API security response headers and passes the complete local release gate (19/19; 268 frontend and 353 backend tests). It is not yet promoted: Vercel's free-tier daily deployment limit rejected the controlled promotion, so the verified live runtime remains unchanged and no paid upgrade or retry loop was used.
