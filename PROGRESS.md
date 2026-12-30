@@ -6,6 +6,7 @@
 
 - Added a role-intake path to search the Smart Resume Database and attach an existing resume-backed candidate to the selected role without uploading the file again. The API records the link as `hr_database`, preserves the existing resume, applies role/candidate scope checks, rejects profiles without resumes, and prevents duplicate candidate-role links.
 - Added user-facing search, profile summary, existing-link disablement, loading/error states and success feedback in the Roles workspace. Focused Roles QA passes 9/9; the complete release gate passes all 19 checks with 270 frontend tests and 354 backend tests. The only non-blocking output remains intentional ErrorBoundary test logging and the existing pytest-asyncio deprecation warning.
+- Verified the source is live: Vercel deployment `dpl_AR9Hh3SJ73LNHs5VBUBwbWDxXqk5` is Ready/Production Current and aliased to `truhyre.theclosinggap.net`, with commit `7d8a8cc` visible in the deployment source. Hard-reloaded browser QA confirmed the requested Team Chat bubble/popup behavior in production.
 
 ### 2026-12-31 — complete local release gate restored
 
