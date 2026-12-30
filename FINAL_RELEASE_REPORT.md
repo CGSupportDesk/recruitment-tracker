@@ -4,8 +4,8 @@ This is an interim engineering release report, not a production approval. The ap
 
 ## Current engineering gate — latest repository verification
 
-- Frontend: 35 test files / 279 tests passed; backend regression: 357 tests passed with one known `pytest-asyncio` deprecation warning. The floating Team Chat bubble, unread badge, persistent incoming-message alerts, role-scoped resume access and client/role workflow safeguards are covered by the release regression suite.
-- Release gate: all 19 automated checks passed in 155.4 seconds, including legacy API guards, frontend and backend regression, build, lint, brand consistency, landmarks, tracked-secret scan, bundle budget, API typing, dependency audit and backup/restore/OCI safety.
+- Frontend: 35 test files / 283 tests passed; backend regression: 357 tests passed with one known `pytest-asyncio` deprecation warning. The floating Team Chat bubble, unread badge, persistent incoming-message alerts, semantic workflow badges, role-scoped resume access and client/role workflow safeguards are covered by the release regression suite.
+- Release gate: all 19 automated checks passed in 152.2 seconds, including legacy API guards, frontend and backend regression, build, lint, brand consistency, landmarks, tracked-secret scan, bundle budget, API typing, dependency audit and backup/restore/OCI safety.
 - Live bundle: `truhyre.theclosinggap.net` passed the read-only bundle verifier; the hosted shell is commit-bound to `bdc6aa1` and the runtime content hash matches the locally verified build. No production data or infrastructure was changed during this verification.
 
 The previous gate snapshot remains below for historical traceability.
