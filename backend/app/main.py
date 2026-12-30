@@ -95,7 +95,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
     allow_headers=['Authorization', 'Content-Type', 'Range'],
-    expose_headers=['Accept-Ranges', 'Content-Range', 'Content-Length'],
+    expose_headers=['Accept-Ranges', 'Content-Range', 'Content-Length', 'Server-Timing'],
 )
 app.add_middleware(JsonCompressionMiddleware, minimum_size=1024, compresslevel=5)
 

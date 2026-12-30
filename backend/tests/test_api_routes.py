@@ -222,11 +222,12 @@ def test_missing_core_resume_fields_helper_is_explicit_and_conservative():
 
 
 def test_health_is_public_and_identifies_oracle_service():
-    response = TestClient(app).get('/health')
+    response = TestClient(app).get('/health', headers={'Origin': 'https://truhyre.theclosinggap.net'})
 
     assert response.status_code == 200
     assert response.json() == {'status': 'ok', 'service': 'truhyre-oracle-api'}
     assert response.headers['Server-Timing'].startswith('app;dur=')
+    assert 'server-timing' in response.headers['access-control-expose-headers'].lower()
 
 
 def test_cors_preflight_allows_only_approved_hosted_frontends():
