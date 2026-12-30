@@ -97,6 +97,13 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
     }
   }, [profile?.role]);
 
+  const capacityTarget = retentionAudit?.storage_capacity_required_bytes ?? plannedResumeVolumeBytes;
+  const capacityCompliant = retentionAudit?.storage_capacity_compliant ?? (
+    retentionAudit?.storage_total_bytes === null ||
+    retentionAudit?.storage_total_bytes === undefined ||
+    retentionAudit.storage_total_bytes >= plannedResumeVolumeBytes
+  );
+
   async function submitUser(event: FormEvent) {
     event.preventDefault();
     setSaving(true);
@@ -599,9 +606,9 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                 {formatStorageBytes(retentionAudit.storage_free_bytes)} free of {formatStorageBytes(retentionAudit.storage_total_bytes)}
               </p>
               <p className="mt-2 text-xs text-slate-500">
-                Capacity target: {formatStorageBytes(retentionAudit.storage_capacity_required_bytes ?? plannedResumeVolumeBytes)} · {retentionAudit.storage_capacity_compliant === false || (retentionAudit.storage_capacity_compliant === undefined && retentionAudit.storage_total_bytes !== null && retentionAudit.storage_total_bytes !== undefined && retentionAudit.storage_total_bytes < plannedResumeVolumeBytes) ? 'Not met' : 'Met'}
+                Capacity target: {formatStorageBytes(capacityTarget)} · {capacityCompliant ? "Met" : "Not met"}
               </p>
-              {(retentionAudit.storage_capacity_compliant === false || (retentionAudit.storage_capacity_compliant === undefined && retentionAudit.storage_total_bytes !== null && retentionAudit.storage_total_bytes !== undefined && retentionAudit.storage_total_bytes < plannedResumeVolumeBytes)) && (
+              {!capacityCompliant && (
                 <p role="alert" className="mt-2 rounded-lg bg-brand-50 px-2.5 py-2 text-xs font-medium leading-5 text-brand-800">
                   Below the planned 50 GB resume-volume minimum. Provision the approved private volume before expanding the library.
                 </p>

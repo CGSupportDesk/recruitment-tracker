@@ -7,6 +7,7 @@
 - Focused worker/API tests passed, full backend regression passed 330 tests, Python compilation passed and the aggregate release gate passed all 15 checks before this readiness-capacity extension.
 - `/ready` now reports `resume_storage` and `resume_storage_capacity` independently. Existing installs remain non-blocking by default; operators can set `MIN_RESUME_TOTAL_BYTES=53687091200` after mounting the approved Oracle volume.
 - Admin Settings now consumes the server-provided capacity target/compliance fields instead of relying only on a frontend hardcoded comparison; the older response shape remains supported.
+- Simplified that eager-route rendering to recover bundle headroom: initial entry is 102,123 bytes against the 102,400-byte budget, with all 15 release checks still passing.
 
 ## 2026-12-30 — Multipart public career intake
 
