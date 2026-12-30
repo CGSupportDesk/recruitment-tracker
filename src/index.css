@@ -258,6 +258,16 @@ tr[tabindex="0"]:focus-visible {
    without duplicating content or hiding the right side of a wide table. */
 .responsive-table-container { min-width: 0; container-type: inline-size; container-name: responsive-table; }
 
+/* Grid items default to min-width:auto, which lets long labels and controls
+   force a nested page section wider than the workspace column. Keep every
+   internal section inside the space allocated beside the permanent chat dock;
+   individual tables and scrollable calendars can still opt into horizontal
+   scrolling explicitly. */
+main .grid,
+main .grid > * {
+  min-width: 0;
+}
+
 /* The application keeps a permanent Team Chat column on desktop. That means
    the content column can be narrower than the browser viewport even on large
    screens. Switch operational tables to their readable card layout before
