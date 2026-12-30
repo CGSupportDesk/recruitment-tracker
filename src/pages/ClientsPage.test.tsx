@@ -177,6 +177,18 @@ describe('ClientsPage', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Role Talent Partner created.');
   });
 
+  it('keeps the role form open when role creation fails', async () => {
+    const actions = renderPage({ createRole: vi.fn().mockRejectedValue(new Error('Role service unavailable')) });
+    fireEvent.click(screen.getByRole('button', { name: 'Add Role' }));
+    fireEvent.change(screen.getByLabelText('Job title'), { target: { value: 'Retry Recruiter' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save role' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Role service unavailable');
+    expect(screen.getByRole('heading', { name: 'Add Role' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Job title')).toHaveValue('Retry Recruiter');
+    expect(actions.createRole).toHaveBeenCalledTimes(1);
+  });
+
   it('shows a recoverable error when client deletion is rejected', async () => {
     renderPage({ deleteClient: vi.fn().mockRejectedValue(new Error('Client has linked recruitment history')) });
     fireEvent.click(screen.getByRole('button', { name: 'Delete Acme Hiring' }));
