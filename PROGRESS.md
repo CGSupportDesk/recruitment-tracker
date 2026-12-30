@@ -2,6 +2,7 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+- Extended the container-aware responsive table system to Admin presence, Settings user management and the retention-review table, adding labelled cells so these fixed-width sections remain usable beside the always-open Team Chat. Focused AdminPresence/Settings QA passed 19/19; the full 16-check release gate passed again with 267 frontend tests and 345 backend tests. Source is ready for the next connected Vercel promotion.
 - The connected Vercel deployment recovered and promoted the responsive workspace release: deployment `dpl_38a2muCwjaYwPspTuXM2wBvspH5Z` is Ready/Production Current and aliases `truhyre.theclosinggap.net`. The promoted source includes the wider desktop shell and labelled-card fallbacks for narrow Candidates, Roles, Reports and Clients tables; no billing change was made.
 - Re-ran the complete 16-check release gate against the latest responsive-layout source: 267 frontend tests, 345 backend tests, brand/landmark/docs/tracked-secret checks, lint, production build, API TypeScript, bundle budget, Python/dependency audit and backup/restore/OCI safety all passed. The only output was the known ErrorBoundary failure-path logging and one existing pytest-asyncio deprecation warning.
 - Added the same narrow-column responsive table treatment to Clients, including labelled fields and an explicit Actions cell. Focused Clients/Roles tests passed 9/9 and the full frontend suite remained 267/267; commit `8009c17` is pushed, with live promotion still waiting on Vercel quota recovery.

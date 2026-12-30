@@ -394,8 +394,8 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
               {loadError && <button type="button" className="btn-secondary px-2.5 py-1 text-xs" onClick={() => setLoadNonce((current) => current + 1)}><RefreshCw size={13} />Retry loading settings</button>}
             </div>
           )}
-          <div className="mt-6 overflow-x-auto">
-            <table className="w-full min-w-[860px] text-left text-sm">
+          <div className="responsive-table-container mt-6 overflow-x-auto">
+            <table className="responsive-table w-full min-w-[860px] text-left text-sm">
               <caption className="sr-only">Managed staff users</caption>
               <thead>
                 <tr className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-400">
@@ -414,7 +414,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                     <tr key={user.id} className="border-b border-slate-50">
                       {isEditing ? (
                         <>
-                          <td className="px-3 py-3">
+                          <td data-label="Full name" className="px-3 py-3">
                             <input
                               aria-label={`Edit full name for ${user.full_name}`}
                               className="field"
@@ -431,7 +431,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                               }
                             />
                           </td>
-                          <td className="px-3 py-3">
+                          <td data-label="Username" className="px-3 py-3">
                             <input
                               aria-label={`Edit username for ${user.full_name}`}
                               className="field"
@@ -448,7 +448,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                               }
                             />
                           </td>
-                          <td className="px-3 py-3">
+                          <td data-label="Access level" className="px-3 py-3">
                             <select
                               aria-label={`Edit access level for ${user.full_name}`}
                               className="field"
@@ -469,7 +469,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                               <option value="hr_executive">HR Executive</option>
                             </select>
                           </td>
-                          <td className="px-3 py-3">
+                          <td data-label="Password" className="px-3 py-3">
                             <input
                               aria-label={`Edit password for ${user.full_name}`}
                               className="field"
@@ -488,7 +488,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                               }
                             />
                           </td>
-                          <td className="px-3 py-3">
+                          <td data-label="Actions" className="px-3 py-3">
                             <div className="flex gap-2">
                               <button
                                 type="button"
@@ -515,12 +515,12 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                         </>
                       ) : (
                         <>
-                          <td className="px-3 py-3 font-semibold">
+                          <td data-label="Full name" className="px-3 py-3 font-semibold">
                             {user.full_name}
                           </td>
-                          <td className="px-3 py-3">{user.username}</td>
-                          <td className="px-3 py-3">{roleLabels[user.role]}</td>
-                          <td className="px-3 py-3">
+                          <td data-label="Username" className="px-3 py-3">{user.username}</td>
+                          <td data-label="Access level" className="px-3 py-3">{roleLabels[user.role]}</td>
+                          <td data-label="Password" className="px-3 py-3">
                             <form
                               id={`password-${user.id}`}
                               onSubmit={(event) => {
@@ -545,7 +545,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                               />
                             </form>
                           </td>
-                          <td className="px-3 py-3">
+                          <td data-label="Actions" className="px-3 py-3">
                             <div className="flex flex-wrap gap-2">
                               <button
                                 type="button"
@@ -661,11 +661,11 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
             </div>
           </div>
           {retentionAudit.stale_candidates?.length ? (
-            <div className="mt-5 overflow-x-auto rounded-xl border border-slate-100">
+            <div className="responsive-table-container mt-5 overflow-x-auto rounded-xl border border-slate-100">
               <div className="border-b border-slate-100 bg-slate-50 px-4 py-3 text-sm font-semibold">
                 Oldest candidates needing review
               </div>
-              <table className="w-full min-w-[620px] text-left text-sm">
+              <table className="responsive-table w-full min-w-[620px] text-left text-sm">
                 <caption className="sr-only">Candidate data retention review records</caption>
                 <thead className="table-head">
                   <tr>
@@ -682,13 +682,13 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                         key={candidate.id}
                         className="border-b border-slate-50"
                       >
-                        <td className="px-4 py-3 font-semibold">
+                        <td data-label="Candidate" className="px-4 py-3 font-semibold">
                           {candidate.full_name || "Name needs review"}
                         </td>
-                        <td className="px-4 py-3 capitalize text-slate-500">
+                        <td data-label="Extraction" className="px-4 py-3 capitalize text-slate-500">
                           {candidate.extraction_status}
                         </td>
-                        <td className="px-4 py-3 text-slate-500">
+                        <td data-label="Last activity" className="px-4 py-3 text-slate-500">
                           {new Date(
                             candidate.last_activity_at,
                           ).toLocaleDateString()}

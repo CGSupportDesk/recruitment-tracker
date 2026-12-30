@@ -48,6 +48,8 @@ describe('AdminPresencePanel', () => {
     expect(screen.getByText('Team availability, platform activity and administrator status controls')).toHaveClass('sr-only');
     expect(screen.getAllByRole('columnheader')).toHaveLength(6);
     expect(screen.getAllByRole('columnheader').every((header) => header.getAttribute('scope') === 'col')).toBe(true);
+    expect(table.parentElement).toHaveClass('responsive-table-container');
+    expect(screen.getByRole('cell', { name: /Recruiter User/ })).toHaveAttribute('data-label', 'Team member');
   });
 
   it('renders laptop minutes when a trusted tracking source reports them', async () => {

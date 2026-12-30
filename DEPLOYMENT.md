@@ -8,6 +8,8 @@ The current frontend production deployment is `dpl_38a2muCwjaYwPspTuXM2wBvspH5Z`
 
 The latest source commit `cfbc523` additionally labels the Clients and Roles action columns as `Actions` for accessible table navigation. Local focused QA and the full release gate pass, but the one bounded manual promotion attempt was rejected before build by the Vercel free-plan daily deployment limit. This source-only change is not claimed live until the connected deployment promotes it.
 
+The current source also extends the container-aware responsive fallback to Admin presence, Settings user management and retention review. Focused QA and the full release gate pass; this change remains source-only until Vercel’s connected deployment promotes the latest `main` commit.
+
 The hosted frontend deployment is `dpl_38a2muCwjaYwPspTuXM2wBvspH5Z`; Vercel inspection confirms it is Ready with the custom domain alias. The Oracle API/worker remains on the separately verified guarded release `7b028a1`.
 
 The candidate-table margin correction, Roles/Reports/Clients responsive fallback and desktop shell-width correction are now included in the current Ready production deployment. The earlier quota rejection is historical; no billing change was made.

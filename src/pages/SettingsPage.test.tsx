@@ -58,6 +58,7 @@ describe('SettingsPage admin controls', () => {
     expect(screen.getByText('60.0 GB free of 100.0 GB')).toBeInTheDocument();
     expect(screen.getByText('Managed staff users')).toBeInTheDocument();
     expect(screen.getAllByRole('columnheader').every((header) => header.getAttribute('scope') === 'col')).toBe(true);
+    expect(screen.getByRole('table', { name: 'Managed staff users' }).parentElement).toHaveClass('responsive-table-container');
     expect(screen.getByRole('button', { name: 'Delete Admin User' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Delete Recruiter User' })).toBeEnabled();
     expect(screen.getByLabelText('New password for Recruiter User')).toHaveAttribute('autocomplete', 'new-password');
