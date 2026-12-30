@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Strengthened the backend route-authentication contract so it requires an actual `require_hr`, `require_admin` or `current_claims` dependency instead of accepting an unrelated database dependency; explicitly allowlisted the multipart public-career upload and re-ran all 346 backend tests.
 - Extended the responsive table fallback to Admin presence, Settings user management and retention review, with labelled cells and regression coverage so fixed-width operational sections do not clip beside the always-open Team Chat.
 - Added a release-gate invariant that every Vercel API handler must call the fail-closed legacy API guard; the check covers all 12 handlers.
 - Full release gate re-run after the responsive hardening, guard addition and storage-capacity default: 267 frontend tests and 346 backend tests passed across all 17 checks.

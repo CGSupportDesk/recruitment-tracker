@@ -2,6 +2,7 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+- Strengthened the route-authentication regression: business endpoints must now declare a real auth dependency (`require_hr`, `require_admin` or `current_claims`), not merely any `Depends(...)`; the multipart public career upload is explicitly allowlisted. Backend regression passes 346 tests.
 - Corrected the native Oracle deployment default so `MIN_RESUME_TOTAL_BYTES` defaults to 50 GiB alongside the free-space floor. Future guarded rollouts now fail closed on an undersized resume volume; no Oracle resource, billing state or live environment was changed.
 - Read-only mobile Careers recheck passed using Playwright mobile emulation: the page loaded after the edge challenge, retained 27 roles, search and location controls, role-detail expansion and the full application form. No candidate data was entered or submitted.
 - Fresh read-only hosted continuity recheck passed: Oracle `/api/health` reports provider `oracle`, configured `true`; `/ready` reports `ready` with database and resume storage checks `ok`. Careers loads 27 open roles, role-location filtering, accessible role-detail expansion and the application form; no application was submitted.
