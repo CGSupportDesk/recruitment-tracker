@@ -1,5 +1,12 @@
 # truhyre Blockers
 
+## Latest source checkpoint — 31 December 2026
+
+- Current checkout `55ce2dc` passes the complete 19-check local release gate: 283 frontend tests across 35 files, 357 backend tests, lint, production build, API typing, bundle/security checks, dependency audit and backup/restore/OCI safety checks. The only non-blocking output is intentional ErrorBoundary failure-path logging and the existing pytest-asyncio deprecation warning.
+- GitHub CI run `1635` completed successfully for `55ce2dc`. The push-triggered hosted-smoke run `994` encountered a transient Careers shell timeout on the GitHub Windows runner after the other continuity checks passed; a local read-only rerun of the same verifier passed completely, including internal HTTP 200, Careers HTTP 200, Oracle health HTTP 200, 27 public roles, CORS, protected-route 401 and retired-route 410 checks.
+- The current Oracle readiness exception remains unchanged and explicit: `/ready` is HTTP 503 only because the required 50 GiB private resume volume is not provisioned. No production data, credentials, billing state or infrastructure settings were changed.
+- Commits `f5fdc58`, `fe54225` and `55ce2dc` add login/setup keyboard skip navigation and synchronize QA evidence; they are pushed to `main`. The existing untracked `output/` QA-artifact directory was preserved and not staged.
+
 ## Current repository recheck
 
 - Current source release gate is green: 19/19 checks, 276 frontend tests and 355 backend tests in 179.8 seconds. The current live alias is verified separately below.
