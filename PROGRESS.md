@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## Current engineering update — Smart Resume cache consistency
+
+- Candidate creation, career intake, CSV import, HR uploads, profile edits, review-batch reprocessing and asynchronous resume extraction now invalidate the in-process Smart Resume search cache after successful database commits.
+- Cache state is isolated in `backend/app/services/search_cache.py` so the API and Celery worker use the same invalidation contract without a circular import.
+- Focused worker/API tests passed, full backend regression passed 329 tests, Python compilation passed and the aggregate release gate passed all 15 checks.
+
 ## 2026-12-30 — Multipart public career intake
 
 - Added `POST /api/careers/upload-multipart` for the public portal so new career uploads avoid base64 data-URL overhead; the existing JSON endpoint remains supported for compatibility.
