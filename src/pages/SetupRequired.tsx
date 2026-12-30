@@ -3,8 +3,9 @@ import { Database, Github, Rocket } from 'lucide-react';
 export function SetupRequired({ provider = 'neon' }: { provider?: 'neon' | 'oracle' }) {
   const oracle = provider === 'oracle';
   return (
-    <main className="grid min-h-screen place-items-center bg-canvas px-4" aria-labelledby="setup-required-heading">
-      <div className="max-w-3xl rounded-lg bg-white p-8 shadow-soft">
+    <main id="main-content" className="grid min-h-screen place-items-center bg-canvas px-4" aria-labelledby="setup-required-heading">
+      <a href="#setup-required-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-brand-700 focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg">Skip to setup instructions</a>
+      <div id="setup-required-content" tabIndex={-1} className="max-w-3xl rounded-lg bg-white p-8 shadow-soft outline-none">
         <div className="mb-6 flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-600 text-white">
             <Database size={20} />

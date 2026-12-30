@@ -11,6 +11,9 @@ describe('SetupRequired', () => {
 
     expect(screen.getByRole('heading', { name: 'Connect Oracle API to continue' })).toBeInTheDocument();
     expect(screen.getByRole('main', { name: 'Connect Oracle API to continue' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Skip to setup instructions' })).toHaveAttribute('href', '#setup-required-content');
+    expect(document.getElementById('main-content')).toBeInTheDocument();
+    expect(document.getElementById('setup-required-content')).toHaveAttribute('tabindex', '-1');
     expect(screen.getByText(/backend\/migrations/)).toBeInTheDocument();
     expect(screen.getByText(/Set VITE_API_BASE_URL to the HTTPS Oracle API origin/)).toBeInTheDocument();
     expect(screen.queryByText(/Connect Neon/)).not.toBeInTheDocument();
@@ -21,6 +24,7 @@ describe('SetupRequired', () => {
 
     expect(screen.getByRole('heading', { name: 'Connect database to continue' })).toBeInTheDocument();
     expect(screen.getByRole('main', { name: 'Connect database to continue' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Skip to setup instructions' })).toHaveAttribute('href', '#setup-required-content');
     expect(screen.getByText(/local database migrations/)).toBeInTheDocument();
     expect(screen.queryByText(/Neon|neon/)).not.toBeInTheDocument();
   });
