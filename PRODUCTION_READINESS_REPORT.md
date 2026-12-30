@@ -1,5 +1,11 @@
 # Production Readiness Report
 
+## Latest engineering checkpoint — 31 December 2026
+
+- Local release evidence is current: 284 frontend tests across 35 files and 357 backend tests pass, with lint, production build, API typing, security/bundle checks, dependency audit and backup/restore/OCI safety checks green.
+- The dashboard accessibility improvement in `54eb85c` is verified locally but is not claimed live. `infra/verify-live-bundle.ps1` reports the custom alias remains source-bound to `7447d52`; GitHub’s Vercel status reports `upgradeToPro=build-rate-limit`. No paid upgrade or repeated production deployment attempt was made.
+- Hosted continuity remains healthy in read-only verification: internal and Careers shells return 200, Oracle health returns 200, 27 public roles are available, CORS and legacy/protected route boundaries pass. Oracle `/ready` remains capacity-gated only by the missing 50 GiB private resume volume.
+
 ## Ready evidence
 
 Frontend tests, build, lint, core hosted smoke, role isolation, API contracts, indexed search and protected preview have passed in recorded evidence. Branding and responsive UI improvements are now represented in source and assets.
