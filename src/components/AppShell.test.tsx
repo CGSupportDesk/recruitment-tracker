@@ -206,7 +206,7 @@ describe('role-specific navigation', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Open team chat' }));
     const dialog = await screen.findByRole('dialog', { name: 'Team chat' });
     expect(dialog).toBeInTheDocument();
-    expect(dialog).toHaveClass('fixed', 'bottom-24', 'right-5');
+    expect(dialog).toHaveClass('fixed', 'bottom-24', 'right-5', 'min-h-0');
     expect(main.parentElement).not.toHaveClass('lg:grid');
   });
 
