@@ -3696,3 +3696,10 @@ Last verified in this session:
 
 - The expanded live matrix initially found overflow in Resume DB, Clients and Settings at narrow and tablet widths. Root causes were fixed with shrinkable grid items, delayed fixed filter columns, and breakable deployment text.
 - Production smoke after Vercel promotion passed 49 responsive route/viewport checks across 320, 360, 375, 390, 414, 768 and 1024px; all 11 Admin routes, 3 mobile checks, 2 role guards, 3 destructive-dialog checks and Careers also passed with zero console/page errors.
+## 2026-12-30 — guarded Oracle systemd rollout and live Range-CORS verification
+
+- Fixed the guarded Oracle deployment script to support the VM's existing systemd layout, where restricted production configuration is stored at `/etc/truhyre/backend.env`; Docker deployments continue to require `backend/.env`.
+- Pushed commit `52eba06` and fast-forwarded the Oracle checkout. The guarded rollout applied the migration ledger, restarted the API and worker services, and passed local readiness plus the local Range-CORS preflight after the restart window.
+- Public verification now passes: Oracle Range-CORS preflight returned HTTP 200 with `Range` allowed, both approved hosted origins passed CORS checks, `/ready` returned HTTP 200, protected candidate search returned HTTP 401, and public careers returned 27 roles.
+- No candidate data, DNS records, billing settings or cloud resources were created or altered.
+
