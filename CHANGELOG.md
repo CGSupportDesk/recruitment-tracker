@@ -4,6 +4,7 @@
 
 - Added “Use existing profile” to role intake. Recruiters can search the Smart Resume Database and link a stored resume-backed profile to a role without re-uploading the resume. The backend records the source, enforces HR Executive scope, rejects resume-less profiles and duplicate role links, and returns a clear existing-resume status. Roles QA passes 9/9; the complete release gate passes 19/19 with 270 frontend and 354 backend tests.
 - QA: aligned the hosted Team Chat verifier with the named dialog contract used by the component and unit tests; it no longer expects the retired complementary-region role.
+- UI: removed the obsolete 1024–2200px table-card override tied to the retired permanent chat dock, restoring full desktop table headers and workspace usage while retaining responsive cards for narrow containers and phones.
 - Verified the role-intake release is live on Vercel deployment `dpl_AR9Hh3SJ73LNHs5VBUBwbWDxXqk5`, Production Current, custom-domain aliased and source-bound to `7d8a8cc`.
 
 - Improved Team Chat popup accessibility without changing its floating-bubble layout: opening moves focus to the composer, Escape closes the popup and returns focus to the bubble, and initial page load no longer steals focus. Focused TeamChat/AppShell QA passes 23/23; the full frontend suite passes 269 tests across 35 files.
