@@ -4,6 +4,7 @@
 
 ### 2026-12-31 — complete local release gate restored
 
+- Added a precise emitted-bundle safety check for database URLs, provider hosts, private-key headers and known credential prefixes. A fresh production build passed the bundle budget and marker scan; the tracked-secret scan passed across 286 tracked files.
 - Repaired the hosted-smoke readiness contract: live continuity now passes with the explicit capacity-only exception, reporting Oracle database, migrations, Redis and resume storage as healthy while keeping the 50 GiB capacity blocker visible. Strict manual readiness mode remains unchanged.
 - Updated `infra/verify-live-api.ps1` to accept only the same exact capacity-only readiness response before running its three-role authenticated contract matrix; all other readiness failures remain fatal.
 - Added a Team Chat duplicate-notification regression: repeated polling of the same message now has explicit coverage and the full frontend suite passes 266 tests across 35 files. The prior 19-check release gate remains green with 352 backend tests.
