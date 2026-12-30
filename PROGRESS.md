@@ -2,6 +2,7 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+- Synchronized the backend operator README with the executable migration inventory (`001`–`029`); no migration or production data was changed.
 - Added `npm run check:legacy-api` to the GitHub CI frontend job, closing the gap between local release-gate enforcement and push/PR verification.
 - Strengthened the route-authentication regression: business endpoints must now declare a real auth dependency (`require_hr`, `require_admin` or `current_claims`), not merely any `Depends(...)`; the multipart public career upload is explicitly allowlisted. Backend regression passes 346 tests.
 - Corrected the native Oracle deployment default so `MIN_RESUME_TOTAL_BYTES` defaults to 50 GiB alongside the free-space floor. Future guarded rollouts now fail closed on an undersized resume volume; no Oracle resource, billing state or live environment was changed.

@@ -17,7 +17,7 @@ Apply migrations explicitly before using the API. The repository includes a tran
 python backend/scripts/apply_migrations.py
 ```
 
-It applies pending `backend/migrations/*.sql` files in numeric filename order and records each completed file. Use `--dry-run` to inspect pending work; do not rely on API startup to mutate the schema. The current repository contains migrations through `028`; operators should always use the runner's pending list rather than assuming a fixed historical endpoint.
+It applies pending `backend/migrations/*.sql` files in numeric filename order and records each completed file. Use `--dry-run` to inspect pending work; do not rely on API startup to mutate the schema. The current repository contains migrations through `029`; operators should always use the runner's pending list rather than assuming a fixed historical endpoint.
 
 The database engine is initialized lazily on the first database-backed request, allowing `/health` and authentication/authorization checks to start independently while PostgreSQL connectivity is being established.
 
