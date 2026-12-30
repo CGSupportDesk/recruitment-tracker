@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-30 — Live Oracle authorization recheck
+
+- Read-only live API verification passed all 35 contract checks across health, readiness and the Admin, HR Lead and HR Executive surfaces.
+- The role-isolation matrix passed with expected 200/403 responses for all three roles; no production records were created, updated or deleted.
+
 ## 2026-12-30 — Smart Resume latency recheck
 
 - The read-only authenticated benchmark returned 20/20 HTTP 200 at concurrency 4 for both ranked `engineer` and default no-query searches.
