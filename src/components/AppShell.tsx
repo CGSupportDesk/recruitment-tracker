@@ -190,7 +190,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
             ))}
           </nav>
 
-          <div className="grid min-w-0 grid-cols-1 items-stretch gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(300px,340px)] xl:items-start" data-layout="workspace-with-chat">
+          <div className="grid min-w-0 grid-cols-1 items-stretch gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(280px,320px)] xl:items-start" data-layout="workspace-with-chat">
             <main ref={mainRef} id="main-content" aria-label="Main content" tabIndex={-1} className="min-w-0 flex-1 outline-none"><h1 className="sr-only">{pageTitle}</h1><Outlet /></main>
             {profile && <TeamChat profile={profile} />}
           </div>

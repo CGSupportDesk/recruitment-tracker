@@ -258,7 +258,11 @@ tr[tabindex="0"]:focus-visible {
    without duplicating content or hiding the right side of a wide table. */
 .responsive-table-container { min-width: 0; container-type: inline-size; container-name: responsive-table; }
 
-@container responsive-table (max-width: 1120px) {
+/* The application keeps a permanent Team Chat column on desktop. That means
+   the content column can be narrower than the browser viewport even on large
+   screens. Switch operational tables to their readable card layout before
+   their last columns can be hidden behind the chat column. */
+@container responsive-table (max-width: 1320px) {
   .responsive-table-container .responsive-table { display: block; min-width: 0 !important; }
   .responsive-table-container .responsive-table thead { display: none; }
   .responsive-table-container .responsive-table tbody { display: grid; gap: 0.75rem; padding: 0.75rem; }
