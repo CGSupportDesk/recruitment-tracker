@@ -10,6 +10,7 @@ const steps = [
   ['Named landmarks', 'npm run check:landmarks'],
   ['Project artifacts', 'npm run check:docs'],
   ['Tracked secrets', 'npm run check:secrets'],
+  ['Legacy API guard coverage', 'npm run check:legacy-api'],
   ['Frontend regression', 'npm test'],
   ['ESLint', 'npm run lint'],
   ['Production build', 'npm run build'],
