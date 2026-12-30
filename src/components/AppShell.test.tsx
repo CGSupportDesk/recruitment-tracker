@@ -160,7 +160,7 @@ describe('role-specific navigation', () => {
     );
 
     expect(screen.getByRole('button', { name: 'Notifications' })).toHaveAttribute('aria-controls', 'notifications-panel');
-    expect(screen.getByRole('button', { name: 'Team chat' })).toHaveAttribute('aria-controls', 'team-chat-dialog');
+    expect(screen.getByRole('complementary', { name: 'Team chat' })).toHaveAttribute('id', 'team-chat-dialog');
     fireEvent.click(screen.getByRole('button', { name: 'Notifications' }));
     expect(screen.getByRole('dialog', { name: 'Notifications' })).toBeInTheDocument();
     fireEvent.keyDown(window, { key: 'Escape' });

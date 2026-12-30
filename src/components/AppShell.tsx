@@ -13,7 +13,6 @@ import {
   Gauge,
   BadgeDollarSign,
   Send,
-  MessageSquare,
   Settings,
   type LucideIcon,
 } from 'lucide-react';
@@ -48,8 +47,6 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
   const [notificationError, setNotificationError] = useState<string | null>(null);
   const [notificationRetry, setNotificationRetry] = useState(0);
   const [showNotifications, setShowNotifications] = useState(false);
-  const [showChat, setShowChat] = useState(false);
-  const [chatUnread, setChatUnread] = useState(0);
   const initials = profile?.full_name?.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toLowerCase() || 'th';
   const roleLabel = profile?.role === 'hr_lead' ? 'HR Lead' : profile?.role === 'hr_executive' ? 'HR Executive' : 'Admin';
   const pageTitle = ({
@@ -94,7 +91,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
       .then((result) => { if (active) { setNotifications(result.notifications); setNotificationError(null); } })
       .catch(() => { if (active) { setNotifications([]); setNotificationError('Unable to load notifications. Try again shortly.'); } });
     load();
-    const loadChat = () => void fetchChat().then((result) => { if (active) setChatUnread(result.unread_count); }).catch(() => undefined);
+    const loadChat = () => void fetchChat().catch(() => undefined);
     loadChat();
     const loadVisibleNotifications = () => { if (document.visibilityState === 'visible') load(); };
     const loadVisibleChat = () => { if (document.visibilityState === 'visible') loadChat(); };
@@ -119,7 +116,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
         <div className="absolute left-[34%] top-20 h-52 w-52 rounded-full bg-brand-100/10 blur-3xl" />
         <div className="absolute bottom-[-5rem] left-[52%] h-64 w-64 rounded-full bg-brand-200/10 blur-3xl" />
       </div>
-      <div className="relative mx-auto flex min-h-screen w-full max-w-[1680px] gap-5 px-4 py-6 sm:px-6 lg:gap-6 lg:px-8 2xl:px-10">
+       <div className="relative mx-auto flex min-h-screen w-full max-w-[1680px] flex-wrap gap-5 px-4 py-6 sm:px-6 lg:gap-6 lg:px-8 2xl:px-10">
         <aside className="hidden w-[148px] shrink-0 lg:block">
           <div className="sticky top-7 rounded-3xl border border-white/80 bg-white/95 px-3 py-5 shadow-soft backdrop-blur">
             <div className="mx-auto mb-5 h-11 w-11 overflow-hidden rounded-2xl shadow-lg shadow-brand-600/25">
@@ -144,7 +141,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
           </div>
         </aside>
 
-        <div className="min-w-0 flex-1">
+         <div className="min-w-0 basis-full flex-1 xl:basis-0">
           <header className="mb-7 flex flex-col gap-4 text-white md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">Recruitment operations</p>
@@ -164,7 +161,6 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
                   onChange={(event) => setGlobalQuery(event.target.value)}
                 />
               </form>
-              <button type="button" className="relative rounded-xl p-2.5 text-white/80 transition hover:bg-white/10" aria-label="Team chat" aria-controls="team-chat-dialog" aria-expanded={showChat} onClick={() => setShowChat((current) => !current)}><MessageSquare size={18} />{chatUnread > 0 && <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-brand-700">{chatUnread > 9 ? '9+' : chatUnread}</span>}</button>
               <div className="relative">
                 <button type="button" className="relative rounded-xl p-2.5 text-white/80 transition hover:bg-white/10" aria-label="Notifications" aria-controls="notifications-panel" aria-haspopup="dialog" aria-expanded={showNotifications} onClick={() => setShowNotifications((current) => !current)}>
                 <Bell size={18} />
@@ -172,7 +168,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
                 </button>
                 {showNotifications && <div id="notifications-panel" role="dialog" aria-label="Notifications" className="absolute right-0 z-20 mt-2 w-80 rounded-2xl border border-slate-200 bg-white p-2 text-ink shadow-lift">
                   <div className="border-b border-slate-100 px-3 py-2 text-sm font-semibold">Notifications</div>
-                  {notificationError ? <div role="alert" className="flex items-center justify-between gap-3 px-3 py-4 text-sm text-brand-800"><span>{notificationError}</span><button type="button" className="btn-secondary px-2 py-1 text-xs" aria-label="Retry loading notifications" onClick={() => { setNotificationError(null); setNotificationRetry((current) => current + 1); }}>Retry</button></div> : notifications.length ? notifications.map((notification) => <button key={notification.id} className="block w-full rounded-md px-3 py-2 text-left hover:bg-slate-50" onClick={() => { setShowNotifications(false); if (notification.kind === 'chat') setShowChat(true); else navigate(notification.link); }}><div className={`text-sm font-semibold ${notification.severity === 'urgent' ? 'text-brand-700' : 'text-ink'}`}>{notification.title}</div><div className="mt-1 text-xs text-slate-500">{notification.detail}</div></button>) : <div className="px-3 py-4 text-sm text-slate-500">No reminders right now.</div>}
+                   {notificationError ? <div role="alert" className="flex items-center justify-between gap-3 px-3 py-4 text-sm text-brand-800"><span>{notificationError}</span><button type="button" className="btn-secondary px-2 py-1 text-xs" aria-label="Retry loading notifications" onClick={() => { setNotificationError(null); setNotificationRetry((current) => current + 1); }}>Retry</button></div> : notifications.length ? notifications.map((notification) => <button key={notification.id} className="block w-full rounded-md px-3 py-2 text-left hover:bg-slate-50" onClick={() => { setShowNotifications(false); if (notification.kind !== 'chat') navigate(notification.link); }}><div className={`text-sm font-semibold ${notification.severity === 'urgent' ? 'text-brand-700' : 'text-ink'}`}>{notification.title}</div><div className="mt-1 text-xs text-slate-500">{notification.detail}</div></button>) : <div className="px-3 py-4 text-sm text-slate-500">No reminders right now.</div>}
                 </div>}
               </div>
               <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white/60 bg-gradient-to-br from-white to-brand-50 text-sm font-bold text-brand-700 shadow-lg" title={profile?.full_name || 'truhyre'}>
@@ -199,7 +195,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
           </nav>
 
           <main ref={mainRef} id="main-content" aria-label="Main content" tabIndex={-1} className="outline-none"><h1 className="sr-only">{pageTitle}</h1><Outlet /></main>
-          {profile && <TeamChat profile={profile} open={showChat} onClose={() => setShowChat(false)} onRead={() => setChatUnread(0)} />}
+           {profile && <TeamChat profile={profile} />}
         </div>
       </div>
     </div>

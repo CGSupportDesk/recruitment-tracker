@@ -40,39 +40,29 @@ describe('TeamChat', () => {
     vi.clearAllMocks();
   });
 
-  it('does not render while closed', () => {
-    const { container } = render(<TeamChat profile={profile} open={false} onClose={vi.fn()} onRead={vi.fn()} />);
-
-    expect(container).toBeEmptyDOMElement();
-    expect(mocks.fetchChat).not.toHaveBeenCalled();
-  });
-
   it('loads messages, marks them read and distinguishes the current user', async () => {
-    const onRead = vi.fn();
     mocks.fetchChat.mockResolvedValue({ messages, unread_count: 1 });
     mocks.markChatRead.mockResolvedValue({ ok: true });
 
-    render(<TeamChat profile={profile} open onClose={vi.fn()} onRead={onRead} />);
+    render(<TeamChat profile={profile} />);
 
     expect(await screen.findByText('Please review the interview feedback.')).toBeInTheDocument();
-    expect(screen.getByRole('dialog', { name: 'Team chat' })).toBeInTheDocument();
+    expect(screen.getByRole('complementary', { name: 'Team chat' })).toBeInTheDocument();
     expect(screen.getByRole('log', { name: 'Team chat messages' })).toHaveAttribute('aria-live', 'polite');
     expect(screen.getByText('HR Lead')).toBeInTheDocument();
     expect(screen.getByText('You')).toBeInTheDocument();
     await waitFor(() => expect(mocks.markChatRead).toHaveBeenCalledTimes(1));
-    expect(onRead).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('button', { name: 'Close team chat' })).not.toBeInTheDocument();
   });
 
-  it('focuses the close control and closes on Escape', async () => {
-    const onClose = vi.fn();
+  it('stays visible without a close control', async () => {
     mocks.fetchChat.mockResolvedValue({ messages: [], unread_count: 0 });
     mocks.markChatRead.mockResolvedValue({ ok: true });
 
-    render(<TeamChat profile={profile} open onClose={onClose} onRead={vi.fn()} />);
+    render(<TeamChat profile={profile} />);
 
-    expect(await screen.findByRole('button', { name: 'Close team chat' })).toHaveFocus();
-    fireEvent.keyDown(window, { key: 'Escape' });
-    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(await screen.findByRole('complementary', { name: 'Team chat' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Close team chat' })).not.toBeInTheDocument();
   });
 
   it('sends a trimmed message and refreshes the conversation', async () => {
@@ -82,7 +72,7 @@ describe('TeamChat', () => {
     mocks.markChatRead.mockResolvedValue({ ok: true });
     mocks.sendChatMessage.mockResolvedValue({ message: { ...messages[1], body: 'Hello team' } });
 
-    render(<TeamChat profile={profile} open onClose={vi.fn()} onRead={vi.fn()} />);
+    render(<TeamChat profile={profile} />);
     const input = await screen.findByRole('textbox', { name: 'Chat message' });
     fireEvent.change(input, { target: { value: '  Hello team  ' } });
     fireEvent.submit(input.closest('form')!);
@@ -96,7 +86,7 @@ describe('TeamChat', () => {
   it('shows a readable error when chat loading fails', async () => {
     mocks.fetchChat.mockRejectedValue(new Error('chat unavailable'));
 
-    render(<TeamChat profile={profile} open onClose={vi.fn()} onRead={vi.fn()} />);
+    render(<TeamChat profile={profile} />);
 
     expect(await screen.findByRole('alert')).toHaveTextContent('chat unavailable');
   });
@@ -107,7 +97,7 @@ describe('TeamChat', () => {
       .mockResolvedValueOnce({ messages: [{ ...messages[1], body: 'Recovered chat' }], unread_count: 0 });
     mocks.markChatRead.mockResolvedValue({ ok: true });
 
-    render(<TeamChat profile={profile} open onClose={vi.fn()} onRead={vi.fn()} />);
+    render(<TeamChat profile={profile} />);
 
     expect(await screen.findByRole('alert')).toHaveTextContent('chat unavailable');
     fireEvent.click(screen.getByRole('button', { name: 'Retry loading team chat' }));
@@ -122,7 +112,7 @@ describe('TeamChat', () => {
     mocks.markChatRead.mockResolvedValue({ ok: true });
     mocks.sendChatMessage.mockRejectedValue(new Error('message rejected'));
 
-    render(<TeamChat profile={profile} open onClose={vi.fn()} onRead={vi.fn()} />);
+    render(<TeamChat profile={profile} />);
     const input = await screen.findByRole('textbox', { name: 'Chat message' });
     fireEvent.change(input, { target: { value: 'Keep this draft' } });
     fireEvent.submit(input.closest('form')!);

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Changed Team Chat from a fixed overlay to an always-open responsive layout dock: desktop reserves a sticky right column, smaller screens place it below the workspace, and the close control is removed.
 - Added an in-panel Retry action for Oracle candidate-page failures, preserving the candidate queue while a transient application-list request recovers.
 - Added in-panel retry recovery for Attendance load failures in both executive self-attendance and HR Lead approval workflows, with regression coverage for each role.
 - Added in-panel retry recovery for Command Centre and role-specific dashboard load failures, with regression coverage for HR Executive and HR Lead recovery paths.
