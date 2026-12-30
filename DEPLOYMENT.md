@@ -1,5 +1,11 @@
 # truhyre Deployment Guide
 
+## Latest source/live checkpoint — 31 December 2026
+
+- GitHub `main` is synchronized through `71bbefa`. The latest frontend runtime source is `54eb85c`, which adds accessible names to all four dashboard chart regions; local focused QA and the complete 19-check release gate pass with 284 frontend tests and 357 backend tests.
+- The read-only live-bundle verifier currently reports the Vercel alias is still source-bound to `7447d52`. The dashboard chart-region change is therefore source-verified but not claimed live. Do not force a direct production deployment while the documented free-tier deployment quota remains active; wait for the connected Vercel promotion and rerun `infra/verify-live-bundle.ps1`.
+- The latest hosted continuity preflight passes locally with internal HTTP 200, Careers HTTP 200, Oracle health HTTP 200, 27 public roles, protected-route 401, retired-route 410 and both CORS origins. Oracle `/ready` remains capacity-gated only by the missing 50 GiB private resume volume.
+
 ## Current publication note
 
 - Repository `main` contains commit `7ebd882`, which keeps the fixed Team Chat popup viewport-bounded on compact screens. Local focused QA, lint and production build pass; GitHub Actions backend and frontend jobs also pass.
