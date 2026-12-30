@@ -1,0 +1,17 @@
+# Local QA captures and audit artifacts are never part of a frontend deployment.
+output/
+.qa/
+
+# Development-only files and local credentials must not be uploaded.
+node_modules/
+.git/
+.vercel/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.dump
+*.sql.gz
+*.tar.gz
