@@ -1,6 +1,9 @@
 # truhyre Test Plan
 
-- Latest Team Chat popup correction: focused AppShell/TeamChat QA passes 29/29, including fixed popup geometry and the invariant that opening chat does not add a layout grid column. The full release gate passes all 19 checks in 180.4 seconds with 279 frontend and 355 backend tests. Live bundle verification now confirms the hosted release marker is `1d292e9` with matching content hash.
+- Current release-gate evidence: `npm run check:release` passed all 19 checks in 155.4 seconds. Frontend regression passed 279 tests across 35 files; backend regression passed 357 tests. Lint, production build, API typing, bundle/security checks, dependency audit and backup/restore/OCI safety checks all passed. Intentional ErrorBoundary failure-path logging and the existing `pytest-asyncio` deprecation warning remain non-blocking.
+- Current live-bundle evidence: `infra/verify-live-bundle.ps1 -BaseUrl https://truhyre.theclosinggap.net` passed. The hosted shell is commit-bound to `bdc6aa1`; Vercel's hashed asset differs by build environment, but its content hash matches the locally verified runtime. The live runtime includes the floating Team Chat bubble, unread badge and persistent incoming-message alerts.
+
+- Latest Team Chat popup correction: focused AppShell/TeamChat QA passes 29/29, including fixed popup geometry and the invariant that opening chat does not add a layout grid column. The live bundle verification confirms the hosted runtime contains this behavior.
 - Hosted UI verifier contract is synchronized with the fixed popup release: syntax passes and the geometry assertions now require viewport-contained fixed positioning, a visible bubble, no reserved chat column and no horizontal overflow.
 - Latest complete release-gate rerun after this QA-harness change passed all 19 checks in 289.1 seconds: 279 frontend tests and 355 backend tests, with lint, build, API typing, bundle/security, dependency and recovery-safety checks green.
 - Responsive Team Chat regression: the popup no longer has a hard minimum height and now remains bounded by `calc(100vh - 8rem)` on compact viewports; focused tests, lint and production build pass.

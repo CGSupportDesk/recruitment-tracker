@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Release QA: reran the complete 19-check gate; 279 frontend tests across 35 files and 357 backend tests passed in 155.4 seconds. Live bundle verification passed for `truhyre.theclosinggap.net`, including the floating Team Chat bubble, unread count and persistent message alerts. No production data or infrastructure was changed.
+
 - QA: corrected the hosted Team Chat geometry verifier so intentional DOM sibling placement beside `<main>` is not mistaken for a layout column; fixed-position, no-column and overflow checks remain. Corrected live UI verification passes 12 routes, 3 mobile routes, 49 responsive checks, 2 role guards, 3 destructive-dialog checks and Careers loading with zero internal console/page errors.
 - Hosted verification: Vercel deployment `dpl_J5gsycmsGgXWdCsMYDaYzmzwyDm7` is Ready/Production Current and aliased to `truhyre.theclosinggap.net`; live bundle parity passes, Oracle API contracts pass 35/35 and role isolation passes 57/57.
 - Accessibility QA: the hosted UI verifier now executes the global reduced-motion rule and confirms animation/transition durations are reduced to 0.01ms or less under the preference; the full live Chrome matrix remains green.
