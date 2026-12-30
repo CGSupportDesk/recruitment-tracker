@@ -3707,4 +3707,3 @@ Last verified in this session:
 - Ran the repository's live Playwright verifier against the current hosted domains using environment-only QA credentials.
 - Passed 11 authenticated Admin routes, 3 mobile checks, 49 responsive route/viewport checks, 2 role-isolation checks, 3 destructive-dialog checks and Careers loading with zero console errors and zero page errors.
 - No candidate, attendance, chat or other production records were created or modified by the verification.
-
