@@ -1,10 +1,11 @@
 # truhyre Progress
 
-## Current session — role-first resume-backed candidate intake
+## Current session — operational workflow UX and QA hardening
 
 - Added a multipart Oracle endpoint and frontend role form so adding a candidate to a role requires a PDF/DOCX resume, stores it privately, queues background extraction, deduplicates known resume identities and creates the role application link.
 - Candidate profiles remain in the Smart Resume Database for future reuse even when their current role status is Pending or Rejected; the role UI now describes this as a candidate pool rather than an automatic selection.
-- Frontend regression now covers friendly unsupported-resume validation; 243 frontend tests and 339 backend tests pass. No production deployment or data mutation was performed.
+- Added explicit success feedback across Command Centre, role-specific dashboards, Clients and Roles for task, client, role and candidate mutations; attendance now visually distinguishes regular and restricted holidays.
+- Frontend regression now covers these workflow refinements; 246 frontend tests and 339 backend tests pass. No production deployment or data mutation was performed.
 
 ## 2026-12-30 — Reports heading contract corrected
 
