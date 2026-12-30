@@ -119,6 +119,23 @@ describe('CandidatesPage search query', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Candidate is assigned to another recruiter');
   });
 
+  it('keeps an interview comment available when its save fails', async () => {
+    const updateCandidate = vi.fn().mockRejectedValue(new Error('Candidate update unavailable'));
+    const candidate = {
+      id: 'application-comments', candidate_entity_id: 'candidate-comments', role_id: 'role-1', candidate_name: 'Comment Candidate',
+      date_shared: '2026-10-01', status: 'New' as const, remarks: null, candidate_email: 'comments@example.test',
+      candidate_phone: null, interview_comments: null, interview_date: null, created_at: '2026-10-01', updated_at: '2026-10-01',
+    };
+
+    render(<MemoryRouter><CandidatesPage candidates={[candidate]} roles={[]} role="admin" updateCandidate={updateCandidate} /></MemoryRouter>);
+    const comments = screen.getByLabelText('Interview comments for Comment Candidate');
+    fireEvent.change(comments, { target: { value: 'Retry this interview note.' } });
+    fireEvent.blur(comments);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Candidate update unavailable');
+    expect(screen.getByDisplayValue('Retry this interview note.')).toBeInTheDocument();
+  });
+
   it('loads and navigates the paginated Oracle application queue', async () => {
     api.usesOracleApi = true;
     api.fetchOracleApplications.mockImplementation((_status: string | undefined, pagination: { page: number }) => Promise.resolve({
