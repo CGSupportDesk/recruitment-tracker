@@ -180,13 +180,20 @@ async page => {
       const teamChat = document.getElementById("team-chat-dialog");
       const mainParent = main?.parentElement;
       return {
-        fixedPopup: teamChat ? getComputedStyle(teamChat).position === "fixed" : false,
+        popupParticipatesInLayout: teamChat ? getComputedStyle(teamChat).position !== "fixed" : false,
         pageFits: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
-        layoutHasChatColumn: Boolean(mainParent?.className.includes("grid-cols-[minmax(0,1fr)_minmax(280px,304px)]")),
+        layoutHasChatColumn: Boolean(mainParent?.className.includes("grid-cols-[minmax(0,1fr)_minmax(320px,380px)]")),
+        sectionsSeparated: Boolean(main && teamChat && (
+          main.getBoundingClientRect().right <= teamChat.getBoundingClientRect().left + 1 ||
+          teamChat.getBoundingClientRect().right <= main.getBoundingClientRect().left + 1 ||
+          main.getBoundingClientRect().bottom <= teamChat.getBoundingClientRect().top + 1 ||
+          teamChat.getBoundingClientRect().bottom <= main.getBoundingClientRect().top + 1
+        )),
       };
     });
-    if (!openGeometry.fixedPopup) errors.push(`${label}: Team Chat popup is not fixed to the viewport`);
-    if (openGeometry.layoutHasChatColumn) errors.push(`${label}: open Team Chat still reserves a page column`);
+    if (!openGeometry.popupParticipatesInLayout) errors.push(`${label}: open Team Chat still overlays the page instead of participating in layout`);
+    if (!openGeometry.layoutHasChatColumn && label.includes("desktop")) errors.push(`${label}: open Team Chat did not reserve its desktop side rail`);
+    if (!openGeometry.sectionsSeparated) errors.push(`${label}: open Team Chat overlaps the main content`);
     if (!openGeometry.pageFits) errors.push(`${label}: Team Chat popup causes horizontal overflow`);
     await page.getByRole("button", { name: "Hide team chat" }).click();
     await chat.waitFor({ state: "detached", timeout: 5000 }).catch(() => errors.push(`${label}: Team Chat popup did not close from the bubble`));

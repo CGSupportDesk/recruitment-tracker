@@ -15,13 +15,15 @@ describe('TeamChat', () => {
   it('stays out of page layout, shows unread count, and opens from the bubble', async () => {
     mocks.fetchChat.mockResolvedValue({ messages: [message], unread_count: 2 });
     mocks.markChatRead.mockResolvedValue({ ok: true });
-    render(<TeamChat profile={profile} />);
+    const onOpenChange = vi.fn();
+    render(<TeamChat profile={profile} onOpenChange={onOpenChange} />);
     const bubble = await screen.findByRole('button', { name: /Open team chat/ });
     await waitFor(() => expect(bubble).toHaveAccessibleName('Open team chat, 2 unread messages'));
     expect(screen.queryByRole('dialog', { name: 'Team chat' })).not.toBeInTheDocument();
     fireEvent.click(bubble);
     expect(await screen.findByText(message.body)).toBeInTheDocument();
     expect(screen.getByRole('dialog', { name: 'Team chat' })).toBeInTheDocument();
+    expect(onOpenChange).toHaveBeenLastCalledWith(true);
     await waitFor(() => expect(screen.getByRole('textbox', { name: 'Chat message' })).toHaveFocus());
     expect(mocks.markChatRead).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole('button', { name: 'Close team chat' })).not.toBeInTheDocument();
@@ -30,13 +32,15 @@ describe('TeamChat', () => {
   it('closes with Escape and returns focus to the floating bubble', async () => {
     mocks.fetchChat.mockResolvedValue({ messages: [], unread_count: 0 });
     mocks.markChatRead.mockResolvedValue({ ok: true });
-    render(<TeamChat profile={profile} />);
+    const onOpenChange = vi.fn();
+    render(<TeamChat profile={profile} onOpenChange={onOpenChange} />);
     const bubble = await screen.findByRole('button', { name: 'Open team chat' });
     fireEvent.click(bubble);
     expect(await screen.findByRole('dialog', { name: 'Team chat' })).toBeInTheDocument();
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByRole('dialog', { name: 'Team chat' })).not.toBeInTheDocument();
     expect(bubble).toHaveFocus();
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
   });
 
   it('notifies the host when a new incoming message arrives during polling', async () => {
