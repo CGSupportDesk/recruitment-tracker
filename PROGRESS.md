@@ -7,10 +7,10 @@
 - Added a read-only Admin Settings panel for recent audit events, using the existing protected Oracle audit endpoint. The UI shows time, action, entity and safe actor attribution without exposing event secrets or password data.
 - Added a bounded `fetchAuditEvents` API client contract and regression coverage. Focused Settings/API tests pass 53/53; the complete release gate passes 18/18 with 271 frontend and 352 backend tests, ESLint and production build.
 
-### 2026-12-31 — remove unused legacy browser dependency
+### 2026-12-31 — preserve legacy build compatibility
 
-- Removed the unused `@neondatabase/serverless` package from the frontend manifest and lockfile. Oracle remains the hosted browser data plane; legacy Neon compatibility is isolated to migration/continuity tooling and is no longer shipped in the browser dependency graph.
-- Frontend regression (270 tests), ESLint and production build passed after the cleanup; `npm audit --omit=dev` reports zero production dependency vulnerabilities.
+- Restored `@neondatabase/serverless` in the manifest after the Vercel build showed that retired fail-closed handler files still import it at compile time. Oracle remains the hosted browser data plane; the package is retained only for legacy build compatibility.
+- The complete local frontend build and lint pass after restoration; no Neon browser data path was re-enabled.
 
 ### 2026-12-31 — frontend liveness bootstrap fix
 
