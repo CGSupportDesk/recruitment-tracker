@@ -3702,4 +3702,3 @@ Last verified in this session:
 - Pushed commit `52eba06` and fast-forwarded the Oracle checkout. The guarded rollout applied the migration ledger, restarted the API and worker services, and passed local readiness plus the local Range-CORS preflight after the restart window.
 - Public verification now passes: Oracle Range-CORS preflight returned HTTP 200 with `Range` allowed, both approved hosted origins passed CORS checks, `/ready` returned HTTP 200, protected candidate search returned HTTP 401, and public careers returned 27 roles.
 - No candidate data, DNS records, billing settings or cloud resources were created or altered.
-
