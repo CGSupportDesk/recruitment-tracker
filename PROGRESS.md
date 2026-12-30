@@ -2,6 +2,12 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+### 2026-12-31 — frontend liveness bootstrap fix
+
+- Changed the Oracle-hosted frontend startup probe from the strict `/ready` deployment gate to `/health` liveness. The UI no longer emits repeated capacity-only 503s or presents a generic unavailable state when database/API health is good; `/ready` remains enforced by deployment and hosted-continuity gates.
+- Focused App/API tests passed 46/46; the complete release gate passed 18/18 with 270 frontend and 352 backend tests, lint, build, API typing, security and recovery-safety checks.
+- Source commit `d700e8a` is pushed to `main`. A controlled Vercel promotion was attempted once and refused by the free-plan `api-deployments-free-per-day` limit; the live custom-domain bundle remains on `12c9842`. No plan upgrade, billing change or repeated retry was made.
+
 ### 2026-12-31 — production UI gate repaired and rerun
 
 - Fixed `infra/verify-live-ui.browser.js` to navigate internal routes through the authenticated SPA shell instead of full-page navigation, preserving the session stored in `sessionStorage`. The gate now covers the Dashboard landing page plus all 11 secondary internal routes.

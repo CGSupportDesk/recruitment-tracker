@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Frontend startup now uses Oracle `/health` liveness instead of the strict `/ready` deployment gate, preventing capacity-only 503s from creating noisy browser errors while preserving readiness enforcement in release/continuity checks. Source `d700e8a` passed the complete 18-check gate (270 frontend, 352 backend); Vercel promotion is pending the free-plan daily deployment quota reset.
+
 - Repaired the live UI verifier to preserve authenticated SPA sessions across internal route checks instead of using full-page navigation that discarded `sessionStorage`. The fresh Chrome gate passed 12 internal routes, 3 mobile checks, 49 responsive checks, 2 role guards, 3 destructive-dialog checks, Careers loading and zero console/page errors; the known resume-capacity readiness gate is reported explicitly.
 
 - Fresh authenticated read-only Chrome smoke passed across the 12 primary internal routes: Dashboard, My Day, Work Hub, Candidates, Resume DB, Submissions, Roles, Clients, Placements, Attendance, Reports and Settings. No horizontal overflow was observed at the tested desktop viewport and browser diagnostics returned zero errors or warnings; no production data was mutated.
