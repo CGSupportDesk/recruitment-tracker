@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-31 — Current release-gate and Team Chat verification
+
+- Re-ran `npm run check:release`: all 19 checks passed in 168.3 seconds, including 286 frontend tests across 35 files, 359 backend tests, lint, production build, API typing, bundle/secret/dependency checks and backup/restore/OCI safety. Only intentional ErrorBoundary test logging and the existing `pytest-asyncio` deprecation warning remain non-blocking.
+- Verified the current Team Chat contract: closed state is a fixed bubble, unread counts remain visible on the bubble, incoming messages produce persistent in-app alerts, and the opened panel uses an in-flow desktop side column or mobile stacking so it cannot cover route content.
+- No production data, credentials, billing state or infrastructure settings were changed during this verification.
+
 ## 2026-12-31 — Restored CI and verified Vercel parity
 
 - Refreshed vulnerable transitive dependencies, restored the GitHub frontend CI job and confirmed both `truhyre-ci` and `truhyre-hosted-smoke` succeed for `8b2707b`.

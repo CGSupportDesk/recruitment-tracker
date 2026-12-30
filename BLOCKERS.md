@@ -1,5 +1,11 @@
 # truhyre Blockers
 
+## Current source checkpoint — 1135fe8
+
+- The complete local release gate passes all 19 checks: 286 frontend tests across 35 files, 359 backend tests, lint, production build, API typing, bundle/security checks, dependency audit and backup/restore/OCI safety checks.
+- The current Team Chat source contract is verified: fixed bubble when closed, unread count badge, persistent incoming-message alerts, and an in-flow opened panel that reserves desktop width and stacks on narrow screens without covering route content.
+- The latest hosted-smoke workflow for the docs checkpoint completed successfully. The last exact runtime parity verification remains the `8b2707b` Vercel release; the newer changes are documentation-only.
+
 ## Latest source/live checkpoint — b1a49b5
 
 - The Team Chat no-cover layout is implemented in source: the closed bubble remains fixed, while the opened panel reserves a desktop side column and stacks below route content on smaller screens.

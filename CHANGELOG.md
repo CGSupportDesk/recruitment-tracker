@@ -2,6 +2,10 @@
 
 ## 2026-12-31
 
+- QA: re-ran the complete 19-check release gate successfully: 286 frontend tests, 359 backend tests, lint, build, API typing, bundle/security checks and backup/restore/OCI safety. The current Team Chat bubble/unread-alert/no-overlap contract remains covered.
+
+## 2026-12-31
+
 - Release: GitHub CI and hosted smoke are green for `8b2707b`; Vercel production parity is verified on `truhyre.theclosinggap.net` with matching runtime content.
 
 ## 2026-12-31
