@@ -2238,6 +2238,43 @@ def test_client_submission_requires_both_client_sharing_confirmations():
     assert response.json()['detail'] == 'Confirm that the JD and interview tips were shared before submitting the candidate.'
 
 
+@pytest.mark.parametrize('unchecked_field', ['jd_shared', 'interview_tips_shared'])
+def test_client_submission_rejects_each_unchecked_sharing_confirmation(unchecked_field):
+    from backend.app.models import Candidate
+
+    candidate_id = UUID('00000000-0000-0000-0000-000000000038')
+    candidate = Candidate(id=candidate_id, resume_fingerprint='g' * 64)
+
+    class FakeSession:
+        async def scalar(self, _statement):
+            return candidate
+
+    async def submission_database():
+        yield FakeSession()
+
+    payload = {
+        'candidate_id': str(candidate_id),
+        'role_id': str(UUID('00000000-0000-0000-0000-000000000039')),
+        'candidate_summary': 'Candidate summary',
+        'jd_shared': True,
+        'interview_tips_shared': True,
+    }
+    payload[unchecked_field] = False
+
+    app.dependency_overrides[get_db] = submission_database
+    try:
+        response = TestClient(app).post(
+            '/api/v1/client-submissions',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            json=payload,
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 400
+    assert response.json()['detail'] == 'Confirm that the JD and interview tips were shared before submitting the candidate.'
+
+
 def test_client_submission_rejects_resume_from_another_candidate():
     from backend.app.models import Candidate, Resume, Role
 
