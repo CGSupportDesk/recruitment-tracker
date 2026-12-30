@@ -51,6 +51,10 @@ function statusTone(status?: string) {
   return 'bg-slate-300';
 }
 
+function isRestrictedHoliday(value?: string | null) {
+  return Boolean(value?.endsWith('(RH)'));
+}
+
 function initials(name?: string) {
   return (name || 'Team member').split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
 }
@@ -69,7 +73,7 @@ function MonthPicker({ year, month, setYear, setMonth }: { year: number; month: 
 }
 
 function Legend() {
-  const items: Array<[string, string, string]> = [['Unmarked', 'border-slate-200 bg-slate-50 text-slate-500', 'bg-slate-300'], ['Present', statusClasses.Present, statusTone('Present')], ['Absent', statusClasses.Absent, statusTone('Absent')], ['Leave', statusClasses.Leave, statusTone('Leave')], ['1st half', statusClasses['Half day - first half'], statusTone('Half day - first half')], ['2nd half', statusClasses['Half day - second half'], statusTone('Half day - second half')], ['Holiday', 'border-brand-100 bg-brand-50/60 text-brand-700', 'bg-brand-500']];
+  const items: Array<[string, string, string]> = [['Unmarked', 'border-slate-200 bg-slate-50 text-slate-500', 'bg-slate-300'], ['Present', statusClasses.Present, statusTone('Present')], ['Absent', statusClasses.Absent, statusTone('Absent')], ['Leave', statusClasses.Leave, statusTone('Leave')], ['1st half', statusClasses['Half day - first half'], statusTone('Half day - first half')], ['2nd half', statusClasses['Half day - second half'], statusTone('Half day - second half')], ['Holiday', 'border-brand-100 bg-brand-50/60 text-brand-700', 'bg-brand-500'], ['Restricted holiday', 'border-brand-300 bg-brand-100 text-brand-900', 'bg-brand-700']];
   return <div className="attendance-legend flex flex-wrap gap-2" aria-label="Attendance legend">{items.map(([label, classes, dot]) => <span key={label} className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold ${classes}`}><span className={`h-1.5 w-1.5 rounded-full ${dot}`} />{label}</span>)}</div>;
 }
 
@@ -103,12 +107,14 @@ function CalendarGrid({ year, month, records, onSelect, selected, labelledBy, me
               : record
                 ? statusClasses[record.status] || 'border-slate-200 bg-white text-slate-700 shadow-sm'
                 : holiday
-                  ? 'border-brand-100 bg-brand-50/60 text-brand-700'
+                  ? isRestrictedHoliday(holiday)
+                    ? 'border-brand-300 bg-brand-100 text-brand-900'
+                    : 'border-brand-100 bg-brand-50/60 text-brand-700'
                   : weekend
                     ? 'border-slate-100 bg-slate-100/70 text-slate-400'
                     : 'border-white bg-white text-slate-500 shadow-sm hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-md';
             return <div key={`${dateKey || 'empty'}-${index}`} role="gridcell" aria-selected={dateKey ? isSelected : undefined} className="min-w-0">
-              <button type="button" disabled={!dateKey} onClick={() => dateKey && onSelect?.(day)} aria-label={accessibleLabel} aria-current={isToday ? 'date' : undefined} aria-pressed={isSelected} title={dateKey ? `${statusLabel}${approval ? ` · ${approval}` : ''}` : undefined} data-calendar-day={dateKey || undefined} data-status={record?.status || (holiday ? 'Holiday' : 'Unmarked')} className={`attendance-day group relative flex min-h-[72px] w-full flex-col rounded-xl border p-1.5 text-left transition hover:-translate-y-0.5 sm:min-h-[104px] sm:p-2.5 ${classes} ${isSelected ? 'z-10 ring-2 ring-brand-500 ring-offset-2' : ''}`}>
+              <button type="button" disabled={!dateKey} onClick={() => dateKey && onSelect?.(day)} aria-label={accessibleLabel} aria-current={isToday ? 'date' : undefined} aria-pressed={isSelected} title={dateKey ? `${statusLabel}${approval ? ` · ${approval}` : ''}` : undefined} data-calendar-day={dateKey || undefined} data-status={record?.status || (holiday ? 'Holiday' : 'Unmarked')} data-holiday-type={holiday ? (isRestrictedHoliday(holiday) ? 'restricted' : 'regular') : undefined} className={`attendance-day group relative flex min-h-[72px] w-full flex-col rounded-xl border p-1.5 text-left transition hover:-translate-y-0.5 sm:min-h-[104px] sm:p-2.5 ${classes} ${isSelected ? 'z-10 ring-2 ring-brand-500 ring-offset-2' : ''}`}>
               {dateKey && <><div className="flex items-start justify-between gap-1"><span className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold sm:h-8 sm:w-8 sm:text-sm ${isToday ? 'bg-brand-600 text-white shadow-sm' : 'bg-white/70'}`}>{day}</span>{isToday && <span className="hidden rounded-full bg-brand-100 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-brand-700 sm:inline">Today</span>}</div>{holiday && <span className="mt-1 line-clamp-1 text-[8px] font-semibold leading-tight sm:mt-2 sm:text-[9px]">{holiday}</span>}{record ? <div className="mt-auto space-y-0.5 sm:space-y-1"><span className="inline-flex max-w-full items-center gap-1 text-[9px] font-bold sm:gap-1.5 sm:text-[10px]"><span className={`h-1.5 w-1.5 shrink-0 rounded-full sm:h-2 sm:w-2 ${statusTone(record.status)}`} aria-hidden="true" /><span className="truncate">{statusLabel}</span></span>{approval && <span className="hidden truncate text-[9px] font-medium opacity-70 sm:block">{approval}</span>}</div> : <span className="mt-auto truncate text-[9px] font-medium opacity-60 sm:text-[10px]">{statusLabel}</span>}{isSelected && <span className="hidden mt-1 text-[8px] font-bold uppercase tracking-wider text-brand-700 sm:block">Selected</span>}</>}
               </button>
             </div>;

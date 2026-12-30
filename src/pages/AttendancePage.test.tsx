@@ -49,6 +49,15 @@ describe('Attendance calendar workflow', () => {
     expect(await screen.findByLabelText('Attendance legend')).toHaveTextContent('1st half');
     expect(screen.getByLabelText('Attendance legend')).toHaveTextContent('2nd half');
   });
+  it('distinguishes restricted holidays from regular holidays in the calendar', async () => {
+    api.fetchSelfAttendance.mockResolvedValue({ attendance: [] });
+    render(<AttendancePage role="hr_executive" />);
+    fireEvent.change(screen.getByLabelText('Attendance year'), { target: { value: '2027' } });
+    fireEvent.change(screen.getByLabelText('Attendance month'), { target: { value: '3' } });
+    expect(await screen.findByLabelText('Attendance legend')).toHaveTextContent('Restricted holiday');
+    expect(screen.getByRole('button', { name: /25 March 2027.*Holiday/ })).toHaveAttribute('data-holiday-type', 'restricted');
+    expect(screen.getByRole('button', { name: /26 March 2027.*Holiday/ })).toHaveAttribute('data-holiday-type', 'regular');
+  });
   it('submits executive attendance for lead approval', async () => {
     api.fetchSelfAttendance.mockResolvedValue({ attendance: [] }); api.saveSelfAttendance.mockResolvedValue({});
     render(<AttendancePage role="hr_executive" />);
