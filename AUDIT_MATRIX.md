@@ -2,7 +2,7 @@
 
 This matrix records what is verified in the current repository and what still requires an approved external environment. Local green tests do not count as production cutover evidence.
 
-Current source evidence is synchronized through commit `c7200f7`; the release gate currently passes 261 frontend tests and 341 backend tests. These source results do not imply that the latest commit is live in production.
+Current source evidence is synchronized through commit `e64f966`; the release gate currently passes 261 frontend tests and 341 backend tests. These source results do not imply that the latest commit is live in production.
 
 | Requirement | Current evidence | Status |
 | --- | --- | --- |
