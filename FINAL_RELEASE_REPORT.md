@@ -1,3 +1,10 @@
 # Final Release Report
 
-This is an interim engineering release report, not a production approval. The application has a documented feature inventory, branded UI assets, responsive route improvements and passing recorded regression evidence. The current Hostinger Careers build is published and passed live axe/continuity checks. Remaining release blockers are listed in `PRODUCTION_READINESS_REPORT.md` and `KNOWN_ISSUES.md`. No formal UAT, beta, external penetration test, full WCAG certification, complete device matrix or storage restore validation is claimed.
+This is an interim engineering release report, not a production approval. The application has a documented feature inventory, branded UI assets, responsive route improvements and passing recorded regression evidence. The current Hostinger Careers build is published and passed live continuity checks. The current Vercel release is commit `3625652`, verified on Chrome, Firefox and WebKit; the Oracle API contract and role-isolation gates also pass. Remaining release blockers are listed in `PRODUCTION_READINESS_REPORT.md`, `BLOCKERS.md` and `DEFECT_REGISTER.csv`. No formal UAT, beta, external penetration test, full WCAG certification, complete device matrix or storage restore validation is claimed.
+
+## Current engineering gate — 30 December 2026
+
+- Frontend: 35 test files / 239 tests passed; backend: 328 tests passed with one known `pytest-asyncio` deprecation warning.
+- Release gate: all 15 automated checks passed, including build, lint, brand consistency, landmarks, tracked-secret scan, bundle budget, Python compilation and backup/restore safety.
+- Hosted UI: Chrome, Firefox and WebKit passed 11 internal routes, 3 mobile checks, 49 responsive checks, 2 role guards and Careers loading with zero console/page errors.
+- This evidence supports a verified engineering release, not approval to waive the active operational blockers.
