@@ -19,6 +19,30 @@ function Get-ApiJson([string]$Path, [hashtable]$Headers = @{}) {
     Invoke-RestMethod -Uri "$ApiBaseUrl$Path" -Headers $Headers -TimeoutSec $TimeoutSeconds
 }
 
+function Invoke-WebRequestAllowError([string]$Uri) {
+    try {
+        return Invoke-WebRequest -Uri $Uri -TimeoutSec $TimeoutSeconds -UseBasicParsing
+    } catch {
+        $response = $_.Exception.Response
+        if ($null -eq $response) { throw }
+
+        $content = if (-not [string]::IsNullOrWhiteSpace($_.ErrorDetails.Message)) { $_.ErrorDetails.Message } else { '' }
+        if ([string]::IsNullOrWhiteSpace($content) -and $response.PSObject.Properties.Name -contains 'Content' -and $null -ne $response.Content) {
+            if ($response.Content -is [string]) {
+                $content = $response.Content
+            } elseif ($response.Content.PSObject.Methods.Name -contains 'ReadAsStringAsync') {
+                $content = $response.Content.ReadAsStringAsync().GetAwaiter().GetResult()
+            }
+        } elseif ([string]::IsNullOrWhiteSpace($content) -and $response.PSObject.Methods.Name -contains 'GetResponseStream') {
+            $stream = $response.GetResponseStream()
+            $reader = New-Object System.IO.StreamReader($stream)
+            try { $content = $reader.ReadToEnd() } finally { $reader.Dispose(); $stream.Dispose() }
+        }
+
+        return [pscustomobject]@{ StatusCode = [int]$response.StatusCode; Content = $content }
+    }
+}
+
 function Assert-Array($Value, [string]$Name) {
     if ($null -eq $Value -or $Value -is [string] -or $Value -isnot [System.Collections.IEnumerable]) {
         throw "Expected $Name to be an array."
@@ -31,7 +55,7 @@ function Assert-Property($Value, [string]$Name) {
 
 $health = Get-ApiJson '/api/health'
 if ($health.provider -ne 'oracle' -or $health.configured -ne $true) { throw 'Oracle health contract failed.' }
-$readyResponse = Invoke-WebRequest -Uri "$ApiBaseUrl/ready" -TimeoutSec $TimeoutSeconds -SkipHttpErrorCheck
+$readyResponse = Invoke-WebRequestAllowError "$ApiBaseUrl/ready"
 $ready = $readyResponse.Content | ConvertFrom-Json
 $capacityGateOnly = [int]$readyResponse.StatusCode -eq 503 -and
     $ready.status -eq 'not_ready' -and
