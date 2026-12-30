@@ -8,6 +8,7 @@
 - Corrected a false-positive hosted UI assertion that treated intentional DOM sibling placement of the fixed Team Chat popup as a page-layout failure. The corrected live matrix now passes 12 Admin routes, 3 mobile routes, 49 responsive checks, 2 role guards, 3 destructive-dialog checks, storage-capacity handling and Careers loading with zero internal console/page errors; expected Oracle capacity 503 and Careers protection 403 responses are filtered explicitly.
 - Fresh live Oracle verification passes 35/35 API contract checks and 57/57 role-isolation assertions across Admin, HR Lead and HR Executive; readiness remains capacity-gated only by the documented private resume-volume requirement.
 - Extended the hosted UI verifier with an executable reduced-motion check against the global accessibility CSS rule. The live Chrome matrix passes with the preference applied and normalized animation/transition durations reduced to 0.01ms or less.
+- Re-ran the complete local release gate after the QA harness update: all 19 checks passed in 214.5 seconds, including 274 frontend tests across 35 files, 354 backend tests, lint, production build, API typing, bundle/security checks and backup/restore/OCI safety checks. Only the intentional ErrorBoundary failure-path logging and existing pytest-asyncio deprecation warning remain non-blocking.
 
 ### Latest — existing resume profiles can be reused for roles
 
