@@ -2,6 +2,7 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+- Refined Attendance calendar/status/team-member selection and focus states to avoid oversized rectangular rings while retaining keyboard visibility. Focused Attendance QA passed 21/21 and the full 16-check release gate passed with 262 frontend and 341 backend tests. This runtime change is source-only pending hosted promotion verification.
 - Read-only live Chrome verification passed after promotion: Admin dashboard showed the persistent Team Chat with no close control; measured main/chat rectangle overlap was 0 at the default stacked viewport and at 1440×900 desktop layout.
 - Refined keyboard focus on clickable data rows to use a slim brand accent instead of a large rectangular outline around the full row. Added a regression for preserving older-message reading during Team Chat refresh; the complete 16-check release gate passed with 262 frontend tests and 341 backend tests.
 - Improved always-open Team Chat scrolling so refreshes follow the latest message only when the user is already near the bottom; the focused suite and full 16-check release gate pass. Runtime commit `e64f966` is live and verified; follow-up commit `2210bef` adds test coverage and synchronized QA documentation.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Refined Attendance calendar, status and team-member selection states to use slim brand accents instead of large rectangular focus/selection rings, while retaining visible keyboard focus.
 - Replaced the full rectangular browser focus outline on keyboard-focused data rows with a slim truhyre brand accent, preserving a clear focus indicator without making an entire table row look like a selected panel.
 - Added near-bottom-aware Team Chat scrolling: new messages follow the conversation when the user is already at the latest message, while reading older messages is not interrupted by background refreshes. Added regression coverage.
 - Extended the hosted Playwright UI verifier to assert persistent Team Chat visibility, no close control, sibling-dock structure and zero geometric overlap at desktop and mobile widths.
