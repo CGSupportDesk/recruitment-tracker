@@ -2,6 +2,7 @@
 
 ## Current repository recheck
 
+- Current source release gate is green: 19/19 checks, 275 frontend tests and 354 backend tests in 180.4 seconds. The deployment quota remains external; no source or infrastructure failure is blocking the local release.
 - Source commit `b778f9e` removes the Team Chat open-state/layout race and passes focused tests, TypeScript, lint and build. Vercel rejected the controlled promotion again with `api-deployments-free-per-day` / “more than 100, try again in 24 hours”; the live alias remains on the prior accepted deployment until the quota resets.
 - The complete 19-check release gate passed in 181.0 seconds after the bubble-layering fix: 274 frontend tests, 354 backend tests, lint/build, API typing, bundle/security checks and recovery-safety checks. No production data or infrastructure was changed.
 - Source commit `54631b5` fixes the opened-rail layering defect by keeping the floating bubble above the chat panel; focused QA/build checks pass. Vercel again rejected the controlled promotion with `api-deployments-free-per-day` / “more than 100, try again in 24 hours.” The live alias remains on `ce130d7` until the quota resets; no paid upgrade, retry loop or production-data change was made.

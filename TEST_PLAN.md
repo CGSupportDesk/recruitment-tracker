@@ -4,6 +4,7 @@
 
 ### Latest repository recheck — 31 December 2026
 
+- Current full release gate passed 19/19 in 180.4 seconds: 275 frontend tests across 35 files and 354 backend tests, plus lint, build, API typing, bundle/security and recovery-safety checks.
 - Fresh hosted API QA passed 35/35 contract checks and 57/57 role-isolation assertions for Admin, HR Lead and HR Executive; no production mutations were made.
 - Hosted UI verifier now waits for the desktop Team Chat rail to settle before geometry measurement and remains strict on rail presence, non-overlap and overflow; `node --check infra/verify-live-ui.browser.js` passes.
 - Focused TeamChat/AppShell QA now passes 28/28, including a same-render desktop side-rail assertion for the opened dialog.
