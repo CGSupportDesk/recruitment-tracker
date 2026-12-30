@@ -2,6 +2,7 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+- Improved Admin presence responsiveness: returning to a visible signed-in tab now sends an immediate heartbeat, so active users recover to Available without waiting for the next interval. AppShell focused tests passed 14/14 and the full 16-check release gate passed with 263 frontend and 341 backend tests.
 - Read-only live Chrome verification passed on the promoted Attendance runtime: the HR Executive calendar selected today’s day and “Present” state without `ring-2` or `ring-offset-2` classes; no attendance submission was made.
 - Refined Attendance calendar/status/team-member selection and focus states to avoid oversized rectangular rings while retaining keyboard visibility. Added an explicit regression for the compact selection classes; focused Attendance QA passed 22/22 and the full 16-check release gate passed with 263 frontend and 341 backend tests. Runtime commit `74630de` is live and verified by the bundle checker.
 - Read-only live Chrome verification passed after promotion: Admin dashboard showed the persistent Team Chat with no close control; measured main/chat rectangle overlap was 0 at the default stacked viewport and at 1440×900 desktop layout.

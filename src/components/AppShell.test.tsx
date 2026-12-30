@@ -196,8 +196,10 @@ describe('role-specific navigation', () => {
     expect(fetchNotifications).toHaveBeenCalledTimes(initialNotifications);
 
     Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+    const presenceCallsBeforeReturn = vi.mocked(sendPresenceHeartbeat).mock.calls.length;
     act(() => { document.dispatchEvent(new Event('visibilitychange')); });
     expect(fetchNotifications).toHaveBeenCalledTimes(initialNotifications + 1);
-    expect(sendPresenceHeartbeat).toHaveBeenCalled();
+    expect(sendPresenceHeartbeat).toHaveBeenCalledTimes(presenceCallsBeforeReturn + 1);
+    expect(sendPresenceHeartbeat).toHaveBeenLastCalledWith(true);
   });
 });

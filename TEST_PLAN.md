@@ -2,7 +2,7 @@
 
 ## Current release verification — 30 December 2026 (latest local recheck)
 
-- Frontend regression: 35 test files / 263 tests passed. The repository test command uses a 15-second Vitest per-test timeout to avoid false failures from parallel jsdom startup on slower runners.
+- Frontend regression: 35 test files / 263 tests passed, including immediate presence heartbeat recovery when a visible tab returns. The repository test command uses a 15-second Vitest per-test timeout to avoid false failures from parallel jsdom startup on slower runners.
 - Backend regression: 341 tests passed with one existing `pytest-asyncio` deprecation warning. The latest tests cover role-first resume-backed intake, Smart Resume cache invalidation, separate resume-capacity readiness reporting, canonical PostgreSQL URL endpoint safety for cutover, the client-sharing submission gate and attendance approval authorization/prevalidation.
 - Local release checks passed: ESLint, TypeScript/Vite production build, brand consistency, tracked-secret scan, documentation artifacts, named landmarks and initial bundle budget.
 - Infrastructure safety checks passed: Python compilation, backup cleanup, resume-volume migration/capacity guards, restore rehearsal safety and OCI backup-uploader safety.

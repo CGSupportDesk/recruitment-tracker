@@ -92,13 +92,13 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
       .catch(() => { if (active) { setNotifications([]); setNotificationError('Unable to load notifications. Try again shortly.'); } });
     load();
     const loadVisibleNotifications = () => { if (document.visibilityState === 'visible') load(); };
-    const refreshOnVisibility = () => { if (document.visibilityState === 'visible') load(); };
-    document.addEventListener('visibilitychange', refreshOnVisibility);
-    const interval = window.setInterval(loadVisibleNotifications, 60_000);
     const heartbeat = () => {
       const isActive = document.visibilityState === 'visible' && Date.now() - lastUserActivityAt < 90_000;
       void sendPresenceHeartbeat(isActive).catch(() => undefined);
     };
+    const refreshOnVisibility = () => { if (document.visibilityState === 'visible') { load(); heartbeat(); } };
+    document.addEventListener('visibilitychange', refreshOnVisibility);
+    const interval = window.setInterval(loadVisibleNotifications, 60_000);
     heartbeat();
     const heartbeatInterval = window.setInterval(heartbeat, 30_000);
     return () => { active = false; activityEvents.forEach((eventName) => window.removeEventListener(eventName, markUserActivity)); document.removeEventListener('visibilitychange', refreshOnVisibility); window.clearInterval(interval); window.clearInterval(heartbeatInterval); };
