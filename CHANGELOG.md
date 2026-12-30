@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran current hosted QA: Chrome passed 11 internal routes, 3 mobile routes, 49 responsive checks, role guards, destructive-dialog checks, storage-capacity state and Careers loading with zero console/page errors; the Oracle API verifier passed 35/35 read-only contract checks across all three roles.
 - Added a shared `min-width: 0` rule for workspace grids and child sections so long labels and controls wrap within the available page column instead of pushing content underneath Team Chat. Focused layout QA passed 33/33, lint and production build passed; commit `007a5cd` is pushed.
 - Re-ran the full 17-check release gate after the workspace overflow fix: 267 frontend tests and 346 backend tests passed, with no new warnings beyond the known test-path logging and pytest-asyncio deprecation notice.
 - Promoted the workspace margin/overflow fix through the connected Vercel deployment `dpl_4F13AK4nG1fQQ9tdEYguuw7ywziD`; live 1900×1000 and 390×844 Candidate-page screenshots confirm the right-side fields remain visible and Team Chat stays in a separate column.
