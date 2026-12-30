@@ -8,4 +8,4 @@ The latest source release gate passed all 16 checks: 241 frontend tests and 334 
 
 ## Not ready / blocked
 
-Production readiness is not fully approved: Oracle storage capacity and off-host disaster recovery remain unresolved, formal UAT/beta is not executed, and full accessibility/performance/device matrices are incomplete. Local backup verification and a disposable staging restore rehearsal have passed. These are release blockers, not hidden assumptions.
+Production readiness is not fully approved: Oracle storage capacity and off-host disaster recovery remain unresolved, formal UAT/beta is not executed, full accessibility/performance/device matrices are incomplete, and the latest Reports heading fix is source-verified but awaiting an authorized Vercel promotion. Local backup verification and a disposable staging restore rehearsal have passed. These are release blockers, not hidden assumptions.

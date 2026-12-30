@@ -4,6 +4,7 @@
 
 - Live Chrome QA found `/reports` had no visible `h1` despite the shared shell heading; changed the page title to a real visible `h1` and added regression coverage.
 - Focused Reports/AppShell tests passed 15/15, the full release gate passed all 16 checks, and no console, page or network errors were reported in the discovery run.
+- The source is pushed as `a48b5a4`; the production alias still serves the prior runtime because the available Vercel CLI credential returned `Not authorized`. The fix remains explicitly unclaimed as live.
 
 ## 2026-12-30 — CORS verifier reliability fix
 
