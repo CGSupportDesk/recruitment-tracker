@@ -9,6 +9,7 @@
 - Corrected the live UI verifier's Team Chat accessibility contract to expect the implemented named `dialog` popup rather than the stale `complementary` role; JavaScript syntax, lint and the six TeamChat unit tests pass.
 - Removed the obsolete desktop-wide table-card rule that was introduced for the retired permanent chat dock. Wide operational tables now keep their headers and use the full workspace; narrow-container and mobile card behavior remains. Candidates, Clients, Roles and AppShell QA passes 44/44; production build and lint pass.
 - Verified the latest UI source is live: Vercel deployment `dpl_FNiDDLcMzAhFzjfsZ4WdsoBCC7Ka` is Ready/Production Current, aliased to `truhyre.theclosinggap.net`, and source-bound to `2421338`.
+- Improved the global notification control's accessible name to announce the visible notification count; AppShell QA passes 18/18, lint and production build pass.
 - Verified the source is live: Vercel deployment `dpl_AR9Hh3SJ73LNHs5VBUBwbWDxXqk5` is Ready/Production Current and aliased to `truhyre.theclosinggap.net`, with commit `7d8a8cc` visible in the deployment source. Hard-reloaded browser QA confirmed the requested Team Chat bubble/popup behavior in production.
 
 ### 2026-12-31 — complete local release gate restored

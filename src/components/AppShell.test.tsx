@@ -167,6 +167,20 @@ describe('role-specific navigation', () => {
     expect(screen.queryByRole('dialog', { name: 'Notifications' })).not.toBeInTheDocument();
   });
 
+  it('announces the visible notification count to assistive technology', async () => {
+    vi.mocked(fetchNotifications).mockResolvedValueOnce({
+      notifications: [{ id: 'notification-1', kind: 'task', title: 'Follow up due', detail: 'Call Candidate One', severity: 'normal', link: '/command-centre', due_at: null }],
+      count: 1,
+    });
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppShell profile={{ id: 'admin-1', username: 'admin', full_name: 'Admin', role: 'admin' }} />
+      </MemoryRouter>,
+    );
+
+    expect(await screen.findByRole('button', { name: 'Notifications, 1 notification' })).toBeInTheDocument();
+  });
+
   it('keeps chat out of the page layout until the floating bubble is opened', () => {
     render(
       <MemoryRouter initialEntries={['/']}>

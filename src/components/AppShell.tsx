@@ -178,7 +178,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
                 />
               </form>
               <div className="relative">
-                <button type="button" className="relative rounded-xl p-2.5 text-white/80 transition hover:bg-white/10" aria-label="Notifications" aria-controls="notifications-panel" aria-haspopup="dialog" aria-expanded={showNotifications} onClick={() => setShowNotifications((current) => !current)}>
+                <button type="button" className="relative rounded-xl p-2.5 text-white/80 transition hover:bg-white/10" aria-label={notifications.length ? `Notifications, ${notifications.length} ${notifications.length === 1 ? 'notification' : 'notifications'}` : 'Notifications'} aria-controls="notifications-panel" aria-haspopup="dialog" aria-expanded={showNotifications} onClick={() => setShowNotifications((current) => !current)}>
                 <Bell size={18} />
                   {notifications.length > 0 && <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-brand-700">{notifications.length > 9 ? '9+' : notifications.length}</span>}
                 </button>
