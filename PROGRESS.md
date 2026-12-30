@@ -3730,4 +3730,3 @@ Last verified in this session:
 
 - Read-only live contract verification passed 35 checks across health, readiness, all three role logins, candidate search, recruitment data, applications, tasks, chat, notifications, command centre, attendance and productivity endpoints.
 - All checks used environment-only QA credentials; no production records or credentials were changed.
-
