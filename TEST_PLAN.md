@@ -8,6 +8,7 @@
 - Floating Team Chat verification now covers the fixed bubble, unread state, popup geometry, no reserved layout column and in-app incoming-message toast; the live verifier is lint-clean and syntax-valid.
 - Current Vercel deployment `dpl_HjCY4eak49bbZtYfcFbKnkB8Fin7` is Ready/Production Current and aliased to `truhyre.theclosinggap.net`. Oracle `/health` and both portals return HTTP 200; `/ready` remains 503 only for the known 50 GiB resume-capacity gate.
 - Hosted continuity recheck with the new CI capacity-gate mode passed: the 503 is accepted only when every dependency check is `ok` and `resume_storage_capacity` alone is `unavailable`; shells, retired-route guards, Oracle provider, public careers data and both CORS preflights passed.
+- Authenticated API verifier syntax/contract update: the same exact capacity-only response is accepted before the Admin, HR Lead and HR Executive API matrix; strict failures remain fatal.
 
 ## Current production UI gate — 31 December 2026
 

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Fixed hosted continuity CI so scheduled/push checks recognize the documented Oracle `resume_storage_capacity: unavailable` condition while still failing on database, migration, Redis, storage, provider, careers or CORS failures. Manual strict readiness checks remain available without the exception.
+- Applied the same guarded capacity-only readiness handling to the authenticated Oracle API verifier, so enabling QA credentials will still exercise all three roles instead of failing before authentication.
 - Added Team Chat duplicate-notification regression coverage so repeated polls cannot re-toast the same message. The frontend suite now passes 266 tests across 35 files; the full release gate remains green with 352 backend tests.
 - Re-ran the complete release gate after the chat regression: all 19 checks passed in 99.1 seconds, including 266 frontend tests, 352 backend tests, lint, production build, API typing, bundle budget and recovery-safety checks.
 - Vercel auto-promoted the latest `main` build as deployment `dpl_HjCY4eak49bbZtYfcFbKnkB8Fin7`, Ready/Production Current and aliased to `truhyre.theclosinggap.net`; the hosted build remains Oracle-routed.
