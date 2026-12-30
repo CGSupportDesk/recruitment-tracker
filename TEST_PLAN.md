@@ -1,6 +1,6 @@
 # truhyre Test Plan
 
-- Latest full release gate passed all 19 checks in 180.7 seconds: 278 frontend tests across 35 files and 355 backend tests, with lint, production build, API typing, bundle/security checks, dependency audit and backup/restore/OCI safety checks passing. Only intentional ErrorBoundary failure-path logging and the existing pytest-asyncio deprecation warning remain non-blocking.
+- Latest full release gate passed all 19 checks in 181.2 seconds: 279 frontend tests across 35 files and 355 backend tests, with lint, production build, API typing, bundle/security checks, dependency audit and backup/restore/OCI safety checks passing. Only intentional ErrorBoundary failure-path logging and the existing pytest-asyncio deprecation warning remain non-blocking.
 
 ## Current continuation recheck — 30 December 2026
 
