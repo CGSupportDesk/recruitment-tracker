@@ -2,7 +2,7 @@
 
 ## Current repository recheck
 
-- Git `main` is clean and synchronized at source commit `1178e75` (`perf: stabilize team chat polling`). The AppShell Team Chat callback is now memoized so incoming alerts do not restart the 15-second polling effect; focused TeamChat/AppShell QA is 27/27, the full frontend suite is 274/274 across 35 files, lint/build and documentation checks pass. No new Vercel deployment was verified in this recheck, so this source is not claimed live.
+- Git `main` is clean and synchronized at source commit `6fc209a` (documentation recording the `1178e75` polling-stability patch). The AppShell Team Chat callback is memoized so incoming alerts do not restart the 15-second polling effect; focused TeamChat/AppShell QA is 27/27, the full frontend suite is 274/274 across 35 files, lint/build and documentation checks pass. Read-only Vercel inspection shows the current Ready/Production deployment is still source-bound to `25bac7d`; the newer source is not claimed live.
 - The previously verified production alias and the Oracle capacity exception remain as documented below. No production data, credentials, billing state or infrastructure settings were changed.
 
 ## Current verified release — 30 December 2026

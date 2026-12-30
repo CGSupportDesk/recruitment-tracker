@@ -4,7 +4,7 @@
 
 ### Current repository recheck
 
-- Source commit `1178e75` is pushed to `main`. The Team Chat incoming-message handler is memoized to prevent alert renders from restarting polling; focused TeamChat/AppShell QA passes 27/27, the full frontend suite passes 274 tests across 35 files, lint/build and project-artifact checks pass. No new Vercel deployment was verified in this recheck, so the source is not claimed live.
+- Source commit `6fc209a` is pushed to `main` and records the `1178e75` Team Chat polling-stability patch. The incoming-message handler is memoized to prevent alert renders from restarting polling; focused TeamChat/AppShell QA passes 27/27, the full frontend suite passes 274 tests across 35 files, lint/build and project-artifact checks pass. Read-only Vercel inspection shows the current Ready/Production deployment remains source-bound to `25bac7d`; the newer source is not claimed live.
 
 ### Latest — existing resume profiles can be reused for roles
 
