@@ -3726,4 +3726,3 @@ Last verified in this session:
 
 - Admin-authenticated read-only verification found 4 active users with the expected role distribution: 1 Admin, 2 HR Leads and 1 HR Executive.
 - All 4 normalized usernames are unique and all accounts have a full name. No user records or credentials were changed.
-
