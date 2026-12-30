@@ -1,11 +1,12 @@
 # truhyre Blockers
 
-## Latest source checkpoint — e46e562 and verifier sync
+## Latest source/live checkpoint — 1e87867
 
 - The Team Chat no-cover layout is implemented in source: the closed bubble remains fixed, while the opened panel reserves a desktop side column and stacks below route content on smaller screens.
 - `infra/verify-live-ui.browser.js` now verifies the current contract: in-flow panel, desktop side-column reservation, zero main/panel intersection, fixed bubble and no horizontal overflow. `node --check` passes.
-- The complete local release gate passes all 19 checks: 284 frontend tests across 35 files, 357 backend tests, lint, production build, API typing, bundle/security checks and backup/restore/OCI safety checks. Only intentional ErrorBoundary logs and the existing pytest-asyncio deprecation warning remain non-blocking.
-- Source commit `e46e562` is pushed to `main`. The connected Vercel status currently reports `failure` with `upgradeToPro=build-rate-limit`; no paid upgrade or deployment retry loop was attempted, so live promotion is not claimed.
+- The complete local release gate passes all 19 checks: 285 frontend tests across 35 files, 357 backend tests, lint, production build, API typing, bundle/security checks and backup/restore/OCI safety checks. Only intentional ErrorBoundary logs and the existing pytest-asyncio deprecation warning remain non-blocking.
+- Source commit `1e87867` is pushed to `main`. Vercel reports a successful deployment (`4Rrob5ReFRRtxz2L9qYqEiXYmh8s`), and `infra/verify-live-bundle.ps1` confirms the custom domain is commit-bound to `1e87867`. Hosted continuity also passed; no paid upgrade was used.
+- The remaining readiness exception is Oracle `/ready` returning 503 only for `resume_storage_capacity: unavailable`; database, migrations, Redis, API health, careers, CORS and retired-route checks pass.
 
 ## Latest source checkpoint — 31 December 2026
 

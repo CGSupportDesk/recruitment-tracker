@@ -1,15 +1,15 @@
 # truhyre Deployment Guide
 
-## Latest source/live checkpoint — 13a4d5e
+## Latest source/live checkpoint — 1e87867
 
-- GitHub `main` is synchronized through `13a4d5e`. The latest source includes the Team Chat no-cover layout and the matching hosted-UI geometry verifier; the complete 19-check release gate passes with 284 frontend tests and 357 backend tests.
-- The source contract is: a fixed unread bubble, an in-flow opened panel, a reserved desktop side column, stacked mobile layout and zero main/panel intersection. The connected Vercel status currently reports `upgradeToPro=build-rate-limit`, so this source is not claimed live. Do not force a direct production deployment while the documented free-tier deployment quota remains active; rerun `infra/verify-live-bundle.ps1` only after the connected promotion is accepted.
-- The latest hosted continuity preflight passes locally with internal HTTP 200, Careers HTTP 200, Oracle health HTTP 200, 27 public roles, protected-route 401, retired-route 410 and both CORS origins. Oracle `/ready` remains capacity-gated only by the missing 50 GiB private resume volume.
+- GitHub `main` is synchronized through `1e87867`. The latest source includes the Team Chat no-cover layout, stacked-panel reveal and matching hosted-UI geometry verifier; the complete 19-check release gate passes with 285 frontend tests and 357 backend tests.
+- Vercel deployment `4Rrob5ReFRRtxz2L9qYqEiXYmh8s` succeeded. `infra/verify-live-bundle.ps1` confirms `https://truhyre.theclosinggap.net` is commit-bound to `1e87867`; hashed lazy assets differ by build environment but content verification passes.
+- Hosted continuity passed: internal HTTP 200, Careers HTTP 200, Oracle health HTTP 200, 27 public roles, protected-route 401, retired-route 410 and both CORS origins. Oracle `/ready` remains capacity-gated only by the missing 50 GiB private resume volume.
 
 ## Previous publication note
 
 - Repository `main` previously contained commit `7ebd882`, which kept the fixed Team Chat popup viewport-bounded on compact screens. That publication note is retained as historical evidence; the source contract has since changed to the no-cover in-flow panel.
-- `https://truhyre.theclosinggap.net` previously served the verified commit-bound runtime release `7ebd882`. The current source is not claimed live while the connected Vercel quota status remains unresolved.
+- `https://truhyre.theclosinggap.net` previously served the verified commit-bound runtime release `7ebd882`; the current verified runtime is now `1e87867`.
 - Live bundle verification passed with matching local/live `truhyre-release` markers. Vercel’s build-environment asset naming differs, but the referenced bundle content hash matches and no runtime drift is present.
 - The authenticated hosted UI matrix passes across Chrome, Edge, Firefox and WebKit: 12 internal routes, 3 mobile routes, 49 responsive checks, 2 role checks, 3 destructive-dialog checks, Team Chat bubble/popup geometry and zero internal console/page errors.
 - The previously published Team Chat release had a floating bubble, unread counts, persistent incoming-message alerts, direct open-chat actions and a fixed responsive popup that did not reserve page width.
