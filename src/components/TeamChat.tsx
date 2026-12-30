@@ -40,7 +40,7 @@ export function TeamChat({ profile, onIncomingMessage, onOpen, onOpenChange, ope
       if (requestId !== loadRequestRef.current) return;
       const incoming = hasLoadedRef.current
         ? result.messages.filter((message) => !knownMessageIdsRef.current.has(message.id) && message.sender_id !== profile.id)
-        : [];
+        : result.messages.filter((message) => message.is_unread && message.sender_id !== profile.id);
       knownMessageIdsRef.current = new Set(result.messages.map((message) => message.id));
       hasLoadedRef.current = true;
       setMessages(result.messages);

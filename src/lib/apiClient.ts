@@ -692,6 +692,8 @@ export interface ChatMessage {
   sender_name: string | null;
   body: string;
   created_at: string;
+  /** Present on chat-list responses so a cold page load can alert on messages not yet read. */
+  is_unread?: boolean;
 }
 
 export async function fetchChat() {

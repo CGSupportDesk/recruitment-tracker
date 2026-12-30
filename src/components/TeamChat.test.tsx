@@ -29,6 +29,15 @@ describe('TeamChat', () => {
     expect(screen.queryByRole('button', { name: 'Close team chat' })).not.toBeInTheDocument();
   });
 
+  it('surfaces existing unread messages as alerts after a cold page load', async () => {
+    const onIncomingMessage = vi.fn();
+    const unreadMessage = { ...message, is_unread: true };
+    mocks.fetchChat.mockResolvedValue({ messages: [unreadMessage], unread_count: 1 });
+    render(<TeamChat profile={profile} onIncomingMessage={onIncomingMessage} />);
+    await waitFor(() => expect(onIncomingMessage).toHaveBeenCalledWith(unreadMessage));
+    expect(screen.getByRole('button', { name: 'Open team chat, 1 unread message' })).toBeInTheDocument();
+  });
+
   it('closes with Escape and returns focus to the floating bubble', async () => {
     mocks.fetchChat.mockResolvedValue({ messages: [], unread_count: 0 });
     mocks.markChatRead.mockResolvedValue({ ok: true });

@@ -2259,7 +2259,14 @@ async def list_chat(limit: int = Query(default=100, ge=1, le=200), claims: dict 
     if read:
         unread_statement = unread_statement.where(ChatMessage.created_at > read.last_read_at)
     unread = await db.scalar(unread_statement) or 0
-    messages = [{'id': message.id, 'sender_id': message.sender_id, 'sender_name': full_name, 'body': message.body, 'created_at': message.created_at} for message, full_name in reversed(rows)]
+    messages = [{
+        'id': message.id,
+        'sender_id': message.sender_id,
+        'sender_name': full_name,
+        'body': message.body,
+        'created_at': message.created_at,
+        'is_unread': message.sender_id != user_id and (read is None or message.created_at > read.last_read_at),
+    } for message, full_name in reversed(rows)]
     return {'messages': messages, 'unread_count': unread}
 
 

@@ -360,6 +360,37 @@ def test_team_chat_send_records_audit_with_staff_claims(monkeypatch):
     assert audit_calls == [(claims, 'chat.message_created', 'chat_message', UUID('00000000-0000-0000-0000-000000000002'), {})]
 
 
+def test_team_chat_list_marks_unread_messages_for_cold_load_alerts():
+    from backend.app import main
+    from backend.app.main import list_chat
+    from backend.app.models import ChatMessage, ChatRead
+
+    user_id = UUID('00000000-0000-0000-0000-000000000001')
+    sender_id = UUID('00000000-0000-0000-0000-000000000002')
+    read_at = datetime(2026, 12, 31, 9, 0, tzinfo=timezone.utc)
+    message = ChatMessage(id=UUID('00000000-0000-0000-0000-000000000003'), sender_id=sender_id, body='Unread update', created_at=read_at + timedelta(minutes=1))
+
+    class Result:
+        def all(self):
+            return [(message, 'HR Lead')]
+
+    class ChatSession:
+        async def execute(self, _statement):
+            return Result()
+
+        async def get(self, model, _id):
+            if model is ChatRead:
+                return ChatRead(user_id=user_id, last_read_at=read_at)
+            return None
+
+        async def scalar(self, _statement):
+            return 1
+
+    result = asyncio.run(list_chat(limit=100, claims={'id': str(user_id), 'role': 'admin'}, db=ChatSession()))
+    assert result['unread_count'] == 1
+    assert result['messages'][0]['is_unread'] is True
+
+
 def test_readiness_returns_200_when_database_and_redis_are_available(monkeypatch):
     from backend.app import main
 

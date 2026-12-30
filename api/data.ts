@@ -164,8 +164,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         if (req.method === 'GET') {
           const limit = Math.min(Math.max(Number(req.query.limit ?? 100) || 100, 1), 200);
           const rows = await continuitySql.query('select m.id,m.sender_id,p.full_name as sender_name,m.body,m.created_at from public.continuity_chat_messages m left join public.profiles p on p.id = m.sender_id order by m.created_at desc limit $1', [limit]);
+          const readRows = await continuitySql.query('select last_read_at from public.continuity_chat_reads where user_id = $1', [profile.id]);
+          const lastReadAt = readRows[0]?.last_read_at ? new Date(readRows[0].last_read_at).getTime() : null;
           const unreadRows = await continuitySql.query('select count(*)::int as count from public.continuity_chat_messages where sender_id <> $1 and created_at > coalesce((select last_read_at from public.continuity_chat_reads where user_id = $1), \'epoch\'::timestamptz)', [profile.id]);
-          return send(res, 200, { messages: rows.reverse(), unread_count: unreadRows[0]?.count ?? 0 });
+          const messages = rows.reverse().map((message) => ({ ...message, is_unread: message.sender_id !== profile.id && (lastReadAt === null || new Date(message.created_at).getTime() > lastReadAt) }));
+          return send(res, 200, { messages, unread_count: unreadRows[0]?.count ?? 0 });
         }
         if (req.method === 'POST') {
           const body = readBody<Record<string, unknown>>(req);
