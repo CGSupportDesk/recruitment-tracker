@@ -3,7 +3,7 @@
 ## Unreleased
 
 - Hardened Oracle CORS for authenticated PDF.js range previews by allowing `Range` requests and exposing `Accept-Ranges`, `Content-Range` and `Content-Length`; preflight and ranged-response regressions pass.
-- Removed the unused `@neondatabase/serverless` production dependency; legacy Vercel/Neon handlers remain fail-closed compatibility stubs and the active application boundary stays Oracle.
+- Retained `@neondatabase/serverless` for the explicitly controlled legacy migration path after verifying that legacy handlers import the client before their fail-closed 410 guard; Oracle remains the active production boundary.
 - Lazy-loaded the Admin-only Settings route so login and everyday operational routes no longer carry its 18.7 KB module; the initial bundle is now 81,580 bytes against the 102,400-byte budget, with the full frontend suite still at 239 passing tests.
 - Added a readiness success regression proving a mounted resume volume that meets both free-space and 50 GiB total-capacity gates returns healthy; the full backend suite now passes 331 tests.
 - Simplified the server-driven capacity-status rendering in the eager Settings route, recovering initial-bundle headroom while preserving the Admin compliance display; the release gate remains green at 102,123/102,400 bytes.
