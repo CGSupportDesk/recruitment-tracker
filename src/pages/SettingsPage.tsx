@@ -3,6 +3,7 @@ import {
   Edit3,
   KeyRound,
   LogOut,
+  RefreshCw,
   Save,
   ShieldCheck,
   Trash2,
@@ -55,6 +56,8 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
   });
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadNonce, setLoadNonce] = useState(0);
   const [saving, setSaving] = useState(false);
   const [passwords, setPasswords] = useState<Record<string, string>>({});
   const [busyUserId, setBusyUserId] = useState<string | null>(null);
@@ -77,10 +80,11 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
 
   useEffect(() => {
     if (profile?.role !== "admin") return;
+    setLoadError(null);
     void fetchUsers()
       .then((result) => setUsers(result.users))
       .catch((reason) =>
-        setError(
+        setLoadError(
           reason instanceof Error ? reason.message : "Unable to load users.",
         ),
       );
@@ -88,14 +92,14 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
       void fetchRetentionAudit()
         .then(setRetentionAudit)
         .catch((reason) =>
-          setError(
+          setLoadError(
             reason instanceof Error
               ? reason.message
               : "Unable to load retention audit.",
           ),
         );
     }
-  }, [profile?.role]);
+  }, [profile?.role, loadNonce]);
 
   const capacityTarget = retentionAudit?.storage_capacity_required_bytes ?? plannedResumeVolumeBytes;
   const capacityVerified =
@@ -356,13 +360,14 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
               </button>
             </div>
           </form>
-          {(error || message) && (
+          {(loadError || error || message) && (
             <div
-              role={error ? "alert" : "status"}
+              role={loadError || error ? "alert" : "status"}
               aria-live="polite"
-              className={`mt-4 rounded-md px-3 py-2 text-sm ${error ? "bg-brand-50 text-brand-700" : "bg-brand-50 text-brand-700"}`}
+              className="mt-4 flex flex-wrap items-center gap-3 rounded-md bg-brand-50 px-3 py-2 text-sm text-brand-700"
             >
-              {error ?? message}
+              <span className="min-w-0 flex-1">{loadError ?? error ?? message}</span>
+              {loadError && <button type="button" className="btn-secondary px-2.5 py-1 text-xs" onClick={() => setLoadNonce((current) => current + 1)}><RefreshCw size={13} />Retry loading settings</button>}
             </div>
           )}
           <div className="mt-6 overflow-x-auto">

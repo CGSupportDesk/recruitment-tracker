@@ -262,4 +262,17 @@ describe('SettingsPage admin controls', () => {
     expect(screen.queryByRole('heading', { name: 'Data retention audit' })).not.toBeInTheDocument();
     expect(await screen.findByRole('alert')).toHaveTextContent('Retention service unavailable');
   });
+
+  it('retries an Admin Settings load failure without losing the workspace', async () => {
+    mocks.fetchUsers
+      .mockRejectedValueOnce(new Error('User service unavailable'))
+      .mockResolvedValueOnce({ users });
+    mocks.fetchRetentionAudit.mockResolvedValue({ retention_days: 730, cutoff_at: '2024-10-01T00:00:00Z', candidate_count: 12, stale_candidate_count: 0, resume_bytes: 5242880, action: 'review_only', deletion_enabled: false });
+    render(<SettingsPage profile={admin} onLogout={vi.fn()} />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Retry loading settings' }));
+    expect(await screen.findByText('Recruiter User')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Retry loading settings' })).not.toBeInTheDocument();
+    expect(mocks.fetchUsers).toHaveBeenCalledTimes(2);
+  });
 });
