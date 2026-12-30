@@ -2,12 +2,13 @@
 
 ## Unreleased
 
+- Promoted `dc4c932` as Vercel deployment `dpl_H51jZz6ntDQRPULAM9GVjTwdcfTb`; exact live bundle binding and hosted continuity passed for `truhyre.theclosinggap.net`.
 - Fixed the Team Chat notification race where multiple messages received in one poll could overwrite each other. Distinct incoming messages now remain as separate in-app alerts (up to three visible alerts), with unread counts still preserved on the bubble; focused TeamChat/AppShell QA passes 21/21.
 - Hardened the initial-bundle gate to scan emitted entry JavaScript for database connection URLs, provider hosts, private-key headers and known credential prefixes. The production build, bundle guard and tracked-secret scan all pass without exposing values.
 - Fixed hosted continuity CI so scheduled/push checks recognize the documented Oracle `resume_storage_capacity: unavailable` condition while still failing on database, migration, Redis, storage, provider, careers or CORS failures. Manual strict readiness checks remain available without the exception.
 - Applied the same guarded capacity-only readiness handling to the authenticated Oracle API verifier, so enabling QA credentials will still exercise all three roles instead of failing before authentication.
 - Added Team Chat duplicate-notification regression coverage so repeated polls cannot re-toast the same message. The frontend suite now passes 266 tests across 35 files; the full release gate remains green with 352 backend tests.
-- Re-ran the complete release gate after the chat regression: all 19 checks passed in 99.1 seconds, including 266 frontend tests, 352 backend tests, lint, production build, API typing, bundle budget and recovery-safety checks.
+- Re-ran the complete release gate after the chat regression: all 19 checks passed in 97.9 seconds, including 267 frontend tests, 352 backend tests, lint, production build, API typing, bundle security and recovery-safety checks.
 - Vercel auto-promoted the latest `main` build as deployment `dpl_HjCY4eak49bbZtYfcFbKnkB8Fin7`, Ready/Production Current and aliased to `truhyre.theclosinggap.net`; the hosted build remains Oracle-routed.
 - Restored the complete local release gate on Windows by selecting Git Bash instead of the WSL launcher and making backup verification fall back from the Microsoft Store `python3` alias to a working interpreter. All 19 checks pass: 264 frontend tests, 352 backend tests, lint, build, API typing, bundle budget, security scans and backup/recovery/OCI safety.
 - Verified the latest production alias is Ready on Vercel deployment `dpl_G8H3Kxfwc7rPn2sttDif1Yp58c2A`. Read-only Oracle checks remain healthy except for the planned 50 GiB resume-capacity gate on the 30 GiB root volume; no infrastructure or billing change was made.

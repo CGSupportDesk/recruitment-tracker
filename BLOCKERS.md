@@ -1,5 +1,11 @@
 # truhyre Blockers
 
+## Current verified release — 30 December 2026
+
+- Source commit `dc4c932` is pushed to `main` and promoted to Vercel deployment `dpl_H51jZz6ntDQRPULAM9GVjTwdcfTb`, READY/Production Current at `truhyre.theclosinggap.net`. Live bundle binding and hosted continuity both pass; the emitted runtime includes queued multi-message Team Chat alerts.
+- The complete local release gate passes all 19 checks: 267 frontend tests, 352 backend tests, lint, production build, API typing, bundle security, dependency scans and backup/recovery/OCI safety. The only non-blocking output is the existing intentional ErrorBoundary test logging and pytest-asyncio deprecation warning.
+- The remaining infrastructure blocker is unchanged: Oracle readiness is capacity-gated because the required 50 GiB private resume volume is not provisioned on the 30 GiB root filesystem. No paid resource, billing change or destructive infrastructure action was taken.
+
 ## Current source state — 31 December 2026
 
 - The current source passes the complete 19-check local release gate: 266 frontend tests, 352 backend tests, lint, production build, API typing, bundle budget, tracked-secret/dependency checks and all backup/recovery/OCI safety checks. Windows now selects Git Bash and a working Python interpreter for the safety scripts; the earlier WSL/Store-alias timeout is resolved.
