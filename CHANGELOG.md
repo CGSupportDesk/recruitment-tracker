@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added API request observability: safe `Server-Timing` response headers and slow-request logs containing only method, path, status and duration; deployed to Oracle as `ef18e5a` and verified through hosted continuity.
 - Remote verification for `b61af4a` passed both GitHub workflows: `truhyre-ci` and `truhyre-hosted-smoke` completed successfully after the Oracle rollout-gate change.
 - Hardened `infra/deploy-oracle.sh` to require a successful local readiness check and a configured-origin `Range` CORS preflight before declaring the API rollout healthy.
 - Remote verification for `db029e4` passed both GitHub workflows: `truhyre-ci` and `truhyre-hosted-smoke` completed successfully.
