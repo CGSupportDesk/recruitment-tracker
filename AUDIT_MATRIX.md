@@ -2,7 +2,7 @@
 
 This matrix records what is verified in the current repository and what still requires an approved external environment. Local green tests do not count as production cutover evidence.
 
-Current source evidence is synchronized through runtime commit `74630de` and QA/documentation history through `dcd6983`; the release gate currently passes 262 frontend tests and 341 backend tests. Runtime `e64f966` is verified live; the Attendance focus refinement in `74630de` is awaiting hosted promotion verification.
+Current source evidence is synchronized through runtime commit `74630de` and QA/documentation history through `a0805ac`; the release gate currently passes 262 frontend tests and 341 backend tests. Runtime `74630de` is verified live by the release-marker and bundle verifier.
 
 | Requirement | Current evidence | Status |
 | --- | --- | --- |
