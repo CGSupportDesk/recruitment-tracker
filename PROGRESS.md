@@ -3707,3 +3707,9 @@ Last verified in this session:
 - Ran the repository's live Playwright verifier against the current hosted domains using environment-only QA credentials.
 - Passed 11 authenticated Admin routes, 3 mobile checks, 49 responsive route/viewport checks, 2 role-isolation checks, 3 destructive-dialog checks and Careers loading with zero console errors and zero page errors.
 - No candidate, attendance, chat or other production records were created or modified by the verification.
+## 2026-12-30 — live role-isolation and resume completeness audit
+
+- Ran the read-only authorization verifier against Oracle for Admin, HR Lead and HR Executive. All expected responses passed across authentication, user administration, audit/retention controls, attendance review, candidate search, clients, roles, applications, submissions, placements, tasks, communications, notifications, chat and command-centre/reporting endpoints.
+- Audited all 5,591 resume candidates across 56 pages. Current extraction status is 5,547 complete and 5,490 explicitly marked for HR review; missing fields remain missing and were not inferred or fabricated.
+- No production records were created, updated or deleted during either audit.
+
