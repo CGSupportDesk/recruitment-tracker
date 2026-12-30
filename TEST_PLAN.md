@@ -4,6 +4,7 @@
 
 ### Latest repository recheck — 31 December 2026
 
+- Fresh hosted API QA passed 35/35 contract checks and 57/57 role-isolation assertions for Admin, HR Lead and HR Executive; no production mutations were made.
 - Hosted UI verifier now waits for the desktop Team Chat rail to settle before geometry measurement and remains strict on rail presence, non-overlap and overflow; `node --check infra/verify-live-ui.browser.js` passes.
 - Focused TeamChat/AppShell QA now passes 28/28, including a same-render desktop side-rail assertion for the opened dialog.
 - Complete release gate rerun passed all 19 checks in 181.0 seconds: 274 frontend tests across 35 files, 354 backend tests, lint, production build, API typing, bundle/security checks and backup/restore/OCI safety. The ErrorBoundary failure-path logs and pytest-asyncio deprecation warning are intentional/non-blocking.

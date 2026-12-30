@@ -4,6 +4,7 @@
 
 ### Current repository recheck
 
+- Fresh live backend recheck passed: 35/35 Oracle API contract checks and 57/57 role-isolation assertions across Admin, HR Lead and HR Executive. The only readiness exception remains the documented resume-capacity gate; no production mutations were made.
 - Hardened the live UI verifier in `08ef3b3` to wait for the desktop side-rail class before measuring Team Chat geometry; JavaScript syntax and diff checks pass. The assertion remains strict and fails if the rail never settles.
 - Added a regression proving the desktop Team Chat rail is present in the same render as the dialog open action; focused TeamChat/AppShell QA now passes 28/28.
 - Source commit `b778f9e` synchronizes the Team Chat shell rail state with the dialog open action, eliminating the live verifier's desktop-layout timing race. Focused QA remains 27/27 and the complete 19-check release gate passed before this source-only correction; Vercel again rejected the controlled promotion with `api-deployments-free-per-day`, so this fix is not yet live.
