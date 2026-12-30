@@ -2,6 +2,11 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+### 2026-12-31 — floating Team Chat and message alerts
+
+- Reworked Team Chat into a fixed floating bubble so it no longer reserves a desktop column or hides dense page content. Clicking the branded bubble opens the conversation popup; the bubble shows the unread count and the popup marks messages read without needing a separate close control.
+- Added an in-app “New team message” toast for newly received incoming messages, with sender and message preview. Focused TeamChat/AppShell QA passes 18/18; ESLint, TypeScript production build and `git diff --check` pass.
+
 ### 2026-12-31 — Vercel build diagnosis and restored source gate
 
 - Added a release-gate invariant that keeps `@neondatabase/serverless` declared while retired Vercel handlers still import it at compile time. The new dependency check passed, frontend regression passed with 271 tests, backend regression passed with 352 tests, and lint/build/API typing/security checks passed. The aggregate gate then stopped at the backup-cleanup safety step because the Windows service timed out while creating its isolated test VM; this is recorded as an environment-test failure, not an application regression.

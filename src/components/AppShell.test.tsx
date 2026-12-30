@@ -160,14 +160,14 @@ describe('role-specific navigation', () => {
     );
 
     expect(screen.getByRole('button', { name: 'Notifications' })).toHaveAttribute('aria-controls', 'notifications-panel');
-    expect(screen.getByRole('complementary', { name: 'Team chat' })).toHaveAttribute('id', 'team-chat-dialog');
+    expect(screen.getByRole('button', { name: 'Open team chat' })).toHaveAttribute('aria-controls', 'team-chat-dialog');
     fireEvent.click(screen.getByRole('button', { name: 'Notifications' }));
     expect(screen.getByRole('dialog', { name: 'Notifications' })).toBeInTheDocument();
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByRole('dialog', { name: 'Notifications' })).not.toBeInTheDocument();
   });
 
-  it('keeps the always-open chat as a sibling dock instead of overlaying main content', () => {
+  it('keeps chat out of the page layout until the floating bubble is opened', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
         <AppShell profile={{ id: 'admin-1', username: 'admin', full_name: 'Admin', role: 'admin' }} />
@@ -175,13 +175,10 @@ describe('role-specific navigation', () => {
     );
 
     const main = screen.getByRole('main', { name: 'Main content' });
-    const chat = screen.getByRole('complementary', { name: 'Team chat' });
     expect(main.closest('div.relative')).toHaveClass('w-full');
     expect(main.closest('div.relative')).toHaveClass('lg:flex-nowrap');
-    expect(main.parentElement).toHaveClass('xl:grid-cols-[minmax(0,1fr)_minmax(280px,304px)]');
     expect(main.parentElement).toHaveAttribute('data-layout', 'workspace-with-chat');
-    expect(main.parentElement).toContainElement(chat);
-    expect(chat.parentElement).toBe(main.parentElement);
+    expect(screen.queryByRole('complementary', { name: 'Team chat' })).not.toBeInTheDocument();
   });
 
   it('pauses chat and notification polling in hidden tabs and refreshes on return', async () => {
