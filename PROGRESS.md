@@ -2,7 +2,7 @@
 
 ## Current session — operational workflow UX and QA hardening
 
-- Live 1440×900 visual QA found “Candidates by Status” donut labels clipped beside the always-open Team Chat. Added `min-w-0` chart cards, responsive donut radii and non-overflowing numeric labels while retaining the accessible label/value summary. Focused Dashboard test, lint and production build pass; runtime change is pushed for connected promotion.
+- Live 1440×900 visual QA found “Candidates by Status” donut labels clipped beside the always-open Team Chat. Added `min-w-0` chart cards, responsive donut radii and non-overflowing numeric labels while retaining the accessible label/value summary. Focused Dashboard test, lint and production build pass; Vercel deployment `dpl_99SWR8W4r3cwWNwjBBNTZGy4hgr5` is Ready/Production Current, and the follow-up screenshot shows no clipped status-chart labels.
 - Synchronized the backend operator README with the executable migration inventory (`001`–`029`); no migration or production data was changed.
 - Added `npm run check:legacy-api` to the GitHub CI frontend job, closing the gap between local release-gate enforcement and push/PR verification.
 - Strengthened the route-authentication regression: business endpoints must now declare a real auth dependency (`require_hr`, `require_admin` or `current_claims`), not merely any `Depends(...)`; the multipart public career upload is explicitly allowlisted. Backend regression passes 346 tests.
