@@ -7,17 +7,17 @@ import { CareersPage } from './pages/CareersPage';
 import { LoginPage } from './pages/LoginPage';
 import { SetupRequired } from './pages/SetupRequired';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { RoleDashboardPage } from './pages/RoleDashboardPage';
+import { SettingsPage } from './pages/SettingsPage';
 
 const ClientsPage = lazy(() => import('./pages/ClientsPage').then(({ ClientsPage: page }) => ({ default: page })));
 const CandidatesPage = lazy(() => import('./pages/CandidatesPage').then(({ CandidatesPage: page }) => ({ default: page })));
 const AttendancePage = lazy(() => import('./pages/AttendancePage').then(({ AttendancePage: page }) => ({ default: page })));
 const ResumeDatabasePage = lazy(() => import('./pages/ResumeDatabasePage').then(({ ResumeDatabasePage: page }) => ({ default: page })));
 const CommandCentrePage = lazy(() => import('./pages/CommandCentrePage').then(({ CommandCentrePage: page }) => ({ default: page })));
-const RoleDashboardPage = lazy(() => import('./pages/RoleDashboardPage').then(({ RoleDashboardPage: page }) => ({ default: page })));
 const ReportsPage = lazy(() => import('./pages/ReportsPage').then(({ ReportsPage: page }) => ({ default: page })));
 const PlacementsPage = lazy(() => import('./pages/PlacementsPage').then(({ PlacementsPage: page }) => ({ default: page })));
 const RolesPage = lazy(() => import('./pages/RolesPage').then(({ RolesPage: page }) => ({ default: page })));
-const SettingsPage = lazy(() => import('./pages/SettingsPage').then(({ SettingsPage: page }) => ({ default: page })));
 const SubmissionsPage = lazy(() => import('./pages/SubmissionsPage').then(({ SubmissionsPage: page }) => ({ default: page })));
 const BriefcasePage = lazy(() => import('./pages/BriefcasePage').then(({ BriefcasePage: page }) => ({ default: page })));
 

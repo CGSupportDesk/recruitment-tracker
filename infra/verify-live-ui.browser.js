@@ -9,7 +9,8 @@ async page => {
   const consoleErrors = [];
   const pageErrors = [];
   const failedResponses = [];
-  page.on("console", message => { if (message.type() === "error") consoleErrors.push(message.text()); });
+  let currentRoute = "bootstrap";
+  page.on("console", message => { if (message.type() === "error") consoleErrors.push(`${currentRoute}: ${message.text()}`); });
   page.on("pageerror", error => pageErrors.push(String(error)));
   page.on("response", response => { if (response.status() >= 400) failedResponses.push(`${response.status()} ${response.url()}`); });
 
@@ -125,6 +126,11 @@ async page => {
       await page.waitForTimeout(1000);
       await main.waitFor({ state: "attached", timeout: 10000 }).catch(() => errors.push(`${label}: main landmark did not render`));
     }
+    // A main landmark belongs to the shell and can appear before a lazy route
+    // resolves. Wait for the route-level fallback to disappear so WebKit does
+    // not cancel a module import during the next navigation.
+    await page.getByText("Opening workspace...", { exact: true }).waitFor({ state: "detached", timeout: 10000 }).catch(() => undefined);
+    await page.waitForTimeout(200);
   }
 
   async function auditDestructiveDialogs(route) {
@@ -155,6 +161,7 @@ async page => {
   await auditKeyboardEntry();
   const routes = ["/command-centre", "/briefcase", "/candidates", "/resume-database", "/submissions", "/roles", "/clients", "/placements", "/attendance", "/reports", "/settings"];
   for (const route of routes) {
+    currentRoute = route;
     const response = await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });
     // Firefox and WebKit can finish the lazy route import after DOMContentLoaded;
     // allow the route to settle before the next navigation so the smoke does not
@@ -169,6 +176,7 @@ async page => {
   const destructiveDialogChecks = (await auditDestructiveDialogs("/clients")) + (await auditDestructiveDialogs("/roles")) + (await auditDestructiveDialogs("/settings"));
   await page.setViewportSize({ width: 390, height: 844 });
   for (const route of ["/attendance", "/resume-database", "/briefcase"]) {
+    currentRoute = `${route}:mobile`;
     await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });
     await page.waitForTimeout(1000);
     await waitForMain(route, `${route}: mobile main landmark`);
@@ -181,8 +189,12 @@ async page => {
   for (const width of responsiveWidths) {
     await page.setViewportSize({ width, height: width < 768 ? 844 : 900 });
     for (const route of responsiveRoutes) {
+      currentRoute = `${route}:${width}px`;
       await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });
-      await page.waitForTimeout(300);
+      // WebKit can take longer to resolve a lazy route chunk after a viewport
+      // change. Keep the route settled before measuring layout so navigation
+      // does not cancel an in-flight module import and create a false failure.
+      await page.waitForTimeout(1000);
       await waitForMain(route, `${route}: ${width}px responsive main landmark`);
       const metrics = await page.evaluate(() => {
         const width = document.documentElement.clientWidth;
