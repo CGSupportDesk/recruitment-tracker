@@ -70,7 +70,10 @@ if ($localHash -ne $remoteHash) {
         $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
         $runtimeChanges = @(
             git -C $repoRoot diff --name-only "$remoteRelease" HEAD -- 2>$null |
-                Where-Object { $_ -match '^(src/|public/|api/|index\.html$|package(-lock)?\.json$|vite\.config\.|vercel\.json$|tsconfig\.)' }
+                Where-Object {
+                    $_ -match '^(src/|public/|api/|index\.html$|package(-lock)?\.json$|vite\.config\.|vercel\.json$|tsconfig\.)' -and
+                    $_ -notmatch '(^|/)(__tests__/|.*\.test\.[^/]+$|.*\.spec\.[^/]+$)'
+                }
         )
         if ($LASTEXITCODE -ne 0 -or $runtimeChanges.Count -gt 0) {
             throw 'Live bundle content and commit-bound release marker do not match the current local production build, and frontend runtime files changed after the live release.'

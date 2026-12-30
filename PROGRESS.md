@@ -4,7 +4,7 @@
 
 - Added Microsoft Edge to the live browser matrix. The first Edge run exposed heading defects on Attendance, Reports and Settings that the earlier Chrome/Firefox/WebKit run did not surface.
 - Corrected the source hierarchy with a shared route-aware `h1` inside the main landmark; module titles remain `h2`, and focused page tests now pass 42/42 with lint and landmark checks passing. Source commit `19986d8` is pushed to `main`.
-- The controlled Vercel promotion of the source fix was rejected by the free-plan `api-deployments-free-per-day` limit (more than 100 deployments; retry in 24 hours). The live alias remains on `1f324b8`, so the Edge fix is not claimed live until bundle parity is re-established.
+- The Git-connected Vercel deployment subsequently promoted commit `19986d8` to `truhyre.theclosinggap.net`. Edge live QA now passes 11 internal routes, 3 mobile checks, 49 responsive checks, role guards, destructive dialogs and Careers with zero console/page errors. The bundle verifier was corrected to ignore test-only files after the live runtime release and now passes commit-bound parity.
 
 ## Current engineering update — Smart Resume cache consistency
 
