@@ -1,18 +1,18 @@
 # truhyre Deployment Guide
 
-## Latest source/live checkpoint — 31 December 2026
+## Latest source/live checkpoint — 13a4d5e
 
-- GitHub `main` is synchronized through `71bbefa`. The latest frontend runtime source is `54eb85c`, which adds accessible names to all four dashboard chart regions; local focused QA and the complete 19-check release gate pass with 284 frontend tests and 357 backend tests.
-- The read-only live-bundle verifier currently reports the Vercel alias is still source-bound to `7447d52`. The dashboard chart-region change is therefore source-verified but not claimed live. Do not force a direct production deployment while the documented free-tier deployment quota remains active; wait for the connected Vercel promotion and rerun `infra/verify-live-bundle.ps1`.
+- GitHub `main` is synchronized through `13a4d5e`. The latest source includes the Team Chat no-cover layout and the matching hosted-UI geometry verifier; the complete 19-check release gate passes with 284 frontend tests and 357 backend tests.
+- The source contract is: a fixed unread bubble, an in-flow opened panel, a reserved desktop side column, stacked mobile layout and zero main/panel intersection. The connected Vercel status currently reports `upgradeToPro=build-rate-limit`, so this source is not claimed live. Do not force a direct production deployment while the documented free-tier deployment quota remains active; rerun `infra/verify-live-bundle.ps1` only after the connected promotion is accepted.
 - The latest hosted continuity preflight passes locally with internal HTTP 200, Careers HTTP 200, Oracle health HTTP 200, 27 public roles, protected-route 401, retired-route 410 and both CORS origins. Oracle `/ready` remains capacity-gated only by the missing 50 GiB private resume volume.
 
-## Current publication note
+## Previous publication note
 
-- Repository `main` contains commit `7ebd882`, which keeps the fixed Team Chat popup viewport-bounded on compact screens. Local focused QA, lint and production build pass; GitHub Actions backend and frontend jobs also pass.
-- `https://truhyre.theclosinggap.net` is now serving the verified commit-bound runtime release `7ebd882`. `infra/verify-live-bundle.ps1` passes: the live release marker matches the source commit and the bundle content hash matches despite Vercel asset-name differences.
+- Repository `main` previously contained commit `7ebd882`, which kept the fixed Team Chat popup viewport-bounded on compact screens. That publication note is retained as historical evidence; the source contract has since changed to the no-cover in-flow panel.
+- `https://truhyre.theclosinggap.net` previously served the verified commit-bound runtime release `7ebd882`. The current source is not claimed live while the connected Vercel quota status remains unresolved.
 - Live bundle verification passed with matching local/live `truhyre-release` markers. Vercel’s build-environment asset naming differs, but the referenced bundle content hash matches and no runtime drift is present.
 - The authenticated hosted UI matrix passes across Chrome, Edge, Firefox and WebKit: 12 internal routes, 3 mobile routes, 49 responsive checks, 2 role checks, 3 destructive-dialog checks, Team Chat bubble/popup geometry and zero internal console/page errors.
-- Team Chat is live with a floating bubble, unread counts, persistent incoming-message alerts, direct open-chat actions and a fixed responsive popup that does not reserve page width.
+- The previously published Team Chat release had a floating bubble, unread counts, persistent incoming-message alerts, direct open-chat actions and a fixed responsive popup that did not reserve page width.
 - A direct CLI production-publish attempt was rejected by the Vercel Hobby daily deployment quota (`api-deployments-free-per-day`); Git-connected promotion subsequently served `7ebd882` without runtime drift.
 - `.vercelignore` now excludes local QA captures, audit archives and development credentials from direct Vercel upload contexts; it does not alter the Git-connected production source or runtime.
 - Oracle readiness is accepted only with the documented `resume_storage_capacity: unavailable` exception. No billing, DNS, production-data or infrastructure change was made.
