@@ -186,6 +186,7 @@ export function ReportsPage({ clients, roles, candidates }: ReportsPageProps) {
       </div>
       <div className="overflow-x-auto">
         <table className="responsive-table w-full min-w-[900px]">
+          <caption className="sr-only">Recruitment productivity report</caption>
           <thead className="table-head">
             <tr>
               {Object.keys(rows[0] ?? { Report: '' }).map((heading) => (

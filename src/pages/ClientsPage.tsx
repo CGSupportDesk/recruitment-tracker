@@ -97,6 +97,7 @@ export function ClientsPage({ clients, roles, candidates, clientStats, actions }
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[860px]">
+            <caption className="sr-only">Client recruitment overview</caption>
             <thead className="table-head">
               <tr>
                 {['Client', 'Onboarded', 'Active Roles', 'Total Roles', 'Candidates Shared', 'Status', ''].map((heading) => (

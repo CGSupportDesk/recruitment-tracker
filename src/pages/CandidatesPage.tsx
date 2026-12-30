@@ -305,6 +305,7 @@ export function CandidatesPage({
       )}
       <div className="overflow-x-auto">
         <table className="responsive-table w-full min-w-[1160px]">
+          <caption className="sr-only">Candidate application queue</caption>
           <thead className="table-head">
             <tr>
               {[

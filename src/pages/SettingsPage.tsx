@@ -352,6 +352,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
           )}
           <div className="mt-6 overflow-x-auto">
             <table className="w-full min-w-[860px] text-left text-sm">
+              <caption className="sr-only">Managed staff users</caption>
               <thead>
                 <tr className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-400">
                   <th scope="col" className="px-3 py-3">Full name</th>
@@ -610,6 +611,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                 Oldest candidates needing review
               </div>
               <table className="w-full min-w-[620px] text-left text-sm">
+                <caption className="sr-only">Candidate data retention review records</caption>
                 <thead className="table-head">
                   <tr>
                     <th scope="col" className="px-4 py-3">Candidate</th>

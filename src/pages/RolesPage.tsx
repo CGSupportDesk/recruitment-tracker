@@ -146,6 +146,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
         </div>
         <div className="overflow-x-auto">
           <table className="responsive-table w-full min-w-[1120px]">
+            <caption className="sr-only">Recruitment roles overview</caption>
             <thead className="table-head">
               <tr>
                 {['Client', 'Role', 'Received', 'Aging', 'Budget', 'Openings', 'Shared', 'Selected', 'Pending', 'Rejected', 'Status', ''].map(
