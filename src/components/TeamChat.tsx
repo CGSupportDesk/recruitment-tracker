@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { MessageSquare, Send } from 'lucide-react';
 import { fetchChat, markChatRead, sendChatMessage, type AuthProfile, type ChatMessage } from '../lib/apiClient';
 
@@ -27,7 +27,7 @@ export function TeamChat({ profile }: { profile: AuthProfile }) {
     }
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!stickToBottomRef.current || !logRef.current) return;
     logRef.current.scrollTop = logRef.current.scrollHeight;
   }, [messages]);
