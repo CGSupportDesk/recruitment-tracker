@@ -152,7 +152,7 @@ export function ReportsPage({ clients, roles, candidates }: ReportsPageProps) {
     <section className="glass-panel overflow-hidden">
       <div className="flex flex-col gap-4 border-b border-slate-100 p-5 xl:flex-row xl:items-center xl:justify-between">
         <div>
-          <h2 className="text-lg font-semibold">Reports</h2>
+          <h1 className="text-lg font-semibold">Reports</h1>
           <p className="mt-1 text-sm text-slate-500">Filter operational reports and export CSV files.</p>
           {productivityError && <p className="mt-2 text-sm text-brand-700">{productivityError}</p>}
         </div>

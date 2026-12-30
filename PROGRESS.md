@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-30 — Reports heading defect fixed
+
+- Live Chrome QA found `/reports` had no visible `h1` despite the shared shell heading; changed the page title to a real visible `h1` and added regression coverage.
+- Focused Reports/AppShell tests passed 15/15, the full release gate passed all 16 checks, and no console, page or network errors were reported in the discovery run.
+
 ## 2026-12-30 — CORS verifier reliability fix
 
 - Corrected `infra/verify-oracle-range-cors.ps1` to use `System.Net.Http.HttpClient`; the previous Windows PowerShell request path could hide a valid HTTP 200 status.

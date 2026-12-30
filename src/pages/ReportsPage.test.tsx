@@ -12,7 +12,7 @@ describe('ReportsPage controls', () => {
   it('exposes names for report filters, dates, and export', () => {
     render(<ReportsPage clients={[]} roles={[]} candidates={[]} />);
 
-    expect(screen.getByRole('heading', { level: 2, name: 'Reports' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Reports' })).toBeInTheDocument();
     expect(screen.getByLabelText('Report type')).toBeInTheDocument();
     expect(screen.getByLabelText('Filter report by client')).toBeInTheDocument();
     expect(screen.getByLabelText('Filter report by status')).toBeInTheDocument();
