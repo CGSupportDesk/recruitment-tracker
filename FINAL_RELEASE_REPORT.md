@@ -9,4 +9,5 @@ This is an interim engineering release report, not a production approval. The ap
 - Latest optimization verification: the Admin-only Settings route is lazy-loaded and the initial bundle is 84,179 bytes against the 102,400-byte budget; full frontend regression now passes 267 tests.
 - Hosted UI: the fresh authenticated Chrome run passed 11 internal routes, 3 mobile checks, 49 responsive checks, 2 role guards, 3 destructive-dialog checks and Careers loading with zero console/page errors.
 - Fresh public Careers continuity recheck rendered 27 roles, location filtering, role-detail expansion and the application form; no application was submitted. Oracle health/readiness returned configured Oracle, `ready`, database `ok` and resume storage `ok`.
+- Read-only mobile Careers emulation also loaded the same 27-role experience with search, location filtering, role details and application controls present; no form submission occurred.
 - This evidence supports a verified engineering release, not approval to waive the active operational blockers.

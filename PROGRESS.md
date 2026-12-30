@@ -2,6 +2,7 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+- Read-only mobile Careers recheck passed using Playwright mobile emulation: the page loaded after the edge challenge, retained 27 roles, search and location controls, role-detail expansion and the full application form. No candidate data was entered or submitted.
 - Fresh read-only hosted continuity recheck passed: Oracle `/api/health` reports provider `oracle`, configured `true`; `/ready` reports `ready` with database and resume storage checks `ok`. Careers loads 27 open roles, role-location filtering, accessible role-detail expansion and the application form; no application was submitted.
 - Extended the container-aware responsive table system to Admin presence, Settings user management and the retention-review table, adding labelled cells so these fixed-width sections remain usable beside the always-open Team Chat. Focused AdminPresence/Settings QA passed 19/19; the full 16-check release gate passed again with 267 frontend tests and 345 backend tests. Source is ready for the next connected Vercel promotion.
 - The connected Vercel deployment recovered and promoted the responsive workspace release: deployment `dpl_38a2muCwjaYwPspTuXM2wBvspH5Z` is Ready/Production Current and aliases `truhyre.theclosinggap.net`. The promoted source includes the wider desktop shell and labelled-card fallbacks for narrow Candidates, Roles, Reports and Clients tables; no billing change was made.
