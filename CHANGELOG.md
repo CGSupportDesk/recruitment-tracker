@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Removed the unused `@neondatabase/serverless` browser dependency and lockfile entry now that hosted frontend reads and mutations use the Oracle API. Frontend regression (270 tests), lint and production build pass; production dependency audit reports no vulnerabilities.
+
 - Frontend startup now uses Oracle `/health` liveness instead of the strict `/ready` deployment gate, preventing capacity-only 503s from creating noisy browser errors while preserving readiness enforcement in release/continuity checks. Source `d700e8a` passed the complete 18-check gate (270 frontend, 352 backend); Vercel promotion is pending the free-plan daily deployment quota reset.
 
 - Repaired the live UI verifier to preserve authenticated SPA sessions across internal route checks instead of using full-page navigation that discarded `sessionStorage`. The fresh Chrome gate passed 12 internal routes, 3 mobile checks, 49 responsive checks, 2 role guards, 3 destructive-dialog checks, Careers loading and zero console/page errors; the known resume-capacity readiness gate is reported explicitly.

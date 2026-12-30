@@ -2,6 +2,11 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+### 2026-12-31 — remove unused legacy browser dependency
+
+- Removed the unused `@neondatabase/serverless` package from the frontend manifest and lockfile. Oracle remains the hosted browser data plane; legacy Neon compatibility is isolated to migration/continuity tooling and is no longer shipped in the browser dependency graph.
+- Frontend regression (270 tests), ESLint and production build passed after the cleanup; `npm audit --omit=dev` reports zero production dependency vulnerabilities.
+
 ### 2026-12-31 — frontend liveness bootstrap fix
 
 - Changed the Oracle-hosted frontend startup probe from the strict `/ready` deployment gate to `/health` liveness. The UI no longer emits repeated capacity-only 503s or presents a generic unavailable state when database/API health is good; `/ready` remains enforced by deployment and hosted-continuity gates.
