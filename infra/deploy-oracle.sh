@@ -14,6 +14,7 @@ BRANCH="${TRUHYRE_BRANCH:-main}"
 COMPOSE_FILE="$REPO_DIR/backend/docker-compose.yml"
 RESUME_STORAGE_HOST_PATH="${RESUME_STORAGE_HOST_PATH:-/var/lib/truhyre/resumes}"
 DEPLOY_MODE="${ORACLE_DEPLOY_MODE:-auto}"
+ORACLE_CORS_ORIGIN="${TRUHYRE_CORS_ORIGIN:-https://truhyre.theclosinggap.net}"
 
 if [[ ! -d "$REPO_DIR/.git" || ! -f "$COMPOSE_FILE" || ! -f "$REPO_DIR/backend/.env" ]]; then
   echo 'Refusing deployment: repository, backend compose file or backend/.env is missing.' >&2
@@ -61,10 +62,28 @@ fi
 
 for attempt in $(seq 1 30); do
   if curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8000/ready >/dev/null; then
-    echo "Oracle API deployment completed and local readiness is healthy (attempt ${attempt})."
-    exit 0
+    break
   fi
   sleep 1
 done
-echo 'Oracle API deployment failed: local readiness did not become healthy within 30 seconds.' >&2
-exit 1
+
+if ! curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8000/ready >/dev/null; then
+  echo 'Oracle API deployment failed: local readiness did not become healthy within 30 seconds.' >&2
+  exit 1
+fi
+
+cors_headers="$(curl --silent --show-error --max-time 10 -D - -o /dev/null -X OPTIONS \
+  -H "Origin: ${ORACLE_CORS_ORIGIN}" \
+  -H 'Access-Control-Request-Method: GET' \
+  -H 'Access-Control-Request-Headers: Authorization,Content-Type,Range' \
+  http://127.0.0.1:8000/api/v1/presence)"
+if ! grep -Eq '^HTTP/[0-9.]+ 200' <<<"${cors_headers}" \
+  || ! grep -Eiq "^access-control-allow-origin:[[:space:]]*${ORACLE_CORS_ORIGIN//./\\.}[[:space:]]*$" <<<"${cors_headers}" \
+  || ! grep -Eiq '^access-control-allow-headers:' <<<"${cors_headers}" \
+  || ! grep -Eiq '(^|[,:])[[:space:]]*Range([,:]|[[:space:]]|$)' <<<"$(grep -i '^access-control-allow-headers:' <<<"${cors_headers}")"; then
+  echo 'Oracle API deployment failed: local range-CORS preflight did not allow the configured origin and Range header.' >&2
+  exit 1
+fi
+
+echo "Oracle API deployment completed with healthy readiness and range-CORS preflight (attempt ${attempt})."
+exit 0

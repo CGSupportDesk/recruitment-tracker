@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Hardened `infra/deploy-oracle.sh` to require a successful local readiness check and a configured-origin `Range` CORS preflight before declaring the API rollout healthy.
 - Remote verification for `db029e4` passed both GitHub workflows: `truhyre-ci` and `truhyre-hosted-smoke` completed successfully.
 - Added an explicit `tsconfig.api.json` type-check to the release gate and CI so legacy Vercel handler imports and fail-closed compatibility code are validated in clean installs.
 - Hardened Oracle CORS for authenticated PDF.js range previews by allowing `Range` requests and exposing `Accept-Ranges`, `Content-Range` and `Content-Length`; preflight and ranged-response regressions pass.
