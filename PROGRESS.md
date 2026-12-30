@@ -2,6 +2,7 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+- Promoted the shared workspace margin correction to Vercel production deployment `dpl_3WJRrfYbCvbk3cLhahDF3akpKVWb`, aliased to `truhyre.theclosinggap.net`. The shell now uses the available viewport more fully (`max-w-[2200px]`, reduced outer padding and a 304px chat dock); the live bundle verifier passed against commit `45f15b0`, and read-only browser QA confirmed the narrow Candidates route uses readable labelled cards without clipped right-side fields.
 - Added `infra/benchmark-bulk-upload.py`, a staging-only synthetic multipart load harness for bulk resume intake. It requires explicit staging acknowledgement, rejects live Oracle/Vercel domains, uses environment-only credentials and reports request/file throughput plus latency percentiles. Python compilation and the live-host refusal passed; no candidate data was created.
 - Verified the legacy continuity-presence heartbeat already uses the intended 0–60 second elapsed-time clamp, and added a release-gate invariant so a future regression cannot turn the compatibility path into a zero-minute tracker. Full release gate passes 18 checks with 269 frontend tests and 348 backend tests; no runtime source change was needed for this item.
 - Added Admin presence UI coverage proving an automatically idle user displays Away while the Admin override remains Available. Presence component QA passes 5/5; the complete frontend suite now passes 270 tests across 35 files, with lint and production build passing.
