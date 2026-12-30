@@ -11,14 +11,15 @@ export function CommandCentrePage() {
   const [error, setError] = useState<string | null>(null);
   const [actionMessage, setActionMessage] = useState<string | null>(null);
   const [busyTaskId, setBusyTaskId] = useState<string | null>(null);
-  useEffect(() => { void fetchCommandCentre().then(setCentre).catch((reason) => setError(reason instanceof Error ? reason.message : 'Unable to load command centre.')); }, []);
+  const [retryNonce, setRetryNonce] = useState(0);
+  useEffect(() => { setCentre(null); setError(null); void fetchCommandCentre().then(setCentre).catch((reason) => setError(reason instanceof Error ? reason.message : 'Unable to load command centre.')); }, [retryNonce]);
   async function completeTask(taskId: string) {
     setBusyTaskId(taskId); setError(null); setActionMessage(null);
     try { await updateOracleTask(taskId, { status: 'Completed' }); setCentre((current) => current ? { ...current, tasks: current.tasks.filter((task) => task.id !== taskId), performance: { ...current.performance, open_tasks: Math.max(0, current.performance.open_tasks - 1), completed_tasks_today: current.performance.completed_tasks_today + 1 } } : current); setActionMessage('Task marked complete.'); }
     catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to complete this task.'); }
     finally { setBusyTaskId(null); }
   }
-  if (error) return <div className="glass-panel p-8 text-center text-sm text-brand-700" role="alert">{error}</div>;
+  if (error) return <div className="glass-panel p-8 text-center text-sm text-brand-700" role="alert"><p>{error}</p><button type="button" className="btn-secondary mt-4" onClick={() => setRetryNonce((current) => current + 1)}>Retry loading command centre</button></div>;
   if (!centre) return <div className="glass-panel p-8 text-center text-sm text-slate-500">Loading today’s command centre...</div>;
   const cards = [['Open tasks', centre.performance.open_tasks, ClipboardList], ['Overdue', centre.performance.overdue_tasks, CalendarClock], ['Assigned candidates', centre.performance.assigned_candidates, Users], ['Completed today', centre.performance.completed_tasks_today, CheckCircle2]] as const;
   return <div className="grid gap-6">

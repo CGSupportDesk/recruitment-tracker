@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added in-panel retry recovery for Command Centre and role-specific dashboard load failures, with regression coverage for HR Executive and HR Lead recovery paths.
 - Added an in-panel Retry action for notification-service failures, with recovery coverage that restores reminders without affecting Team Chat.
 - Added an in-panel Retry action for Team Chat load failures, while preserving unsent drafts for send failures.
 - Added confirmation feedback when an Admin changes a team member's availability override, with regression coverage for the refreshed presence table.

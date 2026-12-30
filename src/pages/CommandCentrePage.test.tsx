@@ -56,4 +56,15 @@ describe('CommandCentrePage', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Command centre unavailable');
   });
+
+  it('retries the command centre without leaving the page', async () => {
+    api.fetchCommandCentre
+      .mockRejectedValueOnce(new Error('Temporary command centre failure'))
+      .mockResolvedValueOnce(centre);
+    render(<CommandCentrePage />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Retry loading command centre' }));
+    expect(await screen.findByText('Daily HR Command Centre')).toBeInTheDocument();
+    expect(api.fetchCommandCentre).toHaveBeenCalledTimes(2);
+  });
 });

@@ -75,7 +75,10 @@ function ExecutiveDashboard({ profile, roles, candidates }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [actionMessage, setActionMessage] = useState<string | null>(null);
   const [busyTaskId, setBusyTaskId] = useState<string | null>(null);
+  const [retryNonce, setRetryNonce] = useState(0);
   useEffect(() => {
+    setCentre(null);
+    setError(null);
     void fetchCommandCentre()
       .then(setCentre)
       .catch((reason) =>
@@ -85,7 +88,7 @@ function ExecutiveDashboard({ profile, roles, candidates }: Props) {
             : "Unable to load your daily command centre.",
         ),
       );
-  }, []);
+  }, [retryNonce]);
   async function completeTask(taskId: string) {
     setBusyTaskId(taskId);
     setError(null);
@@ -120,7 +123,8 @@ function ExecutiveDashboard({ profile, roles, candidates }: Props) {
   if (error)
     return (
       <div className="glass-panel p-8 text-center text-sm text-brand-700" role="alert">
-        {error}
+        <p>{error}</p>
+        <button type="button" className="btn-secondary mt-4" onClick={() => setRetryNonce((current) => current + 1)}>Retry loading your command centre</button>
       </div>
     );
   if (!centre)
@@ -303,7 +307,10 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
   const [newTaskDue, setNewTaskDue] = useState("");
   const [creatingTask, setCreatingTask] = useState(false);
   const [actionMessage, setActionMessage] = useState<string | null>(null);
+  const [retryNonce, setRetryNonce] = useState(0);
   useEffect(() => {
+    setLoading(true);
+    setError(null);
     const date = new Date().toISOString().slice(0, 10);
     void Promise.allSettled([
       fetchTeam(),
@@ -338,7 +345,7 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
         if (failures.length) setError(failures.join(" "));
       })
       .finally(() => setLoading(false));
-  }, []);
+  }, [retryNonce]);
   async function reassignTask(taskId: string, assigneeId: string) {
     setBusyTaskId(taskId);
     setError(null);
@@ -432,7 +439,8 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
   if (error && !team.length && !teamTasks.length)
     return (
       <div className="glass-panel p-8 text-center text-sm text-brand-700" role="alert">
-        {error}
+        <p>{error}</p>
+        <button type="button" className="btn-secondary mt-4" onClick={() => setRetryNonce((current) => current + 1)}>Retry loading team command centre</button>
       </div>
     );
   return (

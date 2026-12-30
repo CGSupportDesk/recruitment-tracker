@@ -44,6 +44,46 @@ describe('RoleDashboardPage', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Command centre unavailable');
   });
 
+  it('retries the HR Executive command centre in place', async () => {
+    api.fetchCommandCentre
+      .mockRejectedValueOnce(new Error('Temporary command centre failure'))
+      .mockResolvedValueOnce({
+        date: '2026-10-11',
+        tasks: [],
+        overdue_tasks: [],
+        scheduled_interviews: [],
+        pending_calls: [],
+        performance: { open_tasks: 0, overdue_tasks: 0, assigned_candidates: 0, completed_tasks_today: 0, submissions_today: 0 },
+        scope: 'personal',
+      });
+
+    render(<RoleDashboardPage {...baseProps} profile={{ id: 'exec-1', username: 'exec', full_name: 'Executive', role: 'hr_executive' }} />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Retry loading your command centre' }));
+    expect(await screen.findByText('Good morning, Executive')).toBeInTheDocument();
+    expect(api.fetchCommandCentre).toHaveBeenCalledTimes(2);
+  });
+
+  it('retries the HR Lead team command centre in place', async () => {
+    api.fetchTeam
+      .mockRejectedValueOnce(new Error('Team API unavailable'))
+      .mockResolvedValueOnce({ users: [] });
+    api.fetchAttendance
+      .mockRejectedValueOnce(new Error('Attendance API unavailable'))
+      .mockResolvedValueOnce({ attendance: [] });
+    api.fetchTeamCommandCentre
+      .mockRejectedValueOnce(new Error('Task API unavailable'))
+      .mockResolvedValueOnce({ tasks: [], workload: [], scope: 'team' });
+
+    render(<RoleDashboardPage {...baseProps} profile={{ id: 'lead-1', username: 'lead', full_name: 'Lead', role: 'hr_lead' }} />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Retry loading team command centre' }));
+    expect(await screen.findByText('Lead today’s recruitment operation')).toBeInTheDocument();
+    expect(api.fetchTeam).toHaveBeenCalledTimes(2);
+    expect(api.fetchAttendance).toHaveBeenCalledTimes(2);
+    expect(api.fetchTeamCommandCentre).toHaveBeenCalledTimes(2);
+  });
+
   it('lets an HR Executive complete a command-centre task', async () => {
     api.fetchCommandCentre.mockResolvedValue({
       date: '2026-10-11',
