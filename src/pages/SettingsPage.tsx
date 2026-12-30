@@ -598,7 +598,10 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
               <p className="mt-2 text-xs text-slate-500">
                 {formatStorageBytes(retentionAudit.storage_free_bytes)} free of {formatStorageBytes(retentionAudit.storage_total_bytes)}
               </p>
-              {retentionAudit.storage_total_bytes !== null && retentionAudit.storage_total_bytes !== undefined && retentionAudit.storage_total_bytes < plannedResumeVolumeBytes && (
+              <p className="mt-2 text-xs text-slate-500">
+                Capacity target: {formatStorageBytes(retentionAudit.storage_capacity_required_bytes ?? plannedResumeVolumeBytes)} · {retentionAudit.storage_capacity_compliant === false || (retentionAudit.storage_capacity_compliant === undefined && retentionAudit.storage_total_bytes !== null && retentionAudit.storage_total_bytes !== undefined && retentionAudit.storage_total_bytes < plannedResumeVolumeBytes) ? 'Not met' : 'Met'}
+              </p>
+              {(retentionAudit.storage_capacity_compliant === false || (retentionAudit.storage_capacity_compliant === undefined && retentionAudit.storage_total_bytes !== null && retentionAudit.storage_total_bytes !== undefined && retentionAudit.storage_total_bytes < plannedResumeVolumeBytes)) && (
                 <p role="alert" className="mt-2 rounded-lg bg-brand-50 px-2.5 py-2 text-xs font-medium leading-5 text-brand-800">
                   Below the planned 50 GB resume-volume minimum. Provision the approved private volume before expanding the library.
                 </p>

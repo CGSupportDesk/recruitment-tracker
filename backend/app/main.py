@@ -88,6 +88,7 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title='truhyre Oracle API', version='1.0.0', lifespan=lifespan)
 logger = logging.getLogger(__name__)
 settings = get_settings()
+planned_resume_volume_bytes = 50 * 1024 * 1024 * 1024
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True, allow_methods=['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'], allow_headers=['Authorization', 'Content-Type'])
 app.add_middleware(JsonCompressionMiddleware, minimum_size=1024, compresslevel=5)
 bearer = HTTPBearer(auto_error=False)
@@ -581,6 +582,8 @@ async def retention_audit(_: dict = Depends(require_admin), db: AsyncSession = D
         'resume_bytes': resume_bytes,
         'storage_total_bytes': storage_total_bytes,
         'storage_free_bytes': storage_free_bytes,
+        'storage_capacity_required_bytes': settings.min_resume_total_bytes or planned_resume_volume_bytes,
+        'storage_capacity_compliant': storage_total_bytes is not None and storage_total_bytes >= (settings.min_resume_total_bytes or planned_resume_volume_bytes),
         'action': 'review_only',
         'deletion_enabled': False,
     }

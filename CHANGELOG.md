@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Wired the Admin Settings resume-storage card to the server-provided capacity target and compliance result, with a compatibility fallback for older API responses; focused Settings/retention tests and the full release gate pass.
 - Added explicit Smart Resume search-cache invalidation after API-side candidate changes and asynchronous worker extraction, with a shared cache service and regression coverage; backend regression now passes 330 tests.
 - Added a separate `/ready` resume-storage-capacity check and `MIN_RESUME_TOTAL_BYTES` configuration so the 50 GiB requirement can be enforced after an approved volume is mounted without confusing total capacity with free-space headroom.
 - Hardened live-bundle verification to distinguish documentation/test-only history from frontend runtime changes; the current custom-domain verifier now passes while still rejecting unpromoted runtime changes.

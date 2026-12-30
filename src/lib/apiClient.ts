@@ -196,6 +196,8 @@ export interface RetentionAudit {
   resume_bytes: number;
   storage_total_bytes?: number | null;
   storage_free_bytes?: number | null;
+  storage_capacity_required_bytes?: number | null;
+  storage_capacity_compliant?: boolean | null;
   action: 'review_only';
   deletion_enabled: false;
 }

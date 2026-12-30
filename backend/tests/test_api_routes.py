@@ -1430,6 +1430,8 @@ def test_admin_retention_audit_reports_stale_candidates_and_storage(monkeypatch)
     assert response.json()['resume_bytes'] == 5 * 1024 * 1024
     assert response.json()['storage_total_bytes'] == 100 * 1024 * 1024
     assert response.json()['storage_free_bytes'] == 60 * 1024 * 1024
+    assert response.json()['storage_capacity_required_bytes'] == 50 * 1024 * 1024 * 1024
+    assert response.json()['storage_capacity_compliant'] is False
     assert response.json()['deletion_enabled'] is False
 
 
