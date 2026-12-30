@@ -8,4 +8,5 @@ This is an interim engineering release report, not a production approval. The ap
 - Release gate: all 16 automated checks passed, including frontend and legacy-API TypeScript checks, build, lint, brand consistency, landmarks, tracked-secret scan, bundle budget, Python compilation and backup/restore safety.
 - Latest optimization verification: the Admin-only Settings route is lazy-loaded and the initial bundle is 84,179 bytes against the 102,400-byte budget; full frontend regression now passes 267 tests.
 - Hosted UI: the fresh authenticated Chrome run passed 11 internal routes, 3 mobile checks, 49 responsive checks, 2 role guards, 3 destructive-dialog checks and Careers loading with zero console/page errors.
+- Fresh public Careers continuity recheck rendered 27 roles, location filtering, role-detail expansion and the application form; no application was submitted. Oracle health/readiness returned configured Oracle, `ready`, database `ok` and resume storage `ok`.
 - This evidence supports a verified engineering release, not approval to waive the active operational blockers.
