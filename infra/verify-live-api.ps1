@@ -33,7 +33,7 @@ $health = Get-ApiJson '/api/health'
 if ($health.provider -ne 'oracle' -or $health.configured -ne $true) { throw 'Oracle health contract failed.' }
 $ready = Get-ApiJson '/ready'
 if ($ready.status -ne 'ready') { throw 'Readiness contract failed.' }
-foreach ($check in @('database', 'migrations', 'redis', 'resume_storage')) {
+foreach ($check in @('database', 'migrations', 'redis', 'resume_storage', 'resume_storage_capacity')) {
     if ($ready.checks.$check -ne 'ok') { throw "Readiness check '$check' is not ok." }
 }
 

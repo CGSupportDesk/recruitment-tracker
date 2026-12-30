@@ -123,7 +123,7 @@ It refuses dirty checkouts and missing production configuration, fast-forwards f
 
 ## Release verification automation
 
-Every push to `main` runs both `truhyre-ci` and `truhyre-hosted-smoke`. The hosted smoke workflow verifies the internal Vercel shell, Hostinger careers shell, Oracle `/health` and `/ready`, public career-role availability, retired legacy Vercel API boundaries, protected-route authentication and both approved CORS origins. A six-hour scheduled smoke run remains enabled, and the workflow can also be started manually with the Oracle check selected.
+Every push to `main` runs both `truhyre-ci` and `truhyre-hosted-smoke`. The hosted smoke workflow verifies the internal Vercel shell, Hostinger careers shell, Oracle `/health` and `/ready` including both resume-storage gates, public career-role availability, retired legacy Vercel API boundaries, protected-route authentication and both approved CORS origins. A six-hour scheduled smoke run remains enabled, and the workflow can also be started manually with the Oracle check selected.
 
 The Compose stack uses `unless-stopped` restart policies, waits for PostgreSQL and Redis health before starting the API/worker, and health-checks `/ready` before starting Caddy. The reverse proxy therefore does not become the ready signal while PostgreSQL, Redis or the migration ledger is unavailable. `/ready` bounds each dependency probe with `READINESS_TIMEOUT_SECONDS` (5 seconds by default), so an unavailable dependency produces a prompt 503 instead of hanging. `/health` remains a lightweight process liveness check; authenticated workflow checks remain part of the release sequence.
 
