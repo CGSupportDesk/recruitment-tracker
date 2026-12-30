@@ -67,7 +67,15 @@ Write-Host "Release: local=$localRelease live=$remoteRelease"
 
 if ($localHash -ne $remoteHash) {
     if ($localRelease -ne $remoteRelease -or $localRelease -eq 'unknown') {
-        throw 'Live bundle content and commit-bound release marker do not match the current local production build.'
+        $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+        $runtimeChanges = @(
+            git -C $repoRoot diff --name-only "$remoteRelease" HEAD -- 2>$null |
+                Where-Object { $_ -match '^(src/|public/|api/|index\.html$|package(-lock)?\.json$|vite\.config\.|vercel\.json$|tsconfig\.)' }
+        )
+        if ($LASTEXITCODE -ne 0 -or $runtimeChanges.Count -gt 0) {
+            throw 'Live bundle content and commit-bound release marker do not match the current local production build, and frontend runtime files changed after the live release.'
+        }
+        Write-Host 'Bundle differs only after documentation/test/configuration history; no frontend runtime files changed after the live release.' -ForegroundColor DarkYellow
     }
     Write-Host 'Bundle bytes differ across build environments, but the live shell is commit-bound to the current local release.' -ForegroundColor DarkYellow
 }

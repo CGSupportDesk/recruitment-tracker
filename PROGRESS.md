@@ -9,6 +9,11 @@
 - The live Vercel bundle is the runtime release from `3727f5c` and contains the new `upload-multipart` client marker; the compatibility fallback keeps older Oracle API deployments functional. The newer commits after that release are tests/docs only, while the Oracle multipart backend route still awaits rollout verification.
 - Hosted continuity recheck passed: internal and Careers shells returned 200, Oracle protected candidate search returned 401, and retired internal compatibility endpoints returned 410.
 
+## 2026-12-30 — Live-bundle verifier hardening
+
+- Updated `infra/verify-live-bundle.ps1` to distinguish frontend-runtime changes from documentation/test-only commits. It now accepts a byte/marker difference when no frontend runtime files changed after the live release, while still failing when runtime files changed.
+- Re-ran the verifier against the current custom domain: it passed and confirmed the live runtime release contains the multipart upload client marker; the Oracle multipart backend route remains separately pending rollout verification.
+
 ## 2026-12-30 — Storage safety and artifact-gate recheck
 
 - Re-ran the private resume storage safety tests: 4/4 passed, including oversized-upload cleanup, interrupted-stream cleanup, low-free-space refusal and path traversal protection.

@@ -4,6 +4,8 @@ Latest frontend regression: **35 test files, 239 tests passed** after adding rou
 
 The public career intake now has a multipart upload contract (`/api/careers/upload-multipart`) with a compatibility fallback to the existing data-URL contract only when the new route is not deployed. Focused QA passed 164 backend route tests and 46 frontend/API-career tests; the complete release gate remains the required follow-up before production promotion.
 
+Hardened `infra/verify-live-bundle.ps1` so documentation/test-only commits do not create a false runtime-parity failure. The verifier still fails when frontend runtime files changed after the live release; the current custom-domain recheck passed with the multipart client marker present.
+
 The follow-up storage safety recheck passed **4/4** backend storage tests. It covered partial-file cleanup after oversized and interrupted uploads, refusal below the configured free-space threshold, and rejection of storage paths outside the private resume root. The documentation artifact gate also passed with 35 files, 59 test cases and 12 traceability rows.
 
 The QA case repository now contains 59 rows with the full execution schema, and `npm run check:docs` validates both the required header set and the column count for every row. A hosted read-only Playwright route audit at 390×844 covered all 12 authenticated routes with one named main landmark, no unnamed controls, no page-level overflow and no console errors. The 2027 attendance selector rendered January holiday labels for New Year Day and Republic Day.
