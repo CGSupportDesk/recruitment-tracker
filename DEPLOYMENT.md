@@ -6,6 +6,8 @@ The GitHub source of truth is `CGSupportDesk/recruitment-tracker`. The authorita
 
 The current frontend production deployment is `dpl_38a2muCwjaYwPspTuXM2wBvspH5Z`, Ready and aliased to the custom domain. Its source branch includes the tested responsive-layout changes through `8009c17` and the desktop shell width correction from `8405b06`. Prior production verification passed in Chrome with 11 internal routes, 3 mobile routes, 49 responsive checks, 2 role guards, destructive-dialog checks, Careers loading and zero console/page errors. The runtime includes the flex-filled always-open Team Chat log, near-bottom-aware refresh, stale-refresh protection, layout-effect scroll anchoring, refined data-row focus state, Attendance selection/focus refinement, the reserved non-overlapping Team Chat grid column and labelled-card fallbacks for narrow Clients, Candidates, Roles and Reports tables.
 
+The latest source commit `cfbc523` additionally labels the Clients and Roles action columns as `Actions` for accessible table navigation. Local focused QA and the full release gate pass, but the one bounded manual promotion attempt was rejected before build by the Vercel free-plan daily deployment limit. This source-only change is not claimed live until the connected deployment promotes it.
+
 The hosted frontend deployment is `dpl_38a2muCwjaYwPspTuXM2wBvspH5Z`; Vercel inspection confirms it is Ready with the custom domain alias. The Oracle API/worker remains on the separately verified guarded release `7b028a1`.
 
 The candidate-table margin correction, Roles/Reports/Clients responsive fallback and desktop shell-width correction are now included in the current Ready production deployment. The earlier quota rejection is historical; no billing change was made.
