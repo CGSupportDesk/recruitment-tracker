@@ -4,8 +4,9 @@
 
 ### Current repository recheck
 
-- Source commit `6fc209a` is pushed to `main` and records the `1178e75` Team Chat polling-stability patch. The incoming-message handler is memoized to prevent alert renders from restarting polling; focused TeamChat/AppShell QA passes 27/27, the full frontend suite passes 274 tests across 35 files, lint/build and project-artifact checks pass. Read-only Vercel inspection shows the current Ready/Production deployment remains source-bound to `25bac7d`; the newer source is not claimed live.
+- Source commit `55c9fac` is pushed to `main` and includes the `1178e75` Team Chat polling-stability patch plus the corrected live UI verifier. Vercel deployment `dpl_J5gsycmsGgXWdCsMYDaYzmzwyDm7` is Ready/Production Current and aliased to `truhyre.theclosinggap.net`; live bundle verification passes with no runtime drift. Focused TeamChat/AppShell QA passes 27/27, the full frontend suite passes 274 tests across 35 files, lint/build and project-artifact checks pass.
 - Corrected a false-positive hosted UI assertion that treated intentional DOM sibling placement of the fixed Team Chat popup as a page-layout failure. The corrected live matrix now passes 12 Admin routes, 3 mobile routes, 49 responsive checks, 2 role guards, 3 destructive-dialog checks, storage-capacity handling and Careers loading with zero internal console/page errors; expected Oracle capacity 503 and Careers protection 403 responses are filtered explicitly.
+- Fresh live Oracle verification passes 35/35 API contract checks and 57/57 role-isolation assertions across Admin, HR Lead and HR Executive; readiness remains capacity-gated only by the documented private resume-volume requirement.
 
 ### Latest — existing resume profiles can be reused for roles
 
