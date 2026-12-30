@@ -28,3 +28,7 @@ The read-only authenticated benchmark was rerun after the guarded Oracle rollout
 ## 2026-12-30 — Fresh public search benchmark
 
 The current read-only authenticated benchmark returned 20/20 HTTP 200 for ranked `engineer` search at concurrency 4, with minimum 223.5ms, median 244.2ms, p95 6,379.0ms and maximum 6,380.6ms. The paired default no-query burst returned 20/20 HTTP 200 with minimum 205.6ms, median 223.3ms, p95 259.4ms and maximum 261.6ms. The single ranked outlier preserves the documented cold/concurrent variance; no query, schema, capacity or production data change was made.
+
+## 2026-12-30 — Server-Timing layer isolation
+
+A follow-up concurrency-4 ranked burst returned 20/20 HTTP 200 with wall times from 212.8ms to 331.9ms, while the API `Server-Timing` application durations ranged from 3.6ms to 51.3ms. This isolates the observed latency variance primarily to the public connection/edge path rather than PostgreSQL or API execution in this sample. No production setting or data was changed.

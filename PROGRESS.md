@@ -3856,3 +3856,8 @@ Last verified in this session:
 - Read-only ranked `engineer` search returned 20/20 HTTP 200 at concurrency 4 with 244.2ms median and 6,379.0ms p95 because of one cold/concurrent outlier.
 - The paired default no-query search returned 20/20 HTTP 200 with 223.3ms median and 259.4ms p95.
 - Search correctness and normal warm/default latency remain healthy; the cold-start variance remains open under B-010. No production data, schema, pool or capacity setting was changed.
+
+## 2026-12-30 — search latency layer isolation
+
+- A follow-up ranked burst returned 20/20 HTTP 200 with end-to-end wall times of 212.8–331.9ms while the API `Server-Timing` values were 3.6–51.3ms.
+- The evidence localizes the current variance to the public connection/edge path rather than database execution or the API handler for this sample; no unsafe VM tuning was attempted.
