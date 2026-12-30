@@ -15,6 +15,7 @@
 - Added a negative private-resume authorization regression: an HR Executive cannot preview an unassigned candidate's file, while assigned preview behavior remains covered. Full backend regression now passes 356 tests; only the existing pytest-asyncio deprecation warning remains.
 - Hosted smoke for `7fe5af0` had one transient careers-shell timeout after its retry budget, while Oracle/API checks passed. Three immediate direct careers requests returned HTTP 200, and the read-only hosted-continuity rerun passed; no application or hosting configuration was changed.
 - Hardened `infra/verify-hosted-continuity.ps1` to force IPv4 for its read-only HTTP/CORS probes. GitHub's Windows runner was selecting an unreachable Careers IPv6 record while IPv4 was healthy; the full local Oracle/CORS continuity run now passes with strict status and body validation.
+- Added a personal-notification scope regression for HR Executives: task and interview reminders must be assigned to the signed-in executive. Full backend regression now passes 357 tests.
 
 ### Current repository recheck
 

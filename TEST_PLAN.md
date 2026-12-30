@@ -8,6 +8,7 @@
 - Resume privacy coverage now includes both assigned-success and unassigned-denial cases for HR Executives; the full backend suite passes 356 tests.
 - Hosted smoke diagnostic: the careers shell timeout was transient; three direct HTTPS checks and the immediate hosted-continuity rerun returned HTTP 200. The smoke workflow remains strict and was not weakened.
 - Hosted continuity transport hardening: read-only HTTP and CORS probes now use IPv4 to avoid an unreachable Careers IPv6 route on the GitHub Windows runner. Full local continuity with Oracle checks passes, including Careers 200, Oracle health, capacity-only readiness handling and both CORS origins.
+- Notification privacy coverage now asserts that HR Executive reminders are limited to their assigned tasks and interviews; the full backend suite passes 357 tests.
 - Latest full release gate passed all 19 checks in 181.2 seconds: 279 frontend tests across 35 files and 355 backend tests, with lint, production build, API typing, bundle/security checks, dependency audit and backup/restore/OCI safety checks passing. Only intentional ErrorBoundary failure-path logging and the existing pytest-asyncio deprecation warning remain non-blocking.
 - CI parity: the GitHub frontend job now runs the legacy build-dependency and legacy presence-heartbeat invariant checks in addition to the local release-gate coverage.
 - Hosted continuity recheck passed: internal/careers shells 200, retired Vercel API routes 410 and unauthenticated Oracle candidate search 401, with only the approved resume-capacity readiness exception.

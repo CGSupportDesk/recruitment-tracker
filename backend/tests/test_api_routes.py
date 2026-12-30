@@ -1064,6 +1064,63 @@ def test_executive_task_list_returns_assigned_task_with_scope_predicates():
     assert 'role_id IS NULL' in statements[0]
 
 
+def test_executive_notifications_are_limited_to_personal_tasks_and_interviews():
+    from backend.app.main import notifications
+    from backend.app.models import Application, Candidate, RecruiterTask
+
+    executive_id = UUID('00000000-0000-0000-0000-000000000110')
+    candidate_id = UUID('00000000-0000-0000-0000-000000000111')
+    task = RecruiterTask(
+        id=UUID('00000000-0000-0000-0000-000000000112'),
+        title='Collect interview feedback',
+        task_type='feedback_collection',
+        assignee_id=executive_id,
+        candidate_id=candidate_id,
+        status='Open',
+        due_at=datetime.now(timezone.utc),
+    )
+    candidate = Candidate(id=candidate_id, full_name='Assigned Notification Candidate', resume_fingerprint='d' * 64)
+    application = Application(
+        id=UUID('00000000-0000-0000-0000-000000000113'),
+        candidate_id=candidate_id,
+        assigned_to=executive_id,
+        status='Interview Scheduled',
+        interview_date=datetime.now(timezone.utc).date(),
+    )
+    statements = []
+    execute_count = 0
+
+    class TaskResult:
+        def scalars(self):
+            return self
+
+        def all(self):
+            return [task]
+
+    class InterviewResult:
+        def all(self):
+            return [(application, candidate)]
+
+    class ScopedSession:
+        async def execute(self, statement):
+            nonlocal execute_count
+            execute_count += 1
+            statements.append(str(statement))
+            return TaskResult() if execute_count == 1 else InterviewResult()
+
+    result = asyncio.run(notifications(
+        limit=20,
+        claims={'id': str(executive_id), 'role': 'hr_executive'},
+        db=ScopedSession(),
+    ))
+
+    assert result['count'] == 2
+    assert result['notifications'][0]['title'] == 'Collect interview feedback'
+    assert result['notifications'][1]['title'] == 'Interview: Assigned Notification Candidate'
+    assert 'assignee_id' in statements[0] and 'applications.assigned_to' in statements[0]
+    assert 'applications.assigned_to' in statements[1]
+
+
 def test_executive_command_centre_returns_personal_assigned_work():
     from backend.app.main import command_centre
     from backend.app.models import Application, Candidate, RecruiterTask
