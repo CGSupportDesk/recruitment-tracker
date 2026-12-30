@@ -2,6 +2,7 @@ import asyncio
 import hashlib
 import io
 import os
+import asyncio
 from uuid import UUID
 
 os.environ.setdefault('DATABASE_URL', 'postgresql+asyncpg://test:test@localhost/test')
@@ -46,7 +47,7 @@ def token(role: str) -> str:
 
 
 def test_api_route_surface_requires_authentication_or_explicit_public_boundary():
-    public_paths = {'/api/health', '/api/auth/login', '/api/careers', '/api/careers/upload'}
+    public_paths = {'/api/health', '/api/auth/login', '/api/careers', '/api/careers/upload', '/api/careers/upload-multipart'}
     internal_routes = []
 
     for route in app.routes:
@@ -60,7 +61,7 @@ def test_api_route_surface_requires_authentication_or_explicit_public_boundary()
         if path in public_paths:
             if path == '/api/auth/login':
                 assert 'staff_login_rate_limit' in dependency_names
-            elif path in {'/api/careers', '/api/careers/upload'}:
+            elif path in {'/api/careers', '/api/careers/upload', '/api/careers/upload-multipart'}:
                 assert 'public_career_rate_limit' in dependency_names
             else:
                 assert path == '/api/health'
@@ -71,6 +72,36 @@ def test_api_route_surface_requires_authentication_or_explicit_public_boundary()
         )
 
     assert internal_routes
+
+
+def test_public_multipart_resume_upload_streams_and_delegates(monkeypatch):
+    from backend.app.main import public_career_upload_multipart
+    from fastapi import UploadFile
+
+    captured = {}
+
+    async def persist(filename, content_type, raw, _db):
+        captured.update(filename=filename, content_type=content_type, raw=raw)
+        return {'candidate_id': 'candidate-1', 'application_token': 'token-1', 'url': '/candidate-1'}
+
+    monkeypatch.setattr('backend.app.main._persist_public_resume', persist)
+    upload = UploadFile(file=io.BytesIO(b'%PDF-1.7 sample'), filename='candidate.pdf', headers={'content-type': 'application/pdf'})
+
+    response = asyncio.run(public_career_upload_multipart(upload, None, None))
+
+    assert response['candidate_id'] == 'candidate-1'
+    assert captured == {'filename': 'candidate.pdf', 'content_type': 'application/pdf', 'raw': b'%PDF-1.7 sample'}
+
+
+def test_public_multipart_resume_upload_rejects_oversized_file(monkeypatch):
+    from backend.app.main import public_career_upload_multipart, settings
+    from fastapi import UploadFile
+
+    monkeypatch.setattr(settings, 'max_resume_bytes', 4)
+    upload = UploadFile(file=io.BytesIO(b'%PDF-1.7'), filename='candidate.pdf', headers={'content-type': 'application/pdf'})
+
+    with pytest.raises(HTTPException, match='Resume exceeds the configured size limit'):
+        asyncio.run(public_career_upload_multipart(upload, None, None))
 
 
 def test_profile_response_hides_legacy_identity_artifact():

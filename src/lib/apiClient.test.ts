@@ -273,13 +273,14 @@ describe('apiClient', () => {
     expect(JSON.parse(String(request.body))).toMatchObject({ candidate_id: 'candidate-1', application_token: 'signed-upload-token' });
   });
 
-  it('uses the Oracle career upload endpoint outside the production careers hostname too', async () => {
+  it('uses the streaming multipart career upload endpoint', async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ url: '/resume', candidate_id: 'candidate-1', application_token: 'token' }) });
     vi.stubGlobal('fetch', fetchMock);
 
     await uploadResume(new File(['%PDF-1.7'], 'resume.pdf', { type: 'application/pdf' }));
 
-    expect(fetchMock.mock.calls[0][0]).toBe('/api/careers/upload');
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/careers/upload-multipart');
+    expect((fetchMock.mock.calls[0][1] as RequestInit).body).toBeInstanceOf(FormData);
   });
 
   it('uses the backend path contract for admin password updates and user deletion', async () => {

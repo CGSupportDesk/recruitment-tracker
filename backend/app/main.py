@@ -1225,6 +1225,16 @@ async def public_career_upload(payload: PublicResumeUpload, _: None = Depends(pu
         validate_resume_content(raw, extension)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return await _persist_public_resume(payload.filename, payload.content_type, raw, db)
+
+
+async def _persist_public_resume(filename: str, content_type: str, raw: bytes, db: AsyncSession) -> dict[str, object]:
+    """Persist a validated public resume and enqueue extraction once.
+
+    This shared path keeps the legacy data-URL endpoint compatible while also
+    allowing the public portal to use multipart uploads without base64 memory
+    overhead or an extra browser-side copy.
+    """
     fingerprint = hashlib.sha256(raw).hexdigest()
     existing = await db.scalar(select(Candidate).where(Candidate.resume_fingerprint == fingerprint))
     if existing:
@@ -1232,7 +1242,7 @@ async def public_career_upload(payload: PublicResumeUpload, _: None = Depends(pu
     candidate = Candidate(resume_fingerprint=fingerprint, extraction_status='queued')
     db.add(candidate)
     await db.flush()
-    upload = UploadFile(file=BytesIO(raw), filename=payload.filename, headers={'content-type': payload.content_type})
+    upload = UploadFile(file=BytesIO(raw), filename=filename, headers={'content-type': content_type})
     try:
         storage_key, _, size, mime_type = await save_resume(upload, candidate.id)
     except ResumeStorageCapacityError as exc:
@@ -1252,7 +1262,7 @@ async def public_career_upload(payload: PublicResumeUpload, _: None = Depends(pu
             await rollback()
         raise
     try:
-        resume = Resume(candidate_id=candidate.id, original_filename=payload.filename, storage_key=storage_key, mime_type=mime_type, size_bytes=size, fingerprint=fingerprint)
+        resume = Resume(candidate_id=candidate.id, original_filename=filename, storage_key=storage_key, mime_type=mime_type, size_bytes=size, fingerprint=fingerprint)
         db.add(resume); await db.flush(); await write_audit(db, None, 'resume.uploaded', 'resume', resume.id, {'source': 'career_portal', 'mime_type': mime_type})
         await db.commit()
     except IntegrityError as exc:
@@ -1269,6 +1279,30 @@ async def public_career_upload(payload: PublicResumeUpload, _: None = Depends(pu
         raise
     await enqueue_resume_processing(db, candidate, storage_key)
     return {'url': f'{settings.api_public_url}/api/v1/candidates/{candidate.id}', 'candidate_id': candidate.id, 'application_token': career_application_token(candidate), 'duplicate': False}
+
+
+@app.post('/api/careers/upload-multipart')
+async def public_career_upload_multipart(file: UploadFile = File(...), _: None = Depends(public_career_rate_limit), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+    """Accept a public resume as multipart/form-data.
+
+    The upload is read in bounded chunks so the endpoint does not rely on a
+    base64 data URL. The byte cap is enforced before validation and storage.
+    """
+    filename = file.filename or 'resume'
+    try:
+        extension = validate_filename(filename, file.content_type)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    raw = bytearray()
+    while chunk := await file.read(1024 * 1024):
+        raw.extend(chunk)
+        if len(raw) > settings.max_resume_bytes:
+            raise HTTPException(status_code=413, detail='Resume exceeds the configured size limit.')
+    try:
+        validate_resume_content(bytes(raw), extension)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return await _persist_public_resume(filename, file.content_type or 'application/octet-stream', bytes(raw), db)
 
 
 @app.get('/api/v1/candidates/search', response_model=SearchResponse)

@@ -438,13 +438,9 @@ export async function fetchCareerRoles() {
 }
 
 export async function uploadResume(file: File) {
-  const data = await new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result));
-    reader.onerror = () => reject(new Error('Unable to read resume.'));
-    reader.readAsDataURL(file);
-  });
-  return apiFetch<{ url: string; candidate_id?: string; application_token: string }>('/api/careers/upload', { method: 'POST', body: JSON.stringify({ filename: file.name, content_type: file.type, data }) });
+  const formData = new FormData();
+  formData.append('file', file);
+  return apiFetch<{ url: string; candidate_id?: string; application_token: string }>('/api/careers/upload-multipart', { method: 'POST', body: formData });
 }
 
 export async function submitCareerApplication(payload: { role_id: string; candidate_name: string; candidate_email: string; candidate_phone: string; resume_url: string; candidate_id?: string; application_token: string }) {
