@@ -184,7 +184,7 @@ export function ReportsPage({ clients, roles, candidates }: ReportsPageProps) {
         <label className="min-w-0"><span className="label">From</span><input aria-label="Report start date" type="date" className="field mt-1" value={from} onChange={(event) => setFrom(event.target.value)} /></label>
         <label className="min-w-0"><span className="label">To</span><input aria-label="Report end date" type="date" className="field mt-1" value={to} onChange={(event) => setTo(event.target.value)} /></label>
       </div>
-      <div className="overflow-x-auto">
+      <div className="responsive-table-container overflow-x-auto">
         <table className="responsive-table w-full min-w-[900px]">
           <caption className="sr-only">Recruitment productivity report</caption>
           <thead className="table-head">

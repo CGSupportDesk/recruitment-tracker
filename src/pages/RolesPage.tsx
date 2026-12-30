@@ -155,7 +155,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
             ))}
           </select>
         </div>
-        <div className="overflow-x-auto">
+        <div className="responsive-table-container overflow-x-auto">
           <table className="responsive-table w-full min-w-[1120px]">
             <caption className="sr-only">Recruitment roles overview</caption>
             <thead className="table-head">
