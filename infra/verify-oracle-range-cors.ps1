@@ -5,6 +5,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+$null = Add-Type -AssemblyName System.Net.Http
 $uri = "$($ApiBaseUrl.TrimEnd('/'))/api/v1/presence"
 $headers = @{
   Origin = $Origin
@@ -13,22 +14,33 @@ $headers = @{
 }
 
 try {
-  $response = Invoke-WebRequest -Uri $uri -Method Options -Headers $headers -TimeoutSec $TimeoutSeconds
+  # Use HttpClient instead of Invoke-WebRequest here. Windows PowerShell can
+  # throw a WebException for an OPTIONS response while exposing no status code,
+  # which made a healthy 200 preflight appear as an empty-status failure.
+  $client = [System.Net.Http.HttpClient]::new()
+  $client.Timeout = [TimeSpan]::FromSeconds($TimeoutSeconds)
+  $request = [System.Net.Http.HttpRequestMessage]::new([System.Net.Http.HttpMethod]::Options, $uri)
+  foreach ($header in $headers.GetEnumerator()) {
+    [void]$request.Headers.TryAddWithoutValidation($header.Key, [string]$header.Value)
+  }
+  $response = $client.SendAsync($request).GetAwaiter().GetResult()
 } catch {
-  $status = $_.Exception.Response.StatusCode.value__
-  throw "Oracle range-CORS preflight failed with HTTP $status. Expected HTTP 200 after the guarded backend rollout."
+  throw "Oracle range-CORS preflight failed: $($_.Exception.Message)"
+} finally {
+  if ($request) { $request.Dispose() }
+  if ($client) { $client.Dispose() }
 }
 
 if ([int]$response.StatusCode -ne 200) {
-  throw "Oracle range-CORS preflight returned HTTP $($response.StatusCode); expected HTTP 200."
+  throw "Oracle range-CORS preflight returned HTTP $([int]$response.StatusCode); expected HTTP 200."
 }
 
-$allowOrigin = [string]$response.Headers['Access-Control-Allow-Origin']
+$allowOrigin = [string]($response.Headers.GetValues('Access-Control-Allow-Origin') -join ',')
 if ($allowOrigin -ne $Origin) {
   throw "Oracle range-CORS preflight returned Access-Control-Allow-Origin '$allowOrigin'; expected '$Origin'."
 }
 
-$allowHeaders = [string]$response.Headers['Access-Control-Allow-Headers']
+$allowHeaders = [string]($response.Headers.GetValues('Access-Control-Allow-Headers') -join ',')
 if ($allowHeaders -notmatch '(?i)(^|,\s*)Range(\s*,|$)') {
   throw "Oracle range-CORS preflight did not allow the Range request header. Returned: $allowHeaders"
 }

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed the Oracle Range-CORS verifier to use an explicit HTTP OPTIONS client; Windows PowerShell no longer misreports a healthy HTTP 200 preflight as an empty-status failure.
 - Added conservative `Currently Based In`, `Residing At`, `Most Recent Role`, `Latest Position` and related explicit resume labels with regression coverage; no unlabeled-prose inference was introduced.
 - Expanded conservative resume extraction for explicit `Based out of`, `Living in`, `Place of residence`, `Work location`, `Most recent designation`, `Latest role`, `Current job title` and related labels; added regression coverage without inferring from unlabelled prose.
 - Promoted the conservative extractor update to Oracle commit `20edf92`; migrations were current, readiness and Range-CORS passed on the first attempt, and live API/role-isolation verification passed without changing production records.

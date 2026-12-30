@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-30 — CORS verifier reliability fix
+
+- Corrected `infra/verify-oracle-range-cors.ps1` to use `System.Net.Http.HttpClient`; the previous Windows PowerShell request path could hide a valid HTTP 200 status.
+- Direct live preflight and the corrected verifier both pass with the internal origin and `Range` allowed.
+
 ## 2026-12-30 — Additional conservative resume labels
 
 - Added explicit `Currently Based In`, `Residing At`, `Most Recent Role` and `Latest Position` variants to the parser, with a 38-test extractor suite passing.
