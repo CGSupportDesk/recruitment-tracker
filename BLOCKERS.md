@@ -3,12 +3,12 @@
 ## Current hosted recheck — 30 Dec 2026
 
 - Hosted continuity remains healthy: internal shell 200, Careers shell 200, Oracle health/readiness boundaries healthy, protected candidate search 401, and retired Vercel API boundaries 410.
-- The current production alias remains healthy but is serving the prior verified source release (`3727f5c`); `infra/verify-live-bundle.ps1` correctly reports a mismatch against the newer local source (`541bf3c`).
-- A single controlled production promotion attempt for the verified frontend source was rejected by Vercel with `api-deployments-free-per-day` / more than 100 deployments / retry in one day. No paid upgrade or retry loop was used.
+- The current production alias is healthy and its live bundle is the runtime release from `3727f5c`; the bundle contains the new `upload-multipart` client marker. The local release marker is newer because subsequent commits only changed tests and documentation, so the byte/marker verifier reports a non-runtime parity mismatch.
+- The controlled production promotion attempt for the later source/docs state was rejected by Vercel with `api-deployments-free-per-day` / more than 100 deployments. No paid upgrade or retry loop was used.
 
 ## Current release evidence — 30 Dec 2026
 
-- Internal Vercel production alias is serving the last verified live source release and hosted continuity is passing; the multipart upload client/source is queued behind the Vercel free-plan deployment limit.
+- Internal Vercel production alias is serving the runtime release containing the multipart upload client and hosted continuity is passing. The Oracle multipart backend route remains pending API rollout verification.
 - Hostinger Careers was republished from the same verified `dist/` output. The served `assets/index-Cs5ZToVq.js` is byte-for-byte identical to the local release asset and includes the named `careers-heading` landmark.
 - No production data, DNS, corporate root site or paid cloud resource was changed during this publication.
 
@@ -67,7 +67,7 @@
 
 - Severity: Medium
 - Status: IN PROGRESS — latest frontend is deployed and current; commercial eligibility remains tracked
-- Latest source-only change (30 Dec 2026): multipart public career upload and its compatibility fallback are committed through `541bf3c`, with the full local release gate passing (239 frontend tests, 328 backend tests, 15/15 checks). The current live bundle remains at `3727f5c`; `npx vercel deploy . --prod --yes --scope cgs-upport-desk-s-projects` was rejected before promotion with `api-deployments-free-per-day` / more than 100 deployments. No paid upgrade, billing change or repeated retry was made.
+- Latest source change (30 Dec 2026): multipart public career upload and its compatibility fallback are committed through `541bf3c`, with the full local release gate passing (239 frontend tests, 328 backend tests, 15/15 checks). The live Vercel bundle from `3727f5c` contains the multipart client marker; the later test/documentation commits were not promoted. The new Oracle multipart backend route is not claimed live until its API rollout is verified.
 - Current source/live recheck (29 Dec 2026): functional app code release `852d79e` is live and live-bundle parity plus hosted continuity pass. The later documentation-only follow-up is not promoted because Vercel returned `Deployment rate limited — retry in 24 hours`; no manual retry, billing change or upgrade was made.
 - Resolution recheck (30 Dec 2026): the Git-connected deployment for `d9e6fed` reached the production alias. Release-marker verification now reports local/live `d9e6fed` parity, the live bundle content hash matches, hosted continuity passed, and CI plus hosted-smoke completed successfully. The earlier free-tier quota rejection remains historical evidence; no paid upgrade was made. Commercial eligibility remains tracked separately under B-002.
 - Resolution recheck (30 Dec 2026): the Git-connected release `81046f8` includes CSV formula-injection hardening from `7ab86da`; the custom domain now serves `81046f8`, release-marker/content parity passed and hosted continuity passed. No manual deployment retry or billing change was made.

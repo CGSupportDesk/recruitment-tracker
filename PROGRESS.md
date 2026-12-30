@@ -6,7 +6,7 @@
 - Added bounded chunk reading, format validation, duplicate fingerprint protection and shared transactional persistence/queueing for both public upload contracts.
 - The frontend prefers multipart and falls back only on a missing route during rollout; validation, rate-limit and storage failures are not hidden.
 - Focused QA passed 164 backend route tests and 46 frontend/API-career tests; TypeScript, lint and production build passed. Source is pushed as commits `7ae669a` and `3727f5c`; live API deployment/parity is not claimed yet.
-- The read-only live-bundle check found the custom Vercel alias still serving `3727f5c`; the one controlled promotion attempt was rejected by the free-plan daily deployment limit. The compatibility fallback keeps older Oracle API deployments functional, but the new multipart path is not claimed live.
+- The live Vercel bundle is the runtime release from `3727f5c` and contains the new `upload-multipart` client marker; the compatibility fallback keeps older Oracle API deployments functional. The newer commits after that release are tests/docs only, while the Oracle multipart backend route still awaits rollout verification.
 - Hosted continuity recheck passed: internal and Careers shells returned 200, Oracle protected candidate search returned 401, and retired internal compatibility endpoints returned 410.
 
 ## 2026-12-30 — Storage safety and artifact-gate recheck
