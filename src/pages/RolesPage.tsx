@@ -160,7 +160,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
             <caption className="sr-only">Recruitment roles overview</caption>
             <thead className="table-head">
               <tr>
-                {['Client', 'Role', 'Received', 'Aging', 'Budget', 'Openings', 'Shared', 'Selected', 'Pending', 'Rejected', 'Status', ''].map(
+                {['Client', 'Role', 'Received', 'Aging', 'Budget', 'Openings', 'Shared', 'Selected', 'Pending', 'Rejected', 'Status', 'Actions'].map(
                   (heading) => (
                     <th key={heading} scope="col" className="px-4 py-3">
                       {heading}

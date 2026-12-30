@@ -93,6 +93,7 @@ describe('RolesPage', () => {
     expect(screen.getByDisplayValue('Candidate One')).toBeInTheDocument();
     expect(screen.getByRole('table').querySelector('caption')).toHaveTextContent('Recruitment roles overview');
     expect(screen.getAllByRole('columnheader').every((header) => header.getAttribute('scope') === 'col')).toBe(true);
+    expect(screen.getByRole('columnheader', { name: 'Actions' })).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText('Search roles'), { target: { value: 'missing' } });
     expect(screen.getByText('No roles match these filters')).toBeInTheDocument();

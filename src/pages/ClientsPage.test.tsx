@@ -84,6 +84,7 @@ describe('ClientsPage', () => {
     expect(screen.getByText('Priya Shah')).toBeInTheDocument();
     expect(screen.getByRole('table').querySelector('caption')).toHaveTextContent('Client recruitment overview');
     expect(screen.getAllByRole('columnheader').every((header) => header.getAttribute('scope') === 'col')).toBe(true);
+    expect(screen.getByRole('columnheader', { name: 'Actions' })).toBeInTheDocument();
   });
 
   it('uses exact server rollups when the bounded bootstrap payload is sliced', () => {

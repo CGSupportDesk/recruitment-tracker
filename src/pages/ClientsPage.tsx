@@ -104,7 +104,7 @@ export function ClientsPage({ clients, roles, candidates, clientStats, actions }
             <caption className="sr-only">Client recruitment overview</caption>
             <thead className="table-head">
               <tr>
-                {['Client', 'Onboarded', 'Active Roles', 'Total Roles', 'Candidates Shared', 'Status', ''].map((heading) => (
+                {['Client', 'Onboarded', 'Active Roles', 'Total Roles', 'Candidates Shared', 'Status', 'Actions'].map((heading) => (
                   <th key={heading} scope="col" className="px-4 py-3">
                     {heading}
                   </th>
