@@ -4,6 +4,7 @@
 
 - Re-ran the private resume storage safety tests: 4/4 passed, including oversized-upload cleanup, interrupted-stream cleanup, low-free-space refusal and path traversal protection.
 - Re-ran the project artifact gate: 35 required documents, 57 structured test cases and 11 traceability rows passed validation.
+- Re-ran the aggregate release gate against the pushed source: all 15 checks passed in 143.1 seconds, including 35 frontend files / 238 tests and 326 backend tests.
 - Oracle quota/home-region capacity remains unverified because no authenticated Oracle Console tab was available; no OCI resource or billing state was changed.
 
 ## 2026-12-30 — Hosted alias and platform-status recheck
