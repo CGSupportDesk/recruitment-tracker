@@ -1,11 +1,11 @@
 # Final Release Report
 
-This is an interim engineering release report, not a production approval. The application has a documented feature inventory, branded UI assets, responsive route improvements and passing recorded regression evidence. The current Hostinger Careers build is published and passed live continuity checks. The current Vercel runtime release is commit `ef861bc`, verified on Chrome, Firefox and WebKit; the Oracle API contract and role-isolation gates also pass. Remaining release blockers are listed in `PRODUCTION_READINESS_REPORT.md`, `BLOCKERS.md` and `DEFECT_REGISTER.csv`. No formal UAT, beta, external penetration test, full WCAG certification, complete device matrix or storage restore validation is claimed.
+This is an interim engineering release report, not a production approval. The application has a documented feature inventory, branded UI assets, responsive route improvements and passing recorded regression evidence. The current Hostinger Careers build is published and passed live continuity checks. The current Vercel runtime release is commit `c840e3a`, verified through bundle/source-drift checks, hosted continuity and the authenticated Chrome UI matrix; the Oracle API contract and role-isolation gates also pass. Remaining release blockers are listed in `PRODUCTION_READINESS_REPORT.md`, `BLOCKERS.md` and `DEFECT_REGISTER.csv`. No formal UAT, beta, external penetration test, full WCAG certification, complete device matrix or storage restore validation is claimed.
 
 ## Current engineering gate — 30 December 2026
 
-- Frontend: 35 test files / 239 tests passed; latest backend regression: 331 tests passed with one known `pytest-asyncio` deprecation warning.
+- Frontend: 35 test files / 241 tests passed; latest backend regression: 334 tests passed with one known `pytest-asyncio` deprecation warning.
 - Release gate: all 16 automated checks passed, including frontend and legacy-API TypeScript checks, build, lint, brand consistency, landmarks, tracked-secret scan, bundle budget, Python compilation and backup/restore safety.
-- Latest optimization verification: the Admin-only Settings route is lazy-loaded and the initial bundle is 81,580 bytes against the 102,400-byte budget; full frontend regression remains 239 passing tests.
-- Hosted UI: Chrome, Firefox and WebKit passed 11 internal routes, 3 mobile checks, 49 responsive checks, 2 role guards and Careers loading with zero console/page errors.
+- Latest optimization verification: the Admin-only Settings route is lazy-loaded and the initial bundle is 82,040 bytes against the 102,400-byte budget; full frontend regression remains 241 passing tests.
+- Hosted UI: Chrome, Firefox, WebKit and Edge passed 11 internal routes, 3 mobile checks, 49 responsive checks, 2 role guards, 3 destructive-dialog checks and Careers loading with zero console/page errors.
 - This evidence supports a verified engineering release, not approval to waive the active operational blockers.
