@@ -124,6 +124,17 @@ def test_build_profile_extracts_conservative_location_label_variants():
     assert present_address.location == '12 MG Road, Chennai'
 
 
+def test_build_profile_extracts_additional_explicit_location_and_designation_labels():
+    profile = build_profile(
+        'Jane Doe\n'
+        'Based out of: Thiruvananthapuram\n'
+        'Most Recent Designation: Senior HR Business Partner\n'
+    )
+
+    assert profile.location == 'Thiruvananthapuram'
+    assert profile.job_titles == 'Senior HR Business Partner'
+
+
 def test_build_profile_extracts_common_alternate_section_labels():
     profile = build_profile(
         'Jane Doe\n'

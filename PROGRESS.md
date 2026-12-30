@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-30 — Conservative resume label coverage
+
+- Added explicit, evidence-backed extraction labels for additional location and latest-designation variants; no new inference from unlabeled prose was introduced.
+- Extractor regression suite passed 37/37; the full backend count is now 333 tests before the aggregate gate.
+
 ## 2026-12-30 — Live Oracle authorization recheck
 
 - Read-only live API verification passed all 35 contract checks across health, readiness and the Admin, HR Lead and HR Executive surfaces.

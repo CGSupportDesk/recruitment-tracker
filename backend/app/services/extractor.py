@@ -105,7 +105,7 @@ def _extract_experience_years(text: str) -> int | None:
 
 def _section_match(labels: str, lines: list[str]) -> str | None:
     heading_pattern = re.compile(rf'^\s*(?:{labels})\s*:?\s*$', re.IGNORECASE)
-    known_heading = re.compile(r'^\s*(?:summary|objective|experience|professional experience|work experience|employment|employment history|work history|career history|education|educational qualifications?|academic background|academic qualifications?|academic credentials?|qualifications?|certifications?|certificates?|licenses?(?:\s+&\s+certifications?)?|skills|key skills|core skills|technical skills|technical proficiency|technical expertise|areas of expertise|core competencies|competencies|speciali[sz]ations?|projects|references|languages|achievements|professional profile)\s*:?\s*$', re.IGNORECASE)
+    known_heading = re.compile(r'^\s*(?:summary|objective|experience|professional experience|work experience|employment|employment history|work history|career history|education|educational qualifications?|academic background|academic qualifications?|academic credentials?|qualifications?|certifications?|certificates?|licenses?(?:\s+&\s+certifications?)?|skills|key skills|core skills|technical skills|technical proficiency|technical expertise|areas of expertise|core competencies|competencies|speciali[sz]ations?|projects|references|languages|achievements|professional profile|most recent designation|latest role|current job title|job designation|professional designation|designation held|current base|work location|based out of|living in|lives in|place of residence)\s*:?\s*$', re.IGNORECASE)
     for index, line in enumerate(lines):
         if not heading_pattern.match(line):
             continue
@@ -301,11 +301,11 @@ def build_profile(text: str, source_filename: str | None = None) -> ExtractedPro
         name = _infer_name_from_filename(source_filename)
         inferred_name = bool(name)
     experience = _extract_experience_years(text)
-    location_labels = r'location|city|current location|current city|address|present address|permanent address|based in|based at|located in|residing in|residence|current residence|hometown|home town'
+    location_labels = r'location|city|current location|current city|address|present address|permanent address|based in|based at|based out of|located in|residing in|residence|current residence|place of residence|living in|lives in|current base|work location|hometown|home town'
     location = _label_match(location_labels, text) or _inline_label_match(location_labels, text) or _section_match(location_labels, lines)
     skills_labels = r'skills|key skills|core skills|technical skills|technical proficiency|technical expertise|areas of expertise|core competencies|competencies|speciali[sz]ations?|technologies'
     skills = _label_match(skills_labels, text) or _section_match(skills_labels, lines)
-    title_labels = r'job titles?|job profile|current title|professional title|current designation|present designation|latest designation|designation|current role|present role|current position|job position|role|position|current occupation|occupation|profession'
+    title_labels = r'job titles?|job profile|current title|current job title|professional title|professional designation|current designation|present designation|latest designation|most recent designation|designation held|designation|current role|present role|latest role|current position|job position|job designation|role|position|current occupation|occupation|profession'
     job_titles = _label_match(title_labels, text) or _inline_label_match(title_labels, text) or _section_match(title_labels, lines)
     inferred_job_title = False
     if not job_titles and (name_from_first_line or inferred_name_from_text):
