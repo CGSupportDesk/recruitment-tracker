@@ -2,6 +2,10 @@
 
 ## 2026-12-31
 
+- CI/security: refreshed vulnerable transitive lockfile entries for `js-yaml` and `minimatch`. Clean `npm ci`, `npm audit --audit-level=high` and the full 19-check release gate now pass.
+
+## 2026-12-31
+
 - Resume extraction: added conservative explicit-label support for present/current location and recent job-title variants, with regression coverage and no change to the no-invention rule.
 
 ## 2026-12-31

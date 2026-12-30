@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-31 — Restored clean CI dependency audit
+
+- GitHub frontend CI was failing at `npm audit --audit-level=high` because the lockfile retained vulnerable `js-yaml` 4.3.2 and `minimatch` 11.0.19 transitive packages. Updated only the lockfile-resolved transitive versions; `npm ci` now succeeds and the exact audit reports zero vulnerabilities.
+- The complete 19-check release gate passes after a clean install: 286 frontend tests, 359 backend tests, lint, build, API typing, bundle, secret, dependency and recovery checks.
+
 ## 2026-12-31 — Conservative resume label coverage
 
 - Added explicit, reviewable extraction variants for `Present Location`, `Residence Location`, `Most Recent Job Title`, `Latest Job Title`, `Current Role Title` and related labelled headings. The parser still refuses to infer missing facts from arbitrary prose.
