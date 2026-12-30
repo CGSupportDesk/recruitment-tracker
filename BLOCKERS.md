@@ -2,8 +2,8 @@
 
 ## Current source state — 31 December 2026
 
-- Local `main` is at `b585ea1`. The latest source-only changes include the always-open Team Chat sibling dock with visibility-aware refresh, recoverable Admin Settings loading, and the HR Lead one-action pending attendance approval flow.
-- The current local release gate passes all 16 checks: 258 frontend tests across 35 files, 339 backend tests, lint, production build, bundle budget, documentation, tracked-secret, dependency and backup/restore safety checks.
+- Local `main` is at `72a44c7`. The latest source-only changes include the always-open Team Chat sibling dock with visibility-aware refresh, recoverable Admin Settings loading, the HR Lead one-action pending attendance approval flow, and hosted-smoke assertions for persistent non-overlapping Team Chat on desktop and mobile.
+- The current local release gate passes all 16 checks: 260 frontend tests across 35 files, 341 backend tests, lint, production build, bundle budget, documentation, tracked-secret, dependency and backup/restore safety checks.
 - These latest commits have been pushed to GitHub. They are not claimed as production-promoted until the hosted release marker and bundle parity are rechecked; no production data, DNS, billing or infrastructure state was changed in this work.
 - The last recorded hosted runtime remains the historical marker documented below. This distinction is intentional so source QA is not presented as live-runtime evidence.
 
