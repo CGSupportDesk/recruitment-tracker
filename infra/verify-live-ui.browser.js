@@ -122,27 +122,56 @@ async page => {
     }
   }
 
-  async function auditPersistentTeamChat(label) {
-    const chat = page.getByRole("complementary", { name: "Team chat" });
+  async function auditFloatingTeamChat(label) {
+    const bubble = page.getByRole("button", { name: /Open team chat/ });
     try {
-      await chat.waitFor({ state: "visible", timeout: 10000 });
+      await bubble.waitFor({ state: "visible", timeout: 10000 });
     } catch {
-      errors.push(`${label}: always-open Team Chat is missing`);
+      errors.push(`${label}: floating Team Chat bubble is missing`);
       return;
     }
-    if (await page.getByRole("button", { name: "Close team chat" }).count()) errors.push(`${label}: Team Chat exposes a close control`);
-    const geometry = await page.evaluate(() => {
+    const closedGeometry = await page.evaluate(() => {
+      const main = document.querySelector("main");
+      const layout = main?.parentElement;
+      const bubble = document.querySelector('button[aria-controls="team-chat-dialog"]');
+      return {
+        chatClosed: !document.getElementById("team-chat-dialog"),
+        fixedBubble: bubble ? getComputedStyle(bubble).position === "fixed" : false,
+        layoutHasChatColumn: Boolean(layout?.className.includes("grid-cols-[minmax(0,1fr)_minmax(280px,304px)]")),
+        pageFits: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
+      };
+    });
+    if (!closedGeometry.chatClosed) errors.push(`${label}: Team Chat popup is open before the bubble is clicked`);
+    if (!closedGeometry.fixedBubble) errors.push(`${label}: Team Chat bubble is not fixed to the viewport`);
+    if (closedGeometry.layoutHasChatColumn) errors.push(`${label}: page layout still reserves a Team Chat column`);
+    if (!closedGeometry.pageFits) errors.push(`${label}: closed Team Chat causes horizontal overflow`);
+
+    await bubble.click();
+    const chat = page.getByRole("complementary", { name: "Team chat" });
+    try {
+      await chat.waitFor({ state: "visible", timeout: 5000 });
+    } catch {
+      errors.push(`${label}: Team Chat popup did not open from the bubble`);
+      return;
+    }
+    if (await page.getByRole("button", { name: "Close team chat" }).count()) errors.push(`${label}: Team Chat exposes a separate close control`);
+    const openGeometry = await page.evaluate(() => {
       const main = document.querySelector("main");
       const teamChat = document.getElementById("team-chat-dialog");
-      if (!main || !teamChat) return { sameParent: false, overlap: true };
-      const mainRect = main.getBoundingClientRect();
-      const chatRect = teamChat.getBoundingClientRect();
-      const horizontalGap = chatRect.left >= mainRect.right || mainRect.left >= chatRect.right;
-      const verticalGap = chatRect.top >= mainRect.bottom || mainRect.top >= chatRect.bottom;
-      return { sameParent: main.parentElement === teamChat.parentElement, overlap: !(horizontalGap || verticalGap) };
+      const mainParent = main?.parentElement;
+      return {
+        fixedPopup: teamChat ? getComputedStyle(teamChat).position === "fixed" : false,
+        sibling: Boolean(main && teamChat && main.parentElement === teamChat.parentElement),
+        pageFits: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
+        layoutHasChatColumn: Boolean(mainParent?.className.includes("grid-cols-[minmax(0,1fr)_minmax(280px,304px)]")),
+      };
     });
-    if (!geometry.sameParent) errors.push(`${label}: Team Chat is not a sibling of main content`);
-    if (geometry.overlap) errors.push(`${label}: Team Chat overlaps main content`);
+    if (!openGeometry.fixedPopup) errors.push(`${label}: Team Chat popup is not fixed to the viewport`);
+    if (openGeometry.sibling) errors.push(`${label}: Team Chat popup was placed inside the page layout`);
+    if (openGeometry.layoutHasChatColumn) errors.push(`${label}: open Team Chat still reserves a page column`);
+    if (!openGeometry.pageFits) errors.push(`${label}: Team Chat popup causes horizontal overflow`);
+    await page.getByRole("button", { name: "Hide team chat" }).click();
+    await chat.waitFor({ state: "detached", timeout: 5000 }).catch(() => errors.push(`${label}: Team Chat popup did not close from the bubble`));
   }
 
   async function waitForMain(route, label = route) {
@@ -239,7 +268,7 @@ async page => {
 
   await login("admin");
   await auditKeyboardEntry();
-  await auditPersistentTeamChat("admin desktop");
+  await auditFloatingTeamChat("admin desktop");
   // Include the authenticated landing page explicitly. The remaining routes
   // are the secondary navigation surfaces; together this is the complete
   // internal route set exposed by the shell.
@@ -263,7 +292,7 @@ async page => {
   }
   const destructiveDialogChecks = (await auditDestructiveDialogs("/clients")) + (await auditDestructiveDialogs("/roles")) + (await auditDestructiveDialogs("/settings"));
   await page.setViewportSize({ width: 390, height: 844 });
-  await auditPersistentTeamChat("admin mobile");
+  await auditFloatingTeamChat("admin mobile");
   for (const route of ["/attendance", "/resume-database", "/briefcase"]) {
     currentRoute = `${route}:mobile`;
     await navigateInternal(route);

@@ -7,6 +7,7 @@
 - Updated Windows release-gate execution to use installed Git Bash and made backup verification choose a working Python interpreter when the Microsoft Store `python3` alias is present. The complete 19-check release gate now passes: 264 frontend tests, 352 backend tests, lint, production build, API typing, bundle budget, tracked-secret/dependency checks and all backup/recovery/OCI safety checks. The existing ErrorBoundary test logging and pytest-asyncio deprecation warning remain intentional/non-blocking.
 - The latest Git-connected Vercel deployment `dpl_G8H3Kxfwc7rPn2sttDif1Yp58c2A` is Ready/Production Current and aliased to `truhyre.theclosinggap.net`. Read-only Oracle verification is healthy for API, database, migrations, Redis and resume storage; readiness is 503 only because the required 50 GiB capacity check is unavailable on the 30 GiB root volume with 6.5 GiB free.
 - Added AppShell regression coverage for the visible “New team message” toast when Team Chat receives a newly polled incoming message. Focused AppShell QA passes 15/15; the full suite now includes 265 frontend tests.
+- Updated the hosted UI verifier to audit the current floating Team Chat bubble/popup instead of the retired permanent sibling dock. It now checks fixed positioning, popup open/close through the bubble, no separate close control, no reserved chat column and no horizontal overflow.
 
 ### 2026-12-31 — floating Team Chat and message alerts
 
