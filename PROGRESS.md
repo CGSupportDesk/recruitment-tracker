@@ -2,6 +2,7 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+- Reworked the shared workspace margins to prevent dense right-side content from being hidden behind the always-open Team Chat. The desktop chat dock is now 280–320px with a tighter gap, and all container-aware operational tables switch to labelled cards below 1320px of actual content width. This covers Candidates, Roles, Clients, Reports, Admin presence and Settings. The 17-check release gate passes with 267 frontend tests and 346 backend tests; source commits `f557fc7` and `259b0ea` are pushed to `main`. Direct Vercel promotion is currently blocked by the free-plan daily deployment quota (`api-deployments-free-per-day`); no paid upgrade or retry loop was used.
 - Live 1440×900 visual QA found “Candidates by Status” donut labels clipped beside the always-open Team Chat. Added `min-w-0` chart cards, responsive donut radii and non-overflowing numeric labels while retaining the accessible label/value summary. Focused Dashboard test, lint and production build pass; Vercel deployment `dpl_99SWR8W4r3cwWNwjBBNTZGy4hgr5` is Ready/Production Current, and the follow-up screenshot shows no clipped status-chart labels.
 - Synchronized the backend operator README with the executable migration inventory (`001`–`029`); no migration or production data was changed.
 - Added `npm run check:legacy-api` to the GitHub CI frontend job, closing the gap between local release-gate enforcement and push/PR verification.

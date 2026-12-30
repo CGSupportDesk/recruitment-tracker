@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Reworked shared workspace margins so the permanent Team Chat column cannot hide the right side of dense operational pages. The chat dock now reserves 280–320px, and Candidates, Roles, Clients, Reports, Admin presence and Settings tables switch to labelled cards below 1320px of actual content width. Release gate: 17/17 checks, 267 frontend tests and 346 backend tests passed. Source commits `f557fc7` and `259b0ea` are pushed; Vercel promotion is waiting on the free-plan daily deployment quota.
 - Fixed live dashboard chart clipping beside the always-open Team Chat: chart cards now allow grid shrinking, the status donut uses a responsive radius with no overflowing external labels, and numeric status summaries remain visible. Focused Dashboard QA, lint and production build pass.
 - Corrected the Oracle backend README to reference the current migration inventory through `029`.
 - Added the legacy-API guard invariant to the GitHub CI frontend job so every push and pull request checks all Vercel handlers, not only local release-gate runs.
