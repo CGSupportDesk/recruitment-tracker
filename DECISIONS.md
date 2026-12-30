@@ -34,4 +34,8 @@ The current Vercel Hobby project remains a deployment/testing surface only until
 
 ## D-009 — Team Chat is a reserved sibling workspace column
 
+## D-010 — do not retry a Vercel Hobby quota failure
+
+The connected Vercel project is currently blocked by its Hobby build/deployment quota. Vercel documents a 100-deployment daily limit and a 100-builds-per-hour limit for Hobby; once a limit is reached, the supported choices are to wait for the reset or upgrade. Hobby is also restricted to personal, non-commercial use. The project does not authorize a paid upgrade or repeated direct-deployment retries. Keep GitHub `main` as the source of truth, validate locally with the release and hosted-continuity gates, and use the live-bundle verifier to identify when the connected Vercel alias catches up. Commercial production hosting remains a governance blocker until an eligible plan is approved.
+
 Team Chat is always rendered for authenticated users, without a close control. At desktop widths it occupies a dedicated grid column beside the main route content; at smaller widths it becomes a normal full-width stacked section. The layout must reserve space in document flow and must not use a floating/fixed overlay that covers route content.
