@@ -6,6 +6,7 @@
 - GitHub CI run `1635` completed successfully for `55ce2dc`. The push-triggered hosted-smoke run `994` encountered a transient Careers shell timeout on the GitHub Windows runner after the other continuity checks passed; a local read-only rerun of the same verifier passed completely, including internal HTTP 200, Careers HTTP 200, Oracle health HTTP 200, 27 public roles, CORS, protected-route 401 and retired-route 410 checks.
 - The current Oracle readiness exception remains unchanged and explicit: `/ready` is HTTP 503 only because the required 50 GiB private resume volume is not provisioned. No production data, credentials, billing state or infrastructure settings were changed.
 - Commits `f5fdc58`, `fe54225` and `55ce2dc` add login/setup keyboard skip navigation and synchronize QA evidence; they are pushed to `main`. The existing untracked `output/` QA-artifact directory was preserved and not staged.
+- The read-only live-bundle verifier currently reports the production alias is still source-bound to `7447d52`; `54eb85c` changes `src/pages/DashboardPage.tsx` and is therefore source-verified but not yet claimed live. No direct Vercel deployment was forced because the documented free-tier deployment-quota constraint remains in effect.
 
 ## Current repository recheck
 
