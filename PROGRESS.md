@@ -2,6 +2,7 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+- Improved the always-open Team Chat layout so its message log fills the reserved desktop column instead of leaving unused space above the composer. Focused shell/chat tests passed 25/25, full frontend regression passed 267/267, lint and production build passed, and the change was deployed in Ready Vercel deployment `dpl_AELmCF8UF4EJcJqVDCNBSAfghPA4` aliased to `truhyre.theclosinggap.net`.
 - Fresh read-only cross-browser recheck passed on 2026-12-30: Firefox, WebKit and Edge each returned 11 Admin routes, 3 mobile routes, 49 responsive checks, 2 role guards, 3 destructive-dialog checks, storage-capacity state, Careers loading, zero console errors and zero page errors.
 - Fresh read-only hosted recheck passed on 2026-12-30: Chrome UI verification returned 11 Admin routes, 3 mobile routes, 49 responsive checks, 2 role guards, 3 destructive-dialog checks, storage-capacity state, Careers loading, zero console errors and zero page errors; the Oracle API verifier passed 35/35 contract checks across health, readiness and all three roles.
 - Revalidated the always-open Team Chat contract after the live promotion: the shell reserves a desktop grid column, stacks the chat below the workspace on smaller screens and renders no close control. Focused AppShell/TeamChat regression passed 25/25, documentation validation passed 35 files / 59 test cases / 12 traceability rows, and the live release remains `0b507b1`; this follow-up changed only status documentation, not runtime code.
