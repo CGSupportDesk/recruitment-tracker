@@ -89,7 +89,14 @@ app = FastAPI(title='truhyre Oracle API', version='1.0.0', lifespan=lifespan)
 logger = logging.getLogger(__name__)
 settings = get_settings()
 planned_resume_volume_bytes = 50 * 1024 * 1024 * 1024
-app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True, allow_methods=['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'], allow_headers=['Authorization', 'Content-Type'])
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins,
+    allow_credentials=True,
+    allow_methods=['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+    allow_headers=['Authorization', 'Content-Type', 'Range'],
+    expose_headers=['Accept-Ranges', 'Content-Range', 'Content-Length'],
+)
 app.add_middleware(JsonCompressionMiddleware, minimum_size=1024, compresslevel=5)
 bearer = HTTPBearer(auto_error=False)
 _candidate_search_cache = candidate_search_cache

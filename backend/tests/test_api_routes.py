@@ -235,7 +235,7 @@ def test_cors_preflight_allows_only_approved_hosted_frontends():
         headers={
             'Origin': 'https://truhyre.theclosinggap.net',
             'Access-Control-Request-Method': 'GET',
-            'Access-Control-Request-Headers': 'Authorization,Content-Type',
+            'Access-Control-Request-Headers': 'Authorization,Content-Type,Range',
         },
     )
     rejected = client.options(
@@ -250,6 +250,7 @@ def test_cors_preflight_allows_only_approved_hosted_frontends():
     assert approved.status_code == 200
     assert approved.headers['access-control-allow-origin'] == 'https://truhyre.theclosinggap.net'
     assert approved.headers['access-control-allow-credentials'] == 'true'
+    assert 'range' in approved.headers['access-control-allow-headers'].lower()
     assert rejected.status_code == 400
     assert 'access-control-allow-origin' not in rejected.headers
 
@@ -2953,7 +2954,7 @@ def test_resume_preview_supports_private_byte_ranges(tmp_path, monkeypatch):
     try:
         response = TestClient(app).get(
             f'/api/v1/resumes/{resume_id}/content',
-            headers={'Authorization': f'Bearer {token("admin")}', 'Range': 'bytes=0-4'},
+            headers={'Authorization': f'Bearer {token("admin")}', 'Origin': 'https://truhyre.theclosinggap.net', 'Range': 'bytes=0-4'},
         )
     finally:
         app.dependency_overrides[get_db] = no_database
@@ -2962,6 +2963,8 @@ def test_resume_preview_supports_private_byte_ranges(tmp_path, monkeypatch):
     assert response.content == b'%PDF-'
     assert response.headers['content-range'] == 'bytes 0-4/28'
     assert response.headers['accept-ranges'] == 'bytes'
+    assert 'content-range' in response.headers['access-control-expose-headers'].lower()
+    assert 'accept-ranges' in response.headers['access-control-expose-headers'].lower()
 
 
 def test_executive_resume_preview_keeps_assigned_candidate_scope(tmp_path, monkeypatch):
