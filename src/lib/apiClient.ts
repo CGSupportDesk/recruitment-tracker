@@ -440,7 +440,21 @@ export async function fetchCareerRoles() {
 export async function uploadResume(file: File) {
   const formData = new FormData();
   formData.append('file', file);
-  return apiFetch<{ url: string; candidate_id?: string; application_token: string }>('/api/careers/upload-multipart', { method: 'POST', body: formData });
+  try {
+    return await apiFetch<{ url: string; candidate_id?: string; application_token: string }>('/api/careers/upload-multipart', { method: 'POST', body: formData });
+  } catch (reason) {
+    // Keep older API deployments usable while the Oracle rollout is being
+    // propagated. Only a missing route falls back; validation, quota and
+    // storage errors must remain visible to the applicant.
+    if (!(reason instanceof Error) || !/not found/i.test(reason.message)) throw reason;
+    const data = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = () => reject(new Error('Unable to read resume.'));
+      reader.readAsDataURL(file);
+    });
+    return apiFetch<{ url: string; candidate_id?: string; application_token: string }>('/api/careers/upload', { method: 'POST', body: JSON.stringify({ filename: file.name, content_type: file.type, data }) });
+  }
 }
 
 export async function submitCareerApplication(payload: { role_id: string; candidate_name: string; candidate_email: string; candidate_phone: string; resume_url: string; candidate_id?: string; application_token: string }) {

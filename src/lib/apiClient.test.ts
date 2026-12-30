@@ -283,6 +283,18 @@ describe('apiClient', () => {
     expect((fetchMock.mock.calls[0][1] as RequestInit).body).toBeInstanceOf(FormData);
   });
 
+  it('falls back to the legacy career upload only when multipart is not deployed yet', async () => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ ok: false, status: 404, json: async () => ({ detail: 'Not Found' }), headers: new Headers() })
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ url: '/candidate', application_token: 'token' }) });
+    vi.stubGlobal('fetch', fetchMock);
+    const file = new File([new Uint8Array([37, 80, 68, 70])], 'resume.pdf', { type: 'application/pdf' });
+
+    await expect(uploadResume(file)).resolves.toMatchObject({ application_token: 'token' });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls[1][0]).toBe('/api/careers/upload');
+  });
+
   it('uses the backend path contract for admin password updates and user deletion', async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) });
     vi.stubGlobal('fetch', fetchMock);
