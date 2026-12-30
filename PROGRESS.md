@@ -11,6 +11,7 @@
 - Updated `infra/verify-live-ui.browser.js` to match the promoted popup contract: it now verifies fixed positioning, viewport containment, bubble visibility, no reserved layout column and no horizontal overflow instead of the retired desktop side-rail geometry. `node --check` passes.
 - Re-ran the complete release gate after the verifier correction: all 19 checks passed in 289.1 seconds, with 279 frontend tests across 35 files and 355 backend tests. The only non-blocking output remains intentional ErrorBoundary failure-path logging and the existing pytest-asyncio deprecation warning.
 - Removed the Team Chat popup's hard 420px minimum height; its fixed height is now fully viewport-aware so compact laptop/mobile viewports cannot clip the panel above the bubble. Focused TeamChat/AppShell QA passes 29/29, lint and production build pass.
+- GitHub Actions completed successfully for `7ebd882`: backend, frontend and hosted-smoke workflows passed. The live marker now matches `7ebd882`, and live bundle verification passes.
 
 ### Current repository recheck
 
