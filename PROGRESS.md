@@ -3702,3 +3702,9 @@ Last verified in this session:
 - Pushed commit `52eba06` and fast-forwarded the Oracle checkout. The guarded rollout applied the migration ledger, restarted the API and worker services, and passed local readiness plus the local Range-CORS preflight after the restart window.
 - Public verification now passes: Oracle Range-CORS preflight returned HTTP 200 with `Range` allowed, both approved hosted origins passed CORS checks, `/ready` returned HTTP 200, protected candidate search returned HTTP 401, and public careers returned 27 roles.
 - No candidate data, DNS records, billing settings or cloud resources were created or altered.
+## 2026-12-30 — fresh live Chrome UI matrix
+
+- Ran the repository's live Playwright verifier against the current hosted domains using environment-only QA credentials.
+- Passed 11 authenticated Admin routes, 3 mobile checks, 49 responsive route/viewport checks, 2 role-isolation checks, 3 destructive-dialog checks and Careers loading with zero console errors and zero page errors.
+- No candidate, attendance, chat or other production records were created or modified by the verification.
+
