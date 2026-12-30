@@ -6,6 +6,6 @@ This is an interim engineering release report, not a production approval. The ap
 
 - Frontend: 35 test files / 243 tests passed; latest backend regression: 339 tests passed with one known `pytest-asyncio` deprecation warning. Role-first resume-backed candidate intake and unsupported-resume validation are covered by the release regression suite.
 - Release gate: all 16 automated checks passed, including frontend and legacy-API TypeScript checks, build, lint, brand consistency, landmarks, tracked-secret scan, bundle budget, Python compilation and backup/restore safety.
-- Latest optimization verification: the Admin-only Settings route is lazy-loaded and the initial bundle is 82,685 bytes against the 102,400-byte budget; full frontend regression now passes 243 tests.
+- Latest optimization verification: the Admin-only Settings route is lazy-loaded and the initial bundle is 82,676 bytes against the 102,400-byte budget; full frontend regression now passes 243 tests.
 - Hosted UI: Chrome, Firefox, WebKit and Edge passed 11 internal routes, 3 mobile checks, 49 responsive checks, 2 role guards, 3 destructive-dialog checks and Careers loading with zero console/page errors.
 - This evidence supports a verified engineering release, not approval to waive the active operational blockers.

@@ -16,7 +16,7 @@ import {
   YAxis,
 } from 'recharts';
 import { AgingBadge, Badge } from '../components/Badge';
-import { activeRoleStatuses, agingBand, clientName, countsForRoles, formatDate, formatMonth, isActiveRole, roleAging, roleStatuses } from '../lib/domain';
+import { activeRoleStatuses, agingBand, candidateStatuses, clientName, countsForRoles, formatDate, formatMonth, isActiveRole, roleAging, roleStatuses } from '../lib/domain';
 import { chartPalette, truhyrePalette } from '../lib/theme';
 import type { CandidateSubmission, Client, Role } from '../types/recruitment';
 
@@ -81,11 +81,11 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
     name: status,
     value: roles.filter((role) => role.role_status === status).length,
   }));
-  const candidatesByStatus = [
-    { name: 'Pending', value: candidateCounts.pending, color: chartPalette[2] },
-    { name: 'Selected', value: candidateCounts.selected, color: chartPalette[0] },
-    { name: 'Rejected', value: candidateCounts.rejected, color: chartPalette[3] },
-  ];
+  const candidatesByStatus = candidateStatuses.map((status, index) => ({
+    name: status,
+    value: candidates.filter((candidate) => candidate.status === status).length,
+    color: chartPalette[index % chartPalette.length],
+  }));
   const agingDistribution = ['Fresh', 'Monitor', 'Attention', 'Critical'].map((label, index) => ({
     name: label,
     value: activeRoles.filter((role) => agingBand(roleAging(role)).label === label).length,
@@ -193,7 +193,7 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
           <div className="h-72">
             {candidatesByStatus.some((entry) => entry.value > 0) ? <ResponsiveContainer width="100%" height="100%">
               <PieChart>
-                <Pie data={candidatesByStatus} dataKey="value" nameKey="name" innerRadius={64} outerRadius={92} paddingAngle={4} label={({ name, value }) => `${name}: ${value}`} labelLine>
+                <Pie data={candidatesByStatus} dataKey="value" nameKey="name" innerRadius={64} outerRadius={92} paddingAngle={3} label={({ name, value }) => value ? `${name}: ${value}` : ''} labelLine>
                   {candidatesByStatus.map((entry) => (
                     <Cell key={entry.name} fill={entry.color} />
                   ))}
@@ -203,7 +203,7 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
               </PieChart>
             </ResponsiveContainer> : <ChartEmptyState message="No candidate status data yet" />}
           </div>
-          <div className="mt-3 grid grid-cols-3 gap-2">{candidatesByStatus.map((entry) => <div key={entry.name} aria-label={`${entry.name}: ${entry.value}`} className="rounded-md bg-slate-50 p-2 text-center"><div className="text-lg font-semibold" style={{ color: entry.color }}>{entry.value}</div><div className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{entry.name}</div></div>)}</div>
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">{candidatesByStatus.map((entry) => <div key={entry.name} aria-label={`${entry.name}: ${entry.value}`} className="rounded-md bg-slate-50 p-2 text-center"><div className="text-lg font-semibold" style={{ color: entry.color }}>{entry.value}</div><div className="truncate text-[10px] font-semibold uppercase tracking-wide text-slate-500" title={entry.name}>{entry.name}</div></div>)}</div>
         </div>
       </section>
 

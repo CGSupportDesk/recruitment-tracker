@@ -55,11 +55,13 @@ describe('DashboardPage charts', () => {
     expect(screen.getByText('Role Aging Distribution')).toBeInTheDocument();
     expect(screen.getAllByText(/value$/)).toHaveLength(6);
     expect(screen.getByLabelText('Pending: 1')).toBeInTheDocument();
+    expect(screen.getByLabelText('New: 0')).toBeInTheDocument();
+    expect(screen.getByLabelText('Interview Scheduled: 0')).toBeInTheDocument();
     expect(screen.getByLabelText('Selected: 0')).toBeInTheDocument();
     expect(screen.getByLabelText('Rejected: 0')).toBeInTheDocument();
     expect(screen.getByLabelText('Open: 1')).toBeInTheDocument();
     expect(screen.getByLabelText('In Progress: 0')).toBeInTheDocument();
-    expect(screen.getByLabelText('On Hold: 0')).toBeInTheDocument();
+    expect(screen.getAllByLabelText('On Hold: 0')).toHaveLength(2);
     expect(screen.getAllByLabelText('Filled: 0')).toHaveLength(2);
     expect(screen.getByLabelText('Closed: 0')).toBeInTheDocument();
     expect(screen.getByLabelText('Cancelled: 0')).toBeInTheDocument();

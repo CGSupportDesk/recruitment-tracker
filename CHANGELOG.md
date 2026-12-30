@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Completed the dashboard chart status audit: Candidates by Status now includes every pipeline state (New through On Hold), keeps visible numeric summaries for each status and omits zero-value pie labels to avoid clutter while retaining complete counts below.
 - Widened the shared internal workspace and the Careers, Login and Briefcase canvases so desktop pages use available horizontal space with tighter shell margins while preserving mobile breakpoints.
 - Added regression coverage for the role intake resume dropzone and unsupported-file validation; the frontend suite now passes 243 tests.
 - Added role-first resume intake: HR can add a candidate to a role with one resume-backed form, the Oracle API stores the private resume, queues background profile extraction, deduplicates by resume identity and creates the role link without losing the candidate from the Smart Resume Database. Profiles remain searchable for future roles even when their current role status is not Selected. Updated the role workspace copy and regression coverage.
