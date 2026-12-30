@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Added an Admin-only, read-only Audit activity panel in Settings backed by `/api/v1/audit-events`, with bounded API retrieval, accessible table semantics and public-intake versus authenticated-staff attribution. Focused Settings/API QA passes 53 tests; lint and production build pass.
+- Added an Admin-only, read-only Audit activity panel in Settings backed by `/api/v1/audit-events`, with bounded API retrieval, accessible table semantics and public-intake versus authenticated-staff attribution. The complete release gate passes 18/18 with 271 frontend and 352 backend tests; lint and production build pass.
 
 - Removed the unused `@neondatabase/serverless` browser dependency and lockfile entry now that hosted frontend reads and mutations use the Oracle API. Frontend regression (270 tests), lint and production build pass; production dependency audit reports no vulnerabilities.
 
