@@ -16,7 +16,7 @@
 
 - Hardened the Team Chat API boundary so leading/trailing whitespace is normalized and whitespace-only messages are rejected before persistence. Focused chat schema/API tests and the complete backend regression pass; no production message was created.
 - Added `infra/benchmark-bulk-upload.py`, a synthetic multipart load harness for the bulk resume endpoint. It requires `--allow-staging`, rejects the live Oracle, Vercel and Careers hostnames, reads the QA password only from the environment, and reports HTTP success, files accepted and latency percentiles. No staging or production data was created during this implementation check; Python compilation and the production-host safety refusal both passed.
-- The prior 18-check/270-test statement is historical; the latest local release gate is recorded above as 19/19 with 265 frontend and 352 backend tests.
+- The prior 18-check/270-test statement is historical; the latest local release gate is recorded above as 19/19 with 266 frontend and 352 backend tests.
 
 ## Current release verification — 30 December 2026 (latest local recheck)
 

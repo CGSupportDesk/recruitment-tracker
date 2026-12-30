@@ -2,7 +2,7 @@
 
 ## Current source state — 31 December 2026
 
-- The current source passes the complete 19-check local release gate: 265 frontend tests, 352 backend tests, lint, production build, API typing, bundle budget, tracked-secret/dependency checks and all backup/recovery/OCI safety checks. Windows now selects Git Bash and a working Python interpreter for the safety scripts; the earlier WSL/Store-alias timeout is resolved.
+- The current source passes the complete 19-check local release gate: 266 frontend tests, 352 backend tests, lint, production build, API typing, bundle budget, tracked-secret/dependency checks and all backup/recovery/OCI safety checks. Windows now selects Git Bash and a working Python interpreter for the safety scripts; the earlier WSL/Store-alias timeout is resolved.
 - The latest Git-connected Vercel deployment `dpl_HjCY4eak49bbZtYfcFbKnkB8Fin7` is Ready/Production Current and aliased to `truhyre.theclosinggap.net`. The Oracle 50 GiB resume-volume gap remains the active infrastructure blocker; no paid resource or billing change has been made.
 - The Oracle 50 GiB resume-volume gap remains the active infrastructure blocker; no paid volume or billing change has been made.
 - Read-only Oracle verification confirms API and worker services are active, `/health` is 200, database/migrations/Redis/resume storage are okay, and `/ready` is 503 only for `resume_storage_capacity: unavailable`; the 30 GiB root has 6.5 GiB free. No infrastructure or billing change was made.
