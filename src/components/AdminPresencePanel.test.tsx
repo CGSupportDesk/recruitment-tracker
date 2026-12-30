@@ -39,6 +39,14 @@ describe('AdminPresencePanel', () => {
     expect(screen.getByRole('combobox', { name: 'Set status for Recruiter User' })).toHaveValue('available');
   });
 
+  it('shows automatic Away without converting it into an admin override', async () => {
+    mocks.fetchPresence.mockResolvedValue({ users: [{ ...user, effective_status: 'away' }] });
+    render(<AdminPresencePanel />);
+
+    expect(await screen.findByRole('cell', { name: 'Away' })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Set status for Recruiter User' })).toHaveValue('available');
+  });
+
   it('provides an accessible table name, caption and column scopes', async () => {
     mocks.fetchPresence.mockResolvedValue({ users: [user] });
     render(<AdminPresencePanel />);

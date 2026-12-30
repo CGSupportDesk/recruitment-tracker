@@ -3,6 +3,7 @@
 ## Current session — operational workflow UX and QA hardening
 
 - Verified the legacy continuity-presence heartbeat already uses the intended 0–60 second elapsed-time clamp, and added a release-gate invariant so a future regression cannot turn the compatibility path into a zero-minute tracker. Full release gate passes 18 checks with 269 frontend tests and 348 backend tests; no runtime source change was needed for this item.
+- Added Admin presence UI coverage proving an automatically idle user displays Away while the Admin override remains Available. Presence component QA passes 5/5; the complete frontend suite now passes 270 tests across 35 files, with lint and production build passing.
 - Ran `infra/verify-live-bundle.ps1` after the latest promotion: live shell release marker is `e9e5b96`, exact content hash parity passes despite Vercel’s different hashed asset filenames, and the verifier confirms later `8e1ab4c` documentation changes did not introduce runtime drift.
 - Added a dashboard empty-state regression so all four charts explicitly say when no data exists instead of rendering a blank panel; numeric summaries remain asserted for zero-valued metrics. Dashboard QA passes 2/2, the full frontend suite passes 268 tests across 35 files, and lint/build pass.
 - Added a role-intake regression proving the Add Candidate workflow refuses to create a profile until a PDF/DOCX resume is selected. Roles QA passes 8/8; the complete frontend suite now passes 269 tests across 35 files, with lint and production build passing.

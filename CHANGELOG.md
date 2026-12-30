@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Verified the legacy continuity presence heartbeat elapsed-time clamp already accumulates correctly and remains capped at 60 seconds per heartbeat. Added a static release-gate invariant; the full gate now passes 18 checks.
+- Added Admin presence regression coverage for automatic Away versus the manual Admin override. Presence component QA passes 5/5 and the complete frontend suite now passes 270 tests across 35 files.
 - Verified local/live bundle parity after the latest promotion: `infra/verify-live-bundle.ps1` passed, the live runtime is bound to `e9e5b96`, and the subsequent `8e1ab4c` documentation-only commit caused no frontend runtime drift.
 - Added dashboard regression coverage for explicit empty states across monthly activity, candidate status, role status and aging charts; zero-valued KPI and summary metrics remain visible. Dashboard QA passes 2/2 and the full frontend suite now passes 268 tests across 35 files.
 - Added role-intake coverage for the resume-required guard: candidate profiles cannot be created from the role workspace without a PDF/DOCX resume. Roles QA passes 8/8 and the complete frontend suite now passes 269 tests across 35 files.
