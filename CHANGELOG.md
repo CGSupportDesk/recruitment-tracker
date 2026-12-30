@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added regression coverage for the role intake resume dropzone and unsupported-file validation; the frontend suite now passes 243 tests.
 - Added role-first resume intake: HR can add a candidate to a role with one resume-backed form, the Oracle API stores the private resume, queues background profile extraction, deduplicates by resume identity and creates the role link without losing the candidate from the Smart Resume Database. Profiles remain searchable for future roles even when their current role status is not Selected. Updated the role workspace copy and regression coverage.
 - Removed the oversized focus ring from the navigated main landmark and Careers application container. Keyboard focus remains visible on interactive controls, while non-interactive page panels no longer show a rectangular border after selection or route changes.
 - Added a mandatory client-sharing checklist to client submissions: HR must confirm both “JD shared” and “Interview tips shared” before the UI enables submission, and the Oracle/legacy API rejects any bypass. Existing history remains readable with false/unverified defaults; new migration `029_client_submission_sharing_checklist.sql` adds the fields.

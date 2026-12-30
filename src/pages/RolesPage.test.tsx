@@ -122,6 +122,16 @@ describe('RolesPage', () => {
     expect(screen.getByText('Missing: ATS')).toBeInTheDocument();
   });
 
+  it('explains unsupported resume files before submitting role intake', () => {
+    const actions = renderPage();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Add candidate' }));
+    fireEvent.change(screen.getByLabelText('Resume file'), { target: { files: [new File(['notes'], 'candidate.txt', { type: 'text/plain' })] } });
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Please choose a PDF or DOCX resume.');
+    expect(actions.createCandidateWithResume).not.toHaveBeenCalled();
+  });
+
   it('confirms role deletion and surfaces recoverable action errors', async () => {
     const actions = renderPage({ deleteRole: vi.fn().mockRejectedValue(new Error('Role has linked history')) });
 
