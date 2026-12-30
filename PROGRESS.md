@@ -3745,4 +3745,3 @@ Last verified in this session:
 - Added a backend middleware that emits a safe `Server-Timing` header and logs only method, path, status and duration for requests taking at least one second; credentials and payloads are never logged.
 - Backend regression (331 tests) and API TypeScript checks passed. The change was deployed to Oracle as `ef18e5a`; public `/health` returned HTTP 200 with `Server-Timing: app;dur=3.1`.
 - Oracle Range-CORS and hosted continuity passed after deployment: internal shell 200, Careers shell 200, retired Vercel boundaries 410, protected search 401, readiness 200, 27 public roles and both approved CORS origins.
-
