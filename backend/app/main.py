@@ -102,6 +102,22 @@ app.add_middleware(JsonCompressionMiddleware, minimum_size=1024, compresslevel=5
 
 
 @app.middleware('http')
+async def security_headers(request: Request, call_next):
+    """Apply safe baseline headers at the API boundary.
+
+    TLS/HSTS and the frontend CSP are owned by the hosted edge. These headers
+    are safe for local HTTP tests and protect API responses regardless of
+    whether the request came through the edge or directly to the service.
+    """
+    response = await call_next(request)
+    response.headers.setdefault('X-Content-Type-Options', 'nosniff')
+    response.headers.setdefault('X-Frame-Options', 'DENY')
+    response.headers.setdefault('Referrer-Policy', 'strict-origin-when-cross-origin')
+    response.headers.setdefault('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
+    return response
+
+
+@app.middleware('http')
 async def request_timing(request: Request, call_next):
     """Expose safe request timing and log slow API responses."""
     started = monotonic()

@@ -269,6 +269,14 @@ def test_health_is_public_and_identifies_oracle_service():
     assert 'server-timing' in response.headers['access-control-expose-headers'].lower()
 
 
+def test_api_sets_baseline_security_headers():
+    response = TestClient(app).get('/health')
+    assert response.headers['X-Content-Type-Options'] == 'nosniff'
+    assert response.headers['X-Frame-Options'] == 'DENY'
+    assert response.headers['Referrer-Policy'] == 'strict-origin-when-cross-origin'
+    assert response.headers['Permissions-Policy'] == 'camera=(), microphone=(), geolocation=()'
+
+
 def test_cors_preflight_allows_only_approved_hosted_frontends():
     client = TestClient(app)
     approved = client.options(
