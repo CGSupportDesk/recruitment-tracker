@@ -62,6 +62,7 @@ describe('RoleDashboardPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Complete task: Call candidate' }));
     await waitFor(() => expect(api.updateOracleTask).toHaveBeenCalledWith('task-1', { status: 'Completed' }));
     await waitFor(() => expect(screen.queryByText('Call candidate')).not.toBeInTheDocument());
+    expect(screen.getByRole('status')).toHaveTextContent('Task marked complete.');
   });
 
   it('labels HR Lead task reassignment by task title', async () => {
@@ -78,6 +79,7 @@ describe('RoleDashboardPage', () => {
     const assignment = await screen.findByLabelText('Assign task: Review resume');
     fireEvent.change(assignment, { target: { value: 'exec-1' } });
     await waitFor(() => expect(api.updateOracleTask).toHaveBeenCalledWith('task-2', { assignee_id: 'exec-1' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Task assignment saved.');
   });
 
   it('lets an HR Lead create an assigned team task', async () => {
@@ -102,6 +104,7 @@ describe('RoleDashboardPage', () => {
     }));
     expect(await screen.findByText('Confirm interview')).toBeInTheDocument();
     expect(screen.getByLabelText('New task title')).toHaveValue('');
+    expect(screen.getByRole('status')).toHaveTextContent('Team task created.');
   });
 
   it('keeps the team command centre usable when attendance is unavailable', async () => {

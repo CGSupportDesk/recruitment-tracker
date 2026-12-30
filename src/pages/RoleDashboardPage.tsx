@@ -73,6 +73,7 @@ function ExecutiveDashboard({ profile, roles, candidates }: Props) {
     ReturnType<typeof fetchCommandCentre>
   > | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [actionMessage, setActionMessage] = useState<string | null>(null);
   const [busyTaskId, setBusyTaskId] = useState<string | null>(null);
   useEffect(() => {
     void fetchCommandCentre()
@@ -88,6 +89,7 @@ function ExecutiveDashboard({ profile, roles, candidates }: Props) {
   async function completeTask(taskId: string) {
     setBusyTaskId(taskId);
     setError(null);
+    setActionMessage(null);
     try {
       await updateOracleTask(taskId, { status: "Completed" });
       setCentre((current) =>
@@ -104,6 +106,7 @@ function ExecutiveDashboard({ profile, roles, candidates }: Props) {
             }
           : current,
       );
+      setActionMessage("Task marked complete.");
     } catch (reason) {
       setError(
         reason instanceof Error
@@ -146,6 +149,11 @@ function ExecutiveDashboard({ profile, roles, candidates }: Props) {
           className="rounded-md bg-brand-50 px-4 py-3 text-sm text-brand-700"
         >
           {error}
+        </div>
+      )}
+      {actionMessage && (
+        <div role="status" className="rounded-md bg-brand-50 px-4 py-3 text-sm text-brand-700">
+          {actionMessage}
         </div>
       )}
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -294,6 +302,7 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
   const [newTaskAssignee, setNewTaskAssignee] = useState("");
   const [newTaskDue, setNewTaskDue] = useState("");
   const [creatingTask, setCreatingTask] = useState(false);
+  const [actionMessage, setActionMessage] = useState<string | null>(null);
   useEffect(() => {
     const date = new Date().toISOString().slice(0, 10);
     void Promise.allSettled([
@@ -333,6 +342,7 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
   async function reassignTask(taskId: string, assigneeId: string) {
     setBusyTaskId(taskId);
     setError(null);
+    setActionMessage(null);
     try {
       await updateOracleTask(taskId, { assignee_id: assigneeId || null });
       setTeamTasks((current) =>
@@ -348,6 +358,7 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
             : task,
         ),
       );
+      setActionMessage("Task assignment saved.");
     } catch (reason) {
       setError(
         reason instanceof Error
@@ -365,6 +376,7 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
     }
     setCreatingTask(true);
     setError(null);
+    setActionMessage(null);
     try {
       const created = await createOracleTask({
         title: newTaskTitle.trim(),
@@ -380,6 +392,7 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
       ]);
       setNewTaskTitle("");
       setNewTaskDue("");
+      setActionMessage("Team task created.");
     } catch (reason) {
       setError(
         reason instanceof Error ? reason.message : "Unable to create the task.",
@@ -430,6 +443,11 @@ function LeadDashboard({ clients, roles, candidates }: Props) {
           className="rounded-md bg-brand-50 px-4 py-3 text-sm text-brand-700"
         >
           {error}
+        </div>
+      )}
+      {actionMessage && (
+        <div role="status" className="rounded-md bg-brand-50 px-4 py-3 text-sm text-brand-700">
+          {actionMessage}
         </div>
       )}
       <section>

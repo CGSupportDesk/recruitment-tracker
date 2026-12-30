@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added consistent success feedback to the role-specific dashboards for HR Executive task completion and HR Lead task assignment/creation.
 - Added visible success feedback when a Command Centre task is completed, so the task removal and metric update are confirmed to the user.
 - Added positive save feedback to inline Candidate and Role workspace edits, so assignment, status, interview date, comments and role updates visibly confirm when they succeed while existing error handling remains intact.
 - Completed the dashboard chart status audit: Candidates by Status now includes every pipeline state (New through On Hold), keeps visible numeric summaries for each status and omits zero-value pie labels to avoid clutter while retaining complete counts below.
