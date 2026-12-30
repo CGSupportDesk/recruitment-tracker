@@ -8,7 +8,7 @@ The latest verified frontend runtime release is commit `0b507b1`. Production ver
 
 The hosted frontend runtime is commit `0b507b1`; `infra/verify-live-bundle.ps1` confirms the release marker and content hash. GitHub `main` is currently `95b7025`, containing documentation-only QA evidence after that runtime. The Oracle API/worker remains on the separately verified guarded release `7b028a1`.
 
-Latest guarded Oracle backend rollout: commit `2460a15` was fast-forwarded to the VM; migration `029_client_submission_sharing_checklist.sql` was applied, the API and worker restarted, and local readiness plus configured-origin Range-CORS preflight passed on attempt 1. The live API contract passed 35/35 checks and role isolation passed immediately afterward.
+Latest verified Oracle API/worker release: `7b028a1`; migration `029_client_submission_sharing_checklist.sql` is current, the API and worker are active, and local readiness plus configured-origin Range-CORS verification pass. The live API contract passed 35/35 checks and role isolation passed immediately afterward.
 
 ## Environments
 
@@ -85,7 +85,7 @@ Use this guarded sequence during an approved maintenance window:
 
 ## Safe release sequence
 
-1. Run `python backend/scripts/apply_migrations.py --dry-run`, then apply and verify every pending migration in `backend/migrations/` (currently 001–028) in a backup-backed environment. Do not hard-code an older migration endpoint when new schema files have been added.
+1. Run `python backend/scripts/apply_migrations.py --dry-run`, then apply and verify every pending migration in `backend/migrations/` (currently 001–029) in a backup-backed environment. Do not hard-code an older migration endpoint when new schema files have been added.
 2. Run lint, build, Python compile/tests and API integration tests.
 3. Deploy Oracle API privately and verify health, CORS, authentication, storage and worker processing.
 4. Verify public career application creates exactly one candidate/application transaction.
