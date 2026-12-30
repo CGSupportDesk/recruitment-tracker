@@ -52,6 +52,27 @@ describe('TeamChat', () => {
     expect(onOpenChange).toHaveBeenLastCalledWith(false);
   });
 
+  it('brings a stacked chat panel into view when it opens below the current viewport', async () => {
+    mocks.fetchChat.mockResolvedValue({ messages: [], unread_count: 0 });
+    const originalRect = HTMLElement.prototype.getBoundingClientRect;
+    const originalScroll = HTMLElement.prototype.scrollIntoView;
+    const scrollIntoView = vi.fn();
+    HTMLElement.prototype.getBoundingClientRect = function getBoundingClientRect() {
+      if (this.id === 'team-chat-dialog') return { top: window.innerHeight + 100, bottom: window.innerHeight + 700, left: 0, right: 380, width: 380, height: 600, x: 0, y: window.innerHeight + 100, toJSON: () => ({}) };
+      return originalRect.call(this);
+    };
+    HTMLElement.prototype.scrollIntoView = scrollIntoView;
+    try {
+      render(<TeamChat profile={profile} />);
+      fireEvent.click(await screen.findByRole('button', { name: 'Open team chat' }));
+      await screen.findByRole('dialog', { name: 'Team chat' });
+      await waitFor(() => expect(scrollIntoView).toHaveBeenCalledWith({ block: 'nearest', behavior: 'smooth' }));
+    } finally {
+      HTMLElement.prototype.getBoundingClientRect = originalRect;
+      HTMLElement.prototype.scrollIntoView = originalScroll;
+    }
+  });
+
   it('notifies the host when a new incoming message arrives during polling', async () => {
     vi.useFakeTimers();
     const onIncomingMessage = vi.fn();

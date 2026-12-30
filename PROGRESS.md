@@ -8,6 +8,7 @@
 - Updated AppShell and TeamChat regression assertions. Focused TeamChat/AppShell QA passes 29/29; the full frontend suite passes 284 tests across 35 files, lint and production build pass.
 - The source change is local and pushed to GitHub; the connected Vercel alias remains subject to the documented Hobby quota blocker.
 - Synchronized `infra/verify-live-ui.browser.js` with the no-cover geometry contract: desktop checks require the reserved side column and zero main/panel intersection; mobile checks allow the intentional stacked flow.
+- Added a bounded reveal effect for stacked mobile chat panels so opening the bubble scrolls the panel into view only when it is outside the viewport. Focused TeamChat/AppShell QA passes 30/30 and the full frontend suite passes 285 tests across 35 files.
 
 ### 2026-12-31 — Public-only hosted UI verifier
 
