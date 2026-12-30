@@ -10,7 +10,9 @@ The follow-up storage safety recheck passed **4/4** backend storage tests. It co
 
 The QA case repository now contains 59 rows with the full execution schema, and `npm run check:docs` validates both the required header set and the column count for every row. A hosted read-only Playwright route audit at 390×844 covered all 12 authenticated routes with one named main landmark, no unnamed controls, no page-level overflow and no console errors. The 2027 attendance selector rendered January holiday labels for New Year Day and Republic Day.
 
-The 30 Dec 2026 autonomous release-gate recheck reproduced the 35-file / 239-test frontend result, the 328-test backend result, and passing documentation, landmark, brand, secret and bundle checks. The aggregate gate completed all 15 checks in 136.7 seconds. The existing pytest-asyncio deprecation warning is non-blocking. OCI quota/home-region capacity was not claimed as re-verified because the authenticated Oracle Console was not open in the available browser session.
+The 30 Dec 2026 autonomous release-gate recheck reproduced the 35-file / 239-test frontend result, the 328-test backend result, and passing documentation, landmark, brand, secret and bundle checks. The aggregate gate completed all 15 checks in 142.8 seconds. The existing pytest-asyncio deprecation warning is non-blocking. OCI quota/home-region capacity was not claimed as re-verified because the authenticated Oracle Console was not open in the available browser session.
+
+After the Vercel quota window recovered, production release `20c8401` was deployed and aliased to `truhyre.theclosinggap.net`. The live Chrome verifier passed 11 authenticated routes, 3 mobile checks, 49 responsive checks, 2 role guards, 3 destructive-dialog checks and Careers with zero console/page errors; the five table-caption checks now pass live.
 
 The same pass also ran Python bytecode compilation plus the repository's backup-failure cleanup, resume-volume migration/capacity guard, restore-rehearsal safety and OCI backup-uploader safety scripts; all passed.
 

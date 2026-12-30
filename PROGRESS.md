@@ -33,6 +33,13 @@
 - The live internal alias is serving the latest verified source release; `infra/verify-live-bundle.ps1` confirms release-marker parity and content-hash parity.
 - The Vercel free-plan build-rate limit cleared without a paid upgrade or production mutation.
 
+## 2026-12-30 — Live accessibility release verified
+
+- Production deployment `dpl_7LW8meL4r2CDSidsjSQb8bgrbdPP` reached Ready and was aliased to `truhyre.theclosinggap.net` after the free-plan quota window recovered.
+- `infra/verify-live-bundle.ps1` passed with local/live release marker `20c8401` and matching content hash.
+- Live Chrome QA passed 11 authenticated routes, 3 mobile checks, 49 responsive checks, 2 role guards, 3 destructive-dialog checks and Careers with zero console/page errors.
+- The five previously uncaptained tables on Candidates, Roles, Clients, Reports and Settings now pass the live caption/header-cell accessibility check. `DEF-UI-003` is resolved.
+
 ## 2026-12-30 — Structured QA repository and hosted route audit
 
 - Expanded all 59 maintained test cases to the complete execution schema required by the master goal, and added a structural gate that rejects missing fields or malformed rows; the new public career multipart upload and compatibility fallback are explicitly traced.

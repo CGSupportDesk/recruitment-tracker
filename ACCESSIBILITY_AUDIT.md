@@ -19,8 +19,8 @@ The live Lighthouse baseline identified and the source fixed a missing login `<m
 
 ## Live table-caption recheck — 2026-12-30
 
-- The live Chrome verifier found one table without a caption on each of Candidates, Roles, Clients, Reports and Settings; console, page-error and network checks remained clean.
-- Source commit `0ef1aa8` adds accessible captions to the affected tables. Focused route tests, ESLint and production build pass, but Vercel rejected promotion due to the free-plan daily deployment limit, so the live fix remains **NOT VERIFIED**.
+- Source commit `0ef1aa8` adds accessible captions to the affected tables. The verified production release `20c8401` is now live on `truhyre.theclosinggap.net`.
+- Live Chrome verification passed: 11 authenticated routes, 3 mobile checks, 49 responsive checks, 2 role guards, 3 destructive-dialog checks and Careers, with zero console/page errors. The five affected tables now pass the caption/header-cell check.
 
 ## Live axe evidence — 2026-12-29
 
