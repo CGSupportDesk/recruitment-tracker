@@ -4,6 +4,7 @@
 
 ### Latest repository recheck — 31 December 2026
 
+- Hosted Chrome release gate passed on Vercel deployment `dpl_9Y7W7SJcKSZFo8t6vCSrf5SAMLEL`: 12 internal routes, 3 mobile routes, 49 responsive checks, 2 role checks, 3 destructive-dialog checks, capacity-only readiness handling and zero internal console/page errors. The floating Team Chat bubble, side rail and non-overlap geometry passed.
 - Current full release gate passed 19/19 in 180.4 seconds: 275 frontend tests across 35 files and 354 backend tests, plus lint, build, API typing, bundle/security and recovery-safety checks.
 - Fresh hosted API QA passed 35/35 contract checks and 57/57 role-isolation assertions for Admin, HR Lead and HR Executive; no production mutations were made.
 - Hosted UI verifier now waits for the desktop Team Chat rail to settle before geometry measurement and remains strict on rail presence, non-overlap and overflow; `node --check infra/verify-live-ui.browser.js` passes.
