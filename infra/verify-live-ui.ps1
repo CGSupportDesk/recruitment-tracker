@@ -3,7 +3,8 @@ param(
     [string]$CareersHost = 'https://careers.theclosinggap.net',
     [string]$SessionName = '',
     [ValidateSet('chrome', 'firefox', 'webkit', 'msedge')]
-    [string]$Browser = 'chrome'
+    [string]$Browser = 'chrome',
+    [switch]$PublicOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -15,9 +16,9 @@ if ([string]::IsNullOrWhiteSpace($SessionName)) {
     $SessionName = "truhyre-live-ui-qa-$([guid]::NewGuid().ToString('N'))"
 }
 
-if ([string]::IsNullOrWhiteSpace($env:TRUHYRE_QA_ADMIN_PASSWORD) -or
+if (-not $PublicOnly -and ([string]::IsNullOrWhiteSpace($env:TRUHYRE_QA_ADMIN_PASSWORD) -or
     [string]::IsNullOrWhiteSpace($env:TRUHYRE_QA_LEAD_PASSWORD) -or
-    [string]::IsNullOrWhiteSpace($env:TRUHYRE_QA_EXECUTIVE_PASSWORD)) {
+    [string]::IsNullOrWhiteSpace($env:TRUHYRE_QA_EXECUTIVE_PASSWORD))) {
     throw 'Set TRUHYRE_QA_ADMIN_PASSWORD, TRUHYRE_QA_LEAD_PASSWORD and TRUHYRE_QA_EXECUTIVE_PASSWORD. Password values are read from the environment and never embedded in the browser script.'
 }
 
@@ -26,15 +27,19 @@ $env:TRUHYRE_QA_UI_CAREERS_HOST = $CareersHost.TrimEnd('/')
 
 $browserScriptPath = Join-Path $PSScriptRoot 'verify-live-ui.browser.js'
 $runtimeScriptPath = Join-Path ([System.IO.Path]::GetTempPath()) ("truhyre-live-ui-{0}.js" -f ([guid]::NewGuid().ToString('N')))
-$credentials = @{
-    admin = @{ username = if ($env:TRUHYRE_QA_ADMIN_USERNAME) { $env:TRUHYRE_QA_ADMIN_USERNAME } else { 'admin' }; password = $env:TRUHYRE_QA_ADMIN_PASSWORD }
-    lead = @{ username = if ($env:TRUHYRE_QA_LEAD_USERNAME) { $env:TRUHYRE_QA_LEAD_USERNAME } else { 'sach' }; password = $env:TRUHYRE_QA_LEAD_PASSWORD }
-    executive = @{ username = if ($env:TRUHYRE_QA_EXECUTIVE_USERNAME) { $env:TRUHYRE_QA_EXECUTIVE_USERNAME } else { 'kris' }; password = $env:TRUHYRE_QA_EXECUTIVE_PASSWORD }
+$credentials = if ($PublicOnly) { $null } else {
+    @{
+        admin = @{ username = if ($env:TRUHYRE_QA_ADMIN_USERNAME) { $env:TRUHYRE_QA_ADMIN_USERNAME } else { 'admin' }; password = $env:TRUHYRE_QA_ADMIN_PASSWORD }
+        lead = @{ username = if ($env:TRUHYRE_QA_LEAD_USERNAME) { $env:TRUHYRE_QA_LEAD_USERNAME } else { 'sach' }; password = $env:TRUHYRE_QA_LEAD_PASSWORD }
+        executive = @{ username = if ($env:TRUHYRE_QA_EXECUTIVE_USERNAME) { $env:TRUHYRE_QA_EXECUTIVE_USERNAME } else { 'kris' }; password = $env:TRUHYRE_QA_EXECUTIVE_PASSWORD }
+    }
 }
 $runtimeScript = Get-Content -LiteralPath $browserScriptPath -Raw
 $runtimeScript = $runtimeScript.Replace('__TRUHYRE_QA_UI_INTERNAL_HOST__', $env:TRUHYRE_QA_UI_INTERNAL_HOST)
 $runtimeScript = $runtimeScript.Replace('__TRUHYRE_QA_UI_CAREERS_HOST__', $env:TRUHYRE_QA_UI_CAREERS_HOST)
-$runtimeScript = $runtimeScript.Replace('__TRUHYRE_QA_CREDENTIALS__', ($credentials | ConvertTo-Json -Compress -Depth 4))
+$credentialsJson = if ($PublicOnly) { 'null' } else { $credentials | ConvertTo-Json -Compress -Depth 4 }
+$runtimeScript = $runtimeScript.Replace('__TRUHYRE_QA_CREDENTIALS__', $credentialsJson)
+$runtimeScript = $runtimeScript.Replace('__TRUHYRE_QA_PUBLIC_ONLY__', $(if ($PublicOnly) { 'true' } else { 'false' }))
 [System.IO.File]::WriteAllText($runtimeScriptPath, $runtimeScript)
 
 try {

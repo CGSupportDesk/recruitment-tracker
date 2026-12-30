@@ -2,11 +2,16 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+### 2026-12-31 — Public-only hosted UI verifier
+
+- Added explicit `-PublicOnly` mode to `infra/verify-live-ui.ps1` / `verify-live-ui.browser.js`. It checks only the public internal login shell and Careers portal, including accessibility landmarks, reduced motion, responsive overflow and unexpected console/page errors; it never attempts authentication and does not weaken the default role matrix.
+- The live public-only Chrome smoke passed with Careers loaded, zero unexpected console errors and zero page errors. `node --check infra/verify-live-ui.browser.js` passes. Authenticated Admin/Lead/Executive smoke remains separate and still requires environment-only QA passwords.
+
 ### 2026-12-31 — Semantic workflow badge colors
 
 - Updated the shared `Badge` component so workflow states communicate meaning through the existing truhyre palette: sky for active/in-progress, amber for pending/on-hold, teal for completed/selected, violet for screening/interview scheduling and rose for rejected/cancelled.
 - Added four semantic color regression cases plus the updated interview-scheduled contract. Focused Badge QA passes 9/9; full frontend regression passes 283 tests across 35 files, brand consistency, lint and production build pass.
-- Commit `b5d15bd` is pushed to `main`. The connected Vercel project has not yet promoted this commit; the custom domain remains verified at `bdc6aa1`, so the UI change is not claimed live.
+- Commit `b5d15bd` is pushed to `main`. Connected Vercel deployment `3d8d929` is Ready/Current; live bundle verification confirms the runtime content hash for the semantic badge update.
 
 ### 2026-12-31 — Team Chat popup layout correction
 

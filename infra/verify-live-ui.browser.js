@@ -1,10 +1,11 @@
-/* global __TRUHYRE_QA_CREDENTIALS__, document, fetch, getComputedStyle, localStorage, PopStateEvent, sessionStorage, window */
+/* global __TRUHYRE_QA_CREDENTIALS__, __TRUHYRE_QA_PUBLIC_ONLY__, document, fetch, getComputedStyle, localStorage, PopStateEvent, sessionStorage, window */
 /* eslint-disable @typescript-eslint/no-unused-expressions */
 
 async page => {
   const base = "__TRUHYRE_QA_UI_INTERNAL_HOST__";
   const careers = "__TRUHYRE_QA_UI_CAREERS_HOST__";
   const credentials = __TRUHYRE_QA_CREDENTIALS__;
+  const publicOnly = __TRUHYRE_QA_PUBLIC_ONLY__;
   const errors = [];
   const consoleErrors = [];
   const pageErrors = [];
@@ -293,76 +294,95 @@ async page => {
     }
   }
 
-  await login("admin");
-  await auditKeyboardEntry();
-  await auditReducedMotion();
-  await auditFloatingTeamChat("admin desktop");
-  // Include the authenticated landing page explicitly. The remaining routes
-  // are the secondary navigation surfaces; together this is the complete
-  // internal route set exposed by the shell.
-  const routes = ["/", "/command-centre", "/briefcase", "/candidates", "/resume-database", "/submissions", "/roles", "/clients", "/placements", "/attendance", "/reports", "/settings"];
+  async function auditPublicShell() {
+    currentRoute = "public-login";
+    await page.goto(base, { waitUntil: "domcontentloaded", timeout: 20000 });
+    await page.getByRole("textbox", { name: "Username" }).waitFor({ state: "visible", timeout: 15000 }).catch(() => errors.push("public login: username field missing"));
+    if (!(await page.getByRole("textbox", { name: "Password" }).count())) errors.push("public login: password field missing");
+    if (!(await page.getByRole("button", { name: "Sign in" }).count())) errors.push("public login: sign-in control missing");
+    await auditAccessibility("public login");
+    await auditReducedMotion();
+    for (const width of [320, 390, 768]) {
+      await page.setViewportSize({ width, height: width < 768 ? 844 : 900 });
+      const metrics = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth }));
+      if (metrics.scrollWidth > metrics.width + 1) errors.push(`public login: horizontal overflow at ${width}px`);
+    }
+  }
+
+  let routes = [];
   let storageCapacityChecks = 0;
-  for (const route of routes) {
-    currentRoute = route;
-    await navigateInternal(route);
-    await waitForMain(route);
-    const body = await page.locator("body").innerText();
-    if (body.includes("Sign in") || /temporarily unavailable|could not be reached|something went wrong|unexpected error/i.test(body)) errors.push(`admin ${route}: error state`);
-    if (route === "/settings") {
-      await page.getByText("Data retention audit", { exact: true }).waitFor({ state: "visible", timeout: 15000 }).catch(() => errors.push("admin /settings: retention audit did not render"));
-      const settingsBody = await page.locator("body").innerText();
-      if (!/Capacity target:.*(?:Met|Not met|Not verified)/.test(settingsBody)) {
-        errors.push("admin /settings: storage capacity status missing or unrecognized");
-      }
-      storageCapacityChecks += 1;
-    }
-    await auditAccessibility(route);
-  }
-  const destructiveDialogChecks = (await auditDestructiveDialogs("/clients")) + (await auditDestructiveDialogs("/roles")) + (await auditDestructiveDialogs("/settings"));
-  await page.setViewportSize({ width: 390, height: 844 });
-  await auditFloatingTeamChat("admin mobile");
-  for (const route of ["/attendance", "/resume-database", "/briefcase"]) {
-    currentRoute = `${route}:mobile`;
-    await navigateInternal(route);
-    await waitForMain(route, `${route}: mobile main landmark`);
-    const metrics = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth }));
-    if (metrics.scrollWidth > metrics.width + 1) errors.push(`admin ${route}: horizontal overflow at 390px`);
-  }
-  const responsiveRoutes = ["/attendance", "/resume-database", "/briefcase", "/clients", "/roles", "/reports", "/settings"];
-  const responsiveWidths = [320, 360, 375, 390, 414, 768, 1024];
+  let destructiveDialogChecks = 0;
   let responsiveChecks = 0;
-  for (const width of responsiveWidths) {
-    await page.setViewportSize({ width, height: width < 768 ? 844 : 900 });
-    for (const route of responsiveRoutes) {
-      currentRoute = `${route}:${width}px`;
+  if (publicOnly) {
+    await auditPublicShell();
+  } else {
+    await login("admin");
+    await auditKeyboardEntry();
+    await auditReducedMotion();
+    await auditFloatingTeamChat("admin desktop");
+    // Include the authenticated landing page explicitly. The remaining routes
+    // are the secondary navigation surfaces; together this is the complete
+    // internal route set exposed by the shell.
+    routes = ["/", "/command-centre", "/briefcase", "/candidates", "/resume-database", "/submissions", "/roles", "/clients", "/placements", "/attendance", "/reports", "/settings"];
+    for (const route of routes) {
+      currentRoute = route;
       await navigateInternal(route);
-      await waitForMain(route, `${route}: ${width}px responsive main landmark`);
-      const metrics = await page.evaluate(() => {
-        const width = document.documentElement.clientWidth;
-        const offenders = Array.from(document.querySelectorAll("body *")).map((element) => {
-          const rect = element.getBoundingClientRect();
-          return { tag: element.tagName.toLowerCase(), className: element.className, left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width), clientWidth: element.clientWidth, scrollWidth: element.scrollWidth };
-        }).filter((item) => item.right > width + 1 || item.left < -1 || item.scrollWidth > item.clientWidth + 1).sort((a, b) => Math.max(b.right - width, b.scrollWidth - b.clientWidth) - Math.max(a.right - width, a.scrollWidth - a.clientWidth)).slice(0, 5);
-        return { width, documentScrollWidth: document.documentElement.scrollWidth, bodyScrollWidth: document.body.scrollWidth, offenders };
-      });
-      responsiveChecks += 1;
-      if (metrics.scrollWidth > metrics.width + 1) errors.push(`admin ${route}: horizontal overflow at ${width}px (${JSON.stringify(metrics.offenders)})`);
+      await waitForMain(route);
+      const body = await page.locator("body").innerText();
+      if (body.includes("Sign in") || /temporarily unavailable|could not be reached|something went wrong|unexpected error/i.test(body)) errors.push(`admin ${route}: error state`);
+      if (route === "/settings") {
+        await page.getByText("Data retention audit", { exact: true }).waitFor({ state: "visible", timeout: 15000 }).catch(() => errors.push("admin /settings: retention audit did not render"));
+        const settingsBody = await page.locator("body").innerText();
+        if (!/Capacity target:.*(?:Met|Not met|Not verified)/.test(settingsBody)) errors.push("admin /settings: storage capacity status missing or unrecognized");
+        storageCapacityChecks += 1;
+      }
+      await auditAccessibility(route);
     }
-  }
-  await page.setViewportSize({ width: 1280, height: 900 });
+    destructiveDialogChecks = (await auditDestructiveDialogs("/clients")) + (await auditDestructiveDialogs("/roles")) + (await auditDestructiveDialogs("/settings"));
+    await page.setViewportSize({ width: 390, height: 844 });
+    await auditFloatingTeamChat("admin mobile");
+    for (const route of ["/attendance", "/resume-database", "/briefcase"]) {
+      currentRoute = `${route}:mobile`;
+      await navigateInternal(route);
+      await waitForMain(route, `${route}: mobile main landmark`);
+      const metrics = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth }));
+      if (metrics.scrollWidth > metrics.width + 1) errors.push(`admin ${route}: horizontal overflow at 390px`);
+    }
+    const responsiveRoutes = ["/attendance", "/resume-database", "/briefcase", "/clients", "/roles", "/reports", "/settings"];
+    const responsiveWidths = [320, 360, 375, 390, 414, 768, 1024];
+    for (const width of responsiveWidths) {
+      await page.setViewportSize({ width, height: width < 768 ? 844 : 900 });
+      for (const route of responsiveRoutes) {
+        currentRoute = `${route}:${width}px`;
+        await navigateInternal(route);
+        await waitForMain(route, `${route}: ${width}px responsive main landmark`);
+        const metrics = await page.evaluate(() => {
+          const width = document.documentElement.clientWidth;
+          const offenders = Array.from(document.querySelectorAll("body *")).map((element) => {
+            const rect = element.getBoundingClientRect();
+            return { tag: element.tagName.toLowerCase(), className: element.className, left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width), clientWidth: element.clientWidth, scrollWidth: element.scrollWidth };
+          }).filter((item) => item.right > width + 1 || item.left < -1 || item.scrollWidth > item.clientWidth + 1).sort((a, b) => Math.max(b.right - width, b.scrollWidth - b.clientWidth) - Math.max(a.right - width, a.scrollWidth - a.clientWidth)).slice(0, 5);
+          return { width, documentScrollWidth: document.documentElement.scrollWidth, bodyScrollWidth: document.body.scrollWidth, offenders };
+        });
+        responsiveChecks += 1;
+        if (metrics.scrollWidth > metrics.width + 1) errors.push(`admin ${route}: horizontal overflow at ${width}px (${JSON.stringify(metrics.offenders)})`);
+      }
+    }
+    await page.setViewportSize({ width: 1280, height: 900 });
 
-  await login("lead");
-  await page.getByText("Lead today", { exact: false }).waitFor({ state: "visible", timeout: 15000 }).catch(() => undefined);
-  if (!/Lead today/.test(await page.locator("body").innerText())) errors.push("lead: team dashboard heading missing");
-  await navigateGuardedRoute("/settings");
-  await assertHomeRedirect("/settings", "lead settings");
+    await login("lead");
+    await page.getByText("Lead today", { exact: false }).waitFor({ state: "visible", timeout: 15000 }).catch(() => undefined);
+    if (!/Lead today/.test(await page.locator("body").innerText())) errors.push("lead: team dashboard heading missing");
+    await navigateGuardedRoute("/settings");
+    await assertHomeRedirect("/settings", "lead settings");
 
-  await login("executive");
-  await page.getByText("Good morning", { exact: false }).waitFor({ state: "visible", timeout: 15000 }).catch(() => undefined);
-  if (!/Good morning/.test(await page.locator("body").innerText())) errors.push("executive: personal dashboard heading missing");
-  for (const route of ["/clients", "/reports"]) {
-    await navigateGuardedRoute(route);
-    await assertHomeRedirect(route, `executive ${route}`);
+    await login("executive");
+    await page.getByText("Good morning", { exact: false }).waitFor({ state: "visible", timeout: 15000 }).catch(() => undefined);
+    if (!/Good morning/.test(await page.locator("body").innerText())) errors.push("executive: personal dashboard heading missing");
+    for (const route of ["/clients", "/reports"]) {
+      await navigateGuardedRoute(route);
+      await assertHomeRedirect(route, `executive ${route}`);
+    }
   }
 
   await auditReadinessCapacity();
@@ -387,5 +407,5 @@ async page => {
   if (errors.length || unexpectedConsoleErrors.length || pageErrors.length || unexpectedFailedResponses.length) {
     throw new Error(JSON.stringify({ errors, consoleErrors: unexpectedConsoleErrors, pageErrors, failedResponses: unexpectedFailedResponses }));
   }
-  return JSON.stringify({ adminRoutes: routes.length, mobileRoutes: 3, responsiveChecks, roleChecks: 2, destructiveDialogChecks, storageCapacityChecks, capacityGate: capacityGateObserved ? "resume_storage_capacity_unavailable" : "ready", careers: "loaded", consoleErrors: 0, pageErrors: 0 });
+  return JSON.stringify({ mode: publicOnly ? "public" : "authenticated", adminRoutes: routes.length, mobileRoutes: publicOnly ? 0 : 3, responsiveChecks, roleChecks: publicOnly ? 0 : 2, destructiveDialogChecks, storageCapacityChecks, capacityGate: capacityGateObserved ? "resume_storage_capacity_unavailable" : "ready", careers: "loaded", consoleErrors: 0, pageErrors: 0 });
 }
