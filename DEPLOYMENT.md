@@ -6,6 +6,8 @@ The GitHub source of truth is `CGSupportDesk/recruitment-tracker`. The authorita
 
 The latest verified frontend runtime release is commit `dbe55d9`. Production verification against the custom domain passed in Chrome, Firefox and WebKit with 11 internal routes, 3 mobile routes, 49 responsive checks, 2 role guards, destructive-dialog checks, Careers loading, and zero console/page errors. The promoted lazy Settings chunk contains the conservative Admin storage-capacity display. The live runtime includes the near-bottom-aware Team Chat behavior, stale-refresh protection, refined data-row focus state and Attendance selection/focus refinement. Vercel may rename hashed assets between build environments, so the release marker and content hash are the authoritative checks.
 
+The current GitHub `main` source is newer than that recorded hosted runtime: commit `27dcfbd` changes the always-open Team Chat shell to an explicit reserved desktop grid column and a stacked mobile layout. Local focused tests, lint and production build pass. Do not call this source-only change live until the release-marker and hosted bundle verifier are rerun after a Ready deployment.
+
 Latest guarded Oracle backend rollout: commit `2460a15` was fast-forwarded to the VM; migration `029_client_submission_sharing_checklist.sql` was applied, the API and worker restarted, and local readiness plus configured-origin Range-CORS preflight passed on attempt 1. The live API contract passed 35/35 checks and role isolation passed immediately afterward.
 
 ## Environments

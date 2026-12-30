@@ -27,3 +27,11 @@ Candidate metadata belongs in Oracle PostgreSQL, while original PDF/DOCX files b
 ## D-007 — tune PostgreSQL planner to the Always Free VM
 
 The Oracle VM has roughly 500 MiB RAM and cannot truthfully use PostgreSQL's default 4 GB `effective_cache_size`. The live database was tuned with reloadable settings `effective_cache_size = 256MB` and `random_page_cost = 1.1`; no restart, schema, data, shape or billing change was made. The default `engineer` search plan now uses the existing `candidates_search_document_gin` index instead of a sequential scan. Keep the application-local `enable_seqscan = off` guard as a defensive compatibility measure and revalidate after any VM capacity change.
+
+## D-008 — keep the free infrastructure boundary explicit
+
+The current Vercel Hobby project remains a deployment/testing surface only until commercial eligibility is resolved: Vercel's current terms and pricing documentation restrict Hobby to personal or non-commercial use. No paid upgrade is authorized by the project scope. Oracle Always Free remains the no-cost backend/storage path; its current documentation provides 200 GB combined boot/block-volume storage in the tenancy home region, but a new resume volume must be confirmed as Always Free-eligible before creation. This decision records policy and safety boundaries; it does not create or change cloud resources.
+
+## D-009 — Team Chat is a reserved sibling workspace column
+
+Team Chat is always rendered for authenticated users, without a close control. At desktop widths it occupies a dedicated grid column beside the main route content; at smaller widths it becomes a normal full-width stacked section. The layout must reserve space in document flow and must not use a floating/fixed overlay that covers route content.

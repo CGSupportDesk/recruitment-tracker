@@ -3886,3 +3886,7 @@ Last verified in this session:
 
 - A follow-up ranked burst returned 20/20 HTTP 200 with end-to-end wall times of 212.8–331.9ms while the API `Server-Timing` values were 3.6–51.3ms.
 - The evidence localizes the current variance to the public connection/edge path rather than database execution or the API handler for this sample; no unsafe VM tuning was attempted.
+# Current source follow-up — 31 December 2026
+
+- Pushed `27dcfbd` to `main`: the always-open Team Chat now uses a reserved desktop grid column and a full-width stacked layout below desktop breakpoints, so it remains visible without covering route content. No close button is rendered. Focused shell/chat tests (25/25), lint and production build pass. Hosted promotion remains unclaimed until bundle parity is rechecked.
+- Rechecked provider constraints using current official documentation: Vercel Hobby is personal/non-commercial only; Oracle Always Free provides 200 GB combined boot/block storage in the tenancy home region, with outside-home-region block volumes potentially billable. No plan, billing or cloud resource changes were made.

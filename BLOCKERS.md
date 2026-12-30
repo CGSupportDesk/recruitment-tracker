@@ -7,6 +7,7 @@
 - Vercel’s connected Git repository remains healthy and the production alias serves release `7b028a1`; the live bundle verifier passes. The Oracle API/worker services are active on the same release. No Vercel project setting, domain, secret or billing state was changed.
 - These latest commits have been pushed to GitHub. They are not claimed as production-promoted until the hosted release marker and bundle parity are rechecked; no production data, DNS, billing or infrastructure state was changed in this work.
 - The last recorded hosted runtime remains the historical marker documented below. This distinction is intentional so source QA is not presented as live-runtime evidence.
+- Current source follow-up: commit `27dcfbd` reserves a dedicated desktop grid column for the always-open Team Chat and stacks it below content at smaller widths. Focused chat/shell tests (25/25), lint and production build pass. The hosted alias has not been rechecked for this source-only layout change, so it is not claimed live here.
 
 ## Historical source/live read-only recheck
 
@@ -210,6 +211,12 @@
 - Attempted: verified account/team metadata without changing billing.
 - Current free-state note: the user explicitly prohibited payment or upgrades. The existing Hobby project is serving `truhyre.theclosinggap.net` over HTTPS, but Vercel's official policy confirms that Hobby is limited to personal or non-commercial use; this business workload cannot be declared commercially eligible on the free plan.
 - Next action: obtain a business/commercial eligibility decision before treating this free Hobby deployment as the final commercial production arrangement; do not upgrade or incur cost automatically.
+
+### Provider policy recheck — 31 December 2026
+
+- Vercel's current [Terms of Service](https://vercel.com/legal/terms) say Hobby use is limited to personal or non-commercial use, and the current [pricing page](https://vercel.com/pricing) describes Hobby the same way. The internal truhyre recruitment system is therefore technically deployable on the existing Hobby project but cannot be declared commercially eligible under that plan.
+- Oracle's current [Always Free resources documentation](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) states that the home region includes 200 GB total of combined boot and block-volume storage, with five volume backups, and that block volumes created outside the tenancy home region incur regular charges. The 50 GB resume-volume plan is feasible only after confirming the tenancy home region and a zero-cost eligibility label in OCI Console.
+- No Vercel plan, billing setting, Oracle resource, volume, DNS record or production data was changed during this recheck.
 
 ### B-003 — external infrastructure access
 
