@@ -45,6 +45,8 @@ def validate_database_url(value: str, label: str) -> None:
     parsed = urlparse(asyncpg_database_url(value))
     if parsed.scheme != 'postgresql' or not parsed.hostname:
         raise SystemExit(f'{label} must be a PostgreSQL URL with a hostname.')
+    if not parsed.path.strip('/'):
+        raise SystemExit(f'{label} must include a database name in the URL path.')
 
 
 def validate_apply_confirmation(apply_staff: bool, confirmation: str | None) -> None:
@@ -59,8 +61,8 @@ def validate_cutover_targets(apply_staff: bool, source_url: str, target_url: str
     # same-endpoint write guard merely by using a different scheme spelling.
     source = urlparse(asyncpg_database_url(source_url))
     target = urlparse(asyncpg_database_url(target_url))
-    source_endpoint = (source.scheme, source.hostname, source.port, source.path)
-    target_endpoint = (target.scheme, target.hostname, target.port, target.path)
+    source_endpoint = (source.scheme, source.hostname, source.port or 5432, source.path.rstrip('/'))
+    target_endpoint = (target.scheme, target.hostname, target.port or 5432, target.path.rstrip('/'))
     if source_endpoint == target_endpoint:
         raise SystemExit('Refusing staff migration because source and target database endpoints are identical.')
 

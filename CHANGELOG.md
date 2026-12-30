@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Hardened the Neon-to-Oracle cutover preflight so the explicit staff-migration write guard normalizes both `postgresql://` and `postgresql+asyncpg://` URLs before comparing endpoints; added regression coverage and re-ran the 16-check release gate (335 backend tests passed).
+- Hardened the Neon-to-Oracle cutover preflight so the explicit staff-migration write guard canonicalizes PostgreSQL schemes, default ports and trailing slashes, and rejects URLs without a database name; added regression coverage and re-ran the 16-check release gate (337 backend tests passed).
 - Hardened live bundle verification to inspect referenced lazy route chunks and to fail when frontend runtime source changed after the live release marker. Local/Vercel chunk hashes may differ by build environment, but missing chunks and source/live release drift are now blocking signals.
 - Verified the Git-connected Vercel promotion of `c840e3a`: lazy-bundle/source-drift verification, hosted continuity and the authenticated Chrome UI matrix all passed; the Reports heading fix is confirmed live with zero console/page errors.
 - Re-ran live Oracle QA after the release-evidence synchronization: API contracts 35/35, role isolation 57/57 and mutation boundaries 36/36 passed without production mutations.
