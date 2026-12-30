@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-30 — Smart Resume latency recheck
+
+- The read-only authenticated benchmark returned 20/20 HTTP 200 at concurrency 4 for both ranked `engineer` and default no-query searches.
+- Ranked search measured median 223.7 ms and p95 1,417.8 ms; default search measured median 233.6 ms and p95 247.8 ms. A sequential ranked run measured p95 264.4 ms.
+- Search correctness and warm/default performance remain healthy; intermittent public cold/concurrent ranked variance remains documented under B-010. No data or infrastructure was changed.
+
 ## 2026-12-30 — Storage capacity failure-path coverage
 
 - Added a backend retention-audit regression proving that unavailable disk telemetry returns null total/free capacity and `storage_capacity_compliant: false`.
