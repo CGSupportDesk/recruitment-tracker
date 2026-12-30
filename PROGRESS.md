@@ -2,6 +2,7 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+- Re-ran the complete 16-check release gate against the latest responsive-layout source: 267 frontend tests, 345 backend tests, brand/landmark/docs/tracked-secret checks, lint, production build, API TypeScript, bundle budget, Python/dependency audit and backup/restore/OCI safety all passed. The only output was the known ErrorBoundary failure-path logging and one existing pytest-asyncio deprecation warning.
 - Added the same narrow-column responsive table treatment to Clients, including labelled fields and an explicit Actions cell. Focused Clients/Roles tests passed 9/9 and the full frontend suite remained 267/267; commit `8009c17` is pushed, with live promotion still waiting on Vercel quota recovery.
 - Widened the desktop shell to use more available viewport width (`max-w-[1840px]` with reduced 2xl padding), directly addressing the excessive margins in the supplied Candidates screenshot while retaining the narrow-column card fallback. AppShell/Candidates focused tests passed 23/23 and full frontend regression passed 267/267; commit `8405b06` is pushed, but live promotion remains behind the Vercel free deployment quota.
 - Applied the narrow-column table treatment to Roles and Reports as well as Candidates, so dense workspace tables share the same labelled-card fallback when the chat column reduces available width. Focused Roles/Reports tests passed 12/12 and the full frontend suite remained 267/267; commit `63d7476` is pushed, while Vercel promotion remains quota-limited.
