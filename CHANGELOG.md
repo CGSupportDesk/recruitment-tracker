@@ -3,6 +3,7 @@
 ## Unreleased
 
 - QA: added a strictly public `-PublicOnly` hosted UI verifier mode for login/Careers/accessibility/responsive checks when authenticated QA passwords are unavailable; it never bypasses or replaces the authenticated role matrix.
+- QA: added three bounded Careers-load retries and narrow Hostinger challenge-response classification; public-only smoke now passes in Chrome, Firefox, WebKit and Edge while persistent Careers failures remain fatal.
 - UI: workflow status badges now use semantic truhyre accents instead of rendering nearly every state in the same red treatment. Focused Badge QA passes 9/9 and the full frontend suite passes 283 tests; the runtime content hash is live through connected deployment `3d8d929`.
 - Release QA: reran the complete 19-check gate; 279 frontend tests across 35 files and 357 backend tests passed in 155.4 seconds. Live bundle verification passed for `truhyre.theclosinggap.net`, including the floating Team Chat bubble, unread count and persistent message alerts. No production data or infrastructure was changed.
 

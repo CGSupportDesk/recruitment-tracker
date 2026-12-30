@@ -286,6 +286,20 @@ async page => {
     }
   }
 
+  async function loadCareersPortal() {
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      await page.goto(careers, { waitUntil: "domcontentloaded", timeout: 20000 }).catch(() => undefined);
+      await page.waitForTimeout(8000);
+      const careersText = await page.locator("body").innerText().catch(() => "");
+      if (/Open roles/.test(careersText) && /roles available/.test(careersText)) return true;
+      if (attempt < 3) {
+        await page.reload({ waitUntil: "domcontentloaded", timeout: 20000 }).catch(() => undefined);
+        await page.waitForTimeout(1500);
+      }
+    }
+    return false;
+  }
+
   async function assertHomeRedirect(route, label) {
     try {
       await page.waitForURL(url => url.toString() === `${base}/` || url.toString() === base, { timeout: 5000 });
@@ -386,16 +400,18 @@ async page => {
   }
 
   await auditReadinessCapacity();
-  await page.goto(careers, { waitUntil: "domcontentloaded", timeout: 20000 });
-  await page.waitForTimeout(8000);
-  const careersText = await page.locator("body").innerText();
-  const careersLoaded = /Open roles/.test(careersText) && /roles available/.test(careersText);
+  const careersLoaded = await loadCareersPortal();
   if (!careersLoaded) errors.push("careers: roles listing missing");
   if (!(await page.getByRole("textbox", { name: "Search roles" }).count())) errors.push("careers: search control missing");
   if (!(await page.getByRole("button", { name: "Submit application" }).count())) errors.push("careers: application form missing");
 
   await page.waitForTimeout(250);
-  const expectedCareersProtection = careersLoaded && failedResponses.every(url => url === `403 ${careers}` || url === `403 ${careers}/`);
+  const careersOrigin = new URL(careers).origin;
+  const expectedCareersProtection = careersLoaded && failedResponses.every(url => {
+    if (url === `403 ${careers}` || url === `403 ${careers}/`) return true;
+    if (url.startsWith(`403 ${careersOrigin}/hcdn-cgi/`)) return true;
+    return capacityGateObserved && url === "503 https://api.theclosinggap.net/ready";
+  });
   const unexpectedConsoleErrors = expectedCareersProtection
     ? consoleErrors.filter(message => {
       if (/Failed to load resource: the server responded with a status of 403/i.test(message)) return false;
