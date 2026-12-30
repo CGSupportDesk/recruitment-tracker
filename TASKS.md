@@ -19,7 +19,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Add expiring staff sessions with server-side JWT expiry validation.
 - [DONE] Add audit events for user, candidate, assignment, attendance and submission changes.
 - [IN PROGRESS] Verify retention, deletion and recovery policies for candidate personal data; configurable read-only retention audit is implemented, while deletion/anonymization awaits an approved policy and legal-hold process.
-- [IN PROGRESS] Provision an approved private Oracle resume volume of at least 50 GB and migrate/verify the existing resume files before the library grows; current VM root storage is 30 GB with approximately 9.1 GB free.
+- [IN PROGRESS] Provision an approved private Oracle resume volume of at least 50 GB and migrate/verify the existing resume files before the library grows; the latest read-only host check reports a 30 GB root filesystem with approximately 6.5 GB free and no dedicated resume mount.
 
 ## P1 — role-first product experience
 
