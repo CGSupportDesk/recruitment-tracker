@@ -4,7 +4,7 @@
 
 ### Latest repository recheck — 31 December 2026
 
-- Full release gate passed all 19 checks in 99.2 seconds: 268 frontend tests across 35 files, 352 backend tests, lint, production build, API typing, bundle security, dependency scans and backup/restore/OCI safety checks.
+- Full release gate passed all 19 checks in 97.9 seconds: 268 frontend tests across 35 files, 353 backend tests, lint, production build, API typing, bundle security, dependency scans and backup/restore/OCI safety checks.
 - The emitted initial bundle now has a focused sensitive-marker scan; the current production build passes with no database URL, provider host, private-key header or credential prefix in the entry bundle. The tracked-secret scan also passes across 286 tracked files.
 - Floating Team Chat verification now covers the fixed bubble, unread state, popup geometry, no reserved layout column and in-app incoming-message toast; the live verifier is lint-clean and syntax-valid.
 - Focused TeamChat/AppShell regression now passes 21/21, including preservation of separate alerts when multiple incoming messages arrive in one polling cycle. This is an incremental focused result; the last complete release-gate run remains recorded separately above.

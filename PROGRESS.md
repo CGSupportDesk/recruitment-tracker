@@ -4,6 +4,7 @@
 
 ### 2026-12-31 — complete local release gate restored
 
+- Added baseline API security response headers at the FastAPI boundary and regression coverage in `ce258df`. The complete release gate passes all 19 checks in 97.9 seconds with 268 frontend tests and 353 backend tests. The live Vercel runtime remains the previously verified deployment because the free-tier deployment quota is still exhausted.
 - Added an “Open team chat” action and an explicit “more new messages” summary to incoming alerts so users can reach the popup without silently losing older alerts. The focused TeamChat/AppShell slice passes 22/22; the full frontend suite now passes 268 tests. The controlled Vercel promotion remains queued behind the free-tier daily deployment quota and is not claimed live.
 - Promoted commit `dc4c932` to Vercel deployment `dpl_H51jZz6ntDQRPULAM9GVjTwdcfTb`; live bundle binding and hosted continuity passed for the custom domain.
 - Closed the multiple-incoming-message notification gap: AppShell now queues distinct Team Chat alerts instead of replacing earlier messages from the same poll. Focused TeamChat/AppShell QA passes 21/21; TypeScript/Vite build, bundle safety and documentation checks pass.

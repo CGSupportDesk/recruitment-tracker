@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added baseline API security response headers (`nosniff`, frame denial, strict referrer policy and a restrictive permissions policy) with regression coverage. The complete local release gate passes all 19 checks in 97.9 seconds with 268 frontend tests and 353 backend tests; the latest source is not yet live because Vercel's free-tier daily deployment quota remains exhausted.
 - Added a direct “Open team chat” action and an explicit “more new messages” summary when several alerts arrive. Local focused QA/build checks pass (22 focused, 268 full frontend tests); Vercel promotion remains pending the free-tier daily deployment quota and is not claimed live.
 - Promoted `dc4c932` as Vercel deployment `dpl_H51jZz6ntDQRPULAM9GVjTwdcfTb`; exact live bundle binding and hosted continuity passed for `truhyre.theclosinggap.net`.
 - Fixed the Team Chat notification race where multiple messages received in one poll could overwrite each other. Distinct incoming messages now remain as separate in-app alerts (up to three visible alerts), with unread counts still preserved on the bubble; focused TeamChat/AppShell QA passes 21/21.
