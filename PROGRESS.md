@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-30 — Fresh live Oracle contract and role-isolation recheck
+
+- Read-only Oracle API verification passed all 35 contract checks across health, readiness and Admin, HR Lead and HR Executive surfaces.
+- The role-isolation matrix passed for all three roles, including expected 403 responses for Admin-only, HR Lead-only and team-management endpoints. No production records were written.
+
 ## 2026-12-30 — Edge heading audit and source fix pending promotion
 
 - Added Microsoft Edge to the live browser matrix. The first Edge run exposed heading defects on Attendance, Reports and Settings that the earlier Chrome/Firefox/WebKit run did not surface.
