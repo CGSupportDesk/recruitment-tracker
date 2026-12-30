@@ -53,6 +53,7 @@ describe('SettingsPage admin controls', () => {
     expect(screen.getByRole('heading', { name: 'Data retention audit' })).toBeInTheDocument();
     expect(screen.getByText('Potentially stale')).toBeInTheDocument();
     expect(screen.getByText('60.0 GB free of 100.0 GB')).toBeInTheDocument();
+    expect(screen.getByText('Managed staff users')).toBeInTheDocument();
     expect(screen.getAllByRole('columnheader').every((header) => header.getAttribute('scope') === 'col')).toBe(true);
     expect(screen.getByRole('button', { name: 'Delete Admin User' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Delete Recruiter User' })).toBeEnabled();
@@ -98,6 +99,7 @@ describe('SettingsPage admin controls', () => {
     expect(await screen.findByText('Oldest candidates needing review')).toBeInTheDocument();
     expect(screen.getByText('Stale Candidate')).toBeInTheDocument();
     expect(screen.getByText('complete')).toBeInTheDocument();
+    expect(screen.getByText('Candidate data retention review records')).toBeInTheDocument();
   });
 
   it('warns admins when the reported resume volume is below the planned minimum', async () => {

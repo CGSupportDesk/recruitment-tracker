@@ -90,6 +90,7 @@ describe('RolesPage', () => {
     expect(screen.getAllByText('Senior Recruiter').length).toBeGreaterThan(0);
     expect(screen.getByText('Candidates Shared')).toBeInTheDocument();
     expect(screen.getByDisplayValue('Candidate One')).toBeInTheDocument();
+    expect(screen.getByRole('table').querySelector('caption')).toHaveTextContent('Recruitment roles overview');
     expect(screen.getAllByRole('columnheader').every((header) => header.getAttribute('scope') === 'col')).toBe(true);
 
     fireEvent.change(screen.getByLabelText('Search roles'), { target: { value: 'missing' } });

@@ -82,6 +82,7 @@ describe('ClientsPage', () => {
     expect(screen.getByText('Senior Recruiter')).toBeInTheDocument();
     expect(screen.getByText('Candidates Shared')).toBeInTheDocument();
     expect(screen.getByText('Priya Shah')).toBeInTheDocument();
+    expect(screen.getByRole('table').querySelector('caption')).toHaveTextContent('Client recruitment overview');
     expect(screen.getAllByRole('columnheader').every((header) => header.getAttribute('scope') === 'col')).toBe(true);
   });
 
