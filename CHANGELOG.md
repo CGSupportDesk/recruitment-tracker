@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added a multipart public career resume-upload endpoint with bounded chunk validation and shared transactional persistence; the frontend prefers it and falls back only when an older API deployment returns 404. Focused tests, lint, TypeScript build and the full release gate pass.
+- Re-ran the autonomous release gate after the upload change: frontend 35 files / 239 tests, backend 328 tests, all 15 checks passed in 136.7 seconds; the existing pytest-asyncio deprecation warning remains non-blocking.
 - Bounded the Oracle recruitment bootstrap payload to 500 rows by default (maximum 1,000) and added exact grouped client role/application totals, preventing thousands of candidate rows from loading during workspace startup while keeping Client totals correct; added backend and Clients UI regression coverage.
 - Formalized `TEST_CASES.csv` into a 23-column execution repository covering identity, module/submodule, requirement linkage, scenario, preconditions, test data, steps, expected/actual result, status, environment, browser/device, automation, date, defects and evidence; the project-docs gate now rejects malformed or incomplete rows.
 - Re-ran the hosted Playwright audit at 390px across all 12 authenticated routes: one named `main` per route, no unnamed buttons/links/inputs, no page-level horizontal overflow and no console errors. The 2027 attendance selector rendered January holidays including New Year Day and Republic Day.

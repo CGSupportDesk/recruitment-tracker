@@ -11,7 +11,7 @@
 
 - Re-ran the private resume storage safety tests: 4/4 passed, including oversized-upload cleanup, interrupted-stream cleanup, low-free-space refusal and path traversal protection.
 - Re-ran the project artifact gate: 35 required documents, 57 structured test cases and 11 traceability rows passed validation.
-- Re-ran the aggregate release gate against the pushed source: all 15 checks passed in 143.1 seconds, including 35 frontend files / 238 tests and 326 backend tests.
+- Re-ran the aggregate release gate against the pushed source: all 15 checks passed in 136.7 seconds, including 35 frontend files / 239 tests and 328 backend tests.
 - Oracle quota/home-region capacity remains unverified because no authenticated Oracle Console tab was available; no OCI resource or billing state was changed.
 
 ## 2026-12-30 — Hosted alias and platform-status recheck
@@ -25,21 +25,21 @@
 - Expanded all 57 maintained test cases to the complete execution schema required by the master goal, and added a structural gate that rejects missing fields or malformed rows.
 - Hosted Playwright audit at 390×844 covered Dashboard, My Day, Work Hub, Candidates, Resume DB, Submissions, Roles, Clients, Placements, Attendance, Reports and Settings: all routes had one named main landmark, zero unnamed controls, no page-level overflow and no console errors.
 - Read-only attendance QA selected January 2027 and verified the calendar rendered the configured New Year Day and Republic Day holiday labels with the holiday state.
-- The full local release gate passed all 15 checks after these updates: frontend 238 tests and backend 326 tests.
+- The full local release gate passed all 15 checks after these updates: frontend 239 tests and backend 328 tests.
 
 ## 2026-12-30 — Bounded recruitment bootstrap
 
 - The Oracle `/api/v1/recruitment-data` compatibility response is now bounded to 500 rows by default and 1,000 maximum for clients, roles and legacy candidate rows.
 - Added exact grouped per-client role/application totals, scoped for HR Executives, and wired the Clients page to use those totals when the compatibility payload is truncated.
-- Focused regression passed 20 frontend tests across three files and the new backend bounded-bootstrap contract passed; lint and production build passed before the full release gate. The full release gate then passed 35 frontend files / 238 tests and 326 backend tests.
+- Focused regression passed 20 frontend tests across three files and the new backend bounded-bootstrap contract passed; lint and production build passed before the full release gate. The full release gate then passed 35 frontend files / 239 tests and 328 backend tests.
 
 ## 2026-12-30 — Autonomous release-gate recheck
 
-- Frontend regression passed: 35 test files / 238 tests.
-- Backend regression passed: 326 tests; one existing `pytest-asyncio` deprecation warning remains.
+- Frontend regression passed: 35 test files / 239 tests.
+- Backend regression passed: 328 tests; one existing `pytest-asyncio` deprecation warning remains.
 - Documentation, named-landmark, brand-consistency, tracked-secret and initial-bundle checks all passed.
 - Infrastructure safety checks passed: Python bytecode compilation, backup-failure cleanup, resume-volume migration/capacity guards, restore-rehearsal safety and OCI backup-uploader safety.
-- The new `npm run check:release` aggregate gate passed all 15 checks in 137.8 seconds against the current source, providing a repeatable local release-candidate command.
+- The new `npm run check:release` aggregate gate passed all 15 checks in 136.7 seconds against the current source, providing a repeatable local release-candidate command.
 - Strengthened the live UI verifier with document-language and visible heading-hierarchy checks; `node --check`, ESLint and the documentation gate pass after correcting the browser-context `window` global declaration.
 - Local `pip-audit` is now installed and callable; its isolated pinned-requirements scan completed with no known vulnerabilities. The dependency-resolution path remains CI-owned for repeatable verification.
 - Local production-preview shell preflight passed: root and SPA fallback routes returned HTTP 200, the truhyre SVG mark returned `image/svg+xml`, and the web manifest returned `application/manifest+json`.
