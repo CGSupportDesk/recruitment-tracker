@@ -146,6 +146,24 @@ describe('CandidatesPage search query', () => {
     expect(api.fetchOracleApplications).toHaveBeenCalledWith(undefined, { page: 2, page_size: 50 });
   });
 
+  it('retries a failed Oracle candidate page without leaving the queue', async () => {
+    api.usesOracleApi = true;
+    api.fetchOracleApplications
+      .mockRejectedValueOnce(new Error('Candidate API unavailable'))
+      .mockResolvedValueOnce({
+        applications: [{ id: 'application-recovered', candidate_id: 'candidate-recovered', candidate_name: 'Recovered Candidate', role_id: 'role-1', status: 'New', date_shared: '2026-10-01', created_at: '2026-10-01', updated_at: '2026-10-01' }],
+        total: 1,
+        page: 1,
+        page_size: 50,
+      });
+
+    render(<MemoryRouter><CandidatesPage candidates={[]} roles={[]} role="admin" updateCandidate={vi.fn()} /></MemoryRouter>);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Retry loading candidates' }));
+    expect(await screen.findByText('Recovered Candidate')).toBeInTheDocument();
+    expect(api.fetchOracleApplications).toHaveBeenCalledTimes(2);
+  });
+
   it('sends the candidate search term to the paginated Oracle queue', async () => {
     api.usesOracleApi = true;
     api.fetchOracleApplications.mockResolvedValue({

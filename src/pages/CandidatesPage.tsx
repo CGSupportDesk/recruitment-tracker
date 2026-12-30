@@ -291,12 +291,13 @@ export function CandidatesPage({
         </p>
       )}
       {pageError && (
-        <p
+        <div
           role="alert"
-          className="mx-4 mt-4 rounded-md bg-brand-50 px-3 py-2 text-sm text-brand-700"
+          className="mx-4 mt-4 flex flex-wrap items-center gap-3 rounded-md bg-brand-50 px-3 py-2 text-sm text-brand-700"
         >
-          {pageError}
-        </p>
+          <span className="min-w-0 flex-1">{pageError}</span>
+          {usesOracleApi && <button type="button" className="btn-secondary px-2.5 py-1 text-xs" aria-label="Retry loading candidates" disabled={pageLoading} onClick={() => void loadOraclePage(page)}>{pageLoading ? 'Retrying...' : 'Retry'}</button>}
+        </div>
       )}
       {actionError && (
         <p
