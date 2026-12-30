@@ -68,5 +68,6 @@ describe('AdminPresencePanel', () => {
 
     await waitFor(() => expect(mocks.updatePresenceStatus).toHaveBeenCalledWith('user-1', 'ooo'));
     await waitFor(() => expect(mocks.fetchPresence).toHaveBeenCalledTimes(2));
+    expect(await screen.findByRole('status')).toHaveTextContent('Recruiter User status updated.');
   });
 });
