@@ -11,11 +11,20 @@ export function TeamChat({ profile }: { profile: AuthProfile }) {
   const [loadError, setLoadError] = useState<string | null>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const stickToBottomRef = useRef(true);
+  const loadRequestRef = useRef(0);
   const load = useCallback(async () => {
+    const requestId = ++loadRequestRef.current;
     setLoading(true); setError(null); setLoadError(null);
-    try { const result = await fetchChat(); setMessages(result.messages); await markChatRead().catch(() => undefined); }
-    catch (reason) { setLoadError(reason instanceof Error ? reason.message : 'Unable to load team chat.'); }
-    finally { setLoading(false); }
+    try {
+      const result = await fetchChat();
+      if (requestId !== loadRequestRef.current) return;
+      setMessages(result.messages);
+      await markChatRead().catch(() => undefined);
+    } catch (reason) {
+      if (requestId === loadRequestRef.current) setLoadError(reason instanceof Error ? reason.message : 'Unable to load team chat.');
+    } finally {
+      if (requestId === loadRequestRef.current) setLoading(false);
+    }
   }, []);
 
   useEffect(() => {

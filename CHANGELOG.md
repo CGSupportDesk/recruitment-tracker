@@ -6,6 +6,7 @@
 - Promoted the presence responsiveness update to Vercel runtime `6ccc280`; the live bundle verifier confirms commit binding and no frontend runtime drift.
 - Re-ran the read-only candidate-search benchmark: all 40 ranked/no-query requests succeeded; warm ranked and no-query p95 remained below 500 ms, while one cold ranked outlier remains documented as an Oracle Always Free VM variance.
 - Added a Team Chat regression proving hidden tabs do not poll and foregrounding refreshes immediately; the complete 16-check release gate passes with 264 frontend and 341 backend tests.
+- Protected Team Chat refresh ordering so a slow older request cannot overwrite a newer conversation; focused chat QA passed 11/11 and the complete release gate passed with 265 frontend and 341 backend tests.
 - Refined Attendance calendar, status and team-member selection states to use slim brand accents instead of large rectangular focus/selection rings, while retaining visible keyboard focus.
 - Replaced the full rectangular browser focus outline on keyboard-focused data rows with a slim truhyre brand accent, preserving a clear focus indicator without making an entire table row look like a selected panel.
 - Added near-bottom-aware Team Chat scrolling: new messages follow the conversation when the user is already at the latest message, while reading older messages is not interrupted by background refreshes. Added regression coverage.

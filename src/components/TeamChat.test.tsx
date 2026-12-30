@@ -107,6 +107,27 @@ describe('TeamChat', () => {
     expect(screen.getByText('Returned while visible')).toBeInTheDocument();
   });
 
+  it('does not let an older refresh overwrite a newer conversation', async () => {
+    let resolveOlder!: (value: { messages: typeof messages; unread_count: number }) => void;
+    const olderRefresh = new Promise<{ messages: typeof messages; unread_count: number }>((resolve) => { resolveOlder = resolve; });
+    mocks.fetchChat.mockReturnValueOnce(olderRefresh).mockResolvedValueOnce({ messages: [{ ...messages[0], body: 'Newest conversation' }], unread_count: 0 });
+    mocks.markChatRead.mockResolvedValue({ ok: true });
+
+    render(<TeamChat profile={profile} />);
+    expect(mocks.fetchChat).toHaveBeenCalledTimes(1);
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+    act(() => { document.dispatchEvent(new Event('visibilitychange')); });
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+
+    expect(mocks.fetchChat).toHaveBeenCalledTimes(2);
+    expect(screen.getByText('Newest conversation')).toBeInTheDocument();
+    resolveOlder({ messages, unread_count: 0 });
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+
+    expect(screen.getByText('Newest conversation')).toBeInTheDocument();
+    expect(screen.queryByText('Please review the interview feedback.')).not.toBeInTheDocument();
+  });
+
   it('keeps the conversation at the latest message when the user is already at the bottom', async () => {
     mocks.fetchChat
       .mockResolvedValueOnce({ messages, unread_count: 0 })
