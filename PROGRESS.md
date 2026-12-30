@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-31 — Restored CI and verified Vercel parity
+
+- Refreshed vulnerable transitive dependencies, restored the GitHub frontend CI job and confirmed both `truhyre-ci` and `truhyre-hosted-smoke` succeed for `8b2707b`.
+- Vercel has promoted the connected build; `infra/verify-live-bundle.ps1` passes with runtime release `8b2707b`, matching content hash and no frontend runtime drift after the release.
+
 ## 2026-12-31 — Restored clean CI dependency audit
 
 - GitHub frontend CI was failing at `npm audit --audit-level=high` because the lockfile retained vulnerable `js-yaml` 4.3.2 and `minimatch` 11.0.19 transitive packages. Updated only the lockfile-resolved transitive versions; `npm ci` now succeeds and the exact audit reports zero vulnerabilities.

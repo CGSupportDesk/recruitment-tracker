@@ -2,6 +2,10 @@
 
 ## 2026-12-31
 
+- Release: GitHub CI and hosted smoke are green for `8b2707b`; Vercel production parity is verified on `truhyre.theclosinggap.net` with matching runtime content.
+
+## 2026-12-31
+
 - CI/security: refreshed vulnerable transitive lockfile entries for `js-yaml` and `minimatch`. Clean `npm ci`, `npm audit --audit-level=high` and the full 19-check release gate now pass.
 
 ## 2026-12-31
