@@ -11,6 +11,7 @@ from .config import get_settings
 from .db import session_factory
 from .models import Candidate, CandidateEvent, Resume
 from .services.extractor import _is_name_candidate, build_profile, extract_text, is_displayable_candidate_name, is_plausible_phone
+from .services.search_cache import invalidate_candidate_search_cache
 
 logger = logging.getLogger(__name__)
 
@@ -131,3 +132,4 @@ async def _process_resume(candidate_id: UUID, storage_key: str) -> None:
             },
         ))
         await session.commit()
+        invalidate_candidate_search_cache()

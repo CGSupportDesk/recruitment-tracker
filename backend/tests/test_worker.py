@@ -9,6 +9,7 @@ os.environ.setdefault('JWT_SECRET', 'test-secret-with-at-least-32-characters')
 from backend.app.models import Candidate
 from backend.app.services.extractor import ExtractedProfile
 from backend.app import worker
+from backend.app.services.search_cache import candidate_search_cache
 
 
 class FakeSession:
@@ -80,6 +81,7 @@ def test_single_extracted_identifier_does_not_compare_missing_identity_fields(mo
     candidate = Candidate()
     candidate.id = UUID('00000000-0000-0000-0000-000000000002')
     session = SuccessfulSession(candidate)
+    candidate_search_cache[('worker-test',)] = (0.0, object())
     (tmp_path / 'candidate').mkdir()
     (tmp_path / 'candidate' / 'original.pdf').write_bytes(b'placeholder')
     profile = ExtractedProfile(
@@ -97,6 +99,7 @@ def test_single_extracted_identifier_does_not_compare_missing_identity_fields(mo
 
     assert candidate.extraction_status == 'complete'
     assert candidate.email_normalized == 'candidate@example.com'
+    assert candidate_search_cache == {}
     assert 'phone_normalized' not in str(session.duplicate_statement.whereclause)
     assert [event.event_type for event in session.events] == ['resume.extraction_complete']
 

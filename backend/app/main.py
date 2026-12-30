@@ -35,6 +35,7 @@ from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_
 from .services.csv_import import parse_candidate_csv
 from .services.matching import explain_match
 from .services.rate_limit import clear_staff_login_failures, public_career_rate_limit, record_staff_login_failure, staff_login_rate_limit
+from .services.search_cache import candidate_search_cache, candidate_search_locks, invalidate_candidate_search_cache
 from .services.search import candidate_search_query
 from .services.storage import ALLOWED_EXTENSIONS, ResumeStorageCapacityError, remove_saved_resume, save_resume, validate_filename, validate_resume_content
 from .services.presence import effective_presence_status, elapsed_active_seconds, status_after_heartbeat
@@ -90,14 +91,9 @@ settings = get_settings()
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True, allow_methods=['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'], allow_headers=['Authorization', 'Content-Type'])
 app.add_middleware(JsonCompressionMiddleware, minimum_size=1024, compresslevel=5)
 bearer = HTTPBearer(auto_error=False)
-_candidate_search_cache: dict[tuple[object, ...], tuple[float, SearchResponse]] = {}
-_candidate_search_locks: dict[tuple[object, ...], asyncio.Lock] = {}
+_candidate_search_cache = candidate_search_cache
+_candidate_search_locks = candidate_search_locks
 _candidate_search_cache_ttl_seconds = 3.0
-
-
-def invalidate_candidate_search_cache() -> None:
-    """Drop cached search pages after a committed candidate-data change."""
-    _candidate_search_cache.clear()
 
 
 def current_claims(credentials: HTTPAuthorizationCredentials | None = Depends(bearer)) -> dict:
