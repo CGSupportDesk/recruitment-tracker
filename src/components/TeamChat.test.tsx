@@ -90,7 +90,8 @@ describe('TeamChat', () => {
     mocks.sendChatMessage.mockResolvedValue({ message: { ...messages[1], body: 'Reply' } });
 
     render(<TeamChat profile={profile} />);
-    const log = await screen.findByRole('log', { name: 'Team chat messages' });
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    const log = screen.getByRole('log', { name: 'Team chat messages' });
     Object.defineProperties(log, { scrollHeight: { configurable: true, value: 500 }, clientHeight: { configurable: true, value: 200 } });
     log.scrollTop = 300;
     fireEvent.scroll(log);
@@ -99,6 +100,27 @@ describe('TeamChat', () => {
     fireEvent.submit(input.closest('form')!);
     expect(await screen.findByText('Latest update')).toBeInTheDocument();
     expect(log.scrollTop).toBe(log.scrollHeight);
+  });
+
+  it('does not interrupt a user reading older messages during refresh', async () => {
+    vi.useFakeTimers();
+    mocks.fetchChat
+      .mockResolvedValueOnce({ messages, unread_count: 0 })
+      .mockResolvedValueOnce({ messages: [...messages, { ...messages[0], id: 'message-3', body: 'Latest update' }], unread_count: 0 });
+    mocks.markChatRead.mockResolvedValue({ ok: true });
+
+    render(<TeamChat profile={profile} />);
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    const log = screen.getByRole('log', { name: 'Team chat messages' });
+    Object.defineProperties(log, { scrollHeight: { configurable: true, value: 500 }, clientHeight: { configurable: true, value: 200 } });
+    log.scrollTop = 100;
+    fireEvent.scroll(log);
+
+    act(() => { vi.advanceTimersByTime(15_000); });
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+
+    expect(screen.getByText('Latest update')).toBeInTheDocument();
+    expect(log.scrollTop).toBe(100);
   });
 
   it('sends a trimmed message and refreshes the conversation', async () => {
