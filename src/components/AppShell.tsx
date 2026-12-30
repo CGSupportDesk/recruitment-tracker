@@ -51,6 +51,20 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
   const [chatUnread, setChatUnread] = useState(0);
   const initials = profile?.full_name?.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toLowerCase() || 'th';
   const roleLabel = profile?.role === 'hr_lead' ? 'HR Lead' : profile?.role === 'hr_executive' ? 'HR Executive' : 'Admin';
+  const pageTitle = ({
+    '/': 'Dashboard',
+    '/clients': 'Clients',
+    '/roles': 'Roles',
+    '/candidates': 'Candidate database',
+    '/briefcase': 'HR Briefcase',
+    '/resume-database': 'Smart resume database',
+    '/command-centre': 'Daily HR Command Centre',
+    '/attendance': 'Attendance',
+    '/placements': 'Offers and placements',
+    '/submissions': 'Client submissions',
+    '/reports': 'Reports',
+    '/settings': 'Settings',
+  } as Record<string, string>)[location.pathname] || 'Recruitment workspace';
 
   useEffect(() => {
     if (previousPathRef.current !== location.pathname) {
@@ -134,7 +148,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">Recruitment operations</p>
               <div className="mt-2 flex items-center gap-3">
-                <h1 className="text-2xl font-semibold lowercase">truhyre</h1>
+                <p className="text-2xl font-semibold lowercase" aria-label="truhyre">truhyre</p>
                 <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white/85">{roleLabel}</span>
               </div>
             </div>
@@ -183,7 +197,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
             ))}
           </nav>
 
-          <main ref={mainRef} id="main-content" aria-label="Main content" tabIndex={-1} className="outline-none focus:ring-4 focus:ring-brand-100"><Outlet /></main>
+          <main ref={mainRef} id="main-content" aria-label="Main content" tabIndex={-1} className="outline-none focus:ring-4 focus:ring-brand-100"><h1 className="sr-only">{pageTitle}</h1><Outlet /></main>
           {profile && <TeamChat profile={profile} open={showChat} onClose={() => setShowChat(false)} onRead={() => setChatUnread(0)} />}
         </div>
       </div>
