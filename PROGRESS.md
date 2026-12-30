@@ -4,6 +4,8 @@
 
 ### 2026-12-31 — Vercel build diagnosis and restored source gate
 
+- Added a release-gate invariant that keeps `@neondatabase/serverless` declared while retired Vercel handlers still import it at compile time. The new dependency check passed, frontend regression passed with 271 tests, backend regression passed with 352 tests, and lint/build/API typing/security checks passed. The aggregate gate then stopped at the backup-cleanup safety step because the Windows service timed out while creating its isolated test VM; this is recorded as an environment-test failure, not an application regression.
+
 - Vercel’s first post-quota build failed before deployment because `api/data.ts` and `server/_shared.ts` still compile against `@neondatabase/serverless`; the dependency removal was reverted without re-enabling the legacy production data path.
 - Restored source commit `6661807` passes the complete release gate: 18/18 checks, 271 frontend tests, 352 backend tests, lint, production build, API typing, security and recovery-safety checks.
 - One controlled deployment retry was attempted after the fix; Vercel now refuses new production deployments with `api-deployments-free-per-day` / “retry in 24 hours”. The previously verified deployment remains live; no paid upgrade or retry loop was used.

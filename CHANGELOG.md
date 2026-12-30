@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added a release-gate check that prevents future Vercel compile failures by verifying the build-only `@neondatabase/serverless` compatibility dependency remains declared while retired handlers still import it. Frontend regression (271 tests), backend regression (352 tests), lint, production build, API typing and security checks passed. The aggregate gate was stopped by a Windows isolated-VM timeout in backup-cleanup safety, which remains an environment-only QA blocker.
+
 - Vercel build diagnosis confirmed the retired fail-closed handlers still require `@neondatabase/serverless` at compile time; the dependency is restored as build-only compatibility. Source `6661807` passes the complete 18-check gate (271 frontend, 352 backend), while the corrected promotion is waiting on Vercel’s `api-deployments-free-per-day` reset.
 
 - Added an Admin-only, read-only Audit activity panel in Settings backed by `/api/v1/audit-events`, with bounded API retrieval, accessible table semantics and public-intake versus authenticated-staff attribution. The complete release gate passes 18/18 with 271 frontend and 352 backend tests; lint and production build pass.

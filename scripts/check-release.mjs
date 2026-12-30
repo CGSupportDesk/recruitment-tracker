@@ -11,6 +11,7 @@ const steps = [
   ['Project artifacts', 'npm run check:docs'],
   ['Tracked secrets', 'npm run check:secrets'],
   ['Legacy API guard coverage', 'npm run check:legacy-api'],
+  ['Legacy handler build dependency', 'npm run check:legacy-build'],
   ['Legacy presence heartbeat invariant', 'npm run check:legacy-presence'],
   ['Frontend regression', 'npm test'],
   ['ESLint', 'npm run lint'],
