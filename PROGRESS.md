@@ -4,6 +4,7 @@
 
 ### 2026-12-31 — complete local release gate restored
 
+- Added an “Open team chat” action to each incoming message alert so users can reach the popup directly. Commit `e73f0b1` passes focused QA, lint, production build and bundle checks; the controlled Vercel promotion is queued behind the free-tier daily deployment quota and is not claimed live.
 - Promoted commit `dc4c932` to Vercel deployment `dpl_H51jZz6ntDQRPULAM9GVjTwdcfTb`; live bundle binding and hosted continuity passed for the custom domain.
 - Closed the multiple-incoming-message notification gap: AppShell now queues distinct Team Chat alerts instead of replacing earlier messages from the same poll. Focused TeamChat/AppShell QA passes 21/21; TypeScript/Vite build, bundle safety and documentation checks pass.
 - Added a precise emitted-bundle safety check for database URLs, provider hosts, private-key headers and known credential prefixes. A fresh production build passed the bundle budget and marker scan; the tracked-secret scan passed across 286 tracked files.
