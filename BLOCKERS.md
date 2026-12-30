@@ -2,10 +2,10 @@
 
 ## Current verified release — 30 December 2026
 
-- Current source commit `ce258df` adds baseline API security response headers and passes the complete 19-check local release gate: 268 frontend tests and 353 backend tests. It is source-verified but not live; the existing `dpl_H51jZz6ntDQRPULAM9GVjTwdcfTb` runtime remains current because Vercel rejected the controlled promotion at the free-tier daily deployment limit.
+- Current source includes keyboard-safe Team Chat popup behavior and passes the complete 19-check local release gate: 269 frontend tests and 353 backend tests. It is source-verified but not live; the existing `dpl_H51jZz6ntDQRPULAM9GVjTwdcfTb` runtime remains current because Vercel rejected the controlled promotion at the free-tier daily deployment limit.
 - Source commit `e73f0b1` adds the accessible “Open team chat” action to incoming message alerts and passes focused QA/build checks, but a single controlled Vercel promotion was rejected before build with `api-deployments-free-per-day` / “try again in 24 hours”. The existing `dpl_H51jZz6ntDQRPULAM9GVjTwdcfTb` release remains the verified live runtime; no paid upgrade or retry loop was used.
 - Source commit `dc4c932` is pushed to `main` and promoted to Vercel deployment `dpl_H51jZz6ntDQRPULAM9GVjTwdcfTb`, READY/Production Current at `truhyre.theclosinggap.net`. Live bundle binding and hosted continuity both pass; the emitted runtime includes queued multi-message Team Chat alerts.
-- The complete local release gate passes all 19 checks: 268 frontend tests, 353 backend tests, lint, production build, API typing, bundle security, dependency scans and backup/recovery/OCI safety. The only non-blocking output is the existing pytest-asyncio deprecation warning.
+- The complete local release gate passes all 19 checks: 269 frontend tests, 353 backend tests, lint, production build, API typing, bundle security, dependency scans and backup/recovery/OCI safety. The only non-blocking output is the existing intentional ErrorBoundary test logging and pytest-asyncio deprecation warning.
 - The remaining infrastructure blocker is unchanged: Oracle readiness is capacity-gated because the required 50 GiB private resume volume is not provisioned on the 30 GiB root filesystem. No paid resource, billing change or destructive infrastructure action was taken.
 
 ## Current source state — 31 December 2026

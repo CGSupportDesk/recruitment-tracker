@@ -18,11 +18,14 @@ export function TeamChat({ profile, onIncomingMessage, openRequest = 0 }: TeamCh
   const [error, setError] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const logRef = useRef<HTMLDivElement>(null);
+  const bubbleRef = useRef<HTMLButtonElement>(null);
+  const composerRef = useRef<HTMLTextAreaElement>(null);
   const stickToBottomRef = useRef(true);
   const loadRequestRef = useRef(0);
   const hasLoadedRef = useRef(false);
   const knownMessageIdsRef = useRef<Set<string>>(new Set());
   const isOpenRef = useRef(false);
+  const wasOpenRef = useRef(false);
   const load = useCallback(async () => {
     const requestId = ++loadRequestRef.current;
     setLoading(true); setError(null); setLoadError(null);
@@ -54,6 +57,24 @@ export function TeamChat({ profile, onIncomingMessage, openRequest = 0 }: TeamCh
   }, [isOpen]);
 
   useEffect(() => {
+    if (!isOpen) {
+      if (wasOpenRef.current) bubbleRef.current?.focus();
+      wasOpenRef.current = false;
+      return undefined;
+    }
+    wasOpenRef.current = true;
+    const focusComposer = window.requestAnimationFrame(() => composerRef.current?.focus());
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => {
+      window.cancelAnimationFrame(focusComposer);
+      window.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [isOpen, openRequest]);
+
+  useEffect(() => {
     if (openRequest > 0) setIsOpen(true);
   }, [openRequest]);
 
@@ -80,15 +101,15 @@ export function TeamChat({ profile, onIncomingMessage, openRequest = 0 }: TeamCh
   }
 
   return <>
-    <button type="button" className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand-700 text-white shadow-lift transition hover:-translate-y-0.5 hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-700" aria-label={isOpen ? 'Hide team chat' : unreadCount ? `Open team chat, ${unreadCount} unread ${unreadCount === 1 ? 'message' : 'messages'}` : 'Open team chat'} aria-controls="team-chat-dialog" aria-expanded={isOpen} onClick={() => setIsOpen((current) => !current)}>
+    <button ref={bubbleRef} type="button" className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand-700 text-white shadow-lift transition hover:-translate-y-0.5 hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-700" aria-label={isOpen ? 'Hide team chat' : unreadCount ? `Open team chat, ${unreadCount} unread ${unreadCount === 1 ? 'message' : 'messages'}` : 'Open team chat'} aria-controls="team-chat-dialog" aria-expanded={isOpen} onClick={() => setIsOpen((current) => !current)}>
       <MessageSquare size={22} />
       {unreadCount > 0 && <span className="absolute -right-1 -top-1 flex min-h-5 min-w-5 items-center justify-center rounded-full border-2 border-white bg-brand-500 px-1 text-[10px] font-bold text-white">{unreadCount > 99 ? '99+' : unreadCount}</span>}
     </button>
-    {isOpen && <aside id="team-chat-dialog" className="fixed bottom-24 right-5 z-40 flex h-[min(650px,calc(100vh-8rem))] w-[min(380px,calc(100vw-2rem))]" aria-labelledby="team-chat-heading">
+    {isOpen && <aside id="team-chat-dialog" className="fixed bottom-24 right-5 z-40 flex h-[min(650px,calc(100vh-8rem))] w-[min(380px,calc(100vw-2rem))]" role="dialog" aria-modal="false" aria-labelledby="team-chat-heading">
     <div className="flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-lift"><header className="flex items-center bg-brand-700 px-4 py-3 text-white"><div className="flex items-center gap-2"><MessageSquare size={17} /><div><h2 id="team-chat-heading" className="text-sm font-semibold">Team chat</h2><p className="text-[11px] text-white/70">All internal users</p></div></div></header>
     <div ref={logRef} onScroll={(event) => { const element = event.currentTarget; stickToBottomRef.current = element.scrollHeight - element.scrollTop - element.clientHeight < 64; }} className="min-h-[220px] min-w-0 flex-1 space-y-3 overflow-y-auto bg-slate-50 p-4" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Team chat messages">{loading && !messages.length && <p className="text-center text-sm text-slate-500">Loading messages...</p>}{!loading && !messages.length && <p className="py-12 text-center text-sm text-slate-500">No messages yet. Start the conversation.</p>}{messages.map((message) => <article key={message.id} className={`max-w-[85%] rounded-lg px-3 py-2 text-sm ${message.sender_id === profile.id ? 'ml-auto bg-brand-600 text-white' : 'bg-white text-ink shadow-sm'}`}><div className={`mb-1 text-[11px] font-semibold ${message.sender_id === profile.id ? 'text-white/70' : 'text-slate-500'}`}>{message.sender_id === profile.id ? 'You' : message.sender_name || 'Team member'}</div><p className="whitespace-pre-wrap break-words">{message.body}</p><time className={`mt-1 block text-[10px] ${message.sender_id === profile.id ? 'text-white/60' : 'text-slate-400'}`}>{new Date(message.created_at).toLocaleString()}</time></article>)}</div>
     {(error || loadError) && <p role="alert" className="flex items-center justify-between gap-3 bg-brand-50 px-4 py-2 text-xs text-brand-700"><span>{error || loadError}</span>{loadError && !error && <button type="button" className="btn-secondary px-2 py-1 text-[11px]" aria-label="Retry loading team chat" disabled={loading} onClick={() => void load()}>{loading ? 'Retrying...' : 'Retry'}</button>}</p>}
-    <form className="mt-auto flex items-end gap-2 border-t border-slate-100 p-3" onSubmit={(event) => void submit(event)}><textarea className="field min-h-10 resize-none" rows={2} maxLength={2000} aria-label="Chat message" placeholder="Write a message to the team..." value={draft} onChange={(event) => setDraft(event.target.value)} /><button type="submit" className="btn-primary shrink-0 px-3 py-3" aria-label="Send chat message" disabled={sending || !draft.trim()}><Send size={16} /></button></form></div>
+    <form className="mt-auto flex items-end gap-2 border-t border-slate-100 p-3" onSubmit={(event) => void submit(event)}><textarea ref={composerRef} className="field min-h-10 resize-none" rows={2} maxLength={2000} aria-label="Chat message" placeholder="Write a message to the team..." value={draft} onChange={(event) => setDraft(event.target.value)} /><button type="submit" className="btn-primary shrink-0 px-3 py-3" aria-label="Send chat message" disabled={sending || !draft.trim()}><Send size={16} /></button></form></div>
     </aside>}
   </>;
 }

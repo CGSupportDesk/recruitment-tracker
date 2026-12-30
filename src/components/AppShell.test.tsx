@@ -178,7 +178,7 @@ describe('role-specific navigation', () => {
     expect(main.closest('div.relative')).toHaveClass('w-full');
     expect(main.closest('div.relative')).toHaveClass('lg:flex-nowrap');
     expect(main.parentElement).toHaveAttribute('data-layout', 'workspace-with-chat');
-    expect(screen.queryByRole('complementary', { name: 'Team chat' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog', { name: 'Team chat' })).not.toBeInTheDocument();
   });
 
   it('shows an in-app toast when Team Chat receives a new incoming message', async () => {
@@ -200,7 +200,7 @@ describe('role-specific navigation', () => {
     expect(await screen.findByRole('status')).toHaveTextContent('Please review the shortlist.');
     expect(screen.getByText('HR Lead')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Open team chat for message from HR Lead' }));
-    expect(screen.getByRole('complementary', { name: 'Team chat' })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Team chat' })).toBeInTheDocument();
   });
 
   it('keeps separate in-app alerts when multiple team messages arrive together', async () => {
@@ -243,7 +243,7 @@ describe('role-specific navigation', () => {
     expect(screen.getByText('Message 2')).toBeInTheDocument();
     expect(screen.getByText('Message 4')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Open team chat for more messages' }));
-    expect(screen.getByRole('complementary', { name: 'Team chat' })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Team chat' })).toBeInTheDocument();
   });
 
   it('pauses chat and notification polling in hidden tabs and refreshes on return', async () => {

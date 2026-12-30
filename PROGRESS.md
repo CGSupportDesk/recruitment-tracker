@@ -4,6 +4,7 @@
 
 ### 2026-12-31 — complete local release gate restored
 
+- Added keyboard-safe Team Chat popup behavior: the composer receives focus on open, Escape closes and restores focus to the bubble, and the initial shell mount preserves the user's existing focus. Focused TeamChat/AppShell QA passes 23/23; the complete release gate passes all 19 checks in 99.9 seconds with 269 frontend tests and 353 backend tests.
 - Added baseline API security response headers at the FastAPI boundary and regression coverage in `ce258df`. The complete release gate passes all 19 checks in 97.9 seconds with 268 frontend tests and 353 backend tests. The live Vercel runtime remains the previously verified deployment because the free-tier deployment quota is still exhausted.
 - Added an “Open team chat” action and an explicit “more new messages” summary to incoming alerts so users can reach the popup without silently losing older alerts. The focused TeamChat/AppShell slice passes 22/22; the full frontend suite now passes 268 tests. The controlled Vercel promotion remains queued behind the free-tier daily deployment quota and is not claimed live.
 - Promoted commit `dc4c932` to Vercel deployment `dpl_H51jZz6ntDQRPULAM9GVjTwdcfTb`; live bundle binding and hosted continuity passed for the custom domain.
