@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-30 — Multipart public career intake
+
+- Added `POST /api/careers/upload-multipart` for the public portal so new career uploads avoid base64 data-URL overhead; the existing JSON endpoint remains supported for compatibility.
+- Added bounded chunk reading, format validation, duplicate fingerprint protection and shared transactional persistence/queueing for both public upload contracts.
+- The frontend prefers multipart and falls back only on a missing route during rollout; validation, rate-limit and storage failures are not hidden.
+- Focused QA passed 164 backend route tests and 46 frontend/API-career tests; TypeScript, lint and production build passed. Source is pushed as commits `7ae669a` and `3727f5c`; live API deployment/parity is not claimed yet.
+
 ## 2026-12-30 — Storage safety and artifact-gate recheck
 
 - Re-ran the private resume storage safety tests: 4/4 passed, including oversized-upload cleanup, interrupted-stream cleanup, low-free-space refusal and path traversal protection.
