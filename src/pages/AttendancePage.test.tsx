@@ -157,6 +157,20 @@ describe('Attendance calendar workflow', () => {
     expect(screen.getByRole('status')).toHaveTextContent('2 attendance submissions approved.');
   });
 
+  it('keeps the pending queue available when batch approval fails', async () => {
+    const row = { user_id: 'e1', attendance_date: '2027-01-02', status: 'Present', remark: null, approval_status: 'pending', approval_remark: null };
+    api.fetchAttendanceReview.mockResolvedValue({ members: [{ user_id: 'e1', full_name: 'Executive One', username: 'exec1', role: 'hr_executive' }], attendance: [row] });
+    api.approveAttendanceBatch.mockRejectedValue(new Error('Attendance approval service unavailable'));
+    render(<AttendancePage role="hr_lead" />);
+
+    const approveAll = await screen.findByRole('button', { name: 'Approve all pending attendance' });
+    fireEvent.click(approveAll);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Attendance approval service unavailable');
+    expect(screen.getByRole('button', { name: 'Approve all pending attendance' })).toBeEnabled();
+    expect(screen.getByText('1 waiting')).toBeInTheDocument();
+  });
+
   it('lets HR Lead return a pending submission for update', async () => {
     const row = { user_id: 'e1', attendance_date: '2027-01-02', status: 'Leave', remark: 'Family leave', approval_status: 'pending', approval_remark: null };
     api.fetchAttendanceReview.mockResolvedValue({ members: [{ user_id: 'e1', full_name: 'Executive One', username: 'exec1', role: 'hr_executive' }], attendance: [row] });
