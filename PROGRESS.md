@@ -4,6 +4,7 @@
 
 ### Current repository recheck
 
+- Follow-up interaction fix in `54631b5`: the floating Team Chat bubble now sits above the opened side rail so it remains clickable for closing. Focused TeamChat/AppShell QA remains 27/27 and TypeScript, lint and production build pass. Vercel rejected the controlled promotion again with `api-deployments-free-per-day`; the fix is source-verified but not yet live.
 - Implemented the final Team Chat geometry correction in source commit `ce130d7`: the closed state remains a fixed bubble, while an opened chat participates in a desktop side rail and stacks below content on narrow screens, so it no longer overlays operational sections. Focused TeamChat/AppShell QA passes 27/27; the full frontend suite passes 274/274, TypeScript, lint, production build and verifier syntax all pass.
 - A controlled Vercel production promotion for `ce130d7` was rejected before build by the free-tier daily deployment limit (`api-deployments-free-per-day`, more than 100). No retry loop, billing change or production mutation was made; the previously verified live deployment remains current until the quota resets.
 - Final read-only performance recheck: 50/50 concurrent ranked `engineer` searches and 50/50 default searches returned HTTP 200. Ranked p95 was 482.8 ms (median 290.7 ms; one 602.6 ms maximum outlier) and default p95 was 295.9 ms. This confirms the warm/steady-state target while retaining the documented cold-start variance on the Always Free VM.
