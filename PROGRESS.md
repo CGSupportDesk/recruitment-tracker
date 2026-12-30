@@ -3754,4 +3754,3 @@ Last verified in this session:
 
 - Three consecutive read-only ranked `engineer` bursts at concurrency 4 returned 20/20 HTTP 200 with p95 values of 466.0 ms, 398.6 ms and 447.9 ms.
 - Warm ranked search therefore meets the 500 ms p95 target; B-010 remains open only for intermittent cold-start variance, not query correctness or steady-state performance.
-
