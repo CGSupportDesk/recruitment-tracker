@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-30 — Additional conservative resume labels
+
+- Added explicit `Currently Based In`, `Residing At`, `Most Recent Role` and `Latest Position` variants to the parser, with a 38-test extractor suite passing.
+- The change remains source-only until the release gate and guarded Oracle rollout complete; it does not mutate existing candidate profiles.
+
 ## 2026-12-30 — Conservative extractor rollout verified
 
 - Guarded Oracle rollout fast-forwarded the API and worker to commit `20edf92`; all migrations were already current, so no schema changes were applied.
@@ -10,7 +15,7 @@
 ## 2026-12-30 — Conservative resume label coverage
 
 - Added explicit, evidence-backed extraction labels for additional location and latest-designation variants; no new inference from unlabeled prose was introduced.
-- Extractor regression suite passed 37/37; the full backend count is now 333 tests before the aggregate gate.
+- Extractor regression suite passed 38/38; the full backend count is now 334 tests before the aggregate gate.
 
 ## 2026-12-30 — Live Oracle authorization recheck
 

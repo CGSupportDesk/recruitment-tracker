@@ -135,6 +135,17 @@ def test_build_profile_extracts_additional_explicit_location_and_designation_lab
     assert profile.job_titles == 'Senior HR Business Partner'
 
 
+def test_build_profile_extracts_conservative_current_location_and_role_variants():
+    profile = build_profile(
+        'Jane Doe\n'
+        'Currently Based In: Kochi\n'
+        'Most Recent Role: Talent Acquisition Lead\n'
+    )
+
+    assert profile.location == 'Kochi'
+    assert profile.job_titles == 'Talent Acquisition Lead'
+
+
 def test_build_profile_extracts_common_alternate_section_labels():
     profile = build_profile(
         'Jane Doe\n'
