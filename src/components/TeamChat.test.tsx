@@ -50,6 +50,7 @@ describe('TeamChat', () => {
     expect(await screen.findByText('Please review the interview feedback.')).toBeInTheDocument();
     expect(screen.getByRole('complementary', { name: 'Team chat' })).toBeInTheDocument();
     expect(screen.getByRole('log', { name: 'Team chat messages' })).toHaveAttribute('aria-live', 'polite');
+    expect(screen.getByRole('log', { name: 'Team chat messages' })).toHaveClass('flex-1', 'min-w-0');
     expect(screen.getByText('HR Lead')).toBeInTheDocument();
     expect(screen.getByText('You')).toBeInTheDocument();
     await waitFor(() => expect(mocks.markChatRead).toHaveBeenCalledTimes(1));
