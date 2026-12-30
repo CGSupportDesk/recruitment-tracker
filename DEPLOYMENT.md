@@ -6,7 +6,7 @@ The GitHub source of truth is `CGSupportDesk/recruitment-tracker`. The authorita
 
 The latest verified frontend runtime release is commit `0b507b1`. Production verification against the custom domain passed in Chrome with 11 internal routes, 3 mobile routes, 49 responsive checks, 2 role guards, destructive-dialog checks, Careers loading, and zero console/page errors. The promoted lazy Settings chunk contains the conservative Admin storage-capacity display. The live runtime includes the near-bottom-aware Team Chat behavior, stale-refresh protection, layout-effect scroll anchoring, refined data-row focus state, Attendance selection/focus refinement and the reserved non-overlapping Team Chat grid column. Vercel may rename hashed assets between build environments, so the release marker and content hash are the authoritative checks.
 
-The current GitHub `main` source and hosted frontend now match at `0b507b1`; `infra/verify-live-bundle.ps1` confirms the release marker and content hash. The Oracle API/worker remains on the separately verified guarded release `7b028a1`.
+The hosted frontend runtime is commit `0b507b1`; `infra/verify-live-bundle.ps1` confirms the release marker and content hash. GitHub `main` is currently `4ba47e1`, containing documentation-only changes after that runtime. The Oracle API/worker remains on the separately verified guarded release `7b028a1`.
 
 Latest guarded Oracle backend rollout: commit `2460a15` was fast-forwarded to the VM; migration `029_client_submission_sharing_checklist.sql` was applied, the API and worker restarted, and local readiness plus configured-origin Range-CORS preflight passed on attempt 1. The live API contract passed 35/35 checks and role isolation passed immediately afterward.
 
