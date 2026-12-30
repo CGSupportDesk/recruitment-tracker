@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-31 — Conservative resume label coverage
+
+- Added explicit, reviewable extraction variants for `Present Location`, `Residence Location`, `Most Recent Job Title`, `Latest Job Title`, `Current Role Title` and related labelled headings. The parser still refuses to infer missing facts from arbitrary prose.
+- Extractor QA passes 39/39 and the complete backend regression now passes 359 tests.
+
 ## 2026-12-31 — Keyboard-only attendance focus elevation
 
 - Narrowed the legacy attendance team-selector `:focus-within` styling to `:has(:focus-visible)`, removing section-wide highlight rectangles from mouse clicks while preserving a clear keyboard focus state.

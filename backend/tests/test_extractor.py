@@ -146,6 +146,17 @@ def test_build_profile_extracts_conservative_current_location_and_role_variants(
     assert profile.job_titles == 'Talent Acquisition Lead'
 
 
+def test_build_profile_extracts_explicit_present_location_and_job_title_variants():
+    profile = build_profile(
+        'Jane Doe\n'
+        'Present Location: Thrissur\n'
+        'Most Recent Job Title: Senior Recruiter\n'
+    )
+
+    assert profile.location == 'Thrissur'
+    assert profile.job_titles == 'Senior Recruiter'
+
+
 def test_build_profile_extracts_common_alternate_section_labels():
     profile = build_profile(
         'Jane Doe\n'

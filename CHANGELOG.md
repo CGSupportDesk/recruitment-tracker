@@ -2,6 +2,10 @@
 
 ## 2026-12-31
 
+- Resume extraction: added conservative explicit-label support for present/current location and recent job-title variants, with regression coverage and no change to the no-invention rule.
+
+## 2026-12-31
+
 - UX: narrowed the attendance team-selector focus treatment to keyboard-visible focus only, preventing mouse clicks from adding a full section highlight while preserving keyboard accessibility.
 
 ## 2026-12-31
