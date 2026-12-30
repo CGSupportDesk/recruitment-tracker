@@ -113,6 +113,27 @@ async page => {
     }
   }
 
+  async function auditPersistentTeamChat(label) {
+    const chat = page.getByRole("complementary", { name: "Team chat" });
+    if (!(await chat.count())) {
+      errors.push(`${label}: always-open Team Chat is missing`);
+      return;
+    }
+    if (await page.getByRole("button", { name: "Close team chat" }).count()) errors.push(`${label}: Team Chat exposes a close control`);
+    const geometry = await page.evaluate(() => {
+      const main = document.querySelector("main");
+      const teamChat = document.getElementById("team-chat-dialog");
+      if (!main || !teamChat) return { sameParent: false, overlap: true };
+      const mainRect = main.getBoundingClientRect();
+      const chatRect = teamChat.getBoundingClientRect();
+      const horizontalGap = chatRect.left >= mainRect.right || mainRect.left >= chatRect.right;
+      const verticalGap = chatRect.top >= mainRect.bottom || mainRect.top >= chatRect.bottom;
+      return { sameParent: main.parentElement === teamChat.parentElement, overlap: !(horizontalGap || verticalGap) };
+    });
+    if (!geometry.sameParent) errors.push(`${label}: Team Chat is not a sibling of main content`);
+    if (geometry.overlap) errors.push(`${label}: Team Chat overlaps main content`);
+  }
+
   async function waitForMain(route, label = route) {
     const main = page.locator("main");
     try {
@@ -159,6 +180,7 @@ async page => {
 
   await login("admin");
   await auditKeyboardEntry();
+  await auditPersistentTeamChat("admin desktop");
   const routes = ["/command-centre", "/briefcase", "/candidates", "/resume-database", "/submissions", "/roles", "/clients", "/placements", "/attendance", "/reports", "/settings"];
   let storageCapacityChecks = 0;
   for (const route of routes) {
@@ -184,6 +206,7 @@ async page => {
   }
   const destructiveDialogChecks = (await auditDestructiveDialogs("/clients")) + (await auditDestructiveDialogs("/roles")) + (await auditDestructiveDialogs("/settings"));
   await page.setViewportSize({ width: 390, height: 844 });
+  await auditPersistentTeamChat("admin mobile");
   for (const route of ["/attendance", "/resume-database", "/briefcase"]) {
     currentRoute = `${route}:mobile`;
     await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });

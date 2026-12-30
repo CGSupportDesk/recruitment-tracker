@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Extended the hosted Playwright UI verifier to assert persistent Team Chat visibility, no close control, sibling-dock structure and zero geometric overlap at desktop and mobile widths.
 - Added shared client-side validation for empty, duplicate and oversized attendance approval batches before network submission.
 - Fixed attendance approval batch validation to reject duplicate records before database work; added explicit HR Executive authorization coverage.
 - Added regression coverage confirming a failed batch attendance approval preserves the pending queue and re-enables retry.
