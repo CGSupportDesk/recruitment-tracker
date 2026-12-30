@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { apiFetch, appendQuery, approveAttendanceBatch, deleteUser, fetchAttendanceReview, fetchChat, fetchCommandCentre, fetchNotifications, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, fetchSelfAttendance, getCurrentProfile, getResumePreviewUrl, login, markChatRead, reprocessOracleReviewBatch, requestAIAssist, resolveApiRouting, resolveStaffUserPath, retryOracleResume, saveSelfAttendance, searchOracleCandidates, sendChatMessage, sendPresenceHeartbeat, submitCareerApplication, updateUser, updateUserPassword, uploadResume, validateBulkResumeCount, MAX_BULK_RESUME_COUNT } from './apiClient';
+import { apiFetch, appendQuery, approveAttendanceBatch, deleteUser, fetchAttendanceReview, fetchChat, fetchCommandCentre, fetchNotifications, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, fetchSelfAttendance, getCurrentProfile, getResumePreviewUrl, login, markChatRead, reprocessOracleReviewBatch, requestAIAssist, resolveApiRouting, resolveStaffUserPath, retryOracleResume, saveSelfAttendance, searchOracleCandidates, sendChatMessage, sendPresenceHeartbeat, submitCareerApplication, updateUser, updateUserPassword, uploadResume, validateAttendanceApprovalBatch, validateBulkResumeCount, MAX_ATTENDANCE_APPROVAL_BATCH, MAX_BULK_RESUME_COUNT } from './apiClient';
 
 describe('apiClient', () => {
   it('uses the self-service attendance and approval contracts', async () => {
@@ -23,6 +23,15 @@ describe('apiClient', () => {
     expect(MAX_BULK_RESUME_COUNT).toBe(25);
     expect(validateBulkResumeCount(25)).toBeNull();
     expect(validateBulkResumeCount(26)).toBe('Select no more than 25 resumes per batch.');
+  });
+
+  it('validates attendance approval batches before making a request', async () => {
+    const record = { user_id: 'user-1', attendance_date: '2027-01-02', approval_status: 'approved' as const };
+    expect(MAX_ATTENDANCE_APPROVAL_BATCH).toBe(500);
+    expect(validateAttendanceApprovalBatch([])).toBe('Select at least one attendance submission.');
+    expect(validateAttendanceApprovalBatch([record, record])).toBe('Each team member and date can appear only once in an approval batch.');
+    expect(validateAttendanceApprovalBatch(Array.from({ length: 501 }, (_, index) => ({ ...record, attendance_date: `2027-01-${String((index % 28) + 1).padStart(2, '0')}`, user_id: `user-${index}` })))).toBe('Approve no more than 500 submissions at once.');
+    await expect(approveAttendanceBatch([])).rejects.toThrow('Select at least one attendance submission.');
   });
 
   it('uses the correct separator for Oracle and legacy query paths', () => {

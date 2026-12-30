@@ -23,11 +23,26 @@ const routing = resolveApiRouting(hostname, import.meta.env.VITE_API_BASE_URL ??
 const apiBaseUrl = routing.apiBaseUrl;
 export const usesOracleApi = routing.usesOracleApi;
 export const MAX_BULK_RESUME_COUNT = 25;
+export const MAX_ATTENDANCE_APPROVAL_BATCH = 500;
 
 export function validateBulkResumeCount(count: number): string | null {
   return count > MAX_BULK_RESUME_COUNT
     ? `Select no more than ${MAX_BULK_RESUME_COUNT} resumes per batch.`
     : null;
+}
+
+export type AttendanceApprovalRecord = { user_id: string; attendance_date: string; approval_status: 'approved' | 'rejected'; approval_remark?: string | null };
+
+export function validateAttendanceApprovalBatch(records: AttendanceApprovalRecord[]): string | null {
+  if (!records.length) return 'Select at least one attendance submission.';
+  if (records.length > MAX_ATTENDANCE_APPROVAL_BATCH) return `Approve no more than ${MAX_ATTENDANCE_APPROVAL_BATCH} submissions at once.`;
+  const seen = new Set<string>();
+  for (const record of records) {
+    const key = `${record.user_id}:${record.attendance_date}`;
+    if (seen.has(key)) return 'Each team member and date can appear only once in an approval batch.';
+    seen.add(key);
+  }
+  return null;
 }
 
 const READ_REQUEST_TIMEOUT_MS = 20_000;
@@ -230,7 +245,9 @@ export async function fetchAttendanceReview(year: number, month: number) {
   return apiFetch<{ members: AttendanceReviewMember[]; attendance: AttendanceCalendarEntry[] }>(`/api/v1/attendance/review?year=${year}&month=${month}`);
 }
 
-export async function approveAttendanceBatch(records: Array<{ user_id: string; attendance_date: string; approval_status: 'approved' | 'rejected'; approval_remark?: string | null }>) {
+export async function approveAttendanceBatch(records: AttendanceApprovalRecord[]) {
+  const validationError = validateAttendanceApprovalBatch(records);
+  if (validationError) throw new Error(validationError);
   return apiFetch<{ saved: number }>('/api/v1/attendance/approve-batch', { method: 'POST', body: JSON.stringify({ records }) });
 }
 
