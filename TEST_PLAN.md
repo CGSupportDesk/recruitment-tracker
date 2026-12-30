@@ -8,7 +8,7 @@
 - The emitted initial bundle now has a focused sensitive-marker scan; the current production build passes with no database URL, provider host, private-key header or credential prefix in the entry bundle. The tracked-secret scan also passes across 286 tracked files.
 - Floating Team Chat verification now covers the fixed bubble, unread state, popup geometry, no reserved layout column and in-app incoming-message toast; the live verifier is lint-clean and syntax-valid.
 - Focused TeamChat/AppShell regression now passes 21/21, including preservation of separate alerts when multiple incoming messages arrive in one polling cycle. This is an incremental focused result; the last complete release-gate run remains recorded separately above.
-- Current Vercel deployment `dpl_HjCY4eak49bbZtYfcFbKnkB8Fin7` is Ready/Production Current and aliased to `truhyre.theclosinggap.net`. Oracle `/health` and both portals return HTTP 200; `/ready` remains 503 only for the known 50 GiB resume-capacity gate.
+- Current Vercel deployment `dpl_H51jZz6ntDQRPULAM9GVjTwdcfTb` is Ready/Production Current and aliased to `truhyre.theclosinggap.net`. Oracle `/health` and both portals return HTTP 200; `/ready` remains 503 only for the known 50 GiB resume-capacity gate.
 - Hosted continuity recheck with the new CI capacity-gate mode passed: the 503 is accepted only when every dependency check is `ok` and `resume_storage_capacity` alone is `unavailable`; shells, retired-route guards, Oracle provider, public careers data and both CORS preflights passed.
 - Authenticated API verifier syntax/contract update: the same exact capacity-only response is accepted before the Admin, HR Lead and HR Executive API matrix; strict failures remain fatal.
 
@@ -20,7 +20,7 @@
 
 - Hardened the Team Chat API boundary so leading/trailing whitespace is normalized and whitespace-only messages are rejected before persistence. Focused chat schema/API tests and the complete backend regression pass; no production message was created.
 - Added `infra/benchmark-bulk-upload.py`, a synthetic multipart load harness for the bulk resume endpoint. It requires `--allow-staging`, rejects the live Oracle, Vercel and Careers hostnames, reads the QA password only from the environment, and reports HTTP success, files accepted and latency percentiles. No staging or production data was created during this implementation check; Python compilation and the production-host safety refusal both passed.
-- The prior 18-check/270-test statement is historical; the latest local release gate is recorded above as 19/19 with 266 frontend and 352 backend tests.
+- The prior 18-check/270-test statement is historical; the latest local release gate is recorded above as 19/19 with 267 frontend and 352 backend tests.
 
 ## Current release verification — 30 December 2026 (latest local recheck)
 
