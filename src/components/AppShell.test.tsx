@@ -82,6 +82,18 @@ describe('role-specific navigation', () => {
     expect(document.getElementById('main-content')).toHaveAttribute('tabindex', '-1');
   });
 
+  it('provides one route-aware page heading inside the main landmark', () => {
+    render(
+      <MemoryRouter initialEntries={['/reports']}>
+        <AppShell profile={{ id: 'admin-1', username: 'admin', full_name: 'Admin', role: 'admin' }} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole('heading', { level: 1, name: 'Reports' })).toBeInTheDocument();
+    expect(screen.getByRole('main', { name: 'Main content' })).toContainElement(screen.getByRole('heading', { level: 1, name: 'Reports' }));
+  });
+
   it('moves focus to the main landmark after an in-app route change', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
