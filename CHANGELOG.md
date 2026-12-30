@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fresh authenticated read-only Chrome smoke passed across the 12 primary internal routes: Dashboard, My Day, Work Hub, Candidates, Resume DB, Submissions, Roles, Clients, Placements, Attendance, Reports and Settings. No horizontal overflow was observed at the tested desktop viewport and browser diagnostics returned zero errors or warnings; no production data was mutated.
+
 - Git-connected Vercel deployment `dpl_J4MHwSH2G97axoECjkMtoMEmSzdF` promoted commit `9354fb8` to Production Current. Live bundle verification and browser QA confirmed the full-width shell, labelled candidate cards, 45 visible comment fields and no horizontal document overflow.
 - Re-ran the complete 18-check release gate after promotion: 270 frontend tests and 352 backend tests passed, with lint, build, API typing, security scans and recovery-safety checks green.
 - Reworked the desktop workspace margins: the shell now fills the available viewport without an artificial max-width, stays in one desktop row beside the permanent Team Chat, and dense tables use labelled cards through 2200px so right-side fields remain readable. Focused shell tests pass 14/14; lint and production build pass.

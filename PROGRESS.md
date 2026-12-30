@@ -2,6 +2,12 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+### 2026-12-31 — fresh production route smoke audit
+
+- Authenticated read-only Chrome smoke verified Dashboard, My Day, Work Hub, Candidates, Resume DB, Submissions, Roles, Clients, Placements, Attendance, Reports and Settings on `truhyre.theclosinggap.net`.
+- Each route rendered its expected primary content; the tested desktop viewport had no horizontal overflow (`scrollWidth === clientWidth`), and browser diagnostics reported zero errors or warnings.
+- No production records, credentials or settings were changed.
+
 - Git-connected Vercel promotion completed automatically as deployment `dpl_J4MHwSH2G97axoECjkMtoMEmSzdF`, now Production Current at `truhyre.theclosinggap.net`, commit-bound to `9354fb8`. Live bundle verification and browser QA passed: 45 comment fields render, the responsive candidate cards are visible and the document has no horizontal overflow.
 - Re-ran the complete release gate after the live promotion: all 18 checks passed, including 270 frontend tests across 35 files, 352 backend tests, lint, production build, API typing, bundle budget, security scans and backup/restore/OCI safety checks.
 - Reworked the shared desktop shell to use the full viewport (`lg:flex-nowrap`, no artificial max-width) and added a viewport-safe labelled-card fallback for dense tables through 2200px desktop widths. Candidates no longer keeps its right-side fields in an unreachable horizontal strip beside the permanent Team Chat. Focused shell tests pass 14/14, lint and production build pass. This frontend change is ready for Vercel promotion.
