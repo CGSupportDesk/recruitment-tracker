@@ -2,7 +2,10 @@ param(
   [string]$InternalHost = 'truhyre.theclosinggap.net',
   [string]$CareersHost = 'careers.theclosinggap.net',
   [string]$OracleHost = 'api.theclosinggap.net',
-  [int]$RetryCount = 2,
+  # Hostinger/edge responses can briefly time out from GitHub runners even
+  # while the origin is healthy. Keep the check strict, but allow four bounded
+  # attempts before declaring the hosted shell unavailable.
+  [int]$RetryCount = 3,
   [switch]$CheckOracle,
   [switch]$AllowResumeCapacityGate
 )
