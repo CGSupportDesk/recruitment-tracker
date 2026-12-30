@@ -49,7 +49,6 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
   const [showNotifications, setShowNotifications] = useState(false);
   const [chatToasts, setChatToasts] = useState<ChatMessage[]>([]);
   const [chatOpenRequest, setChatOpenRequest] = useState(0);
-  const [chatIsOpen, setChatIsOpen] = useState(false);
   const initials = profile?.full_name?.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toLowerCase() || 'th';
   const roleLabel = profile?.role === 'hr_lead' ? 'HR Lead' : profile?.role === 'hr_executive' ? 'HR Executive' : 'Admin';
   const pageTitle = ({
@@ -109,9 +108,6 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
 
   const handleIncomingChatMessage = useCallback((message: ChatMessage) => {
     setChatToasts((current) => [...current.filter((item) => item.id !== message.id), message]);
-  }, []);
-  const handleChatOpenChange = useCallback((open: boolean) => {
-    setChatIsOpen(open);
   }, []);
   const clearChatToasts = useCallback(() => setChatToasts([]), []);
 
@@ -209,9 +205,9 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
             ))}
           </nav>
 
-          <div className={`min-w-0 ${chatIsOpen ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(320px,380px)] lg:items-start lg:gap-5' : ''}`} data-layout="workspace-with-chat">
+          <div className="min-w-0" data-layout="workspace-with-chat">
             <main ref={mainRef} id="main-content" aria-label="Main content" tabIndex={-1} className="min-w-0 flex-1 outline-none"><h1 className="sr-only">{pageTitle}</h1><Outlet /></main>
-            {profile && <TeamChat profile={profile} onIncomingMessage={handleIncomingChatMessage} onOpen={clearChatToasts} onOpenChange={handleChatOpenChange} openRequest={chatOpenRequest} />}
+            {profile && <TeamChat profile={profile} onIncomingMessage={handleIncomingChatMessage} onOpen={clearChatToasts} openRequest={chatOpenRequest} />}
           </div>
         </div>
       </div>
