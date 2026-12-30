@@ -2,10 +2,11 @@
 
 ## Unreleased
 
+- Bounded the Oracle recruitment bootstrap payload to 500 rows by default (maximum 1,000) and added exact grouped client role/application totals, preventing thousands of candidate rows from loading during workspace startup while keeping Client totals correct; added backend and Clients UI regression coverage.
 - Formalized `TEST_CASES.csv` into a 23-column execution repository covering identity, module/submodule, requirement linkage, scenario, preconditions, test data, steps, expected/actual result, status, environment, browser/device, automation, date, defects and evidence; the project-docs gate now rejects malformed or incomplete rows.
 - Re-ran the hosted Playwright audit at 390px across all 12 authenticated routes: one named `main` per route, no unnamed buttons/links/inputs, no page-level horizontal overflow and no console errors. The 2027 attendance selector rendered January holidays including New Year Day and Republic Day.
-- Re-ran the autonomous release gate: frontend 35 files / 237 tests, backend 325 tests, documentation/landmark/brand/secret/bundle checks and infrastructure safety scripts passed. The existing pytest-asyncio deprecation warning remains non-blocking.
-- Added `npm run check:release`, a fixed-order fail-fast local release gate; its latest end-to-end run passed all 15 checks in 138.1 seconds.
+- Re-ran the autonomous release gate: frontend 35 files / 238 tests, backend 326 tests, documentation/landmark/brand/secret/bundle checks and infrastructure safety scripts passed. The existing pytest-asyncio deprecation warning remains non-blocking.
+- Added `npm run check:release`, a fixed-order fail-fast local release gate; its latest end-to-end run passed all 15 checks in 137.8 seconds.
 - Strengthened the live UI verifier with document-language and visible heading-hierarchy checks alongside its existing landmark, control, dialog, table, image-alt and duplicate-ID audits.
 - Split PDF rendering out of the shared vendor chunk and added a bundle-gate assertion that PDF, document-conversion and chart route chunks are not preloaded on the login entry path; the shared vendor chunk fell from 820KB to 376KB while the initial entry stayed within budget.
 - Deferred the PDF.js import until a Resume Database preview is opened; added a regression contract proving the engine is not loaded on route entry and that preview loading remains authenticated.
