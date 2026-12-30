@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AttendancePage } from './AttendancePage';
@@ -68,6 +68,20 @@ describe('Attendance calendar workflow', () => {
     render(<AttendancePage role="hr_executive" />);
     expect(await screen.findByLabelText('Attendance legend')).toHaveTextContent('1st half');
     expect(screen.getByLabelText('Attendance legend')).toHaveTextContent('2nd half');
+  });
+  it('uses compact brand accents instead of rectangular selection rings', async () => {
+    api.fetchSelfAttendance.mockResolvedValue({ attendance: [] });
+    render(<AttendancePage role="hr_executive" />);
+    fireEvent.click((await screen.findAllByRole('button', { name: /Not marked/i }))[0]);
+
+    const selectedDay = document.querySelector('button[data-calendar-day][aria-pressed="true"]');
+    expect(selectedDay).toBeInTheDocument();
+    expect(selectedDay).not.toHaveClass('ring-2', 'ring-offset-2');
+
+    const present = within(screen.getByRole('group', { name: 'Attendance status choices' })).getByRole('button', { name: 'Present' });
+    fireEvent.click(present);
+    expect(present).toHaveAttribute('aria-pressed', 'true');
+    expect(present).not.toHaveClass('ring-2', 'ring-offset-2');
   });
   it('distinguishes restricted holidays from regular holidays in the calendar', async () => {
     api.fetchSelfAttendance.mockResolvedValue({ attendance: [] });
