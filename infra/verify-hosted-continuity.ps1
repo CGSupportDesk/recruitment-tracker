@@ -11,29 +11,31 @@ $ErrorActionPreference = 'Stop'
 $failures = [System.Collections.Generic.List[string]]::new()
 
 function Get-Http([string]$Name, [string]$Uri, [int[]]$ExpectedStatus) {
-  $client = New-Object System.Net.Http.HttpClient
-  $client.Timeout = [TimeSpan]::FromSeconds(20)
-  try {
-    for ($attempt = 0; $attempt -le $RetryCount; $attempt++) {
-      try {
-        $response = $client.GetAsync($Uri).GetAwaiter().GetResult()
-        $content = $response.Content.ReadAsStringAsync().GetAwaiter().GetResult()
-        $statusCode = [int]$response.StatusCode
-        Write-Host "HTTP $statusCode $Uri (attempt $($attempt + 1))"
-        if ($ExpectedStatus -notcontains $statusCode) {
-          $failures.Add("$Name returned HTTP $statusCode; expected $($ExpectedStatus -join ', ')")
-        }
-        return [pscustomobject]@{ StatusCode = $statusCode; Content = $content }
-      } catch {
-        if ($attempt -ge $RetryCount) {
-          $failures.Add("$Name failed after $($attempt + 1) attempts: $($_.Exception.Message)")
-          return $null
-        }
-        Start-Sleep -Seconds ([Math]::Min(5, [Math]::Max(1, $attempt + 1)))
+  for ($attempt = 0; $attempt -le $RetryCount; $attempt++) {
+    $bodyPath = Join-Path ([System.IO.Path]::GetTempPath()) ("truhyre-hosted-{0}.body" -f ([guid]::NewGuid().ToString('N')))
+    try {
+      # Hostinger currently publishes an IPv6 record that is not reachable from
+      # GitHub's Windows runner. Force IPv4 for this read-only smoke probe so a
+      # broken address family cannot masquerade as a Careers outage. Status and
+      # body validation remain strict.
+      $statusText = & curl.exe --ipv4 --silent --show-error --location --max-time 20 --output $bodyPath --write-out '%{http_code}' $Uri 2>&1 | Out-String
+      if ($LASTEXITCODE -ne 0) { throw ($(if ($statusText.Trim()) { $statusText.Trim() } else { "curl exited with code $LASTEXITCODE" })) }
+      $statusCode = [int]$statusText.Trim()
+      $content = if (Test-Path -LiteralPath $bodyPath) { Get-Content -LiteralPath $bodyPath -Raw } else { '' }
+      Write-Host "HTTP $statusCode $Uri (attempt $($attempt + 1), IPv4)"
+      if ($ExpectedStatus -notcontains $statusCode) {
+        $failures.Add("$Name returned HTTP $statusCode; expected $($ExpectedStatus -join ', ')")
       }
+      return [pscustomobject]@{ StatusCode = $statusCode; Content = $content }
+    } catch {
+      if ($attempt -ge $RetryCount) {
+        $failures.Add("$Name failed after $($attempt + 1) attempts: $($_.Exception.Message)")
+        return $null
+      }
+      Start-Sleep -Seconds ([Math]::Min(5, [Math]::Max(1, $attempt + 1)))
+    } finally {
+      Remove-Item -LiteralPath $bodyPath -Force -ErrorAction SilentlyContinue
     }
-  } finally {
-    $client.Dispose()
   }
 }
 
@@ -48,38 +50,30 @@ function Require-Dns([string]$Name) {
 }
 
 function Test-CorsPreflight([string]$Name, [string]$Uri, [string]$Origin) {
-  $client = New-Object System.Net.Http.HttpClient
-  $client.Timeout = [TimeSpan]::FromSeconds(20)
-  try {
-    for ($attempt = 0; $attempt -le $RetryCount; $attempt++) {
-      $request = New-Object System.Net.Http.HttpRequestMessage([System.Net.Http.HttpMethod]::Options, $Uri)
-      try {
-        $request.Headers.Add('Origin', $Origin)
-        $request.Headers.Add('Access-Control-Request-Method', 'GET')
-        $request.Headers.Add('Access-Control-Request-Headers', 'Authorization,Content-Type')
-        $response = $client.SendAsync($request).GetAwaiter().GetResult()
-        $statusCode = [int]$response.StatusCode
-        $allowOrigin = $response.Headers.GetValues('Access-Control-Allow-Origin') -join ','
-        Write-Host "CORS $statusCode $Origin -> $Uri (allow-origin: $allowOrigin; attempt $($attempt + 1))"
-        if ($statusCode -ne 200) {
-          $failures.Add("$Name returned HTTP $statusCode; expected 200")
-        }
-        if ($allowOrigin -ne $Origin) {
-          $failures.Add("$Name returned Access-Control-Allow-Origin '$allowOrigin'; expected '$Origin'")
-        }
-        return
-      } catch {
-        if ($attempt -ge $RetryCount) {
-          $failures.Add("$Name failed after $($attempt + 1) attempts: $($_.Exception.Message)")
-          return
-        }
-        Start-Sleep -Seconds ([Math]::Min(5, [Math]::Max(1, $attempt + 1)))
-      } finally {
-        $request.Dispose()
+  for ($attempt = 0; $attempt -le $RetryCount; $attempt++) {
+    $headerPath = Join-Path ([System.IO.Path]::GetTempPath()) ("truhyre-cors-{0}.headers" -f ([guid]::NewGuid().ToString('N')))
+    try {
+      $statusText = & curl.exe --ipv4 --silent --show-error --location --max-time 20 --request OPTIONS --header "Origin: $Origin" --header 'Access-Control-Request-Method: GET' --header 'Access-Control-Request-Headers: Authorization,Content-Type' --dump-header $headerPath --output NUL --write-out '%{http_code}' $Uri 2>&1 | Out-String
+      if ($LASTEXITCODE -ne 0) { throw ($(if ($statusText.Trim()) { $statusText.Trim() } else { "curl exited with code $LASTEXITCODE" })) }
+      $statusCode = [int]$statusText.Trim()
+      $allowOrigin = ((Get-Content -LiteralPath $headerPath -ErrorAction Stop | Where-Object { $_ -match '(?i)^access-control-allow-origin:' } | Select-Object -First 1) -replace '(?i)^access-control-allow-origin:\s*', '').Trim()
+      Write-Host "CORS $statusCode $Origin -> $Uri (allow-origin: $allowOrigin; attempt $($attempt + 1), IPv4)"
+      if ($statusCode -ne 200) {
+        $failures.Add("$Name returned HTTP $statusCode; expected 200")
       }
+      if ($allowOrigin -ne $Origin) {
+        $failures.Add("$Name returned Access-Control-Allow-Origin '$allowOrigin'; expected '$Origin'")
+      }
+      return
+    } catch {
+      if ($attempt -ge $RetryCount) {
+        $failures.Add("$Name failed after $($attempt + 1) attempts: $($_.Exception.Message)")
+        return
+      }
+      Start-Sleep -Seconds ([Math]::Min(5, [Math]::Max(1, $attempt + 1)))
+    } finally {
+      Remove-Item -LiteralPath $headerPath -Force -ErrorAction SilentlyContinue
     }
-  } finally {
-    $client.Dispose()
   }
 }
 

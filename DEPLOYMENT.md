@@ -10,6 +10,7 @@
 - A direct CLI production-publish attempt was rejected by the Vercel Hobby daily deployment quota (`api-deployments-free-per-day`); Git-connected promotion subsequently served `7ebd882` without runtime drift.
 - `.vercelignore` now excludes local QA captures, audit archives and development credentials from direct Vercel upload contexts; it does not alter the Git-connected production source or runtime.
 - Oracle readiness is accepted only with the documented `resume_storage_capacity: unavailable` exception. No billing, DNS, production-data or infrastructure change was made.
+- Hosted continuity probes force IPv4 because the Careers hostname publishes an IPv6 record that is not reachable from GitHub's Windows runner; this changes only the read-only QA transport and does not alter DNS or application traffic.
 
 The GitHub source of truth is `CGSupportDesk/recruitment-tracker`. The authoritative Vercel project is `cgs-upport-desk-s-projects/recruitment-tracker`, connected to `CGSupportDesk/recruitment-tracker` on `main`. Its current production URL is `https://truhyre.theclosinggap.net`; the alias is Ready and healthy. `infra/verify-live-bundle.ps1` binds the hosted HTML to the current Git commit through the `truhyre-release` marker and reports exact JavaScript hash parity when the build environments produce identical bytes. A separate `cgadmin24s-projects` browser session showed an unrelated project and was not modified.
 
