@@ -24,3 +24,7 @@ The Oracle compatibility bootstrap now caps clients, roles and legacy candidate 
 ## 2026-12-30 — Post-rollout search benchmark
 
 The read-only authenticated benchmark was rerun after the guarded Oracle rollout. At concurrency 4, the first ranked `engineer` burst returned 20/20 HTTP 200 with median 348.7ms and p95 2,749.0ms; an immediate repeat returned 20/20 with median 239.3ms and p95 368.4ms. The no-query burst returned 20/20 with median 238.3ms and p95 520.9ms. A follow-up ranked run at concurrency 2 returned 20/20 with median 238.0ms and p95 266.7ms. Search correctness is intact; the cold-start variance remains open and no data mutation or capacity change was made.
+
+## 2026-12-30 — Fresh public search benchmark
+
+The current read-only authenticated benchmark returned 20/20 HTTP 200 for ranked `engineer` search at concurrency 4, with minimum 223.5ms, median 244.2ms, p95 6,379.0ms and maximum 6,380.6ms. The paired default no-query burst returned 20/20 HTTP 200 with minimum 205.6ms, median 223.3ms, p95 259.4ms and maximum 261.6ms. The single ranked outlier preserves the documented cold/concurrent variance; no query, schema, capacity or production data change was made.

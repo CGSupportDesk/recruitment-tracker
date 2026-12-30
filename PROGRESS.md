@@ -3850,3 +3850,9 @@ Last verified in this session:
 - Fresh read-only Oracle API contract verification passed 35/35 checks across health, readiness and Admin, HR Lead and HR Executive surfaces.
 - Role isolation passed 57/57 expected 200/403 assertions, and mutation-boundary verification passed 36/36 safe negative/validation cases, including duplicate username and self-delete safeguards.
 - No production records were created, updated or deleted during the recheck.
+
+## 2026-12-30 — fresh Smart Resume performance evidence
+
+- Read-only ranked `engineer` search returned 20/20 HTTP 200 at concurrency 4 with 244.2ms median and 6,379.0ms p95 because of one cold/concurrent outlier.
+- The paired default no-query search returned 20/20 HTTP 200 with 223.3ms median and 259.4ms p95.
+- Search correctness and normal warm/default latency remain healthy; the cold-start variance remains open under B-010. No production data, schema, pool or capacity setting was changed.
