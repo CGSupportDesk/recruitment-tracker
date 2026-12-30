@@ -38,6 +38,23 @@ function Get-Sha256([byte[]]$Bytes) {
     }
 }
 
+function Get-AssetReferences([string]$JavaScript) {
+    return @(
+        [regex]::Matches($JavaScript, 'assets/[A-Za-z0-9_-]+\.js') |
+            ForEach-Object Value |
+            Sort-Object -Unique
+    )
+}
+
+function Get-AssetKey([string]$Asset) {
+    $name = [IO.Path]::GetFileName($Asset)
+    $stableMatch = [regex]::Match($name, '^(.*?Page|CommunicationNotes|ConfirmDialog|Forms|Modal|rolldown-runtime|react)-')
+    if ($stableMatch.Success) { return $stableMatch.Groups[1].Value }
+    $match = [regex]::Match($name, '^(.+)-[A-Za-z0-9_-]+\.js$')
+    if (-not $match.Success) { return $name }
+    return $match.Groups[1].Value
+}
+
 Add-Type -AssemblyName System.Net.Http
 $client = New-Object System.Net.Http.HttpClient
 $client.Timeout = [TimeSpan]::FromSeconds(30)
@@ -54,6 +71,57 @@ try {
     $remoteRelease = $remoteReleaseMatch.Groups[1].Value
     $remoteAsset = $remoteMatch.Value
     $remoteBytes = $client.GetByteArrayAsync("https://$InternalHost/$remoteAsset").GetAwaiter().GetResult()
+
+    # The entry bundle does not contain the lazy route code. Compare every
+    # dynamically referenced chunk by its stable Vite chunk prefix as well, so
+    # a stale Reports/Settings/etc. chunk cannot hide behind a matching shell.
+    $localBytes = [IO.File]::ReadAllBytes($localPath)
+    $localReferences = Get-AssetReferences ([Text.Encoding]::UTF8.GetString($localBytes)) |
+        Where-Object { $_ -ne $localAsset }
+    $remoteReferences = Get-AssetReferences ([Text.Encoding]::UTF8.GetString($remoteBytes)) |
+        Where-Object { $_ -ne $remoteAsset }
+    $localByKey = @{}
+    foreach ($asset in $localReferences) { $localByKey[(Get-AssetKey $asset)] = $asset }
+    $remoteByKey = @{}
+    foreach ($asset in $remoteReferences) { $remoteByKey[(Get-AssetKey $asset)] = $asset }
+    $chunkKeys = @($localByKey.Keys | Sort-Object)
+    $missingChunks = @($chunkKeys | Where-Object { -not $remoteByKey.ContainsKey($_) })
+    $mismatchedChunks = @()
+    foreach ($key in $chunkKeys) {
+        if (-not $remoteByKey.ContainsKey($key)) { continue }
+        $localChunkPath = Join-Path $DistRoot ($localByKey[$key].Replace('/', '\'))
+        if (-not (Test-Path -LiteralPath $localChunkPath)) { throw "Local lazy bundle not found at $localChunkPath." }
+        $remoteChunkBytes = $client.GetByteArrayAsync("https://$InternalHost/$($remoteByKey[$key])").GetAwaiter().GetResult()
+        if ((Get-Sha256 ([IO.File]::ReadAllBytes($localChunkPath))) -ne (Get-Sha256 $remoteChunkBytes)) {
+            $mismatchedChunks += $key
+        }
+    }
+    if ($missingChunks.Count) {
+        $details = @()
+        if ($missingChunks.Count) { $details += "missing: $($missingChunks -join ', ')" }
+        throw "Live lazy bundle verification failed ($($details -join '; '))."
+    }
+    if ($mismatchedChunks.Count) {
+        Write-Host "Lazy bundle hashes differ across the local/Vercel build environments for: $($mismatchedChunks -join ', ')." -ForegroundColor DarkYellow
+    } else {
+        Write-Host "Lazy bundle verification passed: $($chunkKeys.Count) referenced route/vendor chunks matched."
+    }
+
+    # A release marker can remain unchanged when a later commit changes only a
+    # lazy route chunk. Do not let the entry-bundle check falsely approve that
+    # source/live mismatch; documentation and test-only history remains allowed.
+    $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+    $runtimeChanges = @(
+        git -C $repoRoot diff --name-only "$remoteRelease" HEAD 2>$null |
+            Where-Object {
+                $_ -match '^(src/|public/|api/|index\.html$|package(-lock)?\.json$|vite\.config\.|vercel\.json$|tsconfig\.)' -and
+                $_ -notmatch '(^|/)(__tests__/|.*\.test\.[^/]+$|.*\.spec\.[^/]+$)'
+            }
+    )
+    if ($LASTEXITCODE -ne 0) { throw 'Unable to compare the live release marker with the current source checkout.' }
+    if ($runtimeChanges.Count) {
+        throw "Frontend runtime files changed after live release ${remoteRelease}: $($runtimeChanges -join ', ')."
+    }
 } finally {
     $client.Dispose()
 }

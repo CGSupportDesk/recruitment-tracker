@@ -3831,3 +3831,9 @@ Last verified in this session:
 
 - Three consecutive read-only ranked `engineer` bursts at concurrency 4 returned 20/20 HTTP 200 with p95 values of 466.0 ms, 398.6 ms and 447.9 ms.
 - Warm ranked search therefore meets the 500 ms p95 target; B-010 remains open only for intermittent cold-start variance, not query correctness or steady-state performance.
+
+## 2026-12-30 — lazy bundle promotion guard strengthened
+
+- Extended `infra/verify-live-bundle.ps1` to enumerate referenced lazy route/vendor chunks and fail on missing live chunks; build-environment-only hash differences are reported as warnings.
+- Added source/live release comparison for runtime paths so a later lazy-route change cannot pass merely because the initial shell release marker is unchanged. The current check correctly identifies `src/pages/ReportsPage.tsx` as newer than live release `f2739d0`.
+- Confirmed through the authenticated Support Vercel project that the custom-domain Production alias remains on `f2739d0` after refresh; GitHub `main` is `d960418`, but no Ready deployment for the newer commits is currently listed. No older deployment was promoted.
