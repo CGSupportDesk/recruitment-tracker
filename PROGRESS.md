@@ -3750,4 +3750,3 @@ Last verified in this session:
 - Tested a bounded asyncpg pool increase from 2 to 3 against the live ranked search path after confirming approximately 207 MB available memory and PostgreSQL `max_connections=100` with 8 active sessions.
 - The experiment worsened concurrency-4 ranked p95 to 4,399.5 ms, so it was immediately reverted in `6536896`. The restored configuration returned 20/20 HTTP 200 with median 324.3 ms and p95 1,142.7 ms, and hosted continuity passed.
 - This preserves the original low-memory safety decision; no data or schema was changed.
-
