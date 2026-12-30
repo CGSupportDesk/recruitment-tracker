@@ -39,6 +39,7 @@
 - `infra/verify-live-bundle.ps1` passed with local/live release marker `20c8401` and matching content hash.
 - Live Chrome QA passed 11 authenticated routes, 3 mobile checks, 49 responsive checks, 2 role guards, 3 destructive-dialog checks and Careers with zero console/page errors.
 - The five previously uncaptained tables on Candidates, Roles, Clients, Reports and Settings now pass the live caption/header-cell accessibility check. `DEF-UI-003` is resolved.
+- Read-only hosted security/API recheck passed: internal and Careers returned HTTP 200 with HSTS and CSP headers, and the Oracle contract verifier passed 35 checks across health, readiness and all three roles.
 
 ## 2026-12-30 — Structured QA repository and hosted route audit
 

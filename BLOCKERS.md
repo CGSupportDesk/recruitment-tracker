@@ -67,7 +67,8 @@
 ### B-007 — Vercel production deployment eligibility / quota history
 
 - Severity: Medium
-- Status: IN PROGRESS — latest frontend is deployed and current; commercial eligibility remains tracked
+- Status: RESOLVED for deployment availability — latest frontend is deployed and current; commercial eligibility remains tracked separately under B-002
+- Latest recheck (30 Dec 2026): production deployment `dpl_7LW8meL4r2CDSidsjSQb8bgrbdPP` reached Ready and was aliased to `truhyre.theclosinggap.net`; release marker `20c8401`, bundle verification, hosted continuity, live API contracts and live Chrome UI verification all passed. No paid upgrade was made.
 - Latest source change (30 Dec 2026): multipart public career upload and its compatibility fallback are committed through `541bf3c`, with the full local release gate passing (239 frontend tests, 328 backend tests, 15/15 checks). The live Vercel bundle from `3727f5c` contains the multipart client marker, and the guarded Oracle rollout fast-forwarded the API to `e6b1338`; a no-file POST returned the expected 422 validation response without creating data. Later test/documentation commits remain non-runtime history only.
 - Current source/live recheck (29 Dec 2026): functional app code release `852d79e` is live and live-bundle parity plus hosted continuity pass. The later documentation-only follow-up is not promoted because Vercel returned `Deployment rate limited — retry in 24 hours`; no manual retry, billing change or upgrade was made.
 - Resolution recheck (30 Dec 2026): the Git-connected deployment for `d9e6fed` reached the production alias. Release-marker verification now reports local/live `d9e6fed` parity, the live bundle content hash matches, hosted continuity passed, and CI plus hosted-smoke completed successfully. The earlier free-tier quota rejection remains historical evidence; no paid upgrade was made. Commercial eligibility remains tracked separately under B-002.
