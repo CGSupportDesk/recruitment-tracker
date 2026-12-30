@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added an Admin-only, read-only Audit activity panel in Settings backed by `/api/v1/audit-events`, with bounded API retrieval, accessible table semantics and public-intake versus authenticated-staff attribution. Focused Settings/API QA passes 53 tests; lint and production build pass.
+
 - Removed the unused `@neondatabase/serverless` browser dependency and lockfile entry now that hosted frontend reads and mutations use the Oracle API. Frontend regression (270 tests), lint and production build pass; production dependency audit reports no vulnerabilities.
 
 - Frontend startup now uses Oracle `/health` liveness instead of the strict `/ready` deployment gate, preventing capacity-only 503s from creating noisy browser errors while preserving readiness enforcement in release/continuity checks. Source `d700e8a` passed the complete 18-check gate (270 frontend, 352 backend); Vercel promotion is pending the free-plan daily deployment quota reset.

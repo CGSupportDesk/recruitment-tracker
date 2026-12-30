@@ -206,6 +206,21 @@ export async function deleteUser(userId: string) {
   return apiFetch<{ deleted: string }>(resolveStaffUserPath(userId), { method: 'DELETE' });
 }
 
+export interface AuditEvent {
+  id: string;
+  actor_id: string | null;
+  action: string;
+  entity_type: string;
+  entity_id: string | null;
+  metadata: Record<string, unknown>;
+  created_at: string;
+}
+
+export async function fetchAuditEvents(limit = 100) {
+  const boundedLimit = Math.min(Math.max(Math.trunc(limit), 1), 500);
+  return apiFetch<AuditEvent[]>(`/api/v1/audit-events?limit=${boundedLimit}`);
+}
+
 export interface RetentionAudit {
   retention_days: number;
   cutoff_at: string;

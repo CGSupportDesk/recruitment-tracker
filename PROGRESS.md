@@ -2,6 +2,11 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+### 2026-12-31 — Admin audit activity panel
+
+- Added a read-only Admin Settings panel for recent audit events, using the existing protected Oracle audit endpoint. The UI shows time, action, entity and safe actor attribution without exposing event secrets or password data.
+- Added a bounded `fetchAuditEvents` API client contract and regression coverage. Focused Settings/API tests pass 53/53; ESLint and production build pass.
+
 ### 2026-12-31 — remove unused legacy browser dependency
 
 - Removed the unused `@neondatabase/serverless` package from the frontend manifest and lockfile. Oracle remains the hosted browser data plane; legacy Neon compatibility is isolated to migration/continuity tooling and is no longer shipped in the browser dependency graph.

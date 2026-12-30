@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { apiFetch, appendQuery, approveAttendanceBatch, deleteUser, fetchAttendanceReview, fetchChat, fetchCommandCentre, fetchNotifications, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, fetchSelfAttendance, getCurrentProfile, getResumePreviewUrl, login, markChatRead, reprocessOracleReviewBatch, requestAIAssist, resolveApiRouting, resolveStaffUserPath, retryOracleResume, saveSelfAttendance, searchOracleCandidates, sendChatMessage, sendPresenceHeartbeat, submitCareerApplication, updateUser, updateUserPassword, uploadResume, validateAttendanceApprovalBatch, validateBulkResumeCount, MAX_ATTENDANCE_APPROVAL_BATCH, MAX_BULK_RESUME_COUNT } from './apiClient';
+import { apiFetch, appendQuery, approveAttendanceBatch, deleteUser, fetchAttendanceReview, fetchAuditEvents, fetchChat, fetchCommandCentre, fetchNotifications, fetchOracleApplication, fetchOracleApplications, fetchOracleClientSubmissions, fetchOracleCommunications, fetchOraclePlacements, fetchRetentionAudit, fetchResumePreview, fetchSelfAttendance, getCurrentProfile, getResumePreviewUrl, login, markChatRead, reprocessOracleReviewBatch, requestAIAssist, resolveApiRouting, resolveStaffUserPath, retryOracleResume, saveSelfAttendance, searchOracleCandidates, sendChatMessage, sendPresenceHeartbeat, submitCareerApplication, updateUser, updateUserPassword, uploadResume, validateAttendanceApprovalBatch, validateBulkResumeCount, MAX_ATTENDANCE_APPROVAL_BATCH, MAX_BULK_RESUME_COUNT } from './apiClient';
 
 describe('apiClient', () => {
   it('uses the self-service attendance and approval contracts', async () => {
@@ -241,6 +241,14 @@ describe('apiClient', () => {
 
     await expect(fetchRetentionAudit()).resolves.toMatchObject({ retention_days: 730 });
     expect(fetchMock.mock.calls[0][0]).toBe('/api/v1/retention/audit');
+  });
+
+  it('bounds and loads the protected audit activity endpoint', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => [] });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(fetchAuditEvents(999)).resolves.toEqual([]);
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/v1/audit-events?limit=500');
   });
 
   it('stores the session token returned by login', async () => {

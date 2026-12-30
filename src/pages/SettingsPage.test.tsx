@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
   createUser: vi.fn(),
   deleteUser: vi.fn(),
   downloadRetentionAuditCsv: vi.fn(),
+  fetchAuditEvents: vi.fn(),
   fetchUsers: vi.fn(),
   fetchRetentionAudit: vi.fn(),
   fetchPresence: vi.fn(),
@@ -19,6 +20,7 @@ vi.mock('../lib/apiClient', () => ({
   createUser: mocks.createUser,
   deleteUser: mocks.deleteUser,
   downloadRetentionAuditCsv: mocks.downloadRetentionAuditCsv,
+  fetchAuditEvents: mocks.fetchAuditEvents,
   fetchUsers: mocks.fetchUsers,
   fetchRetentionAudit: mocks.fetchRetentionAudit,
   fetchPresence: mocks.fetchPresence,
@@ -43,6 +45,7 @@ describe('SettingsPage admin controls', () => {
 
   beforeEach(() => {
     mocks.fetchPresence.mockResolvedValue({ users: [] });
+    mocks.fetchAuditEvents.mockResolvedValue([]);
   });
 
   it('prevents self-delete while allowing admin password updates for managed users', async () => {

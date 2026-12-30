@@ -5,6 +5,7 @@ import {
   LogOut,
   RefreshCw,
   Save,
+  ScrollText,
   ShieldCheck,
   Trash2,
   UserPlus,
@@ -16,10 +17,12 @@ import {
   createUser,
   deleteUser,
   downloadRetentionAuditCsv,
+  fetchAuditEvents,
   fetchRetentionAudit,
   fetchUsers,
   logout,
   type AuthProfile,
+  type AuditEvent,
   type ManagedUser,
   type RetentionAudit,
   updateUser,
@@ -79,6 +82,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
   );
   const [pendingDelete, setPendingDelete] = useState<ManagedUser | null>(null);
   const [retentionExporting, setRetentionExporting] = useState(false);
+  const [auditEvents, setAuditEvents] = useState<AuditEvent[]>([]);
 
   useEffect(() => {
     if (profile?.role !== "admin") return;
@@ -98,6 +102,15 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
             reason instanceof Error
               ? reason.message
               : "Unable to load retention audit.",
+          ),
+        );
+      void fetchAuditEvents(50)
+        .then(setAuditEvents)
+        .catch((reason) =>
+          setLoadError(
+            reason instanceof Error
+              ? reason.message
+              : "Unable to load audit activity.",
           ),
         );
     }
@@ -718,6 +731,49 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
             Status: review only. Automated deletion or anonymization is disabled
             until an approved retention and legal-hold policy exists.
           </p>
+        </section>
+      )}
+      {profile?.role === "admin" && (
+        <section
+          className="glass-panel min-w-0 p-6 xl:col-span-2"
+          aria-labelledby="audit-activity-heading"
+        >
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-600 text-white">
+              <ScrollText size={20} />
+            </div>
+            <div>
+              <h2 id="audit-activity-heading" className="font-semibold">Audit activity</h2>
+              <p className="text-sm text-slate-500">Read-only record of recent administrative and recruitment changes.</p>
+            </div>
+          </div>
+          {auditEvents.length ? (
+            <div className="responsive-table-container mt-5 overflow-x-auto rounded-xl border border-slate-100">
+              <table className="responsive-table w-full min-w-[760px] text-left text-sm">
+                <caption className="sr-only">Recent audit activity</caption>
+                <thead className="table-head">
+                  <tr>
+                    <th scope="col" className="px-4 py-3">Time</th>
+                    <th scope="col" className="px-4 py-3">Action</th>
+                    <th scope="col" className="px-4 py-3">Entity</th>
+                    <th scope="col" className="px-4 py-3">Actor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {auditEvents.map((event) => (
+                    <tr key={event.id} className="border-b border-slate-50">
+                      <td data-label="Time" className="px-4 py-3 text-slate-500">{new Date(event.created_at).toLocaleString()}</td>
+                      <td data-label="Action" className="px-4 py-3 font-semibold">{event.action}</td>
+                      <td data-label="Entity" className="px-4 py-3 capitalize text-slate-500">{event.entity_type.replace(/_/g, " ")}</td>
+                      <td data-label="Actor" className="px-4 py-3 text-slate-500">{event.actor_id ? "Authenticated staff" : "Public intake"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p className="mt-5 rounded-xl bg-slate-50 px-4 py-5 text-sm text-slate-500">No audit activity recorded yet.</p>
+          )}
         </section>
       )}
       {profile?.role === "admin" && <AdminPresencePanel />}
