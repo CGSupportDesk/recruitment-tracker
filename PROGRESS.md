@@ -9,6 +9,7 @@
 - Full release gate passes all 19 checks in 180.4 seconds: 279 frontend tests across 35 files, 355 backend tests, API typing, security/bundle checks, dependency audit and backup/restore/OCI safety.
 - Commit `1d292e9` is pushed to `main`. Connected Vercel promotion is now verified: the live release marker is `1d292e9` and `infra/verify-live-bundle.ps1` passes with matching content hash.
 - Updated `infra/verify-live-ui.browser.js` to match the promoted popup contract: it now verifies fixed positioning, viewport containment, bubble visibility, no reserved layout column and no horizontal overflow instead of the retired desktop side-rail geometry. `node --check` passes.
+- Re-ran the complete release gate after the verifier correction: all 19 checks passed in 289.1 seconds, with 279 frontend tests across 35 files and 355 backend tests. The only non-blocking output remains intentional ErrorBoundary failure-path logging and the existing pytest-asyncio deprecation warning.
 
 ### Current repository recheck
 
