@@ -4,10 +4,10 @@
 
 - Candidate creation, career intake, CSV import, HR uploads, profile edits, review-batch reprocessing and asynchronous resume extraction now invalidate the in-process Smart Resume search cache after successful database commits.
 - Cache state is isolated in `backend/app/services/search_cache.py` so the API and Celery worker use the same invalidation contract without a circular import.
-- Focused worker/API tests passed, full backend regression passed 331 tests, Python compilation passed and the aggregate release gate passed all 15 checks before this readiness-capacity success regression.
+- Focused worker/API tests passed, full backend regression passed 331 tests, Python compilation and legacy-API TypeScript checks passed, and the aggregate release gate passed all 16 checks.
 - `/ready` now reports `resume_storage` and `resume_storage_capacity` independently. Existing installs remain non-blocking by default; operators can set `MIN_RESUME_TOTAL_BYTES=53687091200` after mounting the approved Oracle volume.
 - Admin Settings now consumes the server-provided capacity target/compliance fields instead of relying only on a frontend hardcoded comparison; the older response shape remains supported.
-- Simplified that eager-route rendering to recover bundle headroom: initial entry is 102,123 bytes against the 102,400-byte budget, with all 15 release checks still passing.
+- Simplified that eager-route rendering to recover bundle headroom: initial entry is 102,123 bytes against the 102,400-byte budget, with the prior 15-check gate passing before the Settings route was lazy-loaded and the API TypeScript check was added.
 - Lazy-loaded the Admin-only Settings route from the entry path; full frontend regression remains 239 tests, and the rebuilt initial entry is 81,580 bytes against the 102,400-byte budget.
 
 ## 2026-12-30 — Multipart public career intake
