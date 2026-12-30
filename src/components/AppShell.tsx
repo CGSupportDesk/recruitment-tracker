@@ -47,7 +47,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
   const [notificationError, setNotificationError] = useState<string | null>(null);
   const [notificationRetry, setNotificationRetry] = useState(0);
   const [showNotifications, setShowNotifications] = useState(false);
-  const [chatToast, setChatToast] = useState<ChatMessage | null>(null);
+  const [chatToasts, setChatToasts] = useState<ChatMessage[]>([]);
   const initials = profile?.full_name?.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toLowerCase() || 'th';
   const roleLabel = profile?.role === 'hr_lead' ? 'HR Lead' : profile?.role === 'hr_executive' ? 'HR Executive' : 'Admin';
   const pageTitle = ({
@@ -106,10 +106,14 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
   }, [profile, notificationRetry]);
 
   useEffect(() => {
-    if (!chatToast) return undefined;
-    const timeout = window.setTimeout(() => setChatToast(null), 6500);
+    if (!chatToasts.length) return undefined;
+    const timeout = window.setTimeout(() => setChatToasts((current) => current.slice(1)), 6500);
     return () => window.clearTimeout(timeout);
-  }, [chatToast]);
+  }, [chatToasts]);
+
+  const handleIncomingChatMessage = (message: ChatMessage) => {
+    setChatToasts((current) => [...current.filter((item) => item.id !== message.id), message].slice(-3));
+  };
 
   return (
     <div className="min-h-screen bg-canvas">
@@ -119,7 +123,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
         <div className="absolute left-[34%] top-20 h-52 w-52 rounded-full bg-brand-100/10 blur-3xl" />
         <div className="absolute bottom-[-5rem] left-[52%] h-64 w-64 rounded-full bg-brand-200/10 blur-3xl" />
       </div>
-      {chatToast && <div className="fixed right-5 top-5 z-50 w-[min(360px,calc(100vw-2rem))] rounded-2xl border border-brand-200 bg-white p-4 text-ink shadow-lift" role="status" aria-live="polite"><div className="flex items-start gap-3"><div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700"><Bell size={17} /></div><div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-wide text-brand-700">New team message</p><p className="mt-1 text-sm font-semibold">{chatToast.sender_name || 'Team member'}</p><p className="mt-1 line-clamp-2 break-words text-sm text-slate-600">{chatToast.body}</p></div><button type="button" className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Dismiss team message notification" onClick={() => setChatToast(null)}>×</button></div></div>}
+      {chatToasts.length > 0 && <div className="fixed right-5 top-5 z-50 flex w-[min(360px,calc(100vw-2rem))] flex-col gap-3">{chatToasts.map((chatToast) => <div key={chatToast.id} className="rounded-2xl border border-brand-200 bg-white p-4 text-ink shadow-lift" role="status" aria-live="polite"><div className="flex items-start gap-3"><div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700"><Bell size={17} /></div><div className="min-w-0 flex-1"><p className="text-xs font-semibold uppercase tracking-wide text-brand-700">New team message</p><p className="mt-1 text-sm font-semibold">{chatToast.sender_name || 'Team member'}</p><p className="mt-1 line-clamp-2 break-words text-sm text-slate-600">{chatToast.body}</p></div><button type="button" className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label={`Dismiss message from ${chatToast.sender_name || 'team member'}`} onClick={() => setChatToasts((current) => current.filter((item) => item.id !== chatToast.id))}>×</button></div></div>)}</div>}
       <div className="relative mx-auto flex min-h-screen w-full flex-wrap gap-4 px-4 py-5 sm:px-5 lg:flex-nowrap lg:gap-5 lg:px-6 2xl:px-7">
         <aside className="hidden w-[148px] shrink-0 lg:block">
           <div className="sticky top-7 rounded-3xl border border-white/80 bg-white/95 px-3 py-5 shadow-soft backdrop-blur">
@@ -200,7 +204,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
 
           <div className="min-w-0" data-layout="workspace-with-chat">
             <main ref={mainRef} id="main-content" aria-label="Main content" tabIndex={-1} className="min-w-0 flex-1 outline-none"><h1 className="sr-only">{pageTitle}</h1><Outlet /></main>
-            {profile && <TeamChat profile={profile} onIncomingMessage={setChatToast} />}
+            {profile && <TeamChat profile={profile} onIncomingMessage={handleIncomingChatMessage} />}
           </div>
         </div>
       </div>

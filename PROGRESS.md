@@ -4,6 +4,7 @@
 
 ### 2026-12-31 — complete local release gate restored
 
+- Closed the multiple-incoming-message notification gap: AppShell now queues distinct Team Chat alerts instead of replacing earlier messages from the same poll. Focused TeamChat/AppShell QA passes 21/21; TypeScript/Vite build, bundle safety and documentation checks pass.
 - Added a precise emitted-bundle safety check for database URLs, provider hosts, private-key headers and known credential prefixes. A fresh production build passed the bundle budget and marker scan; the tracked-secret scan passed across 286 tracked files.
 - Repaired the hosted-smoke readiness contract: live continuity now passes with the explicit capacity-only exception, reporting Oracle database, migrations, Redis and resume storage as healthy while keeping the 50 GiB capacity blocker visible. Strict manual readiness mode remains unchanged.
 - Updated `infra/verify-live-api.ps1` to accept only the same exact capacity-only readiness response before running its three-role authenticated contract matrix; all other readiness failures remain fatal.

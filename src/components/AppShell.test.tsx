@@ -201,6 +201,30 @@ describe('role-specific navigation', () => {
     expect(screen.getByText('HR Lead')).toBeInTheDocument();
   });
 
+  it('keeps separate in-app alerts when multiple team messages arrive together', async () => {
+    vi.mocked(fetchChat)
+      .mockResolvedValueOnce({ messages: [], unread_count: 0 })
+      .mockResolvedValueOnce({
+        messages: [
+          { id: 'chat-1', sender_id: 'lead-1', sender_name: 'HR Lead', body: 'Review the shortlist.', created_at: '2026-12-31T09:00:00Z' },
+          { id: 'chat-2', sender_id: 'exec-1', sender_name: 'HR Executive', body: 'Interview confirmed.', created_at: '2026-12-31T09:01:00Z' },
+        ],
+        unread_count: 2,
+      });
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppShell profile={{ id: 'admin-1', username: 'admin', full_name: 'Admin', role: 'admin' }} />
+      </MemoryRouter>,
+    );
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+    act(() => { document.dispatchEvent(new Event('visibilitychange')); });
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    expect(screen.getByText('Review the shortlist.')).toBeInTheDocument();
+    expect(screen.getByText('Interview confirmed.')).toBeInTheDocument();
+    expect(screen.getAllByRole('status')).toHaveLength(2);
+  });
+
   it('pauses chat and notification polling in hidden tabs and refreshes on return', async () => {
     vi.useFakeTimers();
     Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });

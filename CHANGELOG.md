@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed the Team Chat notification race where multiple messages received in one poll could overwrite each other. Distinct incoming messages now remain as separate in-app alerts (up to three visible alerts), with unread counts still preserved on the bubble; focused TeamChat/AppShell QA passes 21/21.
 - Hardened the initial-bundle gate to scan emitted entry JavaScript for database connection URLs, provider hosts, private-key headers and known credential prefixes. The production build, bundle guard and tracked-secret scan all pass without exposing values.
 - Fixed hosted continuity CI so scheduled/push checks recognize the documented Oracle `resume_storage_capacity: unavailable` condition while still failing on database, migration, Redis, storage, provider, careers or CORS failures. Manual strict readiness checks remain available without the exception.
 - Applied the same guarded capacity-only readiness handling to the authenticated Oracle API verifier, so enabling QA credentials will still exercise all three roles instead of failing before authentication.
