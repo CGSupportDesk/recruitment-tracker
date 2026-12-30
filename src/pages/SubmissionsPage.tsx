@@ -16,6 +16,7 @@ export function SubmissionsPage({ profile, clients, roles, candidates }: Props) 
   const [interviewTipsShared, setInterviewTipsShared] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [responseDrafts, setResponseDrafts] = useState<Record<string, { status: string; response: string }>>({});
   const [page, setPage] = useState(1);
@@ -31,6 +32,7 @@ export function SubmissionsPage({ profile, clients, roles, candidates }: Props) 
 
   async function load(nextPage = 1) {
     setPageLoading(true);
+    setLoadError(null);
     try {
       const result = await fetchOracleClientSubmissions({ page: nextPage, page_size: SUBMISSION_PAGE_SIZE });
       if (Array.isArray(result)) {
@@ -38,7 +40,7 @@ export function SubmissionsPage({ profile, clients, roles, candidates }: Props) 
       } else {
         setSubmissions(result.submissions); setTotalSubmissions(result.total); setPage(result.page);
       }
-    } catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to load client submissions.'); }
+    } catch (reason) { setLoadError(reason instanceof Error ? reason.message : 'Unable to load client submissions.'); }
     finally { setPageLoading(false); }
   }
   useEffect(() => { void load(); }, []);
@@ -81,7 +83,7 @@ export function SubmissionsPage({ profile, clients, roles, candidates }: Props) 
           </fieldset>
           <button aria-label="Submit candidate to client" className="btn-primary self-end" disabled={busy || !selectableCandidates.length || !sharingChecklistComplete}><Send size={15} />Submit</button>
         </form>
-        {(error || message) && <div role={error ? 'alert' : 'status'} className="mt-4 rounded-md bg-brand-50 px-3 py-2 text-sm text-brand-700">{error || message}</div>}
+        {(error || loadError || message) && <div role={error || loadError ? 'alert' : 'status'} className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-md bg-brand-50 px-3 py-2 text-sm text-brand-700"><span>{error || loadError || message}</span>{loadError && !error && <button type="button" className="btn-secondary px-2.5 py-1 text-xs" aria-label="Retry loading submissions" disabled={pageLoading} onClick={() => void load(page)}>{pageLoading ? 'Retrying...' : 'Retry'}</button>}</div>}
       </section>
       <section className="glass-panel overflow-hidden">
         <div className="border-b border-slate-100 p-5 font-semibold">Submission history ({totalSubmissions})</div>

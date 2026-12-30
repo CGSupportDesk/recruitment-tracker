@@ -145,4 +145,18 @@ describe('SubmissionsPage', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Submission service unavailable');
   });
+
+  it('recovers from a submission-history load failure with Retry', async () => {
+    api.fetchOracleClientSubmissions
+      .mockRejectedValueOnce(new Error('Submission history unavailable'))
+      .mockResolvedValueOnce([]);
+    render(<SubmissionsPage {...props} />);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Submission history unavailable');
+    fireEvent.click(screen.getByRole('button', { name: 'Retry loading submissions' }));
+
+    await waitFor(() => expect(api.fetchOracleClientSubmissions).toHaveBeenCalledTimes(2));
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.getByText('No client submissions yet.')).toBeInTheDocument();
+  });
 });
