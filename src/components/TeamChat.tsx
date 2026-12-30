@@ -107,7 +107,7 @@ export function TeamChat({ profile, onIncomingMessage, onOpen, onOpenChange, ope
   }
 
   return <>
-    <button ref={bubbleRef} type="button" className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand-700 text-white shadow-lift transition hover:-translate-y-0.5 hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-700" aria-label={isOpen ? 'Hide team chat' : unreadCount ? `Open team chat, ${unreadCount} unread ${unreadCount === 1 ? 'message' : 'messages'}` : 'Open team chat'} aria-controls="team-chat-dialog" aria-expanded={isOpen} onClick={() => { const nextOpen = !isOpen; setIsOpen(nextOpen); if (nextOpen) onOpen?.(); }}>
+    <button ref={bubbleRef} type="button" className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brand-700 text-white shadow-lift transition hover:-translate-y-0.5 hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-700" aria-label={isOpen ? 'Hide team chat' : unreadCount ? `Open team chat, ${unreadCount} unread ${unreadCount === 1 ? 'message' : 'messages'}` : 'Open team chat'} aria-controls="team-chat-dialog" aria-expanded={isOpen} onClick={() => { const nextOpen = !isOpen; setIsOpen(nextOpen); if (nextOpen) onOpen?.(); }}>
       <MessageSquare size={22} />
       {unreadCount > 0 && <span className="absolute -right-1 -top-1 flex min-h-5 min-w-5 items-center justify-center rounded-full border-2 border-white bg-brand-500 px-1 text-[10px] font-bold text-white">{unreadCount > 99 ? '99+' : unreadCount}</span>}
     </button>
