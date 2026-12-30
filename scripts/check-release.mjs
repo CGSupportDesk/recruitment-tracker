@@ -13,6 +13,7 @@ const steps = [
   ['Frontend regression', 'npm test'],
   ['ESLint', 'npm run lint'],
   ['Production build', 'npm run build'],
+  ['Legacy API TypeScript contract', 'npm run check:api'],
   ['Initial bundle budget', 'npm run check:bundle'],
   ['Python compilation', 'python -m compileall -q backend/app backend/scripts'],
   [fullPythonAudit ? 'Python dependency audit (full resolver)' : 'Python dependency audit (pinned requirements)', pythonAuditCommand],

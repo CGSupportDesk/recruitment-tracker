@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added an explicit `tsconfig.api.json` type-check to the release gate and CI so legacy Vercel handler imports and fail-closed compatibility code are validated in clean installs.
 - Hardened Oracle CORS for authenticated PDF.js range previews by allowing `Range` requests and exposing `Accept-Ranges`, `Content-Range` and `Content-Length`; preflight and ranged-response regressions pass.
 - Retained `@neondatabase/serverless` for the explicitly controlled legacy migration path after verifying that legacy handlers import the client before their fail-closed 410 guard; Oracle remains the active production boundary.
 - Lazy-loaded the Admin-only Settings route so login and everyday operational routes no longer carry its 18.7 KB module; the initial bundle is now 81,580 bytes against the 102,400-byte budget, with the full frontend suite still at 239 passing tests.
