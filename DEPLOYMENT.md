@@ -2,11 +2,11 @@
 
 ## Current publication note
 
-- `https://truhyre.theclosinggap.net` is currently serving the verified runtime release `7d02ee6`.
+- `https://truhyre.theclosinggap.net` is currently serving the verified commit-bound release `11817be`; its frontend runtime is unchanged from the verified Team Chat release `7d02ee6`.
 - Live bundle verification passed with matching local/live `truhyre-release` markers. Vercel’s build-environment asset naming differs, but the referenced bundle content hash matches and no runtime drift is present.
 - The authenticated hosted UI matrix passes across Chrome, Edge, Firefox and WebKit: 12 internal routes, 3 mobile routes, 49 responsive checks, 2 role checks, 3 destructive-dialog checks, Team Chat bubble/popup geometry and zero internal console/page errors.
 - Team Chat is live with a floating bubble, unread counts, persistent incoming-message alerts, direct open-chat actions and a non-overlapping responsive popup/side rail.
-- A direct CLI production-publish attempt was rejected by the Vercel Hobby daily deployment quota (`api-deployments-free-per-day`); this did not alter the existing production alias, and the live-domain verifier confirms that `7d02ee6` is already served.
+- A direct CLI production-publish attempt was rejected by the Vercel Hobby daily deployment quota (`api-deployments-free-per-day`); Git-connected promotion subsequently served `11817be` without runtime drift.
 - `.vercelignore` now excludes local QA captures, audit archives and development credentials from direct Vercel upload contexts; it does not alter the Git-connected production source or runtime.
 - Oracle readiness is accepted only with the documented `resume_storage_capacity: unavailable` exception. No billing, DNS, production-data or infrastructure change was made.
 
