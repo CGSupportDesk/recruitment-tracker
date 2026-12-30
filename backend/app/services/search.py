@@ -120,8 +120,13 @@ def candidate_search_query(query: str | None, role_id: UUID | str | None, skill:
                 + case((Candidate.previous_companies.ilike(pattern), 0.10), else_=0.0)
             )
         statement = statement.order_by(
-            _search_order_invalid_name(Candidate).asc(),
             weighted_rank.desc(),
+            # Put the indexed full-text rank first. Ordering by the review/name
+            # predicate before rank makes PostgreSQL walk the default-order
+            # index and filter every candidate row, bypassing the GIN search
+            # index on the Always Free VM. Rank-first still keeps review flags
+            # and usable names as deterministic tie-breakers.
+            _search_order_invalid_name(Candidate).asc(),
             func.coalesce(Candidate.full_name, '').asc(),
         ).params(search_query=normalized_query)
     else:

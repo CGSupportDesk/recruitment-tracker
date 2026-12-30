@@ -31,6 +31,9 @@ def test_keyword_search_keeps_full_text_filter_and_rank_ordering():
     assert 'coalesce(candidates.full_name' in sql.lower()
     assert 'LIMIT' in sql
 
+    order_by = sql.lower().split('order by', 1)[1]
+    assert order_by.index('ts_rank(search_document') < order_by.index('candidates.extraction_review_required')
+
 
 def test_keyword_search_prioritizes_exact_profile_fields_in_rank_ordering():
     statement = candidate_search_query('python engineer', None, None, None, limit=25)
