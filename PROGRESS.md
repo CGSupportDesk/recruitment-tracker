@@ -11,6 +11,11 @@
 - Bundle parity passed; the deployed lazy Settings chunk contains the `Not verified` storage state and capacity guidance.
 - Edge live UI QA passed 11 internal routes, 3 mobile checks, 49 responsive checks, role guards, destructive dialogs, Careers loading and zero console/page errors.
 
+## 2026-12-30 — Live storage-status contract added
+
+- Extended `infra/verify-live-ui.ps1` / browser harness to require the Admin Settings capacity line and a recognized `Met`, `Not met` or `Not verified` status.
+- The live Edge run passed with `storageCapacityChecks: 1`, alongside 11 internal routes, 3 mobile routes, 49 responsive checks and zero console/page errors.
+
 ## 2026-12-30 — Vercel promotion boundary rechecked
 
 - One controlled promotion attempt for the source-verified Admin storage-capacity correction was rejected before build by the free-plan daily deployment quota (`api-deployments-free-per-day`, more than 100).

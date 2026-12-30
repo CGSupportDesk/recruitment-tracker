@@ -160,6 +160,7 @@ async page => {
   await login("admin");
   await auditKeyboardEntry();
   const routes = ["/command-centre", "/briefcase", "/candidates", "/resume-database", "/submissions", "/roles", "/clients", "/placements", "/attendance", "/reports", "/settings"];
+  let storageCapacityChecks = 0;
   for (const route of routes) {
     currentRoute = route;
     const response = await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });
@@ -171,6 +172,14 @@ async page => {
     const body = await page.locator("body").innerText();
     if (!response || response.status() !== 200) errors.push(`admin ${route}: HTTP ${response ? response.status() : "no response"}`);
     if (body.includes("Sign in") || /temporarily unavailable|could not be reached|something went wrong|unexpected error/i.test(body)) errors.push(`admin ${route}: error state`);
+    if (route === "/settings") {
+      await page.getByText("Data retention audit", { exact: true }).waitFor({ state: "visible", timeout: 15000 }).catch(() => errors.push("admin /settings: retention audit did not render"));
+      const settingsBody = await page.locator("body").innerText();
+      if (!/Capacity target:.*(?:Met|Not met|Not verified)/.test(settingsBody)) {
+        errors.push("admin /settings: storage capacity status missing or unrecognized");
+      }
+      storageCapacityChecks += 1;
+    }
     await auditAccessibility(route);
   }
   const destructiveDialogChecks = (await auditDestructiveDialogs("/clients")) + (await auditDestructiveDialogs("/roles")) + (await auditDestructiveDialogs("/settings"));
@@ -240,5 +249,5 @@ async page => {
   if (errors.length || unexpectedConsoleErrors.length || pageErrors.length || unexpectedFailedResponses.length) {
     throw new Error(JSON.stringify({ errors, consoleErrors: unexpectedConsoleErrors, pageErrors, failedResponses: unexpectedFailedResponses }));
   }
-  return JSON.stringify({ adminRoutes: routes.length, mobileRoutes: 3, responsiveChecks, roleChecks: 2, destructiveDialogChecks, careers: "loaded", consoleErrors: 0, pageErrors: 0 });
+  return JSON.stringify({ adminRoutes: routes.length, mobileRoutes: 3, responsiveChecks, roleChecks: 2, destructiveDialogChecks, storageCapacityChecks, careers: "loaded", consoleErrors: 0, pageErrors: 0 });
 }
