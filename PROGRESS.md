@@ -3740,4 +3740,3 @@ Last verified in this session:
 - Admin-authenticated access to a stored PDF returned HTTP 206 with `application/pdf`, `Content-Range: bytes 0-1023/137547`, `Accept-Ranges: bytes` and exactly 1,024 bytes.
 - The identical unauthenticated request returned HTTP 401, confirming private resume access remains protected while PDF.js-compatible partial delivery works.
 - No resume or candidate data was changed.
-
