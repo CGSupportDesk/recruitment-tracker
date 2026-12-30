@@ -1,5 +1,10 @@
 # truhyre Test Plan
 
+## Current continuation recheck — 30 December 2026
+
+- Added `infra/benchmark-bulk-upload.py`, a synthetic multipart load harness for the bulk resume endpoint. It requires `--allow-staging`, rejects the live Oracle, Vercel and Careers hostnames, reads the QA password only from the environment, and reports HTTP success, files accepted and latency percentiles. No staging or production data was created during this implementation check; Python compilation and the production-host safety refusal both passed.
+- The current local release gate remains 18/18 with 270 frontend tests and 348 backend tests. The current Vercel deployment remains Ready/Production Current, and bundle verification reports no runtime drift from the verified functional release.
+
 ## Current release verification — 30 December 2026 (latest local recheck)
 
 - Frontend regression: 35 test files / 267 tests passed, including the Admin retention-review CSV download, failed resume-intake retry preservation, stale-refresh protection, hidden-tab Team Chat polling pause, immediate foreground chat refresh and immediate presence heartbeat recovery when a visible tab returns. The repository test command uses a 15-second Vitest per-test timeout to avoid false failures from parallel jsdom startup on slower runners.
