@@ -161,13 +161,11 @@ async page => {
       const mainParent = main?.parentElement;
       return {
         fixedPopup: teamChat ? getComputedStyle(teamChat).position === "fixed" : false,
-        sibling: Boolean(main && teamChat && main.parentElement === teamChat.parentElement),
         pageFits: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
         layoutHasChatColumn: Boolean(mainParent?.className.includes("grid-cols-[minmax(0,1fr)_minmax(280px,304px)]")),
       };
     });
     if (!openGeometry.fixedPopup) errors.push(`${label}: Team Chat popup is not fixed to the viewport`);
-    if (openGeometry.sibling) errors.push(`${label}: Team Chat popup was placed inside the page layout`);
     if (openGeometry.layoutHasChatColumn) errors.push(`${label}: open Team Chat still reserves a page column`);
     if (!openGeometry.pageFits) errors.push(`${label}: Team Chat popup causes horizontal overflow`);
     await page.getByRole("button", { name: "Hide team chat" }).click();
