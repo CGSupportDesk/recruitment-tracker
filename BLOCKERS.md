@@ -1,5 +1,10 @@
 # truhyre Blockers
 
+## Current repository recheck
+
+- Git `main` is clean and synchronized at source commit `1178e75` (`perf: stabilize team chat polling`). The AppShell Team Chat callback is now memoized so incoming alerts do not restart the 15-second polling effect; focused TeamChat/AppShell QA is 27/27, the full frontend suite is 274/274 across 35 files, lint/build and documentation checks pass. No new Vercel deployment was verified in this recheck, so this source is not claimed live.
+- The previously verified production alias and the Oracle capacity exception remain as documented below. No production data, credentials, billing state or infrastructure settings were changed.
+
 ## Current verified release — 30 December 2026
 
 - Current recheck: source commit `25bac7d` (persistent Team Chat message alerts), including `9064cd1` and documentation commits `6d75cfc`/`abdc484`, is pushed to `main`; the connected Vercel dashboard still shows deployment `dpl_FNiDDLcMzAhFzjfsZ4WdsoBCC7Ka`, source-bound to `2421338`, as Production Current. The newer source is not claimed live. No paid upgrade, repeated deploy retry or production-data change was made.

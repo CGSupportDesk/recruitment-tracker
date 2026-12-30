@@ -2,6 +2,10 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+### Current repository recheck
+
+- Source commit `1178e75` is pushed to `main`. The Team Chat incoming-message handler is memoized to prevent alert renders from restarting polling; focused TeamChat/AppShell QA passes 27/27, the full frontend suite passes 274 tests across 35 files, lint/build and project-artifact checks pass. No new Vercel deployment was verified in this recheck, so the source is not claimed live.
+
 ### Latest — existing resume profiles can be reused for roles
 
 - Stabilized Team Chat polling by memoizing the AppShell incoming-message handler, preventing every alert-render from tearing down and recreating the 15-second polling effect. Added a regression proving an incoming alert causes only the expected refresh; focused TeamChat/AppShell QA passes 27/27, full frontend regression passes 274 tests across 35 files, lint/build and documentation checks pass.
