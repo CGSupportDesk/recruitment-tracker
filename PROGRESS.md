@@ -6,6 +6,7 @@
 
 - Added explicit `-PublicOnly` mode to `infra/verify-live-ui.ps1` / `verify-live-ui.browser.js`. It checks only the public internal login shell and Careers portal, including accessibility landmarks, reduced motion, responsive overflow and unexpected console/page errors; it never attempts authentication and does not weaken the default role matrix.
 - The live public-only Chrome smoke passed with Careers loaded, zero unexpected console errors and zero page errors. `node --check infra/verify-live-ui.browser.js` passes. Authenticated Admin/Lead/Executive smoke remains separate and still requires environment-only QA passwords.
+- Public-only WebKit and Microsoft Edge runs also passed with Careers loaded and zero unexpected page errors. Firefox reached the login shell but was stopped by Hostinger's Cloudflare browser-check 403 before Careers rendered; direct Careers HTTP/API checks remain healthy, so this is an external anti-automation limitation rather than an application defect.
 
 ### 2026-12-31 — Semantic workflow badge colors
 
