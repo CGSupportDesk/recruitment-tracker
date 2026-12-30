@@ -12,7 +12,7 @@
 ## 2026-12-30 — Storage safety and artifact-gate recheck
 
 - Re-ran the private resume storage safety tests: 4/4 passed, including oversized-upload cleanup, interrupted-stream cleanup, low-free-space refusal and path traversal protection.
-- Re-ran the project artifact gate: 35 required documents, 57 structured test cases and 11 traceability rows passed validation.
+- Re-ran the project artifact gate: 35 required documents, 59 structured test cases and 12 traceability rows passed validation.
 - Re-ran the aggregate release gate against the pushed source: all 15 checks passed in 136.7 seconds, including 35 frontend files / 239 tests and 328 backend tests.
 - Oracle quota/home-region capacity remains unverified because no authenticated Oracle Console tab was available; no OCI resource or billing state was changed.
 
@@ -24,7 +24,7 @@
 
 ## 2026-12-30 — Structured QA repository and hosted route audit
 
-- Expanded all 57 maintained test cases to the complete execution schema required by the master goal, and added a structural gate that rejects missing fields or malformed rows.
+- Expanded all 59 maintained test cases to the complete execution schema required by the master goal, and added a structural gate that rejects missing fields or malformed rows; the new public career multipart upload and compatibility fallback are explicitly traced.
 - Hosted Playwright audit at 390×844 covered Dashboard, My Day, Work Hub, Candidates, Resume DB, Submissions, Roles, Clients, Placements, Attendance, Reports and Settings: all routes had one named main landmark, zero unnamed controls, no page-level overflow and no console errors.
 - Read-only attendance QA selected January 2027 and verified the calendar rendered the configured New Year Day and Republic Day holiday labels with the holiday state.
 - The full local release gate passed all 15 checks after these updates: frontend 239 tests and backend 328 tests.
