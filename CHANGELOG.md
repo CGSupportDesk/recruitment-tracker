@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Vercel build diagnosis confirmed the retired fail-closed handlers still require `@neondatabase/serverless` at compile time; the dependency is restored as build-only compatibility. Source `6661807` passes the complete 18-check gate (271 frontend, 352 backend), while the corrected promotion is waiting on Vercel’s `api-deployments-free-per-day` reset.
+
 - Added an Admin-only, read-only Audit activity panel in Settings backed by `/api/v1/audit-events`, with bounded API retrieval, accessible table semantics and public-intake versus authenticated-staff attribution. The complete release gate passes 18/18 with 271 frontend and 352 backend tests; lint and production build pass.
 
 - Retained `@neondatabase/serverless` as a build-only compatibility dependency because retired Vercel handler files still import it before their production fail-closed guard; it is not used by the hosted Oracle browser data path.

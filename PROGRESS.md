@@ -2,6 +2,12 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+### 2026-12-31 — Vercel build diagnosis and restored source gate
+
+- Vercel’s first post-quota build failed before deployment because `api/data.ts` and `server/_shared.ts` still compile against `@neondatabase/serverless`; the dependency removal was reverted without re-enabling the legacy production data path.
+- Restored source commit `6661807` passes the complete release gate: 18/18 checks, 271 frontend tests, 352 backend tests, lint, production build, API typing, security and recovery-safety checks.
+- One controlled deployment retry was attempted after the fix; Vercel now refuses new production deployments with `api-deployments-free-per-day` / “retry in 24 hours”. The previously verified deployment remains live; no paid upgrade or retry loop was used.
+
 ### 2026-12-31 — Admin audit activity panel
 
 - Added a read-only Admin Settings panel for recent audit events, using the existing protected Oracle audit endpoint. The UI shows time, action, entity and safe actor attribution without exposing event secrets or password data.
