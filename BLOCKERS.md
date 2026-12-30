@@ -3,13 +3,13 @@
 ## Current hosted recheck — 30 Dec 2026
 
 - Hosted continuity remains healthy: internal shell 200, Careers shell 200, Oracle health/readiness boundaries healthy, protected candidate search 401, and retired Vercel API boundaries 410.
-- The current production alias is healthy and now serves release `3625652`; `infra/verify-live-bundle.ps1` confirms the release marker and content hash.
+- The current production alias is healthy and now serves runtime release `070c8f6`; `infra/verify-live-bundle.ps1` confirms the release marker and content hash. The latest frontend runtime includes the server-driven Admin resume-capacity status and bundle-headroom optimization.
 - The free-plan deployment quota recovered without a paid upgrade. The controlled production deployment reached Ready and was aliased to `truhyre.theclosinggap.net`.
 - The live Chrome, Firefox and WebKit verifiers pass the five affected table-caption checks, all 11 authenticated routes, 3 mobile routes, 49 responsive checks, role guards and destructive-dialog checks with zero console/page errors.
 
 ## Current release evidence — 30 Dec 2026
 
-- Internal Vercel production alias is serving runtime release `3625652`, including the multipart upload client and cross-browser route-loading fix; hosted continuity is passing. The Oracle multipart backend route is deployed and returns the expected validation response for a missing file; no candidate data was created during verification.
+- Internal Vercel production alias is serving runtime release `070c8f6`, including the multipart upload client, cross-browser route-loading fix and server-driven Admin resume-capacity status; hosted continuity is passing. The Oracle multipart backend route is deployed and returns the expected validation response for a missing file; no candidate data was created during verification.
 - Hostinger Careers was republished from the same verified `dist/` output. The served `assets/index-Cs5ZToVq.js` is byte-for-byte identical to the local release asset and includes the named `careers-heading` landmark.
 - No production data, DNS, corporate root site or paid cloud resource was changed during this publication.
 
