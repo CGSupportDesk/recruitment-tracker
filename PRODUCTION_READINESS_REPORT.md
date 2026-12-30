@@ -1,10 +1,10 @@
 # Production Readiness Report
 
-## Current engineering checkpoint — source 83c4082 / runtime 1e87867
+## Current engineering checkpoint — b1a49b5
 
-- The local release gate passes all 19 checks on source commit `83c4082`: 286 frontend tests across 35 files, 357 backend tests, lint, production build, API typing, bundle/security checks and backup/restore/OCI safety checks. The verified live runtime remains `1e87867` while Vercel promotion of `83c4082` is quota-limited.
+- The local release gate passes all 19 checks on source commit `83c4082`: 286 frontend tests across 35 files, 357 backend tests, lint, production build, API typing, bundle/security checks and backup/restore/OCI safety checks. Vercel deployment `EhPKX8bEmU5PUULmmCGcDHoDwpyq` is successful and the live shell is commit-bound to `b1a49b5`.
 - Team Chat source and hosted-UI verification are synchronized around the no-cover contract: a fixed unread bubble, an in-flow opened panel, desktop side-column reservation, stacked-panel reveal and zero main/panel intersection. Vercel deployment `4Rrob5ReFRRtxz2L9qYqEiXYmh8s` is successful, and live-bundle verification confirms the custom domain is commit-bound to `1e87867`.
-- Source commit `83c4082` is not claimed live because its connected Vercel status is rate-limited; this does not affect the verified runtime behavior.
+- The hosted live bundle includes the `83c4082` runtime changes; lazy asset names differ across build environments but content verification passes.
 - Hosted continuity passed over HTTPS, including internal/Careers shells, Oracle health, 27 public roles, protected-route authentication, retired-route retirement and both CORS origins.
 - Oracle resume capacity, off-host disaster recovery, formal UAT/beta and broader accessibility/performance/device certification remain open release-readiness items.
 

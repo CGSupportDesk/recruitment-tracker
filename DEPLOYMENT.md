@@ -1,10 +1,9 @@
 # truhyre Deployment Guide
 
-## Latest source/live checkpoint — source 83c4082 / runtime 1e87867
+## Latest source/live checkpoint — b1a49b5
 
-- GitHub `main` is synchronized through `83c4082`; the latest verified runtime source is `1e87867`. Source additionally includes the refined mouse-focus styling; the complete 19-check release gate passes with 286 frontend tests and 357 backend tests.
-- Vercel deployment `4Rrob5ReFRRtxz2L9qYqEiXYmh8s` succeeded. `infra/verify-live-bundle.ps1` confirms `https://truhyre.theclosinggap.net` is commit-bound to `1e87867`; hashed lazy assets differ by build environment but content verification passes.
-- `83c4082` has not been promoted because the connected Vercel status returned `upgradeToPro=build-rate-limit`; this does not change the verified runtime described above.
+- GitHub `main` is synchronized through `b1a49b5`; the latest verified runtime includes the Team Chat no-cover/reveal behavior and refined mouse-focus styling. The complete 19-check release gate passes with 286 frontend tests and 357 backend tests.
+- Vercel deployment `EhPKX8bEmU5PUutmmCGcDHoDwpyq` succeeded. `infra/verify-live-bundle.ps1` confirms `https://truhyre.theclosinggap.net` is commit-bound to `b1a49b5`; hashed lazy assets differ by build environment but content verification passes.
 - Hosted continuity passed: internal HTTP 200, Careers HTTP 200, Oracle health HTTP 200, 27 public roles, protected-route 401, retired-route 410 and both CORS origins. Oracle `/ready` remains capacity-gated only by the missing 50 GiB private resume volume.
 
 ## Previous publication note
