@@ -2,6 +2,7 @@
 
 ## Current publication note
 
+- Repository `main` now contains commit `1d292e9`, which changes Team Chat to a fixed popup above the floating bubble so opening chat never reserves a layout column or narrows the page. Local lint, production build and the full 19-check release gate pass. The live-domain verifier currently still reports the prior release until the connected Vercel promotion completes; do not treat this source commit as live until that verifier passes.
 - `https://truhyre.theclosinggap.net` is currently serving the verified commit-bound release `11817be`; its frontend runtime is unchanged from the verified Team Chat release `7d02ee6`.
 - Live bundle verification passed with matching local/live `truhyre-release` markers. Vercel’s build-environment asset naming differs, but the referenced bundle content hash matches and no runtime drift is present.
 - The authenticated hosted UI matrix passes across Chrome, Edge, Firefox and WebKit: 12 internal routes, 3 mobile routes, 49 responsive checks, 2 role checks, 3 destructive-dialog checks, Team Chat bubble/popup geometry and zero internal console/page errors.
