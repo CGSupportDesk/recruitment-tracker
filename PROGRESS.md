@@ -4,6 +4,7 @@
 
 ### Current repository recheck
 
+- Fresh read-only Smart Resume benchmark: ranked `engineer` returned 50/50 HTTP 200 with p95 1,529.3 ms on the first burst and 331.5 ms on the warm repeat; default no-query returned 50/50 with p95 324.4 ms. B-010 remains limited to intermittent cold/concurrent variance; no production data or infrastructure changed.
 - Cross-browser hosted UI matrix now passes in Chrome, Edge, Firefox and WebKit: each completed 12 internal routes, 3 mobile routes, 49 responsive checks, 2 role checks, 3 destructive-dialog checks, capacity-only readiness handling and zero internal console/page errors. Careers loaded in each run; expected public Careers protection noise remains outside the internal error count.
 - Vercel deployment `dpl_9Y7W7SJcKSZFo8t6vCSrf5SAMLEL` is Ready/Production Current and aliased to `truhyre.theclosinggap.net`. Live bundle verification passed, and the corrected Chrome UI matrix passed 12 internal routes, 3 mobile routes, 49 responsive checks, 2 role checks, 3 destructive-dialog checks, the capacity-only readiness exception and zero internal console/page errors. The Team Chat side rail and clickable bubble are now verified live.
 - Current full release gate passed 19/19 in 180.4 seconds: 275 frontend tests across 35 files, 354 backend tests, lint, build, API typing, bundle/security checks and backup/restore/OCI safety. Only intentional ErrorBoundary logs and the existing pytest-asyncio deprecation warning remain non-blocking.

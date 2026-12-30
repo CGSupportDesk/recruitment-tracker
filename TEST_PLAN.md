@@ -4,6 +4,7 @@
 
 ### Latest repository recheck — 31 December 2026
 
+- Fresh read-only search benchmark: ranked `engineer` returned 50/50 HTTP 200 with p95 1,529.3 ms cold and 331.5 ms warm; default no-query returned 50/50 with p95 324.4 ms. This preserves the documented B-010 cold/concurrent variance while confirming warm indexed performance.
 - Cross-browser hosted smoke passed in Chrome, Edge, Firefox and WebKit with the same matrix: 12 internal routes, 3 mobile routes, 49 responsive checks, 2 role checks, 3 destructive-dialog checks, capacity-only readiness handling and zero internal console/page errors.
 - Hosted Chrome release gate passed on Vercel deployment `dpl_9Y7W7SJcKSZFo8t6vCSrf5SAMLEL`: 12 internal routes, 3 mobile routes, 49 responsive checks, 2 role checks, 3 destructive-dialog checks, capacity-only readiness handling and zero internal console/page errors. The floating Team Chat bubble, side rail and non-overlap geometry passed.
 - Current full release gate passed 19/19 in 180.4 seconds: 275 frontend tests across 35 files and 354 backend tests, plus lint, build, API typing, bundle/security and recovery-safety checks.
