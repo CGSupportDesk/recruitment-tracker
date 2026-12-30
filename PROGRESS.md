@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-30 — Storage readiness display corrected
+
+- Admin Settings no longer treats a legacy or incomplete retention-audit response as proof that the 50 GB resume-capacity gate is met.
+- Capacity is now displayed as `Met`, `Not met`, or `Not verified`; the unverified state includes an accessible status notice and preserves the conservative infrastructure blocker.
+- Settings regression suite passed 13/13; ESLint and the production TypeScript/Vite build passed.
+
 ## 2026-12-30 — Fresh live Oracle contract and role-isolation recheck
 
 - Read-only Oracle API verification passed all 35 contract checks across health, readiness and Admin, HR Lead and HR Executive surfaces.

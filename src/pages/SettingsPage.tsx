@@ -98,11 +98,19 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
   }, [profile?.role]);
 
   const capacityTarget = retentionAudit?.storage_capacity_required_bytes ?? plannedResumeVolumeBytes;
+  const capacityVerified =
+    (retentionAudit?.storage_capacity_compliant !== null &&
+      retentionAudit?.storage_capacity_compliant !== undefined) ||
+    typeof retentionAudit?.storage_total_bytes === "number";
   const capacityCompliant = retentionAudit?.storage_capacity_compliant ?? (
-    retentionAudit?.storage_total_bytes === null ||
-    retentionAudit?.storage_total_bytes === undefined ||
-    retentionAudit.storage_total_bytes >= plannedResumeVolumeBytes
+    typeof retentionAudit?.storage_total_bytes === "number" &&
+    retentionAudit.storage_total_bytes >= capacityTarget
   );
+  const capacityStatus = capacityCompliant
+    ? "Met"
+    : capacityVerified
+      ? "Not met"
+      : "Not verified";
 
   async function submitUser(event: FormEvent) {
     event.preventDefault();
@@ -606,11 +614,16 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                 {formatStorageBytes(retentionAudit.storage_free_bytes)} free of {formatStorageBytes(retentionAudit.storage_total_bytes)}
               </p>
               <p className="mt-2 text-xs text-slate-500">
-                Capacity target: {formatStorageBytes(capacityTarget)} · {capacityCompliant ? "Met" : "Not met"}
+                Capacity target: {formatStorageBytes(capacityTarget)} · {capacityStatus}
               </p>
-              {!capacityCompliant && (
+              {!capacityCompliant && capacityVerified && (
                 <p role="alert" className="mt-2 rounded-lg bg-brand-50 px-2.5 py-2 text-xs font-medium leading-5 text-brand-800">
                   Below the planned 50 GB resume-volume minimum. Provision the approved private volume before expanding the library.
+                </p>
+              )}
+              {!capacityVerified && (
+                <p role="status" className="mt-2 rounded-lg bg-amber-50 px-2.5 py-2 text-xs font-medium leading-5 text-amber-900">
+                  Capacity could not be verified from the API. Treat the 50 GB resume-volume requirement as unmet until the private volume is measured.
                 </p>
               )}
             </div>

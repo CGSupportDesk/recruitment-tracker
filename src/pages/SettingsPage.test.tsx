@@ -122,6 +122,24 @@ describe('SettingsPage admin controls', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Below the planned 50 GB resume-volume minimum.');
   });
 
+  it('does not show an unverified storage capacity as compliant', async () => {
+    mocks.fetchUsers.mockResolvedValue({ users });
+    mocks.fetchRetentionAudit.mockResolvedValue({
+      retention_days: 730,
+      cutoff_at: '2024-10-01T00:00:00Z',
+      candidate_count: 12,
+      stale_candidate_count: 0,
+      resume_bytes: 5242880,
+      action: 'review_only',
+      deletion_enabled: false,
+    });
+
+    render(<SettingsPage profile={admin} onLogout={vi.fn()} />);
+
+    expect(await screen.findByText('Capacity target: 50.0 GB · Not verified')).toBeInTheDocument();
+    expect(await screen.findByRole('status')).toHaveTextContent('Capacity could not be verified from the API.');
+  });
+
   it('does not render admin user management for non-admin roles', () => {
     render(<SettingsPage profile={{ ...admin, role: 'hr_lead' }} onLogout={vi.fn()} />);
 

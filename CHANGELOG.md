@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Corrected the Admin Settings storage card so missing capacity telemetry is shown as `Not verified` rather than falsely marked `Met`; added a regression test and an accessible status notice explaining that the 50 GB requirement remains unproven until the private volume is measured.
 - Added a shared route-aware page heading inside the main landmark and a regression contract requiring exactly one visible page `h1`; live Edge QA now passes the full browser verifier with zero console/page errors.
 - Hardened `infra/verify-live-bundle.ps1` so test/spec-only commits after a live runtime release do not create false promotion failures; commit-bound bundle verification now passes against the promoted `19986d8` runtime.
 - Added API request observability: safe `Server-Timing` response headers and slow-request logs containing only method, path, status and duration; deployed to Oracle as `ef18e5a` and verified through hosted continuity.
