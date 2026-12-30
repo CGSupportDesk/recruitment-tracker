@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- UX: removed the large mouse-focus rings from shared fields, global candidate search and Briefcase controls. Keyboard focus remains visibly marked with the brand-accessible state. AppShell focused QA passes 22/22 and the full frontend suite passes 286 tests.
 - UX: when Team Chat opens below the visible mobile route, it now scrolls into view with a bounded smooth reveal while preserving the no-overlap layout. Focused TeamChat/AppShell QA passes 30/30 and the full frontend suite passes 285 tests.
 - UX: corrected Team Chat so only the unread bubble floats; opening it now reserves a desktop side column and stacks below content on smaller screens, preventing the popup from covering tables, forms or other route sections. Focused TeamChat/AppShell QA passes 29/29, the full frontend suite passes 284 tests, lint and production build pass.
 - QA: added a strictly public `-PublicOnly` hosted UI verifier mode for login/Careers/accessibility/responsive checks when authenticated QA passwords are unavailable; it never bypasses or replaces the authenticated role matrix.

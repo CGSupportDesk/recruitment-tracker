@@ -2,6 +2,11 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+### 2026-12-31 — Refined focus styling
+
+- Removed mouse-triggered rectangular focus rings from shared fields, global candidate search and Briefcase inputs/selects. Keyboard users retain a visible focus indicator through `:focus-visible` styles and the shared focus contract.
+- AppShell focused QA passes 22/22; the full frontend suite passes 286 tests across 35 files, lint and production build pass.
+
 ### 2026-12-31 — Team Chat no-cover layout correction
 
 - Replaced the opened fixed chat overlay with a flow-aware layout. The unread bubble remains fixed and compact; opening Team Chat reserves a 380px desktop column and stacks the panel below route content on smaller screens, so candidate tables, forms and dashboards are never covered.

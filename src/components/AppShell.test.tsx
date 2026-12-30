@@ -120,6 +120,18 @@ describe('role-specific navigation', () => {
     expect(candidatesLinks.every((link) => !link.className.includes('text-slate'))).toBe(true);
   });
 
+  it('keeps mouse search focus subtle while preserving keyboard focus feedback', () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppShell profile={{ id: 'admin-1', username: 'admin', full_name: 'Admin', role: 'admin' }} />
+      </MemoryRouter>,
+    );
+
+    const search = screen.getByRole('textbox', { name: 'Search candidates' });
+    expect(search).toHaveClass('focus:ring-0', 'focus-visible:ring-2');
+    expect(search).not.toHaveClass('focus:ring-2');
+  });
+
   it('explains when the notification service is unavailable', async () => {
     vi.mocked(fetchNotifications).mockRejectedValueOnce(new Error('notification service unavailable'));
 
