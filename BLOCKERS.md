@@ -9,6 +9,7 @@
 - The last recorded hosted runtime remains the historical marker documented below. This distinction is intentional so source QA is not presented as live-runtime evidence.
 - Current source follow-up: commit `27dcfbd` reserves a dedicated desktop grid column for the always-open Team Chat and stacks it below content at smaller widths. Focused chat/shell tests (25/25), lint and production build pass. This source was included in the promoted frontend release `29383e4` and live bundle/UI verification now passes.
 - Fresh post-promotion recheck: frontend release `29383e4` is live and the read-only Oracle API/role verifiers pass (35 contract checks; all role-isolation assertions). The Oracle host still exposes only the 46.6 GB boot disk with 6.5 GB free on the 30 GB root filesystem; services and local backup freshness are healthy, but the 50 GB+ dedicated resume-volume requirement remains unmet.
+- Current source-only follow-up: commit `cd554ee` changes Team Chat scroll anchoring to a layout effect after a full-suite race was reproduced (267/267 frontend tests now pass, with lint/build passing). One guarded Vercel production attempt was rejected before build by `api-deployments-free-per-day` / more than 100 deployments; no paid upgrade or retry loop was made. The healthy `29383e4` alias remains live until the quota window resets.
 
 ## Historical source/live read-only recheck
 
