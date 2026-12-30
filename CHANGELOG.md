@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added a single HR Lead “Approve all pending” attendance action for the selected month, while retaining individual approve/return controls for exceptions.
 - Added visibility-aware Team Chat polling inside the always-open component so new messages refresh in the visible panel without duplicate discarded shell requests.
 - Corrected the always-open Team Chat shell layout so the chat is a true reserved sibling column on large screens and stacks below the workspace on smaller screens; added regression coverage to prevent overlaying main content.
 - Added recoverable Admin Settings loading with an in-panel retry action that preserves the workspace when the users or retention audit request fails.
