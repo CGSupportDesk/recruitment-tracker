@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-31 — Closed production legacy data-plane override
+
+- Hardened the retired Vercel/Neon handler guard so `ALLOW_LEGACY_VERCEL_API=1` can only be used for local/preview migration work; a production Vercel deployment now remains fail-closed and returns 410 regardless of that flag.
+- Added a regression for the production override case and retained the preview exception test. No deployment or production environment variable was changed.
+
 ## 2026-12-31 — Current release-gate and Team Chat verification
 
 - Re-ran `npm run check:release`: all 19 checks passed in 168.3 seconds, including 286 frontend tests across 35 files, 359 backend tests, lint, production build, API typing, bundle/secret/dependency checks and backup/restore/OCI safety. Only intentional ErrorBoundary test logging and the existing `pytest-asyncio` deprecation warning remain non-blocking.

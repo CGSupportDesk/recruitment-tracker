@@ -2,6 +2,10 @@
 
 ## 2026-12-31
 
+- Security: production Vercel deployments can no longer re-enable the retired Neon/Vercel data plane through `ALLOW_LEGACY_VERCEL_API`; controlled migration exceptions remain limited to local/preview environments.
+
+## 2026-12-31
+
 - QA: re-ran the complete 19-check release gate successfully: 286 frontend tests, 359 backend tests, lint, build, API typing, bundle/security checks and backup/restore/OCI safety. The current Team Chat bubble/unread-alert/no-overlap contract remains covered.
 
 ## 2026-12-31

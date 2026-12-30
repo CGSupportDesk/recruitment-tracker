@@ -189,11 +189,13 @@ export function send(res: ApiResponse, status: number, payload: unknown) {
 
 export function legacyApiDisabled(_req: ApiRequest, res: ApiResponse) {
   // The hosted app now uses Oracle directly. Fail closed in every Vercel
-  // deployment by default; an explicit allow flag is required for a controlled
-  // migration exception. Local development remains available without either flag.
+  // deployment by default. A controlled migration exception is limited to
+  // local/preview environments; production must never regain the legacy data
+  // plane through an environment-variable mistake.
   const vercelDeployment = process.env.VERCEL === '1' || Boolean(process.env.VERCEL_ENV);
   const explicitlyDisabled = process.env.DISABLE_LEGACY_VERCEL_API === '1';
-  const explicitlyAllowed = process.env.ALLOW_LEGACY_VERCEL_API === '1';
+  const productionDeployment = process.env.VERCEL_ENV === 'production';
+  const explicitlyAllowed = !productionDeployment && process.env.ALLOW_LEGACY_VERCEL_API === '1';
   if (!explicitlyDisabled && (!vercelDeployment || explicitlyAllowed)) return false;
   send(res, 410, { error: 'Legacy Vercel API is disabled; use the Oracle API.' });
   return true;

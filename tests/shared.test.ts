@@ -58,13 +58,14 @@ describe('legacy production guard', () => {
     vi.unstubAllEnvs();
   });
 
-  it('allows a controlled production compatibility exception', () => {
+  it('does not allow a production compatibility exception', () => {
     const req = { headers: {}, query: {} } as ApiRequest;
     const res = response();
     vi.stubEnv('VERCEL_ENV', 'production');
     vi.stubEnv('ALLOW_LEGACY_VERCEL_API', '1');
 
-    expect(legacyApiDisabled(req, res)).toBe(false);
+    expect(legacyApiDisabled(req, res)).toBe(true);
+    expect(res.status).toHaveBeenCalledWith(410);
     vi.unstubAllEnvs();
   });
 

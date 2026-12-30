@@ -30,12 +30,21 @@ describe('legacy Vercel API guard', () => {
     expect(res.status).toHaveBeenCalledWith(410);
   });
 
-  it('requires an explicit exception for a controlled migration', () => {
-    process.env.VERCEL_ENV = 'production';
+  it('allows an explicit exception for a controlled preview migration', () => {
+    process.env.VERCEL_ENV = 'preview';
     process.env.ALLOW_LEGACY_VERCEL_API = '1';
     const res = response();
 
     expect(legacyApiDisabled({ headers: {}, query: {} }, res)).toBe(false);
     expect(res.status).not.toHaveBeenCalled();
+  });
+
+  it('never allows the legacy data plane on production, even with the exception flag', () => {
+    process.env.VERCEL_ENV = 'production';
+    process.env.ALLOW_LEGACY_VERCEL_API = '1';
+    const res = response();
+
+    expect(legacyApiDisabled({ headers: {}, query: {} }, res)).toBe(true);
+    expect(res.status).toHaveBeenCalledWith(410);
   });
 });
