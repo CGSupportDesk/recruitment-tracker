@@ -16,3 +16,7 @@ Live deployment parity was subsequently verified: the hosted entry is 52,954 byt
 Moved `pdfjs-dist` out of the shared vendor chunk into a Resume Database route chunk. The production build now reports a 376KB shared vendor chunk and a 443KB PDF chunk, with the initial entry still 53.9KB. The bundle gate now asserts that PDF, document-conversion and chart chunks are not module-preloaded on the unauthenticated entry path; build, bundle and lint checks passed.
 
 PDF.js is now dynamically imported only when an HR user opens a preview, rather than when the Resume Database route is loaded. The focused Resume Database regression passed 20/20, including the deferred-load assertion and authenticated preview contract.
+
+## 2026-12-30 — Bounded workspace bootstrap
+
+The Oracle compatibility bootstrap now caps clients, roles and legacy candidate rows at 500 by default (1,000 maximum) and computes exact per-client role/application totals with grouped PostgreSQL queries. The Clients page consumes these rollups so bounded transport does not create inaccurate totals. Focused backend and Clients UI regressions passed; the full release gate is the release-level verification for this change.
