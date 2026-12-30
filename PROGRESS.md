@@ -15,6 +15,11 @@
 - Re-ran the verifier against the current custom domain: it passed and confirmed the live runtime release contains the multipart upload client marker; the guarded Oracle rollout and no-file route contract check also passed.
 - Guarded Oracle API rollout completed from the clean checkout: migrations were current, API/worker restarted, `/ready` was healthy on attempt 1, and the multipart route contract returned 422 for a missing file.
 
+## 2026-12-30 — Live table accessibility defect
+
+- Live Chrome QA found five tables without accessible captions on Candidates, Roles, Clients, Reports and Settings. Added captions in `0ef1aa8`; five page suites (35 tests), lint and build passed locally.
+- Vercel rejected the single controlled promotion attempt with `api-deployments-free-per-day`; the live fix is not claimed until bundle parity and the Chrome verifier pass.
+
 ## 2026-12-30 — Storage safety and artifact-gate recheck
 
 - Re-ran the private resume storage safety tests: 4/4 passed, including oversized-upload cleanup, interrupted-stream cleanup, low-free-space refusal and path traversal protection.

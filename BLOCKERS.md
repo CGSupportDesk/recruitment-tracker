@@ -5,6 +5,7 @@
 - Hosted continuity remains healthy: internal shell 200, Careers shell 200, Oracle health/readiness boundaries healthy, protected candidate search 401, and retired Vercel API boundaries 410.
 - The current production alias is healthy and its live bundle is the runtime release from `3727f5c`; the bundle contains the new `upload-multipart` client marker. The local release marker is newer because subsequent commits only changed tests and documentation, so the byte/marker verifier reports a non-runtime parity mismatch.
 - The controlled production promotion attempt for the later source/docs state was rejected by Vercel with `api-deployments-free-per-day` / more than 100 deployments. No paid upgrade or retry loop was used.
+- The live Chrome verifier found one uncaptained table on Candidates, Roles, Clients, Reports and Settings. Source fix `0ef1aa8` adds captions to all affected tables and passes focused tests, lint and build, but promotion was rejected by the same Vercel quota; the fix is not claimed live.
 
 ## Current release evidence — 30 Dec 2026
 

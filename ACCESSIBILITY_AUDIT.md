@@ -17,6 +17,11 @@ The live Lighthouse baseline identified and the source fixed a missing login `<m
 - Public internal login shell in Playwright: `prefers-reduced-motion: reduce` matched, computed button transition/animation durations were `1e-05s`, one `main` landmark remained present, and no horizontal overflow was detected.
 - Chromium page-scale spot check at `scale: 2` retained one `main` landmark, all three login controls and no horizontal overflow. This is a public-shell spot check only; the full authenticated route matrix remains open, so 200% zoom is still **NOT EXECUTED** as a complete release case.
 
+## Live table-caption recheck — 2026-12-30
+
+- The live Chrome verifier found one table without a caption on each of Candidates, Roles, Clients, Reports and Settings; console, page-error and network checks remained clean.
+- Source commit `0ef1aa8` adds accessible captions to the affected tables. Focused route tests, ESLint and production build pass, but Vercel rejected promotion due to the free-plan daily deployment limit, so the live fix remains **NOT VERIFIED**.
+
 ## Live axe evidence — 2026-12-29
 
 - Vercel internal login: PASS, 0 violations.
