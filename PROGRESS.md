@@ -3726,3 +3726,8 @@ Last verified in this session:
 
 - Admin-authenticated read-only verification found 4 active users with the expected role distribution: 1 Admin, 2 HR Leads and 1 HR Executive.
 - All 4 normalized usernames are unique and all accounts have a full name. No user records or credentials were changed.
+## 2026-12-30 — live Oracle API contract verification
+
+- Read-only live contract verification passed 35 checks across health, readiness, all three role logins, candidate search, recruitment data, applications, tasks, chat, notifications, command centre, attendance and productivity endpoints.
+- All checks used environment-only QA credentials; no production records or credentials were changed.
+
