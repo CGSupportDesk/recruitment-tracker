@@ -1,11 +1,11 @@
 # truhyre Blockers
 
-## Latest source/live checkpoint — source 02a07f1 / runtime 1e87867
+## Latest source/live checkpoint — source 83c4082 / runtime 1e87867
 
 - The Team Chat no-cover layout is implemented in source: the closed bubble remains fixed, while the opened panel reserves a desktop side column and stacks below route content on smaller screens.
 - `infra/verify-live-ui.browser.js` now verifies the current contract: in-flow panel, desktop side-column reservation, zero main/panel intersection, fixed bubble and no horizontal overflow. `node --check` passes.
 - The complete local release gate passes all 19 checks: 285 frontend tests across 35 files, 357 backend tests, lint, production build, API typing, bundle/security checks and backup/restore/OCI safety checks. Only intentional ErrorBoundary logs and the existing pytest-asyncio deprecation warning remain non-blocking.
-- Runtime commit `1e87867` is pushed to `main` history. Vercel deployment `4Rrob5ReFRRtxz2L9qYqEiXYmh8s` succeeded, and `infra/verify-live-bundle.ps1` confirmed the custom domain is commit-bound to `1e87867`. The later source commit `02a07f1` contains documentation only; its Vercel status is rate-limited, so it is not claimed live. Hosted continuity passed for the runtime; no paid upgrade was used.
+- Runtime commit `1e87867` is pushed to `main` history. Vercel deployment `4Rrob5ReFRRtxz2L9qYqEiXYmh8s` succeeded, and `infra/verify-live-bundle.ps1` confirmed the custom domain is commit-bound to `1e87867`. The later source commit `83c4082` adds the mouse-focus styling refinement and its QA evidence; its Vercel status is rate-limited, so it is not claimed live. Hosted continuity passed for the runtime; no paid upgrade was used.
 - The remaining readiness exception is Oracle `/ready` returning 503 only for `resume_storage_capacity: unavailable`; database, migrations, Redis, API health, careers, CORS and retired-route checks pass.
 
 ## Latest source checkpoint — 31 December 2026
