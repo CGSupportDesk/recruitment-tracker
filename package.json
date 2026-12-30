@@ -14,6 +14,7 @@
     "check:docs": "node scripts/check-project-docs.mjs",
     "check:secrets": "node scripts/check-tracked-secrets.mjs",
     "check:legacy-api": "node scripts/check-legacy-api-guards.mjs",
+    "check:legacy-presence": "node scripts/check-legacy-presence-heartbeat.mjs",
     "check:release": "node scripts/check-release.mjs",
     "check:api": "tsc -p tsconfig.api.json --noEmit",
     "test:backend": "python -m pytest -q backend/tests",
