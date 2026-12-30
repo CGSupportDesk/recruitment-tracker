@@ -2383,6 +2383,61 @@ def test_hr_executive_cannot_create_manual_application_for_unassigned_role():
     assert response.json()['detail'] == 'You do not have access to this role.'
 
 
+def test_role_intake_with_resume_creates_role_link_for_resume_profile(monkeypatch):
+    from backend.app.models import Application, Candidate, Role
+
+    candidate_id = UUID('00000000-0000-0000-0000-000000000056')
+    role_id = UUID('00000000-0000-0000-0000-000000000057')
+    candidate = Candidate(id=candidate_id, resume_fingerprint='6' * 64, extraction_status='queued')
+    role = Role(id=role_id, title='Senior Recruiter')
+    added = []
+
+    async def fake_upload(_file, _claims, _db):
+        return {'candidate_id': str(candidate_id), 'status': 'queued', 'duplicate': False}
+
+    class FakeSession:
+        async def get(self, model, _id):
+            if model is Role:
+                return role
+            if model is Candidate:
+                return candidate
+            return None
+
+        async def scalar(self, _statement):
+            return None
+
+        def add(self, item):
+            added.append(item)
+
+        async def flush(self):
+            return None
+
+        async def commit(self):
+            return None
+
+    async def intake_database():
+        yield FakeSession()
+
+    monkeypatch.setattr('backend.app.main.upload_resume', fake_upload)
+    app.dependency_overrides[get_db] = intake_database
+    try:
+        response = TestClient(app).post(
+            '/api/v1/applications/with-resume',
+            headers={'Authorization': f'Bearer {token("admin")}'},
+            files={'file': ('candidate.pdf', b'%PDF-1.7 synthetic resume', 'application/pdf')},
+            data={'role_id': str(role_id), 'candidate_name': 'Resume Candidate', 'status': 'New'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 200
+    application = next(item for item in added if isinstance(item, Application))
+    assert application.candidate_id == candidate_id
+    assert application.role_id == role_id
+    assert application.source == 'hr_lead'
+    assert response.json()['resume_status'] == 'queued'
+
+
 def test_submission_inherits_role_client_when_client_is_omitted():
     from backend.app.models import Candidate, ClientSubmission, Role
 

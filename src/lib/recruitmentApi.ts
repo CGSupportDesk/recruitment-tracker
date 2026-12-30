@@ -1,4 +1,4 @@
-import { apiFetch, fetchOracleApplication, usesOracleApi } from './apiClient';
+import { apiFetch, createOracleApplicationWithResume, fetchOracleApplication, usesOracleApi } from './apiClient';
 import type { CandidateSubmission, Client, ClientStats, Role } from '../types/recruitment';
 
 export async function fetchRecruitmentData() {
@@ -48,6 +48,11 @@ export async function createCandidateRecord(payload: Omit<CandidateSubmission, '
     return;
   }
   await apiFetch('/api/candidates', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export async function createCandidateWithResumeRecord(payload: { role_id: string; file: File; candidate_name?: string; candidate_email?: string; candidate_phone?: string; status?: string; interview_comments?: string; date_shared?: string }) {
+  if (!usesOracleApi) throw new Error('Resume-linked role intake requires the Oracle API.');
+  await createOracleApplicationWithResume(payload);
 }
 
 export async function updateCandidateRecord(

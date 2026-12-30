@@ -71,6 +71,7 @@ function renderPage(overrides: Partial<Parameters<typeof RolesPage>[0]['actions'
     createCandidate: vi.fn().mockResolvedValue(undefined),
     updateCandidate: vi.fn().mockResolvedValue(undefined),
     deleteCandidate: vi.fn().mockResolvedValue(undefined),
+    createCandidateWithResume: vi.fn().mockResolvedValue(undefined),
     ...overrides,
   };
   render(<RolesPage clients={[client]} roles={[role]} candidates={[candidate]} actions={actions} />);
@@ -88,7 +89,7 @@ describe('RolesPage', () => {
 
     expect(screen.getByRole('heading', { name: 'Roles' })).toBeInTheDocument();
     expect(screen.getAllByText('Senior Recruiter').length).toBeGreaterThan(0);
-    expect(screen.getByText('Candidates Shared')).toBeInTheDocument();
+    expect(screen.getByText('Candidates for this role')).toBeInTheDocument();
     expect(screen.getByDisplayValue('Candidate One')).toBeInTheDocument();
     expect(screen.getByRole('table').querySelector('caption')).toHaveTextContent('Recruitment roles overview');
     expect(screen.getAllByRole('columnheader').every((header) => header.getAttribute('scope') === 'col')).toBe(true);
@@ -104,14 +105,16 @@ describe('RolesPage', () => {
   it('adds a candidate and loads explainable matches for the selected role', async () => {
     const actions = renderPage();
 
-    fireEvent.click(screen.getByRole('button', { name: /^Add$/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Add candidate' }));
     fireEvent.change(screen.getByLabelText('Candidate name'), { target: { value: 'New Candidate' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Save candidate' }));
+    fireEvent.change(screen.getByLabelText('Resume file'), { target: { files: [new File(['resume'], 'candidate.pdf', { type: 'application/pdf' })] } });
+    fireEvent.submit(screen.getByRole('button', { name: 'Save candidate' }).closest('form')!);
 
-    await waitFor(() => expect(actions.createCandidate).toHaveBeenCalledWith(expect.objectContaining({
+    await waitFor(() => expect(actions.createCandidateWithResume).toHaveBeenCalledWith(expect.objectContaining({
       role_id: 'role-1',
       candidate_name: 'New Candidate',
       status: 'Pending',
+      file: expect.any(File),
     })));
 
     fireEvent.click(screen.getByRole('button', { name: /Find matches/ }));

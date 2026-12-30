@@ -17,6 +17,7 @@ interface RolesPageProps {
     updateRole: (id: string, payload: Partial<Omit<Role, 'id' | 'created_at' | 'updated_at'>>) => Promise<void>;
     deleteRole: (id: string) => Promise<void>;
     createCandidate: (payload: Omit<CandidateSubmission, 'id' | 'created_at' | 'updated_at'>) => Promise<void>;
+    createCandidateWithResume: (payload: { role_id: string; file: File; candidate_name?: string; candidate_email?: string; candidate_phone?: string; status?: string; interview_comments?: string; date_shared?: string }) => Promise<void>;
     updateCandidate: (id: string, payload: Partial<Omit<CandidateSubmission, 'id' | 'created_at' | 'updated_at'>>) => Promise<void>;
     deleteCandidate: (id: string) => Promise<void>;
   };
@@ -126,7 +127,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
         <div className="flex flex-col gap-4 border-b border-slate-100 p-5 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-lg font-semibold">Roles</h2>
-            <p className="mt-1 text-sm text-slate-500">Manage requirements, status, aging, and shared candidates.</p>
+                <p className="mt-1 text-sm text-slate-500">Manage requirements, status, aging, and the role candidate pool.</p>
           </div>
           <button type="button" className="btn-primary" onClick={() => setRoleModal('new')}>
             <Plus size={16} />
@@ -294,10 +295,13 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
             </div>
             <div className="p-5">
               <div className="mb-4 flex items-center justify-between gap-3">
-                <h3 className="font-semibold">Candidates Shared</h3>
+                <div>
+                  <h3 className="font-semibold">Candidates for this role</h3>
+                  <p className="mt-1 text-xs text-slate-500">Resume-backed profiles stay in the database for future roles, even before selection.</p>
+                </div>
                 <button type="button" className="btn-primary px-3 py-2" onClick={() => setCandidateModal(true)}>
                   <UserPlus size={16} />
-                  Add
+                  Add candidate
                 </button>
               </div>
               <div className="mb-4 grid grid-cols-4 gap-2">
@@ -376,7 +380,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
         />
       </Modal>
       <Modal title="Add Candidate" open={candidateModal} onClose={() => setCandidateModal(false)}>
-        {selectedRole && <CandidateForm roleId={selectedRole.id} onSubmit={actions.createCandidate} onDone={() => setCandidateModal(false)} />}
+        {selectedRole && <CandidateForm roleId={selectedRole.id} onSubmit={actions.createCandidate} onSubmitWithResume={actions.createCandidateWithResume} onDone={() => setCandidateModal(false)} />}
       </Modal>
       <ConfirmDialog
         open={Boolean(pendingDelete)}

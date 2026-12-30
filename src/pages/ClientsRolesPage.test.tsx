@@ -57,6 +57,7 @@ const roleActions = {
   updateRole: vi.fn().mockResolvedValue(undefined),
   deleteRole: vi.fn().mockResolvedValue(undefined),
   createCandidate: vi.fn().mockResolvedValue(undefined),
+  createCandidateWithResume: vi.fn().mockResolvedValue(undefined),
   updateCandidate: vi.fn().mockResolvedValue(undefined),
   deleteCandidate: vi.fn().mockResolvedValue(undefined),
 };
@@ -168,9 +169,10 @@ describe('client and role table keyboard interactions', () => {
     await waitFor(() => expect(roleActions.createRole).toHaveBeenCalledWith(expect.objectContaining({ job_title: 'Talent Partner', client_id: 'client-1' })));
 
     fireEvent.click(screen.getByRole('row', { name: /Account Manager/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'Add' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Add candidate' }));
     fireEvent.change(screen.getByLabelText('Candidate name'), { target: { value: 'Candidate Two' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Save candidate' }));
-    await waitFor(() => expect(roleActions.createCandidate).toHaveBeenCalledWith(expect.objectContaining({ role_id: 'role-2', candidate_name: 'Candidate Two', status: 'Pending' })));
+    fireEvent.change(screen.getByLabelText('Resume file'), { target: { files: [new File(['resume'], 'candidate-two.pdf', { type: 'application/pdf' })] } });
+    fireEvent.submit(screen.getByRole('button', { name: 'Save candidate' }).closest('form')!);
+    await waitFor(() => expect(roleActions.createCandidateWithResume).toHaveBeenCalledWith(expect.objectContaining({ role_id: 'role-2', candidate_name: 'Candidate Two', status: 'Pending', file: expect.any(File) })));
   });
 });

@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## Current session — role-first resume-backed candidate intake
+
+- Added a multipart Oracle endpoint and frontend role form so adding a candidate to a role requires a PDF/DOCX resume, stores it privately, queues background extraction, deduplicates known resume identities and creates the role application link.
+- Candidate profiles remain in the Smart Resume Database for future reuse even when their current role status is Pending or Rejected; the role UI now describes this as a candidate pool rather than an automatic selection.
+- Release gate passed all 16 checks: 242 frontend tests and 339 backend tests, with the known `pytest-asyncio` deprecation warning only. No production deployment or data mutation was performed.
+
 ## 2026-12-30 — Reports heading contract corrected
 
 - Live Chrome QA first found `/reports` missing a visible `h1`; the first correction exposed a duplicate because the shared shell already supplies the route `h1`. The final correction keeps one shell `h1` and the Reports section title as `h2`.

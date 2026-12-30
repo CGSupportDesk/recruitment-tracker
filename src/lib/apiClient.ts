@@ -545,6 +545,19 @@ export async function uploadOracleResumes(files: FileList | File[]) {
   return apiFetch<{ results: Array<Record<string, string | boolean>> }>('/api/v1/resumes/bulk', { method: 'POST', body: formData });
 }
 
+export async function createOracleApplicationWithResume(payload: { role_id: string; file: File; candidate_name?: string; candidate_email?: string; candidate_phone?: string; status?: string; interview_comments?: string; date_shared?: string }) {
+  const form = new FormData();
+  form.append('file', payload.file);
+  form.append('role_id', payload.role_id);
+  if (payload.candidate_name) form.append('candidate_name', payload.candidate_name);
+  if (payload.candidate_email) form.append('candidate_email', payload.candidate_email);
+  if (payload.candidate_phone) form.append('candidate_phone', payload.candidate_phone);
+  if (payload.status) form.append('status', payload.status);
+  if (payload.interview_comments) form.append('interview_comments', payload.interview_comments);
+  if (payload.date_shared) form.append('date_shared', payload.date_shared);
+  return apiFetch<{ application_id: string; candidate_id: string; status: string; resume_status: string }>('/api/v1/applications/with-resume', { method: 'POST', body: form });
+}
+
 export async function retryOracleResume(resumeId: string, reprocessReview = false) {
   if (!usesOracleApi) return apiFetch<Record<string, unknown>>(`/api/data?resource=resume-retry&id=${encodeURIComponent(resumeId)}`, { method: 'POST' });
   const suffix = reprocessReview ? '?reprocess_review=true' : '';

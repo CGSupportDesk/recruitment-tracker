@@ -16,7 +16,7 @@ from urllib.parse import parse_qs
 from uuid import UUID, uuid4
 
 import jwt
-from fastapi import Depends, FastAPI, File, HTTPException, Query, Request, Response, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, Request, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -1519,6 +1519,86 @@ async def upload_resumes_bulk(uploads: list[UploadFile] = File(...), claims: dic
             logger.exception('Unexpected bulk resume failure for %s', upload.filename or 'resume')
             results.append({'filename': upload.filename or 'resume', 'error': 'Resume upload failed unexpectedly. HR can retry this file.'})
     return {'results': results}
+
+
+@app.post('/api/v1/applications/with-resume')
+async def create_application_with_resume(
+    file: UploadFile = File(...),
+    role_id: UUID = Form(...),
+    candidate_name: str | None = Form(default=None),
+    candidate_email: str | None = Form(default=None),
+    candidate_phone: str | None = Form(default=None),
+    status: str = Form(default='New'),
+    interview_comments: str | None = Form(default=None),
+    date_shared: date | None = Form(default=None),
+    claims: dict = Depends(require_hr),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, object]:
+    """Add a candidate to a role and the resume database in one operation.
+
+    The resume is the durable identity source. A duplicate fingerprint reuses
+    the existing candidate profile and only creates the missing role link;
+    otherwise the upload creates a queued profile and background extraction.
+    Candidate selection is intentionally separate from intake, so every
+    sourced profile remains searchable for future roles.
+    """
+    allowed_statuses = {'New', 'Screening', 'Assigned', 'Interview Scheduled', 'Interviewed', 'Pending', 'Selected', 'Rejected', 'On Hold'}
+    if status not in allowed_statuses:
+        raise HTTPException(status_code=400, detail='Invalid candidate status.')
+    role = await db.get(Role, role_id)
+    if role is None:
+        raise HTTPException(status_code=400, detail='Role not found.')
+    if claims.get('role') == 'hr_executive' and await db.scalar(restrict_role_scope(select(Role).where(Role.id == role_id), claims)) is None:
+        raise HTTPException(status_code=403, detail='You do not have access to this role.')
+
+    upload_result = await upload_resume(file, claims, db)
+    candidate_id_value = upload_result.get('candidate_id')
+    if not candidate_id_value:
+        raise HTTPException(status_code=403, detail='This resume is already linked to a candidate outside your scope.')
+    candidate = await db.get(Candidate, UUID(str(candidate_id_value)))
+    if candidate is None:
+        raise HTTPException(status_code=404, detail='Candidate profile could not be loaded after resume intake.')
+    if claims.get('role') == 'hr_executive' and await get_visible_candidate(candidate.id, claims, db) is None:
+        raise HTTPException(status_code=403, detail='This candidate is assigned to another HR Executive.')
+
+    duplicate_application = await db.scalar(select(Application).where(Application.candidate_id == candidate.id, Application.role_id == role_id))
+    if duplicate_application is not None:
+        raise HTTPException(status_code=409, detail='This candidate has already been added for this role.')
+
+    normalized_email = candidate_email.strip().lower() if candidate_email and candidate_email.strip() else None
+    normalized_phone = candidate_phone.strip() if candidate_phone and candidate_phone.strip() else None
+    if candidate_name and candidate_name.strip():
+        candidate.full_name = candidate_name.strip()
+    if normalized_email:
+        candidate.email = normalized_email
+        candidate.email_normalized = normalized_email
+    if normalized_phone:
+        candidate.phone = normalized_phone
+        candidate.phone_normalized = ''.join(char for char in normalized_phone if char.isdigit()) or None
+    if any((candidate_name and candidate_name.strip(), normalized_email, normalized_phone)):
+        candidate.extraction_review_required = True
+        candidate.extraction_warnings = candidate.extraction_warnings or 'Initial HR intake details supplied; review the extracted profile.'
+
+    application = Application(
+        candidate_id=candidate.id,
+        role_id=role_id,
+        source='hr_lead',
+        status=status,
+        assigned_to=UUID(claims['id']) if claims.get('role') == 'hr_executive' else None,
+        interview_comments=interview_comments.strip() if interview_comments and interview_comments.strip() else None,
+        shared_date=date_shared or datetime.now(timezone.utc).date(),
+    )
+    try:
+        db.add(application)
+        await db.flush()
+        await record_candidate_event(db, candidate.id, 'application.created', {'application_id': application.id, 'role_id': role_id, 'source': 'hr_lead', 'resume_intake': True}, claims)
+        await write_audit(db, claims, 'application.created', 'application', application.id, {'source': 'hr_lead', 'role_id': str(role_id), 'resume_intake': True})
+        await db.commit()
+        invalidate_candidate_search_cache()
+    except IntegrityError as exc:
+        await db.rollback()
+        raise HTTPException(status_code=409, detail='This candidate has already been added for this role.') from exc
+    return {'application_id': application.id, 'candidate_id': candidate.id, 'status': application.status, 'resume_status': upload_result.get('status', 'existing')}
 
 
 @app.post('/api/v1/resumes/{resume_id}/retry')

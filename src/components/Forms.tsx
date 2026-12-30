@@ -302,17 +302,21 @@ export function RoleForm({ clients, role, defaultClientId, onSubmit, onDone }: R
 interface CandidateFormProps {
   candidate?: CandidateSubmission | null;
   onSubmit: (payload: Omit<CandidateSubmission, 'id' | 'created_at' | 'updated_at'>) => Promise<void>;
+  onSubmitWithResume?: (payload: { role_id: string; file: File; candidate_name?: string; candidate_email?: string; candidate_phone?: string; status?: string; interview_comments?: string; date_shared?: string }) => Promise<void>;
   onDone: () => void;
   roleId: string;
 }
 
-export function CandidateForm({ candidate, onSubmit, onDone, roleId }: CandidateFormProps) {
+export function CandidateForm({ candidate, onSubmit, onSubmitWithResume, onDone, roleId }: CandidateFormProps) {
   const [form, setForm] = useState({
     candidate_name: candidate?.candidate_name ?? '',
     date_shared: candidate?.date_shared ? toDateInputValue(candidate.date_shared) : toDateInputValue(),
     status: (candidate?.status ?? 'Pending') as CandidateStatus,
     remarks: candidate?.remarks ?? '',
+    candidate_email: candidate?.candidate_email ?? '',
+    candidate_phone: candidate?.candidate_phone ?? '',
   });
+  const [resume, setResume] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -321,11 +325,12 @@ export function CandidateForm({ candidate, onSubmit, onDone, roleId }: Candidate
     setSaving(true);
     setError(null);
     try {
-      await onSubmit({
-        role_id: roleId,
-        ...form,
-        remarks: form.remarks || null,
-      });
+      if (!candidate && onSubmitWithResume) {
+        if (!resume) { setError('Upload a PDF or DOCX resume to create the candidate profile.'); return; }
+        await onSubmitWithResume({ role_id: roleId, file: resume, candidate_name: form.candidate_name.trim() || undefined, candidate_email: form.candidate_email.trim() || undefined, candidate_phone: form.candidate_phone.trim() || undefined, status: form.status, interview_comments: form.remarks.trim() || undefined, date_shared: form.date_shared });
+      } else {
+        await onSubmit({ role_id: roleId, ...form, remarks: form.remarks || null });
+      }
       onDone();
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'Unable to save candidate.');
@@ -339,8 +344,13 @@ export function CandidateForm({ candidate, onSubmit, onDone, roleId }: Candidate
       {error && <p role="alert" className="rounded-md bg-brand-50 px-3 py-2 text-sm text-brand-700">{error}</p>}
       <label>
         <span className="label">Candidate name</span>
-        <input required className="field mt-1" value={form.candidate_name} onChange={(e) => setForm({ ...form, candidate_name: e.target.value })} />
+        <input className="field mt-1" placeholder="Leave blank to extract from resume" value={form.candidate_name} onChange={(e) => setForm({ ...form, candidate_name: e.target.value })} />
       </label>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label><span className="label">Email (optional)</span><input type="email" className="field mt-1" value={form.candidate_email} onChange={(e) => setForm({ ...form, candidate_email: e.target.value })} /></label>
+        <label><span className="label">Phone (optional)</span><input className="field mt-1" value={form.candidate_phone} onChange={(e) => setForm({ ...form, candidate_phone: e.target.value })} /></label>
+      </div>
+      {!candidate && <label><span className="label">Resume (PDF or DOCX)</span><input required type="file" accept="application/pdf,.pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.docx" aria-label="Resume file" className="field mt-1" onChange={(e) => setResume(e.target.files?.[0] ?? null)} /><span className="mt-1 block text-xs text-slate-500">The resume is stored privately and parsed in the background into the Smart Resume Database.</span></label>}
       <div className="grid gap-4 sm:grid-cols-2">
         <label>
           <span className="label">Date shared</span>
