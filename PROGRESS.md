@@ -4,6 +4,7 @@
 
 ### Current repository recheck
 
+- Cross-browser hosted UI matrix now passes in Chrome, Edge, Firefox and WebKit: each completed 12 internal routes, 3 mobile routes, 49 responsive checks, 2 role checks, 3 destructive-dialog checks, capacity-only readiness handling and zero internal console/page errors. Careers loaded in each run; expected public Careers protection noise remains outside the internal error count.
 - Vercel deployment `dpl_9Y7W7SJcKSZFo8t6vCSrf5SAMLEL` is Ready/Production Current and aliased to `truhyre.theclosinggap.net`. Live bundle verification passed, and the corrected Chrome UI matrix passed 12 internal routes, 3 mobile routes, 49 responsive checks, 2 role checks, 3 destructive-dialog checks, the capacity-only readiness exception and zero internal console/page errors. The Team Chat side rail and clickable bubble are now verified live.
 - Current full release gate passed 19/19 in 180.4 seconds: 275 frontend tests across 35 files, 354 backend tests, lint, build, API typing, bundle/security checks and backup/restore/OCI safety. Only intentional ErrorBoundary logs and the existing pytest-asyncio deprecation warning remain non-blocking.
 - Fresh live backend recheck passed: 35/35 Oracle API contract checks and 57/57 role-isolation assertions across Admin, HR Lead and HR Executive. The only readiness exception remains the documented resume-capacity gate; no production mutations were made.
