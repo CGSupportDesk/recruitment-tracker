@@ -82,6 +82,25 @@ describe('TeamChat', () => {
     expect(screen.getByText('New message from the team')).toBeInTheDocument();
   });
 
+  it('keeps the conversation at the latest message when the user is already at the bottom', async () => {
+    mocks.fetchChat
+      .mockResolvedValueOnce({ messages, unread_count: 0 })
+      .mockResolvedValueOnce({ messages: [...messages, { ...messages[0], id: 'message-3', body: 'Latest update' }], unread_count: 0 });
+    mocks.markChatRead.mockResolvedValue({ ok: true });
+    mocks.sendChatMessage.mockResolvedValue({ message: { ...messages[1], body: 'Reply' } });
+
+    render(<TeamChat profile={profile} />);
+    const log = await screen.findByRole('log', { name: 'Team chat messages' });
+    Object.defineProperties(log, { scrollHeight: { configurable: true, value: 500 }, clientHeight: { configurable: true, value: 200 } });
+    log.scrollTop = 300;
+    fireEvent.scroll(log);
+    const input = screen.getByRole('textbox', { name: 'Chat message' });
+    fireEvent.change(input, { target: { value: 'Reply' } });
+    fireEvent.submit(input.closest('form')!);
+    expect(await screen.findByText('Latest update')).toBeInTheDocument();
+    expect(log.scrollTop).toBe(log.scrollHeight);
+  });
+
   it('sends a trimmed message and refreshes the conversation', async () => {
     mocks.fetchChat
       .mockResolvedValueOnce({ messages: [], unread_count: 0 })
