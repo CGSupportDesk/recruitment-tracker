@@ -2,6 +2,7 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+- Read-only live Chrome verification passed after promotion: Admin dashboard showed the persistent Team Chat with no close control; measured main/chat rectangle overlap was 0 at the default stacked viewport and at 1440×900 desktop layout.
 - Refined keyboard focus on clickable data rows to use a slim brand accent instead of a large rectangular outline around the full row. Added a regression for preserving older-message reading during Team Chat refresh; the complete 16-check release gate passed with 262 frontend tests and 341 backend tests.
 - Improved always-open Team Chat scrolling so refreshes follow the latest message only when the user is already near the bottom; the focused suite and full 16-check release gate pass. Runtime commit `e64f966` is live and verified; follow-up commit `2210bef` adds test coverage and synchronized QA documentation.
 - Added a multipart Oracle endpoint and frontend role form so adding a candidate to a role requires a PDF/DOCX resume, stores it privately, queues background extraction, deduplicates known resume identities and creates the role application link.
