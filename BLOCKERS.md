@@ -2,9 +2,9 @@
 
 ## Current source state — 31 December 2026
 
-- Local `main` is at `2210bef` (runtime UX changes through `e64f966`). The latest source changes include the refined non-boxed data-row focus state, near-bottom-aware Team Chat scrolling in the always-open sibling dock, visibility-aware refresh, recoverable Admin Settings loading, the HR Lead one-action pending attendance approval flow, and hosted-smoke assertions for persistent non-overlapping Team Chat on desktop and mobile.
+- Local `main` is at `74630de` (live runtime through `e64f966`). The latest source changes include the refined Attendance selection/focus state, non-boxed data-row focus state, near-bottom-aware Team Chat scrolling in the always-open sibling dock, visibility-aware refresh, recoverable Admin Settings loading, the HR Lead one-action pending attendance approval flow, and hosted-smoke assertions for persistent non-overlapping Team Chat on desktop and mobile.
 - The current local release gate passes all 16 checks: 262 frontend tests across 35 files, 341 backend tests, lint, production build, bundle budget, documentation, tracked-secret, dependency and backup/restore safety checks.
-- Vercel’s connected Git repository is healthy and the production alias now serves runtime commit `e64f966`. The live bundle verifier passed: lazy-chunk hash differences are build-environment warnings, while release-marker binding and runtime-source drift checks pass. The later `2210bef` commit is test/documentation-only and does not require a runtime promotion. No Vercel project setting, domain, secret or billing state was changed.
+- Vercel’s connected Git repository is healthy and the production alias serves runtime commit `e64f966`. The new Attendance runtime commit `74630de` is not yet promoted; the live bundle verifier correctly reports `src/index.css` and `src/pages/AttendancePage.tsx` as source/live drift. No Vercel project setting, domain, secret or billing state was changed.
 - These latest commits have been pushed to GitHub. They are not claimed as production-promoted until the hosted release marker and bundle parity are rechecked; no production data, DNS, billing or infrastructure state was changed in this work.
 - The last recorded hosted runtime remains the historical marker documented below. This distinction is intentional so source QA is not presented as live-runtime evidence.
 
