@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Lazy-loaded the Admin-only Settings route so login and everyday operational routes no longer carry its 18.7 KB module; the initial bundle is now 81,580 bytes against the 102,400-byte budget, with the full frontend suite still at 239 passing tests.
 - Added a readiness success regression proving a mounted resume volume that meets both free-space and 50 GiB total-capacity gates returns healthy; the full backend suite now passes 331 tests.
 - Simplified the server-driven capacity-status rendering in the eager Settings route, recovering initial-bundle headroom while preserving the Admin compliance display; the release gate remains green at 102,123/102,400 bytes.
 - Wired the Admin Settings resume-storage card to the server-provided capacity target and compliance result, with a compatibility fallback for older API responses; focused Settings/retention tests and the full release gate pass.

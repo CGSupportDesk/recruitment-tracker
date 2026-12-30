@@ -8,7 +8,6 @@ import { LoginPage } from './pages/LoginPage';
 import { SetupRequired } from './pages/SetupRequired';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { RoleDashboardPage } from './pages/RoleDashboardPage';
-import { SettingsPage } from './pages/SettingsPage';
 
 const ClientsPage = lazy(() => import('./pages/ClientsPage').then(({ ClientsPage: page }) => ({ default: page })));
 const CandidatesPage = lazy(() => import('./pages/CandidatesPage').then(({ CandidatesPage: page }) => ({ default: page })));
@@ -20,6 +19,7 @@ const PlacementsPage = lazy(() => import('./pages/PlacementsPage').then(({ Place
 const RolesPage = lazy(() => import('./pages/RolesPage').then(({ RolesPage: page }) => ({ default: page })));
 const SubmissionsPage = lazy(() => import('./pages/SubmissionsPage').then(({ SubmissionsPage: page }) => ({ default: page })));
 const BriefcasePage = lazy(() => import('./pages/BriefcasePage').then(({ BriefcasePage: page }) => ({ default: page })));
+const SettingsPage = lazy(() => import('./pages/SettingsPage').then(({ SettingsPage: page }) => ({ default: page })));
 
 function LoadingScreen() {
   return (

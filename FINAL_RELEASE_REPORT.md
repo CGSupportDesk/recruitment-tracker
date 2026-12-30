@@ -6,5 +6,6 @@ This is an interim engineering release report, not a production approval. The ap
 
 - Frontend: 35 test files / 239 tests passed; latest backend regression: 331 tests passed with one known `pytest-asyncio` deprecation warning.
 - Release gate: all 15 automated checks passed, including build, lint, brand consistency, landmarks, tracked-secret scan, bundle budget, Python compilation and backup/restore safety.
+- Latest optimization verification: the Admin-only Settings route is lazy-loaded and the initial bundle is 81,580 bytes against the 102,400-byte budget; full frontend regression remains 239 passing tests.
 - Hosted UI: Chrome, Firefox and WebKit passed 11 internal routes, 3 mobile checks, 49 responsive checks, 2 role guards and Careers loading with zero console/page errors.
 - This evidence supports a verified engineering release, not approval to waive the active operational blockers.
