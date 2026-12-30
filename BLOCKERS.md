@@ -7,6 +7,7 @@
 - The current Oracle readiness exception remains unchanged and explicit: `/ready` is HTTP 503 only because the required 50 GiB private resume volume is not provisioned. No production data, credentials, billing state or infrastructure settings were changed.
 - Commits `f5fdc58`, `fe54225` and `55ce2dc` add login/setup keyboard skip navigation and synchronize QA evidence; they are pushed to `main`. The existing untracked `output/` QA-artifact directory was preserved and not staged.
 - The read-only live-bundle verifier currently reports the production alias is still source-bound to `7447d52`; `54eb85c` changes `src/pages/DashboardPage.tsx` and is therefore source-verified but not yet claimed live. No direct Vercel deployment was forced because the documented free-tier deployment-quota constraint remains in effect.
+- GitHub commit-status recheck for the latest documentation checkpoint `b233f64` reports the Vercel context as `failure` with target `upgradeToPro=build-rate-limit`; this confirms the pending promotion is platform-rate-limited, not a source build failure. No paid upgrade or repeated deployment loop was attempted.
 
 ## Current repository recheck
 
