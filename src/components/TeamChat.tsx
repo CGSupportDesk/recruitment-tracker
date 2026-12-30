@@ -5,9 +5,10 @@ import { fetchChat, markChatRead, sendChatMessage, type AuthProfile, type ChatMe
 type TeamChatProps = {
   profile: AuthProfile;
   onIncomingMessage?: (message: ChatMessage) => void;
+  openRequest?: number;
 };
 
-export function TeamChat({ profile, onIncomingMessage }: TeamChatProps) {
+export function TeamChat({ profile, onIncomingMessage, openRequest = 0 }: TeamChatProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
@@ -51,6 +52,10 @@ export function TeamChat({ profile, onIncomingMessage }: TeamChatProps) {
       void markChatRead().catch(() => undefined);
     }
   }, [isOpen]);
+
+  useEffect(() => {
+    if (openRequest > 0) setIsOpen(true);
+  }, [openRequest]);
 
   useLayoutEffect(() => {
     if (!stickToBottomRef.current || !logRef.current) return;

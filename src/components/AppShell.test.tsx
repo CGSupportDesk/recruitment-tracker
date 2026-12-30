@@ -199,6 +199,8 @@ describe('role-specific navigation', () => {
     await act(async () => { await Promise.resolve(); await Promise.resolve(); });
     expect(await screen.findByRole('status')).toHaveTextContent('Please review the shortlist.');
     expect(screen.getByText('HR Lead')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Open team chat for message from HR Lead' }));
+    expect(screen.getByRole('complementary', { name: 'Team chat' })).toBeInTheDocument();
   });
 
   it('keeps separate in-app alerts when multiple team messages arrive together', async () => {
