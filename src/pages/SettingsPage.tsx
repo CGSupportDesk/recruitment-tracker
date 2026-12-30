@@ -234,7 +234,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
             <ShieldCheck size={20} />
           </div>
           <div>
-            <h2 className="font-semibold">Access</h2>
+            <h1 className="font-semibold">Access</h1>
             <p className="text-sm text-slate-500">
               Authenticated staff workspace
             </p>
