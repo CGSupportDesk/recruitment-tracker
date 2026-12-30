@@ -77,9 +77,9 @@ export default function App() {
     setBooting(true);
     const storedToken = getStoredToken();
     // The hosted Oracle origin is fixed at build time. Do not make an
-    // unauthenticated visitor wait for a readiness round-trip before showing
-    // the login form; readiness still refreshes configuration in the
-    // background, while authentication reports any real API outage.
+    // Do not make an unauthenticated visitor wait for the deployment readiness
+    // gate before showing the login form. The liveness probe still confirms
+    // the API is reachable, while `/ready` remains a strict release check.
     if (usesOracleApi && !storedToken) {
       setIsConfigured(true);
       setProvider('oracle');
@@ -101,11 +101,9 @@ export default function App() {
           setIsAuthenticated(true);
         }
     } catch {
-      // The hosted Oracle origin is already fixed by hostname and does not
-      // need the health response to discover its provider. If readiness is
-      // briefly slow, let the user reach the login screen and let the actual
-      // authentication request report the precise API error instead of
-      // trapping the whole application behind a generic outage screen.
+      // The hosted Oracle origin is already fixed by hostname. If liveness is
+      // briefly unavailable, let the user retry or see the precise login/API
+      // error instead of trapping the application behind a generic state.
       if (usesOracleApi) {
         setIsConfigured(true);
         setProvider('oracle');

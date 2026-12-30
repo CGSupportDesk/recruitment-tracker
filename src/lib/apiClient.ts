@@ -144,8 +144,12 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}, timeo
 
 export async function checkApiHealth() {
   if (usesOracleApi) {
-    const readiness = await apiFetch<{ status: string }>('/ready', {}, STARTUP_HEALTH_TIMEOUT_MS);
-    return { configured: readiness.status === 'ready', provider: 'oracle' as const };
+    // Use liveness for the browser bootstrap. `/ready` intentionally remains
+    // a strict deployment gate and can be 503 while the app is still usable
+    // (for example when only the planned resume-volume capacity is missing).
+    // The release/hosted verifiers continue to check `/ready` explicitly.
+    const health = await apiFetch<{ status: string }>('/health', {}, STARTUP_HEALTH_TIMEOUT_MS);
+    return { configured: health.status === 'ok', provider: 'oracle' as const };
   }
   return apiFetch<{ configured: boolean; provider: 'neon' | 'oracle' }>('/api/health');
 }

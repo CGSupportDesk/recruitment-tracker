@@ -103,7 +103,7 @@ describe('App route authorization', () => {
     expect(api.checkApiHealth).toHaveBeenCalledTimes(2);
   });
 
-  it('fails open to login for a temporary Oracle readiness timeout', async () => {
+  it('fails open to login for a temporary Oracle liveness timeout', async () => {
     api.getStoredToken.mockReturnValue(undefined);
     api.checkApiHealth.mockRejectedValue(new Error('Readiness timeout'));
     recruitment.useRecruitmentData.mockReturnValue({ clients: [], roles: [], candidates: [], loading: false, error: null, actions: {} });

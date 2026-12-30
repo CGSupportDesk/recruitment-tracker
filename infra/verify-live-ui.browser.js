@@ -1,4 +1,4 @@
-/* global __TRUHYRE_QA_CREDENTIALS__, document, localStorage, sessionStorage, window */
+/* global __TRUHYRE_QA_CREDENTIALS__, document, fetch, localStorage, PopStateEvent, sessionStorage, window */
 /* eslint-disable @typescript-eslint/no-unused-expressions */
 
 async page => {

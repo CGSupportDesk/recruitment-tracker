@@ -89,7 +89,7 @@ describe('apiClient', () => {
     }));
     vi.stubGlobal('fetch', fetchMock);
 
-    const pending = apiFetch('/ready', {}, 8_000).then(
+    const pending = apiFetch('/health', {}, 8_000).then(
       () => ({ ok: true as const }),
       (error: unknown) => ({ ok: false as const, error }),
     );
