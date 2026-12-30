@@ -15,6 +15,7 @@ import { ConfirmDialog } from "../components/ConfirmDialog";
 import {
   createUser,
   deleteUser,
+  downloadRetentionAuditCsv,
   fetchRetentionAudit,
   fetchUsers,
   logout,
@@ -77,6 +78,7 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
     null,
   );
   const [pendingDelete, setPendingDelete] = useState<ManagedUser | null>(null);
+  const [retentionExporting, setRetentionExporting] = useState(false);
 
   useEffect(() => {
     if (profile?.role !== "admin") return;
@@ -115,6 +117,28 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
     : capacityVerified
       ? "Not met"
       : "Not verified";
+
+  async function exportRetentionReview() {
+    setRetentionExporting(true);
+    setError(null);
+    setMessage(null);
+    try {
+      const blob = await downloadRetentionAuditCsv();
+      const objectUrl = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = objectUrl;
+      anchor.download = "retention-review.csv";
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(objectUrl);
+      setMessage("Retention review CSV downloaded.");
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Unable to export retention review.");
+    } finally {
+      setRetentionExporting(false);
+    }
+  }
 
   async function submitUser(event: FormEvent) {
     event.preventDefault();
@@ -590,6 +614,9 @@ export function SettingsPage({ profile, onLogout }: SettingsPageProps) {
                 retention decision.
               </p>
             </div>
+            <button type="button" className="btn-secondary ml-auto" disabled={retentionExporting} onClick={() => void exportRetentionReview()}>
+              {retentionExporting ? "Preparing CSV..." : "Export review CSV"}
+            </button>
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <div className="rounded-lg bg-slate-50 p-4">

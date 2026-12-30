@@ -1475,6 +1475,13 @@ def test_retention_audit_rejects_non_admin_before_database_access():
     assert response.json()['detail'] == 'Admin access required.'
 
 
+def test_retention_csv_export_rejects_non_admin_before_database_access():
+    response = TestClient(app).get('/api/v1/retention/audit.csv', headers={'Authorization': f'Bearer {token("hr_lead")}'} )
+
+    assert response.status_code == 403
+    assert response.json()['detail'] == 'Admin access required.'
+
+
 def test_admin_retention_audit_reports_stale_candidates_and_storage(monkeypatch):
     from backend.app import main
     from types import SimpleNamespace
@@ -1519,6 +1526,43 @@ def test_admin_retention_audit_reports_stale_candidates_and_storage(monkeypatch)
     assert response.json()['storage_capacity_required_bytes'] == 50 * 1024 * 1024 * 1024
     assert response.json()['storage_capacity_compliant'] is False
     assert response.json()['deletion_enabled'] is False
+
+
+def test_admin_retention_csv_export_returns_review_rows(monkeypatch):
+    from backend.app import main
+    from types import SimpleNamespace
+
+    class Result:
+        def one(self):
+            return SimpleNamespace(candidate_count=1, stale_candidate_count=1)
+
+        def all(self):
+            return [(UUID('00000000-0000-0000-0000-000000000099'), 'Old Candidate', 'complete', datetime(2024, 1, 1, tzinfo=timezone.utc))]
+
+    class FakeSession:
+        async def execute(self, _statement):
+            return Result()
+
+        async def scalar(self, _statement):
+            return 5 * 1024 * 1024
+
+    async def retention_database():
+        yield FakeSession()
+
+    monkeypatch.setattr(main.shutil, 'disk_usage', lambda _root: SimpleNamespace(total=100 * 1024 * 1024, free=60 * 1024 * 1024))
+    app.dependency_overrides[get_db] = retention_database
+    try:
+        response = TestClient(app).get('/api/v1/retention/audit.csv', headers={'Authorization': f'Bearer {token("admin")}'} )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 200
+    assert response.headers['content-type'].startswith('text/csv')
+    assert 'attachment; filename="retention-review.csv"' in response.headers['content-disposition']
+    assert response.text.splitlines() == [
+        'candidate_id,full_name,extraction_status,last_activity_at',
+        '00000000-0000-0000-0000-000000000099,Old Candidate,complete,2024-01-01T00:00:00+00:00',
+    ]
 
 
 def test_admin_retention_audit_fails_closed_when_storage_capacity_cannot_be_measured(monkeypatch):

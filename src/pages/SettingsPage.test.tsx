@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SettingsPage } from './SettingsPage';
@@ -7,6 +7,7 @@ import type { AuthProfile, ManagedUser } from '../lib/apiClient';
 const mocks = vi.hoisted(() => ({
   createUser: vi.fn(),
   deleteUser: vi.fn(),
+  downloadRetentionAuditCsv: vi.fn(),
   fetchUsers: vi.fn(),
   fetchRetentionAudit: vi.fn(),
   fetchPresence: vi.fn(),
@@ -17,6 +18,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('../lib/apiClient', () => ({
   createUser: mocks.createUser,
   deleteUser: mocks.deleteUser,
+  downloadRetentionAuditCsv: mocks.downloadRetentionAuditCsv,
   fetchUsers: mocks.fetchUsers,
   fetchRetentionAudit: mocks.fetchRetentionAudit,
   fetchPresence: mocks.fetchPresence,
@@ -101,6 +103,34 @@ describe('SettingsPage admin controls', () => {
     expect(screen.getByText('Stale Candidate')).toBeInTheDocument();
     expect(screen.getByText('complete')).toBeInTheDocument();
     expect(screen.getByText('Candidate data retention review records')).toBeInTheDocument();
+  });
+
+  it('downloads the read-only retention review CSV without changing the audit state', async () => {
+    mocks.fetchUsers.mockResolvedValue({ users });
+    mocks.fetchRetentionAudit.mockResolvedValue({
+      retention_days: 730,
+      cutoff_at: '2024-10-01T00:00:00Z',
+      candidate_count: 12,
+      stale_candidate_count: 1,
+      stale_candidates: [{ id: 'candidate-1', full_name: 'Stale Candidate', extraction_status: 'complete', last_activity_at: '2024-01-01T00:00:00Z' }],
+      resume_bytes: 5242880,
+      action: 'review_only',
+      deletion_enabled: false,
+    });
+    mocks.downloadRetentionAuditCsv.mockResolvedValue(new Blob(['candidate_id,full_name\n'], { type: 'text/csv' }));
+    const createObjectUrl = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:retention');
+    const revokeObjectUrl = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+
+    render(<SettingsPage profile={admin} onLogout={vi.fn()} />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Export review CSV' }));
+
+    await waitFor(() => expect(mocks.downloadRetentionAuditCsv).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(createObjectUrl).toHaveBeenCalledWith(expect.any(Blob)));
+    expect(click).toHaveBeenCalled();
+    expect(revokeObjectUrl).toHaveBeenCalledWith('blob:retention');
+    expect(await screen.findByText('Retention review CSV downloaded.')).toBeInTheDocument();
   });
 
   it('warns admins when the reported resume volume is below the planned minimum', async () => {

@@ -221,6 +221,28 @@ export async function fetchRetentionAudit() {
   return apiFetch<RetentionAudit>('/api/v1/retention/audit');
 }
 
+export async function downloadRetentionAuditCsv(): Promise<Blob> {
+  const token = getStoredToken();
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), READ_REQUEST_TIMEOUT_MS);
+  try {
+    const headers = new Headers();
+    if (token) headers.set('Authorization', `Bearer ${token}`);
+    const response = await fetch(`${apiBaseUrl}/api/v1/retention/audit.csv`, { headers, signal: controller.signal });
+    if (!response.ok) {
+      if (response.status === 401) handleUnauthorized();
+      const payload = await response.json().catch(() => null);
+      throw new Error(payload?.detail ?? payload?.error ?? 'Unable to export retention review.');
+    }
+    return await response.blob();
+  } catch (reason) {
+    if (controller.signal.aborted) throw new Error('The recruitment API timed out. Please retry in a moment.');
+    throw reason;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 export async function fetchTeam() {
   return apiFetch<{ users: Array<{ id: string; username: string; full_name: string; role: AuthProfile['role'] }> }>('/api/users?team=1');
 }

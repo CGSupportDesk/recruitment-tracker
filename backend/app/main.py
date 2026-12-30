@@ -1,5 +1,6 @@
 import base64
 import binascii
+import csv
 import hashlib
 import heapq
 import json
@@ -8,7 +9,7 @@ import logging
 import os
 import shutil
 from contextlib import asynccontextmanager
-from io import BytesIO
+from io import BytesIO, StringIO
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from time import monotonic
@@ -620,6 +621,27 @@ async def retention_audit(_: dict = Depends(require_admin), db: AsyncSession = D
         'action': 'review_only',
         'deletion_enabled': False,
     }
+
+
+@app.get('/api/v1/retention/audit.csv')
+async def retention_audit_csv(_: dict = Depends(require_admin), db: AsyncSession = Depends(get_db)) -> Response:
+    """Export the read-only retention review queue without changing candidate data."""
+    audit = await retention_audit({}, db)
+    output = StringIO(newline='')
+    writer = csv.writer(output)
+    writer.writerow(['candidate_id', 'full_name', 'extraction_status', 'last_activity_at'])
+    for candidate in audit['stale_candidates']:
+        writer.writerow([
+            candidate['id'],
+            candidate['full_name'] or '',
+            candidate['extraction_status'],
+            candidate['last_activity_at'].isoformat() if candidate['last_activity_at'] else '',
+        ])
+    return Response(
+        content=output.getvalue(),
+        media_type='text/csv',
+        headers={'Content-Disposition': 'attachment; filename="retention-review.csv"'},
+    )
 
 
 @app.get('/api/v1/applications')
