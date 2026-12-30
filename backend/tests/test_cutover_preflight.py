@@ -21,6 +21,15 @@ def test_cutover_preflight_rejects_identical_write_targets():
         validate_cutover_targets(True, 'postgresql://db.example:5432/truhyre', 'postgresql://db.example:5432/truhyre')
 
 
+def test_cutover_preflight_rejects_identical_write_targets_with_mixed_asyncpg_schemes():
+    with pytest.raises(SystemExit, match='endpoints are identical'):
+        validate_cutover_targets(
+            True,
+            'postgresql+asyncpg://db.example:5432/truhyre',
+            'postgresql://db.example:5432/truhyre',
+        )
+
+
 def test_cutover_preflight_allows_distinct_write_targets():
     validate_cutover_targets(True, 'postgresql://neon.example:5432/truhyre', 'postgresql://oracle.example:5432/truhyre')
 

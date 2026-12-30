@@ -55,8 +55,10 @@ def validate_apply_confirmation(apply_staff: bool, confirmation: str | None) -> 
 def validate_cutover_targets(apply_staff: bool, source_url: str, target_url: str) -> None:
     if not apply_staff:
         return
-    source = urlparse(source_url)
-    target = urlparse(target_url)
+    # Compare normalized URLs so a SQLAlchemy asyncpg URL cannot bypass the
+    # same-endpoint write guard merely by using a different scheme spelling.
+    source = urlparse(asyncpg_database_url(source_url))
+    target = urlparse(asyncpg_database_url(target_url))
     source_endpoint = (source.scheme, source.hostname, source.port, source.path)
     target_endpoint = (target.scheme, target.hostname, target.port, target.path)
     if source_endpoint == target_endpoint:

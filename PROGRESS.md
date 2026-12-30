@@ -26,7 +26,7 @@
 ## 2026-12-30 — Conservative resume label coverage
 
 - Added explicit, evidence-backed extraction labels for additional location and latest-designation variants; no new inference from unlabeled prose was introduced.
-- Extractor regression suite passed 38/38; the full backend count is now 334 tests before the aggregate gate.
+- Extractor regression suite passed 38/38; the full backend count is now 335 tests before the aggregate gate.
 
 ## 2026-12-30 — Live Oracle authorization recheck
 
