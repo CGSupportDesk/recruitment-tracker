@@ -167,6 +167,20 @@ describe('role-specific navigation', () => {
     expect(screen.queryByRole('dialog', { name: 'Notifications' })).not.toBeInTheDocument();
   });
 
+  it('keeps the always-open chat as a sibling dock instead of overlaying main content', () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppShell profile={{ id: 'admin-1', username: 'admin', full_name: 'Admin', role: 'admin' }} />
+      </MemoryRouter>,
+    );
+
+    const main = screen.getByRole('main', { name: 'Main content' });
+    const chat = screen.getByRole('complementary', { name: 'Team chat' });
+    expect(main.parentElement).toHaveClass('xl:flex-row');
+    expect(main.parentElement).toContainElement(chat);
+    expect(chat.parentElement).toBe(main.parentElement);
+  });
+
   it('pauses chat and notification polling in hidden tabs and refreshes on return', async () => {
     vi.useFakeTimers();
     Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });

@@ -194,8 +194,10 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
             ))}
           </nav>
 
-          <main ref={mainRef} id="main-content" aria-label="Main content" tabIndex={-1} className="outline-none"><h1 className="sr-only">{pageTitle}</h1><Outlet /></main>
-           {profile && <TeamChat profile={profile} />}
+          <div className="flex min-w-0 flex-col items-stretch gap-6 xl:flex-row xl:items-start">
+            <main ref={mainRef} id="main-content" aria-label="Main content" tabIndex={-1} className="min-w-0 flex-1 outline-none"><h1 className="sr-only">{pageTitle}</h1><Outlet /></main>
+            {profile && <TeamChat profile={profile} />}
+          </div>
         </div>
       </div>
     </div>
