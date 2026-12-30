@@ -372,11 +372,27 @@ def test_readiness_can_fail_closed_when_resume_volume_is_unavailable(monkeypatch
     monkeypatch.setattr(main.settings, 'require_resume_storage_ready', True)
     monkeypatch.setattr(main.settings, 'resume_storage_root', str(tmp_path / 'missing-volume'))
     monkeypatch.setattr(main.settings, 'min_resume_free_bytes', 1)
+    monkeypatch.setattr(main.settings, 'min_resume_total_bytes', 1)
 
     response = TestClient(app).get('/ready')
 
     assert response.status_code == 503
-    assert response.json()['checks'] == {'database': 'ok', 'migrations': 'ok', 'redis': 'ok', 'resume_storage': 'unavailable'}
+    assert response.json()['checks'] == {'database': 'ok', 'migrations': 'ok', 'redis': 'ok', 'resume_storage': 'unavailable', 'resume_storage_capacity': 'unavailable'}
+
+
+def test_readiness_reports_resume_capacity_separately_from_free_space(monkeypatch, tmp_path):
+    from backend.app import main
+
+    monkeypatch.setattr(main.settings, 'require_resume_storage_ready', True)
+    monkeypatch.setattr(main.settings, 'resume_storage_root', str(tmp_path))
+    monkeypatch.setattr(main.settings, 'min_resume_free_bytes', 0)
+    monkeypatch.setattr(main.settings, 'min_resume_total_bytes', 10**18)
+
+    response = TestClient(app).get('/ready')
+
+    assert response.status_code == 503
+    assert response.json()['checks']['resume_storage'] == 'ok'
+    assert response.json()['checks']['resume_storage_capacity'] == 'unavailable'
 
 
 def test_readiness_returns_503_when_a_dependency_is_unavailable(monkeypatch):

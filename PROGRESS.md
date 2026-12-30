@@ -4,7 +4,8 @@
 
 - Candidate creation, career intake, CSV import, HR uploads, profile edits, review-batch reprocessing and asynchronous resume extraction now invalidate the in-process Smart Resume search cache after successful database commits.
 - Cache state is isolated in `backend/app/services/search_cache.py` so the API and Celery worker use the same invalidation contract without a circular import.
-- Focused worker/API tests passed, full backend regression passed 329 tests, Python compilation passed and the aggregate release gate passed all 15 checks.
+- Focused worker/API tests passed, full backend regression passed 330 tests, Python compilation passed and the aggregate release gate passed all 15 checks before this readiness-capacity extension.
+- `/ready` now reports `resume_storage` and `resume_storage_capacity` independently. Existing installs remain non-blocking by default; operators can set `MIN_RESUME_TOTAL_BYTES=53687091200` after mounting the approved Oracle volume.
 
 ## 2026-12-30 — Multipart public career intake
 

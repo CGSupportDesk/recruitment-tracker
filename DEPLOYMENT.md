@@ -42,6 +42,8 @@ The internal frontend keeps the staff bearer token in browser `sessionStorage`, 
 
 The current VM still uses its boot disk for private resumes. To meet the 50 GB+ capacity target without creating a billable resource, attach a block volume only in the tenancy home region and only when the OCI Console marks it **Always Free-eligible** and the cost estimate remains zero. Oracle documents 200 GB of combined Always Free boot/block-volume storage in the home region, including the boot volume; the official limits and region requirement are documented at <https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm>.
 
+After the volume is mounted and migrated, set `REQUIRE_RESUME_STORAGE_READY=1`, `MIN_RESUME_FREE_BYTES` to the reviewed safety floor and `MIN_RESUME_TOTAL_BYTES=53687091200` in the restricted Oracle environment. `/ready` reports free-space health as `resume_storage` and total-capacity compliance as `resume_storage_capacity`; both must be `ok` before treating the storage requirement as satisfied. The default total-capacity threshold is zero so existing installations do not become unavailable before an approved volume is provisioned.
+
 Use this guarded sequence during an approved maintenance window:
 
 1. In OCI Console, open **Storage → Block Storage → Block Volumes**, choose the VM's home region, and create a 50 GiB or larger block volume in the same compartment. Stop if the volume is not labelled Always Free-eligible or the estimate is non-zero. Attach it to the existing VM using the default Linux/paravirtualized attachment.

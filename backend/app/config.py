@@ -39,6 +39,10 @@ class Settings(BaseSettings):
     readiness_timeout_seconds: float = Field(default=5.0, gt=0, le=30, alias='READINESS_TIMEOUT_SECONDS')
     require_resume_storage_ready: bool = Field(default=False, alias='REQUIRE_RESUME_STORAGE_READY')
     min_resume_free_bytes: int = Field(default=0, ge=0, alias='MIN_RESUME_FREE_BYTES')
+    # Optional capacity gate for operators who require a dedicated resume
+    # volume. Keep the default non-blocking for existing installations; set it
+    # to 50 GiB in the Oracle environment once the approved volume is mounted.
+    min_resume_total_bytes: int = Field(default=0, ge=0, alias='MIN_RESUME_TOTAL_BYTES')
     groq_api_key_1: str = Field(default='', alias='GROQ_API_KEY_1')
     groq_api_key_2: str = Field(default='', alias='GROQ_API_KEY_2')
     groq_model: str = Field(default='openai/gpt-oss-20b', alias='GROQ_MODEL')

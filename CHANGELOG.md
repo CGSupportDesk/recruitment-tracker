@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Added explicit Smart Resume search-cache invalidation after API-side candidate changes and asynchronous worker extraction, with a shared cache service and regression coverage; backend regression now passes 329 tests.
+- Added explicit Smart Resume search-cache invalidation after API-side candidate changes and asynchronous worker extraction, with a shared cache service and regression coverage; backend regression now passes 330 tests.
+- Added a separate `/ready` resume-storage-capacity check and `MIN_RESUME_TOTAL_BYTES` configuration so the 50 GiB requirement can be enforced after an approved volume is mounted without confusing total capacity with free-space headroom.
 - Hardened live-bundle verification to distinguish documentation/test-only history from frontend runtime changes; the current custom-domain verifier now passes while still rejecting unpromoted runtime changes.
 - Rolled the multipart public career upload route to Oracle through the guarded systemd deployment path; migrations were current, readiness passed on the first attempt, and a no-file contract check returned 422 without creating candidate data.
 - Added a multipart public career resume-upload endpoint with bounded chunk validation and shared transactional persistence; the frontend prefers it and falls back only when an older API deployment returns 404. Focused tests, lint, TypeScript build and the full release gate pass.

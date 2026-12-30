@@ -356,9 +356,12 @@ async def readiness() -> JSONResponse:
         try:
             storage_root = Path(settings.resume_storage_root).resolve()
             usage = shutil.disk_usage(storage_root)
-            checks['resume_storage'] = 'ok' if storage_root.is_dir() and os.access(storage_root, os.W_OK) and usage.free >= settings.min_resume_free_bytes else 'unavailable'
+            storage_available = storage_root.is_dir() and os.access(storage_root, os.W_OK)
+            checks['resume_storage'] = 'ok' if storage_available and usage.free >= settings.min_resume_free_bytes else 'unavailable'
+            checks['resume_storage_capacity'] = 'ok' if storage_available and usage.total >= settings.min_resume_total_bytes else 'unavailable'
         except (OSError, ValueError):
             checks['resume_storage'] = 'unavailable'
+            checks['resume_storage_capacity'] = 'unavailable'
 
     async def check_database() -> None:
         async with session_factory()() as db:
