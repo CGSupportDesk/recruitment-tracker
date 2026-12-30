@@ -4,7 +4,7 @@
 
 - Extended the responsive table fallback to Admin presence, Settings user management and retention review, with labelled cells and regression coverage so fixed-width operational sections do not clip beside the always-open Team Chat.
 - Added a release-gate invariant that every Vercel API handler must call the fail-closed legacy API guard; the check covers all 12 handlers.
-- Full release gate re-run after the responsive hardening and guard addition: 267 frontend tests and 345 backend tests passed across all 17 checks.
+- Full release gate re-run after the responsive hardening, guard addition and storage-capacity default: 267 frontend tests and 346 backend tests passed across all 17 checks.
 - Added an immediate presence heartbeat when a signed-in tab becomes visible again, so an active user returns to Available without waiting for the next 30-second heartbeat interval; regression coverage confirms the refresh is visibility-aware.
 - Promoted the presence responsiveness update to Vercel runtime `6ccc280`; the live bundle verifier confirms commit binding and no frontend runtime drift.
 - Re-ran the read-only candidate-search benchmark: all 40 ranked/no-query requests succeeded; warm ranked and no-query p95 remained below 500 ms, while one cold ranked outlier remains documented as an Oracle Always Free VM variance.
