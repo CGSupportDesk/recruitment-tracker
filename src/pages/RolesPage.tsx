@@ -100,9 +100,11 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
     if (!pendingDelete?.role) return;
     setDeleting(true);
     setActionError(null);
+    setActionMessage(null);
     try {
       await actions.deleteRole(pendingDelete.role.id);
       setSelectedRoleId(null);
+      setActionMessage(`Role ${pendingDelete.role.job_title} deleted.`);
       setPendingDelete(null);
     } catch (reason) {
       setActionError(reason instanceof Error ? reason.message : 'Unable to delete role.');
@@ -115,8 +117,10 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
     if (!pendingDelete?.candidate) return;
     setDeleting(true);
     setActionError(null);
+    setActionMessage(null);
     try {
       await actions.deleteCandidate(pendingDelete.candidate.id);
+      setActionMessage(`Candidate ${pendingDelete.candidate.candidate_name} deleted.`);
       setPendingDelete(null);
     } catch (reason) {
       setActionError(reason instanceof Error ? reason.message : 'Unable to delete candidate.');
@@ -381,12 +385,37 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
         <RoleForm
           clients={clients}
           role={roleModal === 'new' ? null : roleModal}
-          onSubmit={(payload) => (roleModal && roleModal !== 'new' ? actions.updateRole(roleModal.id, payload) : actions.createRole(payload))}
+          onSubmit={async (payload) => {
+            setActionError(null);
+            setActionMessage(null);
+            if (roleModal && roleModal !== 'new') {
+              await actions.updateRole(roleModal.id, payload);
+              setActionMessage('Role update saved.');
+            } else {
+              await actions.createRole(payload);
+              setActionMessage(`Role ${payload.job_title} created.`);
+            }
+          }}
           onDone={() => setRoleModal(null)}
         />
       </Modal>
       <Modal title="Add Candidate" open={candidateModal} onClose={() => setCandidateModal(false)}>
-        {selectedRole && <CandidateForm roleId={selectedRole.id} onSubmit={actions.createCandidate} onSubmitWithResume={actions.createCandidateWithResume} onDone={() => setCandidateModal(false)} />}
+        {selectedRole && <CandidateForm
+          roleId={selectedRole.id}
+          onSubmit={async (payload) => {
+            setActionError(null);
+            setActionMessage(null);
+            await actions.createCandidate(payload);
+            setActionMessage(`Candidate ${payload.candidate_name} added to ${selectedRole.job_title}.`);
+          }}
+          onSubmitWithResume={async (payload) => {
+            setActionError(null);
+            setActionMessage(null);
+            await actions.createCandidateWithResume(payload);
+            setActionMessage(`Candidate ${payload.candidate_name || 'Profile'} added to ${selectedRole.job_title}.`);
+          }}
+          onDone={() => setCandidateModal(false)}
+        />}
       </Modal>
       <ConfirmDialog
         open={Boolean(pendingDelete)}

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added visible success feedback to role creation, role/candidate deletion, and adding candidates to roles through both standard and resume-backed intake.
 - Added visible success feedback to client and role creation, client deletion, and client updates in the Clients workspace.
 - Added consistent success feedback to the role-specific dashboards for HR Executive task completion and HR Lead task assignment/creation.
 - Added visible success feedback when a Command Centre task is completed, so the task removal and metric update are confirmed to the user.

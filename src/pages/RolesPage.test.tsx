@@ -116,10 +116,21 @@ describe('RolesPage', () => {
       status: 'Pending',
       file: expect.any(File),
     })));
+    expect(screen.getByRole('status')).toHaveTextContent('Candidate New Candidate added to Senior Recruiter.');
 
     fireEvent.click(screen.getByRole('button', { name: /Find matches/ }));
     expect(await screen.findByText('Matched Candidate')).toBeInTheDocument();
     expect(screen.getByText('Missing: ATS')).toBeInTheDocument();
+  });
+
+  it('confirms role creation from the roles workspace', async () => {
+    const actions = renderPage();
+    fireEvent.click(screen.getByRole('button', { name: 'Add Role' }));
+    fireEvent.change(screen.getByLabelText('Job title'), { target: { value: 'Talent Partner' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save role' }));
+
+    await waitFor(() => expect(actions.createRole).toHaveBeenCalledWith(expect.objectContaining({ job_title: 'Talent Partner' })));
+    expect(screen.getByRole('status')).toHaveTextContent('Role Talent Partner created.');
   });
 
   it('explains unsupported resume files before submitting role intake', () => {
