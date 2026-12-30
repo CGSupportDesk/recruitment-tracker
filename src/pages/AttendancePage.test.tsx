@@ -43,6 +43,26 @@ describe('Attendance calendar workflow', () => {
     expect(screen.getByRole('status', { name: 'Loading attendance calendar' })).toBeInTheDocument();
     expect(screen.getByRole('grid', { name: 'Select a team member' })).toBeInTheDocument();
   });
+  it('retries an executive attendance load failure in place', async () => {
+    api.fetchSelfAttendance
+      .mockRejectedValueOnce(new Error('Attendance API unavailable'))
+      .mockResolvedValueOnce({ attendance: [] });
+    render(<AttendancePage role="hr_executive" />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Retry loading attendance' }));
+    expect(await screen.findByText('My attendance')).toBeInTheDocument();
+    expect(api.fetchSelfAttendance).toHaveBeenCalledTimes(2);
+  });
+  it('retries an HR Lead attendance review load failure in place', async () => {
+    api.fetchAttendanceReview
+      .mockRejectedValueOnce(new Error('Review API unavailable'))
+      .mockResolvedValueOnce({ members: [], attendance: [] });
+    render(<AttendancePage role="hr_lead" />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Retry loading attendance' }));
+    expect(await screen.findByText('Attendance approvals')).toBeInTheDocument();
+    expect(api.fetchAttendanceReview).toHaveBeenCalledTimes(2);
+  });
   it('names both half-day variants in the attendance legend', async () => {
     api.fetchSelfAttendance.mockResolvedValue({ attendance: [] });
     render(<AttendancePage role="hr_executive" />);
