@@ -1,6 +1,12 @@
 import { spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 
 const fullPythonAudit = process.env.TRUHYRE_FULL_PY_AUDIT === '1';
+const gitBashPath = process.platform === 'win32'
+  ? join(process.env.ProgramFiles || 'C:\\Program Files', 'Git', 'bin', 'bash.exe')
+  : null;
+const bashCommand = gitBashPath && existsSync(gitBashPath) ? `"${gitBashPath}"` : 'bash';
 const pythonAuditCommand = fullPythonAudit
   ? 'python -m pip_audit -r backend/requirements-dev.txt --progress-spinner off --timeout 30'
   : 'python -m pip_audit -r backend/requirements-dev.txt --no-deps --disable-pip --progress-spinner off --timeout 30';
@@ -21,10 +27,10 @@ const steps = [
   ['Python compilation', 'python -m compileall -q backend/app backend/scripts'],
   [fullPythonAudit ? 'Python dependency audit (full resolver)' : 'Python dependency audit (pinned requirements)', pythonAuditCommand],
   ['Backend regression', 'python -m pytest backend/tests -q'],
-  ['Backup cleanup safety', 'bash infra/test-backup-cleanup.sh'],
-  ['Resume volume safety', 'bash infra/test-resume-volume-migration.sh'],
-  ['Restore rehearsal safety', 'bash infra/test-restore-rehearsal-safety.sh'],
-  ['OCI uploader safety', 'bash infra/test-upload-backup-oci.sh'],
+  ['Backup cleanup safety', `${bashCommand} infra/test-backup-cleanup.sh`],
+  ['Resume volume safety', `${bashCommand} infra/test-resume-volume-migration.sh`],
+  ['Restore rehearsal safety', `${bashCommand} infra/test-restore-rehearsal-safety.sh`],
+  ['OCI uploader safety', `${bashCommand} infra/test-upload-backup-oci.sh`],
 ];
 
 const startedAt = Date.now();

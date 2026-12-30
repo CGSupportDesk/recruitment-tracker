@@ -21,6 +21,19 @@ OCI_AUTH="${OCI_AUTH:-api_key}"
 OCI_MAX_BYTES="${OCI_MAX_BYTES:-21474836480}"
 OFFSITE_BACKUP_CONFIRM="${OFFSITE_BACKUP_CONFIRM:-}"
 
+# Windows Git Bash can expose the Microsoft Store `python3` alias before a
+# working interpreter. Prefer python3 on Linux, but validate it and fall back
+# to python so local safety checks remain deterministic without changing OCI
+# behavior on the Oracle host.
+PYTHON_RUNNER="${PYTHON_RUNNER:-python3}"
+if ! command -v "${PYTHON_RUNNER}" >/dev/null 2>&1 || ! "${PYTHON_RUNNER}" -c 'import sys' >/dev/null 2>&1; then
+  PYTHON_RUNNER='python'
+fi
+if ! command -v "${PYTHON_RUNNER}" >/dev/null 2>&1 || ! "${PYTHON_RUNNER}" -c 'import sys' >/dev/null 2>&1; then
+  printf 'A working Python interpreter is required for OCI backup validation.\n' >&2
+  exit 1
+fi
+
 if [[ -z "${OCI_PREFIX}" || "${OCI_PREFIX}" == /* || "${OCI_PREFIX}" == *'..'* || "${OCI_PREFIX}" =~ [[:cntrl:]] ]]; then
   printf 'OCI_PREFIX must be a non-empty relative object prefix without traversal or control characters.\n' >&2
   exit 1
@@ -59,7 +72,7 @@ BUCKET_JSON="$(oci os bucket get \
   "${AUTH_ARGS[@]}" \
   --output json)"
 
-if ! python3 - "${BUCKET_JSON}" <<'PY'
+if ! "${PYTHON_RUNNER}" - "${BUCKET_JSON}" <<'PY'
 import json
 import sys
 
@@ -84,7 +97,7 @@ OBJECT_JSON="$(oci os object list \
   --fields name,size \
   "${AUTH_ARGS[@]}" \
   --output json)"
-EXISTING_BYTES="$(printf '%s' "${OBJECT_JSON}" | python3 -c 'import json, sys; payload=json.load(sys.stdin); print(sum(int(item.get("size") or 0) for item in payload.get("data", [])))')"
+EXISTING_BYTES="$(printf '%s' "${OBJECT_JSON}" | "${PYTHON_RUNNER}" -c 'import json, sys; payload=json.load(sys.stdin); print(sum(int(item.get("size") or 0) for item in payload.get("data", [])))')"
 PROJECTED_BYTES=$((EXISTING_BYTES + BACKUP_BYTES))
 if (( PROJECTED_BYTES > OCI_MAX_BYTES )); then
   printf 'Refusing upload: existing prefix usage (%s bytes) plus this backup (%s bytes) exceeds OCI_MAX_BYTES (%s bytes).\n' \

@@ -2,8 +2,11 @@
 
 ## Unreleased
 
+- Restored the complete local release gate on Windows by selecting Git Bash instead of the WSL launcher and making backup verification fall back from the Microsoft Store `python3` alias to a working interpreter. All 19 checks pass: 264 frontend tests, 352 backend tests, lint, build, API typing, bundle budget, security scans and backup/recovery/OCI safety.
+
 - Reworked Team Chat into a floating branded bubble and popup so it no longer changes page margins or hides operational tables. Added unread-count badges, one-click read acknowledgement and in-app new-message toast notifications with sender/message previews. Focused TeamChat/AppShell QA passes 18/18; lint and production build pass.
 - Promoted the floating Team Chat source commit `79e5f54` to Vercel production deployment `dpl_4bUR7z7TnXxwJfYtsBeu3chf7dpe`, Ready and aliased to `truhyre.theclosinggap.net`.
+- Fixed the Windows release-gate shell selection so backup/recovery safety scripts use installed Git Bash rather than the WSL launcher; the backup-cleanup safety test passes and Linux/CI behavior remains unchanged.
 
 - Added a release-gate check that prevents future Vercel compile failures by verifying the build-only `@neondatabase/serverless` compatibility dependency remains declared while retired handlers still import it. Frontend regression (271 tests), backend regression (352 tests), lint, production build, API typing and security checks passed. The aggregate gate was stopped by a Windows isolated-VM timeout in backup-cleanup safety, which remains an environment-only QA blocker.
 
