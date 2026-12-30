@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Re-ran the complete 18-check release gate after the workspace promotion: 270 frontend tests and 348 backend tests passed, along with lint, production build, API typing, bundle budget, security scans and recovery-safety checks.
 - Promoted the shared workspace margin correction in Vercel production deployment `dpl_3WJRrfYbCvbk3cLhahDF3akpKVWb`. The shell now uses a 2200px maximum width, reduced outer margins and a 304px Team Chat dock so dense sections keep their right-side fields visible; the live bundle verifier and read-only browser QA passed.
 - Added a staging-only synthetic bulk resume benchmark with explicit live-host refusal, environment-only credentials and request/file latency reporting. No production or staging data was created during verification.
 - Verified the legacy continuity presence heartbeat elapsed-time clamp already accumulates correctly and remains capped at 60 seconds per heartbeat. Added a static release-gate invariant; the full gate now passes 18 checks.
