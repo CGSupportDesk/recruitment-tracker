@@ -53,6 +53,7 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 - [DONE] Add lightweight candidate/client contact notes inside record details, with channel/date capture and role-scoped persistence; the former standalone Communications screen is retired from navigation.
 - [DONE] Add read-only Neon/Oracle cutover preflight and explicit staff migration utility.
 - [DONE] Link career applications, candidate profiles, resume records and application history transactionally.
+- [DONE] Add multipart public career resume intake with bounded validation, fingerprint deduplication, background processing and compatibility fallback for older API deployments; Oracle rollout and no-data route verification passed.
 - [DONE] Prevent duplicate candidate applications for the same role at API and database levels.
 - [DONE] Add paginated search, authenticated PDF.js preview and HR profile review/edit workflow.
 - [DONE] Add matching UI with score components, matched skills, missing skills and reasons.

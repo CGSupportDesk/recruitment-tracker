@@ -6,13 +6,14 @@
 - Added bounded chunk reading, format validation, duplicate fingerprint protection and shared transactional persistence/queueing for both public upload contracts.
 - The frontend prefers multipart and falls back only on a missing route during rollout; validation, rate-limit and storage failures are not hidden.
 - Focused QA passed 164 backend route tests and 46 frontend/API-career tests; TypeScript, lint and production build passed. Source is pushed as commits `7ae669a` and `3727f5c`; live API deployment/parity is not claimed yet.
-- The live Vercel bundle is the runtime release from `3727f5c` and contains the new `upload-multipart` client marker; the compatibility fallback keeps older Oracle API deployments functional. The newer commits after that release are tests/docs only, while the Oracle multipart backend route still awaits rollout verification.
+- The live Vercel bundle is the runtime release from `3727f5c` and contains the new `upload-multipart` client marker; the compatibility fallback keeps older Oracle API deployments functional. The guarded Oracle rollout fast-forwarded the API to `e6b1338`, and the new route returned the expected 422 validation response for a missing file without creating candidate data.
 - Hosted continuity recheck passed: internal and Careers shells returned 200, Oracle protected candidate search returned 401, and retired internal compatibility endpoints returned 410.
 
 ## 2026-12-30 — Live-bundle verifier hardening
 
 - Updated `infra/verify-live-bundle.ps1` to distinguish frontend-runtime changes from documentation/test-only commits. It now accepts a byte/marker difference when no frontend runtime files changed after the live release, while still failing when runtime files changed.
-- Re-ran the verifier against the current custom domain: it passed and confirmed the live runtime release contains the multipart upload client marker; the Oracle multipart backend route remains separately pending rollout verification.
+- Re-ran the verifier against the current custom domain: it passed and confirmed the live runtime release contains the multipart upload client marker; the guarded Oracle rollout and no-file route contract check also passed.
+- Guarded Oracle API rollout completed from the clean checkout: migrations were current, API/worker restarted, `/ready` was healthy on attempt 1, and the multipart route contract returned 422 for a missing file.
 
 ## 2026-12-30 — Storage safety and artifact-gate recheck
 
