@@ -5,6 +5,12 @@
 - Read-only live API verification passed all 35 contract checks across health, readiness and the Admin, HR Lead and HR Executive surfaces.
 - The role-isolation matrix passed with expected 200/403 responses for all three roles; no production records were created, updated or deleted.
 
+## 2026-12-30 — Admin storage-capacity fix promoted and verified
+
+- Git-connected Vercel deployment `63b9f3e` reached Production Current without a paid upgrade or billing change.
+- Bundle parity passed; the deployed lazy Settings chunk contains the `Not verified` storage state and capacity guidance.
+- Edge live UI QA passed 11 internal routes, 3 mobile checks, 49 responsive checks, role guards, destructive dialogs, Careers loading and zero console/page errors.
+
 ## 2026-12-30 — Vercel promotion boundary rechecked
 
 - One controlled promotion attempt for the source-verified Admin storage-capacity correction was rejected before build by the free-plan daily deployment quota (`api-deployments-free-per-day`, more than 100).
