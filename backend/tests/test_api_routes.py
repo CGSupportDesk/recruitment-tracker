@@ -226,6 +226,7 @@ def test_health_is_public_and_identifies_oracle_service():
 
     assert response.status_code == 200
     assert response.json() == {'status': 'ok', 'service': 'truhyre-oracle-api'}
+    assert response.headers['Server-Timing'].startswith('app;dur=')
 
 
 def test_cors_preflight_allows_only_approved_hosted_frontends():

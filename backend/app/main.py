@@ -98,6 +98,28 @@ app.add_middleware(
     expose_headers=['Accept-Ranges', 'Content-Range', 'Content-Length'],
 )
 app.add_middleware(JsonCompressionMiddleware, minimum_size=1024, compresslevel=5)
+
+
+@app.middleware('http')
+async def request_timing(request: Request, call_next):
+    """Expose safe request timing and log slow API responses."""
+    started = monotonic()
+    response = None
+    try:
+        response = await call_next(request)
+        return response
+    except Exception:
+        elapsed_ms = (monotonic() - started) * 1000
+        logger.exception('API request failed method=%s path=%s duration_ms=%.1f', request.method, request.url.path, elapsed_ms)
+        raise
+    finally:
+        elapsed_ms = (monotonic() - started) * 1000
+        if response is not None:
+            response.headers['Server-Timing'] = f'app;dur={elapsed_ms:.1f}'
+        if elapsed_ms >= 1000:
+            status_code = response.status_code if response is not None else 500
+            logger.warning('Slow API request method=%s path=%s status=%s duration_ms=%.1f', request.method, request.url.path, status_code, elapsed_ms)
+
 bearer = HTTPBearer(auto_error=False)
 _candidate_search_cache = candidate_search_cache
 _candidate_search_locks = candidate_search_locks
