@@ -5,6 +5,7 @@
 ### Current repository recheck
 
 - Source commit `6fc209a` is pushed to `main` and records the `1178e75` Team Chat polling-stability patch. The incoming-message handler is memoized to prevent alert renders from restarting polling; focused TeamChat/AppShell QA passes 27/27, the full frontend suite passes 274 tests across 35 files, lint/build and project-artifact checks pass. Read-only Vercel inspection shows the current Ready/Production deployment remains source-bound to `25bac7d`; the newer source is not claimed live.
+- Fresh read-only hosted UI verification authenticated successfully but failed the Team Chat geometry assertions on both desktop and mobile because the current production runtime still renders the older in-layout popup. Console errors, page errors and failed network responses were all zero; this is recorded as BUG-042 deployment drift, not a source regression.
 
 ### Latest — existing resume profiles can be reused for roles
 
