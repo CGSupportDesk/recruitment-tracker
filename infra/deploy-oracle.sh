@@ -15,9 +15,22 @@ COMPOSE_FILE="$REPO_DIR/backend/docker-compose.yml"
 RESUME_STORAGE_HOST_PATH="${RESUME_STORAGE_HOST_PATH:-/var/lib/truhyre/resumes}"
 DEPLOY_MODE="${ORACLE_DEPLOY_MODE:-auto}"
 ORACLE_CORS_ORIGIN="${TRUHYRE_CORS_ORIGIN:-https://truhyre.theclosinggap.net}"
+SYSTEMD_ENV_FILE="${TRUHYRE_SYSTEMD_ENV_FILE:-/etc/truhyre/backend.env}"
 
-if [[ ! -d "$REPO_DIR/.git" || ! -f "$COMPOSE_FILE" || ! -f "$REPO_DIR/backend/.env" ]]; then
-  echo 'Refusing deployment: repository, backend compose file or backend/.env is missing.' >&2
+if [[ ! -d "$REPO_DIR/.git" || ! -f "$COMPOSE_FILE" ]]; then
+  echo 'Refusing deployment: repository or backend compose file is missing.' >&2
+  exit 2
+fi
+if [[ "$DEPLOY_MODE" == "docker" && ! -f "$REPO_DIR/backend/.env" ]]; then
+  echo 'Refusing Docker deployment: backend/.env is missing.' >&2
+  exit 2
+fi
+if [[ "$DEPLOY_MODE" == "systemd" && ! -f "$SYSTEMD_ENV_FILE" ]]; then
+  echo "Refusing systemd deployment: environment file is missing: $SYSTEMD_ENV_FILE" >&2
+  exit 2
+fi
+if [[ "$DEPLOY_MODE" == "auto" && ! -f "$REPO_DIR/backend/.env" && ! -f "$SYSTEMD_ENV_FILE" ]]; then
+  echo 'Refusing deployment: no backend/.env or systemd environment file is present.' >&2
   exit 2
 fi
 if [[ -n "$(git -c "safe.directory=$REPO_DIR" -C "$REPO_DIR" status --porcelain)" ]]; then
@@ -46,10 +59,10 @@ elif [[ "$DEPLOY_MODE" == "systemd" || ( "$DEPLOY_MODE" == "auto" && -f /etc/sys
     echo 'Refusing systemd deployment: run the guarded script as root or through sudo.' >&2
     exit 2
   fi
-  if [[ -f /etc/truhyre/backend.env ]]; then
+  if [[ -f "$SYSTEMD_ENV_FILE" ]]; then
     set -a
     # shellcheck disable=SC1091
-    source /etc/truhyre/backend.env
+    source "$SYSTEMD_ENV_FILE"
     set +a
   fi
   runuser -u truhyre -- env PYTHONPATH="/srv/truhyre/venv312/lib/python3.12/site-packages:$REPO_DIR/backend" /usr/bin/python3.12 "$REPO_DIR/backend/scripts/apply_migrations.py"

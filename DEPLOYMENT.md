@@ -92,7 +92,7 @@ Use this guarded sequence during an approved maintenance window:
 
 ### Manual Oracle API rollout
 
-The repository includes a guarded rollout script at `infra/deploy-oracle.sh`. Copy the repository to the Oracle VM at `/srv/truhyre/repository`, create the restricted `backend/.env`, and run this only during an approved maintenance window:
+The repository includes a guarded rollout script at `infra/deploy-oracle.sh`. Copy the repository to the Oracle VM at `/srv/truhyre/repository`, provide restricted production configuration (`backend/.env` for Docker, or `/etc/truhyre/backend.env` for the systemd layout), and run this only during an approved maintenance window:
 
 ```bash
 DEPLOY_CONFIRM=APPROVED_MAINTENANCE \
