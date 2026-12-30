@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Fixed the floating Team Chat live-verifier lint contract by declaring the browser `getComputedStyle` global used by popup/bubble geometry checks. Full release gate passes 19/19 with 265 frontend and 352 backend tests.
+- Vercel auto-promoted the latest `main` build as deployment `dpl_HjCY4eak49bbZtYfcFbKnkB8Fin7`, Ready/Production Current and aliased to `truhyre.theclosinggap.net`; the hosted build remains Oracle-routed.
 - Restored the complete local release gate on Windows by selecting Git Bash instead of the WSL launcher and making backup verification fall back from the Microsoft Store `python3` alias to a working interpreter. All 19 checks pass: 264 frontend tests, 352 backend tests, lint, build, API typing, bundle budget, security scans and backup/recovery/OCI safety.
 - Verified the latest production alias is Ready on Vercel deployment `dpl_G8H3Kxfwc7rPn2sttDif1Yp58c2A`. Read-only Oracle checks remain healthy except for the planned 50 GiB resume-capacity gate on the 30 GiB root volume; no infrastructure or billing change was made.
 - Added shell-level regression coverage for the in-app Team Chat message toast; AppShell QA passes 15/15 and the frontend suite now contains 265 tests.
