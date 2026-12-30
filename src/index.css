@@ -226,6 +226,15 @@ summary:focus-visible {
   outline-offset: 2px;
 }
 
+/* Clickable data rows should not look like entire panels are selected. Keep a
+   clear keyboard affordance, but express it as a slim brand accent instead of
+   the browser's rectangular outline around the complete row. */
+tr[tabindex="0"]:focus-visible {
+  outline: none;
+  background: var(--color-brand-50);
+  box-shadow: inset 3px 0 0 var(--color-brand-500);
+}
+
 /* Respect users who request less motion while preserving state changes and focus feedback. */
 @media (prefers-reduced-motion: reduce) {
   *,
