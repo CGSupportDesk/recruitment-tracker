@@ -2,6 +2,7 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+- Re-ran the complete 16-check release gate against the current tree: 35 frontend files / 265 tests and 343 backend tests passed; brand, landmarks, docs, tracked-secret scan, lint, production build, API TypeScript contract, bundle budget, Python compilation, dependency audit and backup/restore/OCI safety checks all passed. Only the existing ErrorBoundary failure-path logs and one pytest-asyncio deprecation warning were emitted.
 - Completed a read-only Oracle storage audit: `truhyre-api` is healthy, but `/var/lib/truhyre/resumes` is on the 30 GB root filesystem (6.5 GB free) with no dedicated resume volume. No infrastructure or billing changes were made; the 50 GB+ private resume-capacity requirement remains explicitly blocked.
 - Guarded Oracle rollout completed to backend commit `2460a15`: migration 029 applied, API/worker active, local readiness and Range-CORS passed on attempt 1. Live API contracts passed 35/35 and role isolation passed with no data mutations; ranked search returned 20/20 HTTP 200 (p95 1,441.8 ms) and no-query search returned 20/20 (p95 304.1 ms).
 - Added explicit failed-login quota isolation coverage: the same username from different sources uses separate Redis keys, preserving abuse protection without sharing lockouts across networks. Focused rate-limit QA passed 10/10 and the full 16-check release gate passed with 265 frontend and 343 backend tests.
