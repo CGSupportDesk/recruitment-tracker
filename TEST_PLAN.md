@@ -4,6 +4,7 @@
 - CI parity: the GitHub frontend job now runs the legacy build-dependency and legacy presence-heartbeat invariant checks in addition to the local release-gate coverage.
 - Hosted continuity recheck passed: internal/careers shells 200, retired Vercel API routes 410 and unauthenticated Oracle candidate search 401, with only the approved resume-capacity readiness exception.
 - Workflow security: CI and hosted smoke workflows explicitly grant only `contents: read` repository permissions.
+- Retention safety remains review-only; the approval template documents the legal-hold, dry-run, backup and recovery gates required before any destructive implementation.
 
 ## Current continuation recheck — 30 December 2026
 
