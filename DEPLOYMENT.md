@@ -2,10 +2,11 @@
 
 ## Current publication note
 
-- Vercel deployment `dpl_9Y7W7SJcKSZFo8t6vCSrf5SAMLEL` is `READY`, `Production (Current)` and aliased to `https://truhyre.theclosinggap.net`.
-- Live bundle verification passed. The hosted shell is release-bound to runtime release `b258c5c`; the local source now has documentation-only commit `3bcc134`, so no runtime drift was introduced by the latest push. Vercel’s build-environment asset naming differs, but content verification passed.
+- `https://truhyre.theclosinggap.net` is currently serving the verified runtime release `7d02ee6`.
+- Live bundle verification passed with matching local/live `truhyre-release` markers. Vercel’s build-environment asset naming differs, but the referenced bundle content hash matches and no runtime drift is present.
 - The authenticated hosted UI matrix passes across Chrome, Edge, Firefox and WebKit: 12 internal routes, 3 mobile routes, 49 responsive checks, 2 role checks, 3 destructive-dialog checks, Team Chat bubble/popup geometry and zero internal console/page errors.
 - Team Chat is live with a floating bubble, unread counts, persistent incoming-message alerts, direct open-chat actions and a non-overlapping responsive popup/side rail.
+- A direct CLI production-publish attempt was rejected by the Vercel Hobby daily deployment quota (`api-deployments-free-per-day`); this did not alter the existing production alias, and the live-domain verifier confirms that `7d02ee6` is already served.
 - Oracle readiness is accepted only with the documented `resume_storage_capacity: unavailable` exception. No billing, DNS, production-data or infrastructure change was made.
 
 The GitHub source of truth is `CGSupportDesk/recruitment-tracker`. The authoritative Vercel project is `cgs-upport-desk-s-projects/recruitment-tracker`, connected to `CGSupportDesk/recruitment-tracker` on `main`. Its current production URL is `https://truhyre.theclosinggap.net`; the alias is Ready and healthy. `infra/verify-live-bundle.ps1` binds the hosted HTML to the current Git commit through the `truhyre-release` marker and reports exact JavaScript hash parity when the build environments produce identical bytes. A separate `cgadmin24s-projects` browser session showed an unrelated project and was not modified.
