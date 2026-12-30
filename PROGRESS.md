@@ -7,6 +7,7 @@
 - Replaced the opened fixed chat overlay with a flow-aware layout. The unread bubble remains fixed and compact; opening Team Chat reserves a 380px desktop column and stacks the panel below route content on smaller screens, so candidate tables, forms and dashboards are never covered.
 - Updated AppShell and TeamChat regression assertions. Focused TeamChat/AppShell QA passes 29/29; the full frontend suite passes 284 tests across 35 files, lint and production build pass.
 - The source change is local and pushed to GitHub; the connected Vercel alias remains subject to the documented Hobby quota blocker.
+- Synchronized `infra/verify-live-ui.browser.js` with the no-cover geometry contract: desktop checks require the reserved side column and zero main/panel intersection; mobile checks allow the intentional stacked flow.
 
 ### 2026-12-31 — Public-only hosted UI verifier
 

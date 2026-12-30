@@ -1,5 +1,11 @@
 # Production Readiness Report
 
+## Current engineering checkpoint — e46e562
+
+- The local release gate passes all 19 checks: 284 frontend tests across 35 files, 357 backend tests, lint, production build, API typing, bundle/security checks and backup/restore/OCI safety checks.
+- Team Chat source and hosted-UI verification are synchronized around the no-cover contract: a fixed unread bubble, an in-flow opened panel, desktop side-column reservation and zero main/panel intersection. The connected Vercel deployment is not claimed for this source because its current status is `upgradeToPro=build-rate-limit`.
+- Oracle resume capacity, off-host disaster recovery, formal UAT/beta and broader accessibility/performance/device certification remain open release-readiness items.
+
 ## Latest engineering checkpoint — 31 December 2026
 
 - Local release evidence is current: 284 frontend tests across 35 files and 357 backend tests pass, with lint, production build, API typing, security/bundle checks, dependency audit and backup/restore/OCI safety checks green.
