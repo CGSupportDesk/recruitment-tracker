@@ -4,6 +4,7 @@
 
 ### Latest repository recheck — 31 December 2026
 
+- Complete release gate rerun passed all 19 checks in 181.0 seconds: 274 frontend tests across 35 files, 354 backend tests, lint, production build, API typing, bundle/security checks and backup/restore/OCI safety. The ErrorBoundary failure-path logs and pytest-asyncio deprecation warning are intentional/non-blocking.
 - Team Chat no-overlap regression: the opened panel is now required to participate in layout rather than use fixed positioning; desktop reserves a 320–380px side rail and narrow screens stack the panel below the main content. Source-level focused QA passes 27/27, full frontend regression passes 274/274, and the browser verifier syntax check passes. The new source is not yet hosted because Vercel rejected the controlled promotion at its free-tier daily deployment limit.
 - Final read-only search sample: 50/50 ranked `engineer` requests and 50/50 default requests returned HTTP 200 at concurrency 4. Ranked p95 was 482.8 ms with a 290.7 ms median; default p95 was 295.9 ms. The isolated 602.6 ms maximum remains consistent with the documented cold-start variance, while the steady-state p95 target is met.
 - Focused TeamChat/AppShell/Candidates regression passed 36/36. Coverage confirms the fixed floating bubble, non-overlapping popup geometry, unread count, persistent incoming-message toast and direct open-chat action.

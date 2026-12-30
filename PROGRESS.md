@@ -4,6 +4,7 @@
 
 ### Current repository recheck
 
+- Complete release gate rerun after the bubble-layering fix passed all 19 checks in 181.0 seconds: 274 frontend tests across 35 files, 354 backend tests, lint, production build, API typing, bundle guard, tracked-secret/dependency checks and backup/restore/OCI safety. Only the intentional ErrorBoundary test logging and existing pytest-asyncio deprecation warning remain non-blocking.
 - Follow-up interaction fix in `54631b5`: the floating Team Chat bubble now sits above the opened side rail so it remains clickable for closing. Focused TeamChat/AppShell QA remains 27/27 and TypeScript, lint and production build pass. Vercel rejected the controlled promotion again with `api-deployments-free-per-day`; the fix is source-verified but not yet live.
 - Implemented the final Team Chat geometry correction in source commit `ce130d7`: the closed state remains a fixed bubble, while an opened chat participates in a desktop side rail and stacks below content on narrow screens, so it no longer overlays operational sections. Focused TeamChat/AppShell QA passes 27/27; the full frontend suite passes 274/274, TypeScript, lint, production build and verifier syntax all pass.
 - A controlled Vercel production promotion for `ce130d7` was rejected before build by the free-tier daily deployment limit (`api-deployments-free-per-day`, more than 100). No retry loop, billing change or production mutation was made; the previously verified live deployment remains current until the quota resets.
