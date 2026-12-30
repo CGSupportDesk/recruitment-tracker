@@ -14,6 +14,10 @@ The 30 Dec 2026 autonomous release-gate recheck reproduced the 35-file / 239-tes
 
 After the Vercel quota window recovered, production release `20c8401` was deployed and aliased to `truhyre.theclosinggap.net`. The live Chrome verifier passed 11 authenticated routes, 3 mobile checks, 49 responsive checks, 2 role guards, 3 destructive-dialog checks and Careers with zero console/page errors; the five table-caption checks now pass live.
 
+Cross-browser follow-up: WebKit exposed a lazy-route import failure under the repeated responsive loop. Release `3625652` makes the role dashboard and Settings core imports eager, adds route-fallback settling to the verifier, and passes the full Chrome, Firefox and WebKit matrices with zero console/page errors. The entry bundle remains within budget at 101,916 bytes against 102,400 bytes.
+
+After the Vercel quota window recovered, production release `20c8401` was deployed and aliased to `truhyre.theclosinggap.net`. The live Chrome verifier passed 11 authenticated routes, 3 mobile checks, 49 responsive checks, 2 role guards, 3 destructive-dialog checks and Careers with zero console/page errors; the five table-caption checks now pass live.
+
 The same pass also ran Python bytecode compilation plus the repository's backup-failure cleanup, resume-volume migration/capacity guard, restore-rehearsal safety and OCI backup-uploader safety scripts; all passed.
 
 Added `npm run check:release`, a fixed-order fail-fast runner for the local release gate. It invokes the existing frontend, backend, pinned-requirements dependency, documentation, security and infrastructure checks without changing production state; `TRUHYRE_FULL_PY_AUDIT=1` enables the full Python dependency resolver, and hosted credential-gated checks remain separate. The latest end-to-end run passed all 15 checks in 137.8 seconds.

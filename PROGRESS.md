@@ -41,6 +41,13 @@
 - The five previously uncaptained tables on Candidates, Roles, Clients, Reports and Settings now pass the live caption/header-cell accessibility check. `DEF-UI-003` is resolved.
 - Read-only hosted security/API recheck passed: internal and Careers returned HTTP 200 with HSTS and CSP headers, and the Oracle contract verifier passed 35 checks across health, readiness and all three roles.
 
+## 2026-12-30 — Cross-browser route-loading hardening
+
+- WebKit exposed a lazy-module import failure during the repeated responsive route loop. Promoted the role dashboard and Settings core surfaces to eager imports and hardened the live verifier to wait for the route fallback to settle before measuring/navigating.
+- Commit `3625652` deployed successfully to `truhyre.theclosinggap.net`; live bundle marker/content verification passed.
+- Chrome, Firefox and WebKit live smoke all passed 11 authenticated routes, 3 mobile checks, 49 responsive checks, 2 role guards, 3 destructive-dialog checks and Careers with zero console/page errors.
+- The production entry bundle remains under budget at 101,916 bytes / 102,400 bytes.
+
 ## 2026-12-30 — Structured QA repository and hosted route audit
 
 - Expanded all 59 maintained test cases to the complete execution schema required by the master goal, and added a structural gate that rejects missing fields or malformed rows; the new public career multipart upload and compatibility fallback are explicitly traced.
