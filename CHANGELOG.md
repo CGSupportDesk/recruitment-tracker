@@ -3,6 +3,7 @@
 ## 2026-12-31
 
 - Security: production Vercel deployments can no longer re-enable the retired Neon/Vercel data plane through `ALLOW_LEGACY_VERCEL_API`; controlled migration exceptions remain limited to local/preview environments.
+- CI: GitHub frontend/backend CI and hosted smoke completed successfully for `b19dba6`.
 
 ## 2026-12-31
 
