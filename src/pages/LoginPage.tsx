@@ -69,11 +69,11 @@ export function LoginPage({ onLogin }: { onLogin: (profile: AuthProfile) => void
           <form onSubmit={submit} className="grid gap-5">
             <label>
               <span className="label">Username</span>
-              <input className="field mt-1.5" type="text" autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} required />
+              <input className="field mt-1.5" name="username" type="text" autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} required />
             </label>
             <label>
               <span className="label">Password</span>
-              <input className="field mt-1.5" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required />
+              <input className="field mt-1.5" name="password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required />
             </label>
             {error && <div role="alert" className="rounded-xl border border-brand-100 bg-brand-50 px-3.5 py-3 text-sm leading-5 text-brand-700">{error}</div>}
             <button type="submit" className="btn-primary mt-1 w-full justify-between rounded-xl px-5" disabled={loading || retryAfter > 0}>

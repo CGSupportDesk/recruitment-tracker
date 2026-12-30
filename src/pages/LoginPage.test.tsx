@@ -20,6 +20,8 @@ describe('LoginPage', () => {
     render(<LoginPage onLogin={onLogin} />);
 
     expect(screen.getByRole('main', { name: 'truhyre' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Username')).toHaveAttribute('name', 'username');
+    expect(screen.getByLabelText('Password')).toHaveAttribute('name', 'password');
 
     fireEvent.change(screen.getByLabelText('Username'), { target: { value: 'admin' } });
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'password' } });
