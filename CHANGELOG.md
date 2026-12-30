@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Added a direct “Open team chat” action to each incoming alert. Local focused QA/build checks pass; Vercel promotion of `e73f0b1` is pending the free-tier daily deployment quota and is not claimed live.
+- Added a direct “Open team chat” action and an explicit “more new messages” summary when several alerts arrive. Local focused QA/build checks pass (22 focused, 268 full frontend tests); Vercel promotion remains pending the free-tier daily deployment quota and is not claimed live.
 - Promoted `dc4c932` as Vercel deployment `dpl_H51jZz6ntDQRPULAM9GVjTwdcfTb`; exact live bundle binding and hosted continuity passed for `truhyre.theclosinggap.net`.
 - Fixed the Team Chat notification race where multiple messages received in one poll could overwrite each other. Distinct incoming messages now remain as separate in-app alerts (up to three visible alerts), with unread counts still preserved on the bubble; focused TeamChat/AppShell QA passes 21/21.
 - Hardened the initial-bundle gate to scan emitted entry JavaScript for database connection URLs, provider hosts, private-key headers and known credential prefixes. The production build, bundle guard and tracked-secret scan all pass without exposing values.

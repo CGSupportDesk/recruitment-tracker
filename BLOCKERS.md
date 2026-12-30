@@ -4,7 +4,7 @@
 
 - Source commit `e73f0b1` adds the accessible “Open team chat” action to incoming message alerts and passes focused QA/build checks, but a single controlled Vercel promotion was rejected before build with `api-deployments-free-per-day` / “try again in 24 hours”. The existing `dpl_H51jZz6ntDQRPULAM9GVjTwdcfTb` release remains the verified live runtime; no paid upgrade or retry loop was used.
 - Source commit `dc4c932` is pushed to `main` and promoted to Vercel deployment `dpl_H51jZz6ntDQRPULAM9GVjTwdcfTb`, READY/Production Current at `truhyre.theclosinggap.net`. Live bundle binding and hosted continuity both pass; the emitted runtime includes queued multi-message Team Chat alerts.
-- The complete local release gate passes all 19 checks: 267 frontend tests, 352 backend tests, lint, production build, API typing, bundle security, dependency scans and backup/recovery/OCI safety. The only non-blocking output is the existing intentional ErrorBoundary test logging and pytest-asyncio deprecation warning.
+- The complete local release gate passes all 19 checks: 268 frontend tests, 352 backend tests, lint, production build, API typing, bundle security, dependency scans and backup/recovery/OCI safety. The only non-blocking output is the existing intentional ErrorBoundary test logging and pytest-asyncio deprecation warning.
 - The remaining infrastructure blocker is unchanged: Oracle readiness is capacity-gated because the required 50 GiB private resume volume is not provisioned on the 30 GiB root filesystem. No paid resource, billing change or destructive infrastructure action was taken.
 
 ## Current source state — 31 December 2026

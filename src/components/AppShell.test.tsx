@@ -227,6 +227,25 @@ describe('role-specific navigation', () => {
     expect(screen.getAllByRole('status')).toHaveLength(2);
   });
 
+  it('summarizes older alerts instead of silently dropping them', async () => {
+    const messages = Array.from({ length: 5 }, (_, index) => ({ id: `chat-${index}`, sender_id: `user-${index}`, sender_name: `Team member ${index}`, body: `Message ${index}`, created_at: `2026-12-31T09:0${index}:00Z` }));
+    vi.mocked(fetchChat).mockResolvedValueOnce({ messages: [], unread_count: 0 }).mockResolvedValueOnce({ messages, unread_count: 5 });
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppShell profile={{ id: 'admin-1', username: 'admin', full_name: 'Admin', role: 'admin' }} />
+      </MemoryRouter>,
+    );
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+    act(() => { document.dispatchEvent(new Event('visibilitychange')); });
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    expect(screen.getByText('2 more new messages')).toBeInTheDocument();
+    expect(screen.getByText('Message 2')).toBeInTheDocument();
+    expect(screen.getByText('Message 4')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Open team chat for more messages' }));
+    expect(screen.getByRole('complementary', { name: 'Team chat' })).toBeInTheDocument();
+  });
+
   it('pauses chat and notification polling in hidden tabs and refreshes on return', async () => {
     vi.useFakeTimers();
     Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
