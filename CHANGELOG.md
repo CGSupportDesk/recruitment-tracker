@@ -4,6 +4,7 @@
 
 - Hardened live bundle verification to inspect referenced lazy route chunks and to fail when frontend runtime source changed after the live release marker. Local/Vercel chunk hashes may differ by build environment, but missing chunks and source/live release drift are now blocking signals.
 - Verified the Git-connected Vercel promotion of `c840e3a`: lazy-bundle/source-drift verification, hosted continuity and the authenticated Chrome UI matrix all passed; the Reports heading fix is confirmed live with zero console/page errors.
+- Re-ran live Oracle QA after the release-evidence synchronization: API contracts 35/35, role isolation 57/57 and mutation boundaries 36/36 passed without production mutations.
 - Fixed the Reports route’s heading contract and regression coverage after live Chrome QA detected the shared page heading was not being surfaced correctly in the promoted runtime; the route now relies on the single shared shell `h1` and keeps its visible section title as `h2`.
 - Fixed the Oracle Range-CORS verifier to use an explicit HTTP OPTIONS client; Windows PowerShell no longer misreports a healthy HTTP 200 preflight as an empty-status failure.
 - Added conservative `Currently Based In`, `Residing At`, `Most Recent Role`, `Latest Position` and related explicit resume labels with regression coverage; no unlabeled-prose inference was introduced.

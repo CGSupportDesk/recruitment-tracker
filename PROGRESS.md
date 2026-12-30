@@ -3844,3 +3844,9 @@ Last verified in this session:
 - `infra/verify-live-bundle.ps1` passed with the local/live release marker at `c840e3a`; lazy route hash differences are reported as build-environment warnings, while missing chunks and runtime source drift remain hard failures.
 - Hosted continuity passed with internal and Careers shells 200, retired legacy routes 410, protected Oracle search 401, Oracle readiness/careers 200, 27 roles and both approved CORS origins.
 - Authenticated Chrome UI QA passed 11 Admin routes, 3 mobile checks, 49 responsive checks, 2 role guards, 3 destructive-dialog checks and 1 storage-capacity check with zero console/page errors. The Reports route no longer has the duplicate `h1` failure.
+
+## 2026-12-30 — live Oracle authorization recheck after release evidence sync
+
+- Fresh read-only Oracle API contract verification passed 35/35 checks across health, readiness and Admin, HR Lead and HR Executive surfaces.
+- Role isolation passed 57/57 expected 200/403 assertions, and mutation-boundary verification passed 36/36 safe negative/validation cases, including duplicate username and self-delete safeguards.
+- No production records were created, updated or deleted during the recheck.

@@ -8,6 +8,7 @@
 - Infrastructure safety checks passed: Python compilation, backup cleanup, resume-volume migration/capacity guards, restore rehearsal safety and OCI backup-uploader safety.
 - Hosted continuity passed and the live alias serves the verified frontend release lineage; `infra/verify-live-bundle.ps1` confirms release-marker binding, lazy-chunk presence and no runtime source drift. Hosted Clients QA confirms the bounded-bootstrap rollups render correctly at 390×844.
 - The authenticated OCI Console was not open in the available browser session, so quota/home-region capacity remains unverified in this pass. No production data or cloud resource was changed.
+- Fresh post-release live QA: Oracle API contracts passed 35/35, role isolation passed 57/57 and mutation-boundary checks passed 36/36 with no production mutations.
 - Consolidated local release gate passed all 16 checks: frontend 241 tests, backend 334 tests, ESLint, TypeScript/Vite production build, brand consistency, tracked-secret scan, documentation/landmark checks, dependency audit and backup/restore safety regressions.
 - Latest backend regression: 331 tests passed with one existing `pytest-asyncio` deprecation warning.
 - ESLint, TypeScript/Vite production build, brand consistency and tracked-secret scans passed.
