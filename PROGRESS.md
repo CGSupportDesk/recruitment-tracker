@@ -13,6 +13,7 @@
 - Removed the Team Chat popup's hard 420px minimum height; its fixed height is now fully viewport-aware so compact laptop/mobile viewports cannot clip the panel above the bubble. Focused TeamChat/AppShell QA passes 29/29, lint and production build pass.
 - GitHub Actions completed successfully for `7ebd882`: backend, frontend and hosted-smoke workflows passed. The live marker now matches `7ebd882`, and live bundle verification passes.
 - Added a negative private-resume authorization regression: an HR Executive cannot preview an unassigned candidate's file, while assigned preview behavior remains covered. Full backend regression now passes 356 tests; only the existing pytest-asyncio deprecation warning remains.
+- Hosted smoke for `7fe5af0` had one transient careers-shell timeout after its retry budget, while Oracle/API checks passed. Three immediate direct careers requests returned HTTP 200, and the read-only hosted-continuity rerun passed; no application or hosting configuration was changed.
 
 ### Current repository recheck
 
