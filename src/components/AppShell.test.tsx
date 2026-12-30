@@ -133,6 +133,25 @@ describe('role-specific navigation', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Unable to load notifications. Try again shortly.');
   });
 
+  it('recovers from a notification failure with the in-panel Retry action', async () => {
+    vi.mocked(fetchNotifications)
+      .mockRejectedValueOnce(new Error('notification service unavailable'))
+      .mockResolvedValueOnce({ notifications: [{ id: 'notification-1', kind: 'task', title: 'Follow up due', detail: 'Call Candidate One', severity: 'normal', link: '/command-centre', due_at: null }], count: 1 });
+
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppShell profile={{ id: 'admin-1', username: 'admin', full_name: 'Admin', role: 'admin' }} />
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Notifications' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Unable to load notifications. Try again shortly.');
+    fireEvent.click(screen.getByRole('button', { name: 'Retry loading notifications' }));
+
+    expect(await screen.findByText('Follow up due')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
   it('associates notification and chat triggers with their overlays and closes notifications on Escape', () => {
     render(
       <MemoryRouter initialEntries={['/']}>

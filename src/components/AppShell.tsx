@@ -46,6 +46,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
   const [globalQuery, setGlobalQuery] = useState('');
   const [notifications, setNotifications] = useState<OracleNotification[]>([]);
   const [notificationError, setNotificationError] = useState<string | null>(null);
+  const [notificationRetry, setNotificationRetry] = useState(0);
   const [showNotifications, setShowNotifications] = useState(false);
   const [showChat, setShowChat] = useState(false);
   const [chatUnread, setChatUnread] = useState(0);
@@ -108,7 +109,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
     heartbeat();
     const heartbeatInterval = window.setInterval(heartbeat, 30_000);
     return () => { active = false; activityEvents.forEach((eventName) => window.removeEventListener(eventName, markUserActivity)); document.removeEventListener('visibilitychange', refreshOnVisibility); window.clearInterval(interval); window.clearInterval(chatInterval); window.clearInterval(heartbeatInterval); };
-  }, [profile]);
+  }, [profile, notificationRetry]);
 
   return (
     <div className="min-h-screen bg-canvas">
@@ -171,7 +172,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
                 </button>
                 {showNotifications && <div id="notifications-panel" role="dialog" aria-label="Notifications" className="absolute right-0 z-20 mt-2 w-80 rounded-2xl border border-slate-200 bg-white p-2 text-ink shadow-lift">
                   <div className="border-b border-slate-100 px-3 py-2 text-sm font-semibold">Notifications</div>
-                  {notificationError ? <div role="alert" className="px-3 py-4 text-sm text-brand-800">{notificationError}</div> : notifications.length ? notifications.map((notification) => <button key={notification.id} className="block w-full rounded-md px-3 py-2 text-left hover:bg-slate-50" onClick={() => { setShowNotifications(false); if (notification.kind === 'chat') setShowChat(true); else navigate(notification.link); }}><div className={`text-sm font-semibold ${notification.severity === 'urgent' ? 'text-brand-700' : 'text-ink'}`}>{notification.title}</div><div className="mt-1 text-xs text-slate-500">{notification.detail}</div></button>) : <div className="px-3 py-4 text-sm text-slate-500">No reminders right now.</div>}
+                  {notificationError ? <div role="alert" className="flex items-center justify-between gap-3 px-3 py-4 text-sm text-brand-800"><span>{notificationError}</span><button type="button" className="btn-secondary px-2 py-1 text-xs" aria-label="Retry loading notifications" onClick={() => { setNotificationError(null); setNotificationRetry((current) => current + 1); }}>Retry</button></div> : notifications.length ? notifications.map((notification) => <button key={notification.id} className="block w-full rounded-md px-3 py-2 text-left hover:bg-slate-50" onClick={() => { setShowNotifications(false); if (notification.kind === 'chat') setShowChat(true); else navigate(notification.link); }}><div className={`text-sm font-semibold ${notification.severity === 'urgent' ? 'text-brand-700' : 'text-ink'}`}>{notification.title}</div><div className="mt-1 text-xs text-slate-500">{notification.detail}</div></button>) : <div className="px-3 py-4 text-sm text-slate-500">No reminders right now.</div>}
                 </div>}
               </div>
               <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white/60 bg-gradient-to-br from-white to-brand-50 text-sm font-bold text-brand-700 shadow-lg" title={profile?.full_name || 'truhyre'}>

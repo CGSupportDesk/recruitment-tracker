@@ -619,7 +619,7 @@ export interface OracleNotification {
   kind: 'task' | 'interview' | 'chat';
   title: string;
   detail: string;
-  due_at: string;
+  due_at: string | null;
   severity: 'urgent' | 'normal';
   link: string;
 }
