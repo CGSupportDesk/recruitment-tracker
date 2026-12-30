@@ -4,6 +4,8 @@
 
 ### Latest repository recheck — 31 December 2026
 
+- Final read-only search sample: 50/50 ranked `engineer` requests and 50/50 default requests returned HTTP 200 at concurrency 4. Ranked p95 was 482.8 ms with a 290.7 ms median; default p95 was 295.9 ms. The isolated 602.6 ms maximum remains consistent with the documented cold-start variance, while the steady-state p95 target is met.
+- Focused TeamChat/AppShell/Candidates regression passed 36/36. Coverage confirms the fixed floating bubble, non-overlapping popup geometry, unread count, persistent incoming-message toast and direct open-chat action.
 - Existing-profile role intake coverage: RolesPage passes 9/9 focused tests, including database search, profile reuse and action delegation; the backend route regression passes for successful linking and existing-resume response semantics.
 - Latest release gate after the reduced-motion QA update passed all 19 checks in 214.5 seconds: 274 frontend tests across 35 files, 354 backend tests, lint, production build, API typing, bundle security, dependency scans and backup/restore/OCI safety checks. The hosted UI matrix also executes the reduced-motion preference and passes its normalized duration assertion. The only non-blocking output remains intentional ErrorBoundary test logging and the existing pytest-asyncio deprecation warning.
 - Fresh read-only hosted QA passes 35/35 Oracle API contract assertions and 57/57 role-isolation assertions. Oracle readiness is accepted only with the documented `resume_storage_capacity: unavailable` exception; database, migrations, Redis and private resume storage remain healthy.
