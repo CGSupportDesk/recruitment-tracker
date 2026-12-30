@@ -110,12 +110,15 @@ export function CandidatesPage({
   const [pageError, setPageError] = useState<string | null>(null);
   const [resumeBusy, setResumeBusy] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [actionMessage, setActionMessage] = useState<string | null>(null);
 
   const applyCandidateUpdate = useCallback(
     async (id: string, payload: CandidatePatch) => {
       setActionError(null);
+      setActionMessage(null);
       try {
         await updateCandidate(id, payload);
+        setActionMessage('Candidate update saved.');
       } catch (reason) {
         setActionError(
           reason instanceof Error ? reason.message : "Unable to update candidate.",
@@ -301,6 +304,11 @@ export function CandidatesPage({
           className="mx-4 mt-4 rounded-md bg-brand-50 px-3 py-2 text-sm text-brand-700"
         >
           {actionError}
+        </p>
+      )}
+      {actionMessage && (
+        <p role="status" className="mx-4 mt-4 rounded-md bg-accent-teal-soft px-3 py-2 text-sm text-accent-teal">
+          {actionMessage}
         </p>
       )}
       <div className="overflow-x-auto">

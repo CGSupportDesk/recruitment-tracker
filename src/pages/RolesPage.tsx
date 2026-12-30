@@ -37,13 +37,16 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
   const [matchesBusy, setMatchesBusy] = useState(false);
   const [matchesError, setMatchesError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [actionMessage, setActionMessage] = useState<string | null>(null);
   const [pendingDelete, setPendingDelete] = useState<{ kind: 'role' | 'candidate'; role?: Role; candidate?: CandidateSubmission } | null>(null);
   const [deleting, setDeleting] = useState(false);
 
   const applyRoleUpdate = useCallback(async (id: string, payload: RolePatch) => {
     setActionError(null);
+    setActionMessage(null);
     try {
       await actions.updateRole(id, payload);
+      setActionMessage('Role update saved.');
     } catch (reason) {
       setActionError(reason instanceof Error ? reason.message : 'Unable to update role.');
     }
@@ -51,8 +54,10 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
 
   const applyCandidateUpdate = useCallback(async (id: string, payload: CandidatePatch) => {
     setActionError(null);
+    setActionMessage(null);
     try {
       await actions.updateCandidate(id, payload);
+      setActionMessage('Candidate update saved.');
     } catch (reason) {
       setActionError(reason instanceof Error ? reason.message : 'Unable to update candidate.');
     }
@@ -123,6 +128,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
   return (
     <div className="grid gap-6 2xl:grid-cols-[1fr_440px]">
       {actionError && <div role="alert" className="2xl:col-span-2 rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-800">{actionError}</div>}
+      {actionMessage && <div role="status" className="2xl:col-span-2 rounded-2xl border border-accent-teal/20 bg-accent-teal-soft px-4 py-3 text-sm text-accent-teal">{actionMessage}</div>}
       <section className="glass-panel overflow-hidden">
         <div className="flex flex-col gap-4 border-b border-slate-100 p-5 md:flex-row md:items-center md:justify-between">
           <div>

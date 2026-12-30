@@ -72,6 +72,7 @@ describe('CandidatesPage search query', () => {
       expect(updateCandidate).toHaveBeenCalledWith('application-1', { interview_date: '2026-10-15' });
       expect(updateCandidate).toHaveBeenCalledWith('application-1', { interview_comments: 'Strong interview.' });
     });
+    expect(await screen.findByRole('status')).toHaveTextContent('Candidate update saved.');
   });
 
   it('sends the availability-based auto-assignment choice from the HR Lead queue', async () => {

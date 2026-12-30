@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added positive save feedback to inline Candidate and Role workspace edits, so assignment, status, interview date, comments and role updates visibly confirm when they succeed while existing error handling remains intact.
 - Completed the dashboard chart status audit: Candidates by Status now includes every pipeline state (New through On Hold), keeps visible numeric summaries for each status and omits zero-value pie labels to avoid clutter while retaining complete counts below.
 - Widened the shared internal workspace and the Careers, Login and Briefcase canvases so desktop pages use available horizontal space with tighter shell margins while preserving mobile breakpoints.
 - Added regression coverage for the role intake resume dropzone and unsupported-file validation; the frontend suite now passes 243 tests.
