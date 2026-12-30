@@ -16,7 +16,13 @@ export function TeamChat({ profile }: { profile: AuthProfile }) {
     finally { setLoading(false); }
   }, []);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    void load();
+    const refreshOnVisibility = () => { if (document.visibilityState === 'visible') void load(); };
+    const interval = window.setInterval(() => { if (document.visibilityState === 'visible') void load(); }, 15_000);
+    document.addEventListener('visibilitychange', refreshOnVisibility);
+    return () => { document.removeEventListener('visibilitychange', refreshOnVisibility); window.clearInterval(interval); };
+  }, [load]);
 
   async function submit(event: FormEvent) {
     event.preventDefault();

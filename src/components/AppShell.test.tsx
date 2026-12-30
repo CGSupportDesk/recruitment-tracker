@@ -4,7 +4,7 @@ import { MemoryRouter, useLocation } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppShell } from './AppShell';
 import { navigationForRole } from './navigation';
-import { fetchChat, fetchNotifications, sendPresenceHeartbeat } from '../lib/apiClient';
+import { fetchNotifications, sendPresenceHeartbeat } from '../lib/apiClient';
 
 vi.mock('../lib/apiClient', async () => {
   const actual = await vi.importActual<typeof import('../lib/apiClient')>('../lib/apiClient');
@@ -191,17 +191,13 @@ describe('role-specific navigation', () => {
     );
     await act(async () => { await Promise.resolve(); });
     const initialNotifications = vi.mocked(fetchNotifications).mock.calls.length;
-    const initialChat = vi.mocked(fetchChat).mock.calls.length;
-
     Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
     act(() => { vi.advanceTimersByTime(60_000); });
     expect(fetchNotifications).toHaveBeenCalledTimes(initialNotifications);
-    expect(fetchChat).toHaveBeenCalledTimes(initialChat);
 
     Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
     act(() => { document.dispatchEvent(new Event('visibilitychange')); });
     expect(fetchNotifications).toHaveBeenCalledTimes(initialNotifications + 1);
-    expect(fetchChat).toHaveBeenCalledTimes(initialChat + 1);
     expect(sendPresenceHeartbeat).toHaveBeenCalled();
   });
 });

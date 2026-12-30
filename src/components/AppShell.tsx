@@ -17,7 +17,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { fetchChat, fetchNotifications, sendPresenceHeartbeat, type AuthProfile, type OracleNotification } from '../lib/apiClient';
+import { fetchNotifications, sendPresenceHeartbeat, type AuthProfile, type OracleNotification } from '../lib/apiClient';
 import { navigationForRole } from './navigation';
 import { TeamChat } from './TeamChat';
 
@@ -91,21 +91,17 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
       .then((result) => { if (active) { setNotifications(result.notifications); setNotificationError(null); } })
       .catch(() => { if (active) { setNotifications([]); setNotificationError('Unable to load notifications. Try again shortly.'); } });
     load();
-    const loadChat = () => void fetchChat().catch(() => undefined);
-    loadChat();
     const loadVisibleNotifications = () => { if (document.visibilityState === 'visible') load(); };
-    const loadVisibleChat = () => { if (document.visibilityState === 'visible') loadChat(); };
-    const refreshOnVisibility = () => { if (document.visibilityState === 'visible') { load(); loadChat(); } };
+    const refreshOnVisibility = () => { if (document.visibilityState === 'visible') load(); };
     document.addEventListener('visibilitychange', refreshOnVisibility);
     const interval = window.setInterval(loadVisibleNotifications, 60_000);
-    const chatInterval = window.setInterval(loadVisibleChat, 15_000);
     const heartbeat = () => {
       const isActive = document.visibilityState === 'visible' && Date.now() - lastUserActivityAt < 90_000;
       void sendPresenceHeartbeat(isActive).catch(() => undefined);
     };
     heartbeat();
     const heartbeatInterval = window.setInterval(heartbeat, 30_000);
-    return () => { active = false; activityEvents.forEach((eventName) => window.removeEventListener(eventName, markUserActivity)); document.removeEventListener('visibilitychange', refreshOnVisibility); window.clearInterval(interval); window.clearInterval(chatInterval); window.clearInterval(heartbeatInterval); };
+    return () => { active = false; activityEvents.forEach((eventName) => window.removeEventListener(eventName, markUserActivity)); document.removeEventListener('visibilitychange', refreshOnVisibility); window.clearInterval(interval); window.clearInterval(heartbeatInterval); };
   }, [profile, notificationRetry]);
 
   return (

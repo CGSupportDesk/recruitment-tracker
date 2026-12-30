@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { TeamChat } from './TeamChat';
@@ -37,6 +37,7 @@ const messages = [
 describe('TeamChat', () => {
   afterEach(() => {
     cleanup();
+    vi.useRealTimers();
     vi.clearAllMocks();
   });
 
@@ -63,6 +64,22 @@ describe('TeamChat', () => {
 
     expect(await screen.findByRole('complementary', { name: 'Team chat' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Close team chat' })).not.toBeInTheDocument();
+  });
+
+  it('refreshes visible messages on its own polling interval', async () => {
+    vi.useFakeTimers();
+    mocks.fetchChat
+      .mockResolvedValueOnce({ messages: [], unread_count: 0 })
+      .mockResolvedValueOnce({ messages: [{ ...messages[0], body: 'New message from the team' }], unread_count: 0 });
+    mocks.markChatRead.mockResolvedValue({ ok: true });
+
+    render(<TeamChat profile={profile} />);
+    await act(async () => { await Promise.resolve(); });
+    act(() => { vi.advanceTimersByTime(15_000); });
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+
+    expect(mocks.fetchChat).toHaveBeenCalledTimes(2);
+    expect(screen.getByText('New message from the team')).toBeInTheDocument();
   });
 
   it('sends a trimmed message and refreshes the conversation', async () => {
