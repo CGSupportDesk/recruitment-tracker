@@ -977,6 +977,7 @@ async def approve_attendance_batch(payload: AttendanceApprovalBatch, claims: dic
         if key in seen:
             raise HTTPException(status_code=400, detail='Attendance approval records must be unique.')
         seen.add(key)
+    for item in payload.records:
         member = await db.scalar(select(StaffUser).where(StaffUser.id == item.user_id, StaffUser.role.in_(['hr_lead', 'hr_executive'])))
         if member is None:
             raise HTTPException(status_code=404, detail='Attendance team member not found.')

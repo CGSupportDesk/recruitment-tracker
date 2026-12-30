@@ -1700,6 +1700,55 @@ def test_hr_lead_cannot_approve_hr_lead_attendance():
     assert error.value.detail == 'HR Leads can only approve HR Executive attendance.'
 
 
+def test_hr_executive_cannot_use_attendance_approval_batch():
+    from datetime import date
+    from backend.app.main import approve_attendance_batch
+    from backend.app.schemas import AttendanceApprovalBatch
+
+    class NoDatabaseWork:
+        async def scalar(self, _statement):
+            raise AssertionError('HR Executive approval must be rejected before database work')
+
+    with pytest.raises(HTTPException) as error:
+        asyncio.run(approve_attendance_batch(
+            AttendanceApprovalBatch(records=[{
+                'user_id': UUID('00000000-0000-0000-0000-000000000010'),
+                'attendance_date': date(2027, 1, 2),
+                'approval_status': 'approved',
+            }]),
+            claims={'id': '00000000-0000-0000-0000-000000000011', 'role': 'hr_executive'},
+            db=NoDatabaseWork(),
+        ))
+
+    assert error.value.status_code == 403
+    assert error.value.detail == 'HR Lead access required.'
+
+
+def test_attendance_approval_batch_rejects_duplicate_records_before_database_work():
+    from datetime import date
+    from backend.app.main import approve_attendance_batch
+    from backend.app.schemas import AttendanceApprovalBatch
+
+    duplicate_id = UUID('00000000-0000-0000-0000-000000000012')
+
+    class NoDatabaseWork:
+        async def scalar(self, _statement):
+            raise AssertionError('duplicate approval batch must be rejected before querying')
+
+    with pytest.raises(HTTPException) as error:
+        asyncio.run(approve_attendance_batch(
+            AttendanceApprovalBatch(records=[
+                {'user_id': duplicate_id, 'attendance_date': date(2027, 1, 2), 'approval_status': 'approved'},
+                {'user_id': duplicate_id, 'attendance_date': date(2027, 1, 2), 'approval_status': 'rejected'},
+            ]),
+            claims={'id': '00000000-0000-0000-0000-000000000013', 'role': 'hr_lead'},
+            db=NoDatabaseWork(),
+        ))
+
+    assert error.value.status_code == 400
+    assert error.value.detail == 'Attendance approval records must be unique.'
+
+
 def test_task_creation_rejects_unknown_candidate_before_database_insert():
     from backend.app.models import Candidate
 
