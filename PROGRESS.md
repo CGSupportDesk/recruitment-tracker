@@ -2,6 +2,7 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+- Ran `infra/verify-live-bundle.ps1` after the latest promotion: live shell release marker is `e9e5b96`, exact content hash parity passes despite Vercel’s different hashed asset filenames, and the verifier confirms later `8e1ab4c` documentation changes did not introduce runtime drift.
 - Added a dashboard empty-state regression so all four charts explicitly say when no data exists instead of rendering a blank panel; numeric summaries remain asserted for zero-valued metrics. Dashboard QA passes 2/2, the full frontend suite passes 268 tests across 35 files, and lint/build pass.
 - Re-ran the hosted read-only QA matrix against the current production alias after the connected deployment recovered: Chrome passed 11 internal routes, 3 mobile routes, 49 responsive checks, 2 role guards, 3 destructive-dialog checks and 1 storage-capacity check; Careers loaded and both console/page error counts were zero. The Oracle contract verifier passed 35/35 checks across health, readiness and all three roles. No production data was mutated.
 - Added a global `min-width: 0` constraint to workspace grids and their children so long labels, controls and nested sections cannot force a page wider than the column available beside Team Chat. Focused shell/candidate/roles/reports QA passed 33/33, lint and production build passed; commit `007a5cd` is pushed to `main`.

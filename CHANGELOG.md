@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Verified local/live bundle parity after the latest promotion: `infra/verify-live-bundle.ps1` passed, the live runtime is bound to `e9e5b96`, and the subsequent `8e1ab4c` documentation-only commit caused no frontend runtime drift.
 - Added dashboard regression coverage for explicit empty states across monthly activity, candidate status, role status and aging charts; zero-valued KPI and summary metrics remain visible. Dashboard QA passes 2/2 and the full frontend suite now passes 268 tests across 35 files.
 - Re-ran current hosted QA: Chrome passed 11 internal routes, 3 mobile routes, 49 responsive checks, role guards, destructive-dialog checks, storage-capacity state and Careers loading with zero console/page errors; the Oracle API verifier passed 35/35 read-only contract checks across all three roles.
 - Added a shared `min-width: 0` rule for workspace grids and child sections so long labels and controls wrap within the available page column instead of pushing content underneath Team Chat. Focused layout QA passed 33/33, lint and production build passed; commit `007a5cd` is pushed.
