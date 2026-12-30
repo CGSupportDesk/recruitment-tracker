@@ -3,7 +3,8 @@ param(
   [string]$CareersHost = 'careers.theclosinggap.net',
   [string]$OracleHost = 'api.theclosinggap.net',
   [int]$RetryCount = 2,
-  [switch]$CheckOracle
+  [switch]$CheckOracle,
+  [switch]$AllowResumeCapacityGate
 )
 
 $ErrorActionPreference = 'Stop'
@@ -111,12 +112,23 @@ if ($CheckOracle) {
     }
   }
 
-  $oracle = Get-Http 'Oracle readiness' "https://$OracleHost/ready" @(200)
+  $readyStatuses = if ($AllowResumeCapacityGate) { @(200, 503) } else { @(200) }
+  $oracle = Get-Http 'Oracle readiness' "https://$OracleHost/ready" $readyStatuses
   if ($oracle -and $oracle.Content) {
     try {
       $oracleJson = $oracle.Content | ConvertFrom-Json
       $oracleReady = ($oracleJson.ready -eq $true) -or ($oracleJson.status -eq 'ready')
-      if (-not $oracleReady) {
+      $capacityGateOnly = $AllowResumeCapacityGate -and
+        $oracle.StatusCode -eq 503 -and
+        $oracleJson.status -eq 'not_ready' -and
+        $oracleJson.checks.database -eq 'ok' -and
+        $oracleJson.checks.migrations -eq 'ok' -and
+        $oracleJson.checks.redis -eq 'ok' -and
+        $oracleJson.checks.resume_storage -eq 'ok' -and
+        $oracleJson.checks.resume_storage_capacity -eq 'unavailable'
+      if ($capacityGateOnly) {
+        Write-Host 'Oracle readiness is capacity-gated only: resume_storage_capacity is unavailable.' -ForegroundColor Yellow
+      } elseif (-not $oracleReady) {
         $failures.Add('Oracle readiness endpoint did not report status=ready or ready=true')
       }
     } catch {

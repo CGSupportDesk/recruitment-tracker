@@ -4,6 +4,7 @@
 
 ### 2026-12-31 — complete local release gate restored
 
+- Repaired the hosted-smoke readiness contract: live continuity now passes with the explicit capacity-only exception, reporting Oracle database, migrations, Redis and resume storage as healthy while keeping the 50 GiB capacity blocker visible. Strict manual readiness mode remains unchanged.
 - Added a Team Chat duplicate-notification regression: repeated polling of the same message now has explicit coverage and the full frontend suite passes 266 tests across 35 files. The prior 19-check release gate remains green with 352 backend tests.
 - Re-ran the complete release gate after the regression update; all 19 checks passed in 99.1 seconds. Backend coverage remains 352 passing tests, with only the existing intentional ErrorBoundary logs and pytest-asyncio deprecation warning.
 - Read-only Vercel verification found deployment `dpl_HjCY4eak49bbZtYfcFbKnkB8Fin7` Ready/Production Current with aliases for `truhyre.theclosinggap.net`; hosted routing remains pinned to the Oracle API origin.

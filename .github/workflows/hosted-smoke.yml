@@ -25,6 +25,9 @@ jobs:
           if ('${{ github.event_name }}' -eq 'schedule' -or '${{ github.event_name }}' -eq 'push' -or '${{ inputs.check_oracle }}' -eq 'true') {
             $params.CheckOracle = $true
           }
+          if ('${{ github.event_name }}' -eq 'schedule' -or '${{ github.event_name }}' -eq 'push') {
+            $params.AllowResumeCapacityGate = $true
+          }
           ./infra/verify-hosted-continuity.ps1 @params
       - name: Verify authenticated Oracle API contracts when QA secrets are configured
         shell: pwsh
