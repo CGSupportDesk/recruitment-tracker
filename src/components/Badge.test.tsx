@@ -7,7 +7,18 @@ describe('status badges', () => {
   it('renders the supplied status label with its semantic styling', () => {
     render(<Badge label="Interview Scheduled" />);
 
-    expect(screen.getByText('Interview Scheduled')).toHaveClass('bg-brand-50', 'text-brand-700');
+    expect(screen.getByText('Interview Scheduled')).toHaveClass('bg-accent-violet-soft', 'text-accent-violet');
+  });
+
+  it.each([
+    ['Open', 'bg-accent-sky-soft', 'text-accent-sky'],
+    ['Pending', 'bg-accent-amber-soft', 'text-accent-amber'],
+    ['Selected', 'bg-accent-teal-soft', 'text-accent-teal'],
+    ['Rejected', 'bg-accent-rose-soft', 'text-accent-rose'],
+  ] as const)('uses a consistent semantic accent for %s', (label, background, foreground) => {
+    render(<Badge label={label} />);
+
+    expect(screen.getByText(label)).toHaveClass(background, foreground);
   });
 
   it.each([
