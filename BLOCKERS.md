@@ -1,5 +1,11 @@
 # truhyre Blockers
 
+## Latest source/live read-only recheck
+
+- Local `main` is at `27a9179`. The current delta since the live frontend marker is limited to cutover-preflight hardening, regression tests and release documentation; no frontend runtime, API runtime or production data was changed by those commits.
+- `https://truhyre.theclosinggap.net` returned HTTP 200 and serves frontend release marker `a9e9c46bd7d31e2d99f6a97724a0480b6f98ad11` (short `a9e9c46`). This is the authoritative current live marker; older release references below are retained as historical evidence.
+- The latest local release gate passed all 16 checks: 241 frontend tests, 337 backend tests, build/lint, dependency and tracked-secret checks, and backup/restore safety checks. This does not resolve the active infrastructure and formal-validation blockers listed below.
+
 ## Current source/live parity recheck — 30 Dec 2026
 
 - The current local source is `49e1152`; its full 16-check release gate passes, including the Admin storage-capacity correction and backend failure-path coverage.
