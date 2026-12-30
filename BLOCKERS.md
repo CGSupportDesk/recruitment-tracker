@@ -396,3 +396,7 @@ The Oracle Always Free runtime does not currently include Tesseract or Python OC
 - Hosted continuity preflight with Oracle enabled passed: internal/careers shells 200, retired legacy routes 410, protected search 401, Oracle readiness/careers 200, 27 roles and both CORS origins.
 - GitHub Actions run 600 for commit `7ba8995` completed successfully. No paid upgrade or billing change was made.
 
+# Current deployment note
+
+- Source commit `638780c` fixes the live Settings browser warning about password forms lacking username fields. Focused QA, lint and build pass. One controlled Vercel promotion attempt was rejected with `api-deployments-free-per-day` (more than 100 free deployments); the last verified live runtime remains `dpl_4F13AK4nG1fQQ9tdEYguuw7ywziD`. No paid upgrade or retry loop was used.
+
