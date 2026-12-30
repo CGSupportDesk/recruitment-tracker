@@ -82,6 +82,31 @@ describe('TeamChat', () => {
     expect(screen.getByText('New message from the team')).toBeInTheDocument();
   });
 
+  it('pauses hidden-tab polling and refreshes immediately when the tab becomes visible', async () => {
+    vi.useFakeTimers();
+    mocks.fetchChat
+      .mockResolvedValueOnce({ messages: [], unread_count: 0 })
+      .mockResolvedValueOnce({ messages: [{ ...messages[0], body: 'Returned while visible' }], unread_count: 0 });
+    mocks.markChatRead.mockResolvedValue({ ok: true });
+
+    render(<TeamChat profile={profile} />);
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    const initialCalls = mocks.fetchChat.mock.calls.length;
+
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
+    act(() => { document.dispatchEvent(new Event('visibilitychange')); });
+    act(() => { vi.advanceTimersByTime(15_000); });
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    expect(mocks.fetchChat).toHaveBeenCalledTimes(initialCalls);
+
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+    act(() => { document.dispatchEvent(new Event('visibilitychange')); });
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+
+    expect(mocks.fetchChat).toHaveBeenCalledTimes(initialCalls + 1);
+    expect(screen.getByText('Returned while visible')).toBeInTheDocument();
+  });
+
   it('keeps the conversation at the latest message when the user is already at the bottom', async () => {
     mocks.fetchChat
       .mockResolvedValueOnce({ messages, unread_count: 0 })
