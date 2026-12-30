@@ -2,6 +2,7 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+- Added `infra/benchmark-bulk-upload.py`, a staging-only synthetic multipart load harness for bulk resume intake. It requires explicit staging acknowledgement, rejects live Oracle/Vercel domains, uses environment-only credentials and reports request/file throughput plus latency percentiles. Python compilation and the live-host refusal passed; no candidate data was created.
 - Verified the legacy continuity-presence heartbeat already uses the intended 0–60 second elapsed-time clamp, and added a release-gate invariant so a future regression cannot turn the compatibility path into a zero-minute tracker. Full release gate passes 18 checks with 269 frontend tests and 348 backend tests; no runtime source change was needed for this item.
 - Added Admin presence UI coverage proving an automatically idle user displays Away while the Admin override remains Available. Presence component QA passes 5/5; the complete frontend suite now passes 270 tests across 35 files, with lint and production build passing.
 - Ran `infra/verify-live-bundle.ps1` after the latest promotion: live shell release marker is `e9e5b96`, exact content hash parity passes despite Vercel’s different hashed asset filenames, and the verifier confirms later `8e1ab4c` documentation changes did not introduce runtime drift.
