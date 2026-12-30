@@ -3735,3 +3735,9 @@ Last verified in this session:
 - The bounded read-only benchmark returned 20/20 HTTP 200 for both ranked `engineer` and default Resume Database searches at concurrency 4.
 - Ranked search measured median 386.2 ms and p95 1,503.6 ms; default search measured median 336.2 ms and p95 410.3 ms. Search correctness is stable, default latency meets the 500 ms p95 target, and ranked cold/concurrent variance remains tracked under B-010.
 - No candidate data was created, updated or deleted.
+## 2026-12-30 — live private resume range-delivery check
+
+- Admin-authenticated access to a stored PDF returned HTTP 206 with `application/pdf`, `Content-Range: bytes 0-1023/137547`, `Accept-Ranges: bytes` and exactly 1,024 bytes.
+- The identical unauthenticated request returned HTTP 401, confirming private resume access remains protected while PDF.js-compatible partial delivery works.
+- No resume or candidate data was changed.
+
