@@ -122,6 +122,26 @@ async page => {
     }
   }
 
+  async function auditReducedMotion() {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const audit = await page.evaluate(() => {
+      const probe = document.createElement("div");
+      probe.style.cssText = "transition: all 1s ease; animation: pulse 1s linear; position: absolute; left: -9999px;";
+      document.body.appendChild(probe);
+      const style = getComputedStyle(probe);
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const toMilliseconds = value => value.endsWith("ms") ? Number.parseFloat(value) : Number.parseFloat(value) * 1000;
+      const transitionDuration = toMilliseconds(style.transitionDuration);
+      const animationDuration = toMilliseconds(style.animationDuration);
+      probe.remove();
+      return { reduced, transitionDuration, animationDuration };
+    });
+    if (!audit.reduced) errors.push("accessibility: reduced-motion media preference was not applied");
+    if (audit.transitionDuration > 0.01) errors.push(`accessibility: reduced-motion transition duration was ${audit.transitionDuration}ms`);
+    if (audit.animationDuration > 0.01) errors.push(`accessibility: reduced-motion animation duration was ${audit.animationDuration}ms`);
+    await page.emulateMedia({ reducedMotion: null });
+  }
+
   async function auditFloatingTeamChat(label) {
     const bubble = page.getByRole("button", { name: /Open team chat/ });
     try {
@@ -266,6 +286,7 @@ async page => {
 
   await login("admin");
   await auditKeyboardEntry();
+  await auditReducedMotion();
   await auditFloatingTeamChat("admin desktop");
   // Include the authenticated landing page explicitly. The remaining routes
   // are the secondary navigation surfaces; together this is the complete
