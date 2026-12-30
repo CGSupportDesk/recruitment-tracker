@@ -23,7 +23,7 @@
 
 ## Current hosted recheck — 30 Dec 2026
 
-- Hosted continuity remains healthy: internal shell 200, Careers shell 200, Oracle health/readiness boundaries healthy, protected candidate search 401, and retired Vercel API boundaries 410. The latest read-only Oracle verification passed 35/35 API contract checks and the full role-isolation matrix after runtime `dbe55d9` promotion, with no production mutations.
+- Hosted continuity remains healthy: internal shell 200, Careers shell 200, Oracle health/readiness boundaries healthy, protected candidate search 401, and retired Vercel API boundaries 410. The latest read-only Oracle verification passed 35/35 API contract checks and the full role-isolation matrix after runtime `dbe55d9` promotion, with no production mutations. The authenticated Chrome UI matrix also passed 11 internal routes, 3 mobile routes, 49 responsive checks, 2 role guards, 3 destructive-dialog checks and zero console/page errors.
 - The current production alias is healthy and serves runtime release `63b9f3e`; `infra/verify-live-bundle.ps1` confirms the release marker and content hash for that deployed release. The Admin storage-capacity correction is live and verified in the lazy Settings chunk.
 - The free-plan deployment quota recovered without a paid upgrade. The controlled production deployment reached Ready and was aliased to `truhyre.theclosinggap.net`.
 - The live Chrome, Firefox and WebKit verifiers pass the five affected table-caption checks, all 11 authenticated routes, 3 mobile routes, 49 responsive checks, role guards and destructive-dialog checks with zero console/page errors.

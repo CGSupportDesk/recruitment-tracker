@@ -2,6 +2,7 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+- Re-ran the authenticated Chrome live UI matrix on runtime `dbe55d9`: 11 internal routes, 3 mobile routes, 49 responsive checks, 2 role guards, 3 destructive-dialog checks, storage-capacity state, and Careers loading all passed with zero console/page errors.
 - Re-ran the live Oracle API contract and role-isolation checks after the Team Chat runtime promotion: 35/35 contract checks passed and all expected Admin/HR Lead/HR Executive authorization outcomes passed, including Admin-only users/audit/retention/presence and HR Lead/Executive denials. No production mutations were performed.
 - Hardened Team Chat against out-of-order refresh responses: only the newest request can update the always-open conversation. Focused Team Chat QA passed 11/11 and the full 16-check release gate passed with 265 frontend and 341 backend tests.
 - Added explicit Team Chat hidden-tab/foreground regression coverage: hidden tabs pause polling and the always-open chat refreshes immediately when visible again. The focused suite passed 10/10 and the full 16-check release gate passed with 264 frontend and 341 backend tests.
