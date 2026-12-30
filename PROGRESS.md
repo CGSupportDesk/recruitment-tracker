@@ -4,6 +4,7 @@
 
 ### Current repository recheck
 
+- Hardened the live UI verifier in `08ef3b3` to wait for the desktop side-rail class before measuring Team Chat geometry; JavaScript syntax and diff checks pass. The assertion remains strict and fails if the rail never settles.
 - Added a regression proving the desktop Team Chat rail is present in the same render as the dialog open action; focused TeamChat/AppShell QA now passes 28/28.
 - Source commit `b778f9e` synchronizes the Team Chat shell rail state with the dialog open action, eliminating the live verifier's desktop-layout timing race. Focused QA remains 27/27 and the complete 19-check release gate passed before this source-only correction; Vercel again rejected the controlled promotion with `api-deployments-free-per-day`, so this fix is not yet live.
 - Complete release gate rerun after the bubble-layering fix passed all 19 checks in 181.0 seconds: 274 frontend tests across 35 files, 354 backend tests, lint, production build, API typing, bundle guard, tracked-secret/dependency checks and backup/restore/OCI safety. Only the intentional ErrorBoundary test logging and existing pytest-asyncio deprecation warning remain non-blocking.
