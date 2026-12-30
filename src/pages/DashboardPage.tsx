@@ -165,7 +165,7 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-semibold">Monthly Recruitment Activity</h2>
           </div>
-          <div className="h-72">
+          <div className="h-72" role="img" aria-label="Monthly recruitment activity chart">
             {monthly.length ? <ResponsiveContainer width="100%" height="100%">
               <LineChart data={monthly} margin={{ top: 18, right: 16, left: 4, bottom: 4 }}>
                 <CartesianGrid stroke={truhyrePalette.grid} vertical={false} />
@@ -190,7 +190,7 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
 
         <div className="glass-panel min-w-0 p-5">
           <h2 className="mb-4 font-semibold">Candidates by Status</h2>
-          <div className="h-72">
+          <div className="h-72" role="img" aria-label="Candidates by status chart">
             {candidatesByStatus.some((entry) => entry.value > 0) ? <ResponsiveContainer width="100%" height="100%">
               <PieChart margin={{ top: 8, right: 8, bottom: 8, left: 8 }}>
                 <Pie data={candidatesByStatus} dataKey="value" nameKey="name" innerRadius="42%" outerRadius="62%" paddingAngle={3} label={false} labelLine={false}>
@@ -210,7 +210,7 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
       <section className="grid gap-6 xl:grid-cols-2">
         <div className="glass-panel min-w-0 p-5">
           <h2 className="mb-4 font-semibold">Roles by Status</h2>
-          <div className="h-64">
+          <div className="h-64" role="img" aria-label="Roles by status chart">
             {rolesByStatus.some((entry) => entry.value > 0) ? <ResponsiveContainer width="100%" height="100%">
               <BarChart data={rolesByStatus}>
                 <CartesianGrid stroke={truhyrePalette.grid} vertical={false} />
@@ -228,7 +228,7 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
         </div>
         <div className="glass-panel min-w-0 p-5">
           <h2 className="mb-4 font-semibold">Role Aging Distribution</h2>
-          <div className="h-64">
+          <div className="h-64" role="img" aria-label="Role aging distribution chart">
             {agingDistribution.some((entry) => entry.value > 0) ? <ResponsiveContainer width="100%" height="100%">
               <BarChart data={agingDistribution}>
                 <CartesianGrid stroke={truhyrePalette.grid} vertical={false} />

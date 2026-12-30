@@ -53,6 +53,10 @@ describe('DashboardPage charts', () => {
     expect(screen.getByText('Candidates by Status')).toBeInTheDocument();
     expect(screen.getByText('Roles by Status')).toBeInTheDocument();
     expect(screen.getByText('Role Aging Distribution')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Monthly recruitment activity chart' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Candidates by status chart' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Roles by status chart' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Role aging distribution chart' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Candidates by Status' }).parentElement).toHaveClass('min-w-0');
     expect(screen.getByRole('heading', { name: 'Roles by Status' }).parentElement).toHaveClass('min-w-0');
     expect(screen.getByRole('heading', { name: 'Role Aging Distribution' }).parentElement).toHaveClass('min-w-0');
