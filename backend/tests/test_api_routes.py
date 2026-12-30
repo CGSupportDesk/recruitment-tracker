@@ -60,6 +60,45 @@ def test_candidate_search_cache_invalidation_drops_stale_pages_without_touching_
     assert main._candidate_search_locks[cache_key] is lock
 
 
+def test_candidate_search_reuses_a_scoped_page_within_the_cache_window():
+    from backend.app.main import search_candidates
+
+    invalidate_candidate_search_cache()
+    candidate = Candidate(
+        id=UUID('00000000-0000-0000-0000-000000000091'),
+        full_name='Cached Search Profile',
+        location='Kochi',
+        job_titles='Recruiter',
+        extraction_status='complete',
+        extraction_review_required=False,
+        resume_fingerprint='b' * 64,
+        created_at=datetime.now(timezone.utc),
+    )
+    candidate.resumes = []
+
+    class RowResult:
+        def all(self):
+            return [(candidate,)]
+
+    class ScopedSession:
+        def __init__(self):
+            self.execute_calls = 0
+
+        async def execute(self, statement):
+            self.execute_calls += 1
+            return RowResult()
+
+    session = ScopedSession()
+    claims = {'id': '00000000-0000-0000-0000-000000000092', 'role': 'admin'}
+    first = asyncio.run(search_candidates(query=None, skill=None, min_experience=None, page=1, page_size=10, claims=claims, db=session))
+    second = asyncio.run(search_candidates(query=None, skill=None, min_experience=None, page=1, page_size=10, claims=claims, db=session))
+
+    assert first.items[0].full_name == 'Cached Search Profile'
+    assert second.items[0].full_name == 'Cached Search Profile'
+    assert session.execute_calls == 1
+    invalidate_candidate_search_cache()
+
+
 def test_api_route_surface_requires_authentication_or_explicit_public_boundary():
     public_paths = {'/api/health', '/api/auth/login', '/api/careers', '/api/careers/upload', '/api/careers/upload-multipart'}
     internal_routes = []

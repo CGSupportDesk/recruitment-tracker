@@ -123,7 +123,11 @@ async def request_timing(request: Request, call_next):
 bearer = HTTPBearer(auto_error=False)
 _candidate_search_cache = candidate_search_cache
 _candidate_search_locks = candidate_search_locks
-_candidate_search_cache_ttl_seconds = 3.0
+# Search pages are private and keyed by role/user scope. Candidate, resume and
+# application mutations invalidate this cache after commit; a modest ten-second
+# window keeps repeated dashboard/search loads fast without allowing a write to
+# remain visible after the mutation path has completed.
+_candidate_search_cache_ttl_seconds = 10.0
 
 
 def current_claims(credentials: HTTPAuthorizationCredentials | None = Depends(bearer)) -> dict:
