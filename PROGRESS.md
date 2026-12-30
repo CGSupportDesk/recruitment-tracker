@@ -3722,3 +3722,8 @@ Last verified in this session:
 - Firefox passed the hosted UI matrix with 11 Admin routes, 3 mobile checks, 49 responsive checks, 2 role checks, Careers loading, zero console errors and zero page errors. Two applicable destructive-dialog checks passed in that browser run.
 - WebKit passed the same matrix with 11 Admin routes, 3 mobile checks, 49 responsive checks, 2 role checks, 3 destructive-dialog checks, Careers loading, zero console errors and zero page errors.
 - Together with the current Chrome run, the three-browser evidence confirms the responsive, route-loading, role-guard and error-boundary behavior across the maintained browser matrix.
+## 2026-12-30 — live Admin user-registry audit
+
+- Admin-authenticated read-only verification found 4 active users with the expected role distribution: 1 Admin, 2 HR Leads and 1 HR Executive.
+- All 4 normalized usernames are unique and all accounts have a full name. No user records or credentials were changed.
+
