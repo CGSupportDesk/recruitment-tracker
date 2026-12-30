@@ -4,6 +4,8 @@
 
 The GitHub source of truth is `CGSupportDesk/recruitment-tracker`. The authoritative Vercel project is `cgs-upport-desk-s-projects/recruitment-tracker`, connected to `CGSupportDesk/recruitment-tracker` on `main`. Its current production URL is `https://truhyre.theclosinggap.net`; the alias is Ready and healthy. `infra/verify-live-bundle.ps1` binds the hosted HTML to the current Git commit through the `truhyre-release` marker and reports exact JavaScript hash parity when the build environments produce identical bytes. A separate `cgadmin24s-projects` browser session showed an unrelated project and was not modified.
 
+The latest verified source release is commit `3625652` (cross-browser route-loading hardening). Production verification against the custom domain passed in Chrome, Firefox and WebKit with 11 internal routes, 3 mobile routes, 49 responsive checks, 2 role guards, Careers loading, and zero console/page errors. The live bundle marker matched `3625652`; Vercel may rename hashed assets between build environments, so the release marker and content hash are the authoritative checks.
+
 ## Environments
 
 - Local: Vite frontend and Vercel-compatible API routes; Oracle backend may run through Docker Compose.
