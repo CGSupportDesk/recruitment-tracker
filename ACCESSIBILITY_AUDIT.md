@@ -19,7 +19,7 @@ The live Lighthouse baseline identified and the source fixed a missing login `<m
 
 ## Live table-caption recheck — 2026-12-30
 
-- Source commit `0ef1aa8` adds accessible captions to the affected tables. The verified production release `20c8401` is now live on `truhyre.theclosinggap.net`.
+- Source commit `0ef1aa8` adds accessible captions to the affected tables. The later verified production release `3625652` is now live on `truhyre.theclosinggap.net`.
 - Live Chrome verification passed: 11 authenticated routes, 3 mobile checks, 49 responsive checks, 2 role guards, 3 destructive-dialog checks and Careers, with zero console/page errors. The five affected tables now pass the caption/header-cell check.
 
 ## Live cross-browser lazy-route recheck — 2026-12-30
