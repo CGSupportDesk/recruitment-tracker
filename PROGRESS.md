@@ -2,6 +2,12 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+### 2026-12-31 — Team Chat no-cover layout correction
+
+- Replaced the opened fixed chat overlay with a flow-aware layout. The unread bubble remains fixed and compact; opening Team Chat reserves a 380px desktop column and stacks the panel below route content on smaller screens, so candidate tables, forms and dashboards are never covered.
+- Updated AppShell and TeamChat regression assertions. Focused TeamChat/AppShell QA passes 29/29; the full frontend suite passes 284 tests across 35 files, lint and production build pass.
+- The source change is local and pushed to GitHub; the connected Vercel alias remains subject to the documented Hobby quota blocker.
+
 ### 2026-12-31 — Public-only hosted UI verifier
 
 - Added explicit `-PublicOnly` mode to `infra/verify-live-ui.ps1` / `verify-live-ui.browser.js`. It checks only the public internal login shell and Careers portal, including accessibility landmarks, reduced motion, responsive overflow and unexpected console/page errors; it never attempts authentication and does not weaken the default role matrix.

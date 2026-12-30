@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- UX: corrected Team Chat so only the unread bubble floats; opening it now reserves a desktop side column and stacks below content on smaller screens, preventing the popup from covering tables, forms or other route sections. Focused TeamChat/AppShell QA passes 29/29, the full frontend suite passes 284 tests, lint and production build pass.
 - QA: added a strictly public `-PublicOnly` hosted UI verifier mode for login/Careers/accessibility/responsive checks when authenticated QA passwords are unavailable; it never bypasses or replaces the authenticated role matrix.
 - QA: added three bounded Careers-load retries and narrow Hostinger challenge-response classification; public-only smoke now passes in Chrome, Firefox, WebKit and Edge while persistent Careers failures remain fatal.
 - UI: workflow status badges now use semantic truhyre accents instead of rendering nearly every state in the same red treatment. Focused Badge QA passes 9/9 and the full frontend suite passes 283 tests; the runtime content hash is live through connected deployment `3d8d929`.

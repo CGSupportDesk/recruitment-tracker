@@ -195,7 +195,7 @@ describe('role-specific navigation', () => {
     expect(screen.queryByRole('dialog', { name: 'Team chat' })).not.toBeInTheDocument();
   });
 
-  it('opens Team Chat as a fixed popup without changing the page layout', async () => {
+  it('opens Team Chat in a reserved column so it never covers route content', async () => {
     render(
       <MemoryRouter initialEntries={['/']}>
         <AppShell profile={{ id: 'admin-1', username: 'admin', full_name: 'Admin', role: 'admin' }} />
@@ -206,8 +206,9 @@ describe('role-specific navigation', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Open team chat' }));
     const dialog = await screen.findByRole('dialog', { name: 'Team chat' });
     expect(dialog).toBeInTheDocument();
-    expect(dialog).toHaveClass('fixed', 'bottom-24', 'right-5', 'min-h-0');
-    expect(main.parentElement).not.toHaveClass('lg:grid');
+    expect(dialog).toHaveClass('relative', 'min-h-0', 'w-full');
+    expect(dialog).not.toHaveClass('fixed');
+    expect(main.parentElement).toHaveClass('lg:grid', 'lg:grid-cols-[minmax(0,1fr)_380px]');
   });
 
   it('shows an in-app toast when Team Chat receives a new incoming message', async () => {
