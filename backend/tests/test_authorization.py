@@ -50,6 +50,7 @@ def test_every_api_route_is_explicitly_public_or_protected():
         ('GET', '/api/careers'),
         ('POST', '/api/careers'),
         ('POST', '/api/careers/upload'),
+            ('POST', '/api/careers/upload-multipart'),
     }
     protected_dependency_names = {'require_hr', 'require_admin'}
     public_rate_limit_names = {'public_career_rate_limit', 'staff_login_rate_limit'}
