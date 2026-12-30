@@ -6,6 +6,8 @@ The GitHub source of truth is `CGSupportDesk/recruitment-tracker`. The authorita
 
 The latest verified frontend runtime release is commit `63b9f3e`. Production verification against the custom domain passed in Chrome, Firefox, WebKit and Edge with 11 internal routes, 3 mobile routes, 49 responsive checks, 2 role guards, destructive-dialog checks, Careers loading, and zero console/page errors. The promoted lazy Settings chunk contains the conservative Admin storage-capacity display. Later commits contain tests/documentation only; `infra/verify-live-bundle.ps1` passes the commit-bound parity check. Vercel may rename hashed assets between build environments, so the release marker and content hash are the authoritative checks.
 
+Latest guarded Oracle backend rollout: commit `20edf92` was fast-forwarded to the VM; migrations were current, the API and worker restarted, and local readiness plus configured-origin Range-CORS preflight passed on attempt 1. The live API contract and role-isolation checks passed immediately afterward.
+
 ## Environments
 
 - Local: Vite frontend and Vercel-compatible API routes; Oracle backend may run through Docker Compose.

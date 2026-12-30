@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-30 — Conservative extractor rollout verified
+
+- Guarded Oracle rollout fast-forwarded the API and worker to commit `20edf92`; all migrations were already current, so no schema changes were applied.
+- Oracle readiness and the configured-origin Range-CORS preflight passed on the first attempt.
+- Fresh live read-only verification passed 35/35 API contract checks and 57/57 role-isolation checks; no production records were created, updated or deleted.
+- The new explicit location/designation labels are now live for new or reprocessed resumes. Existing profiles remain unchanged until an approved bounded reprocess and/or HR review.
+
 ## 2026-12-30 — Conservative resume label coverage
 
 - Added explicit, evidence-backed extraction labels for additional location and latest-designation variants; no new inference from unlabeled prose was introduced.

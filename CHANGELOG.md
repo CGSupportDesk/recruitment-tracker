@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Expanded conservative resume extraction for explicit `Based out of`, `Living in`, `Place of residence`, `Work location`, `Most recent designation`, `Latest role`, `Current job title` and related labels; added regression coverage without inferring from unlabelled prose.
+- Promoted the conservative extractor update to Oracle commit `20edf92`; migrations were current, readiness and Range-CORS passed on the first attempt, and live API/role-isolation verification passed without changing production records.
 - Extended the live UI verifier to assert that Admin Settings renders a recognized resume-capacity state (`Met`, `Not met`, or `Not verified`) instead of only checking that the route loads; the live Edge run passed with one storage-capacity assertion.
 - Added backend regression coverage for unavailable resume-storage capacity telemetry; retention audit responses now remain explicitly non-compliant when the disk cannot be measured.
 - Corrected the Admin Settings storage card so missing capacity telemetry is shown as `Not verified` rather than falsely marked `Met`; added a regression test and an accessible status notice explaining that the 50 GB requirement remains unproven until the private volume is measured.
