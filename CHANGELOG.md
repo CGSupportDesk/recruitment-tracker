@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Git-connected Vercel deployment `dpl_J4MHwSH2G97axoECjkMtoMEmSzdF` promoted commit `9354fb8` to Production Current. Live bundle verification and browser QA confirmed the full-width shell, labelled candidate cards, 45 visible comment fields and no horizontal document overflow.
+- Re-ran the complete 18-check release gate after promotion: 270 frontend tests and 352 backend tests passed, with lint, build, API typing, security scans and recovery-safety checks green.
 - Reworked the desktop workspace margins: the shell now fills the available viewport without an artificial max-width, stays in one desktop row beside the permanent Team Chat, and dense tables use labelled cards through 2200px so right-side fields remain readable. Focused shell tests pass 14/14; lint and production build pass.
 - Oracle guarded rollout reached source commit `b4aaf5e` and restarted both services successfully, but its readiness gate remains failed because the private resume path has only a 30 GB root volume against the required 50 GiB capacity. No infrastructure or billing change was made.
 - Hardened the Team Chat API schema to trim messages and reject whitespace-only content before database persistence. Added regression coverage; backend tests now pass 352/352. Oracle runtime promotion remains pending.
