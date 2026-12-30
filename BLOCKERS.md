@@ -10,6 +10,7 @@
 ## Current release evidence — 30 Dec 2026
 
 - Internal Vercel production alias is serving runtime release `ef861bc`, including the multipart upload client, cross-browser route-loading fix, server-driven Admin resume-capacity status and lazy-loaded Settings route; hosted continuity is passing. The Oracle multipart backend route is deployed and returns the expected validation response for a missing file; no candidate data was created during verification.
+- Backend source commit `9bfb26a` adds explicit CORS support for PDF.js range headers and passes the full local release gate, but it is not claimed live until the guarded Oracle rollout is run; no backend production mutation was attempted without the required VM access and maintenance confirmation.
 - Hostinger Careers was republished from the same verified `dist/` output. The served `assets/index-Cs5ZToVq.js` is byte-for-byte identical to the local release asset and includes the named `careers-heading` landmark.
 - No production data, DNS, corporate root site or paid cloud resource was changed during this publication.
 
