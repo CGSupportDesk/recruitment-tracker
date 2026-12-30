@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Remote verification for `db029e4` passed both GitHub workflows: `truhyre-ci` and `truhyre-hosted-smoke` completed successfully.
 - Added an explicit `tsconfig.api.json` type-check to the release gate and CI so legacy Vercel handler imports and fail-closed compatibility code are validated in clean installs.
 - Hardened Oracle CORS for authenticated PDF.js range previews by allowing `Range` requests and exposing `Accept-Ranges`, `Content-Range` and `Content-Length`; preflight and ranged-response regressions pass.
 - Retained `@neondatabase/serverless` for the explicitly controlled legacy migration path after verifying that legacy handlers import the client before their fail-closed 410 guard; Oracle remains the active production boundary.
