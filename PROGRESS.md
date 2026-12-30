@@ -2,6 +2,7 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+- Added explicit failed-login quota isolation coverage: the same username from different sources uses separate Redis keys, preserving abuse protection without sharing lockouts across networks. Focused rate-limit QA passed 10/10 and the full 16-check release gate passed with 265 frontend and 343 backend tests.
 - Optimized Smart Resume repeated reads with a role/user-scoped 10-second cache and explicit post-commit invalidation coverage. The focused cache suite passed 4/4 and the full 16-check release gate passed with 265 frontend and 342 backend tests.
 - Re-ran the authenticated Chrome live UI matrix on runtime `dbe55d9`: 11 internal routes, 3 mobile routes, 49 responsive checks, 2 role guards, 3 destructive-dialog checks, storage-capacity state, and Careers loading all passed with zero console/page errors.
 - Re-ran the same authenticated matrix in Firefox and WebKit: both engines passed 11 internal routes, 3 mobile routes, 49 responsive checks, 2 role guards, 3 destructive-dialog checks, storage-capacity state and Careers loading with zero console/page errors.

@@ -53,8 +53,9 @@ class FakeRequest:
     client = SimpleNamespace(host='203.0.113.10')
     method = 'POST'
 
-    def __init__(self, method: str = 'POST'):
+    def __init__(self, method: str = 'POST', host: str = '203.0.113.10'):
         self.method = method
+        self.client = SimpleNamespace(host=host)
 
 
 def test_public_career_rate_limit_allows_request_and_sets_window(monkeypatch):
@@ -161,6 +162,24 @@ def test_failed_staff_login_rate_limit_is_scoped_to_username(monkeypatch):
     assert error.value.detail.endswith('Retry again in 41 seconds.')
     assert error.value.headers == {'Retry-After': '41'}
     assert redis.closed is True
+
+
+def test_failed_staff_login_quota_isolated_between_sources(monkeypatch):
+    redis = FakeRedis()
+    monkeypatch.setattr(rate_limit.Redis, 'from_url', lambda *_args, **_kwargs: redis)
+    monkeypatch.setattr(
+        rate_limit,
+        'get_settings',
+        lambda: SimpleNamespace(redis_url='redis://test', staff_login_rate_limit=3, staff_login_rate_window_seconds=120),
+    )
+
+    asyncio.run(rate_limit.record_staff_login_failure(FakeRequest(host='203.0.113.10'), 'admin'))
+    first_key = redis.last_key
+    asyncio.run(rate_limit.record_staff_login_failure(FakeRequest(host='203.0.113.11'), 'admin'))
+
+    assert first_key == 'truhyre:staff-login-failure:admin:203.0.113.10'
+    assert redis.last_key == 'truhyre:staff-login-failure:admin:203.0.113.11'
+    assert redis.count == 2
 
 
 def test_staff_login_rate_limit_fails_closed_when_redis_is_unavailable(monkeypatch):
