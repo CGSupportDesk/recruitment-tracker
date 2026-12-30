@@ -14,7 +14,7 @@
 - Infrastructure safety checks passed: Python compilation, backup cleanup, resume-volume migration/capacity guards, restore rehearsal safety and OCI backup-uploader safety.
 - Hosted continuity passed and the live frontend release is `0b507b1`; `infra/verify-live-bundle.ps1` confirms release-marker binding, lazy-chunk presence and no runtime source drift. The separately deployed Oracle backend release `7b028a1` has 35/35 API contracts and role isolation passing. Hosted Clients QA confirms the bounded-bootstrap rollups render correctly at 390×844.
 - The authenticated OCI Console was not open in the available browser session, so quota/home-region capacity remains unverified in this pass. No production data or cloud resource was changed.
-- Fresh post-release live QA: Oracle API contracts passed 35/35, role isolation passed 57/57 and mutation-boundary checks passed 36/36 with no production mutations; the Chrome UI matrix passed 11 internal routes, 3 mobile routes, 49 responsive checks, 2 role guards, 3 destructive-dialog checks and zero console/page errors.
+- Fresh post-release live QA: Oracle API contracts passed 35/35, role isolation passed 57/57 and mutation-boundary checks passed 36/36 with no production mutations; the Chrome UI matrix passed the authenticated Dashboard landing page plus 11 secondary internal routes, 3 mobile routes, 49 responsive checks, 2 role guards, 3 destructive-dialog checks and zero console/page errors.
 - Live Chrome Team Chat check: Admin dashboard rendered the always-open chat with no close button; measured main/chat rectangle overlap was 0 at the default stacked viewport and at 1440×900 desktop layout.
 - Live Chrome Attendance check: HR Executive calendar selected today’s day and “Present” without the former rectangular ring utility classes; no attendance submission was made.
 - Fresh read-only performance sample: ranked `engineer` search returned 20/20 HTTP 200 at concurrency 4 with 244.2ms median and 6,379.0ms p95 due to one cold/concurrent outlier; default no-query search returned 20/20 with 223.3ms median and 259.4ms p95. B-010 remains open conservatively.
@@ -53,7 +53,7 @@ The entries below are historical verification snapshots retained for traceabilit
 
 Run `infra/verify-role-isolation.ps1` with `TRUHYRE_QA_ADMIN_PASSWORD`, `TRUHYRE_QA_LEAD_PASSWORD` and `TRUHYRE_QA_EXECUTIVE_PASSWORD` supplied through the environment. The script checks authentication, admin-only surfaces, operational records, team command-centre/report boundaries and scoped presence visibility for all three roles without storing credentials in the repository.
 
-Run `infra/verify-live-ui.ps1` with the same environment-only password variables for a repeatable, read-only browser gate covering all eleven Admin routes, the 390px Attendance/Resume DB/Work Hub overflow checks, HR Lead and HR Executive route guards, and the public Careers listing/form. The script creates a temporary runtime file, deletes it in `finally`, and never writes credential values to the repository. Example (PowerShell):
+Run `infra/verify-live-ui.ps1` with the same environment-only password variables for a repeatable, read-only browser gate covering the authenticated Dashboard landing page plus all eleven secondary Admin routes, the 390px Attendance/Resume DB/Work Hub overflow checks, HR Lead and HR Executive route guards, and the public Careers listing/form. The script creates a temporary runtime file, deletes it in `finally`, and never writes credential values to the repository. Example (PowerShell):
 
 ```powershell
 $env:TRUHYRE_QA_ADMIN_PASSWORD = '<admin-password>'
@@ -64,7 +64,7 @@ powershell -ExecutionPolicy Bypass -File infra/verify-live-ui.ps1
 
 Run `infra/verify-live-api.ps1` with the same environment variables for a read-only Oracle contract gate. It validates health/readiness, authentication/profile payloads, aggregate recruitment data, candidate search, applications, tasks, chat, notifications, command centre, attendance, productivity reports and the HR Lead team command centre without mutating production data.
 
-Latest live recheck: all 35 Oracle API contract checks passed, followed by passing role-isolation and mutation-boundary verification for Admin, HR Lead and HR Executive. The hosted Chrome UI verifier also passed 11 internal routes, 3 mobile checks, 2 role guards and Careers with zero console/page errors. No production data was mutated.
+Latest live recheck: all 35 Oracle API contract checks passed, followed by passing role-isolation and mutation-boundary verification for Admin, HR Lead and HR Executive. The hosted Chrome UI verifier covers the authenticated Dashboard landing page plus 11 secondary internal routes, 3 mobile checks, 2 role guards and Careers with zero console/page errors. No production data was mutated.
 
 Hosted continuity recheck also passed with Oracle enabled: DNS, portal shells, retired legacy boundaries, protected search, provider/readiness, public career roles and CORS all returned their expected results.
 

@@ -183,7 +183,10 @@ async page => {
   await login("admin");
   await auditKeyboardEntry();
   await auditPersistentTeamChat("admin desktop");
-  const routes = ["/command-centre", "/briefcase", "/candidates", "/resume-database", "/submissions", "/roles", "/clients", "/placements", "/attendance", "/reports", "/settings"];
+  // Include the authenticated landing page explicitly. The remaining routes
+  // are the secondary navigation surfaces; together this is the complete
+  // internal route set exposed by the shell.
+  const routes = ["/Dashboard", "/command-centre", "/briefcase", "/candidates", "/resume-database", "/submissions", "/roles", "/clients", "/placements", "/attendance", "/reports", "/settings"];
   let storageCapacityChecks = 0;
   for (const route of routes) {
     currentRoute = route;
