@@ -147,7 +147,7 @@ async page => {
     if (!closedGeometry.pageFits) errors.push(`${label}: closed Team Chat causes horizontal overflow`);
 
     await bubble.click();
-    const chat = page.getByRole("complementary", { name: "Team chat" });
+    const chat = page.getByRole("dialog", { name: "Team chat" });
     try {
       await chat.waitFor({ state: "visible", timeout: 5000 });
     } catch {
