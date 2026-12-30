@@ -137,6 +137,7 @@ describe('CareersPage', () => {
     expect(screen.getByRole('main', { name: 'truhyre' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Skip to application' })).toHaveAttribute('href', '#career-application');
     expect(document.getElementById('career-application')).toHaveAttribute('tabindex', '-1');
+    expect(document.getElementById('career-application')).not.toHaveClass('focus:ring-4');
   });
 
   it('keeps the application disabled and explains when open roles cannot be loaded', async () => {

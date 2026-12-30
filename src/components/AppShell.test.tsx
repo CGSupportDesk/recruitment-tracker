@@ -80,6 +80,7 @@ describe('role-specific navigation', () => {
     expect(screen.getByRole('link', { name: 'Skip to main content' })).toHaveAttribute('href', '#main-content');
     expect(screen.getByRole('main', { name: 'Main content' })).toHaveAttribute('id', 'main-content');
     expect(document.getElementById('main-content')).toHaveAttribute('tabindex', '-1');
+    expect(document.getElementById('main-content')).not.toHaveClass('focus:ring-4');
   });
 
   it('provides one route-aware page heading inside the main landmark', () => {
