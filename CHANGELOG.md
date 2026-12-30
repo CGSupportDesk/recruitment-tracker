@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Fixed the Reports route’s missing visible page heading; added a real `h1` and regression coverage after live Chrome QA detected the defect.
+- Fixed the Reports route’s heading contract and regression coverage after live Chrome QA detected the shared page heading was not being surfaced correctly in the promoted runtime; the route now relies on the single shared shell `h1` and keeps its visible section title as `h2`.
 - Fixed the Oracle Range-CORS verifier to use an explicit HTTP OPTIONS client; Windows PowerShell no longer misreports a healthy HTTP 200 preflight as an empty-status failure.
 - Added conservative `Currently Based In`, `Residing At`, `Most Recent Role`, `Latest Position` and related explicit resume labels with regression coverage; no unlabeled-prose inference was introduced.
 - Expanded conservative resume extraction for explicit `Based out of`, `Living in`, `Place of residence`, `Work location`, `Most recent designation`, `Latest role`, `Current job title` and related labels; added regression coverage without inferring from unlabelled prose.
