@@ -7,6 +7,7 @@
 - UI: removed the obsolete 1024–2200px table-card override tied to the retired permanent chat dock, restoring full desktop table headers and workspace usage while retaining responsive cards for narrow containers and phones.
 - Verified the desktop table release is live on Vercel deployment `dpl_FNiDDLcMzAhFzjfsZ4WdsoBCC7Ka`, Production Current, custom-domain aliased and source-bound to `2421338`.
 - Accessibility: notification badges now expose their visible count in the notification button's accessible name, with regression coverage.
+- Release traceability: source commit `9064cd1` is pushed to `main`; focused AppShell QA, lint, production build and documentation checks pass. Vercel production remains documented separately until the commit is observed in the current deployment.
 - Verified the role-intake release is live on Vercel deployment `dpl_AR9Hh3SJ73LNHs5VBUBwbWDxXqk5`, Production Current, custom-domain aliased and source-bound to `7d8a8cc`.
 
 - Improved Team Chat popup accessibility without changing its floating-bubble layout: opening moves focus to the composer, Escape closes the popup and returns focus to the bubble, and initial page load no longer steals focus. Focused TeamChat/AppShell QA passes 23/23; the full frontend suite passes 269 tests across 35 files.
