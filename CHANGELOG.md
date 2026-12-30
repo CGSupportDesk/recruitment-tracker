@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added an in-panel Retry action for Team Chat load failures, while preserving unsent drafts for send failures.
 - Added confirmation feedback when an Admin changes a team member's availability override, with regression coverage for the refreshed presence table.
 - Added a recoverable Retry action for Client Submission history load failures and clear recovery state after a successful reload.
 - Distinguished regular and restricted holidays in the attendance calendar with separate brand-aligned colors, legend entries and calendar metadata.

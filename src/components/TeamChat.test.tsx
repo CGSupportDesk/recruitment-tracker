@@ -101,6 +101,22 @@ describe('TeamChat', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('chat unavailable');
   });
 
+  it('recovers from a chat load failure with Retry', async () => {
+    mocks.fetchChat
+      .mockRejectedValueOnce(new Error('chat unavailable'))
+      .mockResolvedValueOnce({ messages: [{ ...messages[1], body: 'Recovered chat' }], unread_count: 0 });
+    mocks.markChatRead.mockResolvedValue({ ok: true });
+
+    render(<TeamChat profile={profile} open onClose={vi.fn()} onRead={vi.fn()} />);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('chat unavailable');
+    fireEvent.click(screen.getByRole('button', { name: 'Retry loading team chat' }));
+
+    await waitFor(() => expect(mocks.fetchChat).toHaveBeenCalledTimes(2));
+    expect(await screen.findByText('Recovered chat')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
   it('keeps the draft and shows a readable error when sending fails', async () => {
     mocks.fetchChat.mockResolvedValue({ messages: [], unread_count: 0 });
     mocks.markChatRead.mockResolvedValue({ ok: true });
