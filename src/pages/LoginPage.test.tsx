@@ -20,6 +20,9 @@ describe('LoginPage', () => {
     render(<LoginPage onLogin={onLogin} />);
 
     expect(screen.getByRole('main', { name: 'truhyre' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Skip to sign-in form' })).toHaveAttribute('href', '#login-form');
+    expect(screen.getByRole('main', { name: 'truhyre' })).toHaveAttribute('id', 'main-content');
+    expect(document.getElementById('login-form')).toBeInTheDocument();
     expect(screen.getByLabelText('Username')).toHaveAttribute('name', 'username');
     expect(screen.getByLabelText('Password')).toHaveAttribute('name', 'password');
 

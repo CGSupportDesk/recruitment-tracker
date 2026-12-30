@@ -34,7 +34,8 @@ export function LoginPage({ onLogin }: { onLogin: (profile: AuthProfile) => void
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-gradient-to-br from-brand-900 via-brand-700 to-brand-500 px-4 py-6 sm:px-8 lg:px-12" aria-labelledby="login-heading">
+    <main id="main-content" className="relative min-h-screen overflow-hidden bg-gradient-to-br from-brand-900 via-brand-700 to-brand-500 px-4 py-6 sm:px-8 lg:px-12" aria-labelledby="login-heading">
+      <a href="#login-form" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-brand-700 focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg">Skip to sign-in form</a>
       <div className="pointer-events-none absolute -right-28 -top-32 h-[28rem] w-[28rem] rounded-full bg-brand-200/15 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-40 -left-24 h-[30rem] w-[30rem] rounded-full bg-brand-100/10 blur-3xl" />
       <div className="relative mx-auto grid min-h-[calc(100vh-3rem)] w-full max-w-[1440px] items-center gap-8 lg:grid-cols-[1.08fr_.92fr] lg:gap-16">
@@ -66,7 +67,7 @@ export function LoginPage({ onLogin }: { onLogin: (profile: AuthProfile) => void
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-600">Welcome back</p>
             <p className="mt-2 text-sm leading-6 text-slate-500">Sign in to pick up where your recruitment work left off.</p>
           </div>
-          <form onSubmit={submit} className="grid gap-5">
+          <form id="login-form" onSubmit={submit} className="grid gap-5">
             <label>
               <span className="label">Username</span>
               <input className="field mt-1.5" name="username" type="text" autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} required />
