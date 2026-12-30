@@ -4,13 +4,13 @@
 
 The GitHub source of truth is `CGSupportDesk/recruitment-tracker`. The authoritative Vercel project is `cgs-upport-desk-s-projects/recruitment-tracker`, connected to `CGSupportDesk/recruitment-tracker` on `main`. Its current production URL is `https://truhyre.theclosinggap.net`; the alias is Ready and healthy. `infra/verify-live-bundle.ps1` binds the hosted HTML to the current Git commit through the `truhyre-release` marker and reports exact JavaScript hash parity when the build environments produce identical bytes. A separate `cgadmin24s-projects` browser session showed an unrelated project and was not modified.
 
-The current frontend production deployment is `dpl_4F13AK4nG1fQQ9tdEYguuw7ywziD`, Ready and aliased to the custom domain. It includes the tested responsive-layout changes, desktop shell width correction, dashboard chart clipping fix, narrower Team Chat dock, 1320px labelled-card breakpoint and global workspace-grid overflow protection. The 17-check release gate passed before promotion with 267 frontend tests and 346 backend tests. Fresh read-only Playwright screenshots at 1900×1000 and 390×844 confirmed the Candidate page is readable with comments/history visible and no Team Chat overlap.
+The current frontend production deployment is `dpl_HUHxpUfDDPg4sHUQ2Y4w8xSmmX2n`, Ready and aliased to the custom domain. It includes the tested responsive-layout changes, desktop shell width correction, dashboard chart clipping fix, narrower Team Chat dock, 1320px labelled-card breakpoint, global workspace-grid overflow protection and login form native `name` attributes. The 17-check release gate passed before promotion with 267 frontend tests and 346 backend tests. Fresh read-only Playwright verification at 1900×1000 confirms the Candidate page keeps all fields visible in the workspace beside Team Chat; the authenticated dashboard and Candidates routes loaded successfully.
 
 The latest source commit `cfbc523` additionally labels the Clients and Roles action columns as `Actions` for accessible table navigation. The connected production deployment now includes this change and the later Admin presence/Settings responsive hardening.
 
-The current source also extends the container-aware responsive fallback to Admin presence, Settings user management and retention review. Focused QA and the full release gate pass; deployment `dpl_4F13AK4nG1fQQ9tdEYguuw7ywziD` is the verified live promotion.
+The current source also extends the container-aware responsive fallback to Admin presence, Settings user management and retention review. Focused QA and the full release gate pass; deployment `dpl_HUHxpUfDDPg4sHUQ2Y4w8xSmmX2n` is the verified live promotion.
 
-The hosted frontend deployment is `dpl_99SWR8W4r3cwWNwjBBNTZGy4hgr5`; Vercel inspection confirms it is Ready with the custom domain alias. The Oracle API/worker remains on the separately verified guarded release `7b028a1`.
+The hosted frontend deployment is `dpl_HUHxpUfDDPg4sHUQ2Y4w8xSmmX2n`; Vercel inspection confirms it is Ready with the custom domain alias. The Oracle API/worker remains on the separately verified guarded release `7b028a1`.
 
 The candidate-table margin correction, Roles/Reports/Clients responsive fallback, desktop shell-width correction and nested grid overflow protection are included in the current Ready production deployment. No billing change was made.
 
