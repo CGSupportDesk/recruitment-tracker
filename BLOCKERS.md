@@ -5,6 +5,7 @@
 - The current local source is `0423a5f`; its full 16-check release gate passes, including the Admin storage-capacity correction.
 - The custom production alias remains on runtime release `d93152a`. `infra/verify-live-bundle.ps1` correctly detects that the newer frontend runtime has not yet been promoted; no forced Vercel deployment or paid upgrade was attempted.
 - The live release remains operationally healthy under the previously recorded Chrome, Firefox, WebKit and Edge checks. The new Settings capacity-status correction is therefore source-verified but not claimed live until bundle parity passes.
+- A single controlled promotion attempt for the current checkout was rejected before build with Vercel `api-deployments-free-per-day` / “more than 100”; no plan upgrade, billing change or retry loop was performed. Retry only after the free-plan window resets.
 
 ## Current hosted recheck — 30 Dec 2026
 
