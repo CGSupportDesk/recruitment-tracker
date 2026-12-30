@@ -36,6 +36,7 @@ describe('CandidatesPage search query', () => {
 
     expect(screen.getByPlaceholderText('Search name, email, or owner')).toHaveValue('Initial');
     expect(screen.getByRole('table').querySelector('caption')).toHaveTextContent('Candidate application queue');
+    expect(screen.getByRole('table').parentElement).toHaveClass('responsive-table-container');
     fireEvent.click(screen.getByRole('button', { name: 'Change search' }));
     await waitFor(() => expect(screen.getByPlaceholderText('Search name, email, or owner')).toHaveValue('Updated'));
   });

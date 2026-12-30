@@ -253,9 +253,27 @@ tr[tabindex="0"]:focus-visible {
   .btn-primary, .btn-secondary, .btn-outline, .btn-danger { min-height: 2.625rem; }
 }
 
-/* Dense operational tables become readable cards on phones. The data-label
-   attributes keep every value self-describing without duplicating content or
-   changing the desktop table interaction. */
+/* Dense operational tables become readable cards on phones and in a narrow
+   workspace column. The data-label attributes keep every value self-describing
+   without duplicating content or hiding the right side of a wide table. */
+.responsive-table-container { min-width: 0; container-type: inline-size; container-name: responsive-table; }
+
+@container responsive-table (max-width: 1120px) {
+  .responsive-table-container .responsive-table { display: block; min-width: 0 !important; }
+  .responsive-table-container .responsive-table thead { display: none; }
+  .responsive-table-container .responsive-table tbody { display: grid; gap: 0.75rem; padding: 0.75rem; }
+  .responsive-table-container .responsive-table tr { display: block; border: 1px solid #e8ebf0; border-radius: 0.9rem; background: #fff; padding: 0.7rem 0.85rem; box-shadow: 0 8px 20px rgba(22, 25, 35, 0.045); }
+  .responsive-table-container .responsive-table td { display: grid; grid-template-columns: minmax(6.75rem, 34%) minmax(0, 1fr); gap: 0.75rem; align-items: start; width: 100%; border: 0; padding: 0.55rem 0; overflow-wrap: anywhere; }
+  .responsive-table-container .responsive-table td::before { content: attr(data-label); color: #7b8492; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1.35; text-transform: uppercase; }
+  .responsive-table-container .responsive-table td[data-label="Actions"] { display: flex; justify-content: flex-end; border-top: 1px solid #eef1f6; margin-top: 0.25rem; padding-bottom: 0.1rem; }
+  .responsive-table-container .responsive-table td[data-label="Actions"]::before { content: none; }
+  .responsive-table-container .responsive-table td select,
+  .responsive-table-container .responsive-table td input,
+  .responsive-table-container .responsive-table td textarea { max-width: 100%; min-width: 0; }
+}
+
+/* The same card treatment is retained for narrow phone screens even when the
+   table wrapper is wider than its viewport. */
 @media (max-width: 767px) {
   .responsive-table { display: block; min-width: 0 !important; }
   .responsive-table thead { display: none; }

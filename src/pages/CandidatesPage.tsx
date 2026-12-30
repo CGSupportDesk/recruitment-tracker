@@ -312,7 +312,7 @@ export function CandidatesPage({
           {actionMessage}
         </p>
       )}
-      <div className="overflow-x-auto">
+      <div className="responsive-table-container overflow-x-auto">
         <table className="responsive-table w-full min-w-[1160px]">
           <caption className="sr-only">Candidate application queue</caption>
           <thead className="table-head">
