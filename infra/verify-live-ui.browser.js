@@ -115,7 +115,9 @@ async page => {
 
   async function auditPersistentTeamChat(label) {
     const chat = page.getByRole("complementary", { name: "Team chat" });
-    if (!(await chat.count())) {
+    try {
+      await chat.waitFor({ state: "visible", timeout: 10000 });
+    } catch {
       errors.push(`${label}: always-open Team Chat is missing`);
       return;
     }
