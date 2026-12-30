@@ -4,6 +4,7 @@
 
 - Hardened the retired Vercel/Neon handler guard so `ALLOW_LEGACY_VERCEL_API=1` can only be used for local/preview migration work; a production Vercel deployment now remains fail-closed and returns 410 regardless of that flag.
 - Added a regression for the production override case and retained the preview exception test. No deployment or production environment variable was changed.
+- The corrected complete release gate passes all 19 checks in 162.0 seconds: 287 frontend tests across 35 files and 359 backend tests, plus lint, build, API typing, security and recovery checks.
 
 ## 2026-12-31 — Current release-gate and Team Chat verification
 

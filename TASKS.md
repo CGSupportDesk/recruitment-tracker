@@ -72,6 +72,8 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED.
 
 ## P3 — quality and operations
 
+Current QA count: 287 frontend tests across 35 files and 359 backend tests pass in the latest complete release gate. The longer test-coverage entry below retains historical wording for traceability.
+
 - [DONE] Bound independent internal list reads and public career-role listings to protect response size and database/API performance; aggregate recruitment data remains complete and high-volume application/placement/submission screens now have opt-in pagination.
 - [DONE] Add a scoped single-application read so candidate updates do not download the complete application queue.
 - [DONE] Stream job matching and retain only top recommendations to reduce candidate-table memory pressure.
