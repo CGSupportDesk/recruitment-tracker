@@ -4,7 +4,7 @@ import { MemoryRouter, useLocation } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppShell } from './AppShell';
 import { navigationForRole } from './navigation';
-import { fetchNotifications, sendPresenceHeartbeat } from '../lib/apiClient';
+import { fetchChat, fetchNotifications, sendPresenceHeartbeat } from '../lib/apiClient';
 
 vi.mock('../lib/apiClient', async () => {
   const actual = await vi.importActual<typeof import('../lib/apiClient')>('../lib/apiClient');
@@ -179,6 +179,26 @@ describe('role-specific navigation', () => {
     expect(main.closest('div.relative')).toHaveClass('lg:flex-nowrap');
     expect(main.parentElement).toHaveAttribute('data-layout', 'workspace-with-chat');
     expect(screen.queryByRole('complementary', { name: 'Team chat' })).not.toBeInTheDocument();
+  });
+
+  it('shows an in-app toast when Team Chat receives a new incoming message', async () => {
+    vi.mocked(fetchChat)
+      .mockResolvedValueOnce({ messages: [], unread_count: 0 })
+      .mockResolvedValueOnce({
+        messages: [{ id: 'chat-1', sender_id: 'lead-1', sender_name: 'HR Lead', body: 'Please review the shortlist.', created_at: '2026-12-31T09:00:00Z' }],
+        unread_count: 1,
+      });
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppShell profile={{ id: 'admin-1', username: 'admin', full_name: 'Admin', role: 'admin' }} />
+      </MemoryRouter>,
+    );
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+    act(() => { document.dispatchEvent(new Event('visibilitychange')); });
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    expect(await screen.findByRole('status')).toHaveTextContent('Please review the shortlist.');
+    expect(screen.getByText('HR Lead')).toBeInTheDocument();
   });
 
   it('pauses chat and notification polling in hidden tabs and refreshes on return', async () => {

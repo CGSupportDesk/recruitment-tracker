@@ -4,6 +4,7 @@
 
 - Restored the complete local release gate on Windows by selecting Git Bash instead of the WSL launcher and making backup verification fall back from the Microsoft Store `python3` alias to a working interpreter. All 19 checks pass: 264 frontend tests, 352 backend tests, lint, build, API typing, bundle budget, security scans and backup/recovery/OCI safety.
 - Verified the latest production alias is Ready on Vercel deployment `dpl_G8H3Kxfwc7rPn2sttDif1Yp58c2A`. Read-only Oracle checks remain healthy except for the planned 50 GiB resume-capacity gate on the 30 GiB root volume; no infrastructure or billing change was made.
+- Added shell-level regression coverage for the in-app Team Chat message toast; AppShell QA passes 15/15 and the frontend suite now contains 265 tests.
 
 - Reworked Team Chat into a floating branded bubble and popup so it no longer changes page margins or hides operational tables. Added unread-count badges, one-click read acknowledgement and in-app new-message toast notifications with sender/message previews. Focused TeamChat/AppShell QA passes 18/18; lint and production build pass.
 - Promoted the floating Team Chat source commit `79e5f54` to Vercel production deployment `dpl_4bUR7z7TnXxwJfYtsBeu3chf7dpe`, Ready and aliased to `truhyre.theclosinggap.net`.
