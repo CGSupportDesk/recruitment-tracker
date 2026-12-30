@@ -395,6 +395,50 @@ def test_readiness_reports_resume_capacity_separately_from_free_space(monkeypatc
     assert response.json()['checks']['resume_storage_capacity'] == 'unavailable'
 
 
+def test_readiness_accepts_a_mounted_volume_that_meets_both_storage_gates(monkeypatch, tmp_path):
+    from backend.app import main
+    from types import SimpleNamespace
+
+    class FakeSession:
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *_):
+            return None
+
+        async def execute(self, _statement):
+            return None
+
+    class FakeRedis:
+        @classmethod
+        def from_url(cls, *_args, **_kwargs):
+            return cls()
+
+        async def ping(self):
+            return True
+
+        async def aclose(self):
+            return None
+
+    monkeypatch.setattr(main, 'session_factory', lambda: (lambda: FakeSession()))
+    monkeypatch.setattr(main, 'Redis', FakeRedis)
+    monkeypatch.setattr(main.settings, 'require_resume_storage_ready', True)
+    monkeypatch.setattr(main.settings, 'resume_storage_root', str(tmp_path))
+    monkeypatch.setattr(main.settings, 'min_resume_free_bytes', 10)
+    monkeypatch.setattr(main.settings, 'min_resume_total_bytes', 50 * 1024 * 1024 * 1024)
+    monkeypatch.setattr(
+        main.shutil,
+        'disk_usage',
+        lambda _root: SimpleNamespace(total=60 * 1024 * 1024 * 1024, free=20 * 1024 * 1024 * 1024, used=40 * 1024 * 1024 * 1024),
+    )
+
+    response = TestClient(app).get('/ready')
+
+    assert response.status_code == 200
+    assert response.json()['checks']['resume_storage'] == 'ok'
+    assert response.json()['checks']['resume_storage_capacity'] == 'ok'
+
+
 def test_readiness_returns_503_when_a_dependency_is_unavailable(monkeypatch):
     from backend.app import main
 
