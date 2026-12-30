@@ -176,7 +176,8 @@ describe('role-specific navigation', () => {
 
     const main = screen.getByRole('main', { name: 'Main content' });
     const chat = screen.getByRole('complementary', { name: 'Team chat' });
-    expect(main.closest('div.relative')).toHaveClass('max-w-[2200px]');
+    expect(main.closest('div.relative')).toHaveClass('w-full');
+    expect(main.closest('div.relative')).toHaveClass('lg:flex-nowrap');
     expect(main.parentElement).toHaveClass('xl:grid-cols-[minmax(0,1fr)_minmax(280px,304px)]');
     expect(main.parentElement).toHaveAttribute('data-layout', 'workspace-with-chat');
     expect(main.parentElement).toContainElement(chat);

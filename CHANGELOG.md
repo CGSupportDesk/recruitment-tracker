@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Reworked the desktop workspace margins: the shell now fills the available viewport without an artificial max-width, stays in one desktop row beside the permanent Team Chat, and dense tables use labelled cards through 2200px so right-side fields remain readable. Focused shell tests pass 14/14; lint and production build pass.
+- Oracle guarded rollout reached source commit `b4aaf5e` and restarted both services successfully, but its readiness gate remains failed because the private resume path has only a 30 GB root volume against the required 50 GiB capacity. No infrastructure or billing change was made.
 - Hardened the Team Chat API schema to trim messages and reject whitespace-only content before database persistence. Added regression coverage; backend tests now pass 352/352. Oracle runtime promotion remains pending.
 - Re-ran the complete 18-check release gate after the workspace promotion: 270 frontend tests and 348 backend tests passed, along with lint, production build, API typing, bundle budget, security scans and recovery-safety checks.
 - Promoted the shared workspace margin correction in Vercel production deployment `dpl_3WJRrfYbCvbk3cLhahDF3akpKVWb`. The shell now uses a 2200px maximum width, reduced outer margins and a 304px Team Chat dock so dense sections keep their right-side fields visible; the live bundle verifier and read-only browser QA passed.
