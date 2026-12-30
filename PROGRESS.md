@@ -3717,4 +3717,3 @@ Last verified in this session:
 - Read-only SSH verification confirms the VM still has only its 46.6 GB boot disk, with 6.5 GB free on the 30 GB root filesystem; `/var/lib/truhyre/resumes` currently uses 1.5 GB. No private resume volume has been attached.
 - API, worker, PostgreSQL, Redis and the backup timer are active. Caddy is healthy as the manually managed `/usr/local/bin/caddy` process listening on ports 80/443; the absent `caddy.service` unit is not the active runtime path.
 - Backup freshness and integrity verification passed for `/srv/truhyre/backups/20261230T024940Z`: within the 36-hour limit, `database.dump` valid and `resumes.tar.gz` valid. Off-host replication remains unconfigured.
-
