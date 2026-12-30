@@ -108,7 +108,7 @@ describe('RolesPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Add candidate' }));
     fireEvent.change(screen.getByLabelText('Candidate name'), { target: { value: 'New Candidate' } });
     fireEvent.change(screen.getByLabelText('Resume file'), { target: { files: [new File(['resume'], 'candidate.pdf', { type: 'application/pdf' })] } });
-    fireEvent.submit(screen.getByRole('button', { name: 'Save candidate' }).closest('form')!);
+    fireEvent.submit(screen.getByLabelText('Resume file').closest('form')!);
 
     await waitFor(() => expect(actions.createCandidateWithResume).toHaveBeenCalledWith(expect.objectContaining({
       role_id: 'role-1',

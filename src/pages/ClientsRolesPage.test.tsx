@@ -172,7 +172,7 @@ describe('client and role table keyboard interactions', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Add candidate' }));
     fireEvent.change(screen.getByLabelText('Candidate name'), { target: { value: 'Candidate Two' } });
     fireEvent.change(screen.getByLabelText('Resume file'), { target: { files: [new File(['resume'], 'candidate-two.pdf', { type: 'application/pdf' })] } });
-    fireEvent.submit(screen.getByRole('button', { name: 'Save candidate' }).closest('form')!);
+    fireEvent.submit(screen.getByLabelText('Resume file').closest('form')!);
     await waitFor(() => expect(roleActions.createCandidateWithResume).toHaveBeenCalledWith(expect.objectContaining({ role_id: 'role-2', candidate_name: 'Candidate Two', status: 'Pending', file: expect.any(File) })));
   });
 });

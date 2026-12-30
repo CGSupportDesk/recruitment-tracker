@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Save } from 'lucide-react';
+import { CheckCircle2, FileText, Save, UploadCloud } from 'lucide-react';
 import { candidateStatuses, roleStatuses, toDateInputValue } from '../lib/domain';
 import type {
   CandidateSubmission,
@@ -320,6 +320,18 @@ export function CandidateForm({ candidate, onSubmit, onSubmitWithResume, onDone,
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  function selectResume(file?: File) {
+    if (!file) return;
+    const validExtension = /\.(pdf|docx)$/i.test(file.name);
+    if (!validExtension) {
+      setResume(null);
+      setError('Please choose a PDF or DOCX resume.');
+      return;
+    }
+    setError(null);
+    setResume(file);
+  }
+
   async function submit(event: FormEvent) {
     event.preventDefault();
     setSaving(true);
@@ -340,24 +352,31 @@ export function CandidateForm({ candidate, onSubmit, onSubmitWithResume, onDone,
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-4">
+    <form onSubmit={submit} className="grid gap-5">
       {error && <p role="alert" className="rounded-md bg-brand-50 px-3 py-2 text-sm text-brand-700">{error}</p>}
-      <label>
-        <span className="label">Candidate name</span>
-        <input className="field mt-1" placeholder="Leave blank to extract from resume" value={form.candidate_name} onChange={(e) => setForm({ ...form, candidate_name: e.target.value })} />
-      </label>
+      {!candidate && <div className="rounded-xl border border-brand-100 bg-brand-50/60 p-4" aria-label="Candidate intake steps">
+        <div className="flex items-center gap-2 text-sm font-semibold text-ink"><UploadCloud size={17} className="text-brand-600" />Add a resume-backed profile</div>
+        <p className="mt-1 text-xs leading-5 text-slate-600">Upload the resume first. We’ll create the profile automatically and keep it searchable for future roles. You can review the extracted details later.</p>
+      </div>}
       <div className="grid gap-4 sm:grid-cols-2">
-        <label><span className="label">Email (optional)</span><input type="email" className="field mt-1" value={form.candidate_email} onChange={(e) => setForm({ ...form, candidate_email: e.target.value })} /></label>
-        <label><span className="label">Phone (optional)</span><input className="field mt-1" value={form.candidate_phone} onChange={(e) => setForm({ ...form, candidate_phone: e.target.value })} /></label>
+        <label><span className="label">Candidate name <span className="font-normal normal-case text-slate-400">(optional)</span></span><input aria-label="Candidate name" className="field mt-1" placeholder="Extract from resume if blank" value={form.candidate_name} onChange={(e) => setForm({ ...form, candidate_name: e.target.value })} /></label>
+        <label><span className="label">Email <span className="font-normal normal-case text-slate-400">(optional)</span></span><input type="email" className="field mt-1" placeholder="candidate@example.com" value={form.candidate_email} onChange={(e) => setForm({ ...form, candidate_email: e.target.value })} /></label>
       </div>
-      {!candidate && <label><span className="label">Resume (PDF or DOCX)</span><input required type="file" accept="application/pdf,.pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.docx" aria-label="Resume file" className="field mt-1" onChange={(e) => setResume(e.target.files?.[0] ?? null)} /><span className="mt-1 block text-xs text-slate-500">The resume is stored privately and parsed in the background into the Smart Resume Database.</span></label>}
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label><span className="label">Phone <span className="font-normal normal-case text-slate-400">(optional)</span></span><input className="field mt-1" placeholder="Contact number" value={form.candidate_phone} onChange={(e) => setForm({ ...form, candidate_phone: e.target.value })} /></label>
+        {!candidate ? <label className="flex min-h-[112px] cursor-pointer flex-col justify-center rounded-xl border border-dashed border-brand-200 bg-white px-4 py-3 transition hover:border-brand-400 hover:bg-brand-50/40" onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); selectResume(event.dataTransfer.files?.[0]); }}>
+          <span className="flex items-center gap-2 text-sm font-semibold text-ink"><FileText size={16} className="text-brand-600" />Resume <span className="font-normal text-slate-400">(PDF or DOCX, required)</span></span>
+          <input required type="file" accept="application/pdf,.pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.docx" aria-label="Resume file" aria-describedby="resume-help" className="sr-only" onChange={(e) => selectResume(e.target.files?.[0])} />
+          {resume ? <span className="mt-2 flex items-center gap-1.5 text-xs font-medium text-brand-700"><CheckCircle2 size={14} />{resume.name}</span> : <span id="resume-help" className="mt-2 text-xs text-slate-500">Click to browse or drag a file here</span>}
+        </label> : <div />}
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <label>
-          <span className="label">Date shared</span>
+          <span className="label">Added to role on</span>
           <input required type="date" className="field mt-1" value={form.date_shared} onChange={(e) => setForm({ ...form, date_shared: e.target.value })} />
         </label>
         <label>
-          <span className="label">Status</span>
+          <span className="label">Initial status</span>
           <select className="field mt-1" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value as CandidateStatus })}>
             {candidateStatuses.map((status) => (
               <option key={status}>{status}</option>
@@ -366,8 +385,8 @@ export function CandidateForm({ candidate, onSubmit, onSubmitWithResume, onDone,
         </label>
       </div>
       <label>
-        <span className="label">Remarks</span>
-        <textarea className="field mt-1 min-h-20" value={form.remarks} onChange={(e) => setForm({ ...form, remarks: e.target.value })} />
+        <span className="label">Notes <span className="font-normal normal-case text-slate-400">(optional)</span></span>
+        <textarea className="field mt-1 min-h-20" placeholder="Add sourcing or screening notes" value={form.remarks} onChange={(e) => setForm({ ...form, remarks: e.target.value })} />
       </label>
       <div className="flex justify-end gap-3">
         <button type="button" className="btn-outline" onClick={onDone}>
@@ -375,7 +394,7 @@ export function CandidateForm({ candidate, onSubmit, onSubmitWithResume, onDone,
         </button>
         <button type="submit" className="btn-primary" disabled={saving}>
           <Save size={16} />
-          Save candidate
+          {saving ? 'Adding...' : candidate ? 'Save changes' : 'Add candidate'}
         </button>
       </div>
     </form>
