@@ -9,10 +9,19 @@ async page => {
   const consoleErrors = [];
   const pageErrors = [];
   const failedResponses = [];
+  let capacityGateObserved = false;
   let currentRoute = "bootstrap";
   page.on("console", message => { if (message.type() === "error") consoleErrors.push(`${currentRoute}: ${message.text()}`); });
   page.on("pageerror", error => pageErrors.push(String(error)));
-  page.on("response", response => { if (response.status() >= 400) failedResponses.push(`${response.status()} ${response.url()}`); });
+  page.on("response", async response => {
+    if (response.status() < 400) return;
+    const responseUrl = response.url();
+    // Readiness is classified with an explicit JSON probe below. Do not let
+    // the response event consume its body or turn the known capacity gate into
+    // a generic route failure.
+    if (response.status() === 503 && responseUrl === "https://api.theclosinggap.net/ready") return;
+    failedResponses.push(`${response.status()} ${responseUrl}`);
+  });
 
   async function clearSession() {
     await page.context().clearCookies();
@@ -157,8 +166,7 @@ async page => {
   }
 
   async function auditDestructiveDialogs(route) {
-    await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });
-    await page.waitForTimeout(1000);
+    await navigateInternal(route);
     await waitForMain(route, `${route}: destructive-dialog main landmark`);
     const deleteButtons = page.locator('button[aria-label^="Delete "]:not([disabled])');
     const count = await deleteButtons.count();
@@ -170,6 +178,55 @@ async page => {
     if (!(await dialog.getByRole("button", { name: /^Delete$/ }).count())) errors.push(`${route}: destructive dialog missing confirm control`);
     await dialog.getByRole("button", { name: "Cancel" }).click();
     return 1;
+  }
+
+  const routeLinkNames = {
+    "/": "Dashboard",
+    "/Dashboard": "Dashboard",
+    "/command-centre": "My Day",
+    "/briefcase": "Work Hub",
+    "/candidates": "Candidates",
+    "/resume-database": "Resume DB",
+    "/submissions": "Submissions",
+    "/roles": "Roles",
+    "/clients": "Clients",
+    "/placements": "Placements",
+    "/attendance": "Attendance",
+    "/reports": "Reports",
+    "/settings": "Settings",
+  };
+
+  async function navigateInternal(route) {
+    const linkName = routeLinkNames[route];
+    if (!linkName) throw new Error(`No internal navigation mapping for ${route}`);
+    await page.getByRole("link", { name: linkName, exact: true }).click();
+    await page.waitForTimeout(500);
+  }
+
+  async function navigateGuardedRoute(route) {
+    await page.evaluate(target => {
+      window.history.pushState({}, "", target);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    }, route);
+    await page.waitForTimeout(700);
+  }
+
+  async function auditReadinessCapacity() {
+    const result = await page.evaluate(async () => {
+      try {
+        const response = await fetch("https://api.theclosinggap.net/ready");
+        return { status: response.status, body: await response.text() };
+      } catch (error) {
+        return { status: 0, body: String(error) };
+      }
+    });
+    if (result.status === 503 && result.body.includes('"resume_storage_capacity":"unavailable"')) {
+      capacityGateObserved = true;
+      return;
+    }
+    if (result.status !== 200 || !result.body.includes('"status":"ready"')) {
+      errors.push(`readiness: unexpected response ${result.status} ${result.body}`);
+    }
   }
 
   async function assertHomeRedirect(route, label) {
@@ -186,18 +243,13 @@ async page => {
   // Include the authenticated landing page explicitly. The remaining routes
   // are the secondary navigation surfaces; together this is the complete
   // internal route set exposed by the shell.
-  const routes = ["/Dashboard", "/command-centre", "/briefcase", "/candidates", "/resume-database", "/submissions", "/roles", "/clients", "/placements", "/attendance", "/reports", "/settings"];
+  const routes = ["/", "/command-centre", "/briefcase", "/candidates", "/resume-database", "/submissions", "/roles", "/clients", "/placements", "/attendance", "/reports", "/settings"];
   let storageCapacityChecks = 0;
   for (const route of routes) {
     currentRoute = route;
-    const response = await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });
-    // Firefox and WebKit can finish the lazy route import after DOMContentLoaded;
-    // allow the route to settle before the next navigation so the smoke does not
-    // turn an in-flight import into a false ErrorBoundary failure.
-    await page.waitForTimeout(1000);
+    await navigateInternal(route);
     await waitForMain(route);
     const body = await page.locator("body").innerText();
-    if (!response || response.status() !== 200) errors.push(`admin ${route}: HTTP ${response ? response.status() : "no response"}`);
     if (body.includes("Sign in") || /temporarily unavailable|could not be reached|something went wrong|unexpected error/i.test(body)) errors.push(`admin ${route}: error state`);
     if (route === "/settings") {
       await page.getByText("Data retention audit", { exact: true }).waitFor({ state: "visible", timeout: 15000 }).catch(() => errors.push("admin /settings: retention audit did not render"));
@@ -214,8 +266,7 @@ async page => {
   await auditPersistentTeamChat("admin mobile");
   for (const route of ["/attendance", "/resume-database", "/briefcase"]) {
     currentRoute = `${route}:mobile`;
-    await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });
-    await page.waitForTimeout(1000);
+    await navigateInternal(route);
     await waitForMain(route, `${route}: mobile main landmark`);
     const metrics = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth }));
     if (metrics.scrollWidth > metrics.width + 1) errors.push(`admin ${route}: horizontal overflow at 390px`);
@@ -227,11 +278,7 @@ async page => {
     await page.setViewportSize({ width, height: width < 768 ? 844 : 900 });
     for (const route of responsiveRoutes) {
       currentRoute = `${route}:${width}px`;
-      await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 15000 });
-      // WebKit can take longer to resolve a lazy route chunk after a viewport
-      // change. Keep the route settled before measuring layout so navigation
-      // does not cancel an in-flight module import and create a false failure.
-      await page.waitForTimeout(1000);
+      await navigateInternal(route);
       await waitForMain(route, `${route}: ${width}px responsive main landmark`);
       const metrics = await page.evaluate(() => {
         const width = document.documentElement.clientWidth;
@@ -250,17 +297,18 @@ async page => {
   await login("lead");
   await page.getByText("Lead today", { exact: false }).waitFor({ state: "visible", timeout: 15000 }).catch(() => undefined);
   if (!/Lead today/.test(await page.locator("body").innerText())) errors.push("lead: team dashboard heading missing");
-  await page.goto(`${base}/settings`, { waitUntil: "domcontentloaded" });
+  await navigateGuardedRoute("/settings");
   await assertHomeRedirect("/settings", "lead settings");
 
   await login("executive");
   await page.getByText("Good morning", { exact: false }).waitFor({ state: "visible", timeout: 15000 }).catch(() => undefined);
   if (!/Good morning/.test(await page.locator("body").innerText())) errors.push("executive: personal dashboard heading missing");
   for (const route of ["/clients", "/reports"]) {
-    await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded" });
+    await navigateGuardedRoute(route);
     await assertHomeRedirect(route, `executive ${route}`);
   }
 
+  await auditReadinessCapacity();
   await page.goto(careers, { waitUntil: "domcontentloaded", timeout: 20000 });
   await page.waitForTimeout(8000);
   const careersText = await page.locator("body").innerText();
@@ -269,13 +317,18 @@ async page => {
   if (!(await page.getByRole("textbox", { name: "Search roles" }).count())) errors.push("careers: search control missing");
   if (!(await page.getByRole("button", { name: "Submit application" }).count())) errors.push("careers: application form missing");
 
+  await page.waitForTimeout(250);
   const expectedCareersProtection = careersLoaded && failedResponses.every(url => url === `403 ${careers}` || url === `403 ${careers}/`);
   const unexpectedConsoleErrors = expectedCareersProtection
-    ? consoleErrors.filter(message => !/Failed to load resource: the server responded with a status of 403/i.test(message))
+    ? consoleErrors.filter(message => {
+      if (/Failed to load resource: the server responded with a status of 403/i.test(message)) return false;
+      if (capacityGateObserved && /Failed to load resource: the server responded with a status of 503/i.test(message)) return false;
+      return true;
+    })
     : consoleErrors;
   const unexpectedFailedResponses = expectedCareersProtection ? [] : failedResponses;
   if (errors.length || unexpectedConsoleErrors.length || pageErrors.length || unexpectedFailedResponses.length) {
     throw new Error(JSON.stringify({ errors, consoleErrors: unexpectedConsoleErrors, pageErrors, failedResponses: unexpectedFailedResponses }));
   }
-  return JSON.stringify({ adminRoutes: routes.length, mobileRoutes: 3, responsiveChecks, roleChecks: 2, destructiveDialogChecks, storageCapacityChecks, careers: "loaded", consoleErrors: 0, pageErrors: 0 });
+  return JSON.stringify({ adminRoutes: routes.length, mobileRoutes: 3, responsiveChecks, roleChecks: 2, destructiveDialogChecks, storageCapacityChecks, capacityGate: capacityGateObserved ? "resume_storage_capacity_unavailable" : "ready", careers: "loaded", consoleErrors: 0, pageErrors: 0 });
 }

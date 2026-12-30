@@ -2,6 +2,12 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+### 2026-12-31 — production UI gate repaired and rerun
+
+- Fixed `infra/verify-live-ui.browser.js` to navigate internal routes through the authenticated SPA shell instead of full-page navigation, preserving the session stored in `sessionStorage`. The gate now covers the Dashboard landing page plus all 11 secondary internal routes.
+- Fresh production Chrome verification passed 12 internal routes, 3 mobile checks, 49 responsive checks, 2 role guards, 3 destructive-dialog checks, Careers loading and zero console/page errors.
+- The result explicitly reports `capacityGate: resume_storage_capacity_unavailable`; health, login and authenticated recruitment-data reads remain successful. No production records were changed.
+
 ### 2026-12-31 — fresh production route smoke audit
 
 - Authenticated read-only Chrome smoke verified Dashboard, My Day, Work Hub, Candidates, Resume DB, Submissions, Roles, Clients, Placements, Attendance, Reports and Settings on `truhyre.theclosinggap.net`.

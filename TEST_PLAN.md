@@ -2,6 +2,12 @@
 
 ## Current continuation recheck — 30 December 2026
 
+## Current production UI gate — 31 December 2026
+
+- Repaired the browser verifier's internal navigation to use authenticated SPA links/history, because full-page navigation discarded the session token in the runner and produced false route failures.
+- Fresh Chrome run passed 12 internal routes (Dashboard plus 11 secondary routes), 3 mobile checks, 49 responsive checks, 2 role guards, 3 destructive-dialog checks, Careers loading and zero console/page errors.
+- The gate records the known `resume_storage_capacity_unavailable` readiness state explicitly; it does not treat that single capacity condition as a route failure. Other readiness/API failures remain fatal.
+
 - Hardened the Team Chat API boundary so leading/trailing whitespace is normalized and whitespace-only messages are rejected before persistence. Focused chat schema/API tests and the complete backend regression pass; no production message was created.
 - Added `infra/benchmark-bulk-upload.py`, a synthetic multipart load harness for the bulk resume endpoint. It requires `--allow-staging`, rejects the live Oracle, Vercel and Careers hostnames, reads the QA password only from the environment, and reports HTTP success, files accepted and latency percentiles. No staging or production data was created during this implementation check; Python compilation and the production-host safety refusal both passed.
 - The current local release gate remains 18/18 with 270 frontend tests and 348 backend tests. The current Vercel deployment remains Ready/Production Current, and bundle verification reports no runtime drift from the verified functional release.
