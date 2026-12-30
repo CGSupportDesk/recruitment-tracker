@@ -20,3 +20,7 @@ PDF.js is now dynamically imported only when an HR user opens a preview, rather 
 ## 2026-12-30 — Bounded workspace bootstrap
 
 The Oracle compatibility bootstrap now caps clients, roles and legacy candidate rows at 500 by default (1,000 maximum) and computes exact per-client role/application totals with grouped PostgreSQL queries. The Clients page consumes these rollups so bounded transport does not create inaccurate totals. Focused backend and Clients UI regressions passed; the full release gate is the release-level verification for this change.
+
+## 2026-12-30 — Post-rollout search benchmark
+
+The read-only authenticated benchmark was rerun after the guarded Oracle rollout. At concurrency 4, the first ranked `engineer` burst returned 20/20 HTTP 200 with median 348.7ms and p95 2,749.0ms; an immediate repeat returned 20/20 with median 239.3ms and p95 368.4ms. The no-query burst returned 20/20 with median 238.3ms and p95 520.9ms. A follow-up ranked run at concurrency 2 returned 20/20 with median 238.0ms and p95 266.7ms. Search correctness is intact; the cold-start variance remains open and no data mutation or capacity change was made.
