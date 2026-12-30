@@ -144,6 +144,17 @@ describe('RolesPage', () => {
     expect(actions.createCandidateWithResume).not.toHaveBeenCalled();
   });
 
+  it('requires a resume before creating a role candidate profile', () => {
+    const actions = renderPage();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Add candidate' }));
+    fireEvent.change(screen.getByLabelText('Candidate name'), { target: { value: 'Resume Required Candidate' } });
+    fireEvent.submit(screen.getByLabelText('Resume file').closest('form')!);
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Upload a PDF or DOCX resume to create the candidate profile.');
+    expect(actions.createCandidateWithResume).not.toHaveBeenCalled();
+  });
+
   it('keeps role intake open and preserves the resume when the upload API rejects it', async () => {
     const actions = renderPage({ createCandidateWithResume: vi.fn().mockRejectedValue(new Error('Resume service unavailable')) });
 
