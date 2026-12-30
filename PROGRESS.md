@@ -12,6 +12,7 @@
 - Re-ran the complete release gate after the verifier correction: all 19 checks passed in 289.1 seconds, with 279 frontend tests across 35 files and 355 backend tests. The only non-blocking output remains intentional ErrorBoundary failure-path logging and the existing pytest-asyncio deprecation warning.
 - Removed the Team Chat popup's hard 420px minimum height; its fixed height is now fully viewport-aware so compact laptop/mobile viewports cannot clip the panel above the bubble. Focused TeamChat/AppShell QA passes 29/29, lint and production build pass.
 - GitHub Actions completed successfully for `7ebd882`: backend, frontend and hosted-smoke workflows passed. The live marker now matches `7ebd882`, and live bundle verification passes.
+- Added a negative private-resume authorization regression: an HR Executive cannot preview an unassigned candidate's file, while assigned preview behavior remains covered. Full backend regression now passes 356 tests; only the existing pytest-asyncio deprecation warning remains.
 
 ### Current repository recheck
 

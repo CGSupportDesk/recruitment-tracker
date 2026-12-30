@@ -3388,6 +3388,38 @@ def test_executive_resume_preview_keeps_assigned_candidate_scope(tmp_path, monke
     assert 'applications.assigned_to' in statement_text[0]
 
 
+def test_executive_resume_preview_rejects_unassigned_candidate(tmp_path, monkeypatch):
+    from backend.app.main import settings
+    from backend.app.models import Resume
+
+    resume_id = UUID('00000000-0000-0000-0000-000000000014')
+    (tmp_path / 'private.pdf').write_bytes(b'%PDF-1.7 private resume')
+    monkeypatch.setattr(settings, 'resume_storage_root', str(tmp_path))
+    statement_text = []
+
+    class FakeSession:
+        async def scalar(self, statement):
+            statement_text.append(str(statement))
+            return None
+
+    async def resume_database():
+        yield FakeSession()
+
+    app.dependency_overrides[get_db] = resume_database
+    try:
+        response = TestClient(app).get(
+            f'/api/v1/resumes/{resume_id}/content',
+            headers={'Authorization': f'Bearer {token("hr_executive")}', 'Range': 'bytes=0-6'},
+        )
+    finally:
+        app.dependency_overrides[get_db] = no_database
+
+    assert response.status_code == 404
+    assert response.json()['detail'] == 'Resume not found.'
+    assert 'owner_id' in statement_text[0]
+    assert 'applications.assigned_to' in statement_text[0]
+
+
 def test_candidate_csv_import_rejects_oversized_file_without_truncating():
     from backend.app.main import settings
 

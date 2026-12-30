@@ -5,6 +5,7 @@
 - Latest complete release-gate rerun after this QA-harness change passed all 19 checks in 289.1 seconds: 279 frontend tests and 355 backend tests, with lint, build, API typing, bundle/security, dependency and recovery-safety checks green.
 - Responsive Team Chat regression: the popup no longer has a hard minimum height and now remains bounded by `calc(100vh - 8rem)` on compact viewports; focused tests, lint and production build pass.
 - CI/live evidence: GitHub Actions backend and frontend jobs plus hosted smoke passed for `7ebd882`; the custom-domain release marker and live bundle verifier now match that commit.
+- Resume privacy coverage now includes both assigned-success and unassigned-denial cases for HR Executives; the full backend suite passes 356 tests.
 - Latest full release gate passed all 19 checks in 181.2 seconds: 279 frontend tests across 35 files and 355 backend tests, with lint, production build, API typing, bundle/security checks, dependency audit and backup/restore/OCI safety checks passing. Only intentional ErrorBoundary failure-path logging and the existing pytest-asyncio deprecation warning remain non-blocking.
 - CI parity: the GitHub frontend job now runs the legacy build-dependency and legacy presence-heartbeat invariant checks in addition to the local release-gate coverage.
 - Hosted continuity recheck passed: internal/careers shells 200, retired Vercel API routes 410 and unauthenticated Oracle candidate search 401, with only the approved resume-capacity readiness exception.
