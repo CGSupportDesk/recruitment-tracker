@@ -2,12 +2,12 @@
 
 ## Current publication note
 
-- Repository `main` now contains commit `1d292e9`, which changes Team Chat to a fixed popup above the floating bubble so opening chat never reserves a layout column or narrows the page. Local lint, production build and the full 19-check release gate pass. The live-domain verifier currently still reports the prior release until the connected Vercel promotion completes; do not treat this source commit as live until that verifier passes.
-- `https://truhyre.theclosinggap.net` is currently serving the verified commit-bound release `11817be`; its frontend runtime is unchanged from the verified Team Chat release `7d02ee6`.
+- Repository `main` contains commit `1d292e9`, which changes Team Chat to a fixed popup above the floating bubble so opening chat never reserves a layout column or narrows the page. Local lint, production build and the full 19-check release gate pass.
+- `https://truhyre.theclosinggap.net` is now serving the verified commit-bound runtime release `1d292e9`. `infra/verify-live-bundle.ps1` passes: the live release marker matches the source commit and the bundle content hash matches despite Vercel asset-name differences.
 - Live bundle verification passed with matching local/live `truhyre-release` markers. Vercel’s build-environment asset naming differs, but the referenced bundle content hash matches and no runtime drift is present.
 - The authenticated hosted UI matrix passes across Chrome, Edge, Firefox and WebKit: 12 internal routes, 3 mobile routes, 49 responsive checks, 2 role checks, 3 destructive-dialog checks, Team Chat bubble/popup geometry and zero internal console/page errors.
 - Team Chat is live with a floating bubble, unread counts, persistent incoming-message alerts, direct open-chat actions and a non-overlapping responsive popup/side rail.
-- A direct CLI production-publish attempt was rejected by the Vercel Hobby daily deployment quota (`api-deployments-free-per-day`); Git-connected promotion subsequently served `11817be` without runtime drift.
+- A direct CLI production-publish attempt was rejected by the Vercel Hobby daily deployment quota (`api-deployments-free-per-day`); Git-connected promotion subsequently served `1d292e9` without runtime drift.
 - `.vercelignore` now excludes local QA captures, audit archives and development credentials from direct Vercel upload contexts; it does not alter the Git-connected production source or runtime.
 - Oracle readiness is accepted only with the documented `resume_storage_capacity: unavailable` exception. No billing, DNS, production-data or infrastructure change was made.
 

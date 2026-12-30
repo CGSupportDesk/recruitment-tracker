@@ -7,7 +7,7 @@
 - Removed the opened-chat side-column layout coupling. Team Chat now remains a floating bubble when closed and opens as a fixed popup above the bubble, so it does not reserve width or squeeze candidate tables and other pages.
 - Updated AppShell and TeamChat regression coverage for fixed popup geometry and unchanged page layout. Focused TeamChat/AppShell QA passes 29/29; lint and production build pass.
 - Full release gate passes all 19 checks in 180.4 seconds: 279 frontend tests across 35 files, 355 backend tests, API typing, security/bundle checks, dependency audit and backup/restore/OCI safety.
-- Commit `1d292e9` is pushed to `main`. The live-domain verifier still sees the previous production release at this checkpoint; connected Vercel promotion must be verified separately.
+- Commit `1d292e9` is pushed to `main`. Connected Vercel promotion is now verified: the live release marker is `1d292e9` and `infra/verify-live-bundle.ps1` passes with matching content hash.
 
 ### Current repository recheck
 
