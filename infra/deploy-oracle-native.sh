@@ -120,10 +120,12 @@ STAFF_LOGIN_RATE_WINDOW_SECONDS=${STAFF_LOGIN_RATE_WINDOW_SECONDS:-300}
 BCRYPT_ROUNDS=${BCRYPT_ROUNDS:-10}
 CANDIDATE_RETENTION_DAYS=${CANDIDATE_RETENTION_DAYS:-730}
 REQUIRE_RESUME_STORAGE_READY=${REQUIRE_RESUME_STORAGE_READY:-true}
-# Keep a hard 1 GiB floor on the Always Free VM. The storage check is a
-# readiness guard, so a 10 GiB floor would take the API offline while the
-# existing private resume volume still has usable capacity.
+# Keep a hard 1 GiB free-space floor and require the approved 50 GiB total
+# resume-volume capacity. The total-capacity gate prevents a future rollout
+# from presenting an undersized boot disk as production-ready; it does not
+# create or resize any Oracle resource.
 MIN_RESUME_FREE_BYTES=${MIN_RESUME_FREE_BYTES:-1073741824}
+MIN_RESUME_TOTAL_BYTES=${MIN_RESUME_TOTAL_BYTES:-53687091200}
 GROQ_API_KEY_1=${GROQ_API_KEY_1:-}
 GROQ_API_KEY_2=${GROQ_API_KEY_2:-}
 GROQ_MODEL=${GROQ_MODEL:-openai/gpt-oss-20b}

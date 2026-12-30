@@ -2,6 +2,7 @@
 
 ## Current session — operational workflow UX and QA hardening
 
+- Corrected the native Oracle deployment default so `MIN_RESUME_TOTAL_BYTES` defaults to 50 GiB alongside the free-space floor. Future guarded rollouts now fail closed on an undersized resume volume; no Oracle resource, billing state or live environment was changed.
 - Read-only mobile Careers recheck passed using Playwright mobile emulation: the page loaded after the edge challenge, retained 27 roles, search and location controls, role-detail expansion and the full application form. No candidate data was entered or submitted.
 - Fresh read-only hosted continuity recheck passed: Oracle `/api/health` reports provider `oracle`, configured `true`; `/ready` reports `ready` with database and resume storage checks `ok`. Careers loads 27 open roles, role-location filtering, accessible role-detail expansion and the application form; no application was submitted.
 - Added a release-gate invariant requiring every Vercel API handler to call the fail-closed legacy API guard; all 12 handlers pass the new static check. The full 17-check release gate passed with 267 frontend tests and 345 backend tests, and the guard commit is pushed to `main`.
