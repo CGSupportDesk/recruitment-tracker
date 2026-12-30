@@ -76,4 +76,20 @@ describe('DashboardPage charts', () => {
     expect(screen.getByLabelText('Candidates: 1')).toBeInTheDocument();
     expect(screen.getAllByLabelText('Filled: 0')).toHaveLength(2);
   });
+
+  it('shows explicit empty states instead of blank chart panels when there is no data', () => {
+    render(<DashboardPage clients={[]} roles={[]} candidates={[]} />);
+
+    expect(screen.getByText('No monthly activity yet')).toBeInTheDocument();
+    expect(screen.getByText('No candidate status data yet')).toBeInTheDocument();
+    expect(screen.getByText('No role status data yet')).toBeInTheDocument();
+    expect(screen.getByText('No active role aging data yet')).toBeInTheDocument();
+    expect(screen.getByText('Total Clients').parentElement?.parentElement).toHaveTextContent('0');
+    expect(screen.getByText('Active Clients').parentElement?.parentElement).toHaveTextContent('0');
+    expect(screen.getByText('Total Roles').parentElement?.parentElement).toHaveTextContent('0');
+    expect(screen.getByText('Selected Candidates').parentElement?.parentElement).toHaveTextContent('0');
+    expect(screen.getByLabelText('Roles: 0')).toBeInTheDocument();
+    expect(screen.getByLabelText('Candidates: 0')).toBeInTheDocument();
+    expect(screen.getAllByLabelText('Filled: 0')).toHaveLength(2);
+  });
 });

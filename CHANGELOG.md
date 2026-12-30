@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added dashboard regression coverage for explicit empty states across monthly activity, candidate status, role status and aging charts; zero-valued KPI and summary metrics remain visible. Dashboard QA passes 2/2 and the full frontend suite now passes 268 tests across 35 files.
 - Re-ran current hosted QA: Chrome passed 11 internal routes, 3 mobile routes, 49 responsive checks, role guards, destructive-dialog checks, storage-capacity state and Careers loading with zero console/page errors; the Oracle API verifier passed 35/35 read-only contract checks across all three roles.
 - Added a shared `min-width: 0` rule for workspace grids and child sections so long labels and controls wrap within the available page column instead of pushing content underneath Team Chat. Focused layout QA passed 33/33, lint and production build passed; commit `007a5cd` is pushed.
 - Re-ran the full 17-check release gate after the workspace overflow fix: 267 frontend tests and 346 backend tests passed, with no new warnings beyond the known test-path logging and pytest-asyncio deprecation notice.
@@ -10,6 +11,7 @@
 - Full 17-check release gate re-run after the Settings fix passed with 267 frontend tests and 346 backend tests.
 - Added explicit native `name` attributes to the login username and password fields for browser autofill and accessibility compatibility. Focused LoginPage QA passed 3/3, lint and production build passed; commit `c49ea03` is pushed. Live promotion remains pending the Vercel free daily deployment quota reset.
 - Re-ran the complete 17-check release gate after the login form hardening: 267 frontend tests and 346 backend tests passed, with lint, production build, API typing, bundle budget, secret scan, dependency audit and backup/restore/OCI safety all green.
+- Re-ran the complete 17-check release gate after the dashboard coverage: 268 frontend tests and 346 backend tests passed, with lint, production build, API typing, bundle budget, secret scan, dependency audit and backup/restore/OCI safety all green.
 - Reworked shared workspace margins so the permanent Team Chat column cannot hide the right side of dense operational pages. The chat dock now reserves 280–320px, and Candidates, Roles, Clients, Reports, Admin presence and Settings tables switch to labelled cards below 1320px of actual content width. Release gate: 17/17 checks, 267 frontend tests and 346 backend tests passed. Source commits `f557fc7` and `259b0ea` are pushed; Vercel promotion is waiting on the free-plan daily deployment quota.
 - Fixed live dashboard chart clipping beside the always-open Team Chat: chart cards now allow grid shrinking, the status donut uses a responsive radius with no overflowing external labels, and numeric status summaries remain visible. Focused Dashboard QA, lint and production build pass.
 - Corrected the Oracle backend README to reference the current migration inventory through `029`.
