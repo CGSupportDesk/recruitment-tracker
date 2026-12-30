@@ -5,7 +5,7 @@
 ### Latest repository recheck — 31 December 2026
 
 - Existing-profile role intake coverage: RolesPage passes 9/9 focused tests, including database search, profile reuse and action delegation; the backend route regression passes for successful linking and existing-resume response semantics.
-- Full release gate passed all 19 checks in 193.2 seconds: 270 frontend tests across 35 files, 354 backend tests, lint, production build, API typing, bundle security, dependency scans and backup/restore/OCI safety checks.
+- Latest release gate after persistent Team Chat alerts passed all 19 checks in 136.7 seconds: 273 frontend tests across 35 files, 354 backend tests, lint, production build, API typing, bundle security, dependency scans and backup/restore/OCI safety checks. The only non-blocking output remains intentional ErrorBoundary test logging and the existing pytest-asyncio deprecation warning.
 
 - Full release gate passed all 19 checks in 99.9 seconds: 269 frontend tests across 35 files, 353 backend tests, lint, production build, API typing, bundle security, dependency scans and backup/restore/OCI safety checks.
 - The emitted initial bundle now has a focused sensitive-marker scan; the current production build passes with no database URL, provider host, private-key header or credential prefix in the entry bundle. The tracked-secret scan also passes across 286 tracked files.

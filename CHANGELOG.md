@@ -8,6 +8,7 @@
 - Verified the desktop table release is live on Vercel deployment `dpl_FNiDDLcMzAhFzjfsZ4WdsoBCC7Ka`, Production Current, custom-domain aliased and source-bound to `2421338`.
 - Accessibility: notification badges now expose their visible count in the notification button's accessible name, with regression coverage.
 - Release traceability: source commit `9064cd1` is pushed to `main`; focused AppShell QA, lint, production build and documentation checks pass. Vercel production remains documented separately until the commit is observed in the current deployment.
+- UX: Team Chat incoming-message alerts now persist until opened or explicitly dismissed, so a short-lived toast cannot cause a missed message. Messages arriving while the popup is open are visible in the conversation without creating a redundant alert; focused TeamChat/AppShell QA passes 26/26 and the complete 19-check release gate passes with 273 frontend and 354 backend tests.
 - Verified the role-intake release is live on Vercel deployment `dpl_AR9Hh3SJ73LNHs5VBUBwbWDxXqk5`, Production Current, custom-domain aliased and source-bound to `7d8a8cc`.
 
 - Improved Team Chat popup accessibility without changing its floating-bubble layout: opening moves focus to the composer, Escape closes the popup and returns focus to the bubble, and initial page load no longer steals focus. Focused TeamChat/AppShell QA passes 23/23; the full frontend suite passes 269 tests across 35 files.

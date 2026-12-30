@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Bell,
   BriefcaseBusiness,
@@ -106,15 +106,10 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
     return () => { active = false; activityEvents.forEach((eventName) => window.removeEventListener(eventName, markUserActivity)); document.removeEventListener('visibilitychange', refreshOnVisibility); window.clearInterval(interval); window.clearInterval(heartbeatInterval); };
   }, [profile, notificationRetry]);
 
-  useEffect(() => {
-    if (!chatToasts.length) return undefined;
-    const timeout = window.setTimeout(() => setChatToasts((current) => current.slice(1)), 6500);
-    return () => window.clearTimeout(timeout);
-  }, [chatToasts]);
-
   const handleIncomingChatMessage = (message: ChatMessage) => {
     setChatToasts((current) => [...current.filter((item) => item.id !== message.id), message]);
   };
+  const clearChatToasts = useCallback(() => setChatToasts([]), []);
 
   const openChatFromToast = (messageId?: string) => {
     setChatToasts((current) => messageId ? current.filter((item) => item.id !== messageId) : []);
@@ -212,7 +207,7 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
 
           <div className="min-w-0" data-layout="workspace-with-chat">
             <main ref={mainRef} id="main-content" aria-label="Main content" tabIndex={-1} className="min-w-0 flex-1 outline-none"><h1 className="sr-only">{pageTitle}</h1><Outlet /></main>
-            {profile && <TeamChat profile={profile} onIncomingMessage={handleIncomingChatMessage} openRequest={chatOpenRequest} />}
+            {profile && <TeamChat profile={profile} onIncomingMessage={handleIncomingChatMessage} onOpen={clearChatToasts} openRequest={chatOpenRequest} />}
           </div>
         </div>
       </div>

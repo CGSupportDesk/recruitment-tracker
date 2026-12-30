@@ -260,6 +260,22 @@ describe('role-specific navigation', () => {
     expect(screen.getByRole('dialog', { name: 'Team chat' })).toBeInTheDocument();
   });
 
+  it('keeps an incoming message alert visible until it is opened or dismissed', async () => {
+    vi.useFakeTimers();
+    vi.mocked(fetchChat)
+      .mockResolvedValueOnce({ messages: [], unread_count: 0 })
+      .mockResolvedValueOnce({ messages: [{ id: 'chat-persistent', sender_id: 'lead-1', sender_name: 'HR Lead', body: 'Do not miss this update.', created_at: '2026-12-31T09:00:00Z' }], unread_count: 1 });
+    render(<MemoryRouter initialEntries={['/']}><AppShell profile={{ id: 'admin-1', username: 'admin', full_name: 'Admin', role: 'admin' }} /></MemoryRouter>);
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+    act(() => { document.dispatchEvent(new Event('visibilitychange')); });
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    act(() => { vi.advanceTimersByTime(30_000); });
+    expect(screen.getByText('Do not miss this update.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Open team chat for message from HR Lead' }));
+    expect(screen.queryByText('Do not miss this update.')).not.toBeInTheDocument();
+  });
+
   it('pauses chat and notification polling in hidden tabs and refreshes on return', async () => {
     vi.useFakeTimers();
     Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });

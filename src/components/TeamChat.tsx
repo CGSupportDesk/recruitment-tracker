@@ -5,10 +5,11 @@ import { fetchChat, markChatRead, sendChatMessage, type AuthProfile, type ChatMe
 type TeamChatProps = {
   profile: AuthProfile;
   onIncomingMessage?: (message: ChatMessage) => void;
+  onOpen?: () => void;
   openRequest?: number;
 };
 
-export function TeamChat({ profile, onIncomingMessage, openRequest = 0 }: TeamChatProps) {
+export function TeamChat({ profile, onIncomingMessage, onOpen, openRequest = 0 }: TeamChatProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
@@ -39,7 +40,7 @@ export function TeamChat({ profile, onIncomingMessage, openRequest = 0 }: TeamCh
       hasLoadedRef.current = true;
       setMessages(result.messages);
       setUnreadCount(result.unread_count);
-      incoming.forEach((message) => onIncomingMessage?.(message));
+      if (!isOpenRef.current) incoming.forEach((message) => onIncomingMessage?.(message));
       if (isOpenRef.current) setUnreadCount(0);
     } catch (reason) {
       if (requestId === loadRequestRef.current) setLoadError(reason instanceof Error ? reason.message : 'Unable to load team chat.');
@@ -75,8 +76,11 @@ export function TeamChat({ profile, onIncomingMessage, openRequest = 0 }: TeamCh
   }, [isOpen, openRequest]);
 
   useEffect(() => {
-    if (openRequest > 0) setIsOpen(true);
-  }, [openRequest]);
+    if (openRequest > 0) {
+      setIsOpen(true);
+      onOpen?.();
+    }
+  }, [onOpen, openRequest]);
 
   useLayoutEffect(() => {
     if (!stickToBottomRef.current || !logRef.current) return;
@@ -101,7 +105,7 @@ export function TeamChat({ profile, onIncomingMessage, openRequest = 0 }: TeamCh
   }
 
   return <>
-    <button ref={bubbleRef} type="button" className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand-700 text-white shadow-lift transition hover:-translate-y-0.5 hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-700" aria-label={isOpen ? 'Hide team chat' : unreadCount ? `Open team chat, ${unreadCount} unread ${unreadCount === 1 ? 'message' : 'messages'}` : 'Open team chat'} aria-controls="team-chat-dialog" aria-expanded={isOpen} onClick={() => setIsOpen((current) => !current)}>
+    <button ref={bubbleRef} type="button" className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand-700 text-white shadow-lift transition hover:-translate-y-0.5 hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-700" aria-label={isOpen ? 'Hide team chat' : unreadCount ? `Open team chat, ${unreadCount} unread ${unreadCount === 1 ? 'message' : 'messages'}` : 'Open team chat'} aria-controls="team-chat-dialog" aria-expanded={isOpen} onClick={() => { const nextOpen = !isOpen; setIsOpen(nextOpen); if (nextOpen) onOpen?.(); }}>
       <MessageSquare size={22} />
       {unreadCount > 0 && <span className="absolute -right-1 -top-1 flex min-h-5 min-w-5 items-center justify-center rounded-full border-2 border-white bg-brand-500 px-1 text-[10px] font-bold text-white">{unreadCount > 99 ? '99+' : unreadCount}</span>}
     </button>

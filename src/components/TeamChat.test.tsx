@@ -51,6 +51,19 @@ describe('TeamChat', () => {
     expect(screen.getByRole('button', { name: /1 unread message/ })).toBeInTheDocument();
   });
 
+  it('does not notify the host for a message that arrives while the popup is open', async () => {
+    vi.useFakeTimers();
+    const onIncomingMessage = vi.fn();
+    mocks.fetchChat.mockResolvedValueOnce({ messages: [], unread_count: 0 }).mockResolvedValueOnce({ messages: [message], unread_count: 0 });
+    mocks.markChatRead.mockResolvedValue({ ok: true });
+    render(<TeamChat profile={profile} onIncomingMessage={onIncomingMessage} />);
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    fireEvent.click(screen.getByRole('button', { name: 'Open team chat' }));
+    act(() => { vi.advanceTimersByTime(15_000); });
+    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+    expect(onIncomingMessage).not.toHaveBeenCalled();
+  });
+
   it('does not notify twice when a later poll repeats the same message', async () => {
     vi.useFakeTimers();
     const onIncomingMessage = vi.fn();

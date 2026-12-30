@@ -11,6 +11,7 @@
 - Verified the latest UI source is live: Vercel deployment `dpl_FNiDDLcMzAhFzjfsZ4WdsoBCC7Ka` is Ready/Production Current, aliased to `truhyre.theclosinggap.net`, and source-bound to `2421338`.
 - Improved the global notification control's accessible name to announce the visible notification count; AppShell QA passes 18/18, lint and production build pass.
 - Pushed commit `9064cd1` to `main`, adding the visible notification count to the notification button's accessible name. The focused AppShell slice passes 18/18, lint/build/docs checks pass, and the current Vercel deployment still needs to be re-verified before this source is called live.
+- Hardened Team Chat alerts so incoming message previews remain visible until the user opens the chat or explicitly dismisses them; alerts are no longer auto-removed after 6.5 seconds. Messages received while the popup is already open do not create redundant alerts. Focused TeamChat/AppShell QA passes 26/26, and the complete 19-check release gate passes in 136.7 seconds with 273 frontend tests across 35 files and 354 backend tests. The current Vercel deployment still needs verification.
 - Verified the source is live: Vercel deployment `dpl_AR9Hh3SJ73LNHs5VBUBwbWDxXqk5` is Ready/Production Current and aliased to `truhyre.theclosinggap.net`, with commit `7d8a8cc` visible in the deployment source. Hard-reloaded browser QA confirmed the requested Team Chat bubble/popup behavior in production.
 
 ### 2026-12-31 — complete local release gate restored
