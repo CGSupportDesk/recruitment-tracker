@@ -1,5 +1,10 @@
 # truhyre Progress
 
+## 2026-12-31 — Auditable Admin presence overrides
+
+- Added an audit event whenever an Admin changes a staff member's Available/Away/OOO override. The persisted status and manual override remain unchanged; the action is now traceable with actor, target user and selected status.
+- Added a backend regression proving the override response and `presence.updated` audit record are written together. Focused backend QA passes 23 tests in the affected API subset; the full backend regression is being rerun after this change.
+
 ## Current session — operational workflow UX and QA hardening
 
 ### 2026-12-31 — Refined focus styling

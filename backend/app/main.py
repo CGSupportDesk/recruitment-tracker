@@ -2382,6 +2382,7 @@ async def update_presence(user_id: UUID, payload: dict[str, str], claims: dict =
         presence.manual_status = status if status in {'away', 'ooo'} else None
         presence.last_seen_at = now if status == 'available' else presence.last_seen_at
         presence.updated_at = now
+    await write_audit(db, claims, 'presence.updated', 'staff_presence', user_id, {'status': status})
     await db.commit()
     await db.refresh(presence)
     return {'presence': serialize_presence(user, presence, now)}

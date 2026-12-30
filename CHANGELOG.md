@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-31
+
+- Security/audit: Admin team-presence overrides now create a `presence.updated` audit event containing the actor, target staff member and selected status. Added regression coverage for the persisted response and audit record.
+
 ## Unreleased
 
 - UX: removed the large mouse-focus rings from shared fields, global candidate search and Briefcase controls. Keyboard focus remains visibly marked with the brand-accessible state. AppShell focused QA passes 22/22 and the full frontend suite passes 286 tests.

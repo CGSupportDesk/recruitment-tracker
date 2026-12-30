@@ -3263,6 +3263,43 @@ def test_notifications_requires_authentication():
     assert response.status_code == 401
 
 
+def test_admin_presence_override_writes_an_audit_event(monkeypatch):
+    from backend.app import main
+    from backend.app.models import StaffPresence, StaffUser
+
+    user_id = UUID('00000000-0000-0000-0000-000000000070')
+    user = StaffUser(id=user_id, username='team.member', full_name='Team Member', password_hash='hash', role='hr_executive')
+    audit_calls = []
+
+    async def capture_audit(_db, claims, action, entity_type, entity_id, metadata):
+        audit_calls.append((claims, action, entity_type, entity_id, metadata))
+
+    class FakeSession:
+        def __init__(self):
+            self.added = []
+
+        async def get(self, model, entity_id):
+            if model is StaffUser and entity_id == user_id:
+                return user
+            return None
+
+        def add(self, item):
+            self.added.append(item)
+
+        async def commit(self):
+            return None
+
+        async def refresh(self, item):
+            return None
+
+    monkeypatch.setattr(main, 'write_audit', capture_audit)
+    claims = {'id': str(UUID('00000000-0000-0000-0000-000000000001')), 'role': 'admin'}
+    result = asyncio.run(main.update_presence(user_id, {'status': 'ooo'}, claims, FakeSession()))
+
+    assert result['presence']['status'] == 'ooo'
+    assert audit_calls == [(claims, 'presence.updated', 'staff_presence', user_id, {'status': 'ooo'})]
+
+
 def test_public_resume_upload_rejects_oversized_encoded_body_before_decoding():
     from backend.app.main import settings
 
