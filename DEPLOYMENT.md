@@ -88,6 +88,15 @@ Use this guarded sequence during an approved maintenance window:
 3. Deploy Oracle API privately and verify health, CORS, authentication, storage and worker processing.
 4. Verify public career application creates exactly one candidate/application transaction.
 5. Verify internal role isolation and dashboard scopes.
+
+For populated assignment-scope evidence, use the non-mutating verifier against a disposable/staging dataset with `-RequirePopulatedScope`:
+
+```powershell
+$env:TRUHYRE_QA_EXECUTIVE_PASSWORD = '<staging-secret>'
+pwsh -File infra/verify-assigned-scope.ps1 -ApiBaseUrl 'https://staging-api.example' -RequirePopulatedScope
+```
+
+The strict flag fails when the executive has no assigned applications or recruiter tasks, so an empty production dataset cannot be reported as populated scope coverage. Never create synthetic assignments in production solely for QA; record the result as an evidence gap until an approved staging fixture exists.
 6. Deploy Vercel preview and Hostinger staging/static output.
 7. Run smoke and responsive QA.
 8. Obtain explicit authorization for production DNS/custom-domain/cutover actions.
