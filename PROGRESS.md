@@ -3730,3 +3730,9 @@ Last verified in this session:
 
 - Read-only live contract verification passed 35 checks across health, readiness, all three role logins, candidate search, recruitment data, applications, tasks, chat, notifications, command centre, attendance and productivity endpoints.
 - All checks used environment-only QA credentials; no production records or credentials were changed.
+## 2026-12-30 — live search latency recheck
+
+- The bounded read-only benchmark returned 20/20 HTTP 200 for both ranked `engineer` and default Resume Database searches at concurrency 4.
+- Ranked search measured median 386.2 ms and p95 1,503.6 ms; default search measured median 336.2 ms and p95 410.3 ms. Search correctness is stable, default latency meets the 500 ms p95 target, and ranked cold/concurrent variance remains tracked under B-010.
+- No candidate data was created, updated or deleted.
+
