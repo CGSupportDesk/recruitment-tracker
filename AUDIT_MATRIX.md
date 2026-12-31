@@ -2,7 +2,7 @@
 
 This matrix records what is verified in the current repository and what still requires an approved external environment. Local green tests do not count as production cutover evidence.
 
-Current source evidence is synchronized through frontend runtime commit `dbe55d9` and Oracle backend commit `2460a15`; the release gate currently passes 265 frontend tests and 343 backend tests. Both hosted frontend and backend contract/role-isolation evidence are current.
+Current source evidence is synchronized through repository commit `00d494d`; the complete release gate currently passes 289 frontend tests across 35 files and 359 backend tests. Hosted continuity currently confirms both portals, Oracle health, 27 public roles, protected-route and retired-route boundaries, and both approved CORS origins. The readiness exception is limited to the missing private resume-capacity volume.
 
 | Requirement | Current evidence | Status |
 | --- | --- | --- |

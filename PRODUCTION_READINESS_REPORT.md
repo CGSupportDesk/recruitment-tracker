@@ -1,14 +1,13 @@
 # Production Readiness Report
 
-## Current engineering checkpoint — b1a49b5
+## Current engineering checkpoint — 00d494d
 
-- The local release gate passes all 19 checks on source commit `83c4082`: 286 frontend tests across 35 files, 357 backend tests, lint, production build, API typing, bundle/security checks and backup/restore/OCI safety checks. Vercel deployment `EhPKX8bEmU5PUULmmCGcDHoDwpyq` is successful and the live shell is commit-bound to `b1a49b5`.
-- Team Chat source and hosted-UI verification are synchronized around the no-cover contract: a fixed unread bubble, an in-flow opened panel, desktop side-column reservation, stacked-panel reveal and zero main/panel intersection. Vercel deployment `4Rrob5ReFRRtxz2L9qYqEiXYmh8s` is successful, and live-bundle verification confirms the custom domain is commit-bound to `1e87867`.
-- The hosted live bundle includes the `83c4082` runtime changes; lazy asset names differ across build environments but content verification passes.
-- Hosted continuity passed over HTTPS, including internal/Careers shells, Oracle health, 27 public roles, protected-route authentication, retired-route retirement and both CORS origins.
+- The local release gate passes all 19 checks on source commit `00d494d`: 289 frontend tests across 35 files, 359 backend tests, lint, production build, API typing, bundle/security checks and backup/restore/OCI safety checks.
+- Team Chat source and hosted-UI verification remain synchronized around the no-cover contract: a fixed unread bubble, persistent incoming-message alerts, an in-flow opened panel, desktop side-column reservation, mobile stacking and zero main/panel intersection.
+- The latest read-only hosted continuity pass confirms internal/Careers shells 200, Oracle health 200, 27 public roles, protected search 401, retired legacy routes 410 and both CORS origins. `/ready` is 503 only for `resume_storage_capacity: unavailable`.
 - Oracle resume capacity, off-host disaster recovery, formal UAT/beta and broader accessibility/performance/device certification remain open release-readiness items.
 
-## Latest engineering checkpoint — 31 December 2026
+## Historical engineering checkpoint — 31 December 2026
 
 - Local release evidence is current: 284 frontend tests across 35 files and 357 backend tests pass, with lint, production build, API typing, security/bundle checks, dependency audit and backup/restore/OCI safety checks green.
 - The dashboard accessibility improvement in `54eb85c` is verified locally but is not claimed live. `infra/verify-live-bundle.ps1` reports the custom alias remains source-bound to `7447d52`; GitHub’s Vercel status reports `upgradeToPro=build-rate-limit`. No paid upgrade or repeated production deployment attempt was made.
