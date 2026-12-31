@@ -146,6 +146,56 @@ def test_staff_login_rate_limit_only_checks_redis_availability(monkeypatch):
     assert redis.closed is True
 
 
+def test_internal_chat_rate_limit_allows_burst_budget_and_sets_window(monkeypatch):
+    redis = FakeRedis()
+    monkeypatch.setattr(rate_limit.Redis, 'from_url', lambda *_args, **_kwargs: redis)
+    monkeypatch.setattr(
+        rate_limit,
+        'get_settings',
+        lambda: SimpleNamespace(redis_url='redis://test', internal_chat_rate_limit=120, internal_chat_rate_window_seconds=60),
+    )
+
+    asyncio.run(rate_limit.internal_chat_rate_limit(FakeRequest()))
+
+    assert redis.count == 1
+    assert redis.expiry == 60
+    assert redis.last_key == 'truhyre:internal-chat:203.0.113.10'
+    assert redis.closed is True
+
+
+def test_internal_chat_rate_limit_rejects_floods_and_fails_closed(monkeypatch):
+    redis = FakeRedis(count=120, ttl=23)
+    monkeypatch.setattr(rate_limit.Redis, 'from_url', lambda *_args, **_kwargs: redis)
+    monkeypatch.setattr(
+        rate_limit,
+        'get_settings',
+        lambda: SimpleNamespace(redis_url='redis://test', internal_chat_rate_limit=120, internal_chat_rate_window_seconds=60),
+    )
+
+    with pytest.raises(HTTPException) as error:
+        asyncio.run(rate_limit.internal_chat_rate_limit(FakeRequest()))
+
+    assert error.value.status_code == 429
+    assert error.value.headers == {'Retry-After': '23'}
+    assert redis.closed is True
+
+
+def test_internal_chat_rate_limit_fails_closed_when_redis_is_unavailable(monkeypatch):
+    redis = FakeRedis(error=ConnectionError('redis unavailable'))
+    monkeypatch.setattr(rate_limit.Redis, 'from_url', lambda *_args, **_kwargs: redis)
+    monkeypatch.setattr(
+        rate_limit,
+        'get_settings',
+        lambda: SimpleNamespace(redis_url='redis://test', internal_chat_rate_limit=120, internal_chat_rate_window_seconds=60),
+    )
+
+    with pytest.raises(HTTPException) as error:
+        asyncio.run(rate_limit.internal_chat_rate_limit(FakeRequest()))
+
+    assert error.value.status_code == 503
+    assert redis.closed is True
+
+
 def test_failed_staff_login_rate_limit_is_scoped_to_username(monkeypatch):
     redis = FakeRedis(count=3, ttl=41)
     monkeypatch.setattr(rate_limit.Redis, 'from_url', lambda *_args, **_kwargs: redis)

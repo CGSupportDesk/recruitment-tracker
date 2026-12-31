@@ -72,6 +72,14 @@ def test_every_api_route_is_explicitly_public_or_protected():
     assert violations == []
 
 
+def test_team_chat_write_has_its_own_burst_limit():
+    route = next(route for route in app.routes if isinstance(route, APIRoute) and route.path == '/api/v1/chat' and 'POST' in (route.methods or set()))
+    dependency_names = {getattr(dependency.call, '__name__', '') for dependency in route.dependant.dependencies}
+
+    assert 'require_hr' in dependency_names
+    assert 'internal_chat_rate_limit' in dependency_names
+
+
 def test_executive_candidate_scope_contains_owner_and_assignment_paths():
     statement = restrict_candidate_scope(
         select(Candidate),

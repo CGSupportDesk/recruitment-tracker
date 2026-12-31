@@ -77,6 +77,25 @@ async def staff_login_rate_limit(request: Request) -> None:
         await redis.aclose()
 
 
+async def internal_chat_rate_limit(request: Request) -> None:
+    """Bound authenticated chat bursts without making normal team use onerous.
+
+    Chat is already protected by ``require_hr`` at the route boundary. This
+    separate source-based limiter prevents a browser or compromised session
+    from flooding the shared conversation while allowing 120 messages/minute.
+    Redis remains authoritative and unavailable Redis fails closed.
+    """
+    settings = get_settings()
+    await _rate_limit(
+        request,
+        'internal-chat',
+        settings.internal_chat_rate_limit,
+        settings.internal_chat_rate_window_seconds,
+        'Team chat is temporarily unavailable.',
+        'Too many team chat messages from this source. Please try again later.',
+    )
+
+
 async def record_staff_login_failure(request: Request, username: str) -> None:
     """Throttle failed credentials per source and normalized username."""
     normalized_username = username.strip().lower()[:120] or 'unknown'

@@ -4,7 +4,7 @@ This is an interim engineering release report, not a production approval. The ap
 
 ## Current engineering gate — latest repository verification (`232aa79`)
 
-- Frontend: 35 test files / 289 tests passed; backend regression: 359 tests passed with one known `pytest-asyncio` deprecation warning. The floating Team Chat bubble, unread badge, persistent incoming-message alerts, fixed no-margin-shift popup, semantic workflow badges, role-scoped resume access, candidate-note retry preservation and client/role workflow safeguards are covered by the release regression suite.
+- Frontend: 35 test files / 289 tests passed; backend regression: 363 tests passed with one known `pytest-asyncio` deprecation warning. The floating Team Chat bubble, unread badge, persistent incoming-message alerts, fixed no-margin-shift popup, Redis-backed chat-write burst protection, semantic workflow badges, role-scoped resume access, candidate-note retry preservation and client/role workflow safeguards are covered by the release regression suite.
 - Release gate: all 19 automated checks passed, including legacy API guards, frontend and backend regression, build, lint, brand consistency, landmarks, tracked-secret scan, bundle budget, API typing, dependency audit and backup/restore/OCI safety.
 - Current live continuity: internal and Careers shells return 200, Oracle health returns 200, 27 public roles are available, protected search returns 401, retired routes return 410 and CORS passes for both origins. The live-bundle verifier currently identifies the prior Vercel runtime marker `9ee63ed`; the new fixed Team Chat popup source in `3332cc8` is not claimed live. No production data or infrastructure was changed during this verification.
 

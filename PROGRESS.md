@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-31 — Team Chat write protection
+
+- Added a Redis-backed source-based burst limiter to `POST /api/v1/chat`, defaulting to 120 messages per minute so normal team use remains unaffected while message floods are rejected with `429` and `Retry-After`.
+- Redis outages fail closed for chat writes. Added configuration examples, backend documentation and route/rate-limit regression coverage.
+- Full release gate passes all 19 checks: 289 frontend tests across 35 files and 363 backend tests.
+
 ## 2026-12-31 — Team Chat popup margin correction and release gate
 
 - Changed Team Chat so the closed state is a fixed bubble and the opened panel is a fixed responsive popup above it; it no longer participates in the route grid or changes page margins.

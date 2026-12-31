@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     public_career_rate_window_seconds: int = Field(default=300, alias='PUBLIC_CAREER_RATE_WINDOW_SECONDS')
     staff_login_rate_limit: int = Field(default=10, alias='STAFF_LOGIN_RATE_LIMIT')
     staff_login_rate_window_seconds: int = Field(default=300, alias='STAFF_LOGIN_RATE_WINDOW_SECONDS')
+    internal_chat_rate_limit: int = Field(default=120, alias='INTERNAL_CHAT_RATE_LIMIT')
+    internal_chat_rate_window_seconds: int = Field(default=60, alias='INTERNAL_CHAT_RATE_WINDOW_SECONDS')
     # Cost 10 remains a strong bcrypt work factor while avoiding multi-second
     # logins on the 1 GB Always Free VM. Existing stronger hashes are lowered
     # only after a successful login through the adaptive rehash path.

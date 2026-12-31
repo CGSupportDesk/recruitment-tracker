@@ -35,7 +35,7 @@ from .schemas import AIAssistRequest, ApplicationAssignment, ApplicationUpdate, 
 from .services.authorization import ensure_admin, ensure_hr, restrict_candidate_or_unlinked_scope, restrict_candidate_scope, restrict_client_scope, restrict_communication_scope, restrict_role_scope, restrict_task_scope
 from .services.csv_import import parse_candidate_csv
 from .services.matching import explain_match
-from .services.rate_limit import clear_staff_login_failures, public_career_rate_limit, record_staff_login_failure, staff_login_rate_limit
+from .services.rate_limit import clear_staff_login_failures, internal_chat_rate_limit, public_career_rate_limit, record_staff_login_failure, staff_login_rate_limit
 from .services.search_cache import candidate_search_cache, candidate_search_locks, invalidate_candidate_search_cache
 from .services.search import candidate_search_query
 from .services.storage import ALLOWED_EXTENSIONS, ResumeStorageCapacityError, remove_saved_resume, save_resume, validate_filename, validate_resume_content
@@ -2271,7 +2271,7 @@ async def list_chat(limit: int = Query(default=100, ge=1, le=200), claims: dict 
 
 
 @app.post('/api/v1/chat')
-async def create_chat_message(payload: ChatMessageCreate, claims: dict = Depends(require_hr), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
+async def create_chat_message(payload: ChatMessageCreate, claims: dict = Depends(require_hr), _: None = Depends(internal_chat_rate_limit), db: AsyncSession = Depends(get_db)) -> dict[str, object]:
     user_id = UUID(claims['id'])
     message = ChatMessage(sender_id=user_id, body=payload.message.strip())
     db.add(message)
