@@ -10,6 +10,7 @@ import {
   Legend,
   Pie,
   PieChart,
+  type PieLabelRenderProps,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -64,6 +65,15 @@ function ChartEmptyState({ message = 'No data available' }: { message?: string }
 
 function ChartValueSummary({ items }: { items: Array<{ name: string; value: number }> }) {
   return <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">{items.map((item) => <div key={item.name} aria-label={`${item.name}: ${item.value}`} className="rounded-md bg-slate-50 px-2 py-2 text-center"><div className="text-lg font-semibold text-ink">{item.value}</div><div className="truncate text-[10px] font-semibold uppercase tracking-wide text-slate-500" title={item.name}>{item.name}</div></div>)}</div>;
+}
+
+function renderCandidateStatusLabel(props: PieLabelRenderProps) {
+  const { x, y, textAnchor, name, value } = props;
+  return (
+    <text x={x} y={y} textAnchor={textAnchor as 'start' | 'middle' | 'end'} fill={truhyrePalette.ink} fontSize={10} fontWeight={700}>
+      {name}: {value ?? 0}
+    </text>
+  );
 }
 
 export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
@@ -193,11 +203,10 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
           <div className="h-72" role="img" aria-label="Candidates by status chart">
             {candidatesByStatus.some((entry) => entry.value > 0) ? <ResponsiveContainer width="100%" height="100%">
               <PieChart margin={{ top: 8, right: 8, bottom: 8, left: 8 }}>
-                <Pie data={candidatesByStatus} dataKey="value" nameKey="name" innerRadius="42%" outerRadius="62%" paddingAngle={3} label={false} labelLine={false}>
-                  {candidatesByStatus.map((entry) => (
+                <Pie data={candidatesByStatus.filter((entry) => entry.value > 0)} dataKey="value" nameKey="name" innerRadius="42%" outerRadius="58%" paddingAngle={3} label={renderCandidateStatusLabel} labelLine={{ stroke: truhyrePalette.muted, strokeWidth: 1.5 }}>
+                  {candidatesByStatus.filter((entry) => entry.value > 0).map((entry) => (
                     <Cell key={entry.name} fill={entry.color} />
                   ))}
-                  <LabelList dataKey="value" position="inside" fill={truhyrePalette.panel} fontSize={12} fontWeight={700} />
                 </Pie>
                 <Tooltip />
               </PieChart>
