@@ -1,10 +1,10 @@
 # Production Readiness Report
 
-## Current engineering checkpoint — 232aa79
+## Current engineering checkpoint — 3332cc8
 
-- The local release gate passes all 19 checks on source commit `00d494d`: 289 frontend tests across 35 files, 359 backend tests, lint, production build, API typing, bundle/security checks and backup/restore/OCI safety checks.
+- The local release gate passes all 19 checks on source commit `3332cc8`: 289 frontend tests across 35 files, 359 backend tests, lint, production build, API typing, bundle/security checks and backup/restore/OCI safety checks.
 - Team Chat source QA is synchronized around the current no-margin-shift contract: a fixed unread bubble, persistent incoming-message alerts and a fixed responsive opened popup that is outside the page grid.
-- The latest read-only hosted continuity pass confirms internal/Careers shells 200, Oracle health 200, 27 public roles, protected search 401, retired legacy routes 410 and both CORS origins. `/ready` is 503 only for `resume_storage_capacity: unavailable`.
+- The latest read-only hosted continuity pass confirms internal/Careers shells 200, Oracle health 200, 27 public roles, protected search 401, retired legacy routes 410 and both CORS origins. `/ready` is 503 only for `resume_storage_capacity: unavailable`. The live-bundle verifier still sees the prior Vercel runtime marker `9ee63ed`; the new Team Chat popup source is not claimed live.
 - Oracle resume capacity, off-host disaster recovery, formal UAT/beta and broader accessibility/performance/device certification remain open release-readiness items.
 
 ## Historical engineering checkpoint — 31 December 2026

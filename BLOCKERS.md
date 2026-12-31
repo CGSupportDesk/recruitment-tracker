@@ -2,10 +2,15 @@
 
 ## Current source checkpoint — 232aa79
 
-- The complete local release gate passes all 19 checks: 287 frontend tests across 35 files, 359 backend tests, lint, production build, API typing, bundle/security checks, dependency audit and backup/restore/OCI safety checks.
+- The complete local release gate passes all 19 checks: 289 frontend tests across 35 files, 359 backend tests, lint, production build, API typing, bundle/security checks, dependency audit and backup/restore/OCI safety checks.
 - The current Team Chat source contract is verified: fixed bubble when closed, unread count badge, persistent incoming-message alerts, and a fixed responsive opened popup that does not participate in route layout or change page margins.
 - The latest hosted-smoke workflow for the docs checkpoint completed successfully. The last exact runtime parity verification remains the `8b2707b` Vercel release; the newer changes are documentation-only.
 - GitHub `truhyre-ci` run `52866198809` and `truhyre-hosted-smoke` run `52866198760` both completed successfully for `b19dba6`.
+
+## Current source/live promotion state — 3332cc8
+
+- Source commit `3332cc8` is pushed to `main`; GitHub CI run `52869617951` and hosted-smoke run `52869617991` both completed successfully.
+- The read-only live-bundle verifier still reports the Vercel custom domain on runtime marker `9ee63ed`; `src/components/AppShell.tsx` and `src/components/TeamChat.tsx` from `3332cc8` are not yet live. This is a promotion state, not a source or test failure. No paid upgrade or repeated deployment loop was attempted.
 
 ## Latest source/live checkpoint — b1a49b5
 
