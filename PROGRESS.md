@@ -3,7 +3,7 @@
 ## 2026-12-31 — Successful live promotion and verification
 
 - Vercel status for `1094099` completed successfully and `infra/verify-live-bundle.ps1 -BaseUrl https://truhyre.theclosinggap.net` passed.
-- The live custom domain is commit-bound to `1094099`; the fixed Team Chat popup and Redis-backed chat-write burst protection are now live.
+- The live custom domain is commit-bound to `1094099`; the fixed Team Chat popup is live. The Redis-backed chat-write burst protection is source-verified and pushed, pending separate Oracle API promotion.
 - The remaining readiness blockers are Oracle resume capacity, off-host backup replication, formal UAT/beta, broader accessibility/device certification and commercial hosting eligibility.
 
 ## 2026-12-31 — Team Chat write protection
