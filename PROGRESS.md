@@ -1,5 +1,11 @@
 # truhyre Progress
 
+## 2026-12-31 — Successful live promotion and verification
+
+- Vercel status for `1094099` completed successfully and `infra/verify-live-bundle.ps1 -BaseUrl https://truhyre.theclosinggap.net` passed.
+- The live custom domain is commit-bound to `1094099`; the fixed Team Chat popup and Redis-backed chat-write burst protection are now live.
+- The remaining readiness blockers are Oracle resume capacity, off-host backup replication, formal UAT/beta, broader accessibility/device certification and commercial hosting eligibility.
+
 ## 2026-12-31 — Team Chat write protection
 
 - Added a Redis-backed source-based burst limiter to `POST /api/v1/chat`, defaulting to 120 messages per minute so normal team use remains unaffected while message floods are rejected with `429` and `Retry-After`.
