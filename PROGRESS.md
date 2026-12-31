@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 2026-12-31 — Hosted continuity recheck
+
+- `infra/verify-hosted-continuity.ps1 -CheckOracle -AllowResumeCapacityGate` passed read-only: internal and Careers shells 200, Oracle health 200, 27 public roles, protected search 401, retired legacy routes 410 and both CORS preflights 200. `/ready` is 503 only for `resume_storage_capacity: unavailable`.
+
 ## 2026-12-31 — Careers security-header recheck
 
 - Read-only live checks for `https://careers.theclosinggap.net/` and `/roles` returned HTTP 200 with the expected Content-Security-Policy, HSTS, `X-Frame-Options: DENY` and `X-Content-Type-Options: nosniff` headers. No Hostinger or production configuration was changed.

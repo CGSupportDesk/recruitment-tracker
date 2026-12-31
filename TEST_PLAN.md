@@ -1,5 +1,7 @@
 # truhyre Test Plan
 
+- Latest hosted continuity recheck passed with the documented capacity exception: internal/Careers 200, Oracle health 200, 27 roles, protected search 401, retired legacy routes 410 and both CORS preflights 200.
+
 - Latest Careers security-header smoke: live `/` and `/roles` both returned HTTP 200 with CSP, HSTS, `X-Frame-Options: DENY` and `X-Content-Type-Options: nosniff`. This is a read-only verification; no production files were changed.
 
 - Latest release-gate evidence: `npm run check:release` passed all 19 checks in 162.0 seconds. Frontend regression passed 287 tests across 35 files; backend regression passed 359 tests. Lint, production build, API typing, tracked-secret scan, dependency audit, bundle budget and backup/restore/OCI safety checks passed. The only non-blocking output is intentional ErrorBoundary failure-path logging and the existing `pytest-asyncio` deprecation warning.
