@@ -163,9 +163,9 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
             </div>
             <div className="flex items-center gap-3">
               <form className="relative hidden sm:block" onSubmit={(event) => { event.preventDefault(); const query = globalQuery.trim(); if (query) navigate(`/candidates?search=${encodeURIComponent(query)}`); }}>
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-white/55" size={16} />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-white/70" size={16} />
                 <input
-                  className="h-11 w-[300px] rounded-xl border border-white/15 bg-brand-900/20 pl-9 pr-3 text-sm text-white outline-none placeholder:text-white/55 focus:border-white/40 focus:ring-0 focus-visible:ring-2 focus-visible:ring-white/20"
+                  className="h-11 w-[300px] rounded-xl border border-white/15 bg-brand-900/20 pl-9 pr-3 text-sm text-white outline-none placeholder:text-white/70 focus:border-white/40 focus:ring-0 focus-visible:ring-2 focus-visible:ring-white/20"
                   aria-label="Search candidates"
                   placeholder="Search candidates"
                   value={globalQuery}

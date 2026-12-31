@@ -2,6 +2,7 @@
 
 ## Unreleased — red-first visual refresh
 
+- Improved shared text contrast by darkening muted/faint tokens, strengthening slate-400 labels and increasing contrast for KPI helper text and global search affordances.
 - Fixed the Candidates by Status donut so labels and connector lines are visible; the full status/count summary remains available below the chart.
 - Compacted the selected role detail panel into a responsive metadata grid so role facts use less vertical space while remaining scannable.
 - Expanded the shared design tokens so red remains the primary identity/action colour while supporting states and analytics use a consistent secondary palette: coral, teal, sky, amber, violet, cyan and lime.

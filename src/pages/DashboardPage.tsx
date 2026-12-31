@@ -40,9 +40,9 @@ function KpiCard({ label, value, detail, icon: Icon, tone }: { label: string; va
       <div className="pointer-events-none absolute -right-8 -top-10 h-32 w-32 rounded-full bg-white/10 blur-xl" />
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-medium text-white/65">{label}</p>
+          <p className="text-xs font-medium text-white/80">{label}</p>
           <div className="mt-3 text-3xl font-light">{value}</div>
-          <p className="mt-2 text-xs text-white/55">{detail}</p>
+          <p className="mt-2 text-xs text-white/75">{detail}</p>
         </div>
         <div className="rounded-xl bg-white/15 p-2.5 text-white/80"><Icon size={21} /></div>
       </div>

@@ -11,9 +11,9 @@
   --color-brand-800: #751219;
   --color-brand-900: #4a0b10;
   --color-ink: #151922;
-  --color-muted: #8d929b;
-  --color-muted-strong: #5f6672;
-  --color-muted-faint: #9299a5;
+  --color-muted: #667085;
+  --color-muted-strong: #4f5b6b;
+  --color-muted-faint: #667085;
   --color-panel: #ffffff;
   --color-canvas: #f4f5f7;
   --color-surface-muted: #f0f2f5;
@@ -68,6 +68,11 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* Small labels and metadata are used heavily throughout the workspace. Keep
+   the slate utility readable on white panels instead of relying on the very
+   light default slate-400 treatment. */
+.text-slate-400 { color: var(--color-muted-strong) !important; }
 
 body {
   margin: 0;
