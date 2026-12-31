@@ -115,8 +115,8 @@ describe('role-specific navigation', () => {
     );
 
     const candidatesLinks = screen.getAllByRole('link', { name: 'Candidates' });
-    expect(candidatesLinks[0]).toHaveClass('text-brand-500');
-    expect(candidatesLinks[1]).toHaveClass('text-brand-600');
+    expect(candidatesLinks[0]).toHaveClass('text-brand-700');
+    expect(candidatesLinks[1]).toHaveClass('text-brand-700');
     expect(candidatesLinks.every((link) => !link.className.includes('text-slate'))).toBe(true);
   });
 

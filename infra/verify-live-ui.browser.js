@@ -150,7 +150,7 @@ async page => {
         const largeText = fontSize >= 18 || (fontSize >= 14 && fontWeight >= 700);
         const minimum = largeText ? 3 : 4.5;
         if (ratio < minimum) {
-          issues.push({ text: element.textContent.trim().replace(/\s+/g, ' ').slice(0, 60), ratio: Number(ratio.toFixed(2)), minimum });
+          issues.push({ text: element.textContent.trim().replace(/\s+/g, ' ').slice(0, 60), ratio: Number(ratio.toFixed(2)), minimum, tag: element.tagName.toLowerCase(), className: element.className });
         }
       }
       return issues.slice(0, 12);
@@ -449,10 +449,12 @@ async page => {
     if (!/Lead today/.test(await page.locator("body").innerText())) errors.push("lead: team dashboard heading missing");
     await auditAccessibility("lead dashboard");
     await auditTextContrast("lead dashboard");
-    await page.setViewportSize({ width: 390, height: 844 });
-    const leadMobileMetrics = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) }));
-    responsiveChecks += 1;
-    if (leadMobileMetrics.scrollWidth > leadMobileMetrics.width + 1) errors.push(`lead dashboard: horizontal overflow at 390px`);
+    for (const width of [320, 390, 768, 1024, 1280]) {
+      await page.setViewportSize({ width, height: width < 768 ? 844 : 900 });
+      const leadMetrics = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) }));
+      responsiveChecks += 1;
+      if (leadMetrics.scrollWidth > leadMetrics.width + 1) errors.push(`lead dashboard: horizontal overflow at ${width}px`);
+    }
     await page.setViewportSize({ width: 1280, height: 900 });
     await navigateGuardedRoute("/settings");
     await assertHomeRedirect("/settings", "lead settings");
@@ -462,10 +464,12 @@ async page => {
     if (!/Good morning/.test(await page.locator("body").innerText())) errors.push("executive: personal dashboard heading missing");
     await auditAccessibility("executive dashboard");
     await auditTextContrast("executive dashboard");
-    await page.setViewportSize({ width: 390, height: 844 });
-    const executiveMobileMetrics = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) }));
-    responsiveChecks += 1;
-    if (executiveMobileMetrics.scrollWidth > executiveMobileMetrics.width + 1) errors.push(`executive dashboard: horizontal overflow at 390px`);
+    for (const width of [320, 390, 768, 1024, 1280]) {
+      await page.setViewportSize({ width, height: width < 768 ? 844 : 900 });
+      const executiveMetrics = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) }));
+      responsiveChecks += 1;
+      if (executiveMetrics.scrollWidth > executiveMetrics.width + 1) errors.push(`executive dashboard: horizontal overflow at ${width}px`);
+    }
     await page.setViewportSize({ width: 1280, height: 900 });
     for (const route of ["/clients", "/reports"]) {
       await navigateGuardedRoute(route);
