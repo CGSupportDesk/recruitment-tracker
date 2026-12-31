@@ -6,6 +6,10 @@
 - The live custom domain is commit-bound to `1094099`; the fixed Team Chat popup is live. The Redis-backed chat-write burst protection is source-verified and pushed, pending separate Oracle API promotion.
 - The remaining readiness blockers are Oracle resume capacity, off-host backup replication, formal UAT/beta, broader accessibility/device certification and commercial hosting eligibility.
 
+## 2026-12-31 — Current release-gate evidence
+
+- Full `npm run check:release` passed all 19 checks: 290 frontend tests across 35 files, 363 backend tests, lint, build, API typing, bundle/security checks and recovery-safety checks.
+
 ## 2026-12-31 — Team Chat write protection
 
 - Added a Redis-backed source-based burst limiter to `POST /api/v1/chat`, defaulting to 120 messages per minute so normal team use remains unaffected while message floods are rejected with `429` and `Retry-After`.

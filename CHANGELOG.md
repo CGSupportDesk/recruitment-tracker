@@ -2,6 +2,7 @@
 
 ## 2026-12-31
 
+- QA: current release-gate rerun passed all 19 checks with 290 frontend tests across 35 files and 363 backend tests; the new client-side chat retry-timing regression is included.
 - Security: added Redis-backed burst protection to authenticated Team Chat writes (120 messages per source per minute by default), with fail-closed Redis handling and 429 retry guidance. Focused rate-limit/authorization QA and the full 19-check release gate pass.
 - UX: Team Chat now opens as a fixed popup above the floating bubble instead of joining the page grid, so opening it never changes route margins or resizes tables and forms. Unread badges and persistent incoming-message alerts remain unchanged. Focused TeamChat/AppShell QA passes 31/31; lint and production build pass.
 - QA: rechecked the live Hostinger Careers root and `/roles` route; both return HTTP 200 with the required browser security headers.
