@@ -2,6 +2,7 @@
 
 ## Unreleased — red-first visual refresh
 
+- Live UX/UI contrast audit now runs on every authenticated route; it found and corrected low-contrast status badge tokens for Open/Active/Pending/Rejected/On Hold/Medium states.
 - Improved Attendance weekday label contrast by remapping slate-300 text to the shared readable muted token; focused Attendance/AppShell QA passes 44/44.
 - UX/UI audit evidence: live authenticated verification passed 12 admin routes, 49 responsive width checks at 320/360/375/390/414/768/1024px, 3 mobile route checks, role guards for Lead and Executive, 3 destructive-dialog checks, reduced-motion/keyboard-entry checks, Careers loading and zero unexpected page/console errors.
 - Corrected the live UI verifier so the Team Chat test matches the current floating bubble/popup requirement rather than failing against the retired side-column layout.

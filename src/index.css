@@ -22,15 +22,15 @@
   /* Complementary accents are deliberately muted so the red brand remains the
      primary signal while status, insight and secondary actions get their own
      accessible visual language. */
-  --color-accent-sky: #2f6fed;
+  --color-accent-sky: #2457c5;
   --color-accent-sky-soft: #edf4ff;
-  --color-accent-teal: #148a84;
+  --color-accent-teal: #0d6b65;
   --color-accent-teal-soft: #eaf8f6;
-  --color-accent-amber: #b66a08;
+  --color-accent-amber: #8c4e00;
   --color-accent-amber-soft: #fff6e6;
   --color-accent-violet: #6853ad;
   --color-accent-violet-soft: #f3efff;
-  --color-accent-rose: #bd4964;
+  --color-accent-rose: #a22f4d;
   --color-accent-rose-soft: #fff0f3;
   --color-accent-coral: #e45757;
   --color-accent-coral-soft: #fff1ef;

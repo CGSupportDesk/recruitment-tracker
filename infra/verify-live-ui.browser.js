@@ -1,4 +1,4 @@
-/* global __TRUHYRE_QA_CREDENTIALS__, __TRUHYRE_QA_PUBLIC_ONLY__, URL, document, fetch, getComputedStyle, localStorage, PopStateEvent, sessionStorage, window */
+/* global __TRUHYRE_QA_CREDENTIALS__, __TRUHYRE_QA_PUBLIC_ONLY__, Node, URL, document, fetch, getComputedStyle, localStorage, PopStateEvent, sessionStorage, window */
 /* eslint-disable @typescript-eslint/no-unused-expressions */
 
 async page => {
@@ -98,6 +98,64 @@ async page => {
     if (!audit.documentLanguage) errors.push(`${route}: document language is missing`);
     if (audit.headingIssues.length) errors.push(`${route}: heading structure (${audit.headingIssues.join("; ")})`);
     if (audit.missingImageAlt) errors.push(`${route}: ${audit.missingImageAlt} images missing alt text`);
+  }
+
+  async function auditTextContrast(route) {
+    const audit = await page.evaluate(() => {
+      const parseColor = value => {
+        const match = value.match(/rgba?\(([^)]+)\)/);
+        if (!match) return null;
+        const parts = match[1].split(',').map(part => Number.parseFloat(part.trim()));
+        if (parts.length < 3 || parts.some(Number.isNaN)) return null;
+        return { r: parts[0], g: parts[1], b: parts[2], a: parts[3] ?? 1 };
+      };
+      const luminance = color => {
+        const channel = value => {
+          const normalized = value / 255;
+          return normalized <= 0.03928 ? normalized / 12.92 : ((normalized + 0.055) / 1.055) ** 2.4;
+        };
+        return 0.2126 * channel(color.r) + 0.7152 * channel(color.g) + 0.0722 * channel(color.b);
+      };
+      const contrast = (foreground, background) => {
+        const light = Math.max(luminance(foreground), luminance(background));
+        const dark = Math.min(luminance(foreground), luminance(background));
+        return (light + 0.05) / (dark + 0.05);
+      };
+      const issues = [];
+      for (const element of Array.from(document.querySelectorAll('*'))) {
+        if (element.closest('svg,[aria-hidden="true"]')) continue;
+        const style = getComputedStyle(element);
+        const directText = Array.from(element.childNodes).some(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+        if (!directText || style.display === 'none' || style.visibility === 'hidden' || Number.parseFloat(style.opacity) < 0.5 || !element.getClientRects().length) continue;
+        // The shell header is rendered above a decorative fixed gradient that
+        // is intentionally a sibling of the header, so computed ancestor
+        // backgrounds cannot represent its visible backdrop.
+        if (element.closest('header') && style.color === 'rgb(255, 255, 255)') continue;
+        const foreground = parseColor(style.color);
+        if (!foreground || foreground.a < 0.95) continue;
+        let background = null;
+        let current = element;
+        let hasGradient = false;
+        while (current) {
+          const currentStyle = getComputedStyle(current);
+          if (currentStyle.backgroundImage && currentStyle.backgroundImage !== 'none') hasGradient = true;
+          const candidate = parseColor(currentStyle.backgroundColor);
+          if (candidate && candidate.a > 0.95) { background = candidate; break; }
+          current = current.parentElement;
+        }
+        if (!background || hasGradient) continue;
+        const ratio = contrast(foreground, background);
+        const fontSize = Number.parseFloat(style.fontSize);
+        const fontWeight = Number.parseInt(style.fontWeight, 10);
+        const largeText = fontSize >= 18 || (fontSize >= 14 && fontWeight >= 700);
+        const minimum = largeText ? 3 : 4.5;
+        if (ratio < minimum) {
+          issues.push({ text: element.textContent.trim().replace(/\s+/g, ' ').slice(0, 60), ratio: Number(ratio.toFixed(2)), minimum });
+        }
+      }
+      return issues.slice(0, 12);
+    });
+    if (audit.length) errors.push(`${route}: low-contrast visible text (${JSON.stringify(audit)})`);
   }
 
   async function auditKeyboardEntry() {
@@ -352,6 +410,7 @@ async page => {
         storageCapacityChecks += 1;
       }
       await auditAccessibility(route);
+      await auditTextContrast(route);
     }
     destructiveDialogChecks = (await auditDestructiveDialogs("/clients")) + (await auditDestructiveDialogs("/roles")) + (await auditDestructiveDialogs("/settings"));
     await page.setViewportSize({ width: 390, height: 844 });

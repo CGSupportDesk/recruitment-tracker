@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Accessibility: added a live route-level contrast audit and darkened sky, teal, amber and rose status text tokens to meet small-text contrast on their soft surfaces. The audit also handles the shell’s fixed gradient header correctly.
 - Accessibility: promoted slate-300 calendar labels to the readable muted token so Attendance weekday initials remain visible at compact sizes.
 - QA: updated the live UX/UI verifier to match the approved floating Team Chat contract: it now checks a fixed, viewport-fitting popup and no layout column/overflow instead of the retired in-flow side-column contract. The authenticated matrix passed 12 routes, 49 responsive checks, 2 role guards, 3 destructive dialogs, Careers loading and zero page/console errors.
 - Accessibility: strengthened shared muted and small-label text colours, including slate-400 metadata and dashboard KPI supporting copy, so text remains readable on white panels and dark brand gradients.
