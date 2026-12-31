@@ -20,6 +20,7 @@ import { AgingBadge, Badge } from '../components/Badge';
 import { activeRoleStatuses, agingBand, candidateStatuses, clientName, countsForRoles, formatDate, formatMonth, isActiveRole, roleAging, roleStatuses } from '../lib/domain';
 import { chartPalette, truhyrePalette } from '../lib/theme';
 import type { CandidateSubmission, Client, Role } from '../types/recruitment';
+import { NavLink } from 'react-router-dom';
 
 interface DashboardProps {
   clients: Client[];
@@ -151,10 +152,10 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
           <p className="mt-1 text-sm font-semibold text-ink">Start with the actions you use most.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <a className="quick-action" href="/roles"><Plus size={14} className="text-brand-600" />Create role<ArrowUpRight size={13} className="text-slate-400" /></a>
-          <a className="quick-action" href="/candidates"><Users size={14} className="text-brand-600" />Review candidates<ArrowUpRight size={13} className="text-slate-400" /></a>
-          <a className="quick-action" href="/resume-database"><Search size={14} className="text-brand-600" />Search resumes<ArrowUpRight size={13} className="text-slate-400" /></a>
-          <a className="quick-action" href="/command-centre"><Clock size={14} className="text-brand-600" />Open My Day<ArrowUpRight size={13} className="text-slate-400" /></a>
+          <NavLink className="quick-action" to="/roles"><Plus size={14} className="text-brand-600" />Create role<ArrowUpRight size={13} className="text-slate-400" /></NavLink>
+          <NavLink className="quick-action" to="/candidates"><Users size={14} className="text-brand-600" />Review candidates<ArrowUpRight size={13} className="text-slate-400" /></NavLink>
+          <NavLink className="quick-action" to="/resume-database"><Search size={14} className="text-brand-600" />Search resumes<ArrowUpRight size={13} className="text-slate-400" /></NavLink>
+          <NavLink className="quick-action" to="/command-centre"><Clock size={14} className="text-brand-600" />Open My Day<ArrowUpRight size={13} className="text-slate-400" /></NavLink>
         </div>
       </section>
 

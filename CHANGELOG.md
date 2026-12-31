@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- UX: converted Dashboard quick actions to in-app navigation so moving to Roles, Candidates, Resume DB or My Day does not reload the workspace or discard the active session; added regression coverage for all four destinations.
 - QA: expanded the authenticated UX/UI verifier to audit the HR Lead and HR Executive dashboards for accessibility landmarks, text contrast and 390px horizontal overflow; the live matrix now passes 12 Admin routes, 51 responsive checks, 2 role-dashboard checks, 3 destructive dialogs, Careers loading and zero page/console errors.
 - Accessibility: added a live route-level contrast audit and darkened sky, teal, amber and rose status text tokens to meet small-text contrast on their soft surfaces. The audit also handles the shell’s fixed gradient header correctly.
 - Accessibility: promoted slate-300 calendar labels to the readable muted token so Attendance weekday initials remain visible at compact sizes.

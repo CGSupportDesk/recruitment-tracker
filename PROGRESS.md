@@ -2,6 +2,7 @@
 
 ## Unreleased — red-first visual refresh
 
+- UX: Dashboard quick actions now use React Router links instead of full-page anchors, preserving session state and the shell transition/focus behavior; all four destinations have a regression test.
 - QA: role-specific dashboard checks now run the same accessibility, contrast and mobile overflow audit for HR Lead and HR Executive as for Admin. Live authenticated verification passed 12 Admin routes, 51 responsive checks, 2 role-dashboard checks, 3 destructive dialogs, Careers loading and zero unexpected page/console errors.
 - Live UX/UI contrast audit now runs on every authenticated route; it found and corrected low-contrast status badge tokens for Open/Active/Pending/Rejected/On Hold/Medium states.
 - Improved Attendance weekday label contrast by remapping slate-300 text to the shared readable muted token; focused Attendance/AppShell QA passes 44/44.

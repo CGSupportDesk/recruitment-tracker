@@ -1,6 +1,7 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { MemoryRouter } from 'react-router-dom';
 import { DashboardPage } from './DashboardPage';
 
 vi.mock('recharts', () => {
@@ -29,7 +30,7 @@ describe('DashboardPage charts', () => {
   afterEach(() => cleanup());
 
   it('renders numeric label contracts and named empty-state-safe charts', () => {
-    render(<DashboardPage
+    render(<MemoryRouter><DashboardPage
       clients={[{
         id: 'client-1', client_name: 'Acme', onboarding_date: '2026-10-01', contact_person: null,
         contact_email: null, contact_phone: null, client_status: 'Active', notes: null,
@@ -46,7 +47,7 @@ describe('DashboardPage charts', () => {
         id: 'candidate-1', role_id: 'role-1', candidate_name: 'Candidate One', date_shared: '2026-12-01',
         status: 'Pending', remarks: null, created_at: '2026-10-01', updated_at: '2026-10-01',
       }]}
-    />);
+    /></MemoryRouter>);
 
     expect(screen.getByText('Monthly Recruitment Activity')).toBeInTheDocument();
     expect(screen.getByTestId('line-chart')).toHaveAttribute('data-months', 'Jul 26|Dec 26');
@@ -82,7 +83,7 @@ describe('DashboardPage charts', () => {
   });
 
   it('shows explicit empty states instead of blank chart panels when there is no data', () => {
-    render(<DashboardPage clients={[]} roles={[]} candidates={[]} />);
+    render(<MemoryRouter><DashboardPage clients={[]} roles={[]} candidates={[]} /></MemoryRouter>);
 
     expect(screen.getByText('No monthly activity yet')).toBeInTheDocument();
     expect(screen.getByText('No candidate status data yet')).toBeInTheDocument();
@@ -95,5 +96,14 @@ describe('DashboardPage charts', () => {
     expect(screen.getByLabelText('Roles: 0')).toBeInTheDocument();
     expect(screen.getByLabelText('Candidates: 0')).toBeInTheDocument();
     expect(screen.getAllByLabelText('Filled: 0')).toHaveLength(2);
+  });
+
+  it('uses in-app navigation for dashboard quick actions', () => {
+    render(<MemoryRouter><DashboardPage clients={[]} roles={[]} candidates={[]} /></MemoryRouter>);
+
+    expect(screen.getByRole('link', { name: /Create role/ })).toHaveAttribute('href', '/roles');
+    expect(screen.getByRole('link', { name: /Review candidates/ })).toHaveAttribute('href', '/candidates');
+    expect(screen.getByRole('link', { name: /Search resumes/ })).toHaveAttribute('href', '/resume-database');
+    expect(screen.getByRole('link', { name: /Open My Day/ })).toHaveAttribute('href', '/command-centre');
   });
 });
