@@ -2,6 +2,7 @@
 
 ## Unreleased — red-first visual refresh
 
+- QA: role-specific dashboard checks now run the same accessibility, contrast and mobile overflow audit for HR Lead and HR Executive as for Admin. Live authenticated verification passed 12 Admin routes, 51 responsive checks, 2 role-dashboard checks, 3 destructive dialogs, Careers loading and zero unexpected page/console errors.
 - Live UX/UI contrast audit now runs on every authenticated route; it found and corrected low-contrast status badge tokens for Open/Active/Pending/Rejected/On Hold/Medium states.
 - Improved Attendance weekday label contrast by remapping slate-300 text to the shared readable muted token; focused Attendance/AppShell QA passes 44/44.
 - UX/UI audit evidence: live authenticated verification passed 12 admin routes, 49 responsive width checks at 320/360/375/390/414/768/1024px, 3 mobile route checks, role guards for Lead and Executive, 3 destructive-dialog checks, reduced-motion/keyboard-entry checks, Careers loading and zero unexpected page/console errors.

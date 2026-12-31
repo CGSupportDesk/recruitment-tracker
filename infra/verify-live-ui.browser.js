@@ -447,12 +447,26 @@ async page => {
     await login("lead");
     await page.getByText("Lead today", { exact: false }).waitFor({ state: "visible", timeout: 15000 }).catch(() => undefined);
     if (!/Lead today/.test(await page.locator("body").innerText())) errors.push("lead: team dashboard heading missing");
+    await auditAccessibility("lead dashboard");
+    await auditTextContrast("lead dashboard");
+    await page.setViewportSize({ width: 390, height: 844 });
+    const leadMobileMetrics = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) }));
+    responsiveChecks += 1;
+    if (leadMobileMetrics.scrollWidth > leadMobileMetrics.width + 1) errors.push(`lead dashboard: horizontal overflow at 390px`);
+    await page.setViewportSize({ width: 1280, height: 900 });
     await navigateGuardedRoute("/settings");
     await assertHomeRedirect("/settings", "lead settings");
 
     await login("executive");
     await page.getByText("Good morning", { exact: false }).waitFor({ state: "visible", timeout: 15000 }).catch(() => undefined);
     if (!/Good morning/.test(await page.locator("body").innerText())) errors.push("executive: personal dashboard heading missing");
+    await auditAccessibility("executive dashboard");
+    await auditTextContrast("executive dashboard");
+    await page.setViewportSize({ width: 390, height: 844 });
+    const executiveMobileMetrics = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) }));
+    responsiveChecks += 1;
+    if (executiveMobileMetrics.scrollWidth > executiveMobileMetrics.width + 1) errors.push(`executive dashboard: horizontal overflow at 390px`);
+    await page.setViewportSize({ width: 1280, height: 900 });
     for (const route of ["/clients", "/reports"]) {
       await navigateGuardedRoute(route);
       await assertHomeRedirect(route, `executive ${route}`);
@@ -483,5 +497,5 @@ async page => {
   if (errors.length || unexpectedConsoleErrors.length || pageErrors.length || unexpectedFailedResponses.length) {
     throw new Error(JSON.stringify({ errors, consoleErrors: unexpectedConsoleErrors, pageErrors, failedResponses: unexpectedFailedResponses }));
   }
-  return JSON.stringify({ mode: publicOnly ? "public" : "authenticated", adminRoutes: routes.length, mobileRoutes: publicOnly ? 0 : 3, responsiveChecks, roleChecks: publicOnly ? 0 : 2, destructiveDialogChecks, storageCapacityChecks, capacityGate: capacityGateObserved ? "resume_storage_capacity_unavailable" : "ready", careers: "loaded", consoleErrors: 0, pageErrors: 0 });
+  return JSON.stringify({ mode: publicOnly ? "public" : "authenticated", adminRoutes: routes.length, mobileRoutes: publicOnly ? 0 : 3, responsiveChecks, roleChecks: publicOnly ? 0 : 2, roleDashboardChecks: publicOnly ? 0 : 2, destructiveDialogChecks, storageCapacityChecks, capacityGate: capacityGateObserved ? "resume_storage_capacity_unavailable" : "ready", careers: "loaded", consoleErrors: 0, pageErrors: 0 });
 }

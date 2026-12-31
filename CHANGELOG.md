@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- QA: expanded the authenticated UX/UI verifier to audit the HR Lead and HR Executive dashboards for accessibility landmarks, text contrast and 390px horizontal overflow; the live matrix now passes 12 Admin routes, 51 responsive checks, 2 role-dashboard checks, 3 destructive dialogs, Careers loading and zero page/console errors.
 - Accessibility: added a live route-level contrast audit and darkened sky, teal, amber and rose status text tokens to meet small-text contrast on their soft surfaces. The audit also handles the shell’s fixed gradient header correctly.
 - Accessibility: promoted slate-300 calendar labels to the readable muted token so Attendance weekday initials remain visible at compact sizes.
 - QA: updated the live UX/UI verifier to match the approved floating Team Chat contract: it now checks a fixed, viewport-fitting popup and no layout column/overflow instead of the retired in-flow side-column contract. The authenticated matrix passed 12 routes, 49 responsive checks, 2 role guards, 3 destructive dialogs, Careers loading and zero page/console errors.
