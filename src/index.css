@@ -72,6 +72,7 @@
 /* Small labels and metadata are used heavily throughout the workspace. Keep
    the slate utility readable on white panels instead of relying on the very
    light default slate-400 treatment. */
+.text-slate-300,
 .text-slate-400 { color: var(--color-muted-strong) !important; }
 
 body {

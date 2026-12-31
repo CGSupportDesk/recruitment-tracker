@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Accessibility: promoted slate-300 calendar labels to the readable muted token so Attendance weekday initials remain visible at compact sizes.
 - QA: updated the live UX/UI verifier to match the approved floating Team Chat contract: it now checks a fixed, viewport-fitting popup and no layout column/overflow instead of the retired in-flow side-column contract. The authenticated matrix passed 12 routes, 49 responsive checks, 2 role guards, 3 destructive dialogs, Careers loading and zero page/console errors.
 - Accessibility: strengthened shared muted and small-label text colours, including slate-400 metadata and dashboard KPI supporting copy, so text remains readable on white panels and dark brand gradients.
 - Dashboard: candidate-status donut labels now show each status name and count outside the slices with visible connector lines; zero-value slices are omitted from the donut while the complete summary remains below it.
