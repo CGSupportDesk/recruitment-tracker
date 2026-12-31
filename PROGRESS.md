@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## 2026-12-31 — Team Chat popup margin correction and release gate
+
+- Changed Team Chat so the closed state is a fixed bubble and the opened panel is a fixed responsive popup above it; it no longer participates in the route grid or changes page margins.
+- Preserved unread-count badges and persistent incoming-message alerts with sender/message previews.
+- Focused TeamChat/AppShell QA passes 31/31. The complete release gate passes all 19 checks: 289 frontend tests across 35 files, 359 backend tests, lint, build, API typing, security/bundle checks and recovery-safety checks.
+- Local commit: `232aa79`. No production data, credentials, billing state or infrastructure settings were changed.
+
 ## 2026-12-31 — Readiness-summary CI verification
 
 - GitHub `truhyre-ci` run `52868284269` and `truhyre-hosted-smoke` run `52868284250` both completed successfully for `b8ac481`.

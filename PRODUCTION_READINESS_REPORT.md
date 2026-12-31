@@ -1,9 +1,9 @@
 # Production Readiness Report
 
-## Current engineering checkpoint — 00d494d
+## Current engineering checkpoint — 232aa79
 
 - The local release gate passes all 19 checks on source commit `00d494d`: 289 frontend tests across 35 files, 359 backend tests, lint, production build, API typing, bundle/security checks and backup/restore/OCI safety checks.
-- Team Chat source and hosted-UI verification remain synchronized around the no-cover contract: a fixed unread bubble, persistent incoming-message alerts, an in-flow opened panel, desktop side-column reservation, mobile stacking and zero main/panel intersection.
+- Team Chat source QA is synchronized around the current no-margin-shift contract: a fixed unread bubble, persistent incoming-message alerts and a fixed responsive opened popup that is outside the page grid.
 - The latest read-only hosted continuity pass confirms internal/Careers shells 200, Oracle health 200, 27 public roles, protected search 401, retired legacy routes 410 and both CORS origins. `/ready` is 503 only for `resume_storage_capacity: unavailable`.
 - Oracle resume capacity, off-host disaster recovery, formal UAT/beta and broader accessibility/performance/device certification remain open release-readiness items.
 
