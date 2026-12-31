@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- UX: compacted the selected-role detail panel into a responsive metadata grid, reduced vertical padding, and kept long skills/qualification values readable with full-value tooltips.
 - UI: refreshed the shared colour system with red as the primary brand anchor and coordinated coral, teal, sky, amber, violet, cyan and lime accents for dashboards, statuses and supporting surfaces. Dashboard KPI cards and charts now use deliberate, labelled colour roles; Team Chat keeps its fixed bubble layout with a high-contrast unread badge.
 
 ## 2026-12-31

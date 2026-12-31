@@ -2,6 +2,7 @@
 
 ## Unreleased — red-first visual refresh
 
+- Compacted the selected role detail panel into a responsive metadata grid so role facts use less vertical space while remaining scannable.
 - Expanded the shared design tokens so red remains the primary identity/action colour while supporting states and analytics use a consistent secondary palette: coral, teal, sky, amber, violet, cyan and lime.
 - Updated dashboard KPI gradients and chart colours to make the data easier to scan without introducing page-specific random colours.
 - Updated the floating Team Chat bubble with the brand gradient and an amber unread-count badge; it remains outside the page layout and does not change route margins.

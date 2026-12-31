@@ -269,7 +269,7 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                 <Badge label={selectedRole.priority} />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3 p-5 text-sm">
+            <div className="grid grid-cols-2 gap-2 border-b border-slate-100 p-4 text-sm md:grid-cols-3">
               {[
                 ['Received', formatDate(selectedRole.role_received_date)],
                 ['Budget', selectedRole.budget || '-'],
@@ -279,13 +279,13 @@ export function RolesPage({ clients, roles, candidates, actions }: RolesPageProp
                 ['Location', selectedRole.job_location || '-'],
                 ['Qualifications', selectedRole.qualifications || '-'],
               ].map(([label, value]) => (
-                <div key={label} className="rounded-lg bg-slate-50 p-3">
-                  <div className="label">{label}</div>
-                  <div className="mt-1 font-semibold">{value}</div>
+                <div key={label} className={`flex min-w-0 items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2 ${label === 'Skills' || label === 'Qualifications' ? 'md:col-span-2' : ''}`}>
+                  <div className="label shrink-0">{label}</div>
+                  <div className="min-w-0 truncate text-right font-semibold" title={String(value)}>{value}</div>
                 </div>
               ))}
             </div>
-            <div className="border-y border-slate-100 px-5 py-3">
+            <div className="border-b border-slate-100 px-4 py-2.5">
               <button type="button" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600" onClick={() => setExpanded(expanded === 'jd' ? null : 'jd')}>
                 <FileText size={16} />
                 View JD
