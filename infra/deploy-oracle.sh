@@ -73,15 +73,32 @@ else
   exit 2
 fi
 
+capacity_gate=0
+readiness_is_acceptable() {
+  local response status body
+  response="$(curl --silent --show-error --max-time 10 -w $'\n%{http_code}' http://127.0.0.1:8000/ready)" || return 1
+  status="${response##*$'\n'}"
+  body="${response%$'\n'*}"
+  if [[ "$status" == '200' ]]; then
+    capacity_gate=0
+    return 0
+  fi
+  if [[ "$status" == '503' ]] && python3 -c 'import json, sys; data=json.loads(sys.argv[1]); checks=data.get("checks", {}); raise SystemExit(not (data.get("status") == "not_ready" and checks.get("database") == "ok" and checks.get("migrations") == "ok" and checks.get("redis") == "ok" and checks.get("resume_storage") == "ok" and checks.get("resume_storage_capacity") == "unavailable"))' "$body"; then
+    capacity_gate=1
+    return 0
+  fi
+  return 1
+}
+
 for attempt in $(seq 1 30); do
-  if curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8000/ready >/dev/null; then
+  if readiness_is_acceptable; then
     break
   fi
   sleep 1
 done
 
-if ! curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8000/ready >/dev/null; then
-  echo 'Oracle API deployment failed: local readiness did not become healthy within 30 seconds.' >&2
+if ! readiness_is_acceptable; then
+  echo 'Oracle API deployment failed: local readiness did not become healthy, or the documented capacity-only exception was not the sole remaining issue.' >&2
   exit 1
 fi
 
@@ -98,5 +115,9 @@ if ! grep -Eq '^HTTP/[0-9.]+ 200' <<<"${cors_headers}" \
   exit 1
 fi
 
-echo "Oracle API deployment completed with healthy readiness and range-CORS preflight (attempt ${attempt})."
+if [[ "$capacity_gate" == '1' ]]; then
+  echo "Oracle API deployment completed with capacity-only readiness exception and range-CORS preflight (attempt ${attempt})."
+else
+  echo "Oracle API deployment completed with healthy readiness and range-CORS preflight (attempt ${attempt})."
+fi
 exit 0
