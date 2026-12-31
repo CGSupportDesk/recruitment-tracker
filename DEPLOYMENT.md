@@ -1,9 +1,10 @@
 # truhyre Deployment Guide
 
-## Latest source/live checkpoint — dbc0f63
+## Latest source/live checkpoint — e9f8b80
 
-- GitHub `main` is synchronized through the current source; the complete 19-check release gate passes with 290 frontend tests and 363 backend tests.
-- The Vercel frontend is commit-bound to `1094099`; `infra/verify-live-bundle.ps1` passes, and hashed lazy assets differ only by build environment.
+- GitHub `main` is synchronized through the current source; the complete 19-check release gate passes with 291 frontend tests and 363 backend tests.
+- The Vercel frontend is commit-bound to `e9f8b80`; `infra/verify-live-bundle.ps1` passes, and hashed lazy assets differ only by build environment.
+- The live authenticated UX/UI matrix passes 12 Admin routes, 51 responsive checks, 2 role-dashboard checks, 3 destructive-dialog checks, Careers loading and zero console/page errors.
 - The guarded Oracle rollout advanced the API/worker to `dbc0f63`; hosted continuity passes internal HTTP 200, Careers HTTP 200, Oracle health HTTP 200, 27 public roles, protected-route 401, retired-route 410 and both CORS origins. Oracle `/ready` remains capacity-gated only by the missing 50 GiB private resume volume.
 
 ## Previous publication note
