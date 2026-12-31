@@ -194,8 +194,8 @@ export function legacyApiDisabled(_req: ApiRequest, res: ApiResponse) {
   // plane through an environment-variable mistake.
   const vercelDeployment = process.env.VERCEL === '1' || Boolean(process.env.VERCEL_ENV);
   const explicitlyDisabled = process.env.DISABLE_LEGACY_VERCEL_API === '1';
-  const productionDeployment = process.env.VERCEL_ENV === 'production';
-  const explicitlyAllowed = !productionDeployment && process.env.ALLOW_LEGACY_VERCEL_API === '1';
+  const previewDeployment = process.env.VERCEL_ENV === 'preview';
+  const explicitlyAllowed = previewDeployment && process.env.ALLOW_LEGACY_VERCEL_API === '1';
   if (!explicitlyDisabled && (!vercelDeployment || explicitlyAllowed)) return false;
   send(res, 410, { error: 'Legacy Vercel API is disabled; use the Oracle API.' });
   return true;

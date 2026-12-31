@@ -47,4 +47,14 @@ describe('legacy Vercel API guard', () => {
     expect(legacyApiDisabled({ headers: {}, query: {} }, res)).toBe(true);
     expect(res.status).toHaveBeenCalledWith(410);
   });
+
+  it('fails closed when Vercel is detected without an environment name', () => {
+    process.env.VERCEL = '1';
+    process.env.ALLOW_LEGACY_VERCEL_API = '1';
+    delete process.env.VERCEL_ENV;
+    const res = response();
+
+    expect(legacyApiDisabled({ headers: {}, query: {} }, res)).toBe(true);
+    expect(res.status).toHaveBeenCalledWith(410);
+  });
 });

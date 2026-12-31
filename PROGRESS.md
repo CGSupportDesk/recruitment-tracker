@@ -7,6 +7,12 @@
 - The corrected complete release gate passes all 19 checks in 162.0 seconds: 287 frontend tests across 35 files and 359 backend tests, plus lint, build, API typing, security and recovery checks.
 - GitHub `truhyre-ci` run `52866198809` and `truhyre-hosted-smoke` run `52866198760` both completed successfully for `b19dba6`.
 
+## 2026-12-31 — Closed ambiguous Vercel legacy override
+
+- Restricted the controlled legacy exception to an explicit `VERCEL_ENV=preview`; production and Vercel deployments with a missing/ambiguous environment name now fail closed even when the allow flag is present.
+- Added regression coverage in both server guard test suites. Focused guard QA passes 22/22, lint and documentation checks pass.
+- The complete release gate passes all 19 checks in 162.5 seconds: 289 frontend tests across 35 files and 359 backend tests.
+
 ## 2026-12-31 — Current release-gate and Team Chat verification
 
 - Re-ran `npm run check:release`: all 19 checks passed in 168.3 seconds, including 286 frontend tests across 35 files, 359 backend tests, lint, production build, API typing, bundle/secret/dependency checks and backup/restore/OCI safety. Only intentional ErrorBoundary test logging and the existing `pytest-asyncio` deprecation warning remain non-blocking.

@@ -69,6 +69,18 @@ describe('legacy production guard', () => {
     vi.unstubAllEnvs();
   });
 
+  it('fails closed when Vercel is present without VERCEL_ENV', () => {
+    const req = { headers: {}, query: {} } as ApiRequest;
+    const res = response();
+    vi.stubEnv('VERCEL', '1');
+    vi.stubEnv('ALLOW_LEGACY_VERCEL_API', '1');
+    vi.stubEnv('VERCEL_ENV', '');
+
+    expect(legacyApiDisabled(req, res)).toBe(true);
+    expect(res.status).toHaveBeenCalledWith(410);
+    vi.unstubAllEnvs();
+  });
+
   it('keeps compatibility mode available during local development', () => {
     const req = { headers: {}, query: {} } as ApiRequest;
     const res = response();

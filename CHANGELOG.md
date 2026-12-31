@@ -7,6 +7,11 @@
 
 ## 2026-12-31
 
+- Security: narrowed the legacy Vercel compatibility exception to explicit preview deployments; ambiguous Vercel environments now fail closed as well.
+- QA: full release gate passed 19/19 after the guard refinement, with 289 frontend and 359 backend tests passing.
+
+## 2026-12-31
+
 - QA: re-ran the complete 19-check release gate successfully: 286 frontend tests, 359 backend tests, lint, build, API typing, bundle/security checks and backup/restore/OCI safety. The current Team Chat bubble/unread-alert/no-overlap contract remains covered.
 
 ## 2026-12-31
