@@ -2,6 +2,7 @@
 
 ## 2026-12-31
 
+- UX: Team Chat now opens as a fixed popup above the floating bubble instead of joining the page grid, so opening it never changes route margins or resizes tables and forms. Unread badges and persistent incoming-message alerts remain unchanged. Focused TeamChat/AppShell QA passes 31/31; lint and production build pass.
 - QA: rechecked the live Hostinger Careers root and `/roles` route; both return HTTP 200 with the required browser security headers.
 
 ## 2026-12-31

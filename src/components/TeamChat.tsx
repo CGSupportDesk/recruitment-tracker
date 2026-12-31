@@ -22,7 +22,6 @@ export function TeamChat({ profile, onIncomingMessage, onOpen, onOpenChange, ope
   const logRef = useRef<HTMLDivElement>(null);
   const bubbleRef = useRef<HTMLButtonElement>(null);
   const composerRef = useRef<HTMLTextAreaElement>(null);
-  const dialogRef = useRef<HTMLElement>(null);
   const stickToBottomRef = useRef(true);
   const loadRequestRef = useRef(0);
   const hasLoadedRef = useRef(false);
@@ -82,17 +81,6 @@ export function TeamChat({ profile, onIncomingMessage, onOpen, onOpenChange, ope
   }, [changeOpen, isOpen, openRequest]);
 
   useEffect(() => {
-    if (!isOpen) return undefined;
-    const reveal = window.requestAnimationFrame(() => {
-      const dialog = dialogRef.current;
-      if (!dialog) return;
-      const rect = dialog.getBoundingClientRect();
-      if (rect.top > window.innerHeight || rect.bottom < 0) dialog.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    });
-    return () => window.cancelAnimationFrame(reveal);
-  }, [isOpen]);
-
-  useEffect(() => {
     if (openRequest > 0) {
       changeOpen(true);
       onOpen?.();
@@ -126,7 +114,7 @@ export function TeamChat({ profile, onIncomingMessage, onOpen, onOpenChange, ope
       <MessageSquare size={22} />
       {unreadCount > 0 && <span className="absolute -right-1 -top-1 flex min-h-5 min-w-5 items-center justify-center rounded-full border-2 border-white bg-brand-500 px-1 text-[10px] font-bold text-white">{unreadCount > 99 ? '99+' : unreadCount}</span>}
     </button>
-    {isOpen && <aside ref={dialogRef} id="team-chat-dialog" className="relative z-40 mt-4 flex h-[min(620px,calc(100vh-8rem))] min-h-0 w-full min-w-0 lg:sticky lg:top-5 lg:mt-0 lg:h-[min(620px,calc(100vh-2.5rem))]" role="dialog" aria-modal="false" aria-labelledby="team-chat-heading">
+    {isOpen && <aside id="team-chat-dialog" className="fixed bottom-24 right-4 z-40 flex h-[min(620px,calc(100vh-8rem))] w-[min(380px,calc(100vw-2rem))] min-w-0" role="dialog" aria-modal="false" aria-labelledby="team-chat-heading">
     <div className="flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-lift"><header className="flex items-center bg-brand-700 px-4 py-3 text-white"><div className="flex items-center gap-2"><MessageSquare size={17} /><div><h2 id="team-chat-heading" className="text-sm font-semibold">Team chat</h2><p className="text-[11px] text-white/70">All internal users</p></div></div></header>
     <div ref={logRef} onScroll={(event) => { const element = event.currentTarget; stickToBottomRef.current = element.scrollHeight - element.scrollTop - element.clientHeight < 64; }} className="min-h-[220px] min-w-0 flex-1 space-y-3 overflow-y-auto bg-slate-50 p-4" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Team chat messages">{loading && !messages.length && <p className="text-center text-sm text-slate-500">Loading messages...</p>}{!loading && !messages.length && <p className="py-12 text-center text-sm text-slate-500">No messages yet. Start the conversation.</p>}{messages.map((message) => <article key={message.id} className={`max-w-[85%] rounded-lg px-3 py-2 text-sm ${message.sender_id === profile.id ? 'ml-auto bg-brand-600 text-white' : 'bg-white text-ink shadow-sm'}`}><div className={`mb-1 text-[11px] font-semibold ${message.sender_id === profile.id ? 'text-white/70' : 'text-slate-500'}`}>{message.sender_id === profile.id ? 'You' : message.sender_name || 'Team member'}</div><p className="whitespace-pre-wrap break-words">{message.body}</p><time className={`mt-1 block text-[10px] ${message.sender_id === profile.id ? 'text-white/60' : 'text-slate-400'}`}>{new Date(message.created_at).toLocaleString()}</time></article>)}</div>
     {(error || loadError) && <p role="alert" className="flex items-center justify-between gap-3 bg-brand-50 px-4 py-2 text-xs text-brand-700"><span>{error || loadError}</span>{loadError && !error && <button type="button" className="btn-secondary px-2 py-1 text-[11px]" aria-label="Retry loading team chat" disabled={loading} onClick={() => void load()}>{loading ? 'Retrying...' : 'Retry'}</button>}</p>}

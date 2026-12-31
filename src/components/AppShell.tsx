@@ -49,7 +49,6 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
   const [showNotifications, setShowNotifications] = useState(false);
   const [chatToasts, setChatToasts] = useState<ChatMessage[]>([]);
   const [chatOpenRequest, setChatOpenRequest] = useState(0);
-  const [chatOpen, setChatOpen] = useState(false);
   const initials = profile?.full_name?.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toLowerCase() || 'th';
   const roleLabel = profile?.role === 'hr_lead' ? 'HR Lead' : profile?.role === 'hr_executive' ? 'HR Executive' : 'Admin';
   const pageTitle = ({
@@ -206,9 +205,9 @@ export function AppShell({ profile }: { profile: AuthProfile | null }) {
             ))}
           </nav>
 
-          <div className={chatOpen ? 'min-w-0 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-5' : 'min-w-0'} data-layout="workspace-with-chat">
+          <div className="min-w-0" data-layout="workspace-with-chat">
             <main ref={mainRef} id="main-content" aria-label="Main content" tabIndex={-1} className="min-w-0 flex-1 outline-none"><h1 className="sr-only">{pageTitle}</h1><Outlet /></main>
-            {profile && <TeamChat profile={profile} onIncomingMessage={handleIncomingChatMessage} onOpen={clearChatToasts} onOpenChange={setChatOpen} openRequest={chatOpenRequest} />}
+            {profile && <TeamChat profile={profile} onIncomingMessage={handleIncomingChatMessage} onOpen={clearChatToasts} openRequest={chatOpenRequest} />}
           </div>
         </div>
       </div>
