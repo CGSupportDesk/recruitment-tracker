@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 2026-12-31 — Careers security-header recheck
+
+- Read-only live checks for `https://careers.theclosinggap.net/` and `/roles` returned HTTP 200 with the expected Content-Security-Policy, HSTS, `X-Frame-Options: DENY` and `X-Content-Type-Options: nosniff` headers. No Hostinger or production configuration was changed.
+
 ## 2026-12-31 — Closed production legacy data-plane override
 
 - Hardened the retired Vercel/Neon handler guard so `ALLOW_LEGACY_VERCEL_API=1` can only be used for local/preview migration work; a production Vercel deployment now remains fail-closed and returns 410 regardless of that flag.

@@ -1,5 +1,7 @@
 # truhyre Test Plan
 
+- Latest Careers security-header smoke: live `/` and `/roles` both returned HTTP 200 with CSP, HSTS, `X-Frame-Options: DENY` and `X-Content-Type-Options: nosniff`. This is a read-only verification; no production files were changed.
+
 - Latest release-gate evidence: `npm run check:release` passed all 19 checks in 162.0 seconds. Frontend regression passed 287 tests across 35 files; backend regression passed 359 tests. Lint, production build, API typing, tracked-secret scan, dependency audit, bundle budget and backup/restore/OCI safety checks passed. The only non-blocking output is intentional ErrorBoundary failure-path logging and the existing `pytest-asyncio` deprecation warning.
 - Hosted CI evidence: GitHub `truhyre-ci` run `52866198809` and `truhyre-hosted-smoke` run `52866198760` completed successfully for the same source checkpoint.
 - Latest guard refinement evidence: the full release gate passed 19/19 in 162.5 seconds with 289 frontend tests and 359 backend tests; the ambiguous Vercel-environment regression is included.
