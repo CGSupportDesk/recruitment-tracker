@@ -1,5 +1,9 @@
 # truhyre Progress
 
+## 2026-12-31 — Readiness-summary CI verification
+
+- GitHub `truhyre-ci` run `52868284269` and `truhyre-hosted-smoke` run `52868284250` both completed successfully for `b8ac481`.
+
 ## 2026-12-31 — Hosted continuity recheck
 
 - `infra/verify-hosted-continuity.ps1 -CheckOracle -AllowResumeCapacityGate` passed read-only: internal and Careers shells 200, Oracle health 200, 27 public roles, protected search 401, retired legacy routes 410 and both CORS preflights 200. `/ready` is 503 only for `resume_storage_capacity: unavailable`.

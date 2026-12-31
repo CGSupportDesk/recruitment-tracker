@@ -1,5 +1,7 @@
 # truhyre Test Plan
 
+- External verification for the current readiness-summary checkpoint: GitHub CI run `52868284269` and hosted-smoke run `52868284250` both passed.
+
 - Latest hosted continuity recheck passed with the documented capacity exception: internal/Careers 200, Oracle health 200, 27 roles, protected search 401, retired legacy routes 410 and both CORS preflights 200.
 
 - Latest Careers security-header smoke: live `/` and `/roles` both returned HTTP 200 with CSP, HSTS, `X-Frame-Options: DENY` and `X-Content-Type-Options: nosniff`. This is a read-only verification; no production files were changed.
