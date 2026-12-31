@@ -2,6 +2,8 @@
 
 ## Unreleased — red-first visual refresh
 
+- UX/UI audit evidence: live authenticated verification passed 12 admin routes, 49 responsive width checks at 320/360/375/390/414/768/1024px, 3 mobile route checks, role guards for Lead and Executive, 3 destructive-dialog checks, reduced-motion/keyboard-entry checks, Careers loading and zero unexpected page/console errors.
+- Corrected the live UI verifier so the Team Chat test matches the current floating bubble/popup requirement rather than failing against the retired side-column layout.
 - Improved shared text contrast by darkening muted/faint tokens, strengthening slate-400 labels and increasing contrast for KPI helper text and global search affordances.
 - Fixed the Candidates by Status donut so labels and connector lines are visible; the full status/count summary remains available below the chart.
 - Compacted the selected role detail panel into a responsive metadata grid so role facts use less vertical space while remaining scannable.

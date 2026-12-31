@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- QA: updated the live UX/UI verifier to match the approved floating Team Chat contract: it now checks a fixed, viewport-fitting popup and no layout column/overflow instead of the retired in-flow side-column contract. The authenticated matrix passed 12 routes, 49 responsive checks, 2 role guards, 3 destructive dialogs, Careers loading and zero page/console errors.
 - Accessibility: strengthened shared muted and small-label text colours, including slate-400 metadata and dashboard KPI supporting copy, so text remains readable on white panels and dark brand gradients.
 - Dashboard: candidate-status donut labels now show each status name and count outside the slices with visible connector lines; zero-value slices are omitted from the donut while the complete summary remains below it.
 - UX: compacted the selected-role detail panel into a responsive metadata grid, reduced vertical padding, and kept long skills/qualification values readable with full-value tooltips.

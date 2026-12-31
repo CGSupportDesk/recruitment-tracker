@@ -183,25 +183,20 @@ async page => {
       const bubble = document.querySelector('button[aria-controls="team-chat-dialog"]');
       const popupRect = teamChat?.getBoundingClientRect();
       const bubbleRect = bubble?.getBoundingClientRect();
-      const mainRect = main?.getBoundingClientRect();
       const viewportWidth = document.documentElement.clientWidth;
       const viewportHeight = document.documentElement.clientHeight;
       const desktopLayout = viewportWidth >= 1024;
-      const intersects = (first, second) => Boolean(first && second && first.left < second.right - 1 && first.right > second.left + 1 && first.top < second.bottom - 1 && first.bottom > second.top + 1);
       return {
-        popupIsInFlow: teamChat ? ["relative", "sticky"].includes(getComputedStyle(teamChat).position) : false,
+        popupIsFixed: teamChat ? getComputedStyle(teamChat).position === "fixed" : false,
         pageFits: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
         layoutHasChatColumn: Boolean(mainParent?.className.includes("lg:grid-cols-[minmax(0,1fr)_380px]")),
         popupFitsWidth: Boolean(popupRect && popupRect.left >= 0 && popupRect.right <= viewportWidth + 1),
-        popupOverlapsMain: intersects(mainRect, popupRect),
         desktopLayout,
         bubbleVisible: Boolean(bubbleRect && bubbleRect.left >= 0 && bubbleRect.top >= 0 && bubbleRect.right <= viewportWidth + 1 && bubbleRect.bottom <= viewportHeight + 1),
       };
     });
-    if (!openGeometry.popupIsInFlow) errors.push(`${label}: open Team Chat panel is not in document flow`);
-    if (openGeometry.desktopLayout && !openGeometry.layoutHasChatColumn) errors.push(`${label}: desktop open Team Chat does not reserve its side column`);
+    if (!openGeometry.popupIsFixed) errors.push(`${label}: open Team Chat panel is not fixed to the viewport`);
     if (!openGeometry.popupFitsWidth) errors.push(`${label}: open Team Chat panel is clipped horizontally`);
-    if (openGeometry.popupOverlapsMain) errors.push(`${label}: open Team Chat panel overlaps route content`);
     if (!openGeometry.bubbleVisible) errors.push(`${label}: Team Chat bubble is not visible within the viewport`);
     if (!openGeometry.pageFits) errors.push(`${label}: Team Chat popup causes horizontal overflow`);
     await page.getByRole("button", { name: "Hide team chat" }).click();
