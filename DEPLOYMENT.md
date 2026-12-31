@@ -1,10 +1,10 @@
 # truhyre Deployment Guide
 
-## Latest source/live checkpoint — b1a49b5
+## Latest source/live checkpoint — dbc0f63
 
-- GitHub `main` is synchronized through `b1a49b5`; the latest verified runtime includes the Team Chat no-cover/reveal behavior and refined mouse-focus styling. The complete 19-check release gate passes with 286 frontend tests and 357 backend tests.
-- Vercel deployment `EhPKX8bEmU5PUutmmCGcDHoDwpyq` succeeded. `infra/verify-live-bundle.ps1` confirms `https://truhyre.theclosinggap.net` is commit-bound to `b1a49b5`; hashed lazy assets differ by build environment but content verification passes.
-- Hosted continuity passed: internal HTTP 200, Careers HTTP 200, Oracle health HTTP 200, 27 public roles, protected-route 401, retired-route 410 and both CORS origins. Oracle `/ready` remains capacity-gated only by the missing 50 GiB private resume volume.
+- GitHub `main` is synchronized through the current source; the complete 19-check release gate passes with 290 frontend tests and 363 backend tests.
+- The Vercel frontend is commit-bound to `1094099`; `infra/verify-live-bundle.ps1` passes, and hashed lazy assets differ only by build environment.
+- The guarded Oracle rollout advanced the API/worker to `dbc0f63`; hosted continuity passes internal HTTP 200, Careers HTTP 200, Oracle health HTTP 200, 27 public roles, protected-route 401, retired-route 410 and both CORS origins. Oracle `/ready` remains capacity-gated only by the missing 50 GiB private resume volume.
 
 ## Previous publication note
 
@@ -34,7 +34,7 @@ The hosted frontend deployment is `dpl_CLHAdcYvcuB55CnwgTjKBS7gRfME`; Vercel ins
 
 The candidate-table margin correction, Roles/Reports/Clients responsive fallback, desktop shell-width correction and nested grid overflow protection are included in the current Ready production deployment. No billing change was made.
 
-Latest verified Oracle API/worker release: `7b028a1`; migration `029_client_submission_sharing_checklist.sql` is current, the API and worker are active, and local readiness plus configured-origin Range-CORS verification pass. The live API contract passed 35/35 checks and role isolation passed immediately afterward.
+Latest verified Oracle API/worker release: `dbc0f63`; the API and worker are active, health is 200, readiness is capacity-gated only, and configured-origin CORS continuity passes. The backend release includes Redis-backed Team Chat write burst protection.
 
 ## Environments
 

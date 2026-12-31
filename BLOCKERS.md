@@ -5,7 +5,7 @@
 - The complete local release gate passes all 19 checks: 290 frontend tests across 35 files, 363 backend tests, lint, production build, API typing, bundle/security checks, dependency audit and backup/restore/OCI safety checks.
 - The current Team Chat source contract is verified: fixed bubble when closed, unread count badge, persistent incoming-message alerts, and a fixed responsive opened popup that does not participate in route layout or change page margins.
 - GitHub `truhyre-ci` run `52907093139` and `truhyre-hosted-smoke` run `52907093118` both completed successfully for `1094099`.
-- `infra/verify-live-bundle.ps1` now passes with the custom domain commit-bound to `1094099`; the Team Chat popup is live. The backend chat-write limiter is source-verified and pushed, but requires the separate Oracle API promotion before it can be claimed live. Lazy chunk hashes differ only because Vercel and local builds use different environments.
+- `infra/verify-live-bundle.ps1` passes with the custom domain commit-bound to `1094099`; the Team Chat popup is live. The guarded Oracle rollout advanced the API/worker to `dbc0f63`; `/health` is 200 and `/ready` remains capacity-gated only by `resume_storage_capacity: unavailable`. The backend chat-write limiter is now deployed and source/runtime commit-verified.
 
 ## Resolved source/live promotion state — 3332cc8
 
