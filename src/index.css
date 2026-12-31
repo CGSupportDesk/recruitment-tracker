@@ -32,6 +32,12 @@
   --color-accent-violet-soft: #f3efff;
   --color-accent-rose: #bd4964;
   --color-accent-rose-soft: #fff0f3;
+  --color-accent-coral: #e45757;
+  --color-accent-coral-soft: #fff1ef;
+  --color-accent-cyan: #087f9b;
+  --color-accent-cyan-soft: #eafbff;
+  --color-accent-lime: #5b7f17;
+  --color-accent-lime-soft: #f3f9df;
   --color-brand-gradient: linear-gradient(135deg, #4a0b10 0%, #970d15 58%, #d01d24 100%);
   --color-brand-gradient-dark: linear-gradient(135deg, #4a0b10 0%, #751219 58%, #b90f17 100%);
   --color-brand-gradient-soft: linear-gradient(135deg, #fff1f1 0%, #ffffff 58%, #ffe0e0 100%);
@@ -208,11 +214,27 @@ textarea {
 .accent-amber { color: var(--color-accent-amber); }
 .accent-violet { color: var(--color-accent-violet); }
 .accent-rose { color: var(--color-accent-rose); }
+.accent-coral { color: var(--color-accent-coral); }
+.accent-cyan { color: var(--color-accent-cyan); }
+.accent-lime { color: var(--color-accent-lime); }
 .surface-sky { background: var(--color-accent-sky-soft); border-color: #c9dcff; }
 .surface-teal { background: var(--color-accent-teal-soft); border-color: #b7e3dc; }
 .surface-amber { background: var(--color-accent-amber-soft); border-color: #f0d39d; }
 .surface-violet { background: var(--color-accent-violet-soft); border-color: #d9cdf7; }
 .surface-rose { background: var(--color-accent-rose-soft); border-color: #f2c4cf; }
+.surface-coral { background: var(--color-accent-coral-soft); border-color: #f3c4bc; }
+.surface-cyan { background: var(--color-accent-cyan-soft); border-color: #b9e5ef; }
+.surface-lime { background: var(--color-accent-lime-soft); border-color: #d8e8a9; }
+
+/* A small set of repeatable colour washes gives cards depth while keeping red
+   as the brand anchor. Pages should compose these classes instead of inventing
+   one-off gradients. */
+.colour-wash-red { background: linear-gradient(135deg, #fff8f8 0%, #fff 54%, #ffe7e7 100%); }
+.colour-wash-sky { background: linear-gradient(135deg, #f7fbff 0%, #fff 54%, #eaf3ff 100%); }
+.colour-wash-teal { background: linear-gradient(135deg, #f6fffd 0%, #fff 54%, #e6f8f4 100%); }
+.colour-wash-violet { background: linear-gradient(135deg, #fbfaff 0%, #fff 54%, #f0ebff 100%); }
+.kpi-gradient-teal { background-image: linear-gradient(135deg, #075e5d 0%, #148a84 58%, #2aa99d 100%); }
+.kpi-gradient-violet { background-image: linear-gradient(135deg, #443276 0%, #6853ad 58%, #8b73d0 100%); }
 
 /* Consistent interaction affordances for controls rendered with utility
    classes across the individual modules. */

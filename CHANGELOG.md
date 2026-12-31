@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- UI: refreshed the shared colour system with red as the primary brand anchor and coordinated coral, teal, sky, amber, violet, cyan and lime accents for dashboards, statuses and supporting surfaces. Dashboard KPI cards and charts now use deliberate, labelled colour roles; Team Chat keeps its fixed bubble layout with a high-contrast unread badge.
+
 ## 2026-12-31
 
 - QA: current release-gate rerun passed all 19 checks with 290 frontend tests across 35 files and 363 backend tests; the new client-side chat retry-timing regression is included.

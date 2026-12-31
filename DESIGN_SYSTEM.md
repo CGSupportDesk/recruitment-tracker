@@ -2,7 +2,14 @@
 
 ## Tokens
 
-The source of truth is `src/index.css` under `@theme`. Brand red is the primary action and identity signal; sky, teal, amber, violet and rose accents are reserved for information, success, warning, insight and attention states. Ink, muted, panel, canvas and border tokens define the neutral foundation.
+The source of truth is `src/index.css` under `@theme`. Brand red is the primary action and identity signal. Supporting colours are intentionally role-based: sky/cyan for information, teal/lime for positive progress, amber for waiting or warning, violet for insight and coral/rose for attention. Ink, muted, panel, canvas and border tokens define the neutral foundation. Use the shared tokens and `colour-wash-*` classes instead of one-off gradients.
+
+The current visual palette is:
+
+- Primary: red `brand-500` through `brand-900`.
+- Supporting: coral, teal, sky, amber, violet, cyan and lime.
+- Surfaces: each supporting accent has a soft background and border token for readable cards and badges.
+- Data visualisation: `src/lib/theme.ts` exports `chartPalette`; charts should use this sequence so red leads while adjacent series remain distinct.
 
 ## Typography
 

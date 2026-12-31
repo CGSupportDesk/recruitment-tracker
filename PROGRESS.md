@@ -1,5 +1,12 @@
 # truhyre Progress
 
+## Unreleased — red-first visual refresh
+
+- Expanded the shared design tokens so red remains the primary identity/action colour while supporting states and analytics use a consistent secondary palette: coral, teal, sky, amber, violet, cyan and lime.
+- Updated dashboard KPI gradients and chart colours to make the data easier to scan without introducing page-specific random colours.
+- Updated the floating Team Chat bubble with the brand gradient and an amber unread-count badge; it remains outside the page layout and does not change route margins.
+- Focused DashboardPage/TeamChat/AppShell tests pass 33/33; lint and production build pass.
+
 ## 2026-12-31 — Successful live promotion and verification
 
 - Vercel status for `1094099` completed successfully and `infra/verify-live-bundle.ps1 -BaseUrl https://truhyre.theclosinggap.net` passed.

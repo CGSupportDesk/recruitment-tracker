@@ -26,13 +26,13 @@ interface DashboardProps {
   candidates: CandidateSubmission[];
 }
 
-type KpiTone = 'red' | 'deep' | 'dark';
+type KpiTone = 'red' | 'teal' | 'violet';
 
 function KpiCard({ label, value, detail, icon: Icon, tone }: { label: string; value: string | number; detail: string; icon: typeof Users; tone: KpiTone }) {
   const tones: Record<KpiTone, string> = {
     red: 'from-brand-800/95 via-brand-700/90 to-brand-600/90',
-    deep: 'from-brand-900/95 via-brand-700/90 to-brand-500/90',
-    dark: 'from-brand-900/95 via-brand-800/90 to-brand-600/90',
+    teal: 'kpi-gradient-teal',
+    violet: 'kpi-gradient-violet',
   };
   return (
     <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${tones[tone]} p-6 text-white shadow-lift backdrop-blur`}>
@@ -131,8 +131,8 @@ export function DashboardPage({ clients, roles, candidates }: DashboardProps) {
     <div className="space-y-6">
       <section className="grid gap-5 md:grid-cols-3">
         <KpiCard label="Active Roles" value={activeRoles.length} detail={`${filledRoles.length} filled roles`} icon={BriefcaseBusiness} tone="red" />
-        <KpiCard label="Total Candidates Shared" value={candidateCounts.total} detail={`${candidateCounts.pending} pending feedback`} icon={Users} tone="deep" />
-        <KpiCard label="Average Active Aging" value={`${averageAging}d`} detail={`${activeRoleStatuses.join(', ')} roles`} icon={Clock} tone="dark" />
+        <KpiCard label="Total Candidates Shared" value={candidateCounts.total} detail={`${candidateCounts.pending} pending feedback`} icon={Users} tone="teal" />
+        <KpiCard label="Average Active Aging" value={`${averageAging}d`} detail={`${activeRoleStatuses.join(', ')} roles`} icon={Clock} tone="violet" />
       </section>
 
       <section className="glass-panel flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">

@@ -17,6 +17,13 @@ export default {
         muted: '#8d929b',
         panel: '#ffffff',
         canvas: '#f4f5f7',
+        accent: {
+          coral: '#e45757',
+          teal: '#148a84',
+          sky: '#2f6fed',
+          amber: '#b66a08',
+          violet: '#6853ad',
+        },
       },
       boxShadow: {
         soft: '0 22px 70px rgba(22, 25, 35, 0.10)',
