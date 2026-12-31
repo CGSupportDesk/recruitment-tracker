@@ -62,6 +62,18 @@ describe('apiClient', () => {
     await expect(apiFetch('/api/v1/command-centre')).rejects.toThrow('invalid response');
   });
 
+  it('preserves chat retry timing when the API rate limiter rejects a message', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 429,
+      headers: new Headers({ 'Retry-After': '23' }),
+      json: async () => ({ detail: 'Too many team chat messages from this source. Please try again later.' }),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(sendChatMessage('Hello team')).rejects.toThrow('Please retry in 23 seconds.');
+  });
+
   it('fails clearly when a read request exceeds the client timeout', async () => {
     vi.useFakeTimers();
     const fetchMock = vi.fn((_input: RequestInfo | URL, init?: RequestInit) => new Promise<Response>((_resolve, reject) => {
