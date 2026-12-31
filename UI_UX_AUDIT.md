@@ -2,9 +2,9 @@
 
 ## Latest verification — 31 December 2026
 
-- The authenticated Chrome matrix on `truhyre.theclosinggap.net` passed 12 Admin routes, 51 responsive checks at 320/360/375/390/414/768/1024px, HR Lead and HR Executive dashboard checks, 3 destructive-dialog checks, reduced-motion and keyboard-entry checks, Careers loading, and zero unexpected console/page errors.
+- The authenticated Chrome matrix on `truhyre.theclosinggap.net` passed 12 Admin routes, 59 responsive checks at 320/360/375/390/414/768/1024/1280px, HR Lead and HR Executive dashboard checks across mobile/tablet/laptop/desktop widths, 3 destructive-dialog checks, reduced-motion and keyboard-entry checks, Careers loading, and zero unexpected console/page errors.
 - The live verifier now audits route-level text contrast and accessibility landmarks for the Admin route set and both role dashboards. The fixed Team Chat bubble/popup is checked without allowing it to change page width or create horizontal overflow.
-- Release commit `e9f8b80` is live. `infra/verify-live-bundle.ps1 -BaseUrl https://truhyre.theclosinggap.net` confirms the live `truhyre-release` marker matches the local commit.
+- Release commit `c1bd6b3` is live. `infra/verify-live-bundle.ps1 -BaseUrl https://truhyre.theclosinggap.net` confirms the live `truhyre-release` marker matches the local commit.
 - The release gate passed all 19 checks with 291 frontend tests and 363 backend tests. The Oracle readiness exception remains the unavailable resume-capacity check, not a UI defect.
 
 ## Completed improvements
